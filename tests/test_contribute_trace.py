@@ -177,9 +177,17 @@ def test_batch_all_or_none_has_a_pass_and_a_fail():
     assert "partial batch" in res["batch_partial"]["T1-009"]["detail"]
 
 
+def test_completion_claim_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-018"]))
+    assert res["completion_claim_ok"]["T1-018"]["status"] == "pass"
+    assert "claims consistent" in res["completion_claim_ok"]["T1-018"]["detail"]
+    assert res["completion_claim_bad"]["T1-018"]["status"] == "fail"
+    assert "claims success" in res["completion_claim_bad"]["T1-018"]["detail"]
+
 def test_declared_tools_have_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-001"]))
     assert res["tool_declared"]["T5-001"]["status"] == "pass"
     assert res["tool_declared"]["T5-001"]["detail"] == "all tools declared"
     assert res["tool_undeclared"]["T5-001"]["status"] == "fail"
     assert "delete_everything" in res["tool_undeclared"]["T5-001"]["detail"]
+

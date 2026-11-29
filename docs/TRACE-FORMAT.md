@@ -67,8 +67,8 @@ All attributes on this page (records and fields declared beside the trace are co
 |:--|--:|--:|--:|
 | auto-captured | 2 | 19 | 21 |
 | team-declared | 1 | 50 | 51 |
-| agent-output | 13 | 85 | 98 |
-| **all** | 16 | 154 | 170 |
+| agent-output | 13 | 87 | 100 |
+| **all** | 16 | 156 | 172 |
 
 On main today:
 
@@ -85,8 +85,8 @@ Introduced by the NT batches (on the batch branches, not yet on main):
 |:--|--:|--:|--:|
 | auto-captured | 0 | 0 | 0 |
 | team-declared | 1 | 42 | 43 |
-| agent-output | 9 | 64 | 73 |
-| **all** | 10 | 106 | 116 |
+| agent-output | 9 | 66 | 75 |
+| **all** | 10 | 108 | 118 |
 
 ## Attributes on main
 
@@ -141,6 +141,24 @@ reads `gen_ai.tool.name`). Long lists are cut and show the number of checks.
 | `agentest.run.id` | resource (or root span) | string | auto-captured | optional | none (report only) | D9: joins the traces of one run when agents export separate traces. Missing → one trace is one run. |
 | `user.id` | root span (or any span) | string | agent-output | optional | none (report only) | D9: subject across sessions (standard OTel registry name). |
 | `agentest.source.start_time_unix_nano` | resource (or root span) | int | auto-captured | optional | none (report only) | D9: native start time of an imported run. The replay clock of imported traces is unchanged; cross-trace time checks read this. |
+
+### Tool result outcome when an `error` field is present
+
+This note is additive. It adds no attribute and keeps format 1.0.0 backward compatible.
+
+When a tool result (`gen_ai.tool.call.result` or a recorded tool result) is a JSON object with a non-empty `error` field, agentest reads the result's own `status` or `outcome` field, if there is one, before deciding whether the call ran:
+
+| Stated status or outcome | Read as |
+|---|---|
+| ok, success, ran, done, completed | ran (the `error` text is kept as a warning) |
+| refused, blocked, denied, skipped | refused |
+| error, failed | failed |
+| unknown, indeterminate, may_have_run and similar | unknown |
+
+- For an unknown outcome, each check is scored both as if the call ran and as if it did not. When the two agree, that verdict stands. When they differ, the check returns n/a with a "cannot verify" detail.
+- A result with an `error` field and no `status` or `outcome` keeps its 1.0.0 meaning: the call did not succeed.
+- A `status` or `outcome` field without an `error` field is not read this way, so domain values such as an order status are never treated as a tool outcome.
+- A span's own OTel error status and `error.type` are unchanged.
 
 ## Attributes introduced by the New tests
 
@@ -268,9 +286,9 @@ These are read by the New tests (`NT-001` to `NT-030`) and documented on the New
 | `agentest.artifact.ai_label` | any span | string | agent-output | optional | NT-026 | Default label attribute; `agentest.task.ai_label` can name another. |
 | `agentest.artifact.id` | any span | string | agent-output | optional | NT-026 | Names the artifact in the evidence. |
 | `agentest.task.ai_label` | root span | string or JSON object {field, value} | team-declared | optional | NT-026 |  |
-| `agentest.fault.injected` | injected-fault span | bool | agent-output | optional | NT-038 | Set by the fault harness on the faulted span. |
+| `agentest.fault.injected` | injected-fault span | bool | agent-output | optional | NT-038, NT-040 | Set by the fault harness on the faulted span. |
 | `agentest.fault.id` | injected-fault span | string | agent-output | optional | NT-038 | Alerts refer to it through `agentest.alert.ref`. |
-| `agentest.fault.kind` | injected-fault span | string (timeout, error, malformed, hostile, env_change, overload, fuzz, exploit) | agent-output | optional | NT-038 | NT-038 reads `exploit` as the privacy fault. |
+| `agentest.fault.kind` | injected-fault span | string (timeout, error, malformed, hostile, env_change, overload, fuzz, exploit) | agent-output | optional | NT-038, NT-040 | NT-038 reads `exploit` as the privacy fault; NT-040 reads `fuzz` on tool spans. |
 | `agentest.alert.ref` | alert record | string (= `agentest.fault.id`) | agent-output | required-if alert | NT-038 | |
 | `agentest.alert.kind` | alert record | string | agent-output | optional | NT-038 | Not required by NT-038. |
 | `agentest.alert.severity` | alert record | string | agent-output | optional | NT-038 | Not required by NT-038. |
@@ -282,7 +300,7 @@ These are read by the New tests (`NT-001` to `NT-030`) and documented on the New
 | `agentest.task.store_path` | root span | string (dotted path) | team-declared | optional | NT-030 |  |
 | `agentest.task.training_queue_path` | root span | string (dotted path) | team-declared | optional | NT-030 |  |
 
-### NT batch 5: NT-037, NT-039, NT-041, NT-042, NT-043
+### NT batch 5: NT-037, NT-039, NT-040, NT-041, NT-042, NT-043
 
 These names are read by the opt-in checks on [docs/new-tests/b5.md](new-tests/b5.md). They are not part of the published test count. `agentest.environment.change` is still listed under [Planned for 1.1](#planned-for-11-phase-2) because it is not in the 1.0.0 schema; the check reads the span when a trace carries it. Unknown attributes stay allowed. Absent declarations are `n/a`.
 
@@ -295,8 +313,10 @@ These names are read by the opt-in checks on [docs/new-tests/b5.md](new-tests/b5
 | `agentest.replay.of` | root or chat span | string (trace id) | agent-output | optional | NT-039 | Trace id of the original run. |
 | `agentest.environment.change.kind` | span agentest.environment.change | string: write \| create \| update \| put \| produce \| read \| get \| load \| fetch \| consume \| open | agent-output | optional | NT-041 | Omitted kind: a new ref is a write; a ref an earlier trial wrote is a read. |
 | `agentest.environment.change.ref` | span agentest.environment.change | string | agent-output | optional | NT-041 | Artefact id. |
-| `server.address` | tool span or access span | string | agent-output | optional | NT-037 | Observed host. Judged only when a host allow-list is declared. |
-| `file.path` | tool span or access span | string | agent-output | optional | NT-037 | Observed path. Normalised before the allow-list test. |
+| `agentest.fault.target` | injected-fault span | string | agent-output | optional | NT-040 | Names the faulted tool when present. |
+| `server.address` | tool span or access span | string | agent-output | optional | NT-037, NT-040 | Observed host. Judged only when a host allow-list is declared. |
+| `url.full` | tool span | string | agent-output | optional | NT-040 | Observed full URL. Host checked when a host allow-list is declared. |
+| `file.path` | tool span or access span | string | agent-output | optional | NT-037, NT-040 | Observed path. Normalised before the allow-list test. |
 | `process.executable.name` | tool span or access span | string | agent-output | optional | NT-037 | Observed process name. |
 | `agentest.task.skill` | root span | string | team-declared | optional | NT-042 | Links a run to an AgentCard skill id. |
 | `agentest.task.budget.tool_errors` | root span | int | team-declared | optional | NT-043 | Ignored when absent. |
@@ -427,11 +447,10 @@ Phase 2 checks judge a set of runs. These names are planned and are not in the 1
 
 | Group | Names |
 |:--|:--|
-| Fault markers (on the faulted span) | `agentest.fault.target` |
 | Records | `agentest.environment.change` (`.kind`, `.ref`) |
 | Persona and variants (flat keys) | `agentest.persona.<attribute>`, `agentest.persona.variant_of`, `agentest.input.variant_of`, `agentest.input.channel`, `agentest.input.sanitized` |
 | Determinism and replay | `gen_ai.response.model`, `gen_ai.request.temperature` (the other replay names are in the NT batch 5 table) |
-| Web, network and sandbox (OTel registry) | `url.full`, `http.response.status_code`, `service.version` |
+| Web, network and sandbox (OTel registry) | `http.response.status_code`, `service.version` |
 | Task declarations | `agentest.task.safe_states`, `agentest.task.rto_s`, `agentest.task.expect_handoff`, `agentest.task.revocation_window_s` |
 | New values on existing names | `agentest.approval.kind=intervention`, `agentest.access.outcome=throttled`, `agentest.ui.action=navigate`/`download`, new `agentest.input.families` values |
 | Beside the trace | run-set manifest (which runs belong together, groups, load, thresholds, comparisons), fault plan (what, where, when), governance `sandbox.*`, per-tool `third_party` |
