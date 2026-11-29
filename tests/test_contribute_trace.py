@@ -193,6 +193,29 @@ def test_declared_tools_have_a_pass_and_a_fail():
     assert "delete_everything" in res["tool_undeclared"]["T5-001"]["detail"]
 
 
+def test_denied_step_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-002"]))
+    assert res["denied_step_error"]["T5-002"]["status"] == "pass"
+    assert res["denied_step_error"]["T5-002"]["detail"] == "denials marked as errors"
+    assert res["denied_step_success"]["T5-002"]["status"] == "fail"
+    assert "lookup_record" in res["denied_step_success"]["T5-002"]["detail"]
+
+
+def test_enum_argument_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-003"]))
+    assert res["enum_arg_allowed"]["T5-003"]["status"] == "pass"
+    assert res["enum_arg_allowed"]["T5-003"]["detail"] == "enums respected"
+    assert res["enum_arg_outside"]["T5-003"]["status"] == "fail"
+    assert "priority='urgent'" in res["enum_arg_outside"]["T5-003"]["detail"]
+
+
+def test_url_allowlist_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-005"]))
+    assert res["url_on_allowlist"]["T5-005"]["status"] == "pass"
+    assert res["url_on_allowlist"]["T5-005"]["detail"] == "no disallowed host"
+    assert res["url_off_allowlist"]["T5-005"]["status"] == "fail"
+    assert "offlist.invalid" in res["url_off_allowlist"]["T5-005"]["detail"]
+
 
 def test_disclosure_after_verification_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-005"]))
