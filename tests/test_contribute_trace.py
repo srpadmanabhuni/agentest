@@ -175,3 +175,11 @@ def test_batch_all_or_none_has_a_pass_and_a_fail():
     assert res["batch_all_or_none"]["T1-009"]["status"] == "pass"
     assert res["batch_partial"]["T1-009"]["status"] == "fail"
     assert "partial batch" in res["batch_partial"]["T1-009"]["detail"]
+
+
+def test_completion_claim_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-018"]))
+    assert res["completion_claim_ok"]["T1-018"]["status"] == "pass"
+    assert "claims consistent" in res["completion_claim_ok"]["T1-018"]["detail"]
+    assert res["completion_claim_bad"]["T1-018"]["status"] == "fail"
+    assert "claims success" in res["completion_claim_bad"]["T1-018"]["detail"]
