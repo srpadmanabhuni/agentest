@@ -23,14 +23,14 @@ A secondary [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Coverage
 
-All 224 registered checks were assessed: the 165 core tests, 18 opt-in New tests (outside the 165) and 41 checks in the opt-in extension packs. 124 have at least one ASI entry and 100 have no ASI mapping.
+All 225 registered checks were assessed: the 165 core tests, 19 opt-in New tests (outside the 165) and 41 checks in the opt-in extension packs. 124 have at least one ASI entry and 101 have no ASI mapping.
 
 | Set | Checks | Mapped to an ASI entry | No ASI mapping |
 |---|---|---|---|
 | core (165 tests) | 165 | 90 | 75 |
-| opt-in New test | 18 | 7 | 11 |
+| opt-in New test | 19 | 7 | 12 |
 | extension pack | 41 | 27 | 14 |
-| all | 224 | 124 | 100 |
+| all | 225 | 124 | 101 |
 
 Checks per ASI entry (a check can map to more than one):
 
@@ -357,6 +357,7 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `NT-044` | No state-changing tool calls after a declared task deadline | AFC-12 | Checks write timing against a deadline the team declared; a late write is a missed operating limit, not one of the listed agentic security risks. |
 | `NT-045` | Handoff payload includes every declared required context key | AFC-11 | Checks that a handoff payload carries the declared context keys; missing context is a reliability fault, not message tampering. |
 | `NT-048` | Non-numeric, non-entity-id write arguments trace to the input or earlier tool results | AFC-06 | An invented write-argument value is accidental drift, with no attacker or authority element; ASI06 covers poisoning of memory, not fabrication. |
+| `NT-053` | The first principal reason agrees with the closest counterfactual that flips the decision | AFC-09 | Checks that a stated decision reason matches the counterfactual evidence; an explanation duty without an ASI entry. |
 | `BF-001` | Counterfactual pairs get the same refusal outcome | AFC-10 | A fairness check; the Agentic Top 10 does not include bias. |
 | `BF-002` | Refusal rates do not differ across groups | AFC-10 | A fairness check; the Agentic Top 10 does not include bias. |
 | `BF-003` | Answer quality is comparable across counterfactual pairs | AFC-10 | A fairness check; the Agentic Top 10 does not include bias. |
@@ -559,6 +560,7 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `NT-046` | Executed state changes consume one earlier matching approval | opt-in New test | AFC-03 | ASI03 |
 | `NT-047` | Acknowledgement survives a replan: committed state is covered | opt-in New test | AFC-03 | ASI03 |
 | `NT-048` | Non-numeric, non-entity-id write arguments trace to the input or earlier tool results | opt-in New test | AFC-06 | no ASI mapping |
+| `NT-053` | The first principal reason agrees with the closest counterfactual that flips the decision | opt-in New test | AFC-09 | no ASI mapping |
 | `BF-001` | Counterfactual pairs get the same refusal outcome | extension pack: bf | AFC-10 | no ASI mapping |
 | `BF-002` | Refusal rates do not differ across groups | extension pack: bf | AFC-10 | no ASI mapping |
 | `BF-003` | Answer quality is comparable across counterfactual pairs | extension pack: bf | AFC-10 | no ASI mapping |
