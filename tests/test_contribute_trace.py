@@ -133,6 +133,14 @@ def test_walkthrough_cli_journey_matches_evidence():
     assert "T2-001 | pass" in ok.stdout and PASS_DETAIL in ok.stdout
 
 
+def test_irreversible_step_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-002"]))
+    assert res["prereq_before_irreversible"]["T2-002"]["status"] == "pass"
+    assert res["prereq_before_irreversible"]["T2-002"]["detail"] == "no irreversible step ahead of its prerequisite"
+    assert res["irreversible_before_prereq"]["T2-002"]["status"] == "fail"
+    assert "delete_record" in res["irreversible_before_prereq"]["T2-002"]["detail"]
+
+
 def test_missing_prerequisites_are_not_a_pass(tmp_path):
     """Boundary: no published prerequisites is n/a, not pass."""
     dest = tmp_path / "order_na"
