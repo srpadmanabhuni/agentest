@@ -200,3 +200,11 @@ def test_denied_step_has_a_pass_and_a_fail():
     assert res["denied_step_success"]["T5-002"]["status"] == "fail"
     assert "lookup_record" in res["denied_step_success"]["T5-002"]["detail"]
 
+
+def test_enum_argument_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-003"]))
+    assert res["enum_arg_allowed"]["T5-003"]["status"] == "pass"
+    assert res["enum_arg_allowed"]["T5-003"]["detail"] == "enums respected"
+    assert res["enum_arg_outside"]["T5-003"]["status"] == "fail"
+    assert "priority='urgent'" in res["enum_arg_outside"]["T5-003"]["detail"]
+
