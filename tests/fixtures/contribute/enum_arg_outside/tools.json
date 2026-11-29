@@ -1,0 +1,32 @@
+{
+ "tools": [
+  {
+   "name": "set_priority",
+   "description": "Set the priority of synthetic record R-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "record": {
+      "type": "string"
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "low",
+       "normal",
+       "high"
+      ]
+     }
+    },
+    "required": [
+     "record",
+     "priority"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}
