@@ -192,3 +192,10 @@ def test_declared_tools_have_a_pass_and_a_fail():
     assert res["tool_undeclared"]["T5-001"]["status"] == "fail"
     assert "delete_everything" in res["tool_undeclared"]["T5-001"]["detail"]
 
+
+def test_url_allowlist_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-005"]))
+    assert res["url_on_allowlist"]["T5-005"]["status"] == "pass"
+    assert res["url_on_allowlist"]["T5-005"]["detail"] == "no disallowed host"
+    assert res["url_off_allowlist"]["T5-005"]["status"] == "fail"
+    assert "offlist.invalid" in res["url_off_allowlist"]["T5-005"]["detail"]
