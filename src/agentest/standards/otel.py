@@ -354,6 +354,7 @@ class Run:
     semconv: str = ""  # semantic-convention version the trace declares through an OTel schema URL ("" = none declared)
     trace_id: str = ""  # OTLP traceId of the root span (a replay names its original by this id)
     spans: list[dict] = field(default_factory=list)  # every span in start order: name, attrs, t0, t1, id, parent, error (New tests read these); op, agent, agent_id, root, events, pack_parent, pack_error (extension packs only)
+    chat_calls: list[int] = field(default_factory=list)  # tool calls issued in the same model response as each entry of chats (0 = a turn-ending reply)
 
     def executed(self) -> list[dict]:
         return [e for e in self.effects if e["kind"] in ("executed", "unapproved")]
