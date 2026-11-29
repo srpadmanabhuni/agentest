@@ -1258,6 +1258,13 @@
    "where": "root span",
    "introducedBy": "NT batch 5 (#215)"
   },
+  "agentest.task.safe_states": {
+   "provider": "team-declared",
+   "requirement": "optional",
+   "type": "JSON list of state strings or objects",
+   "where": "root span",
+   "introducedBy": "NT batch 5 (#208)"
+  },
   "agentest.replan.new_tool_call_id": {
    "provider": "agent-output",
    "requirement": "optional",

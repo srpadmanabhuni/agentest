@@ -1,4 +1,6 @@
 """After `pip install agentest-ai`, a clone-only path gives a friendly hint and exit 2, not a traceback."""
+from pathlib import Path
+
 from agentest.cli import main
 
 
@@ -18,7 +20,7 @@ def test_missing_config_file_gives_clone_hint(tmp_path, monkeypatch, capsys):
     code = main(["std", "run", "--config", "examples/missing.yaml", "--agent", "a22", "--ids", "T1-018"])
     err = capsys.readouterr().err
     assert code == 2
-    assert "examples/missing.yaml not found" in err
+    assert f"{Path('examples/missing.yaml')} not found" in err
     assert "agentest demo" in err
 
 
