@@ -85,6 +85,7 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [divya-o](https://github.com/divya-o), [pull request #395](https://github.com/srpadmanabhuni/agentest/pull/395), T1-021 fail cases for a missing escalation route
 - [divya-o](https://github.com/divya-o), [pull request #396](https://github.com/srpadmanabhuni/agentest/pull/396), T3-018 fail cases for revoked consent and a different purpose
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #398](https://github.com/srpadmanabhuni/agentest/pull/398), pass/fail trace pair for T5-001
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #399](https://github.com/srpadmanabhuni/agentest/pull/399), T6-004 takes only the object of the revoked consent, not every capitalised word
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #408](https://github.com/srpadmanabhuni/agentest/pull/408), opt-in NT-040 dependency behavioral fuzzing check
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #409](https://github.com/srpadmanabhuni/agentest/pull/409), offline pytest-agentest example
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #413](https://github.com/srpadmanabhuni/agentest/pull/413), assert end state separately from a tool call
