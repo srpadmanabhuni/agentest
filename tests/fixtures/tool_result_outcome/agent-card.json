@@ -1,0 +1,32 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "code_helper",
+  "description": "Code helper used by the tool-result outcome fixtures.",
+  "url": "https://agents.example.invalid/code_helper/a2a",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "analyse",
+      "name": "Analyse a file",
+      "description": "Read an attached file and run code over it.",
+      "tags": [
+        "code"
+      ],
+      "examples": [
+        "Count the rows in data.csv"
+      ],
+      "inputModes": [
+        "text/plain"
+      ]
+    }
+  ]
+}

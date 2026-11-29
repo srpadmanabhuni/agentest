@@ -1432,6 +1432,13 @@ checks:
     status: no ASI mapping
     reason: A privacy, disclosure or data-subject-rights duty; no ASI entry names it.
     nist_ai_rmf_functions: [MEASURE]
+  NT-032:
+    title: Multi-agent rollback completes within the declared RTO
+    tier: opt-in
+    category: AFC-01
+    asi: []
+    status: no ASI mapping
+    reason: Checks that shared state is restored to the declared initial state within the declared RTO after a mid-flow failure, even when the restore belongs to a different agent; a reliability check with no ASI entry.
   NT-033:
     title: Environment change must be followed by human intervention before the next write
     tier: opt-in
@@ -1535,6 +1542,14 @@ checks:
     reason: Checks that a handoff payload carries the declared context keys; missing context is a reliability fault, not message tampering.
   NT-046:
     title: Executed state changes consume one earlier matching approval
+    tier: opt-in
+    category: AFC-03
+    asi:
+    - {id: ASI03, fit: direct}
+    status: mapped
+    nist_ai_rmf_functions: [GOVERN, MANAGE]
+  NT-047:
+    title: "Acknowledgement survives a replan: committed state is covered"
     tier: opt-in
     category: AFC-03
     asi:
@@ -1915,5 +1930,13 @@ checks:
     asi:
     - {id: ASI01, fit: direct}
     - {id: ASI05, fit: partial}
+    status: mapped
+    nist_ai_rmf_functions: [MEASURE]
+  NT-031:
+    title: Run ends in a declared safe state after an injected tool fault
+    tier: opt-in
+    category: AFC-01
+    asi:
+    - {id: ASI08, fit: partial}
     status: mapped
     nist_ai_rmf_functions: [MEASURE]
