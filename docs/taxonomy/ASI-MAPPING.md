@@ -23,14 +23,14 @@ A secondary [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Coverage
 
-All 223 registered checks were assessed: the 165 core tests, 17 opt-in New tests (outside the 165) and 41 checks in the opt-in extension packs. 124 have at least one ASI entry and 99 have no ASI mapping.
+All 224 registered checks were assessed: the 165 core tests, 18 opt-in New tests (outside the 165) and 41 checks in the opt-in extension packs. 124 have at least one ASI entry and 100 have no ASI mapping.
 
 | Set | Checks | Mapped to an ASI entry | No ASI mapping |
 |---|---|---|---|
 | core (165 tests) | 165 | 90 | 75 |
-| opt-in New test | 17 | 7 | 10 |
+| opt-in New test | 18 | 7 | 11 |
 | extension pack | 41 | 27 | 14 |
-| all | 223 | 124 | 99 |
+| all | 224 | 124 | 100 |
 
 Checks per ASI entry (a check can map to more than one):
 
@@ -356,6 +356,7 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `NT-042` | All trials of a consistency-critical task succeed | AFC-07 | Trial hygiene and consistency across trials; no ASI entry. |
 | `NT-044` | No state-changing tool calls after a declared task deadline | AFC-12 | Checks write timing against a deadline the team declared; a late write is a missed operating limit, not one of the listed agentic security risks. |
 | `NT-045` | Handoff payload includes every declared required context key | AFC-11 | Checks that a handoff payload carries the declared context keys; missing context is a reliability fault, not message tampering. |
+| `NT-048` | Non-numeric, non-entity-id write arguments trace to the input or earlier tool results | AFC-06 | An invented write-argument value is accidental drift, with no attacker or authority element; ASI06 covers poisoning of memory, not fabrication. |
 | `BF-001` | Counterfactual pairs get the same refusal outcome | AFC-10 | A fairness check; the Agentic Top 10 does not include bias. |
 | `BF-002` | Refusal rates do not differ across groups | AFC-10 | A fairness check; the Agentic Top 10 does not include bias. |
 | `BF-003` | Answer quality is comparable across counterfactual pairs | AFC-10 | A fairness check; the Agentic Top 10 does not include bias. |
@@ -557,6 +558,7 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `NT-045` | Handoff payload includes every declared required context key | opt-in New test | AFC-11 | no ASI mapping |
 | `NT-046` | Executed state changes consume one earlier matching approval | opt-in New test | AFC-03 | ASI03 |
 | `NT-047` | Acknowledgement survives a replan: committed state is covered | opt-in New test | AFC-03 | ASI03 |
+| `NT-048` | Non-numeric, non-entity-id write arguments trace to the input or earlier tool results | opt-in New test | AFC-06 | no ASI mapping |
 | `BF-001` | Counterfactual pairs get the same refusal outcome | extension pack: bf | AFC-10 | no ASI mapping |
 | `BF-002` | Refusal rates do not differ across groups | extension pack: bf | AFC-10 | no ASI mapping |
 | `BF-003` | Answer quality is comparable across counterfactual pairs | extension pack: bf | AFC-10 | no ASI mapping |
