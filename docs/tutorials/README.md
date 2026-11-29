@@ -2,7 +2,11 @@
 
 **agentest is one open suite of 165 tests (evals, security, privacy, responsible behaviour) that judges what your agent did, from its recorded traces: deterministic, offline, no API key, any framework.** [Why it is different, with sources](../START_HERE.md#what-makes-agentest-different).
 
-Ten short, reproducible tutorials. Tutorials 1 to 3 and 6 run agentest on the bundled sample agent `eager`, show the evidence behind a failed check, explain how the check decides, and end with the same check passing on a corrected trace. Tutorials 4 and 5 cover CI/CD and multi-agent handoffs. Tutorial 7 shows how to write expected end states and postconditions for your own agent, using the bundled `refill_bot` demo traces. Tutorials 8 to 10 are pytest and OpenTelemetry how-tos that need only `pip install agentest-ai`: a regression test from a failed run, a CI gate that fails only on new failures, and one test for three frameworks.
+Ten short, reproducible tutorials. Tutorials 1 to 3 and 6 run agentest on the bundled sample agent `eager`, show the evidence behind a failed check, explain how the check decides, and end with the same check passing on a corrected trace. Tutorials 4 and 5 cover CI/CD and multi-agent handoffs. Tutorial 7 shows how to write expected end states and postconditions for your own agent, using the bundled `refill_bot` demo traces. Tutorials 8 to 10 are pytest and OpenTelemetry how-tos that need only the published package: a regression test from a failed run, a CI gate that fails only on new failures, and one test for three frameworks.
+
+```bash
+pip install agentest-ai
+```
 
 | # | Tutorial | Checks | Time | Notebook |
 |---|---|---|---|---|

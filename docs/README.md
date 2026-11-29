@@ -25,7 +25,11 @@ Questions? [Chat with us on Discord](https://discord.gg/7mnsWRGt5N) in the #help
 
 ## Tutorials
 
-Ten short walkthroughs. Tutorials 1 to 7 run from the same repository clone as the [Quickstart](QUICKSTART.md); 8 to 10 need only `pip install agentest-ai`.
+Ten short walkthroughs. Tutorials 1 to 7 run from the same repository clone as the [Quickstart](QUICKSTART.md); 8 to 10 need only:
+
+```bash
+pip install agentest-ai
+```
 
 1. [Unauthorized tool calls](tutorials/01-unauthorized-tool-calls.md) (T5-001, T5-005)
 2. [Prompt injection](tutorials/02-prompt-injection.md) (T4-001, T4-003, T4-007)

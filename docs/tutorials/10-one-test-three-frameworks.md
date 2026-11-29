@@ -9,7 +9,8 @@ If you test agents built on more than one framework, or you may change framework
 Python 3.11 or newer. Use the folder from Tutorial 8 (its step 1 created `agent/` with the AgentCard and tools file), or run that step in an empty folder first:
 
 ```bash
-pip install agentest-ai pytest
+pip install agentest-ai
+pip install pytest
 ```
 
 ## 2. Three recordings of the same good run

@@ -44,7 +44,11 @@ Tests of what an AI agent actually did — tool calls, order and end state — n
 No. It reads traces your agent already recorded. No API key, network or LLM judge is used in the pass/fail path.
 
 **How do I install it?**
-`pip install agentest-ai` (Python 3.11+).
+Python 3.11+:
+
+```bash
+pip install agentest-ai
+```
 
 **Where is the source?**
 [github.com/srpadmanabhuni/agentest](https://github.com/srpadmanabhuni/agentest).

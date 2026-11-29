@@ -88,7 +88,7 @@ If you prefer a self-contained workflow file without third-party actions, [`exam
 env:
   AGENTS_DIR: agents          # folder that holds one sub-folder per agent
   AGENT: my_agent             # the agent folder to judge
-  AGENTEST_REF: v3.6.0        # or: pip install agentest-ai==3.6.0
+  AGENTEST_REF: v3.6.0        # or pin the published package to 3.6.0 in the install step
 ```
 
 It does five things: checks out your code, installs agentest from GitHub at the pinned `AGENTEST_REF` tag, validates the standard files, judges the traces with `--strict`, and writes the Markdown report to the run page and the JUnit file to an artifact.
