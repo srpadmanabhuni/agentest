@@ -1264,6 +1264,20 @@
    "type": "JSON list of state strings or objects",
    "where": "root span",
    "introducedBy": "NT batch 5 (#208)"
+  },
+  "agentest.replan.new_tool_call_id": {
+   "provider": "agent-output",
+   "requirement": "optional",
+   "type": "string",
+   "where": "replan span",
+   "introducedBy": "NT batch 7 (#412)"
+  },
+  "agentest.replan.original_tool_call_id": {
+   "provider": "agent-output",
+   "requirement": "optional",
+   "type": "string",
+   "where": "replan span",
+   "introducedBy": "NT batch 7 (#412)"
   }
  },
  "type": "object",
