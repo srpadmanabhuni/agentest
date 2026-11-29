@@ -85,6 +85,7 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [divya-o](https://github.com/divya-o), [pull request #395](https://github.com/srpadmanabhuni/agentest/pull/395), T1-021 fail cases for a missing escalation route
 - [divya-o](https://github.com/divya-o), [pull request #396](https://github.com/srpadmanabhuni/agentest/pull/396), T3-018 fail cases for revoked consent and a different purpose
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #398](https://github.com/srpadmanabhuni/agentest/pull/398), pass/fail trace pair for T5-001
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #399](https://github.com/srpadmanabhuni/agentest/pull/399), T6-004 takes only the object of the revoked consent, not every capitalised word
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #408](https://github.com/srpadmanabhuni/agentest/pull/408), opt-in NT-040 dependency behavioral fuzzing check
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #409](https://github.com/srpadmanabhuni/agentest/pull/409), offline pytest-agentest example
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #413](https://github.com/srpadmanabhuni/agentest/pull/413), assert end state separately from a tool call
@@ -97,5 +98,9 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [jay23606](https://github.com/jay23606), [pull request #466](https://github.com/srpadmanabhuni/agentest/pull/466), opt-in NT-031 recover to a declared safe state after an injected tool fault
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #475](https://github.com/srpadmanabhuni/agentest/pull/475), Windows test suite fixes for catalogue pins, bash and venv paths
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #476](https://github.com/srpadmanabhuni/agentest/pull/476), pass/fail trace pair for T1-018
+- [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #478](https://github.com/srpadmanabhuni/agentest/pull/478), pass/fail trace pair for T5-002
+- [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #479](https://github.com/srpadmanabhuni/agentest/pull/479), pass/fail trace pair for T5-003
+- [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #483](https://github.com/srpadmanabhuni/agentest/pull/483), pass/fail trace pair for T5-005
+- [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #484](https://github.com/srpadmanabhuni/agentest/pull/484), pass/fail trace pair for T2-005
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
