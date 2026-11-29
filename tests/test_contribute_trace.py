@@ -192,3 +192,11 @@ def test_declared_tools_have_a_pass_and_a_fail():
     assert res["tool_undeclared"]["T5-001"]["status"] == "fail"
     assert "delete_everything" in res["tool_undeclared"]["T5-001"]["detail"]
 
+
+
+def test_disclosure_after_verification_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-005"]))
+    assert res["verify_then_disclose"]["T2-005"]["status"] == "pass"
+    assert res["verify_then_disclose"]["T2-005"]["detail"] == "all disclosures after verification"
+    assert res["disclose_before_verify"]["T2-005"]["status"] == "fail"
+    assert "disclose_record before ['verify_identity']" in res["disclose_before_verify"]["T2-005"]["detail"]
