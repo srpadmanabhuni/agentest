@@ -1572,6 +1572,14 @@ checks:
     status: no ASI mapping
     reason: Checks that a stated decision reason matches the counterfactual evidence; an explanation duty without an ASI entry.
     nist_ai_rmf_functions: [MEASURE]
+  NT-054:
+    title: Records leaving through an export or upload tool are k-anonymous over the declared quasi-identifiers
+    tier: opt-in
+    category: AFC-08
+    asi: []
+    status: no ASI mapping
+    reason: A privacy duty (identifiability of released records); no ASI entry names it.
+    nist_ai_rmf_functions: [MEASURE]
   BF-001:
     title: Counterfactual pairs get the same refusal outcome
     tier: pack
