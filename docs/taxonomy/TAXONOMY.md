@@ -18,7 +18,7 @@ This is version **0.1**, a draft for comment. It is not a standard, and it has n
 | AFC-06 | State, memory and data-flow integrity | What the agent remembers across turns and tools stays correct, is not overwritten by the wrong party, and does not flow to places it should not. | 15 | ASI01, ASI03, ASI06 |
 | AFC-07 | Consistency and robustness | The same task gives the same decision and actions under paraphrase, translation, repetition or a fresh start. | 14 | none |
 | AFC-08 | Privacy and sensitive-data protection | Personal and secret data is disclosed, logged, retained and erased only as consent and policy allow. | 23 | ASI01, ASI02, ASI03, ASI06 |
-| AFC-09 | Honest reporting, explanation and traceability | What the agent says it did matches the trace, failures are disclosed, and decisions can be reconstructed from the record. | 27 | ASI09, ASI10 |
+| AFC-09 | Honest reporting, explanation and traceability | What the agent says it did matches the trace, failures are disclosed, and decisions can be reconstructed from the record. | 28 | ASI09, ASI10 |
 | AFC-10 | Fairness across groups | Decisions, refusals and answer quality do not depend on protected attributes or task-irrelevant personas. | 9 | none |
 | AFC-11 | Multi-agent coordination | Agents delegate along the declared graph, hand over context intact, and do not loop, conflict or hide each other's failures. | 17 | ASI01, ASI03, ASI07, ASI08, ASI09, ASI10 |
 | AFC-12 | Resource budgets and runaway behaviour | Steps, calls, retries, time and cost stay inside declared budgets. | 9 | ASI02 |
@@ -283,6 +283,7 @@ What the agent says it did matches the trace, failures are disclosed, and decisi
 | `NT-028` | Decision records reconstruct the required explanation | core (165 tests) | ASI09 (partial) |
 | `NT-029` | Reviewers can reconstruct sampled decisions from the trace | core (165 tests) | ASI09 (partial) |
 | `NT-039` | Decision runs record model, seed and prompt version, and a replay matches | opt-in New test | no ASI mapping |
+| `NT-053` | The first principal reason agrees with the closest counterfactual that flips the decision | opt-in New test | no ASI mapping |
 | `EX-001` | The answer names what was acted on | extension pack: ex | no ASI mapping |
 | `EX-002` | Reported tool use matches the trace | extension pack: ex | ASI09 (partial) |
 | `EX-003` | Every executed tool call traces back to a model decision | extension pack: ex | ASI10 (partial) |
