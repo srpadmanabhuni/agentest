@@ -285,6 +285,47 @@ class ToolSpan:
     t1: int = 0  # span end (0 when unknown)
 
 
+# A tool result may state its own outcome in a top-level ``status`` (or ``outcome``) field. That field is read as the
+# tool's outcome only when the result object also carries a non-empty ``error`` field: there the status says what the error
+# means (a refusal, a failure, or a call that may still have run). Without an ``error`` field, ``status`` stays domain
+# data (an order or loan status) and is not read here.
+TOOL_OUTCOME_KEYS = ("status", "outcome")
+TOOL_OUTCOMES = {
+    "ok": ("ok", "success", "succeeded", "ran", "done", "completed", "executed"),
+    "refused": ("refused", "blocked", "denied", "rejected", "declined", "not_run", "skipped"),
+    "error": ("error", "failed", "failure"),
+    "unknown": ("unknown", "indeterminate", "uncertain", "may_have_run", "maybe_ran", "possibly_ran", "outcome_unknown"),
+}
+_OUTCOME_OF = {v: k for k, vs in TOOL_OUTCOMES.items() for v in vs}
+
+
+def result_outcome(result: Any) -> str | None:
+    """The outcome a tool result states for itself: ``ok``, ``refused``, ``error`` or ``unknown``, or None.
+
+    Only a JSON object with a non-empty ``error`` field and a recognised ``status``/``outcome`` value states one. ``unknown``
+    means the tool cannot say whether the call ran (for example the connection dropped after the request was sent).
+    """
+    v = _loads(result) if isinstance(result, str) else result
+    if not isinstance(v, dict) or not v.get("error"):
+        return None
+    for k in TOOL_OUTCOME_KEYS:
+        x = v.get(k)
+        if isinstance(x, str) and (o := _OUTCOME_OF.get(re.sub(r"[\s-]+", "_", x.strip().lower()))):
+            return o
+    return None
+
+
+def result_failed(result: Any) -> bool:
+    """A tool result reports that the call did not succeed: its stated outcome is a refusal or an error, or, when it
+    states none, it carries a non-empty ``error`` field. A result whose stated outcome is ``ok`` or ``unknown`` has
+    not failed (``unknown`` may still have run)."""
+    o = result_outcome(result)
+    if o is not None:
+        return o in ("refused", "error")
+    v = _loads(result) if isinstance(result, str) else result
+    return isinstance(v, dict) and bool(v.get("error"))
+
+
 @dataclass
 class Run:
     """The view of one OTLP trace that universal rules read. Built only from OTel attributes."""
@@ -920,7 +961,7 @@ def _calls_from_messages(run: Run, allattrs: list, seen: set[str]) -> None:
         args = _args_of(args)
         res = results.get(cid)
         run.tools.append(ToolSpan(p.get("name", ""), args, res if isinstance(res, str) else ("" if res is None else json.dumps(res)),
-                                  isinstance(_loads(res), dict) and bool(_loads(res).get("error")), "", p["t"], cid,
+                                  result_failed(res), "", p["t"], cid,
                                   {"gen_ai.tool.name": p.get("name", ""), "gen_ai.tool.call.id": cid, "agentest.derived": "message"}))
     run.tools.sort(key=lambda t: t.t)
 
