@@ -4,7 +4,11 @@ The [README](../README.md) is now one 60-second path: install, `agentest demo`, 
 
 ## Tutorials
 
-Ten short walkthroughs in this repository (about 5–10 minutes each). Tutorials 1 to 7 run from the same clone as the quickstart; 8 to 10 need only `pip install agentest-ai`.
+Ten short walkthroughs in this repository (about 5–10 minutes each). Tutorials 1 to 7 run from the same clone as the quickstart; 8 to 10 need only:
+
+```bash
+pip install agentest-ai
+```
 
 | # | Tutorial | Checks |
 |---|---|---|

@@ -9,7 +9,8 @@ An agent skipped a step in production and you fixed it. How do you make sure it 
 Python 3.11 or newer. Work in an empty folder:
 
 ```bash
-pip install agentest-ai pytest
+pip install agentest-ai
+pip install pytest
 ```
 
 Create the agent's two declaration files. The AgentCard says that `issue_refund` needs `lookup_order` first; the tools file says which tool changes state. Save this as `make_files.py` and run `python make_files.py`:
