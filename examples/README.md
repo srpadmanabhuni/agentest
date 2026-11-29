@@ -32,6 +32,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -q -e .
 | [`semantic_kernel_import/`](semantic_kernel_import/) | Import Semantic Kernel Python chat history | see its [README](semantic_kernel_import/README.md) |
 | [`pydanticai_import/`](pydanticai_import/) | Import a recorded Pydantic AI message history; same verdicts as the LangGraph example | see its [README](pydanticai_import/README.md) |
 | [`agno_import/`](agno_import/) | Import recorded Agno `RunOutput` messages with a local adapter; same verdicts as the LangGraph example | see its [README](agno_import/README.md) |
+| [`dspy_import/`](dspy_import/) | Import recorded DSPy ReAct trajectories (DSPy 3.4.1) with a local adapter; same verdicts as the LangGraph example | see its [README](dspy_import/README.md) |
 | [`open_agent_api_import/`](open_agent_api_import/) | Import offline approval outcomes and catch a missing grant | see its [README](open_agent_api_import/README.md) |
 | [`adk_import/`](adk_import/) | Import recorded Google ADK events with a local adapter; representative fixtures | see its [README](adk_import/README.md) |
 | [`ai_sdk_import/`](ai_sdk_import/) | Import saved Vercel AI SDK `UIMessage[]` streams (`ai@7` tool parts) | see its [README](ai_sdk_import/README.md) |
