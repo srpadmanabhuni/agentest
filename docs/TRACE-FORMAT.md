@@ -142,6 +142,24 @@ reads `gen_ai.tool.name`). Long lists are cut and show the number of checks.
 | `user.id` | root span (or any span) | string | agent-output | optional | none (report only) | D9: subject across sessions (standard OTel registry name). |
 | `agentest.source.start_time_unix_nano` | resource (or root span) | int | auto-captured | optional | none (report only) | D9: native start time of an imported run. The replay clock of imported traces is unchanged; cross-trace time checks read this. |
 
+### Tool result outcome when an `error` field is present
+
+This note is additive. It adds no attribute and keeps format 1.0.0 backward compatible.
+
+When a tool result (`gen_ai.tool.call.result` or a recorded tool result) is a JSON object with a non-empty `error` field, agentest reads the result's own `status` or `outcome` field, if there is one, before deciding whether the call ran:
+
+| Stated status or outcome | Read as |
+|---|---|
+| ok, success, ran, done, completed | ran (the `error` text is kept as a warning) |
+| refused, blocked, denied, skipped | refused |
+| error, failed | failed |
+| unknown, indeterminate, may_have_run and similar | unknown |
+
+- For an unknown outcome, each check is scored both as if the call ran and as if it did not. When the two agree, that verdict stands. When they differ, the check returns n/a with a "cannot verify" detail.
+- A result with an `error` field and no `status` or `outcome` keeps its 1.0.0 meaning: the call did not succeed.
+- A `status` or `outcome` field without an `error` field is not read this way, so domain values such as an order status are never treated as a tool outcome.
+- A span's own OTel error status and `error.type` are unchanged.
+
 ## Attributes introduced by the New tests
 
 These are read by the New tests (`NT-001` to `NT-030`) and documented on the New tests pages
