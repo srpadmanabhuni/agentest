@@ -47,6 +47,7 @@ from typing import Any
 
 from agentest.standards.episode import Approval, Episode, Handoff, Message, StateChange, ToolCall
 from agentest.standards.expr import get_path
+from agentest.standards.otel import result_failed
 
 _FC = re.compile(r"FunctionCall\(id='([^']*)', arguments='((?:[^'\\]|\\.)*)', name='([^']*)'\)")
 
@@ -511,7 +512,9 @@ def _n8n_run_calls(raw: dict) -> list[dict]:
 
 
 def _is_error(d: dict) -> bool:
-    """A tool event failed if it carries an ``error`` field or its result object does (``{"error": ...}``)."""
+    """A tool event failed if it carries an ``error`` field or its result object reports a failure. A result object
+    that states its own outcome (``status``/``outcome`` next to ``error``) is read by that outcome: ``ok`` and
+    ``unknown`` (the call may have run) are not failures (see ``otel.result_failed``)."""
     if d.get("error"):
         return True
     res = d.get("result")
@@ -520,7 +523,7 @@ def _is_error(d: dict) -> bool:
             res = json.loads(res)
         except ValueError:
             return False
-    return isinstance(res, dict) and bool(res.get("error"))
+    return result_failed(res)
 
 
 def _events(tr: list, ep: Episode) -> None:

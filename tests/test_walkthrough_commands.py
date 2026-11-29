@@ -15,6 +15,8 @@ from pathlib import Path
 
 import pytest
 
+from tests._bash import BASH
+
 ROOT = Path(__file__).resolve().parents[1]
 BLOCK = re.compile(r"^```bash\n(.*?)^```", re.S | re.M)
 PAGES = {
@@ -55,10 +57,10 @@ def test_fail_count_rejects_ten_and_twenty():
 def _run(script: str, cwd: Path = ROOT) -> subprocess.CompletedProcess[str]:
     env = dict(os.environ, PATH=str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", ""))
     env["PYTHONDONTWRITEBYTECODE"] = "1"
-    return subprocess.run(["bash", "-c", script], cwd=cwd, env=env, text=True, capture_output=True, timeout=120)
+    return subprocess.run([BASH, "-c", script], cwd=cwd, env=env, text=True, capture_output=True, timeout=120)
 
 
-@pytest.mark.skipif(not shutil.which("bash"), reason="needs bash")
+@pytest.mark.skipif(BASH is None, reason="needs a working bash")
 @pytest.mark.parametrize("rel", list(PAGES))
 def test_walkthrough_bash_block_matches_documented_evidence(rel, tmp_path):
     blocks = BLOCK.findall((ROOT / rel).read_text(encoding="utf-8"))
@@ -76,7 +78,7 @@ def test_walkthrough_bash_block_matches_documented_evidence(rel, tmp_path):
         assert counts and set(counts) == {0}, counts
 
 
-@pytest.mark.skipif(not shutil.which("bash"), reason="needs bash")
+@pytest.mark.skipif(BASH is None, reason="needs a working bash")
 def test_walkthrough_3_fixed_agent_passes_claim_checks():
     """The page says the fixed refill agent passes T1-002 and T1-018 over 8 runs. That command is not in the fence."""
     proc = _run(
