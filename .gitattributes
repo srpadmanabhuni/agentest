@@ -1,0 +1,3 @@
+# Pinned by sha256 in catalog/VERSION: check out byte for byte, whatever core.autocrlf says.
+catalog/*.csv -text
+catalog/*.jsonl -text

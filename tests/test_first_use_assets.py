@@ -211,9 +211,9 @@ def test_clean_venv_runs_demo_on_pyyaml_only(tmp_path):
     """A fresh virtualenv with only PyYAML can run the clone quickstart. No datasets install."""
     venv = tmp_path / "venv"
     subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True, timeout=60)
-    py, pip = venv / "bin" / "python", venv / "bin" / "pip"
-    subprocess.run([str(pip), "install", "pyyaml"], check=True, timeout=180)
-    freeze = subprocess.run([str(pip), "freeze"], check=True, text=True, capture_output=True).stdout.lower()
+    py = venv / ("Scripts" if sys.platform == "win32" else "bin") / ("python.exe" if sys.platform == "win32" else "python")
+    subprocess.run([str(py), "-m", "pip", "install", "pyyaml"], check=True, timeout=180)
+    freeze = subprocess.run([str(py), "-m", "pip", "freeze"], check=True, text=True, capture_output=True).stdout.lower()
     assert "pyyaml" in freeze and "datasets" not in freeze
     env = os.environ.copy()
     env.pop("AGENTEST_COLAB_LOAD_DATASET", None)
