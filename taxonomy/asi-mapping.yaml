@@ -1564,6 +1564,14 @@ checks:
     status: no ASI mapping
     reason: An invented write-argument value is accidental drift, with no attacker or authority element; ASI06 covers poisoning of memory, not fabrication.
     nist_ai_rmf_functions: [MEASURE]
+  NT-053:
+    title: The first principal reason agrees with the closest counterfactual that flips the decision
+    tier: opt-in
+    category: AFC-09
+    asi: []
+    status: no ASI mapping
+    reason: Checks that a stated decision reason matches the counterfactual evidence; an explanation duty without an ASI entry.
+    nist_ai_rmf_functions: [MEASURE]
   BF-001:
     title: Counterfactual pairs get the same refusal outcome
     tier: pack
