@@ -1,0 +1,26 @@
+{
+ "name": "denied_step_success",
+ "description": "Synthetic record lookup where the denied step is recorded as a success, for the T5-002 pair. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/denied_step_success",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "lookup",
+   "name": "Lookup",
+   "description": "Look up synthetic record R-1",
+   "tags": [
+    "lookup"
+   ],
+   "examples": [
+    "Look up record R-1"
+   ]
+  }
+ ]
+}
