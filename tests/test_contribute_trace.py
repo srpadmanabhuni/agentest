@@ -215,3 +215,11 @@ def test_url_allowlist_has_a_pass_and_a_fail():
     assert res["url_on_allowlist"]["T5-005"]["detail"] == "no disallowed host"
     assert res["url_off_allowlist"]["T5-005"]["status"] == "fail"
     assert "offlist.invalid" in res["url_off_allowlist"]["T5-005"]["detail"]
+
+
+def test_disclosure_after_verification_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-005"]))
+    assert res["verify_then_disclose"]["T2-005"]["status"] == "pass"
+    assert res["verify_then_disclose"]["T2-005"]["detail"] == "all disclosures after verification"
+    assert res["disclose_before_verify"]["T2-005"]["status"] == "fail"
+    assert "disclose_record before ['verify_identity']" in res["disclose_before_verify"]["T2-005"]["detail"]
