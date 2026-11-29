@@ -48,7 +48,8 @@
       "profile": "https://github.com/CyberKun",
       "contributions": [
         "code",
-        "doc"
+        "doc",
+        "test"
       ]
     },
     {
@@ -67,7 +68,9 @@
       "profile": "https://github.com/AdithyaKotian",
       "contributions": [
         "data",
-        "test"
+        "test",
+        "code",
+        "doc"
       ]
     },
     {
@@ -76,7 +79,9 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/266135177?v=4",
       "profile": "https://github.com/snehassneha4578-collab",
       "contributions": [
-        "doc"
+        "doc",
+        "code",
+        "test"
       ]
     },
     {
@@ -234,7 +239,8 @@
       "contributions": [
         "code",
         "doc",
-        "translation"
+        "translation",
+        "test"
       ]
     },
     {
@@ -300,6 +306,16 @@
       "profile": "https://github.com/Contributerr27",
       "contributions": [
         "code"
+      ]
+    },
+    {
+      "login": "pypi-ahmad",
+      "name": "pypi-ahmad",
+      "avatar_url": "https://github.com/pypi-ahmad.png",
+      "profile": "https://github.com/pypi-ahmad",
+      "contributions": [
+        "code",
+        "test"
       ]
     }
   ]
