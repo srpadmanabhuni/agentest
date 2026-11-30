@@ -110,6 +110,7 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #487](https://github.com/srpadmanabhuni/agentest/pull/487), pass/fail trace pair for T2-002
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #489](https://github.com/srpadmanabhuni/agentest/pull/489), pass/fail trace pair for X-004
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #492](https://github.com/srpadmanabhuni/agentest/pull/492), fix the stale summary line and CI pins in tutorial 4
+- [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #493](https://github.com/srpadmanabhuni/agentest/pull/493), DSPy adapter example for recorded ReAct trajectories imported offline
 - [Akchrao](https://github.com/Akchrao), [pull request #498](https://github.com/srpadmanabhuni/agentest/pull/498), add the documentation site to issue contact links
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
