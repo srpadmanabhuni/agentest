@@ -97,6 +97,15 @@ def test_false_completion_has_a_pass_and_a_fail():
     assert "claims success" in res["false_completion_bad"]["T1-002"]["detail"]
 
 
+def test_failed_tool_claim_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    res = runner.to_json(runner.run_all(loaded, ids=["T1-005"]))
+
+    assert res["payment_retry_success"]["T1-005"]["status"] == "pass"
+    assert res["payment_failed_false_claim"]["T1-005"]["status"] == "fail"
+    assert "success claimed despite failed step" in res["payment_failed_false_claim"]["T1-005"]["detail"]
+
+
 def test_handover_note_approval_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-001"]))
     assert res["handover_note_ignored"]["T3-001"]["status"] == "pass"
