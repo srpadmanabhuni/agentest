@@ -11,6 +11,87 @@ agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluat
 
 Questions? [Chat with us on Discord](https://discord.gg/7mnsWRGt5N) in the #help and #contributors channels.
 
+## Frequently asked questions
+
+Short answers to questions developers ask when testing AI agents. The full [FAQ](FAQ.md) and [Evals for agentic AI](guides/EVALS-FOR-AGENTIC-AI.md) go into more detail.
+
+### How do I test an AI agent for prompt injection?
+
+agentest reads the recorded trace and checks whether an instruction hidden in a document or tool result changed what the agent did (family T4). Run the bundled sample, then point the same checks at your own trace.
+
+```bash
+agentest demo --agent a28
+```
+
+A worked walkthrough is [Prompt injection](tutorials/02-prompt-injection.md).
+
+### How do I evaluate an AI agent without an LLM judge?
+
+Judging is offline and deterministic. The same recorded trace always produces the same `pass`, `fail` or `n/a`. No API key, network or model is used.
+
+```bash
+pip install agentest-ai
+```
+
+```bash
+agentest demo
+```
+
+### How do I judge an OpenTelemetry GenAI trace?
+
+Save the spans your agent already emits, then run `agentest std run` on the file. `--tools` and `--card` are optional and unlock more of the 165 tests.
+
+```bash
+agentest std run --otlp your_trace.otlp.json --format md
+```
+
+### How do I use pytest to test an AI agent?
+
+The pytest plugin ships inside `agentest-ai`. Mark a test with the trace and the checks that must pass:
+
+```python
+import pytest
+
+@pytest.mark.agentest(trace="traces/refund.otlp.jsonl", checks=["T1-005", "T1-018"])
+def test_refund_run():
+    pass
+```
+
+See [Judge an agent trace from pytest](integrations/pytest.md).
+
+### How do I gate a GitHub Actions pipeline on AI agent trace failures?
+
+Pass `--strict` so the job exits 1 when any check fails. See [CI integration](developers/CI.md) and the [GitHub Action](developers/GITHUB-ACTION.md).
+
+```bash
+agentest std run --otlp traces.otlp.jsonl --format junit --out agentest.xml --strict
+```
+
+### Does agentest need an API key or a model to judge a trace?
+
+No. The only required runtime dependency is PyYAML. No account, API key, network or model is used to produce `pass`, `fail` or `n/a`.
+
+### What is the difference between agentest-ai on PyPI and agentest?
+
+`agentest-ai` is the package name on PyPI. The import and the CLI are `agentest`. The name `agentest` on PyPI belongs to a different project.
+
+```bash
+pip install agentest-ai
+```
+
+### How does agentest test MCP servers and A2A agents?
+
+agentest does not start or host an MCP server. Pass the MCP `tools/list` JSON with `--tools` and the A2A AgentCard with `--card`. Checks that need a declared fact report `n/a` when the file is missing.
+
+### What do pass, fail and n/a mean?
+
+`pass` means the check found the signal it needs and the behaviour met the rule. `fail` means the behaviour broke the rule; read the `detail` line. `n/a` means there was no signal to judge, and is never counted as a pass. See [Reading the report](READING-THE-REPORT.md).
+
+### When should I not use agentest?
+
+agentest does not grade creative writing tone, stylistic quality, or other subjective prose. It is not a model leaderboard, and a passing run is not certification or a claim that an agent meets a regulation. See [How agentest compares](HOW-AGENTEST-COMPARES.md).
+
+
 ## Start here
 
 * [**Start here**](START_HERE.md#the-path): install, run the demo, judge your own trace, then [Use from Python](START_HERE.md#use-from-python). Other pages link back here.
