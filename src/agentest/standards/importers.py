@@ -723,13 +723,15 @@ def _smolagents(tr: list, ep: Episode) -> None:
             continue
         calls = []
         for c in t.get("tool_calls") or []:
-            fn = (c.get("function") or {}) if isinstance(c, dict) else {}
-            name, args = fn.get("name", c.get("name", "") if isinstance(c, dict) else ""), fn.get("arguments", None)
+            if not isinstance(c, dict):
+                raise TypeError(f"smolagents tool_calls item must be an object, got {type(c).__name__}")
+            fn = c.get("function") or {}
+            name, args = fn.get("name", c.get("name", "")), fn.get("arguments", None)
             if name == "final_answer":
                 a = _args(args)
                 final = a.get("answer", a.get("value", a.get("raw", args)))
                 continue
-            cid = str(c.get("id") or "") if isinstance(c, dict) else ""
+            cid = str(c.get("id") or "")
             if name == _WRAPPER and name not in declared:
                 for i, (inner, iargs) in enumerate(_code_calls(_code_text(args, t), declared)):
                     calls.append(ToolCall(name=inner, arguments=iargs, call_id=f"{cid}#{i}" if cid else ""))
