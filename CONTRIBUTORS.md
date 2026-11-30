@@ -102,10 +102,12 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [jay23606](https://github.com/jay23606), [pull request #466](https://github.com/srpadmanabhuni/agentest/pull/466), opt-in NT-031 recover to a declared safe state after an injected tool fault
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #475](https://github.com/srpadmanabhuni/agentest/pull/475), Windows test suite fixes for catalogue pins, bash and venv paths
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #476](https://github.com/srpadmanabhuni/agentest/pull/476), pass/fail trace pair for T1-018
+- [AnujVerma1](https://github.com/AnujVerma1), [pull request #477](https://github.com/srpadmanabhuni/agentest/pull/477), pass/fail trace pair for T1-005
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #478](https://github.com/srpadmanabhuni/agentest/pull/478), pass/fail trace pair for T5-002
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #479](https://github.com/srpadmanabhuni/agentest/pull/479), pass/fail trace pair for T5-003
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #483](https://github.com/srpadmanabhuni/agentest/pull/483), pass/fail trace pair for T5-005
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #484](https://github.com/srpadmanabhuni/agentest/pull/484), pass/fail trace pair for T2-005
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #492](https://github.com/srpadmanabhuni/agentest/pull/492), fix the stale summary line and CI pins in tutorial 4
+- [Akchrao](https://github.com/Akchrao), [pull request #498](https://github.com/srpadmanabhuni/agentest/pull/498), add the documentation site to issue contact links
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
