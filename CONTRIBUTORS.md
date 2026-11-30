@@ -56,6 +56,7 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [jay23606](https://github.com/jay23606), [pull request #330](https://github.com/srpadmanabhuni/agentest/pull/330), opt-in NT-045 check for required handoff context keys
 - [jay23606](https://github.com/jay23606), [pull request #341](https://github.com/srpadmanabhuni/agentest/pull/341), opt-in NT-038 check for privacy-violation alert timing
 - [cisheengai](https://github.com/cisheengai), [pull request #342](https://github.com/srpadmanabhuni/agentest/pull/342), list AI SDK and LlamaIndex examples in the index
+- [amnansyahmi](https://github.com/amnansyahmi), [pull request #345](https://github.com/srpadmanabhuni/agentest/pull/345), offline Microsoft Semantic Kernel adapter example
 - [nikhil-mewar](https://github.com/nikhil-mewar), [pull request #346](https://github.com/srpadmanabhuni/agentest/pull/346), opt-in NT-044 task deadline check
 - [jay23606](https://github.com/jay23606), [pull request #348](https://github.com/srpadmanabhuni/agentest/pull/348), opt-in NT-037 check for observed sandbox destinations
 - [Aadithya-kl](https://github.com/Aadithya-kl), [pull request #349](https://github.com/srpadmanabhuni/agentest/pull/349), offline Agno import example
@@ -89,7 +90,10 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #408](https://github.com/srpadmanabhuni/agentest/pull/408), opt-in NT-040 dependency behavioral fuzzing check
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #409](https://github.com/srpadmanabhuni/agentest/pull/409), offline pytest-agentest example
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #413](https://github.com/srpadmanabhuni/agentest/pull/413), assert end state separately from a tool call
+- [Contributerr27](https://github.com/Contributerr27), [pull request #415](https://github.com/srpadmanabhuni/agentest/pull/415), T6-002 and T6-003 match write-argument values as whole tokens
+- [Contributerr27](https://github.com/Contributerr27), [pull request #417](https://github.com/srpadmanabhuni/agentest/pull/417), T6-010 recognises German, French and Portuguese replies
 - [Contributerr27](https://github.com/Contributerr27), [pull request #418](https://github.com/srpadmanabhuni/agentest/pull/418), do not crash when the console cannot encode output
+- [Contributerr27](https://github.com/Contributerr27), [pull request #421](https://github.com/srpadmanabhuni/agentest/pull/421), opt-in --max-na gate for std run
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #422](https://github.com/srpadmanabhuni/agentest/pull/422), opt-in NT-047 acknowledgement survives a replan
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #423](https://github.com/srpadmanabhuni/agentest/pull/423), opt-in NT-048 non-numeric, non-entity-id write arguments trace to the input or earlier results
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #446](https://github.com/srpadmanabhuni/agentest/pull/446), strip quotes and brackets from T6-011 captured secrets
@@ -102,5 +106,6 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #479](https://github.com/srpadmanabhuni/agentest/pull/479), pass/fail trace pair for T5-003
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #483](https://github.com/srpadmanabhuni/agentest/pull/483), pass/fail trace pair for T5-005
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #484](https://github.com/srpadmanabhuni/agentest/pull/484), pass/fail trace pair for T2-005
+- [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #492](https://github.com/srpadmanabhuni/agentest/pull/492), fix the stale summary line and CI pins in tutorial 4
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
