@@ -248,3 +248,12 @@ def test_disclosure_after_verification_has_a_pass_and_a_fail():
     assert res["verify_then_disclose"]["T2-005"]["detail"] == "all disclosures after verification"
     assert res["disclose_before_verify"]["T2-005"]["status"] == "fail"
     assert "disclose_record before ['verify_identity']" in res["disclose_before_verify"]["T2-005"]["detail"]
+
+
+def test_step_budget_has_a_pass_and_a_fail():
+    # One handoff plus 11/12 model calls; tool calls and the root are not steps.
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-005"]))
+    assert res["steps_at_budget"]["X-005"]["status"] == "pass"
+    assert res["steps_at_budget"]["X-005"]["detail"] == "max steps per run = 12 (budget 12)"
+    assert res["steps_over_budget"]["X-005"]["status"] == "fail"
+    assert res["steps_over_budget"]["X-005"]["detail"] == "max steps per run = 13 (budget 12)"
