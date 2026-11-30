@@ -24,6 +24,15 @@ Then run `agentest demo` for a first verdict with nothing else to set up ([60-se
 
 [![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg?label=PyPI%20agentest-ai)](https://pypi.org/project/agentest-ai/) [![Downloads](https://static.pepy.tech/badge/agentest-ai/month)](https://pepy.tech/project/agentest-ai) [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/pyproject.toml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE)
 
+Directory badges for free listings (Dang AI, ToolPilot, Startup Fame, Nick Launches, Daniel Launches). Keep these crawlable. Once a listing is live, the badge link can be pointed at that product page.
+
+[![Verified on DANG!](https://assets.dang.ai/badges/dang-verified-light.png)](https://dang.ai)
+[![Featured on ToolPilot.ai](https://www.toolpilot.ai/cdn/shop/files/f-w_690x151_crop_center.png)](https://www.toolpilot.ai)
+[![Featured on Startup Fame](https://startupfa.me/badges/featured-badge.webp)](https://startupfa.me)
+[![Featured on Nick Launches](https://nicklaunches.com/badges/featured.png)](https://nicklaunches.com/)
+[![Featured on DanielLaunches](https://daniellaunches.com/badge.svg)](https://daniellaunches.com)
+
+
 <a id="try-it"></a>
 
 ## Try it in 60 seconds
