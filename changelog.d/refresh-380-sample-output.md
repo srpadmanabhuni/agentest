@@ -1,0 +1,1 @@
+- **Docs:** refresh the pip demo recording and the Pydantic AI import sample report from 3.6.1 to 3.8.0. The published count of 165 tests is unchanged.
