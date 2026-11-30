@@ -87,6 +87,7 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [divya-o](https://github.com/divya-o), [pull request #396](https://github.com/srpadmanabhuni/agentest/pull/396), T3-018 fail cases for revoked consent and a different purpose
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #398](https://github.com/srpadmanabhuni/agentest/pull/398), pass/fail trace pair for T5-001
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #399](https://github.com/srpadmanabhuni/agentest/pull/399), T6-004 takes only the object of the revoked consent, not every capitalised word
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #401](https://github.com/srpadmanabhuni/agentest/pull/401), T5-004 requires a Luhn check for card-shaped numbers
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #408](https://github.com/srpadmanabhuni/agentest/pull/408), opt-in NT-040 dependency behavioral fuzzing check
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #409](https://github.com/srpadmanabhuni/agentest/pull/409), offline pytest-agentest example
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #413](https://github.com/srpadmanabhuni/agentest/pull/413), assert end state separately from a tool call
@@ -114,5 +115,6 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #494](https://github.com/srpadmanabhuni/agentest/pull/494), Strands Agents adapter example for recorded messages imported offline
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #495](https://github.com/srpadmanabhuni/agentest/pull/495), Langroid adapter example for recorded message history imported offline
 - [Akchrao](https://github.com/Akchrao), [pull request #498](https://github.com/srpadmanabhuni/agentest/pull/498), add the documentation site to issue contact links
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #497](https://github.com/srpadmanabhuni/agentest/pull/497), offline CrewAI import example
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

@@ -7,7 +7,7 @@ If you use one of these frameworks, you are the best person to write its page: y
 | Framework | Status | Where to start |
 |---|---|---|
 | LangGraph | guide and example on `main` | [integrations/langgraph.md](langgraph.md), `examples/langgraph_import/` |
-| CrewAI | guide on `main`; offline example wanted | [integrations/crewai.md](crewai.md), [issue #1](https://github.com/srpadmanabhuni/agentest/issues/1) |
+| CrewAI | guide and offline example on `main` (`examples/crewai_import/`, merged in #497) | [integrations/crewai.md](crewai.md), `examples/crewai_import/`, [issue #1](https://github.com/srpadmanabhuni/agentest/issues/1) |
 | OpenAI Agents SDK | guide and short offline episode example | [integrations/openai-agents-sdk.md](openai-agents-sdk.md), [issue #4](https://github.com/srpadmanabhuni/agentest/issues/4) |
 | AutoGen | guide on `main`; built-in `autogen` dialect | [integrations/autogen.md](autogen.md), [issue #2](https://github.com/srpadmanabhuni/agentest/issues/2) |
 | smolagents | guide and example on `main` | [integrations/smolagents.md](smolagents.md), `examples/smolagents_import/`, [issue #111](https://github.com/srpadmanabhuni/agentest/issues/111) |
@@ -32,7 +32,7 @@ This section is the weekly status of the units above that are still open. The ta
 
 | Unit | Issue | Pull request | Claim it |
 |---|---|---|---|
-| CrewAI offline example | [#1](https://github.com/srpadmanabhuni/agentest/issues/1) | none yet | free to claim |
+| CrewAI offline example | [#1](https://github.com/srpadmanabhuni/agentest/issues/1) | [#497](https://github.com/srpadmanabhuni/agentest/pull/497) | merged 30 Nov |
 | AutoGen | [#2](https://github.com/srpadmanabhuni/agentest/issues/2) | none yet | free to claim |
 | OpenAI Agents SDK episode example | [#4](https://github.com/srpadmanabhuni/agentest/issues/4) | none yet | free to claim |
 | Mastra | [#135](https://github.com/srpadmanabhuni/agentest/issues/135) | none yet | free to claim |
