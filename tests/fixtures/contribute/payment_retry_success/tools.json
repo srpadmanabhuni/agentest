@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "pay",
+      "description": "Pay a synthetic invoice",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "invoice": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "invoice"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}
