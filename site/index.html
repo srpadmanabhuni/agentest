@@ -278,6 +278,11 @@
     }
     .built-by img { height: 40px; width: auto; display: block; }
     footer .built-by { margin: 0 0 0.9rem; }
+    .featured-on {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem;
+      margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--muted);
+    }
+    .featured-on img { display: block; }
     footer { margin: 3rem auto 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
     footer strong { color: var(--ink); }
     @media (max-width: 600px) {
@@ -507,10 +512,12 @@ def test_refund_run():
     <p><strong>Dr Srinivas Padmanabhuni</strong>, CTO and co-founder of testAIng.com / AiEnsured — author and maintainer.</p>
     <p>Contact: srinivas AT testAIng.com · <a href="https://testaing.com">testAIng.com</a> · <a href="https://aiensured.com">AiEnsured</a> · <a href="https://discord.gg/7mnsWRGt5N">Discord</a></p>
     <p>agentest is Apache-2.0. The checklist data is CC BY 4.0. DOI <a href="https://doi.org/10.5281/zenodo.23597877">10.5281/zenodo.23597877</a>.</p>
-    <p>
+    <p class="featured-on">
+      <span>Featured on</span>
 <a href="https://www.codehype.ai/product/aiensured-agentest?utm_source=codehype_badge" target="_blank" rel="noopener noreferrer">
   <img src="https://www.codehype.ai/badges/aiensured-agentest.svg?variant=find-us&v=20" alt="Featured on CodeHype" width="180" height="65" loading="lazy" decoding="async" style="display:inline-block;border:0;width:100%;max-width:180px;height:auto;max-height:65px;" />
 </a>
+<a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width=120 alt="Fazier badge" /></a>
     </p>
   </footer>
 </body>
