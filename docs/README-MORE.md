@@ -157,6 +157,15 @@ Want to build one? See [Contribute](#contribute), including [Help own a check fa
 
 ## Seen in
 
+Directory badges used for free listings. Keep them crawlable; after a listing is live the badge can link to that product page.
+
+[![Verified on DANG!](https://assets.dang.ai/badges/dang-verified-light.png)](https://dang.ai)
+[![Featured on ToolPilot.ai](https://www.toolpilot.ai/cdn/shop/files/f-w_690x151_crop_center.png)](https://www.toolpilot.ai)
+[![Featured on Startup Fame](https://startupfa.me/badges/featured-badge.webp)](https://startupfa.me)
+[![Featured on Nick Launches](https://nicklaunches.com/badges/featured.png)](https://nicklaunches.com/)
+[![Featured on DanielLaunches](https://daniellaunches.com/badge.svg)](https://daniellaunches.com)
+
+
 agentest is listed in [awesome-testing](https://github.com/TheJambo/awesome-testing), [awesome-ai-eval](https://github.com/Vvkmnn/awesome-ai-eval) and [Awesome-AI-Agents](https://github.com/Jenqyang/Awesome-AI-Agents).
 
 The open [test checklist](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) on Hugging Face is also listed in [awesome-llm-security](https://github.com/beyefendi/awesome-llm-security) and [awesome-ai-governance](https://github.com/agentrust-io/awesome-ai-governance).
