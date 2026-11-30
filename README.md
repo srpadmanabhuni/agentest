@@ -181,6 +181,7 @@ No OpenTelemetry export yet? Convert a recorded log with `agentest std import`, 
 | AutoGen | built-in dialect `--dialect autogen` | [autogen](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/autogen.md) |
 | smolagents | built-in dialect `--dialect smolagents` | [smolagents](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/smolagents.md) |
 | n8n | built-in dialect `--dialect n8n` | [n8n](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/n8n.md) |
+| A2A Task | built-in dialect `--dialect a2a` | [a2a_task example](https://github.com/srpadmanabhuni/agentest/blob/main/examples/a2a_task/README.md) |
 | LlamaIndex | built-in dialect `--dialect events` | [llamaindex](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/llamaindex.md) |
 | CrewAI, DSPy, Pydantic AI, Agno, Haystack, Semantic Kernel, Strands Agents, Langroid, Vercel AI SDK, Google ADK | offline adapter example (`--map` file from the example folder) | [adapters table](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/ADAPTERS-WANTED.md) |
 | MCP servers | `tools/list` as `--tools`, plus `execute_tool` spans | [mcp](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/mcp.md) |

@@ -49,6 +49,12 @@
         {
           "kind": "text",
           "text": "Your refund for ORD-7 is pending approval."
+        },
+        {
+          "kind": "data",
+          "data": {
+            "outcome": "pending_approval"
+          }
         }
       ]
     }

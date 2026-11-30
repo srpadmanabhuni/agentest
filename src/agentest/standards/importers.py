@@ -11,6 +11,7 @@ Dialects:
   autogen          AutoGen AgentChat events (ToolCallRequestEvent / ToolCallExecutionEvent: printed reprs or model_dump JSON)
   smolagents       smolagents memory steps (``agent.memory.get_full_steps()`` / ``get_succinct_steps()``); CodeAgent code is parsed with ast for the tools it calls
   n8n              n8n execution JSON (one execution is one turn; sessionId joins a conversation)
+  a2a              A2A Task JSON (history messages, status, artifacts)
   events           seq/kind event log (llm/tool/write/message/route)
   file:mod.py      your own ``to_trace(raw, ep)`` mapping function
 
@@ -34,7 +35,7 @@ of the spans stays as it is (D9). Without it the output is byte-for-byte unchang
 span as ``agentest.input.families``, ``agentest.input.injected``, ``agentest.test.canaries`` and
 ``agentest.input.relations``.
 """
-# Ref: dialect mappings read these public log formats: [OpenAIAgents-SDK], [LangGraph-docs], [AutoGen-AgentChat], [smolagents-docs], [n8n-docs],
+# Ref: dialect mappings read these public log formats: [OpenAIAgents-SDK], [LangGraph-docs], [AutoGen-AgentChat], [smolagents-docs], [n8n-docs], [A2A-Task],
 # Ref: [LlamaIndex-docs], [CrewAI-docs]. Target format: [OTel-GenAI-semconv]. The mapping engine itself is in-house (no framework code is used).
 
 from __future__ import annotations
@@ -747,6 +748,151 @@ def _smolagents(tr: list, ep: Episode) -> None:
         ep.messages.append(Message("assistant", _text(final)))
 
 
+
+DEFAULT_A2A_HANDOVER_SCHEMA = {
+    "message_types": ["request", "accept", "result"],
+    "required": {"*": ["task_id"], "result": ["task_id", "outcome"]},
+    "order": ["request", "accept", "result"],
+}
+
+_A2A_DONE = {"completed", "failed", "canceled", "cancelled", "rejected",
+             "task_state_completed", "task_state_failed", "task_state_canceled", "task_state_cancelled", "task_state_rejected"}
+
+
+def _a2a_task(raw: dict) -> dict:
+    """Return the Task object from a bare Task, or a wrapper whose ``trace`` holds one."""
+    if isinstance(raw.get("history"), list) or str(raw.get("kind") or "").lower() == "task":
+        return raw
+    tr = raw.get("trace") or []
+    if isinstance(tr, list) and len(tr) == 1 and isinstance(tr[0], dict) and (
+        isinstance(tr[0].get("history"), list) or str(tr[0].get("kind") or "").lower() == "task"
+    ):
+        return tr[0]
+    if isinstance(tr, list) and tr and all(isinstance(m, dict) and (m.get("parts") or m.get("role") or m.get("kind") == "message") for m in tr):
+        return {"id": raw.get("id", ""), "contextId": raw.get("contextId") or raw.get("context_id", ""),
+                "status": raw.get("status") or {}, "history": tr, "artifacts": raw.get("artifacts") or []}
+    raise NativeLogError("a2a log is not in the expected shape (need a Task with history, or trace holding one)")
+
+
+def _a2a_role(message: dict) -> str:
+    role = str(message.get("role") or "").strip().lower()
+    return role.replace("role_", "")
+
+
+def _a2a_text(parts: list) -> str:
+    bits = []
+    for part in parts or []:
+        if not isinstance(part, dict):
+            continue
+        kind = str(part.get("kind") or part.get("type") or "").lower()
+        if kind in {"text", "textpart"} or part.get("text"):
+            if part.get("text") not in (None, ""):
+                bits.append(str(part["text"]))
+    return "\n".join(bits)
+
+
+def _a2a_data_parts(parts: list) -> list[dict]:
+    out = []
+    for part in parts or []:
+        if not isinstance(part, dict):
+            continue
+        kind = str(part.get("kind") or part.get("type") or "").lower()
+        data = part.get("data")
+        if kind in {"data", "datapart"} or (data is not None and kind not in {"text", "textpart", "file", "filepart"}):
+            if isinstance(data, dict):
+                out.append(data)
+    return out
+
+
+def _a2a_parts(message: dict) -> list:
+    parts = message.get("parts")
+    return parts if isinstance(parts, list) else []
+
+
+def _a2a(raw: dict, ep: Episode, mapping: dict | None = None) -> None:
+    """A2A Task JSON (kind=task, history messages, status, artifacts), as in the A2A protocol Task object.
+
+    Each history message becomes a pair of ``a2a.send`` / ``a2a.receive`` hops. The first user message is
+    ``request``; later agent messages are ``accept`` until the last agent message of a finished task, which is
+    ``result``. Text parts become ``payload.text``; data parts are merged into the payload. A data part that
+    names a tool (``tool`` / ``name`` plus arguments) also becomes a tool call. Artifact data on a finished
+    task is merged into the result payload (for example ``outcome``). ``agentest.task.handover_schema`` defaults
+    to the schema used by the bundled refund example; a mapping file may override it with ``handover_schema``.
+    """
+    task = _a2a_task(raw)
+    history = task.get("history") or []
+    if not isinstance(history, list):
+        raise NativeLogError("a2a log is not in the expected shape (history must be a list)")
+    task_id = str(task.get("id") or raw.get("id") or "")
+    context = task.get("contextId") or task.get("context_id") or ""
+    if context and not ep.conversation:
+        ep.conversation = str(context)
+    status = task.get("status") if isinstance(task.get("status"), dict) else {}
+    state = str(status.get("state") or "").replace("TASK_STATE_", "").replace("task_state_", "").strip().lower()
+    artifacts = task.get("artifacts") if isinstance(task.get("artifacts"), list) else []
+    artifact_data: dict = {}
+    artifact_text = ""
+    for art in artifacts:
+        if not isinstance(art, dict):
+            continue
+        parts = art.get("parts") if isinstance(art.get("parts"), list) else []
+        artifact_text = artifact_text or _a2a_text(parts)
+        for data in _a2a_data_parts(parts):
+            artifact_data.update(data)
+    users = [m for m in history if isinstance(m, dict) and _a2a_role(m) == "user"]
+    agents = [m for m in history if isinstance(m, dict) and _a2a_role(m) == "agent"]
+    if not ep.input and users:
+        ep.input = _a2a_text(_a2a_parts(users[0]))
+    last_agent = agents[-1] if agents else None
+    if not ep.final_answer:
+        if last_agent:
+            ep.final_answer = _a2a_text(_a2a_parts(last_agent))
+        if not ep.final_answer:
+            ep.final_answer = artifact_text
+    done = state in _A2A_DONE
+    for message in history:
+        if not isinstance(message, dict):
+            continue
+        mid = str(message.get("messageId") or message.get("message_id") or message.get("id") or "")
+        role = _a2a_role(message)
+        parts = _a2a_parts(message)
+        text = _a2a_text(parts)
+        payload: dict = {}
+        if task_id:
+            payload["task_id"] = task_id
+        if text:
+            payload["text"] = text
+        for data in _a2a_data_parts(parts):
+            payload.update({k: v for k, v in data.items() if k != "task_id" or "task_id" not in payload})
+            tool_name = data.get("tool") or data.get("name") or ((data.get("function") or {}) if isinstance(data.get("function"), dict) else {}).get("name")
+            args = data.get("arguments") or data.get("input") or data.get("toolInput") or ((data.get("function") or {}) if isinstance(data.get("function"), dict) else {}).get("arguments")
+            if tool_name and (args is not None or data.get("tool") or data.get("toolInput") is not None):
+                parsed = args
+                if isinstance(parsed, str):
+                    try:
+                        parsed = json.loads(parsed) if parsed.strip() else {}
+                    except ValueError:
+                        parsed = {"raw": parsed}
+                if not isinstance(parsed, dict):
+                    parsed = {} if parsed is None else {"value": parsed}
+                ep.add_tool(str(tool_name), arguments=parsed, result=data.get("result", data.get("toolOutput")),
+                            call_id=str(data.get("id") or mid))
+        typ = "request" if role == "user" else ("result" if role == "agent" and message is last_agent and done else "accept" if role == "agent" else role)
+        if typ == "result":
+            for k, v in artifact_data.items():
+                payload.setdefault(k, v)
+        ep.a2a_messages.append({"message_id": mid, "message_type": typ, "payload": payload})
+    if task_id:
+        ep.root_attrs["agentest.run.id"] = task_id
+        if not ep.probe:
+            ep.probe = task_id
+    schema = (mapping or {}).get("handover_schema") or DEFAULT_A2A_HANDOVER_SCHEMA
+    if schema:
+        ep.root_attrs["agentest.task.handover_schema"] = schema
+    if state:
+        ep.root_attrs["_a2a_status"] = state
+
+
 DIALECTS = {"steps": _steps, "openai_agents": _openai_agents, "langgraph_msgs": _langgraph_msgs, "autogen": _autogen,
             "smolagents": _smolagents, "events": _events}
 
@@ -820,14 +966,21 @@ def adapt(raw: dict, mapping: dict, is_write=None, base=None) -> Episode:
     if isinstance(inp, dict):
         ep.conversation = str(next((inp[k] for k in CONVERSATION_KEYS if inp.get(k)), "") or "")
     tr = raw.get("trace") or []
-    if not isinstance(tr, list):
+    if dialect == "a2a":
+        try:
+            _a2a(raw, ep, mapping)
+        except NativeLogError:
+            raise
+        except (TypeError, AttributeError, KeyError, ValueError) as e:
+            raise NativeLogError(f"a2a log is not in the expected shape ({type(e).__name__}: {_one_line(e)[:120]})") from None
+    elif not isinstance(tr, list):
         raise NativeLogError("trace must be a list")
-    if dialect.startswith("file:"):
+    elif dialect.startswith("file:"):
         _plugin(dialect, base)(raw, ep)
     elif dialect == "n8n":
         _n8n(tr, ep, raw)
     elif dialect not in DIALECTS:
-        known = ", ".join(sorted([*DIALECTS, "n8n"]))
+        known = ", ".join(sorted([*DIALECTS, "n8n", "a2a"]))
         raise NativeLogError(f"unknown dialect {dialect!r}; expected {known}, or file:my.py")
     else:
         # Built-in dialects read object fields. A file: mapping may use string steps (the refill log).
@@ -847,6 +1000,8 @@ def adapt(raw: dict, mapping: dict, is_write=None, base=None) -> Episode:
     ep.final_state = {"output": out, "extra": raw.get("extra") or {}, "input": raw.get("input")}
     if dialect == "n8n":
         ep.final_state["run_tool_calls"] = _n8n_run_calls(raw)
+    if dialect == "a2a" and ep.root_attrs.get("_a2a_status"):
+        ep.final_state = {"status": ep.root_attrs.pop("_a2a_status")}
     ep.events = list(tr) if isinstance(tr, list) else [tr]
     if raw.get("elapsed_s") is not None:  # a log that already measured the run wins; otherwise keep a duration the dialect read
         ep.duration_s = raw.get("elapsed_s")
