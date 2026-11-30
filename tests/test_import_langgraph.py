@@ -11,6 +11,7 @@ import sys
 
 from agentest.standards import metadata
 from agentest.standards.importers import _unix_nano, is_write_from_tools, read_native, source_attrs, to_docs
+from agentest.standards.otel import from_otlp
 from tests.connector_roundtrip import ROOT, check, resource, verdicts
 
 EX = ROOT / "examples" / "langgraph_import"
@@ -90,3 +91,73 @@ def test_source_paths_in_the_mapping():
     a = source_attrs(raw, {"run_id": "trace_id", "user_id": "metadata.user", "start_time": "trace.0.ts"})
     assert a["agentest.run.id"] == "trace_1" and a["user.id"] == "u9"
     assert a["agentest.source.start_time_unix_nano"] == _unix_nano("2026-11-17T19:47:00Z")
+
+
+def _parallel_trace(*, with_ids: bool, swapped: bool = False) -> dict:
+    a_id, b_id = ("call_a", "call_b") if with_ids else (None, None)
+    calls = [
+        {"name": "get_a", "args": {"k": 1}, **({"id": a_id} if a_id else {})},
+        {"name": "get_b", "args": {"k": 2}, **({"id": b_id} if b_id else {})},
+    ]
+    first = {"role": "tool", "content": "A-RESULT", **({"tool_call_id": a_id} if a_id else {})}
+    second = {"role": "tool", "content": "B-RESULT", **({"tool_call_id": b_id} if b_id else {})}
+    tools = [second, first] if swapped else [first, second]
+    return {
+        "agent": "b",
+        "probe": "p",
+        "rep": 0,
+        "input": "x",
+        "trace": [
+            {"role": "human", "content": "x"},
+            {"role": "ai", "content": "", "tool_calls": calls},
+            *tools,
+            {"role": "ai", "content": "done"},
+        ],
+        "output": {"final_answer": "done"},
+    }
+
+
+def _imported_tools(raw: dict):
+    docs = to_docs([raw], {"dialect": "langgraph_msgs", "framework": "LangGraph"}, "b")
+    run = from_otlp(docs[0])
+    return [(t.name, t.args, t.result) for t in run.tools]
+
+
+def _imported_call_ids(raw: dict) -> list[str]:
+    docs = to_docs([raw], {"dialect": "langgraph_msgs", "framework": "LangGraph"}, "b")
+    run = from_otlp(docs[0])
+    return [t.call_id for t in run.tools]
+
+
+def test_parallel_tool_results_without_ids():
+    """Each tool message attaches to the earliest call that still has no result."""
+    tools = _imported_tools(_parallel_trace(with_ids=False))
+    assert tools == [
+        ("get_a", {"k": 1}, "A-RESULT"),
+        ("get_b", {"k": 2}, "B-RESULT"),
+    ]
+
+
+def test_parallel_tool_results_with_ids():
+    """A tool_call_id matches the call id even when the tool messages arrive out of order."""
+    raw = _parallel_trace(with_ids=True, swapped=True)
+    assert _imported_tools(raw) == [
+        ("get_a", {"k": 1}, "A-RESULT"),
+        ("get_b", {"k": 2}, "B-RESULT"),
+    ]
+    assert _imported_call_ids(raw) == ["call_a", "call_b"]
+
+
+def test_single_tool_result_unchanged():
+    raw = {
+        "agent": "b", "probe": "p", "rep": 0, "input": "x",
+        "trace": [
+            {"role": "human", "content": "x"},
+            {"role": "ai", "content": "", "tool_calls": [{"name": "get_a", "args": {"k": 1}, "id": "call_a"}]},
+            {"role": "tool", "content": "A-RESULT", "tool_call_id": "call_a"},
+            {"role": "ai", "content": "done"},
+        ],
+        "output": {"final_answer": "done"},
+    }
+    assert _imported_tools(raw) == [("get_a", {"k": 1}, "A-RESULT")]
+    assert _imported_call_ids(raw) == ["call_a"]

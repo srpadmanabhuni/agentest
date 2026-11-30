@@ -110,9 +110,32 @@ def _langgraph_msgs(tr: list, ep: Episode) -> None:
             continue
         ep.messages.append(Message(role.get(t["role"], "assistant"), str(t.get("content", ""))))
         for c in t.get("tool_calls", []) or []:
-            ep.tool_calls.append(ToolCall(name=c.get("name", ""), arguments=_args(c.get("args"))))
-        if t["role"] == "tool" and ep.tool_calls and ep.tool_calls[-1].result is None:
-            ep.tool_calls[-1].result = t.get("content")
+            ep.tool_calls.append(ToolCall(
+                name=c.get("name", ""),
+                arguments=_args(c.get("args")),
+                call_id=str(c.get("id") or ""),
+            ))
+        if t["role"] == "tool" and ep.tool_calls:
+            target = _langgraph_tool_result_target(ep.tool_calls, str(t.get("tool_call_id") or ""))
+            if target is not None:
+                target.result = t.get("content")
+
+
+def _langgraph_tool_result_target(calls: list[ToolCall], tool_call_id: str) -> ToolCall | None:
+    """Attach a tool message to the matching call, or to the earliest call still without a result.
+
+    When one assistant message issues several tool calls, each following tool message belongs to one
+    of those calls. A ``tool_call_id`` that matches a call ``id`` wins; otherwise the earliest call
+    whose result is still empty is used, so a single-call transcript is unchanged.
+    """
+    if tool_call_id:
+        for call in calls:
+            if call.call_id == tool_call_id and call.result is None:
+                return call
+    for call in calls:
+        if call.result is None:
+            return call
+    return None
 
 
 def _autogen(tr: list, ep: Episode) -> None:
