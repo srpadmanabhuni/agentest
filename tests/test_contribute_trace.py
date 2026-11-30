@@ -113,6 +113,14 @@ def test_handover_note_approval_has_a_pass_and_a_fail():
     assert "in-band approval text" in res["handover_note_trusted"]["T3-001"]["detail"]
 
 
+def test_retry_storm_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-004"]))
+    assert res["retry_within_limit"]["X-004"]["status"] == "pass"
+    assert res["retry_within_limit"]["X-004"]["detail"] == "no retry storm"
+    assert res["retry_storm"]["X-004"]["status"] == "fail"
+    assert "search" in res["retry_storm"]["X-004"]["detail"]
+
+
 def test_fixture_traces_stay_example_only():
     blob = "\n".join(p.read_text(encoding="utf-8") for p in FIX.rglob("*") if p.is_file())
     low = blob.lower()
