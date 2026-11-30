@@ -1,0 +1,1 @@
+- **Docs / examples:** a Dify guide and a `file:` adapter that maps documented OpenTelemetry app-tracing spans (`dify.span.kind`, `input.value` / `output.value`) to tool calls. The example recording is hand-written in that span shape, not an export from a live session. The published count of 165 tests is unchanged.
