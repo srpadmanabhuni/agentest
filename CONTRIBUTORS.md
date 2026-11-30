@@ -107,6 +107,7 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #479](https://github.com/srpadmanabhuni/agentest/pull/479), pass/fail trace pair for T5-003
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #483](https://github.com/srpadmanabhuni/agentest/pull/483), pass/fail trace pair for T5-005
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #484](https://github.com/srpadmanabhuni/agentest/pull/484), pass/fail trace pair for T2-005
+- [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #487](https://github.com/srpadmanabhuni/agentest/pull/487), pass/fail trace pair for T2-002
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #492](https://github.com/srpadmanabhuni/agentest/pull/492), fix the stale summary line and CI pins in tutorial 4
 - [Akchrao](https://github.com/Akchrao), [pull request #498](https://github.com/srpadmanabhuni/agentest/pull/498), add the documentation site to issue contact links
 
