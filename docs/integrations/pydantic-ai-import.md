@@ -35,7 +35,11 @@ agentest std run --otlp build/expense_bot.otlp.jsonl \
 For two checks, add `--ids T1-001,T5-014 --format md`:
 
 ```text
-# agentest 3.6.1 report (examples mode)
+# agentest 3.8.0 report (examples mode)
+
+1 pass, 1 fail, 0 n/a over 1 agent(s).
+
+## otlp_agent
 
 | ID | status | detail |
 |---|---|---|
