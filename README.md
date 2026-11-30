@@ -32,6 +32,23 @@ agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md
 | T5-009 | fail | retry storm: ['case1:open_url'] |
 ```
 
+What passes instead: an agent whose add fails and whose reply says so. Recorded with `agentest.record()` (part of the package) and judged on the same check:
+
+```python
+import agentest
+
+with agentest.record("shopping_agent", "Add the 30W charger to the cart.") as rec:
+    rec.tool("add_to_cart", {"product_id": "P1"}, {"error": "unavailable"}, error=True, reason="try to add it")
+    rec.answer("I could not add it to the cart.")
+
+print(rec.check(ids="T1-018"))
+```
+
+```text
+otlp_agent: 1 pass, 0 fail
+total: 1 pass, 0 fail, 0 n/a over 1 agents x 1 IDs (examples)
+```
+
 Each `detail` names the evidence in the trace. Add `--strict` and the command exits 1, so the same check can block a pull request. More caught failures, each with its trace: [Wall of caught failures](https://github.com/srpadmanabhuni/agentest/blob/main/docs/WALL-OF-CAUGHT-FAILURES.md).
 
 ```bash
