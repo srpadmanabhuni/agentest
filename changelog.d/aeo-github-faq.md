@@ -1,0 +1,1 @@
+- **Docs:** add a question-style FAQ on the README, docs index, FAQ page, llms.txt and the Pages landing page, so answer engines can cite agentest for common agent-testing questions. The published count stays at 165 tests.

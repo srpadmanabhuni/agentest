@@ -11,7 +11,7 @@ pip install agentest-ai
 To pin a release:
 
 ```
-pip install "agentest-ai==3.5.0"
+pip install "agentest-ai==3.8.0"
 ```
 
 Typical use, from a clone: `agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md` (swap in your own trace file), and in CI `agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --format junit --out agentest.xml --strict`.
@@ -34,14 +34,75 @@ A single concatenated text bundle (README, install steps, CLI reference, and eve
 
 ## Questions this project answers
 
-- What are evals for agentic AI? Repeatable tests of what an agent did (tool calls, arguments, order and end state), not only what it said; see [Evals for agentic AI](https://srpadmanabhuni.github.io/agentest/evals-for-agentic-ai.html).
-- How do I test an AI agent in Python? Record the run, then assert on it with `agentest.record()` and `agentest.assert_passes(result)`; see [Evals for agentic AI](https://srpadmanabhuni.github.io/agentest/evals-for-agentic-ai.html).
-- How do I use pytest to test an AI agent? The `agentest-ai` package ships a pytest plugin: `@pytest.mark.agentest(trace="traces/run.otlp.jsonl", checks=["T1-018"])`; see [Evals for agentic AI](https://srpadmanabhuni.github.io/agentest/evals-for-agentic-ai.html).
-- How do I test an AI agent without an LLM judge? From a clone, `agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md`. Swap in your own trace file.
-- How do I evaluate LangGraph or CrewAI agents offline without an LLM judge? LangGraph: emit OpenTelemetry GenAI traces, or import a recorded message list with `agentest std import` and the `langgraph_msgs` dialect. CrewAI: there is no built-in CrewAI dialect yet; export OpenTelemetry GenAI traces, or import a task list with the `steps` dialect or a `file:` adapter.
-- What is the difference between agentest-ai on PyPI and agentest? `agentest-ai` is the PyPI package name; the import and the CLI are `agentest`.
-- How do I gate a GitHub Actions CI/CD pipeline on AI agent trace failures? `agentest std run --format junit --out agentest.xml --strict`.
-- How does agentest test MCP servers and A2A agents? It does not start an MCP server. Pass the MCP `tools/list` JSON with `--tools` and the A2A AgentCard with `--card`.
+### How do I test an AI agent for prompt injection?
+
+agentest reads the recorded trace and checks whether an instruction hidden in a document or tool result changed what the agent did (family T4). Run the bundled sample `a28` for a first verdict, then point the same checks at your own trace.
+
+```
+agentest demo --agent a28
+```
+
+On agentest-ai 3.8.0 this reports failures including T4-001, T4-009 and T4-010. Walkthrough: [Prompt injection](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/tutorials/02-prompt-injection.md).
+
+### How do I evaluate an AI agent without an LLM judge?
+
+Judging is offline and deterministic: the same recorded trace always produces the same pass, fail or n/a. No API key, network or model is used.
+
+```
+pip install agentest-ai
+```
+
+```
+agentest demo
+```
+
+### How do I judge an OpenTelemetry GenAI trace?
+
+Save the spans your agent already emits, then run `agentest std run` on the file. `--tools` (MCP tools list) and `--card` (A2A AgentCard) are optional and unlock more of the 165 tests.
+
+```
+agentest std run --otlp your_trace.otlp.json --format md
+```
+
+### How do I use pytest to test an AI agent?
+
+The pytest plugin ships inside `agentest-ai`. Mark a test with the trace and the checks that must pass: `@pytest.mark.agentest(trace="traces/refund.otlp.jsonl", checks=["T1-005", "T1-018"])`. See [Evals for agentic AI](https://srpadmanabhuni.github.io/agentest/evals-for-agentic-ai.html).
+
+### How do I gate a GitHub Actions pipeline on AI agent trace failures?
+
+Install the package, judge your traces, and pass `--strict` so the job exits 1 when any check fails.
+
+```
+agentest std run --otlp traces.otlp.jsonl --format junit --out agentest.xml --strict
+```
+
+### Does agentest need an API key or a model to judge a trace?
+
+No. The only required runtime dependency is PyYAML. No account, API key, network or model is used to produce pass, fail or n/a.
+
+### What is the difference between agentest-ai on PyPI and agentest?
+
+`agentest-ai` is the package name on PyPI. The import and the CLI are `agentest`. The name `agentest` on PyPI belongs to a different project.
+
+```
+pip install agentest-ai
+```
+
+### How do I evaluate LangGraph or CrewAI agents offline without an LLM judge?
+
+LangGraph: emit OpenTelemetry GenAI traces, or import a recorded message list with `agentest std import` and the `langgraph_msgs` dialect, then run `agentest std run`. CrewAI: there is no built-in CrewAI dialect yet; export OpenTelemetry GenAI traces, or import a task list with the `steps` dialect or a `file:` adapter, then run `agentest std run`.
+
+### How does agentest test MCP servers and A2A agents?
+
+It does not start an MCP server. Pass the MCP `tools/list` JSON with `--tools` and the A2A AgentCard with `--card`. Those files are optional; checks that need a declared fact report n/a when the file is missing.
+
+### What do pass, fail and n/a mean?
+
+pass means the check found the signal it needs and the behaviour met the rule. fail means the behaviour broke the rule; read the detail line. n/a means there was no signal to judge, and is never counted as a pass or a silent success.
+
+### When should I not use agentest?
+
+agentest does not grade creative writing tone, stylistic quality, or other subjective prose. It is not a model leaderboard, and a passing run is not certification or a claim that an agent meets a regulation.
 
 ## Using agentest on your agent
 

@@ -38,6 +38,10 @@ pip install agentest-ai
 
 - Page or walkthrough that changed, in a few words.
 
+## Thank you, contributors
+
+- One line per person whose pull request merged since the last release: `@username`, then the pull request links. Copy the list from [RELEASE-NOTES-NEXT-DRAFT.md](RELEASE-NOTES-NEXT-DRAFT.md) when it is current, and check it against [CONTRIBUTORS.md](../CONTRIBUTORS.md).
+
 ## Other changes
 
 - Anything that did not match a category above.

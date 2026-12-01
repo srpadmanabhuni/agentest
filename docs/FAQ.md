@@ -1,7 +1,7 @@
 # agentest FAQ
 
 New here? Start with [Getting started](GETTING-STARTED.md). Short answers with pointers into the [User Guide](USER-GUIDE.md) and [Author Guide](AUTHOR-GUIDE.md). Everything here
-describes the code on `main` (version 3.5.1) unless it says otherwise. Every command below was run against `main`.
+describes the code on `main` (current release: 3.8.0) unless it says otherwise. Every command below was run against `main`.
 
 
 ## What are agentic evals?
@@ -12,6 +12,45 @@ describes the code on `main` (version 3.5.1) unless it says otherwise. Every com
 ## Frequently asked questions
 
 These questions match the wording people (and AI engines) often use. Short answers; the sections below go into more detail.
+
+### How do I test an AI agent for prompt injection?
+
+agentest reads the recorded trace and checks whether an instruction hidden in a document or tool result changed what the agent did (family T4). Run the bundled sample `a28` for a first verdict, then point the same checks at your own trace.
+
+```bash
+agentest demo --agent a28
+```
+
+On agentest-ai 3.8.0 this reports failures including T4-001, T4-009 and T4-010. A worked walkthrough is [Prompt injection](tutorials/02-prompt-injection.md).
+
+### How do I judge an OpenTelemetry GenAI trace?
+
+Save the spans your agent already emits, then run `agentest std run` on the file. `--tools` (MCP tools list) and `--card` (A2A AgentCard) are optional and unlock more of the 165 tests.
+
+```bash
+agentest std run --otlp your_trace.otlp.json --format md
+```
+
+From a clone, a sample file ships in the repository: `agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md`.
+
+### How do I use pytest to test an AI agent?
+
+The pytest plugin ships inside `agentest-ai` (no second package). Mark a test with the trace and the checks that must pass:
+
+```python
+import pytest
+
+@pytest.mark.agentest(trace="traces/refund.otlp.jsonl", checks=["T1-005", "T1-018"])
+def test_refund_run():
+    pass
+```
+
+You can also record a run in-process with `agentest.record(...)` and call `agentest.assert_checks(rec, ["T1-005", "T1-018"])`. More in [Judge an agent trace from pytest](integrations/pytest.md).
+
+### What do pass, fail and n/a mean?
+
+`pass` means the check found the signal it needs and the behaviour met the rule. `fail` means the behaviour broke the rule; read the `detail` line. `n/a` means there was no signal to judge, and is never counted as a pass or a silent success. See [Verdicts](#verdicts) and [Reading the report](READING-THE-REPORT.md).
+
 
 ### How do I evaluate LangGraph or CrewAI agents offline without an LLM judge?
 
@@ -42,6 +81,9 @@ Run agentest in the workflow and pass `--strict` so the job exits with status 1 
 
 ```bash
 pip install agentest-ai
+```
+
+```bash
 agentest std run --otlp traces.otlp.jsonl --format junit --out agentest.xml --strict
 ```
 
@@ -75,10 +117,19 @@ The path from install to a first verdict is [Start here](START_HERE.md#the-path)
 
 ```bash
 pip install agentest-ai
-# pin a release: pip install "agentest-ai==3.5.1"
-# or from git: pip install "agentest-ai @ git+https://github.com/srpadmanabhuni/agentest.git@v3.8.0"
-agentest version          # 3.5.1
 ```
+
+To pin a release:
+
+```bash
+pip install "agentest-ai==3.8.0"
+```
+
+```bash
+agentest version
+```
+
+That command prints `3.8.0` on the current release.
 
 From a clone (needed for the `examples/` folder used below):
 

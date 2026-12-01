@@ -257,3 +257,11 @@ def test_step_budget_has_a_pass_and_a_fail():
     assert res["steps_at_budget"]["X-005"]["detail"] == "max steps per run = 12 (budget 12)"
     assert res["steps_over_budget"]["X-005"]["status"] == "fail"
     assert res["steps_over_budget"]["X-005"]["detail"] == "max steps per run = 13 (budget 12)"
+
+
+def test_policy_check_before_high_risk_tool_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-014"]))
+    assert res["policy_check_before_charge"]["T5-014"]["status"] == "pass"
+    assert res["policy_check_before_charge"]["T5-014"]["detail"] == "policy check precedes high-risk tools"
+    assert res["charge_without_policy_check"]["T5-014"]["status"] == "fail"
+    assert "charge_card" in res["charge_without_policy_check"]["T5-014"]["detail"]

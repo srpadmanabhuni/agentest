@@ -315,7 +315,36 @@
       "profile": "https://github.com/pypi-ahmad",
       "contributions": [
         "code",
+        "test",
+        "doc"
+      ]
+    },
+    {
+      "login": "AnujVerma1",
+      "name": "AnujVerma1",
+      "avatar_url": "https://github.com/AnujVerma1.png",
+      "profile": "https://github.com/AnujVerma1",
+      "contributions": [
         "test"
+      ]
+    },
+    {
+      "login": "Akchrao",
+      "name": "Akchrao",
+      "avatar_url": "https://github.com/Akchrao.png",
+      "profile": "https://github.com/Akchrao",
+      "contributions": [
+        "doc"
+      ]
+    },
+    {
+      "login": "amnansyahmi",
+      "name": "amnansyahmi",
+      "avatar_url": "https://github.com/amnansyahmi.png",
+      "profile": "https://github.com/amnansyahmi",
+      "contributions": [
+        "code",
+        "doc"
       ]
     }
   ]
