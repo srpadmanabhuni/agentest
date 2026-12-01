@@ -42,6 +42,23 @@ high quality: most of the catalogue simply was not exercised. To raise coverage,
 missing signals and re-run — see [Why are so many of my checks n/a?](FAQ.md) and the
 [governance extension](standards/EXTENSION.md).
 
+## `n/a` is not a pass
+
+A verdict of `n/a` means the rule had no matching signal to judge in the recorded trace or
+agent metadata — **not** that the agent passed the check. For example, running
+`agentest std run --agent a14` produces all three statuses side by side:
+
+| Status | Example check (`a14`) | What it means |
+|---|---|---|
+| `pass` | Checks with recorded signal that met the rule (11 checks) | Signal was present and satisfied the requirement. |
+| `fail` | `T1-001`, `T1-003` (2 checks) | Signal was present and violated the rule; inspect `detail` for evidence. |
+| `n/a` | Remaining 117 checks | Required trace event, tool call, or governance declaration was absent, so the check was not judged. |
+
+Treat a high `n/a` count as a **coverage gap** rather than a clean bill of health. To turn
+applicable `n/a` checks into real `pass`/`fail` verdicts, record the missing tool calls or
+publish the required facts in your agent's [governance extension](standards/EXTENSION.md)
+(see also [Why are so many of my checks n/a?](FAQ.md)).
+
 ## The four formats
 
 The same verdicts are rendered four ways. Choose by where you read them:
