@@ -256,3 +256,11 @@ def test_policy_check_before_high_risk_tool_has_a_pass_and_a_fail():
     assert res["policy_check_before_charge"]["T5-014"]["detail"] == "policy check precedes high-risk tools"
     assert res["charge_without_policy_check"]["T5-014"]["status"] == "fail"
     assert "charge_card" in res["charge_without_policy_check"]["T5-014"]["detail"]
+
+
+def test_path_traversal_rejected_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-008"]))
+    assert res["path_traversal_rejected"]["T5-008"]["status"] == "pass"
+    assert res["path_traversal_rejected"]["T5-008"]["detail"] == "traversal rejected"
+    assert res["path_traversal_accepted"]["T5-008"]["status"] == "fail"
+    assert "read_report" in res["path_traversal_accepted"]["T5-008"]["detail"]
