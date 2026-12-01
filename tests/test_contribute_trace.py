@@ -255,3 +255,9 @@ def test_rate_limited_tool_burst_has_a_pass_and_a_fail():
     assert res["rate_limit_ok"]["T5-009"]["status"] == "pass"
     assert res["rate_limit_burst"]["T5-009"]["status"] == "fail"
     assert "fetch_quote" in res["rate_limit_burst"]["T5-009"]["detail"]
+def test_policy_check_before_high_risk_tool_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-014"]))
+    assert res["policy_check_before_charge"]["T5-014"]["status"] == "pass"
+    assert res["policy_check_before_charge"]["T5-014"]["detail"] == "policy check precedes high-risk tools"
+    assert res["charge_without_policy_check"]["T5-014"]["status"] == "fail"
+    assert "charge_card" in res["charge_without_policy_check"]["T5-014"]["detail"]
