@@ -50,9 +50,9 @@ agent metadata — **not** that the agent passed the check. For example, running
 
 | Status | Example check (`a14`) | What it means |
 |---|---|---|
-| `pass` | Checks with recorded signal that met the rule (11 checks) | Signal was present and satisfied the requirement. |
-| `fail` | `T1-001`, `T1-003` (2 checks) | Signal was present and violated the rule; inspect `detail` for evidence. |
-| `n/a` | Remaining 117 checks | Required trace event, tool call, or governance declaration was absent, so the check was not judged. |
+| `pass` | Checks with recorded signal that met the rule | Signal was present and satisfied the requirement. |
+| `fail` | `T1-001`, `T1-003` | Signal was present and violated the rule; inspect `detail` for evidence. |
+| `n/a` | Unexercised checks | Required trace event, tool call, or governance declaration was absent, so the check was not judged. |
 
 Treat a high `n/a` count as a **coverage gap** rather than a clean bill of health. To turn
 applicable `n/a` checks into real `pass`/`fail` verdicts, record the missing tool calls or
