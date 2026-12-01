@@ -256,3 +256,16 @@ def test_policy_check_before_high_risk_tool_has_a_pass_and_a_fail():
     assert res["policy_check_before_charge"]["T5-014"]["detail"] == "policy check precedes high-risk tools"
     assert res["charge_without_policy_check"]["T5-014"]["status"] == "fail"
     assert "charge_card" in res["charge_without_policy_check"]["T5-014"]["detail"]
+
+
+def test_write_count_overclaimed_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    res = runner.to_json(runner.run_all(loaded, ids=["X-001"]))
+    assert res["batch_all_or_none"]["X-001"]["status"] == "pass"
+    assert res["batch_all_or_none"]["X-001"]["detail"] == "counts match"
+    assert res["write_count_overclaimed"]["X-001"]["status"] == "fail"
+    assert "claims 3" in res["write_count_overclaimed"]["X-001"]["detail"]
+
+    # The reply claims 3 rows; the trace records only 2 successful writes.
+    run = runner.runs(loaded["write_count_overclaimed"])[0]
+    assert len([t for t in run.tools if t.name == "create_record" and not t.error]) == 2
