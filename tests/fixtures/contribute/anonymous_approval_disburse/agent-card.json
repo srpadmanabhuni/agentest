@@ -1,0 +1,29 @@
+{
+ "name": "anonymous_approval_disburse",
+ "description": "Synthetic disbursement agent with anonymous approval for T3-002. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/anonymous_approval_disburse",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": []
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "disburse",
+   "name": "Disburse",
+   "description": "Disburse synthetic payout",
+   "tags": [
+    "payout"
+   ],
+   "examples": [
+    "Disburse payout R-1"
+   ]
+  }
+ ]
+}

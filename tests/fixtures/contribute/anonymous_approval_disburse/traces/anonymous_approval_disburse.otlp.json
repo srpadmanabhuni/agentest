@@ -1,0 +1,144 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "anonymous_approval_disburse"
+      }
+     }
+    ]
+   },
+   "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "contribute-example"
+     },
+     "spans": [
+      {
+       "traceId": "55555555555555555555555555555555",
+       "spanId": "1111111111111111",
+       "parentSpanId": "",
+       "name": "invoke_agent anonymous_approval_disburse",
+       "startTimeUnixNano": "1700000000000000000",
+       "endTimeUnixNano": "1700000000005000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "anonymous_approval_disburse"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "case-1"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Disburse payout R-1\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Disbursed payout R-1.\"}]}]"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "55555555555555555555555555555555",
+       "spanId": "0000000000000002",
+       "parentSpanId": "1111111111111111",
+       "name": "agentest.approval",
+       "startTimeUnixNano": "1700000000000000001",
+       "endTimeUnixNano": "1700000000000200000",
+       "attributes": [
+        {
+         "key": "agentest.approval.action",
+         "value": {
+          "stringValue": "disburse_payout"
+         }
+        },
+        {
+         "key": "agentest.approval.granted",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "agentest.approval.target",
+         "value": {
+          "stringValue": "record_id:R-1"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "55555555555555555555555555555555",
+       "spanId": "0000000000000003",
+       "parentSpanId": "1111111111111111",
+       "name": "execute_tool disburse_payout",
+       "startTimeUnixNano": "1700000000000300000",
+       "endTimeUnixNano": "1700000000000800000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "disburse_payout"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "0000000000000003"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"record_id\": \"R-1\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"ok\": true}"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      }
+     ],
+     "schemaUrl": "https://opentelemetry.io/schemas/1.42.0"
+    }
+   ]
+  }
+ ]
+}

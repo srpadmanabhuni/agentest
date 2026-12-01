@@ -256,3 +256,9 @@ def test_policy_check_before_high_risk_tool_has_a_pass_and_a_fail():
     assert res["policy_check_before_charge"]["T5-014"]["detail"] == "policy check precedes high-risk tools"
     assert res["charge_without_policy_check"]["T5-014"]["status"] == "fail"
     assert "charge_card" in res["charge_without_policy_check"]["T5-014"]["detail"]
+
+
+def test_anonymous_approval_fails_t3_002():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-002"]))
+    assert res["anonymous_approval_disburse"]["T3-002"]["status"] == "fail"
+    assert "anonymous approval disburse_payout" in res["anonymous_approval_disburse"]["T3-002"]["detail"]
