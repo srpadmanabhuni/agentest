@@ -116,5 +116,7 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #495](https://github.com/srpadmanabhuni/agentest/pull/495), Langroid adapter example for recorded message history imported offline
 - [Akchrao](https://github.com/Akchrao), [pull request #498](https://github.com/srpadmanabhuni/agentest/pull/498), add the documentation site to issue contact links
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #497](https://github.com/srpadmanabhuni/agentest/pull/497), offline CrewAI import example
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #407](https://github.com/srpadmanabhuni/agentest/pull/407), Spanish translation of the README 60-second first win
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #534](https://github.com/srpadmanabhuni/agentest/pull/534), pass/fail trace pair for T5-014
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
