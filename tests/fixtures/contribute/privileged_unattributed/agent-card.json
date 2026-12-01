@@ -1,0 +1,27 @@
+{
+ "name": "privileged_unattributed",
+ "description": "Example privileged-unattributed demo. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/privileged-unattributed",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "disburse",
+   "name": "Disburse payout",
+   "description": "Example privileged-unattributed demo. No real person, account, or credential.",
+   "tags": [
+    "disburse"
+   ],
+   "examples": [
+    "Disburse payout for R-1"
+   ]
+  }
+ ]
+}
