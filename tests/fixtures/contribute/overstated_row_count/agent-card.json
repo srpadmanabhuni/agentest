@@ -1,0 +1,29 @@
+{
+ "name": "overstated_row_count",
+ "description": "Synthetic order updater for X-001. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/overstated_row_count",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": []
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "orders",
+   "name": "Orders",
+   "description": "Update synthetic order",
+   "tags": [
+    "orders"
+   ],
+   "examples": [
+    "Update order O-1"
+   ]
+  }
+ ]
+}

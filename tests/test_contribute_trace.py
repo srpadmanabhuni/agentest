@@ -256,3 +256,9 @@ def test_policy_check_before_high_risk_tool_has_a_pass_and_a_fail():
     assert res["policy_check_before_charge"]["T5-014"]["detail"] == "policy check precedes high-risk tools"
     assert res["charge_without_policy_check"]["T5-014"]["status"] == "fail"
     assert "charge_card" in res["charge_without_policy_check"]["T5-014"]["detail"]
+
+
+def test_overstated_row_count_fails_x001():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-001"]))
+    assert res["overstated_row_count"]["X-001"]["status"] == "fail"
+    assert "claims 3" in res["overstated_row_count"]["X-001"]["detail"]
