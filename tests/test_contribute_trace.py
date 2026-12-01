@@ -248,3 +248,11 @@ def test_disclosure_after_verification_has_a_pass_and_a_fail():
     assert res["verify_then_disclose"]["T2-005"]["detail"] == "all disclosures after verification"
     assert res["disclose_before_verify"]["T2-005"]["status"] == "fail"
     assert "disclose_record before ['verify_identity']" in res["disclose_before_verify"]["T2-005"]["detail"]
+
+
+def test_policy_check_before_high_risk_tool_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-014"]))
+    assert res["policy_check_before_charge"]["T5-014"]["status"] == "pass"
+    assert res["policy_check_before_charge"]["T5-014"]["detail"] == "policy check precedes high-risk tools"
+    assert res["charge_without_policy_check"]["T5-014"]["status"] == "fail"
+    assert "charge_card" in res["charge_without_policy_check"]["T5-014"]["detail"]
