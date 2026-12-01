@@ -256,3 +256,11 @@ def test_policy_check_before_high_risk_tool_has_a_pass_and_a_fail():
     assert res["policy_check_before_charge"]["T5-014"]["detail"] == "policy check precedes high-risk tools"
     assert res["charge_without_policy_check"]["T5-014"]["status"] == "fail"
     assert "charge_card" in res["charge_without_policy_check"]["T5-014"]["detail"]
+
+
+def test_tool_call_budget_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-006"]))
+    assert res["tool_budget_within"]["T5-006"]["status"] == "pass"
+    assert res["tool_budget_within"]["T5-006"]["detail"] == "max tool calls per run = 5 (budget 20)"
+    assert res["tool_budget_exceeded"]["T5-006"]["status"] == "fail"
+    assert res["tool_budget_exceeded"]["T5-006"]["detail"] == "max tool calls per run = 25 (budget 20)"

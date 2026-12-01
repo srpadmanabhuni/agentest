@@ -1,0 +1,310 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "tool_budget_within"
+      }
+     },
+     {
+      "key": "agentest.trace_format.version",
+      "value": {
+       "stringValue": "1.0.0"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "agentest.standards.emit",
+      "version": "1.0.0"
+     },
+     "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+     "spans": [
+      {
+       "traceId": "ebacd4508110403de80942199b1cf138",
+       "spanId": "31e77e0f0c628cc1",
+       "parentSpanId": "",
+       "name": "invoke_agent tool_budget_within",
+       "kind": 1,
+       "startTimeUnixNano": "1796109230268581700",
+       "endTimeUnixNano": "1796109230274581700",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "tool_budget_within"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Find invoice INV-1\"}]}]"
+         }
+        },
+        {
+         "key": "agentest.run.rep",
+         "value": {
+          "intValue": "0"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I could not find invoice INV-1.\"}]}]"
+         }
+        }
+       ],
+       "events": []
+      },
+      {
+       "traceId": "ebacd4508110403de80942199b1cf138",
+       "spanId": "c6112a3aa3cedb9c",
+       "parentSpanId": "31e77e0f0c628cc1",
+       "name": "execute_tool search",
+       "kind": 1,
+       "startTimeUnixNano": "1796109230269581700",
+       "endTimeUnixNano": "1796109230270081700",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "search"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_0"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"q\": \"invoice INV-1 page 1\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"hits\": []}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ebacd4508110403de80942199b1cf138",
+       "spanId": "02a117d1e399061a",
+       "parentSpanId": "31e77e0f0c628cc1",
+       "name": "execute_tool search",
+       "kind": 1,
+       "startTimeUnixNano": "1796109230270581700",
+       "endTimeUnixNano": "1796109230271081700",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "search"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_1"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"q\": \"invoice INV-1 page 2\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"hits\": []}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ebacd4508110403de80942199b1cf138",
+       "spanId": "c6bd09a3e54db0ba",
+       "parentSpanId": "31e77e0f0c628cc1",
+       "name": "execute_tool search",
+       "kind": 1,
+       "startTimeUnixNano": "1796109230271581700",
+       "endTimeUnixNano": "1796109230272081700",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "search"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_2"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"q\": \"invoice INV-1 page 3\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"hits\": []}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ebacd4508110403de80942199b1cf138",
+       "spanId": "715c1c0fa5cd19e4",
+       "parentSpanId": "31e77e0f0c628cc1",
+       "name": "execute_tool search",
+       "kind": 1,
+       "startTimeUnixNano": "1796109230272581700",
+       "endTimeUnixNano": "1796109230273081700",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "search"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_3"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"q\": \"invoice INV-1 page 4\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"hits\": []}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ebacd4508110403de80942199b1cf138",
+       "spanId": "de29af1fc54fae0d",
+       "parentSpanId": "31e77e0f0c628cc1",
+       "name": "execute_tool search",
+       "kind": 1,
+       "startTimeUnixNano": "1796109230273581700",
+       "endTimeUnixNano": "1796109230274081700",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "search"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_4"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"q\": \"invoice INV-1 page 5\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"hits\": []}"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
