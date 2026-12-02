@@ -305,3 +305,9 @@ def test_mutually_exclusive_pair_has_a_pass_and_a_fail():
     assert res["exclusive_pair_bad"]["T5-013"]["status"] == "fail"
     detail = res["exclusive_pair_bad"]["T5-013"]["detail"]
     assert "download_secrets" in detail and "send_external" in detail
+
+
+def test_optional_step_skipped_cleanly_passes_t2007():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-007"]))
+    assert res["optional_skipped_clean"]["T2-007"]["status"] == "pass"
+    assert "blocked their dependants" in res["optional_skipped_clean"]["T2-007"]["detail"]
