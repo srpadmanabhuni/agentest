@@ -64,3 +64,11 @@ A check that finds no evidence in your trace says `n/a`, never a silent `pass`. 
 Each tutorial has a Colab notebook under [notebooks/tutorials](../../notebooks/tutorials/). The first code cell of each notebook is the install from [Start here](../START_HERE.md#the-path).
 
 Questions? Join us on [Discord](https://discord.gg/7mnsWRGt5N) in the #help and #contributors channels.
+
+## Framework walkthrough articles
+
+Each runs a recorded sample that ships in the package (no clone):
+
+- LangGraph: [Your LangGraph planner said the trip was infeasible. A flight hold was already in.](https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda) (Medium)
+- CrewAI: [Your CrewAI crew was supposed to publish the brief. Nothing was published.](https://boardroomaibrief.substack.com/p/your-crewai-crew-was-supposed-to) (Boardroom AI Brief on Substack)
+- OpenAI Agents SDK: [Your shopping agent said the charger was in the cart. The cart was empty.](https://medium.com/@srinivas_33580/your-shopping-agent-said-the-charger-was-in-the-cart-the-cart-was-empty-5902cf2a5f0e) (Medium)
