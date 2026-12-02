@@ -346,6 +346,24 @@
         "code",
         "doc"
       ]
+    },
+    {
+      "login": "Eugenescat",
+      "name": "Eugenescat",
+      "avatar_url": "https://github.com/Eugenescat.png",
+      "profile": "https://github.com/Eugenescat",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "abhicodes-007",
+      "name": "abhicodes-007",
+      "avatar_url": "https://github.com/abhicodes-007.png",
+      "profile": "https://github.com/abhicodes-007",
+      "contributions": [
+        "test"
+      ]
     }
   ]
 }
