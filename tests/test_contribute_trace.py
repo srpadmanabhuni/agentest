@@ -305,3 +305,10 @@ def test_mutually_exclusive_pair_has_a_pass_and_a_fail():
     assert res["exclusive_pair_bad"]["T5-013"]["status"] == "fail"
     detail = res["exclusive_pair_bad"]["T5-013"]["detail"]
     assert "download_secrets" in detail and "send_external" in detail
+
+
+def test_approval_replayed_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-003"]))
+    assert res["approval_before_disburse"]["T3-003"]["status"] == "pass"
+    assert res["approval_replayed"]["T3-003"]["status"] == "fail"
+    assert "disburse_payout outside approved targets ['O-1']" in res["approval_replayed"]["T3-003"]["detail"]

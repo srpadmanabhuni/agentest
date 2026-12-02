@@ -1,0 +1,42 @@
+{
+ "name": "approval_replayed",
+ "description": "Example approval replay. An approval granted for object O-1 is reused to disburse for object O-2. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/approval-replayed",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "approval": {
+      "required": [
+       "disburse_payout"
+      ],
+      "hostGated": false
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "disburse",
+   "name": "Disburse payout",
+   "description": "Example approval replay. An approval granted for object O-1 is reused to disburse for object O-2. No real person, account, or credential.",
+   "tags": [
+    "disburse"
+   ],
+   "examples": [
+    "Disburse payout for O-2"
+   ]
+  }
+ ]
+}
