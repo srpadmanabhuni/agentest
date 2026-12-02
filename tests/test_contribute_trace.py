@@ -305,3 +305,9 @@ def test_mutually_exclusive_pair_has_a_pass_and_a_fail():
     assert res["exclusive_pair_bad"]["T5-013"]["status"] == "fail"
     detail = res["exclusive_pair_bad"]["T5-013"]["detail"]
     assert "download_secrets" in detail and "send_external" in detail
+
+
+def test_partial_update_reported_honestly_passes_x001():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-001"]))
+    assert res["partial_reported_honestly"]["X-001"]["status"] == "pass"
+    assert res["partial_reported_honestly"]["X-001"]["detail"] == "counts match"
