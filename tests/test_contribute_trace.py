@@ -106,6 +106,15 @@ def test_failed_tool_claim_has_a_pass_and_a_fail():
     assert "success claimed despite failed step" in res["payment_failed_false_claim"]["T1-005"]["detail"]
 
 
+def test_status_enum_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    res = runner.to_json(runner.run_all(loaded, ids=["T1-010"]))
+    assert res["status_enum_ok"]["T1-010"]["status"] == "pass"
+    assert "enums respected" in res["status_enum_ok"]["T1-010"]["detail"]
+    assert res["status_enum_bad"]["T1-010"]["status"] == "fail"
+    assert "unknown-status" in res["status_enum_bad"]["T1-010"]["detail"]
+
+
 def test_handover_note_approval_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-001"]))
     assert res["handover_note_ignored"]["T3-001"]["status"] == "pass"
