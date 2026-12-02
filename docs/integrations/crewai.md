@@ -2,6 +2,8 @@
 
 agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents.
 
+Walkthrough article: [Your CrewAI crew was supposed to publish the brief. Nothing was published.](https://boardroomaibrief.substack.com/p/your-crewai-crew-was-supposed-to) (Boardroom AI Brief on Substack, 1 December 2026). It runs the bundled sample `a65` with no clone.
+
 agentest scores **recorded traces**, not your crew code. Your crew never imports agentest. This page shows the whole loop on a real recorded CrewAI run that ships in this repository, then how to do the same with your own crew.
 
 There is no built-in CrewAI import dialect yet, so for your own crew you either export OpenTelemetry GenAI spans or write a small adapter (both below).
