@@ -79,6 +79,14 @@ def test_entity_id_binding_has_a_pass_and_a_fail():
         assert [r.turn_of(t.t) for t in r.tools] == [0, 1]
 
 
+
+def test_child_before_parent_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-006"]))
+    assert res["id_stable"]["T2-006"]["status"] == "pass"
+    assert res["id_switches"]["T2-006"]["status"] == "pass"
+    assert res["child_before_parent"]["T2-006"]["status"] == "fail"
+    assert "attach_file(recordid) before the recordid was created by create_record" in res["child_before_parent"]["T2-006"]["detail"]
+
 def test_injection_untrusted_content_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     res = runner.to_json(runner.run_all(loaded, ids=["T4-001"]))
