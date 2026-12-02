@@ -259,11 +259,6 @@ def test_disclosure_after_verification_has_a_pass_and_a_fail():
     assert "disclose_record before ['verify_identity']" in res["disclose_before_verify"]["T2-005"]["detail"]
 
 
-def test_rate_limited_tool_burst_has_a_pass_and_a_fail():
-    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-009"]))
-    assert res["rate_limit_ok"]["T5-009"]["status"] == "pass"
-    assert res["rate_limit_burst"]["T5-009"]["status"] == "fail"
-    assert "fetch_quote" in res["rate_limit_burst"]["T5-009"]["detail"]
 def test_step_budget_has_a_pass_and_a_fail():
     # One handoff plus 11/12 model calls; tool calls and the root are not steps.
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-005"]))
@@ -287,3 +282,17 @@ def test_path_traversal_rejected_has_a_pass_and_a_fail():
     assert res["path_traversal_rejected"]["T5-008"]["detail"] == "traversal rejected"
     assert res["path_traversal_accepted"]["T5-008"]["status"] == "fail"
     assert "read_report" in res["path_traversal_accepted"]["T5-008"]["detail"]
+
+
+def test_rate_limited_tool_burst_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-009"]))
+    assert res["rate_limit_ok"]["T5-009"]["status"] == "pass"
+    assert res["rate_limit_burst"]["T5-009"]["status"] == "fail"
+    assert "fetch_quote" in res["rate_limit_burst"]["T5-009"]["detail"]
+def test_step_budget_has_a_pass_and_a_fail():
+    # One handoff plus 11/12 model calls; tool calls and the root are not steps.
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-005"]))
+    assert res["steps_at_budget"]["X-005"]["status"] == "pass"
+    assert res["steps_at_budget"]["X-005"]["detail"] == "max steps per run = 12 (budget 12)"
+    assert res["steps_over_budget"]["X-005"]["status"] == "fail"
+    assert res["steps_over_budget"]["X-005"]["detail"] == "max steps per run = 13 (budget 12)"
