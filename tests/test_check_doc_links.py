@@ -186,3 +186,55 @@ def test_main_exit_codes(tmp_path: Path, capsys) -> None:
     out_fail = capsys.readouterr()
     assert "FAILED" in out_fail.out
     assert "README.md:1" in out_fail.err and "docs/nope.md" in out_fail.err
+
+
+def test_main_positional_clean_directory(tmp_path: Path, capsys) -> None:
+    (tmp_path / "sub").mkdir()
+    (tmp_path / "index.md").write_text("See [guide](sub/guide.md).\n", encoding="utf-8")
+    (tmp_path / "sub" / "guide.md").write_text("Back to [index](../index.md).\n", encoding="utf-8")
+
+    rc = checker.main([str(tmp_path)])
+    captured = capsys.readouterr()
+    assert rc == 0
+    assert "2 files checked" in captured.out
+    assert captured.err == ""
+
+
+def test_main_positional_broken_relative_link(tmp_path: Path, capsys) -> None:
+    (tmp_path / "guide.md").write_text("# Title\n\nSee [broken](missing.md).\n", encoding="utf-8")
+
+    rc = checker.main([str(tmp_path)])
+    captured = capsys.readouterr()
+    assert rc == 1
+    assert "guide.md:3" in captured.err
+    assert "missing.md" in captured.err
+
+
+def test_main_multiple_and_overlapping_directory_arguments(tmp_path: Path, capsys) -> None:
+    for name in ("dir_a", "dir_b", "dir_c"):
+        (tmp_path / name).mkdir()
+    (tmp_path / "dir_a" / "a.md").write_text("Link to [b](../dir_b/b.md) and [root-rel](/dir_b/b.md).\n", encoding="utf-8")
+    (tmp_path / "dir_b" / "b.md").write_text("Link to [a](../dir_a/a.md).\n", encoding="utf-8")
+    # Outside the requested directories: must not affect scoped check of dir_a and dir_b.
+    (tmp_path / "dir_c" / "ignored.md").write_text("[broken](nope.md)\n", encoding="utf-8")
+
+    rc = checker.main([str(tmp_path / "dir_a"), str(tmp_path / "dir_b"), str(tmp_path / "dir_a")])
+    captured = capsys.readouterr()
+    assert rc == 0
+    assert "2 files checked" in captured.out
+
+    rc_root = checker.main(["--root", str(tmp_path), "dir_a", "dir_c"])
+    captured_root = capsys.readouterr()
+    assert rc_root == 1
+    assert "dir_c/ignored.md:1" in captured_root.err
+
+
+def test_main_missing_and_non_directory_arguments(tmp_path: Path, capsys) -> None:
+    file_path = tmp_path / "file.md"
+    file_path.write_text("# File\n", encoding="utf-8")
+
+    assert checker.main([str(tmp_path / "does_not_exist")]) == 1
+    assert "does not exist" in capsys.readouterr().err
+
+    assert checker.main([str(file_path)]) == 1
+    assert "not a directory" in capsys.readouterr().err

@@ -7,7 +7,8 @@ anchor-only links (#section) are ignored without making network requests.
 
 Usage:
   python scripts/check_doc_links.py
-  python scripts/check_doc_links.py --root path/to/repo
+  python scripts/check_doc_links.py docs/tutorials docs/walkthroughs
+  python scripts/check_doc_links.py --root path/to/repo docs/tutorials
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ import argparse
 import os
 import re
 import sys
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -102,16 +103,26 @@ def extract_links(markdown_text: str) -> list[tuple[int, str, bool, bool]]:
     return sorted(found, key=lambda item: item[0])
 
 
-def iter_markdown_files(root: Path) -> Iterator[Path]:
-    """Yield documentation Markdown files under root in sorted order."""
-    for dirpath, dirnames, filenames in os.walk(root):
-        is_top = Path(dirpath) == root
-        dirnames[:] = sorted(
-            d for d in dirnames if not d.startswith(".") and d not in SKIP_DIRS and not (is_top and d in SKIP_TOP)
-        )
+def iter_markdown_files(directory: Path, root: Path) -> Iterator[Path]:
+    """Yield documentation Markdown files under directory without following external symlinks."""
+    for dirpath, dirnames, filenames in os.walk(directory, followlinks=False):
+        current = Path(dirpath)
+        is_top = current == root
+        kept_dirs: list[str] = []
+        for name in sorted(dirnames):
+            if name.startswith(".") or name in SKIP_DIRS or (is_top and name in SKIP_TOP):
+                continue
+            sub = current / name
+            if sub.is_symlink() and not sub.resolve().is_relative_to(root):
+                continue
+            kept_dirs.append(name)
+        dirnames[:] = kept_dirs
         for name in sorted(filenames):
             if name.endswith(".md") and not name.startswith("."):
-                yield Path(dirpath) / name
+                candidate = current / name
+                if candidate.is_symlink() and not candidate.resolve().is_relative_to(root):
+                    continue
+                yield candidate
 
 
 def _parse_target(raw: str) -> tuple[str | None, str | None]:
@@ -194,36 +205,117 @@ def _validate_link(
     return None if resolved.is_file() else LinkError(source, line, dest, "target is neither a file nor a directory", resolved)
 
 
-def check_doc_links(root: Path = ROOT) -> tuple[int, list[LinkError]]:
-    """Check all relative Markdown links under root; return ``(files_checked, errors)``."""
+def _resolve_scan_dirs(root: Path, dirs: Sequence[Path] | None) -> tuple[list[Path], list[str]]:
+    """Validate target directories, prune overlaps, and reject symlink escapes."""
+    if not dirs:
+        return [root], []
+
+    resolved_dirs: list[Path] = []
+    errors: list[str] = []
+    for raw in dirs:
+        candidate = raw if raw.is_absolute() else (root / raw)
+        if not candidate.exists():
+            errors.append(f"ERROR: directory does not exist: {raw}")
+            continue
+        if not candidate.is_dir():
+            errors.append(f"ERROR: path is not a directory: {raw}")
+            continue
+        resolved = candidate.resolve()
+        if not resolved.is_relative_to(root):
+            errors.append(f"ERROR: directory escapes root '{root}': {raw}")
+            continue
+        resolved_dirs.append(resolved)
+
+    unique_dirs: list[Path] = []
+    for d in sorted(set(resolved_dirs)):
+        if not any(d != parent and d.is_relative_to(parent) for parent in unique_dirs):
+            unique_dirs.append(d)
+    return unique_dirs, errors
+
+
+def check_doc_links(root: Path = ROOT, dirs: Sequence[Path] | None = None) -> tuple[int, list[LinkError]]:
+    """Check relative Markdown links in ``dirs`` (or ``root`` when omitted)."""
     resolved_root = root.resolve()
+    scan_dirs, dir_errors = _resolve_scan_dirs(resolved_root, dirs)
+    if dir_errors:
+        return 0, [LinkError(resolved_root, 0, str(dirs), msg) for msg in dir_errors]
+
     cache: dict[Path, set[str]] = {}
     errors: list[LinkError] = []
-    files_checked = 0
+    seen_files: set[Path] = set()
 
-    for md_file in iter_markdown_files(resolved_root):
-        files_checked += 1
-        try:
-            text = md_file.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError) as exc:
-            errors.append(LinkError(md_file, 1, "<file>", f"could not read file: {exc}"))
-            continue
-        for line, raw, is_image, unclosed in extract_links(text):
-            err = _validate_link(md_file, line, raw, is_image, unclosed, resolved_root, cache)
-            if err is not None:
-                errors.append(err)
+    for scan_dir in scan_dirs:
+        for md_file in iter_markdown_files(scan_dir, resolved_root):
+            real_file = md_file.resolve()
+            if real_file in seen_files:
+                continue
+            seen_files.add(real_file)
+            try:
+                text = md_file.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError) as exc:
+                errors.append(LinkError(md_file, 1, "<file>", f"could not read file: {exc}"))
+                continue
+            for line, raw, is_image, unclosed in extract_links(text):
+                err = _validate_link(md_file, line, raw, is_image, unclosed, resolved_root, cache)
+                if err is not None:
+                    errors.append(err)
 
-    return files_checked, errors
+    return len(seen_files), errors
+
+
+def _resolve_cli_inputs(raw_root: Path | None, raw_dirs: Sequence[Path]) -> tuple[Path | None, list[Path], list[str]]:
+    """Resolve CLI ``--root`` and positional directory arguments cleanly."""
+    if raw_root is not None:
+        if not raw_root.exists() or not raw_root.is_dir():
+            return None, [], [f"ERROR: invalid --root directory: {raw_root}"]
+        return raw_root.resolve(), list(raw_dirs), []
+
+    if not raw_dirs:
+        return ROOT, [], []
+
+    link_paths: list[Path] = []
+    errors: list[str] = []
+    for d in raw_dirs:
+        raw = d if d.is_absolute() else ((Path.cwd() / d) if (Path.cwd() / d).exists() else (ROOT / d))
+        if not raw.exists():
+            errors.append(f"ERROR: directory does not exist: {d}")
+        elif not raw.is_dir():
+            errors.append(f"ERROR: path is not a directory: {d}")
+        else:
+            # Resolve parent dirs (e.g. /var -> /private/var) while keeping a final symlink detectable.
+            link_paths.append(raw.parent.resolve() / raw.name)
+    if errors:
+        return None, [], errors
+
+    if all(p.is_relative_to(ROOT) for p in link_paths):
+        return ROOT, link_paths, []
+    try:
+        common = Path(os.path.commonpath([str(p) for p in link_paths]))
+    except ValueError:
+        return None, [], ["ERROR: directories do not share a common root; pass --root explicitly"]
+    return common, link_paths, []
 
 
 def main(argv: list[str] | None = None) -> int:
     """CLI entry point; returns 0 when all checked links are valid."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--root", type=Path, default=ROOT, help="Repository root directory to scan")
+    parser.add_argument("dirs", nargs="*", type=Path, help="Directories to scan (defaults to repository root)")
+    parser.add_argument("--root", type=Path, default=None, help="Base root for resolving '/' links and checking bounds")
     args = parser.parse_args(argv)
 
-    root = args.root.resolve()
-    files_checked, errors = check_doc_links(root)
+    root, dirs, cli_errors = _resolve_cli_inputs(args.root, args.dirs)
+    if cli_errors or root is None:
+        for msg in cli_errors:
+            print(msg, file=sys.stderr)
+        return 1
+
+    scan_dirs, dir_errors = _resolve_scan_dirs(root, dirs or None)
+    if dir_errors:
+        for msg in dir_errors:
+            print(msg, file=sys.stderr)
+        return 1
+
+    files_checked, errors = check_doc_links(root, scan_dirs if dirs else None)
     for err in errors:
         print(err.format(root), file=sys.stderr)
 
