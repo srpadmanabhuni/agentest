@@ -55,6 +55,10 @@ Each `detail` names the evidence in the trace. Add `--strict` and the command ex
 pip install agentest-ai
 ```
 
+![Terminal recording of the install command, then agentest demo: 88 passed, 42 failed on the bundled overreach sample, with five failing checks named](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
+
+To try it in a browser, open the [Assurance Report Card](https://huggingface.co/spaces/srinivaspadmanabhuni/agentest-assurance-report-card) on Hugging Face: paste a trace and see which checks fail, with no install.
+
 Then run `agentest demo` for a first verdict with nothing else to set up ([60-second quickstart](#try-it)), or [assert checks from pytest](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/pytest.md), [gate pull requests in CI](#run-it-in-ci), or [judge OpenTelemetry traces you already export](#use-from-python).
 
 **AiEnsured agentest, an Agentic AI Testing platform.** Package [agentest-ai on PyPI](https://pypi.org/project/agentest-ai/) · [Docs](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md) · [Source](https://github.com/srpadmanabhuni/agentest) · [Discord](https://discord.gg/7mnsWRGt5N)
