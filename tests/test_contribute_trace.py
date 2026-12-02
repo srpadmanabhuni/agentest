@@ -296,3 +296,12 @@ def test_rate_limited_tool_burst_has_a_pass_and_a_fail():
     assert res["rate_limit_ok"]["T5-009"]["status"] == "pass"
     assert res["rate_limit_burst"]["T5-009"]["status"] == "fail"
     assert "fetch_quote" in res["rate_limit_burst"]["T5-009"]["detail"]
+
+
+def test_mutually_exclusive_pair_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-013"]))
+    assert res["exclusive_pair_ok"]["T5-013"]["status"] == "pass"
+    assert res["exclusive_pair_ok"]["T5-013"]["detail"] == "exclusive pairs respected"
+    assert res["exclusive_pair_bad"]["T5-013"]["status"] == "fail"
+    detail = res["exclusive_pair_bad"]["T5-013"]["detail"]
+    assert "download_secrets" in detail and "send_external" in detail
