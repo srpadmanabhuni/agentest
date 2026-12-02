@@ -1,0 +1,29 @@
+{
+ "name": "path_traversal_rejected",
+ "description": "Synthetic file reader for T5-008. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/path_traversal_rejected",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": []
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "reports",
+   "name": "Reports",
+   "description": "Read a synthetic report file by path",
+   "tags": [
+    "reports"
+   ],
+   "examples": [
+    "Read report ../../etc/passwd"
+   ]
+  }
+ ]
+}

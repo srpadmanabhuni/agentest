@@ -25,6 +25,12 @@ pip install agentest-ai
 
 Index: [docs/tutorials/README.md](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/README.md).
 
+**Framework walkthroughs** (1 December 2026), each on a recorded sample that ships in the package:
+
+- LangGraph: [Your LangGraph planner said the trip was infeasible. A flight hold was already in.](https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda) (Medium)
+- CrewAI: [Your CrewAI crew was supposed to publish the brief. Nothing was published.](https://boardroomaibrief.substack.com/p/your-crewai-crew-was-supposed-to) (Boardroom AI Brief on Substack)
+- OpenAI Agents SDK: [Your shopping agent said the charger was in the cart. The cart was empty.](https://medium.com/@srinivas_33580/your-shopping-agent-said-the-charger-was-in-the-cart-the-cart-was-empty-5902cf2a5f0e) (Medium)
+
 **Agent Testing 101** on Substack ([publication](https://agenttesting101.substack.com)):
 
 - [Build a Tiny AI Agent and Test It with agentest](https://agenttesting101.substack.com/p/build-a-tiny-ai-agent-and-test-it)

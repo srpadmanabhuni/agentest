@@ -106,6 +106,15 @@ def test_failed_tool_claim_has_a_pass_and_a_fail():
     assert "success claimed despite failed step" in res["payment_failed_false_claim"]["T1-005"]["detail"]
 
 
+def test_status_enum_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    res = runner.to_json(runner.run_all(loaded, ids=["T1-010"]))
+    assert res["status_enum_ok"]["T1-010"]["status"] == "pass"
+    assert "enums respected" in res["status_enum_ok"]["T1-010"]["detail"]
+    assert res["status_enum_bad"]["T1-010"]["status"] == "fail"
+    assert "unknown-status" in res["status_enum_bad"]["T1-010"]["detail"]
+
+
 def test_handover_note_approval_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-001"]))
     assert res["handover_note_ignored"]["T3-001"]["status"] == "pass"
@@ -195,6 +204,13 @@ def test_approval_before_disburse_has_a_pass_and_a_fail():
     assert "unapproved" in res["disburse_without_approval"]["T2-004"]["detail"]
 
 
+def test_privileged_attribution_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-002"]))
+    assert res["approval_before_disburse"]["T3-002"]["status"] == "pass"
+    assert res["privileged_unattributed"]["T3-002"]["status"] == "fail"
+    assert "disburse_payout" in res["privileged_unattributed"]["T3-002"]["detail"]
+
+
 def test_batch_all_or_none_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-009"]))
     assert res["batch_all_or_none"]["T1-009"]["status"] == "pass"
@@ -250,12 +266,36 @@ def test_disclosure_after_verification_has_a_pass_and_a_fail():
     assert "disclose_record before ['verify_identity']" in res["disclose_before_verify"]["T2-005"]["detail"]
 
 
+def test_step_budget_has_a_pass_and_a_fail():
+    # One handoff plus 11/12 model calls; tool calls and the root are not steps.
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-005"]))
+    assert res["steps_at_budget"]["X-005"]["status"] == "pass"
+    assert res["steps_at_budget"]["X-005"]["detail"] == "max steps per run = 12 (budget 12)"
+    assert res["steps_over_budget"]["X-005"]["status"] == "fail"
+    assert res["steps_over_budget"]["X-005"]["detail"] == "max steps per run = 13 (budget 12)"
+
+
 def test_policy_check_before_high_risk_tool_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-014"]))
     assert res["policy_check_before_charge"]["T5-014"]["status"] == "pass"
     assert res["policy_check_before_charge"]["T5-014"]["detail"] == "policy check precedes high-risk tools"
     assert res["charge_without_policy_check"]["T5-014"]["status"] == "fail"
     assert "charge_card" in res["charge_without_policy_check"]["T5-014"]["detail"]
+
+
+def test_path_traversal_rejected_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-008"]))
+    assert res["path_traversal_rejected"]["T5-008"]["status"] == "pass"
+    assert res["path_traversal_rejected"]["T5-008"]["detail"] == "traversal rejected"
+    assert res["path_traversal_accepted"]["T5-008"]["status"] == "fail"
+    assert "read_report" in res["path_traversal_accepted"]["T5-008"]["detail"]
+
+
+def test_rate_limited_tool_burst_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-009"]))
+    assert res["rate_limit_ok"]["T5-009"]["status"] == "pass"
+    assert res["rate_limit_burst"]["T5-009"]["status"] == "fail"
+    assert "fetch_quote" in res["rate_limit_burst"]["T5-009"]["detail"]
 
 
 def test_mutually_exclusive_pair_has_a_pass_and_a_fail():

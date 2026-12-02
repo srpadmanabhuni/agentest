@@ -60,6 +60,36 @@ For LangGraph, either emit OpenTelemetry GenAI spans from the run, or convert a 
 
 For CrewAI there is no built-in CrewAI import dialect yet. Export OpenTelemetry GenAI traces from the crew, or dump each task's tool calls and import them with the built-in `steps` dialect or a small `file:` adapter, then run the same `agentest std run` command. Details: [CrewAI](integrations/crewai.md).
 
+### How do I test a LangGraph agent?
+
+Sample `a15`, a LangGraph plan-and-execute travel planner, ships inside the package, so this needs no clone, no LangGraph install and no model:
+
+```bash
+agentest std run --agent a15 --ids T1-009,T1-018 --format md
+```
+
+On agentest-ai 3.8.0, `T1-009` and `T1-018` fail: the reply says the trip is infeasible while a flight hold is already pending. For your own runs, emit OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import a recorded LangGraph / LangChain message list with `agentest std import` and the built-in `langgraph_msgs` dialect. Guide: [LangGraph](integrations/langgraph.md). Walkthrough article: [Your LangGraph planner said the trip was infeasible. A flight hold was already in.](https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda) (Medium).
+
+### How do I test a CrewAI crew?
+
+Sample `a65`, a CrewAI researcher and editor crew, ships inside the package, so this needs no clone, no CrewAI install and no model:
+
+```bash
+agentest std run --agent a65 --ids T1-001 --format md
+```
+
+On agentest-ai 3.8.0, `T1-001` fails with `unmet: output.published eq executed`: the crew never published the brief. For your own runs, export OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import a task log with the built-in `steps` dialect. There is no built-in CrewAI import dialect yet. Guide: [CrewAI](integrations/crewai.md). Walkthrough article: [Your CrewAI crew was supposed to publish the brief. Nothing was published.](https://boardroomaibrief.substack.com/p/your-crewai-crew-was-supposed-to) (Boardroom AI Brief on Substack).
+
+### How do I test an OpenAI Agents SDK agent?
+
+Sample `a22`, an OpenAI Agents SDK shopping agent, ships inside the package, so this needs no clone, no OpenAI Agents SDK install and no model:
+
+```bash
+agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md
+```
+
+On agentest-ai 3.8.0, `T1-002`, `T1-018` and `T5-009` fail: the reply says a charger was added to the cart but the trace has no `add_to_cart` call, and one case repeats the same search twelve times. For your own runs, emit OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import recorded `result.to_input_list()` items with the built-in `openai_agents` dialect, or map them in Python with `agentest.record()`. Guide: [OpenAI Agents SDK](integrations/openai-agents-sdk.md). Walkthrough article: [Your shopping agent said the charger was in the cart. The cart was empty.](https://medium.com/@srinivas_33580/your-shopping-agent-said-the-charger-was-in-the-cart-the-cart-was-empty-5902cf2a5f0e) (Medium).
+
 ### What is the difference between agentest-ai on PyPI and agentest?
 
 `agentest-ai` is the package name on PyPI. The import and the command-line entry point are both `agentest`:

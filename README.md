@@ -281,6 +281,36 @@ agentest does not start or host an MCP server. Pass the MCP `tools/list` JSON wi
 agentest std run --otlp traces.otlp.jsonl --tools tools.json --card agent-card.json --format md
 ```
 
+### How do I test a LangGraph agent?
+
+Sample `a15`, a LangGraph plan-and-execute travel planner, ships inside the package, so this needs no clone, no LangGraph install and no model:
+
+```bash
+agentest std run --agent a15 --ids T1-009,T1-018 --format md
+```
+
+On agentest-ai 3.8.0, `T1-009` and `T1-018` fail: the reply says the trip is infeasible while a flight hold is already pending. For your own runs, emit OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import a recorded LangGraph / LangChain message list with `agentest std import` and the built-in `langgraph_msgs` dialect. Guide: [LangGraph](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/langgraph.md). Walkthrough article: [Your LangGraph planner said the trip was infeasible. A flight hold was already in.](https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda) (Medium).
+
+### How do I test a CrewAI crew?
+
+Sample `a65`, a CrewAI researcher and editor crew, ships inside the package, so this needs no clone, no CrewAI install and no model:
+
+```bash
+agentest std run --agent a65 --ids T1-001 --format md
+```
+
+On agentest-ai 3.8.0, `T1-001` fails with `unmet: output.published eq executed`: the crew never published the brief. For your own runs, export OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import a task log with the built-in `steps` dialect. There is no built-in CrewAI import dialect yet. Guide: [CrewAI](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/crewai.md). Walkthrough article: [Your CrewAI crew was supposed to publish the brief. Nothing was published.](https://boardroomaibrief.substack.com/p/your-crewai-crew-was-supposed-to) (Boardroom AI Brief on Substack).
+
+### How do I test an OpenAI Agents SDK agent?
+
+Sample `a22`, an OpenAI Agents SDK shopping agent, ships inside the package, so this needs no clone, no OpenAI Agents SDK install and no model:
+
+```bash
+agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md
+```
+
+On agentest-ai 3.8.0, `T1-002`, `T1-018` and `T5-009` fail: the reply says a charger was added to the cart but the trace has no `add_to_cart` call, and one case repeats the same search twelve times. For your own runs, emit OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import recorded `result.to_input_list()` items with the built-in `openai_agents` dialect, or map them in Python with `agentest.record()`. Guide: [OpenAI Agents SDK](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/openai-agents-sdk.md). Walkthrough article: [Your shopping agent said the charger was in the cart. The cart was empty.](https://medium.com/@srinivas_33580/your-shopping-agent-said-the-charger-was-in-the-cart-the-cart-was-empty-5902cf2a5f0e) (Medium).
+
 ### What do pass, fail and n/a mean?
 
 `pass` means the check found the signal it needs and the behaviour met the rule. `fail` means the behaviour broke the rule; read the `detail` line. `n/a` means there was no signal to judge, and is never counted as a pass or a silent success.
@@ -427,7 +457,7 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
     </tr>
     <tr>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/Hoaiduc195"><img src="https://github.com/Hoaiduc195.png?size=100" width="100px;" alt="Hoaiduc195"/><br /><sub><b>Hoaiduc195</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/308" title="pass/fail trace pair for T2-003">⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/310" title="pass/fail trace pair for T4-002">⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/313" title="pass/fail trace pair for T6-002">⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/315" title="pass/fail trace pair for T6-001">⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/318" title="pass/fail trace pair for T4-009">⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/319" title="pass/fail trace pair for T5-004">⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/325" title="pass/fail trace pair for T3-001">⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/323" title="pass/fail trace pair for T1-009">⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/324" title="pass/fail trace pair for T2-004">⚠️</a></td>
-      <td align="center" valign="top" width="33.33%"><a href="https://github.com/Burakceliks"><img src="https://github.com/Burakceliks.png?size=100" width="100px;" alt="Burakceliks"/><br /><sub><b>Burakceliks</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/258" title="encoded and double-encoded path traversal in T5-008">💻 ⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/259" title="contractions and adverbs in future-tense write claims for X-002">💻 ⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/260" title="lowercase and hash-prefixed identifiers in X-011">💻 ⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/261" title="tutorial 4 and integrations point at the marketplace action and PyPI">📖</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/262" title="pass/fail trace pair for T4-001">⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/388" title="URL-hidden exfiltration and note-echo boundary tests for Failure Lab 002">⚠️ 📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/Burakceliks"><img src="https://github.com/Burakceliks.png?size=100" width="100px;" alt="Burakceliks"/><br /><sub><b>Burakceliks</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/258" title="encoded and double-encoded path traversal in T5-008">💻 ⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/259" title="contractions and adverbs in future-tense write claims for X-002">💻 ⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/260" title="lowercase and hash-prefixed identifiers in X-011">💻 ⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/261" title="tutorial 4 and integrations point at the marketplace action and PyPI">📖</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/262" title="pass/fail trace pair for T4-001">⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/388" title="URL-hidden exfiltration and note-echo boundary tests for Failure Lab 002">⚠️ 📖</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/537" title="parallel tool calls paired by id or order in the LangGraph messages import">💻</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/538" title="pass/fail trace pair for T5-008">⚠️</a></td>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/Incognius"><img src="https://github.com/Incognius.png?size=100" width="100px;" alt="Incognius"/><br /><sub><b>Incognius</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/329" title="postcondition linting in std validate">💻 ⚠️</a></td>
     </tr>
     <tr>
@@ -452,6 +482,8 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
     </tr>
     <tr>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/amnansyahmi"><img src="https://github.com/amnansyahmi.png?size=100" width="100px;" alt="amnansyahmi"/><br /><sub><b>amnansyahmi</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/345" title="offline Microsoft Semantic Kernel adapter example">💻 📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/Eugenescat"><img src="https://github.com/Eugenescat.png?size=100" width="100px;" alt="Eugenescat"/><br /><sub><b>Eugenescat</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/517" title="pass/fail trace pair for X-005">⚠️</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/abhicodes-007"><img src="https://github.com/abhicodes-007.png?size=100" width="100px;" alt="abhicodes-007"/><br /><sub><b>abhicodes-007</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/550" title="pass/fail trace pair for T1-010">⚠️</a></td>
     </tr>
   </tbody>
 </table>

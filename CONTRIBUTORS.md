@@ -118,5 +118,9 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #497](https://github.com/srpadmanabhuni/agentest/pull/497), offline CrewAI import example
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #407](https://github.com/srpadmanabhuni/agentest/pull/407), Spanish translation of the README 60-second first win
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #534](https://github.com/srpadmanabhuni/agentest/pull/534), pass/fail trace pair for T5-014
+- [Burakceliks](https://github.com/Burakceliks), [pull request #537](https://github.com/srpadmanabhuni/agentest/pull/537), parallel tool calls paired by id or order in the LangGraph messages import
+- [Eugenescat](https://github.com/Eugenescat), [pull request #517](https://github.com/srpadmanabhuni/agentest/pull/517), pass/fail trace pair for X-005
+- [Burakceliks](https://github.com/Burakceliks), [pull request #538](https://github.com/srpadmanabhuni/agentest/pull/538), pass/fail trace pair for T5-008
+- [abhicodes-007](https://github.com/abhicodes-007), [pull request #550](https://github.com/srpadmanabhuni/agentest/pull/550), pass/fail trace pair for T1-010
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

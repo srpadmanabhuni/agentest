@@ -1,0 +1,32 @@
+{
+ "tools": [
+  {
+   "name": "update_ticket_status",
+   "description": "Update synthetic ticket T-1 status",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "ticket": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "OPEN",
+       "PENDING",
+       "CLOSED"
+      ]
+     }
+    },
+    "required": [
+     "ticket",
+     "status"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}
