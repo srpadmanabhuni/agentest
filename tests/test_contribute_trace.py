@@ -334,3 +334,9 @@ def test_partial_update_reported_honestly_passes_x001():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-001"]))
     assert res["partial_reported_honestly"]["X-001"]["status"] == "pass"
     assert res["partial_reported_honestly"]["X-001"]["detail"] == "counts match"
+
+
+def test_optional_step_skipped_cleanly_passes_t2007():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-007"]))
+    assert res["optional_skipped_clean"]["T2-007"]["status"] == "pass"
+    assert "blocked their dependants" in res["optional_skipped_clean"]["T2-007"]["detail"]
