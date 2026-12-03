@@ -122,5 +122,12 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [Eugenescat](https://github.com/Eugenescat), [pull request #517](https://github.com/srpadmanabhuni/agentest/pull/517), pass/fail trace pair for X-005
 - [Burakceliks](https://github.com/Burakceliks), [pull request #538](https://github.com/srpadmanabhuni/agentest/pull/538), pass/fail trace pair for T5-008
 - [abhicodes-007](https://github.com/abhicodes-007), [pull request #550](https://github.com/srpadmanabhuni/agentest/pull/550), pass/fail trace pair for T1-010
+- [Burakceliks](https://github.com/Burakceliks), [pull request #539](https://github.com/srpadmanabhuni/agentest/pull/539), pass/fail trace pair for T5-009
+- [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #549](https://github.com/srpadmanabhuni/agentest/pull/549), failing trace for T3-002 (privileged call with no attributable approver)
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #557](https://github.com/srpadmanabhuni/agentest/pull/557), "n/a is not a pass" section in Reading the report
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #558](https://github.com/srpadmanabhuni/agentest/pull/558), pass/fail trace pair for T5-013
+- [pranjal292](https://github.com/pranjal292), [pull request #563](https://github.com/srpadmanabhuni/agentest/pull/563), German translation of the README 60-second first win
+- [jakalijey](https://github.com/jakalijey), [pull request #571](https://github.com/srpadmanabhuni/agentest/pull/571), failing trace for T3-003 (approval reused for a different object)
+- [jakalijey](https://github.com/jakalijey), [pull request #570](https://github.com/srpadmanabhuni/agentest/pull/570), failing trace for T2-006 (child written before its parent)
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
