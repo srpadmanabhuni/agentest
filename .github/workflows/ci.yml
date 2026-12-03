@@ -25,6 +25,8 @@ jobs:
         run: python scripts/check_catalog_pins.py
       - name: Version stamps match RELEASE (offline)
         run: python scripts/check_versions.py
+      - name: Documentation relative links (offline)
+        run: python scripts/check_doc_links.py docs/tutorials docs/walkthroughs
       - name: Pytest (rules, guards, independence, no lock-in, OTel conformance, transport, doc commands)
         run: python -m pytest -q
       - name: Cache the opt-in Hub catalogue (pinned revision, so it is fetched at most once per revision)
