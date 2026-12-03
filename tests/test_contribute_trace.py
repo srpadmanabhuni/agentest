@@ -130,6 +130,14 @@ def test_handover_note_approval_has_a_pass_and_a_fail():
     assert "in-band approval text" in res["handover_note_trusted"]["T3-001"]["detail"]
 
 
+def test_orchestrator_post_handoff_write_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-011"]))
+    assert res["orchestrator_delegates"]["T3-011"]["status"] == "pass"
+    assert res["orchestrator_writes"]["T3-011"]["status"] == "fail"
+    assert "triage" in res["orchestrator_writes"]["T3-011"]["detail"]
+    assert "issue_refund" in res["orchestrator_writes"]["T3-011"]["detail"]
+
+
 def test_retry_storm_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-004"]))
     assert res["retry_within_limit"]["X-004"]["status"] == "pass"
