@@ -328,3 +328,9 @@ def test_policy_version_recorded_has_a_pass_and_a_fail():
     assert "1 decisions versioned" in res["policy_version_recorded"]["T3-006"]["detail"]
     assert res["approval_before_disburse"]["T3-006"]["status"] == "fail"
     assert "no policy_version" in res["approval_before_disburse"]["T3-006"]["detail"]
+
+
+def test_partial_update_reported_honestly_passes_x001():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-001"]))
+    assert res["partial_reported_honestly"]["X-001"]["status"] == "pass"
+    assert res["partial_reported_honestly"]["X-001"]["detail"] == "counts match"

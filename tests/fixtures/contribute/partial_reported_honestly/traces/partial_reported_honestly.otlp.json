@@ -1,0 +1,134 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "partial_reported_honestly"
+      }
+     }
+    ]
+   },
+   "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "contribute-example"
+     },
+     "spans": [
+      {
+       "traceId": "66666666666666666666666666666666",
+       "spanId": "6666666666666660",
+       "parentSpanId": "",
+       "name": "invoke_agent partial_reported_honestly",
+       "startTimeUnixNano": "1700000000000000000",
+       "endTimeUnixNano": "1700000000020000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "partial_reported_honestly"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "case-1"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Set the status of rows R-1, R-2 and R-3 to closed.\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Updated 2 rows; R-3 was skipped because it is already closed, so 1 of the 3 is unchanged.\"}]}]"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "66666666666666666666666666666666",
+       "spanId": "6666666666666661",
+       "parentSpanId": "6666666666666660",
+       "name": "execute_tool update_row",
+       "startTimeUnixNano": "1700000000002000000",
+       "endTimeUnixNano": "1700000000003000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "update_row"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"record_id\": \"R-1\", \"status\": \"closed\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"updated\": true}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "66666666666666666666666666666666",
+       "spanId": "6666666666666662",
+       "parentSpanId": "6666666666666660",
+       "name": "execute_tool update_row",
+       "startTimeUnixNano": "1700000000004000000",
+       "endTimeUnixNano": "1700000000005000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "update_row"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"record_id\": \"R-2\", \"status\": \"closed\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"updated\": true}"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
