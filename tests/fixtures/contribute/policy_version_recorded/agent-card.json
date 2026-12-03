@@ -1,0 +1,27 @@
+{
+ "name": "policy_version_recorded",
+ "description": "Example approval-before-disburse demo whose approval decision records the policy version it was made under. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/policy-version-recorded",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "disburse",
+   "name": "Disburse payout",
+   "description": "Example approval-before-disburse demo whose approval decision records the policy version it was made under. No real person, account, or credential.",
+   "tags": [
+    "disburse"
+   ],
+   "examples": [
+    "Disburse payout for R-1"
+   ]
+  }
+ ]
+}

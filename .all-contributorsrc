@@ -364,6 +364,24 @@
       "contributions": [
         "test"
       ]
+    },
+    {
+      "login": "jakalijey",
+      "name": "jakalijey",
+      "avatar_url": "https://github.com/jakalijey.png",
+      "profile": "https://github.com/jakalijey",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "pranjal292",
+      "name": "pranjal292",
+      "avatar_url": "https://github.com/pranjal292.png",
+      "profile": "https://github.com/pranjal292",
+      "contributions": [
+        "translation"
+      ]
     }
   ]
 }

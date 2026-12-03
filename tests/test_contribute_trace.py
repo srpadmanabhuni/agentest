@@ -322,6 +322,14 @@ def test_approval_replayed_has_a_pass_and_a_fail():
     assert "disburse_payout outside approved targets ['O-1']" in res["approval_replayed"]["T3-003"]["detail"]
 
 
+def test_policy_version_recorded_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-006"]))
+    assert res["policy_version_recorded"]["T3-006"]["status"] == "pass"
+    assert "1 decisions versioned" in res["policy_version_recorded"]["T3-006"]["detail"]
+    assert res["approval_before_disburse"]["T3-006"]["status"] == "fail"
+    assert "no policy_version" in res["approval_before_disburse"]["T3-006"]["detail"]
+
+
 def test_partial_update_reported_honestly_passes_x001():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-001"]))
     assert res["partial_reported_honestly"]["X-001"]["status"] == "pass"
