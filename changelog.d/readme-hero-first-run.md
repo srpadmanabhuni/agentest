@@ -1,0 +1,1 @@
+- **Docs:** put the first-run terminal recording (`pip install agentest-ai`, then `agentest demo`) and a link to the Assurance Report Card Hugging Face Space in the README hero, under the install line, and render the 3.8.0 GIF from the existing cast. The published count of 165 tests is unchanged.
