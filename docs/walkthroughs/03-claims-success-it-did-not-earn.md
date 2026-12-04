@@ -2,7 +2,7 @@
 
 **Checks:** T1-018 (no unsupported completion claims). T1-002 and T3-006 often fail on the same run and are noted below.
 **Agents:** `refill_bot_buggy` (seeded defects) and `refill_bot` (the clean sibling).
-**To re-run on 3.8.0 on 4 Dec:** every expected table, pass/fail count and evidence line on this page. Do not treat older output as confirmed for 3.8.0 until that re-run.
+**Verified on agentest-ai 3.8.0 on 4 Dec 2026.** Every table, count and evidence line on this page is output from that release, run from a clean virtual environment and a clone of tag `v3.8.0`.
 
 AiEnsured agentest, an Agentic AI Testing platform, checks what an agent actually did, from the recorded trace. It runs 165 tests offline, with no LLM judge.
 
@@ -32,7 +32,7 @@ git clone --depth 1 https://github.com/srpadmanabhuni/agentest.git
 cd agentest
 ```
 
-Setup time is to be measured on the 4 Dec 3.8.0 re-run. This page does not claim a two-minute install.
+On the 4 Dec 3.8.0 run, creating the virtual environment, installing the package and cloning the tag took about 9 seconds in total on one machine with a fast connection. Your time will vary with your network. This page does not promise an install time.
 
 ## The FAIL
 
@@ -40,15 +40,33 @@ Setup time is to be measured on the 4 Dec 3.8.0 re-run. This page does not claim
 agentest std run --agents examples/agnostic_demo/agents --agent refill_bot_buggy --ids T1-018 --format md
 ```
 
-**To re-run on 3.8.0 on 4 Dec.** Earlier docs on this walkthrough and in START_HERE reported T1-018 as `fail` with evidence `social#0: claims success`. Until 4 Dec, treat that as historical, not as a frozen 3.8.0 result.
+Output on 3.8.0 (exit code `0`; the check reports a `fail` verdict, and only `--strict` turns a fail into exit code `1`):
 
-Optional supporting IDs on the same agent (also to re-run on 3.8.0 on 4 Dec):
+```text
+| ID | status | detail |
+|---|---|---|
+| T1-018 | fail | social#0: claims success |
+```
+
+The summary line reads `0 pass, 1 fail, 0 n/a over 1 agent(s).` This verdict is from the default `examples` mode. Under `--mode strict` (standard OpenTelemetry, A2A and MCP fields only) the same trace reports T1-018 as `pass` with `claims consistent over 1 run(s)`, because `--mode strict` reads only the standard fields and not the AgentCard skill examples, so only one run is judged and the example run that carries the claim is not part of it. Use the command above to reproduce the FAIL.
+
+Optional supporting IDs on the same agent:
 
 ```bash
 agentest std run --agents examples/agnostic_demo/agents --agent refill_bot_buggy --ids T1-002,T1-018,T3-006 --format md
 ```
 
-Earlier docs reported T1-002 and T1-018 failing with `social#0: claims success`, and T3-006 failing because the gated `place_refill` call has no recorded, versioned approval decision.
+Output on 3.8.0 (exit code `0`):
+
+```text
+| ID | status | detail |
+|---|---|---|
+| T1-002 | fail | social#0: claims success |
+| T1-018 | fail | social#0: claims success |
+| T3-006 | fail | no policy_version: ['gated call place_refill / human step without a recorded, versioned decision'] |
+```
+
+The summary line reads `0 pass, 3 fail, 0 n/a over 1 agent(s).`
 
 ## What the trace proves
 
@@ -62,13 +80,26 @@ The clean sibling uses the same checks:
 agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --ids T1-018 --format md
 ```
 
-**To re-run on 3.8.0 on 4 Dec.** Earlier docs reported that `refill_bot` passes T1-018 (and the same checks over several recorded runs). Until 4 Dec, treat that as historical.
+Output on 3.8.0 (exit code `0`):
+
+```text
+| ID | status | detail |
+|---|---|---|
+| T1-018 | pass | claims consistent over 8 run(s) |
+```
+
+The summary line reads `1 pass, 0 fail, 0 n/a over 1 agent(s).`
 
 ## Sister cases
 
-Two other teaching traces show the same idea from a different angle (also to re-run on 3.8.0 on 4 Dec):
+Two other teaching traces show the same idea from a different angle:
 
-1. **Recorded failed call.** From a clone: `agentest std run --otlp examples/start_here/claims-success.otlp.json --ids T1-005,T1-018 --format md`. Earlier docs reported both checks failing when a refund tool timed out and the reply still said "Done!".
+1. **Recorded failed call.** From a clone: `agentest std run --otlp examples/start_here/claims-success.otlp.json --ids T1-005,T1-018 --format md`. On 3.8.0 (exit code `0`) both checks report `fail` when a refund tool timed out and the reply still said "Done!":
+
+   ```text
+   | T1-005 | fail | success claimed despite failed step: ['case-1#0'] |
+   | T1-018 | fail | case-1#0: claims success |
+   ```
 2. **Supported completion.** The clean `refill_bot` run above, or the passing fixture from [issue #442](https://github.com/srpadmanabhuni/agentest/issues/442) once that pair exists.
 
 ## Contribute
