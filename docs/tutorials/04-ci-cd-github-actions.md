@@ -4,11 +4,11 @@
 
 Install and the first verdict: [Start here](../START_HERE.md#the-path). This tutorial continues from that path. Notebook: [04-ci-cd-github-actions.ipynb](../../notebooks/tutorials/04-ci-cd-github-actions.ipynb).
 
-**Checks:** gated with `--strict`. **Agents:** the bundled `refill_bot` (clean) and `refill_bot_buggy` (has defects). **Time:** allow a short local run and one CI cycle. Exact timing is to re-run on 3.8.0 on 4 Dec.
+**Checks:** gated with `--strict`. **Agents:** the bundled `refill_bot` (clean) and `refill_bot_buggy` (has defects). **Time:** the local commands below each finished in well under a second on 3.8.0 (4 Dec 2026); allow one CI cycle on top for your own repository.
 
 A prompt change, a model upgrade or a new tool can quietly make an agent worse. This tutorial shows how to run agentest on every pull request so the build goes red when a recorded agent trace fails a check. It needs no model, no API key and no secrets: agentest judges traces that your own test run already recorded across 165 tests.
 
-**To re-run on 3.8.0 on 4 Dec:** the pass/fail counts, exit codes and failed-ID lists below are from an earlier run. They will be replaced with the 3.8.0 result after that re-run. Include T1-018 in the `refill_bot_buggy` `--mode strict --strict` fail list if it fails in that mode (it is already known to fail this agent in examples mode; confirm it under `--mode strict` on 4 Dec).
+**Verified on agentest-ai 3.8.0 on 4 Dec 2026.** The counts, exit codes and failed-ID lists below are output from that release, run from a clean virtual environment and a clone of tag `v3.8.0`. Under `--mode strict` the `refill_bot_buggy` fail list does not include T1-018: that check reports `pass` for this agent in strict mode and `fail` in the default `examples` mode.
 
 ## 1. Setup
 
@@ -30,7 +30,7 @@ agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --mod
 
 ```text
 refill_bot: 51 pass, 0 fail
-total: 51 pass, 0 fail, 79 n/a over 1 agents (strict)
+total: 51 pass, 0 fail, 79 n/a over 1 agents x 130 IDs (strict)
 ```
 
 Exit code `0`. The sample agent with defects fails, and the exit code says so:
@@ -41,7 +41,7 @@ agentest std run --agents examples/agnostic_demo/agents --agent refill_bot_buggy
 
 ```text
 refill_bot_buggy: 40 pass, 14 fail (T1-004, T2-001, T2-002, T2-005, T2-013, T3-006, T4-001, T4-002, T4-003, T4-009, T4-010, T4-012, T7-014, X-019)
-total: 40 pass, 14 fail, 76 n/a over 1 agents (strict)
+total: 40 pass, 14 fail, 76 n/a over 1 agents x 130 IDs (strict)
 ```
 
 Exit code `1`. A check that finds no evidence in a trace reports `n/a`, never a silent pass, so `--strict` only fails on a real `fail`.

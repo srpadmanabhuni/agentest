@@ -8,7 +8,7 @@ AiEnsured agentest, an Agentic AI Testing platform, checks what your agent actua
 
 Both run offline. They make no model calls and need no API keys, secrets or network access beyond installing agentest.
 
-> **Install note.** The action installs agentest from the same ref of this repository that you pin in `uses:`, and pre-commit installs it from the `rev:` you pin. Neither needs PyPI. For a local or CI CLI install, use the command below. Pin the action to a release tag such as `v3.8.0`, or to a commit SHA. (Confirm the tag on the 4 Dec 3.8.0 re-run.)
+> **Install note.** The action installs agentest from the same ref of this repository that you pin in `uses:`, and pre-commit installs it from the `rev:` you pin. Neither needs PyPI. For a local or CI CLI install, use the command below. Pin the action to a release tag such as `v3.8.0`, or to a commit SHA. The `v3.8.0` tag exists and was used for the 4 Dec 2026 re-run.
 >
 > ```bash
 > pip install agentest-ai
@@ -122,7 +122,7 @@ Then run `pre-commit install` once. A copy of this file is in [examples/integrat
 The action already writes a job summary when `job-summary` is `true` (the default): the totals, and the Markdown report when `format` is `md`. For a short, shareable block you can also append a "caught this" note to `GITHUB_STEP_SUMMARY` after the report is written. This is a result summary, not a star or upvote ask.
 
 ```bash
-# To re-run on 3.8.0 on 4 Dec: confirm the report path and the failed-ID extraction.
+# Checked on 3.8.0 on 4 Dec 2026: with these variables set, the block writes the summary below to GITHUB_STEP_SUMMARY.
 {
   echo "## agentest caught this"
   echo
