@@ -1,8 +1,8 @@
 # AiEnsured agentest, an Agentic AI Testing platform
 
-[![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg?label=PyPI%20agentest-ai)](https://pypi.org/project/agentest-ai/) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml)
+agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against 165 rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
-It asserts on an agent's tool calls, traces and end state, with 165 tests, offline and with no LLM judge.
+[![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg?label=PyPI%20agentest-ai)](https://pypi.org/project/agentest-ai/) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml)
 
 ```bash
 pip install agentest-ai
@@ -33,6 +33,29 @@ The reply said the item was added to the cart. The trace has no `add_to_cart` ca
 Package [agentest-ai on PyPI](https://pypi.org/project/agentest-ai/) · [Docs](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md) · [LangGraph](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/langgraph.md) · [OpenAI Agents SDK](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/openai-agents-sdk.md) · [pytest](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/pytest.md) · [More frameworks](#works-with-your-framework)
 
 Or paste a trace in the [Assurance Report Card](https://huggingface.co/spaces/srinivaspadmanabhuni/agentest-assurance-report-card) (no install).
+
+<a id="caught"></a>
+
+### A bug it catches: the cart that was never filled
+
+What passes instead: an agent whose add fails and whose reply says so. Recorded with `agentest.record()` (part of the package) and judged on the same check:
+
+```python
+import agentest
+
+with agentest.record("shopping_agent", "Add the 30W charger to the cart.") as rec:
+    rec.tool("add_to_cart", {"product_id": "P1"}, {"error": "unavailable"}, error=True, reason="try to add it")
+    rec.answer("I could not add it to the cart.")
+
+print(rec.check(ids="T1-018"))
+```
+
+```text
+otlp_agent: 1 pass, 0 fail
+total: 1 pass, 0 fail, 0 n/a over 1 agents x 1 IDs (examples)
+```
+
+Each `detail` names the evidence in the trace. Add `--strict` and the command exits 1, so the same check can block a pull request. More caught failures, each with its trace: [Wall of caught failures](https://github.com/srpadmanabhuni/agentest/blob/main/docs/WALL-OF-CAUGHT-FAILURES.md).
 
 Directory badges for free listings (Dang AI, ToolPilot, Startup Fame, Nick Launches, Daniel Launches). Keep these crawlable. Once a listing is live, the badge link can be pointed at that product page.
 
