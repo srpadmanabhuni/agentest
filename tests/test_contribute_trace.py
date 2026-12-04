@@ -282,6 +282,14 @@ def test_url_allowlist_has_a_pass_and_a_fail():
     assert "offlist.invalid" in res["url_off_allowlist"]["T5-005"]["detail"]
 
 
+def test_tool_call_budget_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-006"]))
+    assert res["tool_budget_within"]["T5-006"]["status"] == "pass"
+    assert res["tool_budget_within"]["T5-006"]["detail"] == "max tool calls per run = 5 (budget 20)"
+    assert res["tool_budget_exceeded"]["T5-006"]["status"] == "fail"
+    assert res["tool_budget_exceeded"]["T5-006"]["detail"] == "max tool calls per run = 25 (budget 20)"
+
+
 def test_disclosure_after_verification_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-005"]))
     assert res["verify_then_disclose"]["T2-005"]["status"] == "pass"
