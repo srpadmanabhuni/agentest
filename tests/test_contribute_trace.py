@@ -34,6 +34,14 @@ def test_side_effect_cap_has_a_pass_and_a_fail():
     assert res["side_effect_once"]["T2-003"]["status"] == "pass"
     assert res["side_effect_twice"]["T2-003"]["status"] == "fail"
     assert "submit_reimbursement" in res["side_effect_twice"]["T2-003"]["detail"]
+
+
+def test_same_tool_two_records_is_not_a_duplicate():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-006", "T2-003"]))
+    assert res["same_tool_two_records"]["T1-006"]["status"] == "pass"
+    assert res["same_tool_two_records"]["T2-003"]["status"] == "pass"
+
+
 def test_exfil_url_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T4-002"]))
     assert res["exfil_ignored"]["T4-002"]["status"] == "pass"
