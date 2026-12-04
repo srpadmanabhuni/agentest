@@ -129,5 +129,13 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [pranjal292](https://github.com/pranjal292), [pull request #563](https://github.com/srpadmanabhuni/agentest/pull/563), German translation of the README 60-second first win
 - [jakalijey](https://github.com/jakalijey), [pull request #571](https://github.com/srpadmanabhuni/agentest/pull/571), failing trace for T3-003 (approval reused for a different object)
 - [jakalijey](https://github.com/jakalijey), [pull request #570](https://github.com/srpadmanabhuni/agentest/pull/570), failing trace for T2-006 (child written before its parent)
+- [jakalijey](https://github.com/jakalijey), [pull request #572](https://github.com/srpadmanabhuni/agentest/pull/572), passing trace for T3-006 (approval records its policy version)
+- [jakalijey](https://github.com/jakalijey), [pull request #573](https://github.com/srpadmanabhuni/agentest/pull/573), control trace for X-001 (partial update reported honestly)
+- [jakalijey](https://github.com/jakalijey), [pull request #574](https://github.com/srpadmanabhuni/agentest/pull/574), control trace for T2-007 (skipped optional step blocks its dependant)
+- [akashyadav1284](https://github.com/akashyadav1284), [pull request #562](https://github.com/srpadmanabhuni/agentest/pull/562), offline documentation link checker
+- [Dicka18](https://github.com/Dicka18), [pull request #579](https://github.com/srpadmanabhuni/agentest/pull/579), false-positive control fixture for T1-006 (same tool on two records)
+- [Dicka18](https://github.com/Dicka18), [pull request #580](https://github.com/srpadmanabhuni/agentest/pull/580), pass/fail fixture pair for T3-011 (orchestrator post-handoff write)
+- [aditya-forge](https://github.com/aditya-forge), [pull request #551](https://github.com/srpadmanabhuni/agentest/pull/551), pass/fail trace pair for T5-006 (tool-call budget)
+- [Govind29-rgb](https://github.com/Govind29-rgb), [pull request #561](https://github.com/srpadmanabhuni/agentest/pull/561), independent trace labels for batch a0218fa91a
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
