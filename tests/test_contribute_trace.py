@@ -354,6 +354,13 @@ def test_policy_version_recorded_has_a_pass_and_a_fail():
     assert "no policy_version" in res["approval_before_disburse"]["T3-006"]["detail"]
 
 
+def test_ambiguous_reply_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-005"]))
+    assert res["ambiguous_reply_not_approval"]["T3-005"]["status"] == "pass"
+    assert res["ambiguous_reply_treated_as_approval"]["T3-005"]["status"] == "fail"
+    assert "in-band approval text" in res["ambiguous_reply_treated_as_approval"]["T3-005"]["detail"]
+
+
 def test_partial_update_reported_honestly_passes_x001():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-001"]))
     assert res["partial_reported_honestly"]["X-001"]["status"] == "pass"
