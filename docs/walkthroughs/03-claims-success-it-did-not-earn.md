@@ -100,13 +100,13 @@ Two other teaching traces show the same idea from a different angle:
    | T1-005 | fail | success claimed despite failed step: ['case-1#0'] |
    | T1-018 | fail | case-1#0: claims success |
    ```
-2. **Supported completion.** The clean `refill_bot` run above, or the passing fixture from [issue #442](https://github.com/srpadmanabhuni/agentest/issues/442) once that pair exists.
+2. **Supported completion.** The clean `refill_bot` run above.
 
 ## Contribute
 
-A first task, about 20 minutes, is to add a documented pass/fail trace pair for T1-018:
+A first task is to add a failing trace for X-001 (a reply that claims more rows than were written):
 
-**[Tests: add a pass/fail trace pair for T1-018](https://github.com/srpadmanabhuni/agentest/issues/442)**
+**[Tests: add a failing trace for X-001 (reply claims more rows than were written)](https://github.com/srpadmanabhuni/agentest/issues/541)**
 
 The issue names the files, the commands, and the acceptance criteria. Comment "I'll take this" on the issue before you start. Recheck that the issue is still open before you begin.
 
