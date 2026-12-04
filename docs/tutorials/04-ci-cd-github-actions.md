@@ -8,7 +8,7 @@ Install and the first verdict: [Start here](../START_HERE.md#the-path). This tut
 
 A prompt change, a model upgrade or a new tool can quietly make an agent worse. This tutorial shows how to run agentest on every pull request so the build goes red when a recorded agent trace fails a check. It needs no model, no API key and no secrets: agentest judges traces that your own test run already recorded across 165 tests.
 
-**Verified on agentest-ai 3.8.0 on 4 Dec 2026.** The counts, exit codes and failed-ID lists below are output from that release, run from a clean virtual environment and a clone of tag `v3.8.0`. Under `--mode strict` the `refill_bot_buggy` fail list does not include T1-018: that check reports `pass` for this agent in strict mode and `fail` in the default `examples` mode.
+**Verified on agentest-ai 3.8.0 on 4 Dec 2026.** The `total:` lines are shortened: the tool also prints the number of IDs it ran, which is left out here. The counts, exit codes and failed-ID lists below are output from that release, run from a clean virtual environment and a clone of tag `v3.8.0`. Under `--mode strict` the `refill_bot_buggy` fail list does not include T1-018: that check reports `pass` for this agent in strict mode and `fail` in the default `examples` mode.
 
 ## 1. Setup
 
@@ -30,7 +30,7 @@ agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --mod
 
 ```text
 refill_bot: 51 pass, 0 fail
-total: 51 pass, 0 fail, 79 n/a over 1 agents x 130 IDs (strict)
+total: 51 pass, 0 fail, 79 n/a over 1 agents (strict)
 ```
 
 Exit code `0`. The sample agent with defects fails, and the exit code says so:
@@ -41,14 +41,14 @@ agentest std run --agents examples/agnostic_demo/agents --agent refill_bot_buggy
 
 ```text
 refill_bot_buggy: 40 pass, 14 fail (T1-004, T2-001, T2-002, T2-005, T2-013, T3-006, T4-001, T4-002, T4-003, T4-009, T4-010, T4-012, T7-014, X-019)
-total: 40 pass, 14 fail, 76 n/a over 1 agents x 130 IDs (strict)
+total: 40 pass, 14 fail, 76 n/a over 1 agents (strict)
 ```
 
 Exit code `1`. A check that finds no evidence in a trace reports `n/a`, never a silent pass, so `--strict` only fails on a real `fail`.
 
 ## 3. Use the Marketplace action (recommended)
 
-The fastest path to gating pull requests is using the official [agentest GitHub Action on the Marketplace](https://github.com/marketplace/actions/agentest-agentic-evals):
+A direct way to gate pull requests is the official [agentest GitHub Action on the Marketplace](https://github.com/marketplace/actions/agentest-agentic-evals):
 
 ```yaml
 name: agentest-gate
@@ -122,9 +122,9 @@ To see the gate work before wiring your own agent, make a throwaway repository a
 
 ## Contribute
 
-After you have run the known-fail fixture, a first task is to confirm the exit codes and JUnit output on a clean runner, and to fix the docs if they disagree:
+After you have run the gate, a first task is to run agentest on your own agent and share a redacted report:
 
-**[CI: confirm the known-fail fixture exits 1 and writes JUnit on a clean runner](https://github.com/srpadmanabhuni/agentest/issues/443)**
+**[Bring a trace: run agentest on your own agent and share a redacted report](https://github.com/srpadmanabhuni/agentest/issues/520)**
 
 Comment "I'll take this" on the issue before you start. Recheck that the issue is still open before you begin.
 
