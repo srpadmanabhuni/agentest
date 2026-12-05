@@ -4,7 +4,7 @@ agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluat
 
 **pytest for AI Agents.** Run 165 deterministic tests against AI agent traces. No LLM judge. No API costs. CI/CD ready.
 
-> **On Product Hunt Tuesday 8 December 2026, 13:31 IST (00:01 PT).** The listing link will be added here when it opens. Try `agentest demo refill` and tell us what it catches.
+> **On Product Hunt Wednesday 9 December 2026, 13:31 IST (00:01 PT).** The listing link will be added here when it opens. Try `agentest demo refill` and tell us what it catches.
 
 **Choose your path**
 
