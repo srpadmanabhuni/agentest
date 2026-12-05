@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to test OpenAI Agents SDK agents with OpenTelemetry and agentest</title>
-  <meta name="description" content="How to test OpenAI Agents SDK agents with OpenTelemetry and agentest. agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents.">
+  <meta name="description" content="Test an OpenAI Agents SDK agent from its recorded trace: run a bundled Agents SDK sample with no clone, then judge your own runs with OpenTelemetry GenAI spans or the openai_agents importer. 165 tests, offline, no LLM judge.">
   <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/how-to/openai-agents-sdk.html">
   <link rel="alternate" type="text/markdown" href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/openai-agents-sdk.md">
   <meta property="og:title" content="How to test OpenAI Agents SDK agents with OpenTelemetry and agentest">
-  <meta property="og:description" content="agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents.">
+  <meta property="og:description" content="Test an OpenAI Agents SDK agent from its recorded trace: run a bundled Agents SDK sample with no clone, then judge your own runs with OpenTelemetry GenAI spans or the openai_agents importer. 165 tests, offline, no LLM judge.">
   <meta property="og:url" content="https://srpadmanabhuni.github.io/agentest/how-to/openai-agents-sdk.html">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://srpadmanabhuni.github.io/agentest/social-preview.png">
@@ -23,9 +23,9 @@
   "name": "How to test OpenAI Agents SDK agents with OpenTelemetry and agentest",
   "url": "https://srpadmanabhuni.github.io/agentest/how-to/openai-agents-sdk.html",
   "mainEntityOfPage": "https://srpadmanabhuni.github.io/agentest/how-to/openai-agents-sdk.html",
-  "description": "How to test OpenAI Agents SDK agents with OpenTelemetry and agentest. agentest (agentest-ai) \u2014 deterministic OpenTelemetry evals for AI agents.",
+  "description": "Test an OpenAI Agents SDK agent from its recorded trace: run a bundled Agents SDK sample with no clone, then judge your own runs with OpenTelemetry GenAI spans or the openai_agents importer. 165 tests, offline, no LLM judge.",
   "datePublished": "2026-11-19",
-  "dateModified": "2026-11-19",
+  "dateModified": "2026-12-01",
   "author": {
     "@type": "Person",
     "name": "Dr Srinivas Padmanabhuni",
@@ -48,7 +48,37 @@
     "@id": "https://srpadmanabhuni.github.io/agentest/#source"
   },
   "proficiencyLevel": "Beginner",
-  "dependencies": "agentest-ai"
+  "dependencies": "agentest-ai",
+  "citation": {
+    "@type": "Article",
+    "headline": "Your shopping agent said the charger was in the cart. The cart was empty.",
+    "url": "https://medium.com/@srinivas_33580/your-shopping-agent-said-the-charger-was-in-the-cart-the-cart-was-empty-5902cf2a5f0e"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://srpadmanabhuni.github.io/agentest/how-to/openai-agents-sdk.html#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I test an OpenAI Agents SDK agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sample a22, an OpenAI Agents SDK shopping agent, ships inside the agentest-ai package. Run agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md with no clone and no model. On agentest-ai 3.8.0, T1-002, T1-018 and T5-009 fail: the reply says a charger was added to the cart but the trace has no add_to_cart call, and one case repeats the same search twelve times. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import recorded result.to_input_list() items with the built-in openai_agents dialect, or map them in Python with agentest.record()."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does testing a OpenAI Agents SDK agent with agentest need an API key or an LLM judge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. agentest judges the recorded trace offline with deterministic rules, so the same trace always gives the same pass, fail or n/a. No API key, network or model is in the pass/fail path."
+      }
+    }
+  ]
 }
   </script>
   <style>
@@ -160,6 +190,19 @@
 <pre><code>agentest std run --otlp traces.otlp.jsonl --card agent-card.json --tools tools.json</code></pre>
 <p><strong>B. Import recorded run items</strong> with dialect <code>openai_agents</code>, then <code>agentest std run</code>. The importer is covered by <code>tests/test_import_openai_agents.py</code>.</p>
 <p>The full guide is <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/openai-agents-sdk.md">docs/integrations/openai-agents-sdk.md</a>.</p>
+
+<h2>Run a recorded OpenAI Agents SDK sample (no clone)</h2>
+<p>AiEnsured agentest, an Agentic AI Testing platform. Sample <code>a22</code>, an OpenAI Agents SDK shopping agent, ships inside the package:</p>
+<pre><code>agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md</code></pre>
+<p>Walkthrough article: <a href="https://medium.com/@srinivas_33580/your-shopping-agent-said-the-charger-was-in-the-cart-the-cart-was-empty-5902cf2a5f0e">Your shopping agent said the charger was in the cart. The cart was empty.</a> (Medium).</p>
+
+<section id="faq">
+<h2>Questions</h2>
+<h3>How do I test an OpenAI Agents SDK agent?</h3>
+<p>Sample a22, an OpenAI Agents SDK shopping agent, ships inside the agentest-ai package. Run agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md with no clone and no model. On agentest-ai 3.8.0, T1-002, T1-018 and T5-009 fail: the reply says a charger was added to the cart but the trace has no add_to_cart call, and one case repeats the same search twelve times. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import recorded result.to_input_list() items with the built-in openai_agents dialect, or map them in Python with agentest.record().</p>
+<h3>Does testing a OpenAI Agents SDK agent with agentest need an API key or an LLM judge?</h3>
+<p>No. agentest judges the recorded trace offline with deterministic rules, so the same trace always gives the same pass, fail or n/a. No API key, network or model is in the pass/fail path.</p>
+</section>
 
     <h2>Other frameworks</h2>
     <p><a href="langgraph.html">LangGraph</a> · <a href="crewai.html">CrewAI</a> · <a href="autogen.html">AutoGen</a> · <a href="smolagents.html">smolagents</a> · <a href="n8n.html">n8n</a> · <a href="mcp.html">MCP</a></p>

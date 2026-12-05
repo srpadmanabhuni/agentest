@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to test LangGraph agents with OpenTelemetry and agentest</title>
-  <meta name="description" content="How to test LangGraph agents with OpenTelemetry and agentest. agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents.">
+  <meta name="description" content="Test a LangGraph agent from its recorded trace: run a bundled LangGraph sample with no clone, then judge your own graph with OpenTelemetry GenAI spans or the langgraph_msgs importer. 165 tests, offline, no LLM judge.">
   <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/how-to/langgraph.html">
   <link rel="alternate" type="text/markdown" href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/langgraph.md">
   <meta property="og:title" content="How to test LangGraph agents with OpenTelemetry and agentest">
-  <meta property="og:description" content="agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents.">
+  <meta property="og:description" content="Test a LangGraph agent from its recorded trace: run a bundled LangGraph sample with no clone, then judge your own graph with OpenTelemetry GenAI spans or the langgraph_msgs importer. 165 tests, offline, no LLM judge.">
   <meta property="og:url" content="https://srpadmanabhuni.github.io/agentest/how-to/langgraph.html">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://srpadmanabhuni.github.io/agentest/social-preview.png">
@@ -23,9 +23,9 @@
   "name": "How to test LangGraph agents with OpenTelemetry and agentest",
   "url": "https://srpadmanabhuni.github.io/agentest/how-to/langgraph.html",
   "mainEntityOfPage": "https://srpadmanabhuni.github.io/agentest/how-to/langgraph.html",
-  "description": "How to test LangGraph agents with OpenTelemetry and agentest. agentest (agentest-ai) \u2014 deterministic OpenTelemetry evals for AI agents.",
+  "description": "Test a LangGraph agent from its recorded trace: run a bundled LangGraph sample with no clone, then judge your own graph with OpenTelemetry GenAI spans or the langgraph_msgs importer. 165 tests, offline, no LLM judge.",
   "datePublished": "2026-11-19",
-  "dateModified": "2026-11-19",
+  "dateModified": "2026-12-01",
   "author": {
     "@type": "Person",
     "name": "Dr Srinivas Padmanabhuni",
@@ -48,7 +48,37 @@
     "@id": "https://srpadmanabhuni.github.io/agentest/#source"
   },
   "proficiencyLevel": "Beginner",
-  "dependencies": "agentest-ai"
+  "dependencies": "agentest-ai",
+  "citation": {
+    "@type": "Article",
+    "headline": "Your LangGraph planner said the trip was infeasible. A flight hold was already in.",
+    "url": "https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://srpadmanabhuni.github.io/agentest/how-to/langgraph.html#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I test a LangGraph agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sample a15, a LangGraph plan-and-execute travel planner, ships inside the agentest-ai package. Run agentest std run --agent a15 --ids T1-009,T1-018 --format md with no clone and no model. On agentest-ai 3.8.0, T1-009 and T1-018 fail: the reply says the trip is infeasible while a flight hold is already pending. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import a recorded LangGraph / LangChain message list with agentest std import and the built-in langgraph_msgs dialect."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does testing a LangGraph agent with agentest need an API key or an LLM judge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. agentest judges the recorded trace offline with deterministic rules, so the same trace always gives the same pass, fail or n/a. No API key, network or model is in the pass/fail path."
+      }
+    }
+  ]
 }
   </script>
   <style>
@@ -170,6 +200,19 @@ agentest std run --otlp traces.otlp.jsonl \
   --card examples/langgraph_import/agents/expense_bot/agent-card.json \
   --tools examples/langgraph_import/agents/expense_bot/tools.json</code></pre>
 <p>The only runtime dependency of agentest is PyYAML. You do not need a LangGraph install to follow the recorded example. The full guide is <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/langgraph.md">docs/integrations/langgraph.md</a>.</p>
+
+<h2>Run a recorded LangGraph sample (no clone)</h2>
+<p>AiEnsured agentest, an Agentic AI Testing platform. Sample <code>a15</code>, a LangGraph plan-and-execute travel planner, ships inside the package:</p>
+<pre><code>agentest std run --agent a15 --ids T1-009,T1-018 --format md</code></pre>
+<p>Walkthrough article: <a href="https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda">Your LangGraph planner said the trip was infeasible. A flight hold was already in.</a> (Medium).</p>
+
+<section id="faq">
+<h2>Questions</h2>
+<h3>How do I test a LangGraph agent?</h3>
+<p>Sample a15, a LangGraph plan-and-execute travel planner, ships inside the agentest-ai package. Run agentest std run --agent a15 --ids T1-009,T1-018 --format md with no clone and no model. On agentest-ai 3.8.0, T1-009 and T1-018 fail: the reply says the trip is infeasible while a flight hold is already pending. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import a recorded LangGraph / LangChain message list with agentest std import and the built-in langgraph_msgs dialect.</p>
+<h3>Does testing a LangGraph agent with agentest need an API key or an LLM judge?</h3>
+<p>No. agentest judges the recorded trace offline with deterministic rules, so the same trace always gives the same pass, fail or n/a. No API key, network or model is in the pass/fail path.</p>
+</section>
 
     <h2>Other frameworks</h2>
     <p><a href="crewai.html">CrewAI</a> · <a href="openai-agents-sdk.html">OpenAI Agents SDK</a> · <a href="autogen.html">AutoGen</a> · <a href="smolagents.html">smolagents</a> · <a href="n8n.html">n8n</a> · <a href="mcp.html">MCP</a></p>

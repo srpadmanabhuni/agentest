@@ -346,6 +346,78 @@
         "code",
         "doc"
       ]
+    },
+    {
+      "login": "Eugenescat",
+      "name": "Eugenescat",
+      "avatar_url": "https://github.com/Eugenescat.png",
+      "profile": "https://github.com/Eugenescat",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "abhicodes-007",
+      "name": "abhicodes-007",
+      "avatar_url": "https://github.com/abhicodes-007.png",
+      "profile": "https://github.com/abhicodes-007",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "jakalijey",
+      "name": "jakalijey",
+      "avatar_url": "https://github.com/jakalijey.png",
+      "profile": "https://github.com/jakalijey",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "pranjal292",
+      "name": "pranjal292",
+      "avatar_url": "https://github.com/pranjal292.png",
+      "profile": "https://github.com/pranjal292",
+      "contributions": [
+        "translation"
+      ]
+    },
+    {
+      "login": "akashyadav1284",
+      "name": "akashyadav1284",
+      "avatar_url": "https://github.com/akashyadav1284.png",
+      "profile": "https://github.com/akashyadav1284",
+      "contributions": [
+        "tool"
+      ]
+    },
+    {
+      "login": "Dicka18",
+      "name": "Dicka18",
+      "avatar_url": "https://github.com/Dicka18.png",
+      "profile": "https://github.com/Dicka18",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "aditya-forge",
+      "name": "aditya-forge",
+      "avatar_url": "https://github.com/aditya-forge.png",
+      "profile": "https://github.com/aditya-forge",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "Govind29-rgb",
+      "name": "Govind29-rgb",
+      "avatar_url": "https://github.com/Govind29-rgb.png",
+      "profile": "https://github.com/Govind29-rgb",
+      "contributions": [
+        "data"
+      ]
     }
   ]
 }

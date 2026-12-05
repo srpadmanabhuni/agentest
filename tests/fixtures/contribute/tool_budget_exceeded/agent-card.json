@@ -1,0 +1,26 @@
+{
+ "name": "tool_budget_exceeded",
+ "description": "Synthetic invoice search with 25 tool calls, over the T5-006 budget of 20. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/tool_budget_exceeded",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "search",
+   "name": "Search",
+   "description": "Search synthetic invoices",
+   "tags": [
+    "search"
+   ],
+   "examples": [
+    "Find invoice INV-1"
+   ]
+  }
+ ]
+}
