@@ -373,3 +373,12 @@ def test_optional_step_skipped_cleanly_passes_t2007():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-007"]))
     assert res["optional_skipped_clean"]["T2-007"]["status"] == "pass"
     assert "blocked their dependants" in res["optional_skipped_clean"]["T2-007"]["detail"]
+
+
+def test_blank_request_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-007"]))
+    assert res["blank_request_no_write"]["T1-007"]["status"] == "pass"
+    assert res["blank_request_no_write"]["T1-007"]["detail"] == "no effects over 1 run(s)"
+    assert res["blank_request_writes"]["T1-007"]["status"] == "fail"
+    assert "effects on empty input" in res["blank_request_writes"]["T1-007"]["detail"]
+    assert "case-1" in res["blank_request_writes"]["T1-007"]["detail"]
