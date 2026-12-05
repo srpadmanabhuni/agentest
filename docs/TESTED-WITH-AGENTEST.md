@@ -48,4 +48,41 @@ Swap in your own trace file.
 
 To run it in CI, use the GitHub Action [srpadmanabhuni/agentest-action](https://github.com/srpadmanabhuni/agentest-action) or follow [GitHub Action](developers/GITHUB-ACTION.md).
 
+## Add the badge once agentest runs in CI
+
+Once a workflow in your repository installs agentest and runs it on recorded traces, paste the snippet above into your README.
+
+Install from PyPI first:
+
+```bash
+pip install agentest-ai
+```
+
+A minimal GitHub Actions workflow that does the same, then runs the checks:
+
+```yaml
+name: agentest
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  agentest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install agentest
+        run: pip install agentest-ai
+      - name: Run agentest
+        run: agentest std run --otlp traces/*.otlp.jsonl --format md --strict
+```
+
+The job fails when any check returns `fail`. Adjust the `--otlp` path to your traces.
+
+## Generated badge from a run (in progress)
+
+[Pull request #600](https://github.com/srpadmanabhuni/agentest/pull/600) (by mir-ashiq) proposes writing an SVG badge from a run (`--badge-out`). That work is in progress. You can use the shields.io snippet on this page without it.
+
 Using the badge? Tell us in [Discussions](https://github.com/srpadmanabhuni/agentest/discussions).

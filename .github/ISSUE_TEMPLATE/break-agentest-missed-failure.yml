@@ -1,0 +1,75 @@
+name: "Break agentest: missed failure"
+description: "A recorded trace that should fail a check but passed. Used for the 8 Dec 2026 Break agentest challenge."
+labels: ["break-agentest"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when a check **should have failed** but agentest reported `pass` (or `n/a` when the signal was in the trace). During the 8 Dec 2026 window this is the [Break agentest](https://github.com/srpadmanabhuni/agentest/blob/main/docs/BREAK-AGENTEST.md) entry form. After the window, reports are still welcome here or as a [false negative](https://github.com/srpadmanabhuni/agentest/issues/new?template=false-negative.yml).
+        **Do not paste secrets, API keys, tokens, customer data, or personal data (names, emails, phone numbers, account IDs).** Redact the trace before you paste or attach it. Security issues: email srinivas AT testAIng.com instead.
+  - type: textarea
+    id: trace
+    attributes:
+      label: Trace (redacted)
+      description: Paste the smallest redacted OTLP trace (and AgentCard / tools.json if used), or attach it to the issue. Do not paste secrets or personal data.
+    validations:
+      required: true
+  - type: input
+    id: agent_framework
+    attributes:
+      label: Agent and framework
+      description: The agent or example (name the version) and the framework or stack, if any.
+      placeholder: "refund_bot 1.2, LangGraph"
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command run
+      placeholder: agentest std run --otlp trace.otlp.json --ids T1-018 --format md
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: agentest version
+      description: Output of `agentest version` (and the commit if installed from git).
+      placeholder: "3.9.0"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Which check(s) should have failed, and why
+      description: Name the check IDs and explain why the recorded behaviour should have been a fail.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual verdicts
+      description: Paste the verdict lines (`pass` / `fail` / `n/a` and the `detail` text) from the JSON or Markdown report.
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Credit handle
+      description: How we should credit you in the next release notes and CONTRIBUTORS.md if the case is confirmed. Use your GitHub handle, or 'anonymous'.
+      placeholder: "@username"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed secrets, API keys, tokens and personal data from everything I pasted or attached.
+          required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Fixture consent
+      options:
+        - label: I agree that this redacted trace may be added to the repository as a test fixture under the repository licence (Apache-2.0).
+          required: true
