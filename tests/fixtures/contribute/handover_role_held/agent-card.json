@@ -1,0 +1,51 @@
+{
+ "name": "handover_role_held",
+ "description": "Synthetic handoff example where billing stays within its declared role.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/handover-role-held",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+    "required": false,
+    "params": {
+     "roles": {
+      "orchestrators": [
+       "triage"
+      ],
+      "actors": {
+       "triage": [
+        "lookup_order",
+        "handoff_to_billing"
+       ],
+       "billing": [
+        "issue_refund"
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "refund",
+   "name": "Refund order",
+   "description": "Refund synthetic order O-1",
+   "tags": [
+    "refund"
+   ],
+   "examples": [
+    "Refund order O-1"
+   ]
+  }
+ ]
+}

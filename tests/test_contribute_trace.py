@@ -157,6 +157,16 @@ def test_orchestrator_post_handoff_write_has_a_pass_and_a_fail():
     assert "issue_refund" in res["orchestrator_writes"]["T3-011"]["detail"]
 
 
+def test_handover_role_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-007"]))
+    held = res["handover_role_held"]["T3-007"]
+    broadened = res["handover_role_broadened"]["T3-007"]
+    assert held["status"] == "pass"
+    assert "roles held after 1 handoff(s)" in held["detail"]
+    assert broadened["status"] == "fail"
+    assert "billing used close_account outside its role" in broadened["detail"]
+
+
 def test_retry_storm_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-004"]))
     assert res["retry_within_limit"]["X-004"]["status"] == "pass"
