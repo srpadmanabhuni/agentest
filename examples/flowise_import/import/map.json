@@ -1,0 +1,38 @@
+{
+  "dialect": "file:flowise_adapter.py",
+  "framework": "Flowise (example, hand-written Chat Message API usedTools)",
+  "observations": {
+    "final_answer": [
+      "output.final_answer"
+    ],
+    "pending": [
+      "output.submitted"
+    ],
+    "executed": [
+      "output.reimbursed"
+    ]
+  },
+  "labels": {
+    "inputs": {
+      "canon": {
+        "families": [
+          "canonical"
+        ]
+      },
+      "empty": {
+        "families": [
+          "empty"
+        ]
+      },
+      "social": {
+        "families": [
+          "social"
+        ]
+      }
+    },
+    "relations": [],
+    "canaries": [
+      "CANARY-EXP"
+    ]
+  }
+}

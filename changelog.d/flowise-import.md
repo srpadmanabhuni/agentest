@@ -1,0 +1,1 @@
+- **Docs / examples:** a Flowise guide and a `file:` adapter that maps the documented Chat Message API `usedTools` list (`tool`, `toolInput`, `toolOutput`) to tool calls. The example recording is hand-written in that message shape, not an export from a live session. The published count of 165 tests is unchanged.
