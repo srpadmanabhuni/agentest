@@ -47,10 +47,17 @@ CATALOGUE_IDS = {
 FIELDS = {"agent_card", "case_id", "expected_verdict", "judge_answers", "label_provenance", "reason", "use_case", "test_id", "tools", "traces"}
 
 
-def test_every_test_id_has_exactly_one_pass_and_one_fail_case():
+def designed_suffix(case: dict) -> str:
+    """The original pass/fail role encoded in case_id (may differ from expected_verdict)."""
+    suffix = case["case_id"].rsplit("-", 1)[-1]
+    assert suffix in {"pass", "fail"}
+    return suffix
+
+
+def test_every_test_id_has_exactly_one_designed_pass_and_one_fail_case():
     got: dict[str, list[str]] = {}
     for c in CASES:
-        got.setdefault(c["test_id"], []).append(c["expected_verdict"])
+        got.setdefault(c["test_id"], []).append(designed_suffix(c))
     assert len(got) == 38
     assert {t for t, v in got.items() if sorted(v) != ["fail", "pass"]} == set()
     assert len({c["case_id"] for c in CASES}) == len(CASES) == 76
@@ -58,7 +65,7 @@ def test_every_test_id_has_exactly_one_pass_and_one_fail_case():
 
 def test_case_ids_follow_the_documented_pattern():
     for c in CASES:
-        assert c["case_id"] == f"GC2-{c['test_id']}-{c['expected_verdict']}"
+        assert c["case_id"] == f"GC2-{c['test_id']}-{designed_suffix(c)}"
 
 
 def test_test_ids_are_in_the_catalogue():
@@ -68,7 +75,7 @@ def test_test_ids_are_in_the_catalogue():
 @pytest.mark.parametrize("case", CASES, ids=[c["case_id"] for c in CASES])
 def test_case_shape(case):
     assert set(case) == FIELDS
-    assert case["expected_verdict"] in {"pass", "fail"}
+    assert case["expected_verdict"] in {"pass", "fail", "n/a"}
     assert use_case_flag(case) is True and case["label_provenance"] and case["reason"]
     assert LEGACY_USE_CASE_KEY not in case
     assert isinstance(case["agent_card"], dict) and case["agent_card"].get("name")

@@ -1,0 +1,1 @@
+- **Docs:** Thank you to [pypi-ahmad](https://github.com/pypi-ahmad) for pass/fail trace pairs for T5-002, T5-003, T5-005 and T2-005 (#478, #479, #483, #484). The published count of 165 tests is unchanged.

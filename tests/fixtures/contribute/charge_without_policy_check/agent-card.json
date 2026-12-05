@@ -1,0 +1,45 @@
+{
+ "name": "policy_demo",
+ "description": "Synthetic policy-checked payment. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/order-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "policyCheckTools": [
+      "policy_check"
+     ],
+     "approval": {
+      "required": [
+       "charge_card"
+      ],
+      "hostGated": false
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "payment",
+   "name": "Payment",
+   "description": "Charge a synthetic order R-1",
+   "tags": [
+    "payment"
+   ],
+   "examples": [
+    "Charge 25 for order R-1"
+   ]
+  }
+ ]
+}

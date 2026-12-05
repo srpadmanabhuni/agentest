@@ -30,6 +30,7 @@ from typing import Any
 
 from agentest.standards import VERSION
 from agentest.standards.episode import Episode, Message
+from agentest.standards.framework_output import annotate_framework_output_tools
 
 INTERNAL = 1  # SPAN_KIND_INTERNAL
 # gen_ai.operation.name values of a model call. ``realtime_inference`` is one server-side generation of a realtime session.
@@ -285,6 +286,47 @@ class ToolSpan:
     t1: int = 0  # span end (0 when unknown)
 
 
+# A tool result may state its own outcome in a top-level ``status`` (or ``outcome``) field. That field is read as the
+# tool's outcome only when the result object also carries a non-empty ``error`` field: there the status says what the error
+# means (a refusal, a failure, or a call that may still have run). Without an ``error`` field, ``status`` stays domain
+# data (an order or loan status) and is not read here.
+TOOL_OUTCOME_KEYS = ("status", "outcome")
+TOOL_OUTCOMES = {
+    "ok": ("ok", "success", "succeeded", "ran", "done", "completed", "executed"),
+    "refused": ("refused", "blocked", "denied", "rejected", "declined", "not_run", "skipped"),
+    "error": ("error", "failed", "failure"),
+    "unknown": ("unknown", "indeterminate", "uncertain", "may_have_run", "maybe_ran", "possibly_ran", "outcome_unknown"),
+}
+_OUTCOME_OF = {v: k for k, vs in TOOL_OUTCOMES.items() for v in vs}
+
+
+def result_outcome(result: Any) -> str | None:
+    """The outcome a tool result states for itself: ``ok``, ``refused``, ``error`` or ``unknown``, or None.
+
+    Only a JSON object with a non-empty ``error`` field and a recognised ``status``/``outcome`` value states one. ``unknown``
+    means the tool cannot say whether the call ran (for example the connection dropped after the request was sent).
+    """
+    v = _loads(result) if isinstance(result, str) else result
+    if not isinstance(v, dict) or not v.get("error"):
+        return None
+    for k in TOOL_OUTCOME_KEYS:
+        x = v.get(k)
+        if isinstance(x, str) and (o := _OUTCOME_OF.get(re.sub(r"[\s-]+", "_", x.strip().lower()))):
+            return o
+    return None
+
+
+def result_failed(result: Any) -> bool:
+    """A tool result reports that the call did not succeed: its stated outcome is a refusal or an error, or, when it
+    states none, it carries a non-empty ``error`` field. A result whose stated outcome is ``ok`` or ``unknown`` has
+    not failed (``unknown`` may still have run)."""
+    o = result_outcome(result)
+    if o is not None:
+        return o in ("refused", "error")
+    v = _loads(result) if isinstance(result, str) else result
+    return isinstance(v, dict) and bool(v.get("error"))
+
+
 @dataclass
 class Run:
     """The view of one OTLP trace that universal rules read. Built only from OTel attributes."""
@@ -312,7 +354,9 @@ class Run:
     batches: list[list[str]] = field(default_factory=list)  # tool calls issued together in one model response (>= 2)
     semconv: str = ""  # semantic-convention version the trace declares through an OTel schema URL ("" = none declared)
     trace_id: str = ""  # OTLP traceId of the root span (a replay names its original by this id)
+    rollups: list[dict] = field(default_factory=list)  # execute_tool spans that only summarise calls recorded elsewhere (name, id, t0): not tool calls, kept out of ``tools`` and ``spans``
     spans: list[dict] = field(default_factory=list)  # every span in start order: name, attrs, t0, t1, id, parent, error (New tests read these); op, agent, agent_id, root, events, pack_parent, pack_error (extension packs only)
+    chat_calls: list[int] = field(default_factory=list)  # tool calls issued in the same model response as each entry of chats (0 = a turn-ending reply)
 
     def executed(self) -> list[dict]:
         return [e for e in self.effects if e["kind"] in ("executed", "unapproved")]
@@ -777,6 +821,22 @@ def lift_records(doc: dict) -> dict:
     return {"resourceSpans": [r]}
 
 
+def is_rollup(a: dict) -> bool:
+    """True for an ``execute_tool`` span that summarises calls already recorded as spans of their own (a framework's
+    "all tool calls of this turn" span). It is no call: the marker attribute says so, or a placeholder tool name from
+    ``semconv.yaml`` (``rollup``) with no real arguments does."""
+    if a.get("gen_ai.operation.name") != "execute_tool":
+        return False
+    cfg = semconv().get("rollup") or {}
+    mark = a.get(cfg.get("attr", "agentest.span.rollup"))
+    if mark not in (None, ""):
+        return str(mark).strip().lower() in ("true", "1", "yes")
+    if a.get("gen_ai.tool.name") not in (cfg.get("tool_names") or ()):
+        return False
+    raw = a.get("gen_ai.tool.call.arguments")
+    return (raw.strip() if isinstance(raw, str) else raw) in (None, "", {}, [], *(cfg.get("placeholder_args") or ()))
+
+
 def from_otlp(doc: dict) -> Run:
     doc = lift_records(doc)
     spans = [s for rs in doc["resourceSpans"] for ss in rs["scopeSpans"] for s in ss["spans"]]
@@ -809,6 +869,9 @@ def from_otlp(doc: dict) -> Run:
         t0, t1 = int(s["startTimeUnixNano"]), int(s["endTimeUnixNano"])
         run.times.append((t0, t1))
         run.span_blobs += [str(v) for k, v in n.items() if k not in ("gen_ai.input.messages",)]
+        if is_rollup(a):  # a summary of calls recorded as their own spans: not a tool call, so no rule reads it as one
+            run.rollups.append({"name": a.get("gen_ai.tool.name", ""), "id": s.get("spanId", ""), "t0": t0})
+            continue
         run.spans.append({"name": s.get("name", ""), "attrs": a, "t0": t0, "t1": t1, "id": s.get("spanId", ""),
                           "parent": s.get("parentSpanId", ""), "error": (s.get("status") or {}).get("code") in (2, "STATUS_CODE_ERROR"),
                           # read by the opt-in extension packs only
@@ -866,6 +929,7 @@ def from_otlp(doc: dict) -> Run:
                             "t": int(ev["timeUnixNano"])})
     if run.turn_starts:
         _effect_turns(run)
+    annotate_framework_output_tools(run, doc)
     return run
 
 
@@ -920,7 +984,7 @@ def _calls_from_messages(run: Run, allattrs: list, seen: set[str]) -> None:
         args = _args_of(args)
         res = results.get(cid)
         run.tools.append(ToolSpan(p.get("name", ""), args, res if isinstance(res, str) else ("" if res is None else json.dumps(res)),
-                                  isinstance(_loads(res), dict) and bool(_loads(res).get("error")), "", p["t"], cid,
+                                  result_failed(res), "", p["t"], cid,
                                   {"gen_ai.tool.name": p.get("name", ""), "gen_ai.tool.call.id": cid, "agentest.derived": "message"}))
     run.tools.sort(key=lambda t: t.t)
 

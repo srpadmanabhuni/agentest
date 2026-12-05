@@ -223,7 +223,7 @@ The report also documented a follow-up improvement now tracked in [Issue #322](h
 
 ## Submit your own catch
 
-Ran `pip install agentest-ai` on your own agent and caught something real (or found a gap)?
+Installed agentest on your own agent and caught something real (or found a gap)?
 
 - Open a [Report a caught failure](https://github.com/srpadmanabhuni/agentest/issues/new?template=caught-failure.yml) issue with a redacted trace or `detail` line.
 - Or reply in [Discussion #265](https://github.com/srpadmanabhuni/agentest/discussions/265) with what agentest caught or missed.

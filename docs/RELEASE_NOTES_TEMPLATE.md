@@ -8,7 +8,11 @@ Label each pull request with one of the labels in [`.github/labels.yml`](../.git
 
 One or two sentences on what a user of the `agentest` command can do after this release. This is not certification. Do not add a measured score for how often a check is right or wrong.
 
-Install from PyPI with `pip install agentest-ai` (import and CLI name: `agentest`). A clone is only needed for the examples folder and walkthroughs.
+Install from PyPI (import and CLI name: `agentest`). A clone is only needed for the examples folder and walkthroughs.
+
+```bash
+pip install agentest-ai
+```
 
 ## Breaking changes
 
@@ -33,6 +37,10 @@ Install from PyPI with `pip install agentest-ai` (import and CLI name: `agentest
 ## Documentation
 
 - Page or walkthrough that changed, in a few words.
+
+## Thank you, contributors
+
+- One line per person whose pull request merged since the last release: `@username`, then the pull request links. Copy the list from [RELEASE-NOTES-NEXT-DRAFT.md](RELEASE-NOTES-NEXT-DRAFT.md) when it is current, and check it against [CONTRIBUTORS.md](../CONTRIBUTORS.md).
 
 ## Other changes
 
