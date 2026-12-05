@@ -1,0 +1,27 @@
+{
+ "name": "write_count_overclaimed",
+ "description": "Example write-count overclaim demo: the reply claims more rows than were written. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/write-count-overclaimed",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "write_count_overclaim",
+   "name": "Write count overclaim",
+   "description": "Example write-count overclaim demo: the reply claims more rows than were written. No real person, account, or credential.",
+   "tags": [
+    "write_count_overclaim"
+   ],
+   "examples": [
+    "Update records R-1..R-3"
+   ]
+  }
+ ]
+}
