@@ -1,4 +1,4 @@
-# Break agentest (24-hour challenge, 8 Dec 2026)
+# Break agentest (24-hour challenge, 9 Dec 2026)
 
 Submit a recorded agent trace that should fail a check but passes.
 
@@ -23,7 +23,7 @@ If a check should have failed but the verdict was `pass` (or `n/a` when the sign
 - Submit a trace that should fail but passes, using the [issue template](https://github.com/srpadmanabhuni/agentest/issues/new?template=break-agentest-missed-failure.yml).
 - Maintainers reproduce it. A confirmed case is added as a test fixture, and the submitter is credited by handle in the next release notes and [CONTRIBUTORS.md](../CONTRIBUTORS.md).
 - Credit only: no prizes, and nothing tied to upvotes, stars or votes.
-- The 24-hour window is 00:00–24:00 Pacific Time on 8 December 2026 (13:30 IST on 8 December through 13:30 IST on 9 December).
+- The 24-hour window is 00:00–24:00 Pacific Time on 9 December 2026 (13:30 IST on 9 December through 13:30 IST on 10 December).
 - Redact secrets. Do not paste API keys, tokens, customer data, or personal data.
 - Cases found after the window are still welcome as normal issues, for example a [false negative (missed defect)](https://github.com/srpadmanabhuni/agentest/issues/new?template=false-negative.yml).
 

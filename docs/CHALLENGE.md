@@ -2,7 +2,7 @@
 
 A short, friendly challenge for anyone who builds or tests AI agents. There is no prize, no ranking and no sign-up. You run 165 tests on your own agent's recorded traces and see what they say.
 
-On 8 December 2026 there is a separate 24-hour challenge, [Break agentest](BREAK-AGENTEST.md): submit a trace that should fail but passes.
+On 9 December 2026 there is a separate 24-hour challenge, [Break agentest](BREAK-AGENTEST.md): submit a trace that should fail but passes.
 
 ![A terminal run: the buggy sample agent fails four checks with evidence, and the clean sample agent passes everything it can be judged on.](assets/first-win.gif)
 

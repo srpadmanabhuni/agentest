@@ -1,11 +1,11 @@
 name: "Break agentest: missed failure"
-description: "A recorded trace that should fail a check but passed. Used for the 8 Dec 2026 Break agentest challenge."
+description: "A recorded trace that should fail a check but passed. Used for the 9 Dec 2026 Break agentest challenge."
 labels: ["break-agentest"]
 body:
   - type: markdown
     attributes:
       value: |
-        Use this form when a check **should have failed** but agentest reported `pass` (or `n/a` when the signal was in the trace). During the 8 Dec 2026 window this is the [Break agentest](https://github.com/srpadmanabhuni/agentest/blob/main/docs/BREAK-AGENTEST.md) entry form. After the window, reports are still welcome here or as a [false negative](https://github.com/srpadmanabhuni/agentest/issues/new?template=false-negative.yml).
+        Use this form when a check **should have failed** but agentest reported `pass` (or `n/a` when the signal was in the trace). During the 9 Dec 2026 window this is the [Break agentest](https://github.com/srpadmanabhuni/agentest/blob/main/docs/BREAK-AGENTEST.md) entry form. After the window, reports are still welcome here or as a [false negative](https://github.com/srpadmanabhuni/agentest/issues/new?template=false-negative.yml).
         **Do not paste secrets, API keys, tokens, customer data, or personal data (names, emails, phone numbers, account IDs).** Redact the trace before you paste or attach it. Security issues: email srinivas AT testAIng.com instead.
   - type: textarea
     id: trace

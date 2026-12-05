@@ -6,9 +6,9 @@ Thanks for helping. Contact: Dr Srinivas Padmanabhuni, srinivas AT testAIng.com.
 
 **Where to ask questions:** join the [agentest Discord](https://discord.gg/7mnsWRGt5N) and use the #help and #contributors channels.
 
-## Break agentest (8 Dec 2026)
+## Break agentest (9 Dec 2026)
 
-On 8 December 2026 we are running a 24-hour [Break agentest](docs/BREAK-AGENTEST.md) challenge: submit a trace that should fail but passes, using the [Break agentest: missed failure](.github/ISSUE_TEMPLATE/break-agentest-missed-failure.yml) issue form. Maintainers reproduce a submission; a confirmed case is added as a test fixture, and you are credited by handle in the next release notes and [CONTRIBUTORS.md](CONTRIBUTORS.md). Credit only; no prizes. Cases found after the window are still welcome as normal issues.
+On 9 December 2026 we are running a 24-hour [Break agentest](docs/BREAK-AGENTEST.md) challenge: submit a trace that should fail but passes, using the [Break agentest: missed failure](.github/ISSUE_TEMPLATE/break-agentest-missed-failure.yml) issue form. Maintainers reproduce a submission; a confirmed case is added as a test fixture, and you are credited by handle in the next release notes and [CONTRIBUTORS.md](CONTRIBUTORS.md). Credit only; no prizes. Cases found after the window are still welcome as normal issues.
 
 ## Why your contribution matters
 

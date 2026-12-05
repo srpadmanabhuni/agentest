@@ -1,1 +1,1 @@
-- **Docs:** add a 24-hour Break agentest challenge (8 Dec 2026) with an issue form for traces that should fail but pass, and document the "Tested with agentest" README badge for use in CI. The published count of 165 tests is unchanged.
+- **Docs:** add a 24-hour Break agentest challenge (9 Dec 2026) with an issue form for traces that should fail but pass, and document the "Tested with agentest" README badge for use in CI. The published count of 165 tests is unchanged.
