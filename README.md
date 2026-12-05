@@ -6,7 +6,7 @@ agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluat
 
 [![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg?label=PyPI%20agentest-ai)](https://pypi.org/project/agentest-ai/) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml)
 
-> **On Product Hunt Tuesday 8 December 2026, 13:31 IST (00:01 PT).** The listing link will be added here when it opens. Try `agentest demo refill` and tell us what it catches.
+> **On Product Hunt Wednesday 9 December 2026, 13:31 IST (00:01 PT).** The listing link will be added here when it opens. Try `agentest demo refill` and tell us what it catches.
 
 ```bash
 pip install agentest-ai
