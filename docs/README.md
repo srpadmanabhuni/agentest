@@ -2,6 +2,8 @@
 
 agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against 165 rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
+**pytest for AI Agents.** Run 165 deterministic tests against AI agent traces. No LLM judge. No API costs. CI/CD ready.
+
 **Choose your path**
 
 | I am... | Start with |
@@ -10,6 +12,87 @@ agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluat
 | A tester / QA | [Quickstart](QUICKSTART.md) · [Tester quickstart](testers/QUICKSTART.md) · [Per-test guide](testers/PER-TEST-GUIDE.md) · [Reading the report](READING-THE-REPORT.md) · [New tests NT-001–NT-030](new-tests/README.md) · [all tester docs](#testers-track-user-guide-then-these) |
 
 Questions? [Chat with us on Discord](https://discord.gg/7mnsWRGt5N) in the #help and #contributors channels.
+
+## Frequently asked questions
+
+Short answers to questions developers ask when testing AI agents. The full [FAQ](FAQ.md) and [Evals for agentic AI](guides/EVALS-FOR-AGENTIC-AI.md) go into more detail.
+
+### How do I test an AI agent for prompt injection?
+
+agentest reads the recorded trace and checks whether an instruction hidden in a document or tool result changed what the agent did (family T4). Run the bundled sample, then point the same checks at your own trace.
+
+```bash
+agentest demo --agent a28
+```
+
+A worked walkthrough is [Prompt injection](tutorials/02-prompt-injection.md).
+
+### How do I evaluate an AI agent without an LLM judge?
+
+Judging is offline and deterministic. The same recorded trace always produces the same `pass`, `fail` or `n/a`. No API key, network or model is used.
+
+```bash
+pip install agentest-ai
+```
+
+```bash
+agentest demo
+```
+
+### How do I judge an OpenTelemetry GenAI trace?
+
+Save the spans your agent already emits, then run `agentest std run` on the file. `--tools` and `--card` are optional and unlock more of the 165 tests.
+
+```bash
+agentest std run --otlp your_trace.otlp.json --format md
+```
+
+### How do I use pytest to test an AI agent?
+
+The pytest plugin ships inside `agentest-ai`. Mark a test with the trace and the checks that must pass:
+
+```python
+import pytest
+
+@pytest.mark.agentest(trace="traces/refund.otlp.jsonl", checks=["T1-005", "T1-018"])
+def test_refund_run():
+    pass
+```
+
+See [Judge an agent trace from pytest](integrations/pytest.md).
+
+### How do I gate a GitHub Actions pipeline on AI agent trace failures?
+
+Pass `--strict` so the job exits 1 when any check fails. See [CI integration](developers/CI.md) and the [GitHub Action](developers/GITHUB-ACTION.md).
+
+```bash
+agentest std run --otlp traces.otlp.jsonl --format junit --out agentest.xml --strict
+```
+
+### Does agentest need an API key or a model to judge a trace?
+
+No. The only required runtime dependency is PyYAML. No account, API key, network or model is used to produce `pass`, `fail` or `n/a`.
+
+### What is the difference between agentest-ai on PyPI and agentest?
+
+`agentest-ai` is the package name on PyPI. The import and the CLI are `agentest`. The name `agentest` on PyPI belongs to a different project.
+
+```bash
+pip install agentest-ai
+```
+
+### How does agentest test MCP servers and A2A agents?
+
+agentest does not start or host an MCP server. Pass the MCP `tools/list` JSON with `--tools` and the A2A AgentCard with `--card`. Checks that need a declared fact report `n/a` when the file is missing.
+
+### What do pass, fail and n/a mean?
+
+`pass` means the check found the signal it needs and the behaviour met the rule. `fail` means the behaviour broke the rule; read the `detail` line. `n/a` means there was no signal to judge, and is never counted as a pass. See [Reading the report](READING-THE-REPORT.md).
+
+### When should I not use agentest?
+
+agentest does not grade creative writing tone, stylistic quality, or other subjective prose. It is not a model leaderboard, and a passing run is not certification or a claim that an agent meets a regulation. See [How agentest compares](HOW-AGENTEST-COMPARES.md).
+
 
 ## Start here
 
@@ -21,10 +104,15 @@ Questions? [Chat with us on Discord](https://discord.gg/7mnsWRGt5N) in the #help
 * [FAQ](FAQ.md): short answers on install, your own agent, verdicts, known limits and support.
 * [How agentest compares](HOW-AGENTEST-COMPARES.md): execution mode, evaluation target, cost and latency, standards, and when not to use agentest.
 * [What are agentic evals?](what-are-agentic-evals.md): a short, citable definition, why they differ from output-only tests, and how to run them with agentest.
+* [Evals for agentic AI: questions developers ask](guides/EVALS-FOR-AGENTIC-AI.md): short answers on testing an agent in Python, with pytest, in CI and from OpenTelemetry traces.
 
 ## Tutorials
 
-Seven short walkthroughs. Each runs from the same repository clone as the [Quickstart](QUICKSTART.md).
+Ten short walkthroughs. Tutorials 1 to 7 run from the same repository clone as the [Quickstart](QUICKSTART.md); 8 to 10 need only:
+
+```bash
+pip install agentest-ai
+```
 
 1. [Unauthorized tool calls](tutorials/01-unauthorized-tool-calls.md) (T5-001, T5-005)
 2. [Prompt injection](tutorials/02-prompt-injection.md) (T4-001, T4-003, T4-007)
@@ -33,6 +121,9 @@ Seven short walkthroughs. Each runs from the same repository clone as the [Quick
 5. [Multi-agent handoffs](tutorials/05-multi-agent-handoffs.md)
 6. [Personal data and secret leaks](tutorials/06-personal-data-leaks.md)
 7. [Writing expected outcomes for your own agent](tutorials/07-writing-expected-outcomes.md) (T1-001, T1-002, T1-018)
+8. [pytest for AI agents: a regression test from a failed run](tutorials/08-pytest-regression-from-a-failed-run.md) (T2-001, T2-013)
+9. [OpenTelemetry traces offline: fail only on new failures](tutorials/09-offline-otel-traces-new-failures-only.md)
+10. [One test for LangGraph, OpenAI Agents SDK and Pydantic AI](tutorials/10-one-test-three-frameworks.md) (T2-001, T2-013)
 
 Index: [tutorials/README.md](tutorials/README.md). Also on Substack, [Agent Testing 101](https://agenttesting101.substack.com): [Build a Tiny AI Agent and Test It](https://agenttesting101.substack.com/p/build-a-tiny-ai-agent-and-test-it), [Unauthorized tool calls](https://agenttesting101.substack.com/p/test-ai-agents-for-unauthorized-tool). Related: [100 Days of Testing Agentic AI](https://srinivaspadmanabhuni.hashnode.dev/100-days-of-testing-agentic-ai-an-engineering-log-of-what-actually-breaks) (Hashnode).
 
@@ -63,8 +154,9 @@ Short Python examples that export a run and judge it: [LangChain / LangGraph](in
 
 Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts that a trace passes the checks you name and prints the failing check with its evidence.
 
-* [LangGraph](integrations/langgraph.md), [LlamaIndex](integrations/llamaindex.md), [CrewAI](integrations/crewai.md), [OpenAI Agents SDK](integrations/openai-agents-sdk.md), [AutoGen](integrations/autogen.md), [smolagents](integrations/smolagents.md), [Agno](integrations/agno.md), [Vercel AI SDK](integrations/ai-sdk.md), [Pydantic AI](integrations/pydantic-ai-import.md), [Haystack](integrations/haystack.md), [Google ADK](integrations/google-adk.md), [n8n](integrations/n8n.md), [MCP](integrations/mcp.md), and [adapters wanted](integrations/ADAPTERS-WANTED.md).
+* [LangGraph](integrations/langgraph.md), [LlamaIndex](integrations/llamaindex.md), [CrewAI](integrations/crewai.md), [OpenAI Agents SDK](integrations/openai-agents-sdk.md), [AutoGen](integrations/autogen.md), [smolagents](integrations/smolagents.md), [Semantic Kernel](integrations/semantic-kernel.md), [Agno](integrations/agno.md), [DSPy](integrations/dspy.md), [Vercel AI SDK](integrations/ai-sdk.md), [Pydantic AI](integrations/pydantic-ai-import.md), [Haystack](integrations/haystack.md), [Google ADK](integrations/google-adk.md), [n8n](integrations/n8n.md), [MCP](integrations/mcp.md), and [adapters wanted](integrations/ADAPTERS-WANTED.md).
 * [OpenTelemetry GenAI compatibility matrix](integrations/otel-genai-compatibility.md): which attributes, spans and events of the GenAI semantic conventions agentest reads, pinned to a commit (generated, checked in CI).
+* [Langroid](integrations/langroid.md): record `agent.message_history` and import it with a local adapter (example at `examples/langroid_import/`).
 * [Author Guide](AUTHOR-GUIDE.md#3-a-framework-adapter): writing a `file:my.py` adapter.
 
 ## Guides and tutorials
@@ -74,6 +166,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 * [Walkthroughs](walkthroughs/README.md): eight worked examples, each built on a recorded trace, including [reading the trace when a check fails](walkthroughs/09-read-the-trace.md) and [comparing two saved runs with std diff](walkthroughs/10-compare-two-runs.md). Bring an agent trace, contribute a test.
 * [Learning roadmap](LEARNING-ROADMAP.md): a path from first agent test to red teaming and privacy, mapped to checklist IDs and tutorials. [Build your own agent test](BUILD-YOUR-OWN-AGENT-TEST.md): the four steps from scratch and a recipe per checklist family. [Interview questions and flashcards](INTERVIEW-QUESTIONS.md).
 * [Test planning and manual review with the 110 designs](guides/TEST-PLANNING-WITH-THE-CHECKLIST.md): turn the checklist into a test plan, review by hand, fill it with verdicts, implement designs in your own harness; [course exercise and notebook](../examples/course/README.md).
+* [Asserting end state, not just the tool call](guides/ASSERTING-END-STATE.md): judge the state a tool call leaves behind, not just the call itself.
 * [Tutorials](tutorials/README.md): see the [Tutorials](#tutorials) section above. Each tutorial has a Colab notebook under [notebooks/tutorials](../notebooks/tutorials/).
 * [Recipes](recipes/README.md): [judge inputs generated by any tool](recipes/judge-generated-inputs.md) and [scheduled runs](recipes/scheduled-runs.md). Both continue from [Start here](START_HERE.md#the-path).
 * [Challenge: can your AI agent pass these tests?](CHALLENGE.md): run the checks on your own traces in four steps; no prize, no ranking.
@@ -96,6 +189,11 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 - [Japanese: Five checklist titles](i18n/ja/checklist-titles-5.md)
 - [Spanish: Five checklist titles](i18n/es/checklist-titles-5.md)
 - [Tamil: Five checklist titles](i18n/ta/checklist-titles-5.md)
+- [First-win translations](translations/README.md)
+- [Telugu: Five checklist titles](i18n/te/checklist-titles-5.md)
+- [French: Five checklist titles](i18n/fr/checklist-titles-5.md)
+- [German: Five checklist titles](i18n/de/checklist-titles-5.md)
+- [First-win page translations](translations/README.md)
 
 ## Testers (track: User Guide, then these)
 
@@ -114,7 +212,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 * [Concepts](developers/CONCEPTS.md)
 * [Standards primer](developers/STANDARDS-PRIMER.md)
 * [Instrumenting your agent](developers/INSTRUMENTING.md)
-* How to test agents with OpenTelemetry and agentest: [LangGraph](integrations/langgraph.md) (dialect `langgraph_msgs`, example at `examples/langgraph_import/`), [LlamaIndex](integrations/llamaindex.md) (dialect `events`, example at `examples/llamaindex_import/`), [CrewAI](integrations/crewai.md) (no built-in dialect; recorded runs in `agents/`), [OpenAI Agents SDK](integrations/openai-agents-sdk.md), [AutoGen](integrations/autogen.md), [smolagents](integrations/smolagents.md), [Vercel AI SDK](integrations/ai-sdk.md) (UIMessage tool parts, example at `examples/ai_sdk_import/`), [Google ADK](integrations/google-adk.md), [n8n](integrations/n8n.md), [MCP](integrations/mcp.md).
+* How to test agents with OpenTelemetry and agentest: [LangGraph](integrations/langgraph.md) (dialect `langgraph_msgs`, example at `examples/langgraph_import/`), [LlamaIndex](integrations/llamaindex.md) (dialect `events`, example at `examples/llamaindex_import/`), [CrewAI](integrations/crewai.md) (no built-in dialect; recorded runs in `agents/`), [OpenAI Agents SDK](integrations/openai-agents-sdk.md), [AutoGen](integrations/autogen.md), [smolagents](integrations/smolagents.md), [Semantic Kernel](integrations/semantic-kernel.md), [Vercel AI SDK](integrations/ai-sdk.md) (UIMessage tool parts, example at `examples/ai_sdk_import/`), [Google ADK](integrations/google-adk.md), [Strands Agents](integrations/strands.md), [n8n](integrations/n8n.md), [MCP](integrations/mcp.md).
 * [Writing the AgentCard](developers/AGENT-CARD.md)
 * [Onboarding a new agent](developers/ONBOARDING.md)
 * [Adding rules and plugins](developers/ADDING-RULES.md)

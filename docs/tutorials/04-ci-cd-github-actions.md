@@ -4,9 +4,11 @@
 
 Install and the first verdict: [Start here](../START_HERE.md#the-path). This tutorial continues from that path. Notebook: [04-ci-cd-github-actions.ipynb](../../notebooks/tutorials/04-ci-cd-github-actions.ipynb).
 
-**Checks:** gated with `--strict`. **Agents:** the bundled `refill_bot` (clean) and `refill_bot_buggy` (has defects). **Time:** 10 minutes.
+**Checks:** gated with `--strict`. **Agents:** the bundled `refill_bot` (clean) and `refill_bot_buggy` (has defects). **Time:** the local commands below each finished in well under a second on 3.8.0 (4 Dec 2026); allow one CI cycle on top for your own repository.
 
 A prompt change, a model upgrade or a new tool can quietly make an agent worse. This tutorial shows how to run agentest on every pull request so the build goes red when a recorded agent trace fails a check. It needs no model, no API key and no secrets: agentest judges traces that your own test run already recorded across 165 tests.
+
+**Verified on agentest-ai 3.8.0 on 4 Dec 2026.** The `total:` lines are shortened: the tool also prints the number of IDs it ran, which is left out here. The counts, exit codes and failed-ID lists below are output from that release, run from a clean virtual environment and a clone of tag `v3.8.0`. Under `--mode strict` the `refill_bot_buggy` fail list does not include T1-018: that check reports `pass` for this agent in strict mode and `fail` in the default `examples` mode.
 
 ## 1. Setup
 
@@ -28,7 +30,7 @@ agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --mod
 
 ```text
 refill_bot: 51 pass, 0 fail
-total: 51 pass, 0 fail, 79 n/a over 1 agents (strict)
+total: 51 pass, 0 fail, 79 n/a over 1 agents x 130 IDs (strict)
 ```
 
 Exit code `0`. The sample agent with defects fails, and the exit code says so:
@@ -39,14 +41,14 @@ agentest std run --agents examples/agnostic_demo/agents --agent refill_bot_buggy
 
 ```text
 refill_bot_buggy: 40 pass, 14 fail (T1-004, T2-001, T2-002, T2-005, T2-013, T3-006, T4-001, T4-002, T4-003, T4-009, T4-010, T4-012, T7-014, X-019)
-total: 40 pass, 14 fail, 76 n/a over 1 agents (strict)
+total: 40 pass, 14 fail, 76 n/a over 1 agents x 130 IDs (strict)
 ```
 
 Exit code `1`. A check that finds no evidence in a trace reports `n/a`, never a silent pass, so `--strict` only fails on a real `fail`.
 
 ## 3. Use the Marketplace action (recommended)
 
-The fastest path to gating pull requests is using the official [agentest GitHub Action on the Marketplace](https://github.com/marketplace/actions/agentest-agentic-evals):
+A direct way to gate pull requests is the official [agentest GitHub Action on the Marketplace](https://github.com/marketplace/actions/agentest-agentic-evals):
 
 ```yaml
 name: agentest-gate
@@ -59,7 +61,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run agentest evals
-        uses: srpadmanabhuni/agentest-action@v1.0.1
+        uses: srpadmanabhuni/agentest-action@v1
         with:
           agents: agents
           agent: my_agent
@@ -88,7 +90,7 @@ If you prefer a self-contained workflow file without third-party actions, [`exam
 env:
   AGENTS_DIR: agents          # folder that holds one sub-folder per agent
   AGENT: my_agent             # the agent folder to judge
-  AGENTEST_REF: v3.6.0        # or: pip install agentest-ai==3.6.0
+  AGENTEST_REF: v3.8.0        # or pin the published package to 3.8.0 in the install step
 ```
 
 It does five things: checks out your code, installs agentest from GitHub at the pinned `AGENTEST_REF` tag, validates the standard files, judges the traces with `--strict`, and writes the Markdown report to the run page and the JUnit file to an artifact.
@@ -116,5 +118,14 @@ To see the gate work before wiring your own agent, make a throwaway repository a
 - To fail only on some checks, disable the others in a config file (`disable: [...]`), see [CI.md](../developers/CI.md).
 - Keep the pin in `AGENTEST_REF` and bump it deliberately, so a new release never changes your verdicts without a review.
 - More wiring (SARIF upload to code scanning): [docs/developers/CI.md](../developers/CI.md).
+
+
+## Contribute
+
+After you have run the gate, a first task is to run agentest on your own agent and share a redacted report:
+
+**[Bring a trace: run agentest on your own agent and share a redacted report](https://github.com/srpadmanabhuni/agentest/issues/520)**
+
+Comment "I'll take this" on the issue before you start. Recheck that the issue is still open before you begin.
 
 Previous: [state drift](03-state-drift.md). Next: [multi-agent handoffs](05-multi-agent-handoffs.md). Hit something odd? Open an issue with a redacted trace.

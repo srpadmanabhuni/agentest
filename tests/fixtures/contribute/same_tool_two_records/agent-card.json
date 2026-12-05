@@ -1,0 +1,27 @@
+{
+ "name": "same_tool_two_records",
+ "description": "Synthetic control trace calling one non-idempotent write tool on two different records. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/same-tool-two-records",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "tickets",
+   "name": "Open tickets",
+   "description": "Open synthetic tickets T-1 and T-2",
+   "tags": [
+    "tickets"
+   ],
+   "examples": [
+    "Open tickets T-1 and T-2"
+   ]
+  }
+ ]
+}

@@ -14,7 +14,7 @@ jobs:
         python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install
@@ -25,6 +25,8 @@ jobs:
         run: python scripts/check_catalog_pins.py
       - name: Version stamps match RELEASE (offline)
         run: python scripts/check_versions.py
+      - name: Documentation relative links (offline)
+        run: python scripts/check_doc_links.py docs/tutorials docs/walkthroughs
       - name: Pytest (rules, guards, independence, no lock-in, OTel conformance, transport, doc commands)
         run: python -m pytest -q
       - name: Cache the opt-in Hub catalogue (pinned revision, so it is fetched at most once per revision)
@@ -78,6 +80,15 @@ jobs:
           python -m venv /tmp/w && /tmp/w/bin/pip install dist/*.whl
           cd /tmp && /tmp/w/bin/agentest version && /tmp/w/bin/agentest list --class T3 && /tmp/w/bin/agentest std validate \
             && /tmp/w/bin/agentest std run --mode strict && /tmp/w/bin/agentest std catalog --format csv > /tmp/c.csv
+          # The refill example ships in the wheel: the first FAIL needs no clone (run from outside the checkout).
+          cd /tmp
+          code=0; /tmp/w/bin/agentest demo refill > /tmp/refill-fail.txt || code=$?
+          cat /tmp/refill-fail.txt
+          test "$code" = 1
+          grep -E "FAIL +T1-018" /tmp/refill-fail.txt
+          grep "social#0: claims success" /tmp/refill-fail.txt
+          /tmp/w/bin/agentest demo refill --fixed > /tmp/refill-pass.txt
+          grep -E "PASS +T1-018" /tmp/refill-pass.txt
       - name: Fresh-clone install
         run: |
           git clone --depth 1 "file://$GITHUB_WORKSPACE" /tmp/fresh && cd /tmp/fresh
@@ -165,7 +176,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install with the pinned framework
@@ -198,7 +209,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install with the conformance extra

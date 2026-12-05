@@ -4,7 +4,11 @@ The [README](../README.md) is now one 60-second path: install, `agentest demo`, 
 
 ## Tutorials
 
-Seven short walkthroughs in this repository. Each one runs from the same clone as the quickstart (about 5–10 minutes).
+Ten short walkthroughs in this repository (about 5–10 minutes each). Tutorials 1 to 7 run from the same clone as the quickstart; 8 to 10 need only:
+
+```bash
+pip install agentest-ai
+```
 
 | # | Tutorial | Checks |
 |---|---|---|
@@ -15,8 +19,17 @@ Seven short walkthroughs in this repository. Each one runs from the same clone a
 | 5 | [Multi-agent handoffs](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/05-multi-agent-handoffs.md) | T3-001, T3-002, T3-007, T3-008, T3-010, T3-011 |
 | 6 | [Personal data and secret leaks](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/06-personal-data-leaks.md) | T5-004, T4-009, T6-011, T7-014 |
 | 7 | [Writing expected outcomes for your own agent](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/07-writing-expected-outcomes.md) | T1-001, T1-002, T1-018 |
+| 8 | [pytest for AI agents: turn a failed run into a regression test](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/08-pytest-regression-from-a-failed-run.md) | T2-001, T2-013 |
+| 9 | [Judge OpenTelemetry traces offline, fail only on new failures](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/09-offline-otel-traces-new-failures-only.md) | `std diff --fail-on-new-fail` |
+| 10 | [One regression test for LangGraph, OpenAI Agents SDK and Pydantic AI](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/10-one-test-three-frameworks.md) | T2-001, T2-013 |
 
 Index: [docs/tutorials/README.md](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/README.md).
+
+**Framework walkthroughs** (1 December 2026), each on a recorded sample that ships in the package:
+
+- LangGraph: [Your LangGraph planner said the trip was infeasible. A flight hold was already in.](https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda) (Medium)
+- CrewAI: [Your CrewAI crew was supposed to publish the brief. Nothing was published.](https://boardroomaibrief.substack.com/p/your-crewai-crew-was-supposed-to) (Boardroom AI Brief on Substack)
+- OpenAI Agents SDK: [Your shopping agent said the charger was in the cart. The cart was empty.](https://medium.com/@srinivas_33580/your-shopping-agent-said-the-charger-was-in-the-cart-the-cart-was-empty-5902cf2a5f0e) (Medium)
 
 **Agent Testing 101** on Substack ([publication](https://agenttesting101.substack.com)):
 
@@ -95,7 +108,7 @@ This repository is the front door. The other public repos and Spaces are compani
 |---|---|
 | [agentest](https://github.com/srpadmanabhuni/agentest) (this repository) | The runner: install it, run the checks, read the report, and contribute. Package name `agentest-ai`; import and CLI `agentest`. |
 | [agentest-starter](https://github.com/srpadmanabhuni/agentest-starter) | A template that runs agentest on a sample agent, then on your own recorded traces. |
-| [Reference agents](https://huggingface.co/srinivaspadmanabhuni/agentic-ai-reference-agents) | 132 practice agents with recorded runs, on Hugging Face. This repository bundles 98 of those reference agents plus 15 samples (113 directories in `agents/`). |
+| [Reference agents](https://huggingface.co/srinivaspadmanabhuni/agentic-ai-reference-agents) | 132 practice agents (a01–a132) with recorded runs, on Hugging Face. This repository bundles 98 of them (a01–a98) plus 15 samples (113 directories in `agents/`). a99–a132 are published only on Hugging Face. The published test count is 165 tests. |
 | [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) | The open catalogue of 110 test designs (objectives, pass/fail signals). |
 | [Assurance Report Card](https://huggingface.co/spaces/srinivaspadmanabhuni/agentest-assurance-report-card) | Paste or upload a trace in the browser and see which checks fail; no install. |
 | [Checklist browser](https://huggingface.co/spaces/srinivaspadmanabhuni/agentic-ai-test-checklist-demo) | Filter and export the 110 tests in the browser. |
@@ -149,6 +162,15 @@ Open source, in this repository. The [full roadmap](https://github.com/srpadmana
 Want to build one? See [Contribute](#contribute), including [Help own a check family](#help-own-a-check-family).
 
 ## Seen in
+
+Directory badges used for free listings. Keep them crawlable; after a listing is live the badge can link to that product page.
+
+[![Verified on DANG!](https://assets.dang.ai/badges/dang-verified-light.png)](https://dang.ai)
+[![Featured on ToolPilot.ai](https://www.toolpilot.ai/cdn/shop/files/f-w_690x151_crop_center.png)](https://www.toolpilot.ai)
+[![Featured on Startup Fame](https://startupfa.me/badges/featured-badge.webp)](https://startupfa.me)
+[![Featured on Nick Launches](https://nicklaunches.com/badges/featured.png)](https://nicklaunches.com/)
+[![Featured on DanielLaunches](https://daniellaunches.com/badge.svg)](https://daniellaunches.com)
+
 
 agentest is listed in [awesome-testing](https://github.com/TheJambo/awesome-testing), [awesome-ai-eval](https://github.com/Vvkmnn/awesome-ai-eval) and [Awesome-AI-Agents](https://github.com/Jenqyang/Awesome-AI-Agents).
 

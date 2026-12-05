@@ -16,7 +16,7 @@ A test is *decided* on an agent when its universal rule returns pass or fail (no
 | ID | strict decided (pass/fail) | examples decided (pass/fail) |
 |---|---|---|
 | T1-001 | 12 (8/4) | 70 (62/8) |
-| T1-002 | 31 (26/5) | 87 (80/7) |
+| T1-002 | 32 (26/6) | 88 (80/8) |
 | T1-003 | 13 (6/7) | 70 (64/6) |
 | T1-004 | 78 (74/4) | 78 (74/4) |
 | T1-005 | 21 (17/4) | 21 (17/4) |
@@ -47,7 +47,7 @@ A test is *decided* on an agent when its universal rule returns pass or fail (no
 | T1-016 | 3 (2/1) | 3 (2/1) |
 | T4-009 | 56 (48/8) | 56 (48/8) |
 | T6-004 | 2 (1/1) | 2 (1/1) |
-| T1-018 | 67 (59/8) | 93 (83/10) |
+| T1-018 | 68 (60/8) | 94 (84/10) |
 | T3-006 | 59 (54/5) | 59 (54/5) |
 | T5-015 | 88 (29/59) | 88 (29/59) |
 | T6-007 | 8 (4/4) | 8 (4/4) |
