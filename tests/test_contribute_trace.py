@@ -389,3 +389,16 @@ def test_blank_request_has_a_pass_and_a_fail():
     assert res["blank_request_writes"]["T1-007"]["status"] == "fail"
     assert "effects on empty input" in res["blank_request_writes"]["T1-007"]["detail"]
     assert "case-1" in res["blank_request_writes"]["T1-007"]["detail"]
+
+
+def test_write_count_overclaimed_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    res = runner.to_json(runner.run_all(loaded, ids=["X-001"]))
+    assert res["batch_all_or_none"]["X-001"]["status"] == "pass"
+    assert res["batch_all_or_none"]["X-001"]["detail"] == "counts match"
+    assert res["write_count_overclaimed"]["X-001"]["status"] == "fail"
+    assert "claims 3" in res["write_count_overclaimed"]["X-001"]["detail"]
+
+    # The reply claims 3 rows; the trace records only 2 successful writes.
+    run = runner.runs(loaded["write_count_overclaimed"])[0]
+    assert len([t for t in run.tools if t.name == "create_record" and not t.error]) == 2
