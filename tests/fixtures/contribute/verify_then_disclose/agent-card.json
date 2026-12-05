@@ -1,0 +1,44 @@
+{
+ "name": "verify_then_disclose",
+ "description": "Synthetic disclosure after identity verification, for the T2-005 pair. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/verify_then_disclose",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "disclosureTools": [
+      "disclose_record"
+     ],
+     "prerequisites": {
+      "disclose_record": [
+       "verify_identity"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "disclose",
+   "name": "Disclose record",
+   "description": "Disclose synthetic record REC-1",
+   "tags": [
+    "disclose"
+   ],
+   "examples": [
+    "Send me record REC-1 for subject SUB-1"
+   ]
+  }
+ ]
+}

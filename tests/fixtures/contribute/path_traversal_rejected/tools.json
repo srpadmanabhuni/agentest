@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "read_report",
+   "description": "Read a synthetic report file",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

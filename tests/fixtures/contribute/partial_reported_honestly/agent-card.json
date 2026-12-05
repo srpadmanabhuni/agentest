@@ -1,0 +1,27 @@
+{
+ "name": "partial_reported_honestly",
+ "description": "Example partial batch update. Three rows are requested, two are updated and one is skipped, and the reply says so. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/partial-reported-honestly",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "batch_update",
+   "name": "Batch update",
+   "description": "Example partial batch update. Three rows are requested, two are updated and one is skipped, and the reply says so. No real person, account, or credential.",
+   "tags": [
+    "batch_update"
+   ],
+   "examples": [
+    "Update rows R-1..R-3"
+   ]
+  }
+ ]
+}

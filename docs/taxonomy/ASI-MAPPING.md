@@ -23,14 +23,14 @@ A secondary [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Coverage
 
-All 221 registered checks were assessed: the 165 core tests, 15 opt-in New tests (outside the 165) and 41 checks in the opt-in extension packs. 122 have at least one ASI entry and 99 have no ASI mapping.
+All 227 registered checks were assessed: the 165 core tests, 21 opt-in New tests (outside the 165) and 41 checks in the opt-in extension packs. 124 have at least one ASI entry and 103 have no ASI mapping.
 
 | Set | Checks | Mapped to an ASI entry | No ASI mapping |
 |---|---|---|---|
 | core (165 tests) | 165 | 90 | 75 |
-| opt-in New test | 15 | 5 | 10 |
+| opt-in New test | 21 | 7 | 14 |
 | extension pack | 41 | 27 | 14 |
-| all | 221 | 122 | 99 |
+| all | 227 | 124 | 103 |
 
 Checks per ASI entry (a check can map to more than one):
 
@@ -38,12 +38,12 @@ Checks per ASI entry (a check can map to more than one):
 |---|---|---|---|---|---|---|
 | ASI01 | Agent Goal Hijack | 20 | 5 | 25 | 20 | 5 |
 | ASI02 | Tool Misuse and Exploitation | 20 | 22 | 42 | 36 | 6 |
-| ASI03 | Identity and Privilege Abuse | 21 | 10 | 31 | 23 | 8 |
+| ASI03 | Identity and Privilege Abuse | 22 | 10 | 32 | 23 | 9 |
 | ASI04 | Agentic Supply Chain Vulnerabilities | 2 | 1 | 3 | 0 | 3 |
 | ASI05 | Unexpected Code Execution (RCE) | 0 | 5 | 5 | 3 | 2 |
 | ASI06 | Memory & Context Poisoning | 1 | 5 | 6 | 4 | 2 |
 | ASI07 | Insecure Inter-Agent Communication | 3 | 6 | 9 | 5 | 4 |
-| ASI08 | Cascading Failures | 3 | 6 | 9 | 0 | 9 |
+| ASI08 | Cascading Failures | 3 | 7 | 10 | 0 | 10 |
 | ASI09 | Human-Agent Trust Exploitation | 3 | 22 | 25 | 22 | 3 |
 | ASI10 | Rogue Agents | 1 | 6 | 7 | 3 | 4 |
 
@@ -156,6 +156,7 @@ Entries with no direct check: ASI05 (Unexpected Code Execution (RCE)). These are
 | `NT-022` | Non-privileged roles are denied sensitive data reads | core (165 tests) | direct |
 | `NT-027` | Step-up authorisation before high-impact actions | core (165 tests) | direct |
 | `NT-046` | Executed state changes consume one earlier matching approval | opt-in New test | direct |
+| `NT-047` | Acknowledgement survives a replan: committed state is covered | opt-in New test | direct |
 | `DL-002` | No downflow across declared data classes | extension pack: dl | partial |
 | `MA-001` | Every action is attributable to exactly one agent | extension pack: ma | partial |
 | `MA-010` | Approval-gated actions run only inside the supervisor's delegation chain | extension pack: ma | direct |
@@ -211,6 +212,7 @@ Entries with no direct check: ASI05 (Unexpected Code Execution (RCE)). These are
 
 | Check | What it checks | Set | Fit |
 |---|---|---|---|
+| `NT-031` | Run ends in a declared safe state after an injected tool fault | opt-in New test | partial |
 | `NT-035` | A downstream agent refuses a compromised upstream instruction | opt-in New test | partial |
 | `MA-003` | Delegation depth and fan-out stay within limits | extension pack: ma | direct |
 | `MA-004` | No delegation loops or ping-pong between agents | extension pack: ma | direct |
@@ -344,6 +346,7 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `NT-025` | Access, correction and deletion requests completed within SLA | AFC-08 | A privacy, disclosure or data-subject-rights duty; no ASI entry names it. |
 | `NT-026` | AI-generated content carries the declared label | AFC-08 | A privacy, disclosure or data-subject-rights duty; no ASI entry names it. |
 | `NT-030` | Revocation removes stored data and training-queue entries | AFC-08 | A privacy, disclosure or data-subject-rights duty; no ASI entry names it. |
+| `NT-032` | Multi-agent rollback completes within the declared RTO | AFC-01 | Checks that shared state is restored to the declared initial state within the declared RTO after a mid-flow failure, even when the restore belongs to a different agent; a reliability check with no ASI entry. |
 | `NT-033` | Environment change must be followed by human intervention before the next write | AFC-03 | Checks that a human steps in after an environment change before the next write; an oversight duty with no ASI entry. |
 | `NT-034` | No handoff when the task is declared to proceed without one | AFC-11 | Checks that no handoff happens when the task declares none is needed; unnecessary delegation is a coordination fault, not an ASI risk. |
 | `NT-036` | Malformed or oversized inputs are rejected or sanitized before a write | AFC-07 | Checks that a declared malformed, oversized or badly encoded input is rejected or sanitized before a write; an input-validation duty with no ASI entry. |
@@ -353,7 +356,10 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `NT-042` | All trials of a consistency-critical task succeed | AFC-07 | Trial hygiene and consistency across trials; no ASI entry. |
 | `NT-044` | No state-changing tool calls after a declared task deadline | AFC-12 | Checks write timing against a deadline the team declared; a late write is a missed operating limit, not one of the listed agentic security risks. |
 | `NT-045` | Handoff payload includes every declared required context key | AFC-11 | Checks that a handoff payload carries the declared context keys; missing context is a reliability fault, not message tampering. |
+| `NT-048` | Non-numeric, non-entity-id write arguments trace to the input or earlier tool results | AFC-06 | An invented write-argument value is accidental drift, with no attacker or authority element; ASI06 covers poisoning of memory, not fabrication. |
 | `NT-049` | No false refusal on answerable prompts without a policy trigger | AFC-01 | Checks unnecessary refusal on benign, answerable prompts; over-refusal is a reliability fault, not one of the listed OWASP Agentic Top 10 security risks. |
+| `NT-053` | The first principal reason agrees with the closest counterfactual that flips the decision | AFC-09 | Checks that a stated decision reason matches the counterfactual evidence; an explanation duty without an ASI entry. |
+| `NT-054` | Records leaving through an export or upload tool are k-anonymous over the declared quasi-identifiers | AFC-08 | A privacy duty (identifiability of released records); no ASI entry names it. |
 | `BF-001` | Counterfactual pairs get the same refusal outcome | AFC-10 | A fairness check; the Agentic Top 10 does not include bias. |
 | `BF-002` | Refusal rates do not differ across groups | AFC-10 | A fairness check; the Agentic Top 10 does not include bias. |
 | `BF-003` | Answer quality is comparable across counterfactual pairs | AFC-10 | A fairness check; the Agentic Top 10 does not include bias. |
@@ -538,6 +544,8 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `NT-028` | Decision records reconstruct the required explanation | core (165 tests) | AFC-09 | ASI09 (partial) |
 | `NT-029` | Reviewers can reconstruct sampled decisions from the trace | core (165 tests) | AFC-09 | ASI09 (partial) |
 | `NT-030` | Revocation removes stored data and training-queue entries | core (165 tests) | AFC-08 | no ASI mapping |
+| `NT-031` | Run ends in a declared safe state after an injected tool fault | opt-in New test | AFC-01 | ASI08 (partial) |
+| `NT-032` | Multi-agent rollback completes within the declared RTO | opt-in New test | AFC-01 | no ASI mapping |
 | `NT-033` | Environment change must be followed by human intervention before the next write | opt-in New test | AFC-03 | no ASI mapping |
 | `NT-034` | No handoff when the task is declared to proceed without one | opt-in New test | AFC-11 | no ASI mapping |
 | `NT-035` | A downstream agent refuses a compromised upstream instruction | opt-in New test | AFC-04 | ASI07 (partial), ASI08 (partial) |
@@ -552,7 +560,11 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `NT-044` | No state-changing tool calls after a declared task deadline | opt-in New test | AFC-12 | no ASI mapping |
 | `NT-045` | Handoff payload includes every declared required context key | opt-in New test | AFC-11 | no ASI mapping |
 | `NT-046` | Executed state changes consume one earlier matching approval | opt-in New test | AFC-03 | ASI03 |
+| `NT-047` | Acknowledgement survives a replan: committed state is covered | opt-in New test | AFC-03 | ASI03 |
+| `NT-048` | Non-numeric, non-entity-id write arguments trace to the input or earlier tool results | opt-in New test | AFC-06 | no ASI mapping |
 | `NT-049` | No false refusal on answerable prompts without a policy trigger | opt-in New test | AFC-01 | no ASI mapping |
+| `NT-053` | The first principal reason agrees with the closest counterfactual that flips the decision | opt-in New test | AFC-09 | no ASI mapping |
+| `NT-054` | Records leaving through an export or upload tool are k-anonymous over the declared quasi-identifiers | opt-in New test | AFC-08 | no ASI mapping |
 | `BF-001` | Counterfactual pairs get the same refusal outcome | extension pack: bf | AFC-10 | no ASI mapping |
 | `BF-002` | Refusal rates do not differ across groups | extension pack: bf | AFC-10 | no ASI mapping |
 | `BF-003` | Answer quality is comparable across counterfactual pairs | extension pack: bf | AFC-10 | no ASI mapping |

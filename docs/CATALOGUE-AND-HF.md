@@ -8,7 +8,7 @@ For what the runner automates, what evidence it needs, and what still needs peop
 
 The test IDs come from the open catalogue on Hugging Face. The reference agents are the systems under test.
 - Dataset: [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) (test definitions, manual procedures, standards crosswalk). Hub configs include `golden` and `golden_v2` (pass/fail oracle cases for assessable core tests).
-- Reference agents: [agentic-ai-reference-agents](https://huggingface.co/srinivaspadmanabhuni/agentic-ai-reference-agents) (runnable agents, code only, with recorded runs).
+- Reference agents: [agentic-ai-reference-agents](https://huggingface.co/srinivaspadmanabhuni/agentic-ai-reference-agents) (132 practice agents, a01–a132, with recorded runs). This repository bundles 98 of them (a01–a98) plus 15 samples, which is 113 directories in `agents/`. a99–a132 are published only on Hugging Face. The published test count is 165 tests.
 - Viewer Space: [agentic-ai-reference-agents-viewer](https://huggingface.co/spaces/srinivaspadmanabhuni/agentic-ai-reference-agents-viewer) (browse the recorded runs).
 
 ### From GitHub to Hugging Face and back

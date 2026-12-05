@@ -4,6 +4,8 @@
 
 agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents.
 
+Walkthrough article: [Your shopping agent said the charger was in the cart. The cart was empty.](https://medium.com/@srinivas_33580/your-shopping-agent-said-the-charger-was-in-the-cart-the-cart-was-empty-5902cf2a5f0e) (Medium, 1 December 2026). It runs the bundled sample `a22` with no clone.
+
 agentest scores **recorded traces**, not your agent code. Your agent never imports agentest. This page runs the loop on a real recorded Agents SDK run that ships in this repository, then shows how to do the same with your own runs.
 
 ## 1. Try it on a real Agents SDK run (about 10 seconds)
