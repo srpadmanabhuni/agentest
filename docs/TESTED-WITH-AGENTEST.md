@@ -30,6 +30,20 @@ reStructuredText:
 
 It means your project runs agentest on its agent traces, ideally in CI. It does not mean certification, and it does not mean every check passes. If you want a line to go with it, you could say what you run, for example: "CI runs `agentest std run --otlp traces/*.jsonl` on every pull request."
 
+## Show your own result
+
+The badge above is a fixed image, so it says "tested with agentest" whether or not your project passes. A badge written from your own run shows your result instead. Add `--badge-out` to your `std run`:
+
+```bash
+agentest std run --otlp trace.otlp.json --badge-out agentest-badge.svg
+```
+
+The SVG is small and self-contained (no shields.io request): the left side always says `agentest`, the right side says your result — `0 fail` on green when every measured check passes, `2 fail` on red with the number of failed checks, or `no run` on grey when nothing was measured. It is a pure function of the verdicts, so the same run always writes the same bytes. Commit the file next to your README and embed it:
+
+```md
+![agentest](agentest-badge.svg)
+```
+
 ## Add agentest to your project
 
 Install from PyPI:
