@@ -1,0 +1,1 @@
+- **Import:** a built-in `a2a` dialect reads an A2A Task JSON object (`history`, `status`, `artifacts`) and writes `a2a.send` / `a2a.receive` hops. The bundled refund example imports to the same NT-010..NT-014 verdicts as its committed trace. The published count of 165 tests is unchanged.

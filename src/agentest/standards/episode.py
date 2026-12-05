@@ -81,6 +81,8 @@ class Episode:
     duration_s: float | None = None
     conversation: str = ""  # native session / thread id, if the log has one
     t0_ns: int | None = None  # source start of the run, unix nanoseconds; orders turns of one conversation
+    a2a_messages: list[dict[str, Any]] = field(default_factory=list)  # A2A Task hops (message_id, message_type, payload)
+    root_attrs: dict[str, Any] = field(default_factory=dict)  # extra root-span attributes a dialect already mapped
 
     # -- helpers for user mapping functions (``--dialect file:my_mapping.py``), so they need no agentest import
     def add_tool(self, name: str, arguments: dict | None = None, result: Any = None, error: bool = False, actor: str = "", call_id: str = "",

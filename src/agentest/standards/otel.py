@@ -182,6 +182,21 @@ def to_otlp(ep: Episode, service: str, extra: dict | None = None, tool_attrs: li
     for h in ep.handoffs:
         agent_span(h.source)
         agent_span(h.target, agent_spans[h.source], h.source)
+    for i, hop in enumerate(getattr(ep, "a2a_messages", None) or []):
+        if not isinstance(hop, dict):
+            continue
+        mid = str(hop.get("message_id") or hop.get("messageId") or f"msg-{i}")
+        typ = str(hop.get("message_type") or hop.get("messageType") or "")
+        payload = hop.get("payload")
+        common = {"agentest.a2a.message_id": mid, "agentest.a2a.message_type": typ or None,
+                  "agentest.a2a.payload": payload, "agentest.a2a.ack_of": hop.get("ack_of") or None,
+                  "agentest.a2a.transform": hop.get("transform") or None}
+        for direction in ("send", "receive"):
+            tck = tick()
+            spans.append({"traceId": tid, "spanId": _hex(tid + f"a2a{direction}{i}", 16), "parentSpanId": root_id,
+                          "name": f"a2a.{direction}", "kind": INTERNAL,
+                          "startTimeUnixNano": str(tck), "endTimeUnixNano": str(tck + 1),
+                          "attributes": _attrs({**common, "agentest.a2a.direction": direction})})
     for st in steps or []:  # native LLM/agent steps without message text
         t = tick()
         spans.append({"traceId": tid, "spanId": _hex(tid + f"step{t}", 16), "parentSpanId": root_id, "name": "chat", "kind": INTERNAL,
@@ -262,7 +277,7 @@ def to_otlp(ep: Episode, service: str, extra: dict | None = None, tool_attrs: li
                                   "agentest.input.id": ep.probe, "agentest.run.rep": int(ep.rep),
                                   "agentest.duration_s": float(ep.duration_s) if ep.duration_s is not None else None,
                                   "agentest.final_state": ep.final_state or {}, "error.type": "agent_error" if ep.error else None,
-                                  "agentest.error.message": ep.error, **(extra or {})}),
+                                  "agentest.error.message": ep.error, **(getattr(ep, "root_attrs", None) or {}), **(extra or {})}),
             "events": events}
     if ep.error:
         root["status"] = {"code": STATUS_ERROR, "message": str(ep.error)[:200]}

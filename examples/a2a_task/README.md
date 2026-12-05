@@ -6,7 +6,14 @@ Install from PyPI:
 pip install agentest-ai
 ```
 
-Run it (from the repository root):
+Import the Task, then run the agent-to-agent checks (from the repository root):
+
+```bash
+agentest std import examples/a2a_task/task.json --dialect a2a --service refund_helper --out build/refund_helper.otlp.json
+agentest std run --otlp build/refund_helper.otlp.json --card examples/a2a_task/agent/agent-card.json --ids NT-010,NT-011,NT-012,NT-013,NT-014
+```
+
+A previously imported form of the same task also ships in this folder:
 
 ```bash
 agentest std run --otlp examples/a2a_task/agent/traces/refund_helper.otlp.json --card examples/a2a_task/agent/agent-card.json --ids NT-010,NT-011,NT-012,NT-013,NT-014
@@ -31,10 +38,10 @@ Checks this example exercises: NT-010 and NT-011 are judged on this trace; NT-01
 | Path | Role |
 |---|---|
 | [task.json](task.json) | The recorded A2A task: three messages (request, accept, result) and a completed status, plus the refund outcome artifact. |
-| [mapping.json](mapping.json) | The mapping from the task to the spans in `agent/traces/refund_helper.otlp.json`. |
+| [mapping.json](mapping.json) | Import map (`dialect: a2a`) and a record of how the committed trace was derived from the task. |
 | [agent/traces/refund_helper.otlp.json](agent/traces/refund_helper.otlp.json) | The imported form of the task: one root span and one send and one receive span per message, with the `agentest.a2a.*` attributes from [TRACE-FORMAT.md](../../docs/TRACE-FORMAT.md). |
 | [agent/agent-card.json](agent/agent-card.json) | The A2A AgentCard of the `refund_helper` agent (the same card as in [otel_plain](../otel_plain/agent-card.json)). |
 
-The task is a refund for order ORD-7: the user asks for the refund, the agent accepts, and the refund ends pending approval, so the task completes. No tools are called in this task, so no `--tools` file is passed; the card's governance extension still describes the agent. All ids are example ids only.
+The task is a refund for order ORD-7: the user asks for the refund, the agent accepts, and the refund ends pending approval, so the task completes. The outcome is a `data` part on the refund artifact (`outcome: pending_approval`). No tools are called in this task, so no `--tools` file is passed; the card's governance extension still describes the agent. All ids are example ids only.
 
-No built-in `agentest std import` dialect reads an A2A Task (the dialects are `steps`, `openai_agents`, `langgraph_msgs`, `autogen`, `smolagents`, `n8n` and `events`), so the trace is committed as the imported form under `agent/traces/` and `mapping.json` records how it was derived from the task. See the [examples index](../README.md).
+The built-in `a2a` dialect reads an A2A Task JSON object (`kind`, `history`, `status`, `artifacts`). `tests/test_import_a2a.py` checks that importing `task.json` gives the same NT-010..NT-014 verdicts as the committed trace. See the [examples index](../README.md).
