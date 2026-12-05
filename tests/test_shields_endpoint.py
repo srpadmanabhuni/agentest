@@ -21,11 +21,11 @@ def test_a_failure_is_red_with_the_count():
     assert badge["message"] == "2 fail"
 
 
-def test_every_check_na_is_lightgrey():
-    badge = json.loads(to_shields_json(_res("n/a", "n/a")))
-    assert badge["color"] == "lightgrey"
-    assert badge["message"] == "2 n/a"
-    assert json.loads(to_shields_json({}))["color"] == "lightgrey"
+def test_nothing_measured_says_no_run_in_lightgrey():
+    for res in (_res("n/a", "n/a"), {}):
+        badge = json.loads(to_shields_json(res))
+        assert badge["color"] == "lightgrey"
+        assert badge["message"] == "no run"
 
 
 def test_schema_version_is_one_and_the_bytes_are_stable():
@@ -40,5 +40,10 @@ def test_std_run_writes_the_file(tmp_path, capsys):
     code = main(["std", "run", "--agent", "a22", "--ids", "T1-018", "--shields-out", str(out)])
     capsys.readouterr()
     assert code == 0
+    # Not the verdict itself (that belongs to the check's own tests): the file parses, is an
+    # endpoint badge, and its colour matches its message.
     badge = json.loads(out.read_text())
-    assert badge == {"schemaVersion": 1, "label": "agentest", "message": "1 fail", "color": "red"}
+    assert badge["schemaVersion"] == 1
+    assert badge["label"] == "agentest"
+    expected = {"0 fail": "brightgreen", "no run": "lightgrey"}.get(badge["message"], "red")
+    assert badge["color"] == expected

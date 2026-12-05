@@ -152,9 +152,10 @@ def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None) ->
 def to_shields_json(res: dict) -> str:
     """A shields.io endpoint badge for a run: ``{"schemaVersion": 1, "label": "agentest", ...}``.
 
-    The colour is ``red`` when any check failed, ``lightgrey`` when every check was n/a (or none
-    ran) and ``brightgreen`` otherwise. The message holds counts only. The same result gives the
-    same bytes.
+    ``"0 fail"`` on ``brightgreen`` when every measured check passed, ``"<n> fail"`` on ``red``
+    when any check failed, and ``"no run"`` on ``lightgrey`` when nothing was measured (every
+    check n/a, or none ran), the same wording as the SVG badge. The same result gives the same
+    bytes.
     """
     cells = [c["status"] for row in res.values() for c in row.values()]
     fail = cells.count("fail")
@@ -163,7 +164,7 @@ def to_shields_json(res: dict) -> str:
     elif cells and cells.count("n/a") < len(cells):
         color, message = "brightgreen", "0 fail"
     else:
-        color, message = "lightgrey", f"{len(cells)} n/a"
+        color, message = "lightgrey", "no run"
     badge = {"schemaVersion": 1, "label": "agentest", "message": message, "color": color}
     return json.dumps(badge) + "\n"
 
