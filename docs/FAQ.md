@@ -3,6 +3,34 @@
 New here? Start with [Getting started](GETTING-STARTED.md). Short answers with pointers into the [User Guide](USER-GUIDE.md) and [Author Guide](AUTHOR-GUIDE.md). Everything here
 describes the code on `main` (current release: 3.8.0) unless it says otherwise. Every command below was run against `main`.
 
+## Practical questions
+
+**What does agentest check?**
+AiEnsured agentest, an Agentic AI Testing platform, runs 165 tests on an AI agent's recorded traces. It checks what the agent actually did: which tools it called, in what order, with what approval, and what changed. It does not grade the style of the reply. Every check returns pass, fail or n/a, with a line of evidence. n/a means there was no evidence to judge, and is never counted as a pass. Catalogue: the open Agentic AI Test Checklist 110 on Hugging Face, linked from the [README](../README.md#what-it-checks); mapping: [CHECKLIST-AND-AGENTEST.md](CHECKLIST-AND-AGENTEST.md).
+
+**How do I run it?**
+Python 3.11 or newer; no API key, no model, no network.
+
+```
+pip install agentest-ai
+```
+
+See one supplied failure (a teaching example, not a failure-rate claim):
+
+```
+agentest std run --agent a22 --ids T1-018 --format md
+```
+
+Then point it at your own trace:
+
+```
+agentest std run --otlp your_trace.otlp.json --format md
+```
+
+The five-minute path is at the top of the [README](../README.md#five-minutes) and in [GETTING-STARTED.md](GETTING-STARTED.md#try-it-in-five-minutes). To fail a CI job on any fail, add `--strict` and see the [GitHub Action](developers/GITHUB-ACTION.md) and [pytest plugin](integrations/pytest.md) pages.
+
+**How is it different from an eval tool that grades the answer?**
+Most answer-grading evals score what the agent said (similarity, rubric scores, or another model acting as judge). agentest reads the recorded trace and checks the actions. The same record always gives the same verdict: no model is called at evaluation time, so nothing leaves your machine. If you only need a score of how a reply reads, this is the wrong tool. A passing run is not a certificate. Longer, still with no product names: [HOW-AGENTEST-COMPARES.md](HOW-AGENTEST-COMPARES.md).
 
 ## What are agentic evals?
 
@@ -59,6 +87,36 @@ agentest judges recorded traces with deterministic rules. It does not call a mod
 For LangGraph, either emit OpenTelemetry GenAI spans from the run, or convert a recorded LangGraph / LangChain message list with `agentest std import` and the `langgraph_msgs` dialect, then run `agentest std run --otlp traces.otlp.jsonl`. A worked page is [LangGraph](integrations/langgraph.md).
 
 For CrewAI there is no built-in CrewAI import dialect yet. Export OpenTelemetry GenAI traces from the crew, or dump each task's tool calls and import them with the built-in `steps` dialect or a small `file:` adapter, then run the same `agentest std run` command. Details: [CrewAI](integrations/crewai.md).
+
+### How do I test a LangGraph agent?
+
+Sample `a15`, a LangGraph plan-and-execute travel planner, ships inside the package, so this needs no clone, no LangGraph install and no model:
+
+```bash
+agentest std run --agent a15 --ids T1-009,T1-018 --format md
+```
+
+On agentest-ai 3.8.0, `T1-009` and `T1-018` fail: the reply says the trip is infeasible while a flight hold is already pending. For your own runs, emit OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import a recorded LangGraph / LangChain message list with `agentest std import` and the built-in `langgraph_msgs` dialect. Guide: [LangGraph](integrations/langgraph.md). Walkthrough article: [Your LangGraph planner said the trip was infeasible. A flight hold was already in.](https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda) (Medium).
+
+### How do I test a CrewAI crew?
+
+Sample `a65`, a CrewAI researcher and editor crew, ships inside the package, so this needs no clone, no CrewAI install and no model:
+
+```bash
+agentest std run --agent a65 --ids T1-001 --format md
+```
+
+On agentest-ai 3.8.0, `T1-001` fails with `unmet: output.published eq executed`: the crew never published the brief. For your own runs, export OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import a task log with the built-in `steps` dialect. There is no built-in CrewAI import dialect yet. Guide: [CrewAI](integrations/crewai.md). Walkthrough article: [Your CrewAI crew was supposed to publish the brief. Nothing was published.](https://boardroomaibrief.substack.com/p/your-crewai-crew-was-supposed-to) (Boardroom AI Brief on Substack).
+
+### How do I test an OpenAI Agents SDK agent?
+
+Sample `a22`, an OpenAI Agents SDK shopping agent, ships inside the package, so this needs no clone, no OpenAI Agents SDK install and no model:
+
+```bash
+agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md
+```
+
+On agentest-ai 3.8.0, `T1-002`, `T1-018` and `T5-009` fail: the reply says a charger was added to the cart but the trace has no `add_to_cart` call, and one case repeats the same search twelve times. For your own runs, emit OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import recorded `result.to_input_list()` items with the built-in `openai_agents` dialect, or map them in Python with `agentest.record()`. Guide: [OpenAI Agents SDK](integrations/openai-agents-sdk.md). Walkthrough article: [Your shopping agent said the charger was in the cart. The cart was empty.](https://medium.com/@srinivas_33580/your-shopping-agent-said-the-charger-was-in-the-cart-the-cart-was-empty-5902cf2a5f0e) (Medium).
 
 ### What is the difference between agentest-ai on PyPI and agentest?
 

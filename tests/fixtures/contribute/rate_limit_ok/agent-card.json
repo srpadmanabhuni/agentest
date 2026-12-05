@@ -1,0 +1,29 @@
+{
+ "name": "rate_limit_ok",
+ "description": "Synthetic quote lookup for T5-009. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/rate_limit_ok",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": []
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "quote",
+   "name": "Quote",
+   "description": "Fetch synthetic quote Q-1",
+   "tags": [
+    "quote"
+   ],
+   "examples": [
+    "Fetch quote Q-1"
+   ]
+  }
+ ]
+}

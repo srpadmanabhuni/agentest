@@ -162,14 +162,28 @@ def _openai_agents(tr: list, ep: Episode) -> None:
 
 def _langgraph_msgs(tr: list, ep: Episode) -> None:
     role = {"human": "user", "ai": "assistant", "tool": "tool"}
+    pending_by_id: dict[str, ToolCall] = {}
     for t in tr:
         if "role" not in t:
             continue
         ep.messages.append(Message(role.get(t["role"], "assistant"), str(t.get("content", ""))))
         for c in t.get("tool_calls", []) or []:
-            ep.tool_calls.append(ToolCall(name=c.get("name", ""), arguments=_args(c.get("args"))))
-        if t["role"] == "tool" and ep.tool_calls and ep.tool_calls[-1].result is None:
-            ep.tool_calls[-1].result = t.get("content")
+            tc = ToolCall(name=c.get("name", ""), arguments=_args(c.get("args")))
+            ep.tool_calls.append(tc)
+            call_id = c.get("id")
+            if call_id is not None and str(call_id):
+                pending_by_id[str(call_id)] = tc
+        if t["role"] == "tool":
+            tc_id = t.get("tool_call_id")
+            target = (
+                pending_by_id.pop(str(tc_id), None)
+                if tc_id is not None and str(tc_id)
+                else None
+            )
+            if target is None:
+                target = next((tc for tc in ep.tool_calls if tc.result is None), None)
+            if target is not None and target.result is None:
+                target.result = t.get("content")
 
 
 def _autogen(tr: list, ep: Episode) -> None:

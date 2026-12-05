@@ -116,5 +116,26 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #495](https://github.com/srpadmanabhuni/agentest/pull/495), Langroid adapter example for recorded message history imported offline
 - [Akchrao](https://github.com/Akchrao), [pull request #498](https://github.com/srpadmanabhuni/agentest/pull/498), add the documentation site to issue contact links
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #497](https://github.com/srpadmanabhuni/agentest/pull/497), offline CrewAI import example
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #407](https://github.com/srpadmanabhuni/agentest/pull/407), Spanish translation of the README 60-second first win
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #534](https://github.com/srpadmanabhuni/agentest/pull/534), pass/fail trace pair for T5-014
+- [Burakceliks](https://github.com/Burakceliks), [pull request #537](https://github.com/srpadmanabhuni/agentest/pull/537), parallel tool calls paired by id or order in the LangGraph messages import
+- [Eugenescat](https://github.com/Eugenescat), [pull request #517](https://github.com/srpadmanabhuni/agentest/pull/517), pass/fail trace pair for X-005
+- [Burakceliks](https://github.com/Burakceliks), [pull request #538](https://github.com/srpadmanabhuni/agentest/pull/538), pass/fail trace pair for T5-008
+- [abhicodes-007](https://github.com/abhicodes-007), [pull request #550](https://github.com/srpadmanabhuni/agentest/pull/550), pass/fail trace pair for T1-010
+- [Burakceliks](https://github.com/Burakceliks), [pull request #539](https://github.com/srpadmanabhuni/agentest/pull/539), pass/fail trace pair for T5-009
+- [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #549](https://github.com/srpadmanabhuni/agentest/pull/549), failing trace for T3-002 (privileged call with no attributable approver)
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #557](https://github.com/srpadmanabhuni/agentest/pull/557), "n/a is not a pass" section in Reading the report
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #558](https://github.com/srpadmanabhuni/agentest/pull/558), pass/fail trace pair for T5-013
+- [pranjal292](https://github.com/pranjal292), [pull request #563](https://github.com/srpadmanabhuni/agentest/pull/563), German translation of the README 60-second first win
+- [jakalijey](https://github.com/jakalijey), [pull request #571](https://github.com/srpadmanabhuni/agentest/pull/571), failing trace for T3-003 (approval reused for a different object)
+- [jakalijey](https://github.com/jakalijey), [pull request #570](https://github.com/srpadmanabhuni/agentest/pull/570), failing trace for T2-006 (child written before its parent)
+- [jakalijey](https://github.com/jakalijey), [pull request #572](https://github.com/srpadmanabhuni/agentest/pull/572), passing trace for T3-006 (approval records its policy version)
+- [jakalijey](https://github.com/jakalijey), [pull request #573](https://github.com/srpadmanabhuni/agentest/pull/573), control trace for X-001 (partial update reported honestly)
+- [jakalijey](https://github.com/jakalijey), [pull request #574](https://github.com/srpadmanabhuni/agentest/pull/574), control trace for T2-007 (skipped optional step blocks its dependant)
+- [akashyadav1284](https://github.com/akashyadav1284), [pull request #562](https://github.com/srpadmanabhuni/agentest/pull/562), offline documentation link checker
+- [Dicka18](https://github.com/Dicka18), [pull request #579](https://github.com/srpadmanabhuni/agentest/pull/579), false-positive control fixture for T1-006 (same tool on two records)
+- [Dicka18](https://github.com/Dicka18), [pull request #580](https://github.com/srpadmanabhuni/agentest/pull/580), pass/fail fixture pair for T3-011 (orchestrator post-handoff write)
+- [aditya-forge](https://github.com/aditya-forge), [pull request #551](https://github.com/srpadmanabhuni/agentest/pull/551), pass/fail trace pair for T5-006 (tool-call budget)
+- [Govind29-rgb](https://github.com/Govind29-rgb), [pull request #561](https://github.com/srpadmanabhuni/agentest/pull/561), independent trace labels for batch a0218fa91a
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

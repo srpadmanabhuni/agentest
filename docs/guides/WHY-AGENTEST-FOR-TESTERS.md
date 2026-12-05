@@ -54,7 +54,7 @@ Walkthroughs that explain the evidence line by line live under `docs/walkthrough
 
 ## How agentest fits a tester’s workflow
 
-Think of agentest as a **trace-based checklist runner**, not a new UI automation stack.
+Think of agentest as **pytest for AI Agents**: it runs tests against recorded traces, and it is not a new UI automation stack.
 
 - **Checklists.** Start from the open [110-test Hugging Face checklist](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110). Each ID has an objective, acceptance criteria, and (in the dataset) a manual procedure. agentest prints the same IDs.
 - **Test plans.** `docs/testers/TEST-PLANNING.md` groups IDs by risk priority (run P0 — wrong durable state, unapproved action, data leak — before lower priorities). Map your agent’s risks (writes money? handles PII? reads untrusted content?) to those rows, then make sure your recorded inputs actually exercise them. An ID with no matching signal returns `n/a`.
