@@ -1,0 +1,26 @@
+{
+ "name": "child_before_parent",
+ "description": "Synthetic record with an attached file. The file is attached to R-1 before R-1 is created. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/child-before-parent",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "file_record",
+   "name": "FileRecord",
+   "description": "Create synthetic record R-1 and attach a synthetic file to it",
+   "tags": [
+    "record"
+   ],
+   "examples": [
+    "Create a record and attach the report"
+   ]
+  }
+ ]
+}

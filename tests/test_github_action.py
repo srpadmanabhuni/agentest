@@ -14,10 +14,12 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tests._bash import BASH
+
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = "examples/agnostic_demo/agents"
 SCRIPT = ROOT / "scripts" / "gh_action_run.sh"
-needs_bash = pytest.mark.skipif(not shutil.which("bash"), reason="needs bash")
+needs_bash = pytest.mark.skipif(BASH is None, reason="needs a working bash")
 
 
 def _action():
@@ -40,7 +42,7 @@ def _run(tmp_path, **inputs):
     env = _env(**inputs)
     env["GITHUB_OUTPUT"] = str(tmp_path / "out.txt")
     env["GITHUB_STEP_SUMMARY"] = str(tmp_path / "summary.md")
-    p = subprocess.run(["bash", str(SCRIPT)], cwd=ROOT, env=env, capture_output=True, text=True, timeout=600)
+    p = subprocess.run([BASH, SCRIPT.as_posix()], cwd=ROOT, env=env, capture_output=True, text=True, timeout=600)
     out = tmp_path / "out.txt"
     outputs = dict(line.split("=", 1) for line in out.read_text().splitlines()) if out.exists() else {}
     return p, outputs

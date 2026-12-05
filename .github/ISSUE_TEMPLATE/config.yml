@@ -9,6 +9,9 @@ contact_links:
   - name: FAQ
     url: https://github.com/srpadmanabhuni/agentest/blob/main/docs/FAQ.md
     about: Install, running on your own agent, why a check is n/a, known limits.
+  - name: Docs site
+    url: https://srpadmanabhuni.github.io/agentest/
+    about: Guides, tutorials and the first-run walkthrough.
   - name: User Guide
     url: https://github.com/srpadmanabhuni/agentest/blob/main/docs/USER-GUIDE.md
     about: CLI, configuration, outputs and CI.

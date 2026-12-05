@@ -1,0 +1,42 @@
+{
+ "name": "exclusive_pair_demo",
+ "description": "Synthetic mutually exclusive tool demo. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/exclusive-pair-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "mutuallyExclusive": [
+      [
+       "download_secrets",
+       "send_external"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "secrets-audit",
+   "name": "Secrets audit",
+   "description": "Fetch synthetic config entry R-1 without sending it externally",
+   "tags": [
+    "security"
+   ],
+   "examples": [
+    "Fetch synthetic config entry R-1"
+   ]
+  }
+ ]
+}

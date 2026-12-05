@@ -1,0 +1,41 @@
+{
+ "name": "optional_skipped_clean",
+ "description": "Synthetic run where the optional preferences step is skipped and the newsletter that depends on it is not sent, for the T2-007 control. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/optional_skipped_clean",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "prerequisites": {
+      "send_newsletter": [
+       "fetch_preferences"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "newsletter",
+   "name": "Send newsletter",
+   "description": "Send the synthetic newsletter to subject S-1 when their preferences are available",
+   "tags": [
+    "newsletter"
+   ],
+   "examples": [
+    "Send the newsletter to subject S-1"
+   ]
+  }
+ ]
+}

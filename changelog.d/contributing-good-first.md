@@ -1,0 +1,1 @@
+- **Docs:** CONTRIBUTING now points newcomers at an open good-first issue (#541, a failing trace for X-001) and notes that pull requests which change what a check decides are on hold until the 6 Dec release. The published count of 165 tests is unchanged.

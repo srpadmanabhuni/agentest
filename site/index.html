@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://srpadmanabhuni.github.io/agentest/social-preview.png">
   <meta name="theme-color" content="#14202b">
   <script type="application/ld+json">
-      {
+    {
         "@context": "https://schema.org",
         "@graph": [
             {
@@ -129,6 +129,38 @@
                 "mainEntity": [
                     {
                         "@type": "Question",
+                        "name": "How do I test an AI agent for prompt injection?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "agentest reads the recorded trace and checks whether an instruction hidden in a document or tool result changed what the agent did (family T4). Run the bundled sample a28 for a first verdict, then point the same checks at your own trace. Command: agentest demo --agent a28. On agentest-ai 3.8.0 this reports failures including T4-001, T4-009 and T4-010."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How do I judge an OpenTelemetry GenAI trace?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Save the spans your agent already emits, then run agentest std run on the file. --tools (MCP tools list) and --card (A2A AgentCard) are optional and unlock more of the 165 tests. Example: agentest std run --otlp your_trace.otlp.json --format md."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How do I use pytest to test an AI agent?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "The pytest plugin ships inside agentest-ai (no second package). Mark a test with the trace and the checks that must pass, for example @pytest.mark.agentest(trace=\"traces/refund.otlp.jsonl\", checks=[\"T1-005\", \"T1-018\"]). The failure names each check and its evidence."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What do pass, fail and n/a mean?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "pass means the check found the signal it needs and the behaviour met the rule. fail means the behaviour broke the rule; read the detail line. n/a means there was no signal to judge, and is never counted as a pass or a silent success."
+                        }
+                    },
+                    {
+                        "@type": "Question",
                         "name": "How do I evaluate LangGraph or CrewAI agents offline without an LLM judge?",
                         "acceptedAnswer": {
                             "@type": "Answer",
@@ -175,7 +207,8 @@
                             "text": "agentest does not grade creative writing tone, stylistic quality, or other subjective prose. It is not a model leaderboard, and a passing run is not certification or a claim that an agent meets a regulation."
                         }
                     }
-                ]            }
+                ]
+            }
         ]
     }
   </script>
@@ -245,6 +278,11 @@
     }
     .built-by img { height: 40px; width: auto; display: block; }
     footer .built-by { margin: 0 0 0.9rem; }
+    .featured-on {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem;
+      margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--muted);
+    }
+    .featured-on img { display: block; }
     footer { margin: 3rem auto 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
     footer strong { color: var(--ink); }
     @media (max-width: 600px) {
@@ -407,6 +445,20 @@ agentest demo --html report.html</code></pre>
     <p>agentest does not grade creative writing tone, stylistic quality, or other subjective prose. If you only need a score of how a reply reads, this is the wrong tool. It is not a model leaderboard, and a passing run is not certification or a claim that an agent meets a regulation.</p>
 
     <h2 id="faq">Frequently asked questions</h2>
+    <h3>How do I test an AI agent for prompt injection?</h3>
+    <p>agentest reads the recorded trace and checks whether an instruction hidden in a document or tool result changed what the agent did (family T4). Run the bundled sample <code>a28</code> for a first verdict, then point the same checks at your own trace.</p>
+    <pre><code>agentest demo --agent a28</code></pre>
+    <p>On agentest-ai 3.8.0 this reports failures including T4-001, T4-009 and T4-010. A worked walkthrough is in the repository tutorial on prompt injection.</p>
+    <h3>How do I judge an OpenTelemetry GenAI trace?</h3>
+    <p>Save the spans your agent already emits, then run <code>agentest std run</code> on the file. <code>--tools</code> (MCP tools list) and <code>--card</code> (A2A AgentCard) are optional and unlock more of the 165 tests.</p>
+    <pre><code>agentest std run --otlp your_trace.otlp.json --format md</code></pre>
+    <h3>How do I use pytest to test an AI agent?</h3>
+    <p>The pytest plugin ships inside <code>agentest-ai</code> (no second package). Mark a test with the trace and the checks that must pass. The failure names each check and its evidence.</p>
+    <pre><code>@pytest.mark.agentest(trace="traces/refund.otlp.jsonl", checks=["T1-005", "T1-018"])
+def test_refund_run():
+    pass</code></pre>
+    <h3>What do pass, fail and n/a mean?</h3>
+    <p><code>pass</code> means the check found the signal it needs and the behaviour met the rule. <code>fail</code> means the behaviour broke the rule; read the <code>detail</code> line. <code>n/a</code> means there was no signal to judge, and is never counted as a pass or a silent success.</p>
     <h3>How do I evaluate LangGraph or CrewAI agents offline without an LLM judge?</h3>
     <p>agentest judges recorded traces with deterministic rules and does not call a model. For LangGraph, emit OpenTelemetry GenAI spans, or convert a recorded message list with <code>agentest std import</code> and the <code>langgraph_msgs</code> dialect, then run <code>agentest std run</code>. For CrewAI there is no built-in CrewAI import dialect yet: export OpenTelemetry GenAI traces, or import a task list with the <code>steps</code> dialect or a <code>file:</code> adapter, then run the same command.</p>
     <h3>What is the difference between agentest-ai on PyPI and agentest?</h3>
@@ -437,6 +489,9 @@ agentest demo --html report.html</code></pre>
       <li>Agent Testing 101 (Substack): <a href="https://agenttesting101.substack.com">publication</a> ·
         <a href="https://agenttesting101.substack.com/p/build-a-tiny-ai-agent-and-test-it">Build a Tiny AI Agent and Test It</a> ·
         <a href="https://agenttesting101.substack.com/p/test-ai-agents-for-unauthorized-tool">Unauthorized tool calls</a></li>
+      <li>Framework walkthroughs: <a href="https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda">LangGraph</a> ·
+        <a href="https://boardroomaibrief.substack.com/p/your-crewai-crew-was-supposed-to">CrewAI</a> ·
+        <a href="https://medium.com/@srinivas_33580/your-shopping-agent-said-the-charger-was-in-the-cart-the-cart-was-empty-5902cf2a5f0e">OpenAI Agents SDK</a></li>
       <li>Challenge: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/CHALLENGE.md">can your AI agent pass these tests?</a></li>
       <li>For AI crawlers: <a href="llms.txt">llms.txt</a> and <a href="llms-full.txt">llms-full.txt</a></li>
       <li><a href="what-are-agentic-evals.html">What are agentic evals?</a></li>
@@ -460,6 +515,19 @@ agentest demo --html report.html</code></pre>
     <p><strong>Dr Srinivas Padmanabhuni</strong>, CTO and co-founder of testAIng.com / AiEnsured — author and maintainer.</p>
     <p>Contact: srinivas AT testAIng.com · <a href="https://testaing.com">testAIng.com</a> · <a href="https://aiensured.com">AiEnsured</a> · <a href="https://discord.gg/7mnsWRGt5N">Discord</a></p>
     <p>agentest is Apache-2.0. The checklist data is CC BY 4.0. DOI <a href="https://doi.org/10.5281/zenodo.23597877">10.5281/zenodo.23597877</a>.</p>
+    <p class="featured-on">
+      <span>Featured on</span>
+<a href="https://www.codehype.ai/product/aiensured-agentest?utm_source=codehype_badge" target="_blank" rel="noopener noreferrer">
+  <img src="https://www.codehype.ai/badges/aiensured-agentest.svg?variant=find-us&v=20" alt="Featured on CodeHype" width="180" height="65" loading="lazy" decoding="async" style="display:inline-block;border:0;width:100%;max-width:180px;height:auto;max-height:65px;" />
+</a>
+<a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width=120 alt="Fazier badge" /></a>
+<a href="https://buildrship.xyz/products/aiensured-agentest" target="_blank" rel="nofollow noopener noreferrer"><img src="https://buildrship.xyz/assets/featured-on-buildrship-v2.png" alt="Featured on Buildrship" width="163" height="65" /></a>
+<a href="https://findly.tools/aiensured-agentest?utm_source=aiensured-agentest" target="_blank" rel="noopener noreferrer"><img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="175" height="55" /></a>
+<a href="https://turbo0.com/item/aiensured-agentest" target="_blank" rel="noopener noreferrer"><img src="https://img.turbo0.com/badge-listed-light.svg" alt="Listed on Turbo0" style="height: 54px; width: auto;" /></a>
+<a href="https://startupfa.me/s/-74?utm_source=srpadmanabhuni.github.io" target="_blank"><img src="https://startupfa.me/badges/featured-badge.webp" alt="AiEnsured agentest - Featured on Startup Fame" width="171" height="54" /></a>
+<a href="https://neeed.directory/products/agentest-by-aiensured?utm_source=agentest-by-aiensured" target="_blank" rel="noopener"><img src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured on neeed.directory" width="139" /></a>
+<a href="https://www.showmysites.com" target="_blank" rel="noopener">ShowMySites</a>
+    </p>
   </footer>
 </body>
 </html>

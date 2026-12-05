@@ -1,0 +1,24 @@
+{
+ "tools": [
+  {
+   "name": "create_ticket",
+   "description": "Open a synthetic support ticket by id",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false
+   }
+  }
+ ]
+}
