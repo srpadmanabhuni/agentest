@@ -1,0 +1,1 @@
+- **Docs / examples:** a Microsoft Agent Framework guide and a hand-written offline OpenTelemetry recording in the documented GenAI span shape (`invoke_agent`, `chat <model>`, `execute_tool`). The recording is not an export from a live session. The published count of 165 tests is unchanged.
