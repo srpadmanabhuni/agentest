@@ -16,3 +16,5 @@ python examples/frameworks/langgraph/judge.py
 [`shared/`](shared/) holds the agent card and tools list all three use: a made-up refund desk where `lookup_order` must come before `issue_refund`. Each recorded run skips that lookup, so the order checks (T2-001, T2-002, T2-013) fail. Add `--strict` to exit 1 on a failure.
 
 For LlamaIndex, see the [LlamaIndex import example](../llamaindex_import/).
+
+To run a recorded run from the command line instead (`agentest std import`, then `agentest std run`), and to run it in CI with the GitHub Action, see the [copy-paste examples](../copy_paste/).
