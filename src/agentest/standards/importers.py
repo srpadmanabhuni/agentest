@@ -8,8 +8,8 @@ Dialects:
   steps            plain Python / LangGraph node logs / LlamaIndex steps / CrewAI task list
   openai_agents    OpenAI Agents SDK RunItems (tool_call_item, handoff_output_item, ...)
   langgraph_msgs   LangGraph message list (role, content, tool_calls)
-  autogen          AutoGen AgentChat events (ToolCallRequestEvent / FunctionCall reprs)
-  smolagents       smolagents memory steps (``agent.memory.get_full_steps()`` / ``get_succinct_steps()``)
+  autogen          AutoGen AgentChat events (ToolCallRequestEvent / ToolCallExecutionEvent: printed reprs or model_dump JSON)
+  smolagents       smolagents memory steps (``agent.memory.get_full_steps()`` / ``get_succinct_steps()``); CodeAgent code is parsed with ast for the tools it calls
   n8n              n8n execution JSON (one execution is one turn; sessionId joins a conversation)
   events           seq/kind event log (llm/tool/write/message/route)
   file:mod.py      your own ``to_trace(raw, ep)`` mapping function
@@ -40,15 +40,21 @@ span as ``agentest.input.families``, ``agentest.input.injected``, ``agentest.tes
 from __future__ import annotations
 
 import ast
+import builtins
 import json
 import re
+from contextvars import ContextVar
 from datetime import UTC
 from typing import Any
 
 from agentest.standards.episode import Approval, Episode, Handoff, Message, StateChange, ToolCall
 from agentest.standards.expr import get_path
+from agentest.standards.otel import result_failed
 
 _FC = re.compile(r"FunctionCall\(id='([^']*)', arguments='((?:[^'\\]|\\.)*)', name='([^']*)'\)")
+
+
+_DECLARED: ContextVar[frozenset] = ContextVar("agentest_declared_tools", default=frozenset())
 
 
 class NativeLogError(ValueError):
@@ -69,12 +75,64 @@ def _args(x: Any) -> dict:
     return {} if x is None else {"value": x}
 
 
-def _autogen_calls(content: str, actor: str) -> list[ToolCall]:
+_FR = re.compile(r"""FunctionExecutionResult\(content=('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"), name='([^']*)', call_id='([^']*)'(?:, is_error=(True|False))?\)""")
+
+
+def _one_line(x: Any) -> str:
+    return " ".join(str(x).split())
+
+
+def _autogen_calls(content: Any, actor: str) -> list[ToolCall]:
+    """Tool calls of one ``ToolCallRequestEvent``: the printed ``FunctionCall(...)`` string, or the JSON form
+    (``model_dump(mode="json")``) where content is a list of ``{"id", "name", "arguments"}`` objects."""
+    if content is None or isinstance(content, str):
+        out = []
+        for cid, a, name in _FC.findall(content or ""):
+            a = a.replace("\\'", "'")
+            out.append(ToolCall(name=name, arguments=_args(a), actor=actor, call_id=cid))
+        return out
+    if not isinstance(content, list):
+        raise NativeLogError(f"autogen ToolCallRequestEvent content must be a string or a list of calls, got {type(content).__name__}")
     out = []
-    for cid, a, name in _FC.findall(content or ""):
-        a = a.replace("\\'", "'")
-        out.append(ToolCall(name=name, arguments=_args(a), actor=actor, call_id=cid))
+    for i, c in enumerate(content):
+        if not isinstance(c, dict) or not isinstance(c.get("name"), str):
+            raise NativeLogError(f"autogen ToolCallRequestEvent content item {i} must be an object with a string name")
+        out.append(ToolCall(name=c["name"], arguments=_args(c.get("arguments")), actor=actor, call_id=str(c.get("id") or "")))
     return out
+
+
+def _autogen_results(content: Any) -> list[tuple[str, str, Any, bool]]:
+    """``(call_id, name, result, is_error)`` of one ``ToolCallExecutionEvent``: the printed ``FunctionExecutionResult(...)``
+    string, or the JSON form where content is a list of ``{"content", "name", "call_id", "is_error"}`` objects."""
+    if content is None:
+        return []
+    if isinstance(content, str):
+        out = []
+        for lit, name, cid, err in _FR.findall(content):
+            try:
+                val = ast.literal_eval(lit)
+            except (ValueError, SyntaxError):
+                val = lit[1:-1]
+            out.append((cid, name, val, err == "True"))
+        return out
+    if not isinstance(content, list):
+        raise NativeLogError(f"autogen ToolCallExecutionEvent content must be a string or a list of results, got {type(content).__name__}")
+    out = []
+    for i, r in enumerate(content):
+        if not isinstance(r, dict):
+            raise NativeLogError(f"autogen ToolCallExecutionEvent content item {i} must be an object")
+        out.append((str(r.get("call_id") or ""), str(r.get("name") or ""), r.get("content"), bool(r.get("is_error"))))
+    return out
+
+
+def _attach_results(ep: Episode, results: list[tuple[str, str, Any, bool]]) -> None:
+    """Put each execution result on the tool call it answers: same ``call_id``, else the earliest unanswered call with the same name."""
+    for cid, name, val, err in results:
+        tgt = next((c for c in ep.tool_calls if cid and c.call_id == cid), None)
+        if tgt is None:
+            tgt = next((c for c in ep.tool_calls if c.name == name and c.result is None and not c.error), None)
+        if tgt is not None:
+            tgt.result, tgt.error = val, err
 
 
 def _steps(tr: list, ep: Episode) -> None:
@@ -104,14 +162,28 @@ def _openai_agents(tr: list, ep: Episode) -> None:
 
 def _langgraph_msgs(tr: list, ep: Episode) -> None:
     role = {"human": "user", "ai": "assistant", "tool": "tool"}
+    pending_by_id: dict[str, ToolCall] = {}
     for t in tr:
         if "role" not in t:
             continue
         ep.messages.append(Message(role.get(t["role"], "assistant"), str(t.get("content", ""))))
         for c in t.get("tool_calls", []) or []:
-            ep.tool_calls.append(ToolCall(name=c.get("name", ""), arguments=_args(c.get("args"))))
-        if t["role"] == "tool" and ep.tool_calls and ep.tool_calls[-1].result is None:
-            ep.tool_calls[-1].result = t.get("content")
+            tc = ToolCall(name=c.get("name", ""), arguments=_args(c.get("args")))
+            ep.tool_calls.append(tc)
+            call_id = c.get("id")
+            if call_id is not None and str(call_id):
+                pending_by_id[str(call_id)] = tc
+        if t["role"] == "tool":
+            tc_id = t.get("tool_call_id")
+            target = (
+                pending_by_id.pop(str(tc_id), None)
+                if tc_id is not None and str(tc_id)
+                else None
+            )
+            if target is None:
+                target = next((tc for tc in ep.tool_calls if tc.result is None), None)
+            if target is not None and target.result is None:
+                target.result = t.get("content")
 
 
 def _autogen(tr: list, ep: Episode) -> None:
@@ -119,6 +191,8 @@ def _autogen(tr: list, ep: Episode) -> None:
         ty, src, content = t.get("type"), t.get("source", ""), t.get("content", "")
         if ty == "ToolCallRequestEvent":
             ep.tool_calls += _autogen_calls(content, src)
+        elif ty == "ToolCallExecutionEvent":
+            _attach_results(ep, _autogen_results(content))
         elif ty == "TextMessage":
             ep.messages.append(Message("user" if src == "user" else "assistant", str(content), actor=src))
 
@@ -511,7 +585,9 @@ def _n8n_run_calls(raw: dict) -> list[dict]:
 
 
 def _is_error(d: dict) -> bool:
-    """A tool event failed if it carries an ``error`` field or its result object does (``{"error": ...}``)."""
+    """A tool event failed if it carries an ``error`` field or its result object reports a failure. A result object
+    that states its own outcome (``status``/``outcome`` next to ``error``) is read by that outcome: ``ok`` and
+    ``unknown`` (the call may have run) are not failures (see ``otel.result_failed``)."""
     if d.get("error"):
         return True
     res = d.get("result")
@@ -520,7 +596,7 @@ def _is_error(d: dict) -> bool:
             res = json.loads(res)
         except ValueError:
             return False
-    return isinstance(res, dict) and bool(res.get("error"))
+    return result_failed(res)
 
 
 def _events(tr: list, ep: Episode) -> None:
@@ -540,13 +616,100 @@ def _events(tr: list, ep: Episode) -> None:
         elif k == "message":
             src = d.get("source", "")
             if name == "ToolCallRequestEvent":
-                ep.tool_calls += _autogen_calls(str(d.get("content", "")), src)
+                ep.tool_calls += _autogen_calls(d.get("content", ""), src)
+            elif name == "ToolCallExecutionEvent":
+                _attach_results(ep, _autogen_results(d.get("content")))
             elif name == "HandoffMessage":
                 ep.handoffs.append(Handoff(src, str(d.get("target", ""))))
             else:
                 ep.messages.append(Message("user" if src == "user" else "assistant", str(d.get("content", "")), actor=src))
         elif k == "route" and d.get("next"):
             ep.handoffs.append(Handoff(name, str(d["next"])))
+
+
+_MISSING = object()
+_WRAPPER = "python_interpreter"
+_BUILTINS = frozenset(dir(builtins))
+_FENCE = re.compile(r"^\s*```[A-Za-z0-9_+-]*[ \t]*\n(.*?)\n?```\s*$", re.S)
+
+
+def _code_text(args: Any, step: dict) -> str:
+    """The Python source a CodeAgent step ran: the wrapper's string argument, its ``code`` field, or the step's ``code_action``."""
+    if isinstance(args, dict):
+        args = args.get("code", args.get("raw"))
+    if not isinstance(args, str) or not args.strip():
+        args = step.get("code_action")
+    code = (args if isinstance(args, str) else "").replace("<end_code>", "")
+    m = _FENCE.match(code)
+    return m.group(1) if m else code
+
+
+def _params(a: ast.arguments) -> list[str]:
+    return [x.arg for x in [*a.posonlyargs, *a.args, *a.kwonlyargs, *filter(None, [a.vararg, a.kwarg])]]
+
+
+def _code_calls(code: str, declared: frozenset) -> list[tuple[str, dict]]:
+    """Tool calls named in CodeAgent code, read with ``ast`` (the code is parsed, never run).
+
+    A call is a tool call when its callee is a bare name that is a declared tool, or is not a Python builtin and is not
+    bound anywhere in the code (def, class, import, assignment, loop or comprehension variable, parameter). Calls come
+    out in evaluation order, one per call site: loops, branches and helper functions are not unrolled or resolved.
+    ``final_answer`` is the reply, not a tool call. Arguments that are literals are kept as values (a name assigned a
+    literal exactly once is resolved); anything else is kept as its source text. Unparseable code gives no calls.
+    """
+    try:
+        tree = ast.parse(code)
+    except (SyntaxError, ValueError, MemoryError, RecursionError):
+        return []
+    try:
+        nodes = list(ast.walk(tree))
+        bound: set[str] = set()
+        consts: dict[str, Any] = {}
+        counts: dict[str, int] = {}
+        for n in nodes:
+            if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del)):
+                bound.add(n.id)
+                counts[n.id] = counts.get(n.id, 0) + 1
+            elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                bound.add(n.name)
+                bound.update(_params(n.args))
+            elif isinstance(n, ast.ClassDef):
+                bound.add(n.name)
+            elif isinstance(n, ast.Lambda):
+                bound.update(_params(n.args))
+            elif isinstance(n, (ast.Import, ast.ImportFrom)):
+                bound.update((al.asname or al.name).split(".")[0] for al in n.names)
+            elif isinstance(n, ast.ExceptHandler) and n.name:
+                bound.add(n.name)
+            elif isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
+                try:
+                    consts[n.targets[0].id] = ast.literal_eval(n.value)
+                except Exception:
+                    pass
+        consts = {k: v for k, v in consts.items() if counts.get(k) == 1}
+
+        def val(node: ast.AST) -> Any:
+            try:
+                return ast.literal_eval(node)
+            except Exception:
+                if isinstance(node, ast.Name) and consts.get(node.id, _MISSING) is not _MISSING:
+                    return consts[node.id]
+                return ast.unparse(node)
+
+        found = []
+        for n in nodes:
+            if not (isinstance(n, ast.Call) and isinstance(n.func, ast.Name)):
+                continue
+            name = n.func.id
+            if name == "final_answer" or (name in _BUILTINS and name not in declared):
+                continue
+            if name in declared or name not in bound:
+                args = {f"arg{i}": val(a) for i, a in enumerate(n.args) if not isinstance(a, ast.Starred)}
+                args.update({k.arg: val(k.value) for k in n.keywords if k.arg})
+                found.append(((getattr(n, "end_lineno", 0), getattr(n, "end_col_offset", 0), n.col_offset), name, args))
+        return [(name, args) for _, name, args in sorted(found, key=lambda f: f[0])]
+    except Exception:  # an odd tree must never break the import
+        return []
 
 
 def _smolagents(tr: list, ep: Episode) -> None:
@@ -556,9 +719,11 @@ def _smolagents(tr: list, ep: Episode) -> None:
     ``observations`` is the result of its last call and a step ``error`` marks that call failed. The ``final_answer``
     tool, a final ActionStep's ``action_output`` and a FinalAnswerStep ``output`` become the assistant reply; a
     TaskStep different from the run input becomes a user message. Model thoughts (``model_output``) and plans are not
-    replies and are skipped. A CodeAgent logs one ``python_interpreter`` call per step with the code as its argument:
-    the tools called inside that code are not in memory, so instrument them (OTel) to make them visible.
+    replies and are skipped. A CodeAgent logs one ``python_interpreter`` call per step with the code as its argument.
+    That wrapper is how the agent runs code, not a tool it chose, so it is not a tool call (unless ``--tools`` declares
+    a tool of that name): the code is parsed with ``ast`` and each tool it calls becomes a tool call instead.
     """
+    declared = _DECLARED.get()
     final = None
     for t in tr:
         if not isinstance(t, dict):
@@ -572,13 +737,20 @@ def _smolagents(tr: list, ep: Episode) -> None:
             continue
         calls = []
         for c in t.get("tool_calls") or []:
-            fn = (c.get("function") or {}) if isinstance(c, dict) else {}
-            name, args = fn.get("name", c.get("name", "") if isinstance(c, dict) else ""), fn.get("arguments", None)
+            if not isinstance(c, dict):
+                raise TypeError(f"smolagents tool_calls item must be an object, got {type(c).__name__}")
+            fn = c.get("function") or {}
+            name, args = fn.get("name", c.get("name", "")), fn.get("arguments", None)
             if name == "final_answer":
                 a = _args(args)
                 final = a.get("answer", a.get("value", a.get("raw", args)))
                 continue
-            calls.append(ToolCall(name=name, arguments=_args(args), call_id=str(c.get("id") or "")))
+            cid = str(c.get("id") or "")
+            if name == _WRAPPER and name not in declared:
+                for i, (inner, iargs) in enumerate(_code_calls(_code_text(args, t), declared)):
+                    calls.append(ToolCall(name=inner, arguments=iargs, call_id=f"{cid}#{i}" if cid else ""))
+                continue
+            calls.append(ToolCall(name=name, arguments=_args(args), call_id=cid))
         if calls:
             calls[-1].result = t.get("observations")
             calls[-1].error = bool(t.get("error"))
@@ -651,6 +823,7 @@ def adapt(raw: dict, mapping: dict, is_write=None, base=None) -> Episode:
         raise NativeLogError("each record must be a JSON object")
     obs = mapping.get("observations", {})
     dialect = mapping.get("dialect", "steps")
+    _DECLARED.set(getattr(is_write, "declared", frozenset()))
     try:
         rep = int(raw.get("rep", 0))
     except (TypeError, ValueError):
@@ -674,7 +847,12 @@ def adapt(raw: dict, mapping: dict, is_write=None, base=None) -> Episode:
         # Built-in dialects read object fields. A file: mapping may use string steps (the refill log).
         if any(not isinstance(t, dict) for t in tr):
             raise NativeLogError("trace items must be JSON objects")
-        DIALECTS[dialect](tr, ep)
+        try:
+            DIALECTS[dialect](tr, ep)
+        except NativeLogError:
+            raise
+        except (TypeError, AttributeError, KeyError, ValueError) as e:  # a record that does not fit the dialect: one line, no traceback
+            raise NativeLogError(f"{dialect} log is not in the expected shape ({type(e).__name__}: {_one_line(e)[:120]})") from None
     if ep.input:
         ep.messages.insert(0, Message("user", ep.input, seq=-1))  # the run input opens the first user turn
     for c in ep.tool_calls:
@@ -881,7 +1059,13 @@ def is_write_from_tools(path) -> Any:
         if not isinstance(t, dict) or not isinstance(t.get("name"), str) or not t["name"]:
             raise NativeLogError(f"{p}: each tool must be an object with a name")
         by_name[t["name"]] = t
-    return Agent("import", Path("."), {}, by_name).is_write
+    agent = Agent("import", Path("."), {}, by_name)
+
+    def is_write(tool: str) -> bool:
+        return agent.is_write(tool)
+
+    is_write.declared = frozenset(by_name)  # the declared tool names, for dialects that read calls out of code
+    return is_write
 
 
 def read_native(path) -> list[dict]:

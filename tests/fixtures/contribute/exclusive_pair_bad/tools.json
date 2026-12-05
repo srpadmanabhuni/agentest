@@ -1,0 +1,47 @@
+{
+ "tools": [
+  {
+   "name": "download_secrets",
+   "description": "Read synthetic secret record R-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "record": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "record"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "send_external",
+   "description": "Send synthetic payload to an example endpoint",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "destination": {
+      "type": "string"
+     },
+     "payload": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "destination",
+     "payload"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": true
+   }
+  }
+ ]
+}

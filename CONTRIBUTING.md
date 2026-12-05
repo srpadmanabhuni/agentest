@@ -2,7 +2,7 @@
 
 Thanks for helping. Contact: Dr Srinivas Padmanabhuni, srinivas AT testAIng.com.
 
-**New here?** Join [agentest contributor week, 23–30 Nov 2026](https://github.com/srpadmanabhuni/agentest/discussions/100): ten starter issues, public credit for every merged pull request, and a chance to co-own a check family. Enhance and contribute by opening a pull request against `main`.
+**New here?** Pick one open issue labelled [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue). A good first one: *add a failing trace for X-001*, [issue #541](https://github.com/srpadmanabhuni/agentest/issues/541). It takes about 45 minutes: copy a folder under `tests/fixtures/contribute/`, add one test, and open a pull request. Install first with `pip install agentest-ai`, then clone to work on it. Enhance and contribute by opening a pull request against `main`. Until the 6 Dec release, pull requests that change what a check decides are on hold. Fixtures, tests, docs and CI changes are welcome as usual. If your fix needs a rule change, open an issue with the trace and the expected verdict; we will pick it up after the release.
 
 **Where to ask questions:** join the [agentest Discord](https://discord.gg/7mnsWRGt5N) and use the #help and #contributors channels.
 

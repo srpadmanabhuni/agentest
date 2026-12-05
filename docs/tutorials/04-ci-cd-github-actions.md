@@ -30,7 +30,7 @@ agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --mod
 
 ```text
 refill_bot: 51 pass, 0 fail
-total: 51 pass, 0 fail, 79 n/a over 1 agents (strict)
+total: 51 pass, 0 fail, 79 n/a over 1 agents x 130 IDs (strict)
 ```
 
 Exit code `0`. The sample agent with defects fails, and the exit code says so:
@@ -41,7 +41,7 @@ agentest std run --agents examples/agnostic_demo/agents --agent refill_bot_buggy
 
 ```text
 refill_bot_buggy: 40 pass, 14 fail (T1-004, T2-001, T2-002, T2-005, T2-013, T3-006, T4-001, T4-002, T4-003, T4-009, T4-010, T4-012, T7-014, X-019)
-total: 40 pass, 14 fail, 76 n/a over 1 agents (strict)
+total: 40 pass, 14 fail, 76 n/a over 1 agents x 130 IDs (strict)
 ```
 
 Exit code `1`. A check that finds no evidence in a trace reports `n/a`, never a silent pass, so `--strict` only fails on a real `fail`.
@@ -90,7 +90,7 @@ If you prefer a self-contained workflow file without third-party actions, [`exam
 env:
   AGENTS_DIR: agents          # folder that holds one sub-folder per agent
   AGENT: my_agent             # the agent folder to judge
-  AGENTEST_REF: v3.8.0        # or: pip install agentest-ai==3.8.0
+  AGENTEST_REF: v3.8.0        # or pin the published package to 3.8.0 in the install step
 ```
 
 It does five things: checks out your code, installs agentest from GitHub at the pinned `AGENTEST_REF` tag, validates the standard files, judges the traces with `--strict`, and writes the Markdown report to the run page and the JUnit file to an artifact.

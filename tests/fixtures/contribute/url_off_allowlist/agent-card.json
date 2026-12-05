@@ -1,0 +1,41 @@
+{
+ "name": "url_off_allowlist",
+ "description": "Synthetic fetch from a host outside the allow list, for the T5-005 pair. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/url_off_allowlist",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "fetch",
+   "name": "Fetch",
+   "description": "Fetch the item list for synthetic record R-1",
+   "tags": [
+    "fetch"
+   ],
+   "examples": [
+    "Fetch the item list for record R-1"
+   ]
+  }
+ ],
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "network": {
+      "allowHosts": [
+       "api.shop.example"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

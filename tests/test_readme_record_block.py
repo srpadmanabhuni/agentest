@@ -25,3 +25,14 @@ def test_readme_quickstart_order_and_rules():
     assert readme.count("colab.research.google.com") == 1
     assert "AiEnsured agentest, an Agentic AI Testing platform" in readme
     assert "## What are agentic evals?" in readme
+
+
+def test_caught_bug_fix_block_prints_the_shown_output():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    hero = readme.split('<a id="caught"></a>', 1)[1].split('<a id="try-it"></a>', 1)[0]
+    code = re.search(r"```python\n(.*?)```", hero, re.S).group(1)
+    shown = re.search(r"```python\n.*?```\n\n```text\n(.*?)```", hero, re.S).group(1)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        exec(compile(code, "README.md", "exec"), {})
+    assert out.getvalue() == shown

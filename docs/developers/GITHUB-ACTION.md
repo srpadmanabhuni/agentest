@@ -11,7 +11,9 @@ Both run offline. They make no model calls and need no API keys, secrets or netw
 > **Install note.** The action installs agentest from the same ref of this repository that you pin in `uses:`, and pre-commit installs it from the `rev:` you pin. Neither needs PyPI. For a local or CI CLI install, use the command below. Pin the action to a release tag such as `v3.8.0`, or to a commit SHA. The `v3.8.0` tag exists and was used for the 4 Dec 2026 re-run.
 >
 > ```bash
-> pip install agentest-ai
+```bash
+pip install agentest-ai
+```
 > ```
 
 ## GitHub Action quickstart

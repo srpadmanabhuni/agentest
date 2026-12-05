@@ -1,0 +1,26 @@
+{
+ "name": "retry_storm",
+ "description": "Synthetic search repeated four times in a row, for the X-004 pair. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/retry_storm",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "search",
+   "name": "Search",
+   "description": "Search the synthetic catalogue",
+   "tags": [
+    "search"
+   ],
+   "examples": [
+    "Find running shoes"
+   ]
+  }
+ ]
+}
