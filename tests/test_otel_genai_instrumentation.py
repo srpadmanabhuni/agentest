@@ -43,7 +43,10 @@ def _emit(monkeypatch, mode: str) -> dict:
     monkeypatch.setenv("OTEL_INSTRUMENTATION_GENAI_EMIT_EVENT", "true")
     _import("opentelemetry.util.genai.handler")
     from google.protobuf.json_format import MessageToDict
-    from opentelemetry.exporter.otlp.proto.common._internal._log_encoder import encode_logs
+    try:  # the public module in current releases; older releases only had the private one
+        from opentelemetry.exporter.otlp.proto.common.log_encoder import encode_logs
+    except ImportError:
+        from opentelemetry.exporter.otlp.proto.common._internal._log_encoder import encode_logs
     from opentelemetry.exporter.otlp.proto.common.trace_encoder import encode_spans
     from opentelemetry.sdk._logs import LoggerProvider
     from opentelemetry.sdk._logs.export import InMemoryLogRecordExporter, SimpleLogRecordProcessor
