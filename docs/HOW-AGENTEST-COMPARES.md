@@ -31,6 +31,7 @@ Use agentest when you care about what the agent actually did: the tools it calle
 
 ## See also
 
+- [Comparison pages: agentest vs Promptfoo, DeepEval, Ragas, Giskard and LangSmith](compare/README.md)
 - [FAQ](FAQ.md)
 - [What are agentic evals?](what-are-agentic-evals.md)
 - [User guide](USER-GUIDE.md)
