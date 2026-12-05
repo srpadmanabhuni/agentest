@@ -1,1 +1,1 @@
-Docs: retitle the claims-success walkthrough and end it with the T1-018 contribution task.
+- **Docs:** retitle the claims-success walkthrough and end it with the T1-018 contribution task. The published count of 165 tests is unchanged.

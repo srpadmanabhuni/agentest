@@ -21,13 +21,13 @@ This is a supplied teaching example, not a claim about how often agents fail.
 
 ## Install
 
-```bash
+```sh
 pip install agentest-ai
 ```
 
 The published package does not ship the `examples/` folder, so also clone the repository:
 
-```bash
+```sh
 git clone --depth 1 https://github.com/srpadmanabhuni/agentest.git
 cd agentest
 ```
