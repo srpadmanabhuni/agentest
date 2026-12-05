@@ -1,0 +1,1 @@
+- **Docs / examples:** a Langflow guide and a `file:` adapter that maps documented TraceRead Download JSON (`type: tool` spans, `inputs` / `outputs`) to tool calls. The example recording is hand-written in that span shape, not an export from a live session. The published count of 165 tests is unchanged.
