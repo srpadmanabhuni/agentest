@@ -147,6 +147,10 @@ The action already writes a job summary when `job-summary` is `true` (the defaul
 
 Set `FAILED_IDS` and `EVIDENCE` from the Markdown or JUnit report. Do not paste secrets, credentials or personal data into the summary.
 
+## "Tested with agentest" badge
+
+After agentest runs in CI, you can add a README badge. The Markdown and HTML snippets, and a minimal workflow that installs from PyPI, are in ["Tested with agentest" badge](../TESTED-WITH-AGENTEST.md).
+
 ## Contribute
 
 A first task is to confirm the known-fail fixture and the JUnit path, or to correct a misleading line in these docs:
