@@ -20,9 +20,7 @@ It judges a recorded sample that ships in the package and prints the first findi
 
 ```text
 agentest 3.8.0  ·  bundled sample overreach
-
-  88 passed    42 failed    0 n/a
-
+...
   Example findings (5 of 42 failed):
     FAIL  T5-007  Write tools require confirm flag in args
           write calls without confirm=True: 1
@@ -57,9 +55,7 @@ agentest std run --otlp traces.otlp.jsonl --format md
 ```text
 wrote 4 OTLP/JSON traces to traces.otlp.jsonl
 # agentest 3.8.0 report (examples mode)
-
-13 pass, 5 fail, 112 n/a over 1 agent(s).
-
+...
 ## otlp_agent
 
 | ID | status | detail |
