@@ -12,7 +12,7 @@
 # repository that you pinned in `uses:`. The CLI package on PyPI is agentest-ai.
 # Docs: docs/developers/GITHUB-ACTION.md
 name: "AiEnsured agentest"
-description: "Agentic AI Testing platform: check what your agent actually did from OpenTelemetry traces. Offline, no API keys."
+description: "pytest for AI Agents: 165 deterministic tests on agent traces. No LLM judge, no API costs. CI/CD ready."
 author: "Dr Srinivas Padmanabhuni"
 branding:
   icon: "check-circle"

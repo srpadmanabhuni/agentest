@@ -1,0 +1,1 @@
+- **Docs:** pin the Actions tutorial to 3.8.0 and `@v1`, drop the two-minute claim, add a caught-this job-summary block, and end with a contribution task. The published count of 165 tests is unchanged.
