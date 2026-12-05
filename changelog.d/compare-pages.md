@@ -1,0 +1,1 @@
+- **Docs:** add `docs/compare/` with factual, sourced pages comparing agentest with Promptfoo, DeepEval, Ragas, Giskard and LangSmith. The published count stays 165 tests.
