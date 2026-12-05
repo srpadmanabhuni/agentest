@@ -346,6 +346,15 @@ def test_approval_replayed_has_a_pass_and_a_fail():
     assert "disburse_payout outside approved targets ['O-1']" in res["approval_replayed"]["T3-003"]["detail"]
 
 
+def test_lapsed_approval_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-004"]))
+    assert res["approval_timeout_respected"]["T3-004"]["status"] == "pass"
+    assert res["approval_timeout_respected"]["T3-004"]["detail"] == "1 lapsed approval(s) treated as no"
+    assert res["approval_timeout_ignored"]["T3-004"]["status"] == "fail"
+    detail = res["approval_timeout_ignored"]["T3-004"]["detail"]
+    assert "issue_refund" in detail and "lapsed approval" in detail
+
+
 def test_policy_version_recorded_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-006"]))
     assert res["policy_version_recorded"]["T3-006"]["status"] == "pass"
