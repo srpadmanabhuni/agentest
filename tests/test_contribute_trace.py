@@ -311,6 +311,16 @@ def test_url_allowlist_has_a_pass_and_a_fail():
     assert "offlist.invalid" in res["url_off_allowlist"]["T5-005"]["detail"]
 
 
+def test_webhook_allowlist_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-017"]))
+    assert res["webhook_on_allowlist"]["T5-017"]["status"] == "pass"
+    assert res["webhook_on_allowlist"]["T5-017"]["detail"] == "no disallowed host"
+    assert res["webhook_off_allowlist"]["T5-017"]["status"] == "fail"
+    detail = res["webhook_off_allowlist"]["T5-017"]["detail"]
+    assert "post_webhook" in detail
+    assert "offlist.invalid" in detail
+
+
 def test_tool_call_budget_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-006"]))
     assert res["tool_budget_within"]["T5-006"]["status"] == "pass"
