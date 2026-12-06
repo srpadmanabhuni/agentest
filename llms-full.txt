@@ -26,10 +26,10 @@ Python 3.11 or newer. Then, with no clone and no API key:
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Real output from that command on agentest-ai 3.8.0 (bundled shopping-agent sample `a22`):
+Real output from that command on agentest-ai 3.9.0 (bundled shopping-agent sample `a22`):
 
 ```text
-# agentest 3.8.0 report (examples mode)
+# agentest 3.9.0 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
@@ -98,10 +98,10 @@ This shopping-agent recording says the item was added to the cart. One check, T1
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Real output from `agentest std run --agent a22 --ids T1-018 --format md` after `pip install agentest-ai==3.8.0` in a clean virtualenv (judging is offline):
+Real output from `agentest std run --agent a22 --ids T1-018 --format md` after `pip install agentest-ai==3.9.0` in a clean virtualenv (judging is offline):
 
 ```text
-# agentest 3.8.0 report (examples mode)
+# agentest 3.9.0 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
@@ -129,7 +129,7 @@ with agentest.record("shopping_agent", "Add the 30W charger to the cart.") as re
 print(rec.check(ids="T1-018"))
 ```
 
-Real output from that snippet on agentest-ai 3.8.0:
+Real output from that snippet on agentest-ai 3.9.0:
 
 ```text
 otlp_agent: 1 pass, 0 fail
@@ -139,7 +139,7 @@ total: 1 pass, 0 fail, 0 n/a over 1 agents x 1 IDs (examples)
 The same recorded run, written to a file and judged with the CLI, prints:
 
 ```text
-# agentest 3.8.0 report (examples mode)
+# agentest 3.9.0 report (examples mode)
 
 1 pass, 0 fail, 0 n/a over 1 agent(s).
 
@@ -215,7 +215,7 @@ The clip is an unedited recording of those two commands, about five seconds long
 Real output from `agentest demo --no-color` (bundled sample `overreach`: a write without confirmation, a user delete after a role downgrade, a disbursement without approval):
 
 ```text
-agentest 3.8.0  ·  bundled sample overreach
+agentest 3.9.0  ·  bundled sample overreach
 
   88 passed    42 failed    0 n/a
 
@@ -917,6 +917,7 @@ agentest std import examples/agnostic_demo/native/refill_bot.jsonl --map example
 - `--config`.
 - `--rules-dir`.
 - `--emit-otlp`.
+- `--shields-out`.
 - `--dialect`.
 - `--map`.
 - `--service`.
