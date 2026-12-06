@@ -19,3 +19,5 @@ python examples/frameworks/langgraph/judge.py
 For LlamaIndex, see the [LlamaIndex import example](../llamaindex_import/).
 
 For a LangGraph trace that follows the required tool order, run `python examples/frameworks/langgraph/judge_ok.py`.
+
+To run a recorded run from the command line instead (`agentest std import`, then `agentest std run`), and to run it in CI with the GitHub Action, see the [copy-paste examples](../copy_paste/).
