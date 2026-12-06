@@ -41,6 +41,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -q -e .
 | [`llamaindex_import/`](llamaindex_import/) | Import LlamaIndex Workflow `ToolCallResult` events | see its [README](llamaindex_import/README.md) |
 | [`langroid_import/`](langroid_import/) | Import recorded Langroid `agent.message_history` (Langroid 0.70.7) with a local adapter; same verdicts as the LangGraph example | see its [README](langroid_import/README.md) |
 | [`crewai_import/`](crewai_import/) | Import CrewAI task outputs with a small `file:` adapter; one run passes T5-001, one fails it on an undeclared tool | see its [README](crewai_import/README.md) |
+| [`openai_agents_import/`](openai_agents_import/) | Import recorded OpenAI Agents SDK run items; one run passes T2-001, one fails it on a refund without the order lookup | see its [README](openai_agents_import/README.md) |
 | [`build_your_own/`](build_your_own/) | Write your first check | `python examples/build_your_own/my_first_check.py examples/first_trace/trace.otlp.json examples/first_trace/tools.json` |
 | [`trials_pass_k/`](trials_pass_k/) | Compute per-task `pass@1`, `pass@3` and `pass^3` across 3 × 3 recorded trials from `std run --format json` | see its [README](trials_pass_k/README.md) |
 | [`course/`](course/) | A 45-minute class exercise: plan, review and run agent tests with the checklist | see its [README](course/README.md) |

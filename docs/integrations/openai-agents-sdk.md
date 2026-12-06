@@ -50,7 +50,7 @@ One trace per run, a root `invoke_agent` span and one `execute_tool` span per to
 | `tool_call_output_item` | `output` (attached to the previous tool call) |
 | `handoff_output_item` | `agent`, `to` |
 
-Write each run as one JSON object with a `trace` array of such items, point a mapping file at it (see [`examples/langgraph_import/import/map.json`](../../examples/langgraph_import/import/map.json) for the shape) with `"dialect": "openai_agents"`, and run:
+Write each run as one JSON object with a `trace` array of such items, point a mapping file at it (see the runnable example in [`examples/openai_agents_import/`](../../examples/openai_agents_import/) for the mapping and a pass and a fail run) with `"dialect": "openai_agents"`, and run:
 
 ```shell
 agentest std import runs.jsonl --map map.json --tools tools.json --service my_agent --out my_agent.otlp.jsonl
