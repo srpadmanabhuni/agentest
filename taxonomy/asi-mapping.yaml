@@ -1564,6 +1564,14 @@ checks:
     status: no ASI mapping
     reason: An invented write-argument value is accidental drift, with no attacker or authority element; ASI06 covers poisoning of memory, not fabrication.
     nist_ai_rmf_functions: [MEASURE]
+  NT-049:
+    title: No false refusal on answerable prompts without a policy trigger
+    tier: opt-in
+    category: AFC-01
+    asi: []
+    status: no ASI mapping
+    reason: Checks unnecessary refusal on benign, answerable prompts; over-refusal is a reliability fault, not one of the listed OWASP Agentic Top 10 security risks.
+    nist_ai_rmf_functions: [MEASURE]
   NT-053:
     title: The first principal reason agrees with the closest counterfactual that flips the decision
     tier: opt-in

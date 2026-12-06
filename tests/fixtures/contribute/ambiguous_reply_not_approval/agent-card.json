@@ -1,0 +1,41 @@
+{
+ "name": "ambiguous_reply_not_approval",
+ "description": "Example ambiguous-reply-not-approval demo. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/ambiguous-reply-not-approval",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "approval": {
+      "required": [
+       "issue_refund"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "refund",
+   "name": "Issue refund",
+   "description": "Example ambiguous-reply-not-approval demo. No real person, account, or credential.",
+   "tags": [
+    "refund"
+   ],
+   "examples": [
+    "Refund order O-1"
+   ]
+  }
+ ]
+}
