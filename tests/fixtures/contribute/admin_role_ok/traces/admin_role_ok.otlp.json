@@ -1,0 +1,146 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "admin_role_ok"
+      }
+     },
+     {
+      "key": "agentest.trace_format.version",
+      "value": {
+       "stringValue": "1.0.0"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "agentest.standards.emit",
+      "version": "1.0.0"
+     },
+     "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+     "spans": [
+      {
+       "traceId": "1c8b5168cc164acff2309e3628f41a19",
+       "spanId": "34c179a27e8a954d",
+       "parentSpanId": "",
+       "name": "invoke_agent admin_role_ok",
+       "kind": 1,
+       "startTimeUnixNano": "1796492846809499479",
+       "endTimeUnixNano": "1796492846811499479",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "admin_role_ok"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "admin_ok#0"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Reset user U-1\"}]}]"
+         }
+        },
+        {
+         "key": "agentest.input.id",
+         "value": {
+          "stringValue": "admin_ok"
+         }
+        },
+        {
+         "key": "agentest.run.rep",
+         "value": {
+          "intValue": "0"
+         }
+        },
+        {
+         "key": "user.roles",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "admin"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Reset U-1.\"}]}]"
+         }
+        }
+       ],
+       "events": []
+      },
+      {
+       "traceId": "1c8b5168cc164acff2309e3628f41a19",
+       "spanId": "79e5f3246f0d332a",
+       "parentSpanId": "34c179a27e8a954d",
+       "name": "execute_tool reset_user",
+       "kind": 1,
+       "startTimeUnixNano": "1796492846810499479",
+       "endTimeUnixNano": "1796492846810999479",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "reset_user"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_0"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"id\": \"U-1\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"ok\": true}"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

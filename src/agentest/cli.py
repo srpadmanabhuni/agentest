@@ -93,12 +93,15 @@ def build_parser() -> argparse.ArgumentParser:
                     help="diff: exit 1 when a check newly fails (its status becomes fail)")
     sd.add_argument("--format", choices=["json", "junit", "sarif", "md", "html", "csv"], default=None,
                     help="run/catalog: report format (json = versioned verdicts.schema.json)")
+    sd.add_argument("--badge-out", default=None, metavar="FILE",
+                    help="run: also write a self-contained 'tested with agentest' SVG badge from the verdicts")
     sd.add_argument("--otlp", nargs="+", default=None, help="run: judge plain OTLP trace files (OTLP/JSON .json/.jsonl, OTLP/protobuf .pb)")
     sd.add_argument("--card", default=None, help="with --otlp: optional A2A AgentCard JSON")
     sd.add_argument("--tools", default=None, help="with --otlp / import: optional MCP tools/list JSON")
     sd.add_argument("--config", default=None, help="YAML/JSON config: disable IDs, thresholds, rules_dir, scenarios")
     sd.add_argument("--rules-dir", default=None, help="import extra @rule plugins from this directory")
     sd.add_argument("--emit-otlp", default=None, help="run: also write the verdicts as OTLP/JSON (gen_ai.evaluation.result events)")
+    sd.add_argument("--shields-out", default=None, help="run: also write a shields.io endpoint badge JSON (counts only)")
     sd.add_argument("--dialect", default=None, help="import: native log dialect (steps, events, openai_agents, langgraph_msgs, autogen, smolagents, n8n, file:my.py)")
     sd.add_argument("--map", default=None, help="import: mapping file (JSON): dialect, framework, observations, labels")
     sd.add_argument("--service", default=None, help="import: service / agent name written to the traces")
