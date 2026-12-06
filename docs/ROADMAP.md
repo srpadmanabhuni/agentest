@@ -1,6 +1,6 @@
 # agentest roadmap
 
-This is a forward-looking plan, not a commitment. Items may move or change as we learn from real traces. It starts from the current release (v3.8.0) and covers only the open-source checks, dataset, evidence and adapters. Every item follows three rules: it stays zero cost (open-weights models and free tooling only), standards output is test coverage mapping and never a compliance percentage, and only verified control codes from `src/agentest/standards/standards_map.yaml` are used.
+This is a forward-looking plan, not a commitment. Items may move or change as we learn from real traces. It starts from the current release (v3.9.0) and covers only the open-source checks, dataset, evidence and adapters. Every item follows three rules: it stays zero cost (open-weights models and free tooling only), standards output is test coverage mapping and never a compliance percentage, and only verified control codes from `src/agentest/standards/standards_map.yaml` are used.
 
 Install ([PyPI](https://pypi.org/project/agentest-ai/)):
 
@@ -17,7 +17,7 @@ Two tracks run **in parallel, starting now**. Neither waits for the other.
 
 Gates for every check, in both tracks: blind, label-locked evaluation; no tuning on held-out data; checks stay agent- and framework-agnostic; no check edits test data, specs or locked traces to pass.
 
-## Where we are (v3.8.0)
+## Where we are (v3.9.0)
 
 Every check in the default run has a real rule. Each rule is a pure function of recorded OTLP traces, the agent's published metadata (A2A AgentCard, MCP tool list, optional governance extension) and test-side input families. No rule calls the network or a model judge. Every one of those returns pass or fail (not n/a) on at least two GitHub reference agents (`docs/COVERAGE.md`).
 
@@ -57,7 +57,7 @@ Measured against The original 110 tests, the default T1–T7 checks fully cover 
 
 ### Adapters and docs (alongside v3.4 and v3.5)
 
-- **smolagents adapter**, the same pattern as the LangGraph one (an importer dialect plus an optional wrapper, no new runtime dependencies). Size S to M.
+- **smolagents adapter** (done on `main`: built-in `smolagents` dialect, guide and example). Further framework work is in [Framework trace adapters](#framework-trace-adapters) below.
 - **Coverage-mapping JSON**: `agentest std run --format coverage-json` reports the number of mapped tests and the pass/fail count for each control, drawn from `src/agentest/standards/standards_map.yaml` (OWASP LLM and Agentic, NIST AI RMF and AI 600-1, ISO/IEC 42001 Annex A, MITRE ATLAS). Every report carries the disclaimer "test coverage, not a compliance determination". Size S to M.
 - **Standards landing pages** under `docs/standards/` (OWASP Agentic, NIST AI RMF, ISO/IEC 42001, and an EU AI Act page only once its mappings are verified), linking to the Hugging Face catalogue files. Size S.
 - **PyPI project description** for `agentest-ai`. Size S.
@@ -66,6 +66,41 @@ Measured against The original 110 tests, the default T1–T7 checks fully cover 
 - **Integration docs for the LangChain and CrewAI ecosystems** and **regional positioning pages** (EU, US, APAC). Size M and S.
 
 Already scheduled and tracked separately: the LangGraph flagship integration (`docs/integrations/langgraph.md`, `examples/langgraph_import/`), golden cases for the 38 assessable core tests (Hub config `golden_v2`), and published per-check false-alarm and miss rates.
+
+## Framework trace adapters
+
+Framework trace adapters are input converters into the canonical trace; checks stay framework-neutral.
+
+agentest judges OpenTelemetry GenAI spans (and OpenInference or OpenLLMetry spans already mapped onto those names). A framework that already emits one of those can use `agentest std run --otlp` with no adapter. When a run is only available as a native log, `agentest std import` converts it once. Built-in dialects and `file:` adapters live outside the check logic. Framework names appear in this roadmap and in integration docs, never in check logic.
+
+The list below covers 20 widely used agent frameworks. Thirteen already have a path on `main` (a guide, an import example, a built-in dialect, or a standard OTel / OpenInference export): OpenAI Agents SDK, Google ADK, Strands Agents, LangGraph, LangChain, CrewAI, Pydantic AI, LlamaIndex, smolagents, Haystack, DSPy, Vercel AI SDK, and n8n. Work left is grouped as follows.
+
+### P0 (8–9 December 2026)
+
+Docs only. No new adapter code in this window.
+
+- Record this policy in the public roadmap and point users at `std run --otlp` and the import examples that already exist.
+- Refresh the adapter rows that have already landed (smolagents is on `main`; the OpenAI Agents SDK import example is on `main` as of v3.9.0).
+
+Size S.
+
+### P1 (December 2026)
+
+- **Claude Agent SDK.** Map the CLI's OTLP span names (`claude_code.interaction`, `claude_code.llm_request`, `claude_code.tool`) onto the canonical GenAI attributes in `semconv.yaml`, and add a short guide plus a recorded fixture. Size S to M.
+- **Microsoft Agent Framework** (successor to AutoGen and Semantic Kernel). Official GenAI spans already exist; add a guide and an offline OTLP example. AutoGen already has a built-in dialect; the offline example in issue #2 is still wanted. Size S. Suitable as a first contribution.
+- **Mastra.** Guide and example, as already described in issue #135 (native run JSON, or its OpenTelemetry export if the attributes already match). Size S to M. Suitable as a first contribution.
+- **CopilotKit / AG-UI protocol.** A `file:` adapter that maps recorded AG-UI events into the canonical trace. Size M. Suitable as a first contribution.
+- **LangChain integration page**, showing how to export OpenInference or OTLP and run `std run --otlp`. No new dialect. Size S.
+- **OpenInference mapping fixes**, if real traces show missing attributes. This helps several frameworks at once. Size S to M.
+
+### P2 (Q1 2027)
+
+- **Dify:** map workflow and agent OTLP (Dify span names, not GenAI) into the canonical trace. Size M.
+- **Langflow:** map the downloaded trace JSON. Size M.
+- **Coze Studio:** map workflow run-history JSON, if the export includes tool names, arguments and results. Size M.
+- Optional generic LangSmith run-tree import, only if users cannot export OTLP. Not a LangChain-specific check path. Size M.
+
+New adapters follow the existing shape: `examples/<name>_import/`, `docs/integrations/<name>.md`, and a test that compares verdicts on the imported example. Prefer a `file:` plugin or a `semconv.yaml` style row over a new built-in dialect. See [No lock-in](NO-LOCK-IN.md) and [Adapters wanted](integrations/ADAPTERS-WANTED.md).
 
 ## Track B: new check families (in progress now)
 
