@@ -915,6 +915,7 @@ agentest std import examples/agnostic_demo/native/refill_bot.jsonl --map example
 - `--config`.
 - `--rules-dir`.
 - `--emit-otlp`.
+- `--shields-out`.
 - `--dialect`.
 - `--map`.
 - `--service`.

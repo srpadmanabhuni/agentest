@@ -364,6 +364,8 @@ def cmd_std(args) -> int:
 
         links = {k: [x for d in runner.otlp_docs(a) for x in root_ids(d)] for k, a in ags.items()}
         Path(args.emit_otlp).write_text(json.dumps(reports.to_otlp_verdicts(res, args.mode, links)) + "\n")
+    if getattr(args, "shields_out", None) and args.action == "run":
+        Path(args.shields_out).write_text(reports.to_shields_json(res))
     if args.action == "regress":
         g = runner.regress(res, runner.baseline())
         print(json.dumps(g["tally"], indent=1))

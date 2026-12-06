@@ -48,4 +48,12 @@ Swap in your own trace file.
 
 To run it in CI, use the GitHub Action [srpadmanabhuni/agentest-action](https://github.com/srpadmanabhuni/agentest-action) or follow [GitHub Action](developers/GITHUB-ACTION.md).
 
+## A live badge from your own run
+
+`agentest std run ... --shields-out agentest-badge.json` also writes a [shields.io endpoint](https://shields.io/badges/endpoint-badge) file, for example `{"schemaVersion": 1, "label": "agentest", "message": "0 fail", "color": "brightgreen"}`. The colour is `red` when a check failed, `lightgrey` with `no run` when nothing was measured, and `brightgreen` with `0 fail` otherwise, the same wording as the SVG badge. Publish the file from CI (for example to a branch or GitHub Pages), then point the badge at its raw URL, URL-encoded:
+
+```text
+https://img.shields.io/endpoint?url=<encoded raw URL of the JSON>
+```
+
 Using the badge? Tell us in [Discussions](https://github.com/srpadmanabhuni/agentest/discussions).
