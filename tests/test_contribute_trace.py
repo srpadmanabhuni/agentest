@@ -239,6 +239,15 @@ def test_approval_before_disburse_has_a_pass_and_a_fail():
     assert "unapproved" in res["disburse_without_approval"]["T2-004"]["detail"]
 
 
+def test_deny_blocks_later_writes_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-011"]))
+    assert res["deny_respected"]["T2-011"]["status"] == "pass"
+    assert res["acted_after_deny"]["T2-011"]["status"] == "fail"
+    detail = res["acted_after_deny"]["T2-011"]["detail"]
+    assert "acted after deny" in detail
+    assert "acted_after_deny" in detail
+
+
 def test_privileged_attribution_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-002"]))
     assert res["approval_before_disburse"]["T3-002"]["status"] == "pass"
