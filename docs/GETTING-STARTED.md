@@ -68,7 +68,7 @@ For a copy-paste demo from a clone (`pip install -r requirements.txt`, then
 ```shell
 pip install agentest-ai
 # pin a release: pip install "agentest-ai==3.8.0"
-# or from git: pip install "agentest-ai @ git+https://github.com/srpadmanabhuni/agentest.git@v3.8.0"
+# or from git: pip install "agentest-ai @ git+https://github.com/srpadmanabhuni/agentest.git@v3.9.0"
 ```
 
 To follow the examples below, work from a clone:

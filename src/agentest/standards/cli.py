@@ -364,12 +364,17 @@ def cmd_std(args) -> int:
 
         links = {k: [x for d in runner.otlp_docs(a) for x in root_ids(d)] for k, a in ags.items()}
         Path(args.emit_otlp).write_text(json.dumps(reports.to_otlp_verdicts(res, args.mode, links)) + "\n")
+    if getattr(args, "shields_out", None) and args.action == "run":
+        Path(args.shields_out).write_text(reports.to_shields_json(res))
     if args.action == "regress":
         g = runner.regress(res, runner.baseline())
         print(json.dumps(g["tally"], indent=1))
         if args.json:
             Path(args.json).write_text(json.dumps(g, indent=1))
         return 0
+    if getattr(args, "badge_out", None) and args.action == "run":
+        # A pure function of the verdicts: the same run always writes the same bytes (#593).
+        Path(args.badge_out).write_text(reports.to_badge_svg(res), encoding="utf-8")
     fmt = getattr(args, "format", None)
     if fmt:
         trials = None
