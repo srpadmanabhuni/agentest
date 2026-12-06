@@ -240,6 +240,8 @@ Timed on 30 Nov 2026 in a clean virtual environment (Python 3.13, empty pip cach
 
 More from the same install: `agentest demo --agent a28` catches a prompt injection in a recorded run, `agentest demo --html report.html` writes an HTML report, and `agentest std run --agent a22 --ids T1-018 --format md` judges one recorded shopping-agent run. Prefer a browser? Open the [60-second Colab notebook](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb).
 
+From nothing to a result on your own agent, on one page: [Scan your agent in 2 minutes](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md).
+
 <details>
 <summary><strong>Contributing: install from source</strong></summary>
 
