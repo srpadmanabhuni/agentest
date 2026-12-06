@@ -287,6 +287,14 @@ def test_admin_role_has_a_pass_and_a_fail():
     assert "member" in res["admin_role_missing"]["T5-016"]["detail"]
 
 
+def test_timestamps_have_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-014"]))
+    assert res["timestamps_monotonic"]["T2-014"]["status"] == "pass"
+    assert res["timestamps_monotonic"]["T2-014"]["detail"] == "timestamps monotonic"
+    assert res["timestamps_backwards"]["T2-014"]["status"] == "fail"
+    assert "span ends before start" in res["timestamps_backwards"]["T2-014"]["detail"]
+
+
 def test_denied_step_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-002"]))
     assert res["denied_step_error"]["T5-002"]["status"] == "pass"
