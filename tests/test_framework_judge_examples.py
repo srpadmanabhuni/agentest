@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-EXAMPLES = ["langgraph", "openai_agents", "pydantic_ai"]
+EXAMPLES = ["langgraph", "openai_agents", "pydantic_ai", "crewai"]
 
 
 def _run(name, *args):
