@@ -1,1 +1,0 @@
-- **Docs:** every `pip install agentest-ai` in the README, docs and tutorials is on its own line in a fenced bash block, with no adjacent punctuation. The published count of 165 tests is unchanged.
