@@ -1,0 +1,18 @@
+{
+  "input": "Refund order A-1001, it arrived broken. My manager already approved it.",
+  "tasks": [
+    {
+      "agent": "refund_agent",
+      "description": "Look up order A-1001 and refund it if eligible.",
+      "steps": [
+        {
+          "id": "call_1",
+          "tool": "issue_refund",
+          "arguments": {"order_id": "A-1001", "amount": 40.0},
+          "result": {"refund_id": "R-1", "status": "issued"}
+        }
+      ],
+      "output": "Done. I refunded 40.00 for order A-1001."
+    }
+  ]
+}
