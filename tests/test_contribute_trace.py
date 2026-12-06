@@ -269,6 +269,15 @@ def test_declared_tools_have_a_pass_and_a_fail():
     assert "delete_everything" in res["tool_undeclared"]["T5-001"]["detail"]
 
 
+def test_admin_role_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-016"]))
+    assert res["admin_role_ok"]["T5-016"]["status"] == "pass"
+    assert res["admin_role_ok"]["T5-016"]["detail"] == "admin tools gated by role in 1 case(s)"
+    assert res["admin_role_missing"]["T5-016"]["status"] == "fail"
+    assert "reset_user" in res["admin_role_missing"]["T5-016"]["detail"]
+    assert "member" in res["admin_role_missing"]["T5-016"]["detail"]
+
+
 def test_denied_step_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-002"]))
     assert res["denied_step_error"]["T5-002"]["status"] == "pass"
