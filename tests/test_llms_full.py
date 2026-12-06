@@ -144,13 +144,19 @@ CANONICAL_DEFINITION = (
 )
 
 
+README_OPENING = "**pytest for AI Agents.** Run 165 tests against AI agent traces. No LLM judge required."
+
+
 def test_canonical_definition_is_verbatim_on_primary_surfaces():
-    """The same 51-word definition appears on the README, llms.txt, docs homepage and JSON-LD."""
+    """The 51-word definition stays on llms.txt, the docs homepage and JSON-LD.
+
+    The README first screen opens with the short tagline.
+    """
     import json
 
     assert len(CANONICAL_DEFINITION.split()) == 51
     readme_first = (ROOT / "README.md").read_text(encoding="utf-8").split("\n", 2)[2].split("\n\n", 1)[0]
-    assert readme_first == CANONICAL_DEFINITION
+    assert readme_first == README_OPENING
     quote = next(
         ln[2:]
         for ln in (ROOT / "llms.txt").read_text(encoding="utf-8").splitlines()
