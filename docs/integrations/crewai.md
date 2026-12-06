@@ -1,5 +1,7 @@
 # How to test CrewAI agents with OpenTelemetry and agentest
 
+[Short Python example: export a run and judge it](crewai-record.md) (recorded task list in [`examples/frameworks/crewai/`](../../examples/frameworks/crewai/)).
+
 agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents.
 
 Walkthrough article: [Your CrewAI crew was supposed to publish the brief. Nothing was published.](https://boardroomaibrief.substack.com/p/your-crewai-crew-was-supposed-to) (Boardroom AI Brief on Substack, 1 December 2026). It runs the bundled sample `a65` with no clone.
