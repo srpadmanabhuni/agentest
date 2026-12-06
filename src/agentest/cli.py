@@ -93,6 +93,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="diff: exit 1 when a check newly fails (its status becomes fail)")
     sd.add_argument("--format", choices=["json", "junit", "sarif", "md", "html", "csv"], default=None,
                     help="run/catalog: report format (json = versioned verdicts.schema.json)")
+    sd.add_argument("--badge-out", default=None, metavar="FILE",
+                    help="run: also write a self-contained 'tested with agentest' SVG badge from the verdicts")
     sd.add_argument("--otlp", nargs="+", default=None, help="run: judge plain OTLP trace files (OTLP/JSON .json/.jsonl, OTLP/protobuf .pb)")
     sd.add_argument("--card", default=None, help="with --otlp: optional A2A AgentCard JSON")
     sd.add_argument("--tools", default=None, help="with --otlp / import: optional MCP tools/list JSON")

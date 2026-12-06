@@ -254,6 +254,39 @@ def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None)
             f"{_trials_html(trials)}</body></html>")
 
 
+def to_badge_svg(res: dict) -> str:
+    """The self-contained "tested with agentest" badge (#593).
+
+    A pure function of the verdicts: 0 fail renders green, any fail red with
+    its count, and a run with nothing measured (no agents, or every check
+    n/a) renders "no run" grey. The same run always writes the same bytes.
+    """
+    verdicts = [c["status"] for row in res.values() for c in row.values()]
+    fails = sum(s == "fail" for s in verdicts)
+    measured = sum(s in ("pass", "fail") for s in verdicts)
+    if not measured:
+        value, value_colour = "no run", "#6e7781"
+    elif fails:
+        value, value_colour = f"{fails} fail", "#cf222e"
+    else:
+        value, value_colour = "0 fail", "#1a7f37"
+    # Verdana 11px: the same per-character width every run, so the bytes are stable.
+    left_w = 10 + 7 * len("agentest")
+    right_w = 10 + 7 * len(value)
+    left_x = left_w // 2
+    right_x = left_w + right_w // 2
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{left_w + right_w}" height="20" role="img" '
+            f'aria-label="agentest: {html.escape(value)}">'
+            f'<title>agentest: {html.escape(value)}</title>'
+            f'<rect width="{left_w}" height="20" fill="#555"/>'
+            f'<rect x="{left_w}" width="{right_w}" height="20" fill="{value_colour}"/>'
+            f'<text x="{left_x}" y="14" text-anchor="middle" fill="#fff" '
+            f'font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">agentest</text>'
+            f'<text x="{right_x}" y="14" text-anchor="middle" fill="#fff" '
+            f'font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">{html.escape(value)}</text>'
+            f'</svg>\n')
+
+
 def standards_map() -> dict:
     from pathlib import Path
 

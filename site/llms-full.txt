@@ -909,6 +909,7 @@ agentest std import examples/agnostic_demo/native/refill_bot.jsonl --map example
 - `--max-na`.
 - `--fail-on-new-fail`.
 - `--format`: choices json, junit, sarif, md, html, csv.
+- `--badge-out`.
 - `--otlp`: one or more values.
 - `--card`.
 - `--tools`.
