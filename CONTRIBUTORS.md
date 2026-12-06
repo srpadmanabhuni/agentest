@@ -137,5 +137,12 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [Dicka18](https://github.com/Dicka18), [pull request #580](https://github.com/srpadmanabhuni/agentest/pull/580), pass/fail fixture pair for T3-011 (orchestrator post-handoff write)
 - [aditya-forge](https://github.com/aditya-forge), [pull request #551](https://github.com/srpadmanabhuni/agentest/pull/551), pass/fail trace pair for T5-006 (tool-call budget)
 - [Govind29-rgb](https://github.com/Govind29-rgb), [pull request #561](https://github.com/srpadmanabhuni/agentest/pull/561), independent trace labels for batch a0218fa91a
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #588](https://github.com/srpadmanabhuni/agentest/pull/588), pass/fail trace pair for T1-007 (a blank request leaves state unchanged)
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #540](https://github.com/srpadmanabhuni/agentest/pull/540), French translation of the README 60-second first win
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #420](https://github.com/srpadmanabhuni/agentest/pull/420), Chinese success-claim wording in T1-002, T1-005, T1-018 and X-008
+- [sugarzzzcccsss](https://github.com/sugarzzzcccsss), [pull request #589](https://github.com/srpadmanabhuni/agentest/pull/589), pass/fail trace fixture pair for T3-005
+- [steven-codex](https://github.com/steven-codex), [pull request #590](https://github.com/srpadmanabhuni/agentest/pull/590), pass/fail contribute fixtures for T3-004
+- [seuthootDev](https://github.com/seuthootDev), [pull request #548](https://github.com/srpadmanabhuni/agentest/pull/548), failing trace for X-001 (reply claims more rows than were written)
+- [Karanpr-18](https://github.com/Karanpr-18), [pull request #452](https://github.com/srpadmanabhuni/agentest/pull/452), opt-in NT-049 check for false or over-refusals on answerable prompts
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

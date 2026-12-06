@@ -1,1 +1,0 @@
-- **Docs and metadata:** position agentest as "pytest for AI Agents" in the README, docs homepage, GitHub Pages homepage, `llms.txt`, the PyPI description and the Marketplace action description. The canonical definition is unchanged, and the published count stays 165 tests.
