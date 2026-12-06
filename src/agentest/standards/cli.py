@@ -372,7 +372,7 @@ def cmd_std(args) -> int:
         if args.json:
             Path(args.json).write_text(json.dumps(g, indent=1))
         return 0
-    if getattr(args, "badge_out", None):
+    if getattr(args, "badge_out", None) and args.action == "run":
         # A pure function of the verdicts: the same run always writes the same bytes (#593).
         Path(args.badge_out).write_text(reports.to_badge_svg(res), encoding="utf-8")
     fmt = getattr(args, "format", None)

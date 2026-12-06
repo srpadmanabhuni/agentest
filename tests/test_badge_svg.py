@@ -46,3 +46,15 @@ def test_the_only_variable_text_is_escaped():
     res = {"a<b>": {"T5-001": {"status": "fail", "detail": "x"}}}
     svg = to_badge_svg(res)
     assert "<b>" not in svg  # agent names never enter the badge, and the count is a number
+
+
+def test_std_run_writes_the_badge_file(tmp_path, capsys):
+    from agentest.cli import main
+
+    out = tmp_path / "agentest-badge.svg"
+    code = main(["std", "run", "--agent", "a22", "--ids", "T1-018", "--badge-out", str(out)])
+    capsys.readouterr()
+    assert code == 0
+    root = ET.fromstring(out.read_text(encoding="utf-8"))
+    assert root.tag.endswith("svg")
+    assert "agentest" in out.read_text(encoding="utf-8")
