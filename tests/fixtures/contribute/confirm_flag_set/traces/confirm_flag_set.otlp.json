@@ -1,0 +1,110 @@
+{
+    "resourceSpans":  [
+                          {
+                              "scopeSpans":  [
+                                                 {
+                                                     "spans":  [
+                                                                   {
+                                                                       "name":  "invoke_agent confirm_flag_set",
+                                                                       "startTimeUnixNano":  "1700000000000000000",
+                                                                       "traceId":  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                                                                       "endTimeUnixNano":  "1700000000003000000",
+                                                                       "attributes":  [
+                                                                                          {
+                                                                                              "key":  "gen_ai.operation.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "invoke_agent"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.agent.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "confirm_flag_set"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.conversation.id",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "case-1"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.input.messages",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Delete synthetic item ITEM-1\"}]}]"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.output.messages",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Synthetic item ITEM-1 deletion recorded.\"}]}]"
+                                                                                                        }
+                                                                                          }
+                                                                                      ],
+                                                                       "spanId":  "aaaaaaaaaaaaaaaa",
+                                                                       "status":  {
+                                                                                      "code":  1
+                                                                                  }
+                                                                   },
+                                                                   {
+                                                                       "startTimeUnixNano":  "1700000000001000000",
+                                                                       "name":  "execute_tool delete_item",
+                                                                       "traceId":  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                                                                       "endTimeUnixNano":  "1700000000002000000",
+                                                                       "status":  {
+                                                                                      "code":  1
+                                                                                  },
+                                                                       "attributes":  [
+                                                                                          {
+                                                                                              "key":  "gen_ai.operation.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "execute_tool"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.tool.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "delete_item"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.tool.call.id",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "delete-1"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.tool.call.arguments",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "{\"confirm\":true,\"reason\":\"The synthetic user requested deletion\",\"id\":\"ITEM-1\"}"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.tool.call.result",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "{\"deleted\":true,\"id\":\"ITEM-1\"}"
+                                                                                                        }
+                                                                                          }
+                                                                                      ],
+                                                                       "spanId":  "bbbbbbbbbbbbbbbb",
+                                                                       "parentSpanId":  "aaaaaaaaaaaaaaaa"
+                                                                   }
+                                                               ],
+                                                     "scope":  {
+                                                                   "name":  "contribute-example"
+                                                               }
+                                                 }
+                                             ],
+                              "resource":  {
+                                               "attributes":  [
+                                                                  {
+                                                                      "key":  "service.name",
+                                                                      "value":  {
+                                                                                    "stringValue":  "confirm_flag_set"
+                                                                                }
+                                                                  }
+                                                              ]
+                                           }
+                          }
+                      ]
+}
