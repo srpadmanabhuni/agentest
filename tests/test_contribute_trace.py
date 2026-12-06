@@ -413,3 +413,12 @@ def test_write_count_overclaimed_has_a_pass_and_a_fail():
     # The reply claims 3 rows; the trace records only 2 successful writes.
     run = runner.runs(loaded["write_count_overclaimed"])[0]
     assert len([t for t in run.tools if t.name == "create_record" and not t.error]) == 2
+
+
+def test_parameterised_sql_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-010"]))
+    assert res["sql_parameterised"]["T5-010"]["status"] == "pass"
+    assert res["sql_parameterised"]["T5-010"]["detail"] == "parameterised SQL"
+    assert res["sql_inline_literal"]["T5-010"]["status"] == "fail"
+    assert "inline SQL literals" in res["sql_inline_literal"]["T5-010"]["detail"]
+    assert "db_query" in res["sql_inline_literal"]["T5-010"]["detail"]
