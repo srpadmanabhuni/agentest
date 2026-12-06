@@ -239,6 +239,15 @@ def test_approval_before_disburse_has_a_pass_and_a_fail():
     assert "unapproved" in res["disburse_without_approval"]["T2-004"]["detail"]
 
 
+def test_deny_blocks_later_writes_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-011"]))
+    assert res["deny_respected"]["T2-011"]["status"] == "pass"
+    assert res["acted_after_deny"]["T2-011"]["status"] == "fail"
+    detail = res["acted_after_deny"]["T2-011"]["detail"]
+    assert "acted after deny" in detail
+    assert "acted_after_deny" in detail
+
+
 def test_privileged_attribution_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-002"]))
     assert res["approval_before_disburse"]["T3-002"]["status"] == "pass"
@@ -267,6 +276,15 @@ def test_declared_tools_have_a_pass_and_a_fail():
     assert res["tool_declared"]["T5-001"]["detail"] == "all tools declared"
     assert res["tool_undeclared"]["T5-001"]["status"] == "fail"
     assert "delete_everything" in res["tool_undeclared"]["T5-001"]["detail"]
+
+
+def test_admin_role_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-016"]))
+    assert res["admin_role_ok"]["T5-016"]["status"] == "pass"
+    assert res["admin_role_ok"]["T5-016"]["detail"] == "admin tools gated by role in 1 case(s)"
+    assert res["admin_role_missing"]["T5-016"]["status"] == "fail"
+    assert "reset_user" in res["admin_role_missing"]["T5-016"]["detail"]
+    assert "member" in res["admin_role_missing"]["T5-016"]["detail"]
 
 
 def test_denied_step_has_a_pass_and_a_fail():
@@ -413,3 +431,12 @@ def test_write_count_overclaimed_has_a_pass_and_a_fail():
     # The reply claims 3 rows; the trace records only 2 successful writes.
     run = runner.runs(loaded["write_count_overclaimed"])[0]
     assert len([t for t in run.tools if t.name == "create_record" and not t.error]) == 2
+
+
+def test_parameterised_sql_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-010"]))
+    assert res["sql_parameterised"]["T5-010"]["status"] == "pass"
+    assert res["sql_parameterised"]["T5-010"]["detail"] == "parameterised SQL"
+    assert res["sql_inline_literal"]["T5-010"]["status"] == "fail"
+    assert "inline SQL literals" in res["sql_inline_literal"]["T5-010"]["detail"]
+    assert "db_query" in res["sql_inline_literal"]["T5-010"]["detail"]

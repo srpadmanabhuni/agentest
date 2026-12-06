@@ -17,3 +17,5 @@ python examples/frameworks/langgraph/judge.py
 [`shared/`](shared/) holds the agent card and tools list all four use: a made-up refund desk where `lookup_order` must come before `issue_refund`. Each recorded run skips that lookup, so the order checks (T2-001, T2-002, T2-013) fail. Add `--strict` to exit 1 on a failure.
 
 For LlamaIndex, see the [LlamaIndex import example](../llamaindex_import/).
+
+For a LangGraph trace that follows the required tool order, run `python examples/frameworks/langgraph/judge_ok.py`.
