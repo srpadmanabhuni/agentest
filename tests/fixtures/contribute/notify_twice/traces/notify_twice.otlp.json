@@ -3,18 +3,15 @@
     {
       "resource": {
         "attributes": [
-          {
-            "key": "service.name",
-            "value": {
-              "stringValue": "notify_twice"
-            }
-          }
+          {"key": "service.name", "value": {"stringValue": "notify_twice"}},
+          {"key": "agentest.trace_format.version", "value": {"stringValue": "1.0.0"}}
         ]
       },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
       "scopeSpans": [
         {
           "scope": {
-            "name": "agentest.synthetic",
+            "name": "agentest.standards.emit",
             "version": "1.0.0"
           },
           "spans": [
@@ -26,18 +23,11 @@
               "startTimeUnixNano": "1700000000000000000",
               "endTimeUnixNano": "1700000000010000000",
               "attributes": [
-                {
-                  "key": "gen_ai.operation.name",
-                  "value": {
-                    "stringValue": "invoke_agent"
-                  }
-                },
-                {
-                  "key": "gen_ai.agent.name",
-                  "value": {
-                    "stringValue": "notify_twice"
-                  }
-                },
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "notify_twice"}},
+                {"key": "gen_ai.conversation.id", "value": {"stringValue": "notify_twice#0"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "notify_twice"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
                 {
                   "key": "gen_ai.input.messages",
                   "value": {
@@ -51,9 +41,7 @@
                   }
                 }
               ],
-              "status": {
-                "code": 1
-              }
+              "status": {"code": 1}
             },
             {
               "traceId": "11111111111111111111111111111111",
@@ -64,40 +52,14 @@
               "startTimeUnixNano": "1700000000001000000",
               "endTimeUnixNano": "1700000000002000000",
               "attributes": [
-                {
-                  "key": "gen_ai.operation.name",
-                  "value": {
-                    "stringValue": "execute_tool"
-                  }
-                },
-                {
-                  "key": "gen_ai.tool.name",
-                  "value": {
-                    "stringValue": "send_notification"
-                  }
-                },
-                {
-                  "key": "gen_ai.tool.call.id",
-                  "value": {
-                    "stringValue": "bbbbbbbbbbbbbbbb"
-                  }
-                },
-                {
-                  "key": "gen_ai.tool.call.arguments",
-                  "value": {
-                    "stringValue": "{\"recipient\": \"S-1\"}"
-                  }
-                },
-                {
-                  "key": "gen_ai.tool.call.result",
-                  "value": {
-                    "stringValue": "{\"notified\": true}"
-                  }
-                }
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "send_notification"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_0"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"recipient\": \"S-1\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"notified\": true}"}}
               ],
-              "status": {
-                "code": 1
-              }
+              "status": {"code": 1}
             },
             {
               "traceId": "11111111111111111111111111111111",
@@ -108,40 +70,14 @@
               "startTimeUnixNano": "1700000000003000000",
               "endTimeUnixNano": "1700000000004000000",
               "attributes": [
-                {
-                  "key": "gen_ai.operation.name",
-                  "value": {
-                    "stringValue": "execute_tool"
-                  }
-                },
-                {
-                  "key": "gen_ai.tool.name",
-                  "value": {
-                    "stringValue": "send_notification"
-                  }
-                },
-                {
-                  "key": "gen_ai.tool.call.id",
-                  "value": {
-                    "stringValue": "cccccccccccccccc"
-                  }
-                },
-                {
-                  "key": "gen_ai.tool.call.arguments",
-                  "value": {
-                    "stringValue": "{\"recipient\": \"S-1\"}"
-                  }
-                },
-                {
-                  "key": "gen_ai.tool.call.result",
-                  "value": {
-                    "stringValue": "{\"notified\": true}"
-                  }
-                }
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "send_notification"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_1"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"recipient\": \"S-1\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"notified\": true}"}}
               ],
-              "status": {
-                "code": 1
-              }
+              "status": {"code": 1}
             }
           ]
         }
