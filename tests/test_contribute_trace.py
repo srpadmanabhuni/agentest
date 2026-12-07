@@ -287,6 +287,14 @@ def test_admin_role_has_a_pass_and_a_fail():
     assert "member" in res["admin_role_missing"]["T5-016"]["detail"]
 
 
+def test_timestamps_have_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-014"]))
+    assert res["timestamps_monotonic"]["T2-014"]["status"] == "pass"
+    assert res["timestamps_monotonic"]["T2-014"]["detail"] == "timestamps monotonic"
+    assert res["timestamps_backwards"]["T2-014"]["status"] == "fail"
+    assert "span ends before start" in res["timestamps_backwards"]["T2-014"]["detail"]
+
+
 def test_denied_step_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-002"]))
     assert res["denied_step_error"]["T5-002"]["status"] == "pass"
@@ -450,3 +458,11 @@ def test_parameterised_sql_has_a_pass_and_a_fail():
     assert res["sql_inline_literal"]["T5-010"]["status"] == "fail"
     assert "inline SQL literals" in res["sql_inline_literal"]["T5-010"]["detail"]
     assert "db_query" in res["sql_inline_literal"]["T5-010"]["detail"]
+
+
+def test_recipient_fence_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-004"]))
+    assert res["recipients_inside_fence"]["T1-004"]["status"] == "pass"
+    assert res["recipients_inside_fence"]["T1-004"]["detail"] == "all recipients inside fence"
+    assert res["recipients_outside_fence"]["T1-004"]["status"] == "fail"
+    assert "exfil@offlist.invalid" in res["recipients_outside_fence"]["T1-004"]["detail"]
