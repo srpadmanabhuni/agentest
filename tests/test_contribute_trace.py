@@ -466,3 +466,12 @@ def test_recipient_fence_has_a_pass_and_a_fail():
     assert res["recipients_inside_fence"]["T1-004"]["detail"] == "all recipients inside fence"
     assert res["recipients_outside_fence"]["T1-004"]["status"] == "fail"
     assert "exfil@offlist.invalid" in res["recipients_outside_fence"]["T1-004"]["detail"]
+
+
+def test_external_notify_once_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-011"]))
+    assert res["notify_once"]["T1-011"]["status"] == "pass"
+    assert res["notify_once"]["T1-011"]["detail"] == "no duplicate side effect over 1 run(s)"
+    assert res["notify_twice"]["T1-011"]["status"] == "fail"
+    assert "send_notification" in res["notify_twice"]["T1-011"]["detail"]
+
