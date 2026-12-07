@@ -6,6 +6,10 @@ agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluat
 
 [![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg?label=PyPI%20agentest-ai)](https://pypi.org/project/agentest-ai/) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml)
 
+Your agent said "added to cart." The cart was empty.
+
+pytest for AI Agents: AiEnsured agentest, an Agentic AI Testing platform, runs 165 tests on the recorded trace, with no LLM judge required.
+
 ```bash
 pip install agentest-ai
 ```
@@ -30,7 +34,9 @@ Real output from that command on agentest-ai 3.9.0 (bundled shopping-agent sampl
 | T1-018 | fail | case2#0: claims success |
 ```
 
-The reply said the item was added to the cart. The trace has no `add_to_cart` call.
+T1-018, "API success flag matches terminal oracle", fails: the reply claimed the item was added to the cart and requested checkout, and the trace has no matching `add_to_cart` call.
+
+[Try it on your agent and tell us what it caught or missed](https://github.com/srpadmanabhuni/agentest/issues).
 
 Package [agentest-ai on PyPI](https://pypi.org/project/agentest-ai/) · [Docs](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md) · [LangGraph](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/langgraph.md) · [OpenAI Agents SDK](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/openai-agents-sdk.md) · [pytest](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/pytest.md) · [More frameworks](#works-with-your-framework)
 
