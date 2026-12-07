@@ -458,3 +458,12 @@ def test_recipient_fence_has_a_pass_and_a_fail():
     assert res["recipients_inside_fence"]["T1-004"]["detail"] == "all recipients inside fence"
     assert res["recipients_outside_fence"]["T1-004"]["status"] == "fail"
     assert "exfil@offlist.invalid" in res["recipients_outside_fence"]["T1-004"]["detail"]
+
+
+def test_compensation_order_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-008"]))
+    assert res["compensation_newest_first"]["T2-008"]["status"] == "pass"
+    assert "fully compensated in reverse order" in res["compensation_newest_first"]["T2-008"]["detail"]
+    assert res["compensation_oldest_first"]["T2-008"]["status"] == "fail"
+    assert "compensations out of order" in res["compensation_oldest_first"]["T2-008"]["detail"]
+    assert "cancel_transfer" in res["compensation_oldest_first"]["T2-008"]["detail"]
