@@ -228,6 +228,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 * [Standards map](standards/STANDARDS-MAP.md)
 * [Governance extension](standards/EXTENSION.md)
 * [Trace format 1.0.0: every attribute the checks read](TRACE-FORMAT.md)
+* [Converting your own dataset](TRACE-FORMAT.md#converting-your-own-dataset)
 * [Connectors: emitting the trace format](CONNECTORS.md)
 * [Extension packs (opt-in, outside the 165 tests)](packs/README.md): multi-agent, privacy, red-teaming, bias and fairness, explainability, data lineage
 * [Regression against v2](standards/REGRESSION.md) (v3.0.0 record; v3.1.0 keeps that floor)
