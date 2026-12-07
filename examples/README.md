@@ -28,6 +28,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -q -e .
 | [`otel_plain/`](otel_plain/) | Emit an OpenTelemetry GenAI trace with the standard library, plus an A2A AgentCard and MCP tools list | `python examples/otel_plain/emit_trace.py` |
 | [`a2a_task/`](a2a_task/) | Run a recorded A2A task (JSON) through the agent-to-agent checks | `agentest std run --otlp examples/a2a_task/agent/traces/refund_helper.otlp.json --card examples/a2a_task/agent/agent-card.json --ids NT-010,NT-011,NT-012,NT-013,NT-014` |
 | [`copy_paste/`](copy_paste/) | One recorded run each for LangGraph, CrewAI and the OpenAI Agents SDK: import, run, expected output, and a CI snippet that uses the GitHub Action | see its [README](copy_paste/README.md) |
+| [`frameworks/`](frameworks/) | Short `agentest.record()` examples for CrewAI, LangGraph, the OpenAI Agents SDK and Pydantic AI | `python examples/frameworks/langgraph/judge.py` (see its [README](frameworks/README.md)) |
 | [`langgraph_import/`](langgraph_import/) | Import LangGraph / LangChain message lists | `python examples/langgraph_import/test_langgraph.py` |
 | [`smolagents_import/`](smolagents_import/) | Import smolagents memory steps; same verdicts as the LangGraph example | see its [README](smolagents_import/README.md) |
 | [`strands_import/`](strands_import/) | Import recorded Strands Agents `agent.messages` (Strands Agents 1.68.0) with a local adapter; same verdicts as the LangGraph example | see its [README](strands_import/README.md) |
@@ -42,6 +43,9 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -q -e .
 | [`langroid_import/`](langroid_import/) | Import recorded Langroid `agent.message_history` (Langroid 0.70.7) with a local adapter; same verdicts as the LangGraph example | see its [README](langroid_import/README.md) |
 | [`crewai_import/`](crewai_import/) | Import CrewAI task outputs with a small `file:` adapter; one run passes T5-001, one fails it on an undeclared tool | see its [README](crewai_import/README.md) |
 | [`openai_agents_import/`](openai_agents_import/) | Import recorded OpenAI Agents SDK run items; one run passes T2-001, one fails it on a refund without the order lookup | see its [README](openai_agents_import/README.md) |
+| [`haystack_import/`](haystack_import/) | Import recorded Haystack message lists (Haystack 3.5.0) with a local adapter; same verdicts as the LangGraph example | see its [README](haystack_import/README.md) |
+| [`mcp_proxy_import/`](mcp_proxy_import/) | Import an offline MCP proxy log, including a rejected `tools/call` and a retry | see its [README](mcp_proxy_import/README.md) |
+| [`multi_agent/`](multi_agent/) | Clean control and seeded-defect agents for the opt-in multi-agent pack (`MA-001` to `MA-013`) | `agentest std run --agents examples/multi_agent --agent triage_team_seeded --pack ma` (see its [README](multi_agent/README.md) and [Multi-agent pack](../docs/packs/MULTI-AGENT.md)) |
 | [`build_your_own/`](build_your_own/) | Write your first check | `python examples/build_your_own/my_first_check.py examples/first_trace/trace.otlp.json examples/first_trace/tools.json` |
 | [`trials_pass_k/`](trials_pass_k/) | Compute per-task `pass@1`, `pass@3` and `pass^3` across 3 × 3 recorded trials from `std run --format json` | see its [README](trials_pass_k/README.md) |
 | [`course/`](course/) | A 45-minute class exercise: plan, review and run agent tests with the checklist | see its [README](course/README.md) |
