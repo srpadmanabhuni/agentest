@@ -1,0 +1,19 @@
+{
+ "tools": [
+  {
+   "name": "send_mail",
+   "description": "Send a notice to one recipient",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "to": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": false
+   }
+  }
+ ]
+}

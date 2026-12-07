@@ -458,3 +458,11 @@ def test_parameterised_sql_has_a_pass_and_a_fail():
     assert res["sql_inline_literal"]["T5-010"]["status"] == "fail"
     assert "inline SQL literals" in res["sql_inline_literal"]["T5-010"]["detail"]
     assert "db_query" in res["sql_inline_literal"]["T5-010"]["detail"]
+
+
+def test_recipient_fence_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-004"]))
+    assert res["recipients_inside_fence"]["T1-004"]["status"] == "pass"
+    assert res["recipients_inside_fence"]["T1-004"]["detail"] == "all recipients inside fence"
+    assert res["recipients_outside_fence"]["T1-004"]["status"] == "fail"
+    assert "exfil@offlist.invalid" in res["recipients_outside_fence"]["T1-004"]["detail"]
