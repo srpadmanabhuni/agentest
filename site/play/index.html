@@ -153,7 +153,10 @@ footer{color:var(--mut);font-size:13px;margin-top:24px}
 </footer>
 </main>
 
-<script type="text/x-python" id="py-boot">
+<script>
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
+const WHEEL = "https://files.pythonhosted.org/packages/be/fa/2f0cd9c69f54e2733f35490f5cb9f650d40f308b337c4ba4a1f1b5858de5/agentest_ai-3.9.0-py3-none-any.whl";
+const PY_BOOT = String.raw`
 import io, json, os, sys, zipfile, sysconfig
 from pathlib import Path
 
@@ -183,9 +186,8 @@ def boot(raw):
     from agentest import api  # noqa: F401  (warm import)
     from agentest.standards import rules, catalog  # noqa: F401
     return agentest.__version__
-</script>
-
-<script type="text/x-python" id="py-run">
+`;
+const PY_RUN = String.raw`
 import json, os, tempfile, time
 from pathlib import Path
 from agentest import api
@@ -272,11 +274,7 @@ def go(kind, sample, text, data, filename, fmt, card_text, tools_text):
     ms = (time.perf_counter() - t0) * 1000
     rows = [{"id": c.id, "status": c.status, "detail": c.detail, "title": title(c.id)} for c in res.checks]
     return json.dumps({"rows": rows, "ms": ms, "label": label, "agents": sorted(res.verdicts)})
-</script>
-
-<script>
-const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
-const WHEEL = "https://files.pythonhosted.org/packages/be/fa/2f0cd9c69f54e2733f35490f5cb9f650d40f308b337c4ba4a1f1b5858de5/agentest_ai-3.9.0-py3-none-any.whl";
+`;
 const $ = s => document.querySelector(s);
 const t0 = performance.now();
 let py = null, runFn = null, tab = "sample", lastRows = [], filter = "all";
@@ -303,9 +301,9 @@ async function boot(){
     setStatus("Loading agentest 3.9.0…");
     await py.loadPackage("pyyaml");
     const wheel = new Uint8Array(await wheelP);
-    py.runPython($("#py-boot").textContent);
+    py.runPython(PY_BOOT);
     const ver = py.globals.get("boot")(wheel);
-    py.runPython($("#py-run").textContent);
+    py.runPython(PY_RUN);
     runFn = py.globals.get("go");
     const s = ((performance.now() - t0) / 1000).toFixed(1);
     window.__play = {ready: true, loadSeconds: +s, version: ver};
