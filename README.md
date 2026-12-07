@@ -1,20 +1,20 @@
 # AiEnsured agentest, an Agentic AI Testing platform
 
-agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against 165 rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
-
-**pytest for AI Agents.** Run 165 deterministic tests against AI agent traces. No LLM judge. No API costs. CI/CD ready.
+**pytest for AI Agents.** Run 165 tests against AI agent traces. No LLM judge required.
 
 [![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg?label=PyPI%20agentest-ai)](https://pypi.org/project/agentest-ai/) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml)
 
+License: Apache-2.0 (runner). The Hugging Face checklist dataset is CC BY 4.0.
+
 ```bash
 pip install agentest-ai
+agentest demo
+agentest std run
 ```
 
-Python 3.11 or newer. Then, with no clone and no API key:
+Python 3.11 or newer. No API key.
 
-```bash
-agentest std run --agent a22 --ids T1-018 --format md
-```
+[Docs](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md) · [Tutorials](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/README.md) · [Start here](https://github.com/srpadmanabhuni/agentest/blob/main/docs/START_HERE.md#the-path) · [pytest](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/pytest.md) · [Hugging Face collection](https://huggingface.co/collections/srinivaspadmanabhuni/agentest-pytest-for-ai-agents-6b1545532b3f8d00f41a9574)
 
 Real output from that command on agentest-ai 3.9.0 (bundled shopping-agent sample `a22`):
 
@@ -488,7 +488,7 @@ Full guide: [Reading the report](https://github.com/srpadmanabhuni/agentest/blob
 
 ## What it checks
 
-165 tests. The open [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) on Hugging Face is the catalogue of test designs. See [how agentest relates to the checklist](https://github.com/srpadmanabhuni/agentest/blob/main/docs/CHECKLIST-AND-AGENTEST.md). Run selected IDs with `agentest std run --ids ...` (for example `--ids NT`). The mapping is in [Article-test coverage](https://github.com/srpadmanabhuni/agentest/blob/main/docs/ARTICLE-TEST-COVERAGE.md).
+The open [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) on Hugging Face is the catalogue of test designs (110 checklist items); agentest is pytest for AI Agents and runs 165 tests (those designs plus further trace checks). No LLM judge required. See [how agentest relates to the checklist](https://github.com/srpadmanabhuni/agentest/blob/main/docs/CHECKLIST-AND-AGENTEST.md). Run selected IDs with `agentest std run --ids ...` (for example `--ids NT`). The mapping is in [Article-test coverage](https://github.com/srpadmanabhuni/agentest/blob/main/docs/ARTICLE-TEST-COVERAGE.md).
 
 Load the 47 highest-priority test designs in three lines (config `all` has all 110; details in [Catalogue and Hugging Face](https://github.com/srpadmanabhuni/agentest/blob/main/docs/CATALOGUE-AND-HF.md)):
 

@@ -43,6 +43,7 @@ HF_ALLOWED = {
         "https://huggingface.co/spaces/srinivaspadmanabhuni/agentest-assurance-report-card/blob/main/samples/SAMPLE_OUTPUT.md",
         "https://huggingface.co/spaces/srinivaspadmanabhuni/agentic-ai-test-checklist-demo",  # Related line: checklist browser Space
         "https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110#use-this-checklist-without-agentest",  # tester path: manual use
+        "https://huggingface.co/collections/srinivaspadmanabhuni/agentest-pytest-for-ai-agents-6b1545532b3f8d00f41a9574",  # first-screen collection link
     },
     "docs/INSTALL-AND-QUICKSTART.md": {  # moved from the README
         "https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110",
