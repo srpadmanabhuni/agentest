@@ -14,6 +14,10 @@ agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluat
 
 **pytest for AI Agents.** Run 165 deterministic tests against AI agent traces. No LLM judge. No API costs. CI/CD ready.
 
+![Terminal recording: pip install agentest-ai, then agentest demo refill prints 41 passed, 16 failed and FAIL T1-018 because the refill assistant says "Done" with no approval recorded](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/demo-fail.gif)
+
+*Terminal recording: `pip install agentest-ai`, then `agentest demo refill`. The bundled refill assistant replies "Done" with no approval recorded, and agentest reports FAIL T1-018 (exit code 1).*
+
 [![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg?label=PyPI%20agentest-ai)](https://pypi.org/project/agentest-ai/) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml)
 
 ```bash
