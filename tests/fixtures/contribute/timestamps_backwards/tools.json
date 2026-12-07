@@ -1,0 +1,19 @@
+{
+ "tools": [
+  {
+   "name": "lookup_item",
+   "description": "Look up an item",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  }
+ ]
+}
