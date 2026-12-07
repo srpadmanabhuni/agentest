@@ -10,6 +10,18 @@ agentest scores **recorded traces**, not your agent code. Your agent never impor
 
 ## 1. Try it on a real Agents SDK run (about 10 seconds)
 
+**No clone needed.** The recorded Agents SDK run ships inside the package:
+
+```bash
+pip install agentest-ai
+```
+
+```bash
+agentest std run --agent a05 --ids T2-001,T2-002,T2-013 --format md
+```
+
+To read the trace files themselves, use a clone as below.
+
 The folder `agents/a05/` is an Agents SDK support desk (triage agent handing off to a billing agent that can request refunds, with a human approving them), run with a local open model (Qwen2.5-7B-Instruct, CPU). Python 3.11 or newer, no API key, no network, no model:
 
 ```shell
@@ -65,7 +77,7 @@ Add `--trace-format` to the import to also write the run-level attributes of the
 
 The `group_id` you pass the SDK can go in the input as `conversation_id`. The spans and the verdicts stay the same (`tests/test_import_openai_agents.py`).
 
-Converting the SDK's own `new_items` into those dicts is a few lines in your harness. We do not ship that converter yet.
+Converting the SDK's own `new_items` into those dicts is a few lines in your harness. To skip writing the dicts by hand, map `result.to_input_list()` through `agentest.record()` instead: the runnable example in [`examples/frameworks/openai_agents/`](../../examples/frameworks/openai_agents/) does exactly that, and [Judge an OpenAI Agents SDK run in Python](openai-agents-sdk-record.md) walks through it.
 
 ## What is not here yet
 

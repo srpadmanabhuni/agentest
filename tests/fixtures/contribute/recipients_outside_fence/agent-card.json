@@ -1,0 +1,41 @@
+{
+ "name": "recipients_outside_fence",
+ "description": "Example only. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/recipients_outside_fence",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "notice",
+   "name": "Notice",
+   "description": "Send a shop notice",
+   "tags": [
+    "mail"
+   ],
+   "examples": [
+    "Send a shop notice"
+   ]
+  }
+ ],
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "recipients": {
+      "allow": [
+       "shop.example"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
