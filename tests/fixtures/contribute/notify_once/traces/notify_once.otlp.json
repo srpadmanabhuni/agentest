@@ -8,13 +8,20 @@
             "value": {
               "stringValue": "notify_once"
             }
+          },
+          {
+            "key": "agentest.trace_format.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
           }
         ]
       },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
       "scopeSpans": [
         {
           "scope": {
-            "name": "agentest.synthetic",
+            "name": "agentest.standards.emit",
             "version": "1.0.0"
           },
           "spans": [
@@ -38,6 +45,9 @@
                     "stringValue": "notify_once"
                   }
                 },
+                {"key": "gen_ai.conversation.id", "value": {"stringValue": "notify_once#0"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "notify_once"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
                 {
                   "key": "gen_ai.input.messages",
                   "value": {
@@ -79,9 +89,10 @@
                 {
                   "key": "gen_ai.tool.call.id",
                   "value": {
-                    "stringValue": "bbbbbbbbbbbbbbbb"
+                    "stringValue": "call_0"
                   }
                 },
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
                 {
                   "key": "gen_ai.tool.call.arguments",
                   "value": {
