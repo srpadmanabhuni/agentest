@@ -56,7 +56,7 @@ agentest std run --otlp your_trace.otlp.json --format md
 What it checks, how to run it, and how it differs from an eval tool: [FAQ, Practical questions](FAQ.md#practical-questions). The longer six-step path to a CI gate is below.
 
 Ten minutes from install to your first report. Every `bash` block below runs in CI from the repository root
-(`tests/test_doc_commands.py`), so the commands and numbers match the code on `main` (current release: 3.8.0).
+(`tests/test_doc_commands.py`), so the commands and numbers match the code on `main` (current release: 3.9.0).
 For the full reference see the [User Guide](USER-GUIDE.md); for common questions see the [FAQ](FAQ.md).
 
 ## 1. Install
