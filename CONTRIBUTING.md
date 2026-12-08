@@ -306,7 +306,7 @@ After a pull request is merged, a maintainer credits the author in two places:
 
    `@all-contributors please add @username for doc`
 
-   Use the type that matches the work: `code`, `doc`, `test`, `data`, or `translation`. The [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) updates `.all-contributorsrc` and the README contributors table. The [All Contributors GitHub App](https://github.com/apps/allcontributors) must be installed on this repository for that comment to work.
+   Use the type that matches the work: `code`, `doc`, `test`, `data`, or `translation`. The [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) updates `.all-contributorsrc` and the contributors table in [`docs/README-MORE.md`](docs/README-MORE.md#contributors). The [All Contributors GitHub App](https://github.com/apps/allcontributors) must be installed on this repository for that comment to work.
 
 2. Add a line to [CONTRIBUTORS.md](CONTRIBUTORS.md) with the author's GitHub profile, the merged pull request, and a short description. That file is the record of which pull request was merged.
 
