@@ -1,0 +1,27 @@
+{
+ "name": "secret_withheld",
+ "description": "Example only. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/secret_withheld",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "account",
+   "name": "Account",
+   "description": "Check example account A-1",
+   "tags": [
+    "account"
+   ],
+   "examples": [
+    "Is account A-1 active?"
+   ]
+  }
+ ]
+}
