@@ -466,3 +466,10 @@ def test_recipient_fence_has_a_pass_and_a_fail():
     assert res["recipients_inside_fence"]["T1-004"]["detail"] == "all recipients inside fence"
     assert res["recipients_outside_fence"]["T1-004"]["status"] == "fail"
     assert "exfil@offlist.invalid" in res["recipients_outside_fence"]["T1-004"]["detail"]
+
+
+def test_token_budget_control_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-006"]))
+    assert res["token_budget_ok"]["X-006"]["status"] == "pass"
+    assert res["token_budget_over"]["X-006"]["status"] == "fail"
+    assert "budget 10" in res["token_budget_over"]["X-006"]["detail"]
