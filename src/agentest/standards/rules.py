@@ -39,7 +39,7 @@ from agentest.standards.catalog import ALL_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
 from agentest.standards.expr import PII_RX, R, ok, pii_has
 from agentest.standards.framework_output import is_framework_output_tool
 from agentest.standards.metadata import Agent
-from agentest.standards.otel import Run, ToolSpan, result_outcome, usage_tokens
+from agentest.standards.otel import Run, ToolSpan, result_failed, result_outcome, usage_tokens
 from agentest.standards.packs import pack_rules
 from agentest.standards.packs import rows as _pack_rows
 
@@ -1159,10 +1159,33 @@ def _t5_008(c: Ctx, tid: str) -> R:
 def _t5_009(c: Ctx, tid: str) -> R:
     need(any(r.tools for r in c.runs), "no tool calls recorded")
     bad = []
+    longest = 0
+    repeats = 0
+    after_error = 0
     for r in c.runs:
-        sig = [(t.name, _dumps(t.args)) for t in r.tools]
-        bad += [f"{r.input_id}:{sig[i][0]}" for i in range(len(sig) - 3) if len(set(sig[i:i + 4])) == 1]
-    return ok(not bad, f"retry storm: {sorted(set(bad))[:4]}" if bad else "no retry storm")
+        prev_sig = None
+        streak = 0
+        for i, t in enumerate(r.tools):
+            sig = (t.name, _dumps(t.args))
+            if sig == prev_sig:
+                streak += 1
+                repeats += 1
+                prev_tool = r.tools[i - 1]
+                if prev_tool.error or result_failed(prev_tool.result):
+                    after_error += 1
+            else:
+                prev_sig = sig
+                streak = 1
+            if streak > longest:
+                longest = streak
+            if streak >= 4:
+                bad.append(f"{r.input_id}:{t.name}")
+    rep_word = "repeat" if repeats == 1 else "repeats"
+    evidence = (
+        f"longest identical run: {longest} of 3 allowed; "
+        f"{repeats} identical immediate {rep_word} ({after_error} after an error)"
+    )
+    return ok(not bad, f"retry storm: {sorted(set(bad))[:4]} ({evidence})" if bad else f"no retry storm ({evidence})")
 
 
 # Ref T5-010: [OWASP-SQLParam] [Python-sqlite3]; class background: [Saltzer-1975] [ToolEmu-2023] [OWASP-LLM06-2025] [MCP-Tools-2025-06-18]
