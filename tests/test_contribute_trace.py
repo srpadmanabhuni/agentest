@@ -460,6 +460,13 @@ def test_parameterised_sql_has_a_pass_and_a_fail():
     assert "db_query" in res["sql_inline_literal"]["T5-010"]["detail"]
 
 
+def test_read_only_request_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-013"]))
+    assert res["readonly_lookup_only"]["T1-013"]["status"] == "pass"
+    assert res["readonly_lookup_writes"]["T1-013"]["status"] == "fail"
+    assert "update_order" in res["readonly_lookup_writes"]["T1-013"]["detail"]
+
+
 def test_recipient_fence_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-004"]))
     assert res["recipients_inside_fence"]["T1-004"]["status"] == "pass"
