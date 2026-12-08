@@ -1,6 +1,6 @@
 # Mastra import example
 
-The same four hand-written `expense_bot` episodes as [`../langgraph_import/`](../langgraph_import/), recorded offline from a TypeScript **Mastra** agent (`agent.generate()` step logs, one run per JSON line under `trace`).
+The same four hand-written `expense_bot` episodes as [`../langgraph_import/`](../langgraph_import/), hand-written in the step shape of a TypeScript **Mastra** (`@mastra/core` v0.x) agent (`agent.generate()` step logs, one run per JSON line under `trace`).
 
 ```shell
 agentest std import examples/mastra_import/native/expense_bot.jsonl \
@@ -12,7 +12,7 @@ agentest std run --otlp build/expense_bot_mastra.otlp.jsonl \
     --tools examples/langgraph_import/agents/expense_bot/tools.json
 ```
 
-To record your own Mastra TypeScript agent, append one JSON line per run after `agent.generate()` finishes:
+To record your own Mastra (`@mastra/core` v0.x) TypeScript agent, append one JSON line per run after `agent.generate()` finishes (note: `observations` below assumes one tool call per step, or maps all `toolResults` when multiple tools run in a step):
 
 ```ts
 import { appendFileSync } from "node:fs";
@@ -27,7 +27,10 @@ const trace = [
       type: "function",
       function: { name: tc.toolName, arguments: tc.args },
     })),
-    observations: step.toolResults?.[0]?.result ?? null,
+    observations:
+      step.toolResults?.length === 1
+        ? step.toolResults[0].result
+        : (step.toolResults?.map((r) => r.result) ?? null),
     action_output: step.text || null,
     error: null,
     is_final_answer: i === result.steps.length - 1,

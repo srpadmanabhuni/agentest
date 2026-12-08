@@ -2,7 +2,7 @@
 
 agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents.
 
-agentest scores recorded traces, not your TypeScript Mastra code. You can either export Mastra's built-in OpenTelemetry GenAI spans or record one JSON line per `agent.generate()` run and import it offline—see [`examples/mastra_import/`](../../examples/mastra_import/).
+agentest scores recorded traces, not your TypeScript Mastra code. The bundled example targets **`@mastra/core` v0.x**. You can either export Mastra's built-in OpenTelemetry GenAI spans or record one JSON line per `agent.generate()` run and import it offline—see [`examples/mastra_import/`](../../examples/mastra_import/).
 
 ## 1. Try the offline Mastra example
 
@@ -21,7 +21,21 @@ agentest std run --otlp build/expense_bot_mastra.otlp.jsonl \
 
 ## 2. Judge your own Mastra runs
 
-**A. Export OpenTelemetry GenAI spans (preferred).** Configure Mastra's telemetry exporter to write OTLP JSONL, then run:
+**A. Export OpenTelemetry GenAI spans (preferred).** Enable telemetry in your `Mastra` config (see [Mastra Observability docs](https://mastra.ai/docs/observability/overview)) and point an OTLP exporter to your collector or JSONL sink:
+
+```ts
+import { Mastra } from "@mastra/core";
+
+export const mastra = new Mastra({
+  telemetry: {
+    serviceName: "expense_bot",
+    enabled: true,
+    export: { type: "otlp", endpoint: "http://localhost:4318/v1/traces" },
+  },
+});
+```
+
+Then run:
 
 ```bash
 agentest std run --otlp traces.otlp.jsonl --card agent-card.json --tools tools.json
