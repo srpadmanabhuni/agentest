@@ -1,7 +1,7 @@
 # agentest FAQ
 
 New here? Start with [Getting started](GETTING-STARTED.md). Short answers with pointers into the [User Guide](USER-GUIDE.md) and [Author Guide](AUTHOR-GUIDE.md). Everything here
-describes the code on `main` (current release: 3.8.0) unless it says otherwise. Every command below was run against `main`.
+describes the code on `main` (current release: 3.9.0) unless it says otherwise. Every command below was run against `main`.
 
 ## Practical questions
 

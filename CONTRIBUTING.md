@@ -2,7 +2,7 @@
 
 Thanks for helping. Contact: Dr Srinivas Padmanabhuni, srinivas AT testAIng.com.
 
-**New here?** Pick one open issue labelled [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue). A typical first one adds a pass/fail trace pair for one check (titles start with *Tests: add a pass/fail trace pair*); comment on the issue first so two people do not pick the same one. It takes about 45 minutes: copy a folder under `tests/fixtures/contribute/`, add one test, and open a pull request. Install first with `pip install agentest-ai`, then clone to work on it. Enhance and contribute by opening a pull request against `main`. Until the 6 Dec release, pull requests that change what a check decides are on hold. Fixtures, tests, docs and CI changes are welcome as usual. If your fix needs a rule change, open an issue with the trace and the expected verdict; we will pick it up after the release.
+**New here?** Pick one open issue labelled [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue). A typical first one adds a pass/fail trace pair for one check (titles start with *Tests: add a pass/fail trace pair*); comment on the issue first so two people do not pick the same one. It takes about 45 minutes: copy a folder under `tests/fixtures/contribute/`, add one test, and open a pull request. Install first with `pip install agentest-ai`, then clone to work on it. Enhance and contribute by opening a pull request against `main`. Fixtures, tests, docs and CI changes are welcome as usual. If your fix needs a rule change, open an issue with the trace and the expected verdict; we will pick it up after the release.
 
 **Where to ask questions:** join the [agentest Discord](https://discord.gg/7mnsWRGt5N) and use the #help and #contributors channels.
 
@@ -306,7 +306,7 @@ After a pull request is merged, a maintainer credits the author in two places:
 
    `@all-contributors please add @username for doc`
 
-   Use the type that matches the work: `code`, `doc`, `test`, `data`, or `translation`. The [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) updates `.all-contributorsrc` and the README contributors table. The [All Contributors GitHub App](https://github.com/apps/allcontributors) must be installed on this repository for that comment to work.
+   Use the type that matches the work: `code`, `doc`, `test`, `data`, or `translation`. The [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) updates `.all-contributorsrc` and the contributors table in [`docs/README-MORE.md`](docs/README-MORE.md#contributors). The [All Contributors GitHub App](https://github.com/apps/allcontributors) must be installed on this repository for that comment to work.
 
 2. Add a line to [CONTRIBUTORS.md](CONTRIBUTORS.md) with the author's GitHub profile, the merged pull request, and a short description. That file is the record of which pull request was merged.
 
