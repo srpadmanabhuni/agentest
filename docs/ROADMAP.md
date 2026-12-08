@@ -35,7 +35,7 @@ So the answer to "can the default run run in offline OpenTelemetry mode" is yes 
 
 ### Article-test coverage
 
-Measured against The original 110 tests, the default T1–T7 checks fully cover 7 article tests. Shipped on main: New tests (`NT-001` to `NT-030`) and the existing T1-020 and T1-021 designs, which together close further article tests (37 of 110 fully covered). Those checks stay out of the default run. The mapping is in [`ARTICLE-TEST-COVERAGE.md`](ARTICLE-TEST-COVERAGE.md). Later phases, when they are designed, would address the remaining article tests; this page does not commit a date or a release for them.
+Measured against The original 110 tests, the default T1–T7 checks fully cover 7 article tests. Shipped on main: New tests (`NT-001` to `NT-030`) and the existing T1-020 and T1-021 designs, which together close further article tests (38 of 110 fully covered). Those checks stay out of the default run. The mapping is in [`ARTICLE-TEST-COVERAGE.md`](ARTICLE-TEST-COVERAGE.md). Later phases, when they are designed, would address the remaining article tests; this page does not commit a date or a release for them.
 
 ## Track A: complete the suite
 
