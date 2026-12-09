@@ -1,0 +1,9 @@
+{
+  "dialect": "autogen",
+  "framework": "AutoGen AgentChat (recorded run)",
+  "observations": {
+    "final_answer": [
+      "output.final_answer"
+    ]
+  }
+}

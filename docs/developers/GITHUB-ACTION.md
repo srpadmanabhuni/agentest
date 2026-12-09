@@ -39,6 +39,10 @@ jobs:
 
 A fuller example, with agent folders, a JUnit report and an artifact upload, is in [examples/integrations/github-action.yml](../../examples/integrations/github-action.yml).
 
+## Run your trace tests with pytest
+
+If you already judge traces from pytest (the plugin in [Judge an agent trace from pytest](../integrations/pytest.md)), you do not need the action. Copy [examples/integrations/github-action-pytest.yml](../../examples/integrations/github-action-pytest.yml) to `.github/workflows/agentest.yml`. It installs `agentest-ai` and `pytest` and runs `python -m pytest -q`, so a failed check fails the job. The per-framework [quickstarts](../../examples/integrations/README.md#framework-quickstarts) show the test for LangGraph, CrewAI, the OpenAI Agents SDK, AutoGen, MCP and Google ADK.
+
 ### Inputs
 
 | Input | Default | What it does |
