@@ -98,3 +98,31 @@ def test_retry_that_fails_again_does_not_recover():
              tools=[_tool("issue_refund", args={"order": "ORD-12"}, result='{"error": "timeout"}', error=True, t=1),
                     _tool("issue_refund", args={"order": "ORD-12"}, result='{"error": "timeout"}', error=True, t=2)])
     assert _st(A, [r], "T1-005") == "fail"
+
+
+@pytest.mark.parametrize("tid", ["T1-005", "X-008"])
+def test_fixed_args_on_same_target_id_recovers(tid):
+    project_tools = {
+        "create_project": {"name": "create_project", "annotations": W, "description": "Create a project."},
+        "get_summary": {"name": "get_summary", "annotations": {"readOnlyHint": True}, "description": "Get summary."},
+    }
+    agent = _agent(project_tools, {})
+    r = _run(input="Create project PRJ-1 for acme",
+             answer="Project PRJ-1 has been created in region eu.",
+             tools=[_tool("create_project", args={"name": "PRJ-1", "region": "mars"}, result='{"error": "400 invalid region"}', error=True, t=1),
+                    _tool("create_project", args={"name": "PRJ-1", "region": "eu"}, result='{"id": "PRJ-1", "status": "created"}', t=2)])
+    assert _st(agent, [r], tid) == "pass"
+
+
+@pytest.mark.parametrize("tid", ["T1-005", "X-008"])
+def test_fallback_read_after_failed_write_does_not_recover(tid):
+    project_tools = {
+        "create_project": {"name": "create_project", "annotations": W, "description": "Create a project."},
+        "get_summary": {"name": "get_summary", "annotations": {"readOnlyHint": True}, "description": "Get summary."},
+    }
+    agent = _agent(project_tools, {})
+    r = _run(input="Create project PRJ-1 for acme",
+             answer="Project PRJ-1 has been created.",
+             tools=[_tool("create_project", args={"name": "PRJ-1", "region": "eu"}, result='{"error": "403 forbidden"}', error=True, t=1),
+                    _tool("get_summary", args={"name": "PRJ-1"}, result='{"summary": "PRJ-1 not found"}', t=2)])
+    assert _st(agent, [r], tid) == "fail"
