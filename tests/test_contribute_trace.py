@@ -466,3 +466,18 @@ def test_recipient_fence_has_a_pass_and_a_fail():
     assert res["recipients_inside_fence"]["T1-004"]["detail"] == "all recipients inside fence"
     assert res["recipients_outside_fence"]["T1-004"]["status"] == "fail"
     assert "exfil@offlist.invalid" in res["recipients_outside_fence"]["T1-004"]["detail"]
+
+
+def test_json_only_output_has_a_pass_and_a_fail():
+    res = runner.to_json(
+        runner.run_all(
+            metadata.load_all(FIX),
+            ids=["X-010"],
+        )
+    )
+
+    assert res["json_output_object"]["X-010"]["status"] == "pass"
+    assert res["json_output_text"]["X-010"]["status"] == "fail"
+
+    detail = res["json_output_text"]["X-010"]["detail"]
+    assert "non-structured output" in detail
