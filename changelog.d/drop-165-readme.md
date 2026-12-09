@@ -1,0 +1,1 @@
+- **Docs:** drop the test count from the README, the docs index, llms.txt, llms-full.txt and the landing page for the 9 December 2026 Product Hunt launch. No rule or verdict change.

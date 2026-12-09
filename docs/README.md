@@ -1,8 +1,8 @@
 # Documentation index
 
-agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against 165 rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
+agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
-**pytest for AI Agents.** Run 165 deterministic tests against AI agent traces. No LLM judge. No API costs. CI/CD ready.
+**pytest for AI Agents.** Run deterministic tests against AI agent traces. No LLM judge. No API costs. CI/CD ready.
 
 **Choose your path**
 
@@ -41,7 +41,7 @@ agentest demo
 
 ### How do I judge an OpenTelemetry GenAI trace?
 
-Save the spans your agent already emits, then run `agentest std run` on the file. `--tools` and `--card` are optional and unlock more of the 165 tests.
+Save the spans your agent already emits, then run `agentest std run` on the file. `--tools` and `--card` are optional and unlock more tests.
 
 ```bash
 agentest std run --otlp your_trace.otlp.json --format md
@@ -230,7 +230,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 * [Governance extension](standards/EXTENSION.md)
 * [Trace format 1.0.0: every attribute the checks read](TRACE-FORMAT.md)
 * [Connectors: emitting the trace format](CONNECTORS.md)
-* [Extension packs (opt-in, outside the 165 tests)](packs/README.md): multi-agent, privacy, red-teaming, bias and fairness, explainability, data lineage
+* [Extension packs (opt-in)](packs/README.md): multi-agent, privacy, red-teaming, bias and fairness, explainability, data lineage
 * [Regression against v2](standards/REGRESSION.md) (v3.0.0 record; v3.1.0 keeps that floor)
 * [Engine developer guide](standards/DEVELOPER-GUIDE.md)
 
