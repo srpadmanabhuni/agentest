@@ -6,6 +6,10 @@ Thanks for helping. Contact: Dr Srinivas Padmanabhuni, srinivas AT testAIng.com.
 
 **Where to ask questions:** join the [agentest Discord](https://discord.gg/7mnsWRGt5N) and use the #help and #contributors channels.
 
+## Break agentest (9 Dec 2026)
+
+On 9 December 2026 we are running a 24-hour [Break agentest](docs/BREAK-AGENTEST.md) challenge: submit a trace that should fail but passes, using the [Break agentest: missed failure](.github/ISSUE_TEMPLATE/break-agentest-missed-failure.yml) issue form. Maintainers reproduce a submission; a confirmed case is added as a test fixture, and you are credited by handle in the next release notes and [CONTRIBUTORS.md](CONTRIBUTORS.md). Credit only; no prizes. Cases found after the window are still welcome as normal issues.
+
 ## Why your contribution matters
 
 AiEnsured agentest, an Agentic AI Testing platform, is relevant for responsible and safe AI agents because it checks what the agent actually did, not only what it said ([each point, with its source](docs/START_HERE.md#what-makes-agentest-different)). A merged check runs in CI for teams testing tool-using agents. The 165 tests include designs from the open checklist dataset on Hugging Face (linked under [What it checks](README.md#what-it-checks)). A check that implements one of those designs makes that design executable, and the checks are part of the agentest paper. Every test case you add is a real bug that the next team does not have to find on its own.
@@ -289,7 +293,7 @@ Two 45-minute contributor office hours during contributor week (planned: **Tuesd
 
 ## Issues and triage
 
-- Use the issue forms: bug, feature, documentation, new test idea, detection improvement, false positive (wrong `fail`), false negative (missed defect). Wrong-verdict
+- Use the issue forms: bug, feature, documentation, new test idea, detection improvement, false positive (wrong `fail`), false negative (missed defect), and [Break agentest: missed failure](.github/ISSUE_TEMPLATE/break-agentest-missed-failure.yml) for a trace that should fail but passes. Wrong-verdict
   reports need the check ID, the verdict `detail`, the expected verdict and a redacted trace.
 - Labels are defined in [`.github/labels.yml`](.github/labels.yml): `type:*`, `check: T1`..`check: T7` / `check: X`,
   `status:*`, `needs-trace`, `good first issue`, `first-timers-only`, `help wanted`.
