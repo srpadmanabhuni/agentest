@@ -1,8 +1,8 @@
 # AiEnsured agentest, an Agentic AI Testing platform
 
-agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against 165 rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
+agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
-**pytest for AI Agents.** Run 165 deterministic tests against AI agent traces. No LLM judge. No API costs. CI/CD ready.
+**pytest for AI Agents.** Run deterministic tests against AI agent traces. No LLM judge. No API costs. CI/CD ready.
 
 ![Terminal recording: pip install agentest-ai, then agentest demo refill prints 41 passed, 16 failed and FAIL T1-018 because the refill assistant says "Done" with no approval recorded](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/demo-fail.gif)
 
@@ -115,7 +115,7 @@ The files it judges ship inside the wheel; the last line of the output prints th
 agentest std run --otlp your_trace.otlp.json --format md
 ```
 
-`--tools` (MCP tools list) and `--card` (A2A AgentCard) are optional and unlock more of the 165 tests. `n/a` means no evidence for that check, and is never a silent pass.
+`--tools` (MCP tools list) and `--card` (A2A AgentCard) are optional and unlock more tests. `n/a` means no evidence for that check, and is never a silent pass.
 
 Tell us what it caught or missed in [Show and tell](https://github.com/srpadmanabhuni/agentest/discussions/265).
 
@@ -214,7 +214,7 @@ No Python code? Judge a recorded OpenTelemetry GenAI trace file with one command
 
 ## What are agentic evals?
 
-Agentic evals are tests of an AI agent's actual behaviour — the tools it called, the order it called them, and the state it left behind — rather than only the text it produced. A reply can say the item was added to the cart while the cart is empty; agentic evals read the recorded trace and grade that gap. agentest runs 165 such tests, offline and without an LLM judge. The longer, citable page is [What are agentic evals?](https://github.com/srpadmanabhuni/agentest/blob/main/docs/what-are-agentic-evals.md). Developer questions (Python, pytest, CI, OpenTelemetry) are answered in [Evals for agentic AI](https://github.com/srpadmanabhuni/agentest/blob/main/docs/guides/EVALS-FOR-AGENTIC-AI.md).
+Agentic evals are tests of an AI agent's actual behaviour — the tools it called, the order it called them, and the state it left behind — rather than only the text it produced. A reply can say the item was added to the cart while the cart is empty; agentic evals read the recorded trace and grade that gap. agentest runs these tests, offline and without an LLM judge. The longer, citable page is [What are agentic evals?](https://github.com/srpadmanabhuni/agentest/blob/main/docs/what-are-agentic-evals.md). Developer questions (Python, pytest, CI, OpenTelemetry) are answered in [Evals for agentic AI](https://github.com/srpadmanabhuni/agentest/blob/main/docs/guides/EVALS-FOR-AGENTIC-AI.md).
 
 ## Run it in CI
 
@@ -229,7 +229,7 @@ The [agentest GitHub Action](https://github.com/srpadmanabhuni/agentest/blob/mai
 
 ## What it checks
 
-165 tests. How the counts fit: the open [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) on Hugging Face holds 110 test designs (classes T1 to T7). Those 110 plus 20 extra checks, X-001 to X-020, are the 130 checks in a default run, which is why `agentest std run` reports results "over 1 agents x 130 IDs". 35 more checks are opt-in and not part of the default run: NT-001 to NT-030, plus T1-020, T1-021, T3-018, T3-019 and T7-017. 130 + 35 = 165. Select opt-in checks by ID, for example `--ids NT-001` or `--ids T3-018`; `--ids NT` selects every NT check plus T1-020 and T1-021. NT-031 onward and the extension packs are outside the 165. See [how agentest relates to the checklist](https://github.com/srpadmanabhuni/agentest/blob/main/docs/CHECKLIST-AND-AGENTEST.md). Run selected IDs with `agentest std run --ids ...` (for example `--ids NT`). The mapping is in [Article-test coverage](https://github.com/srpadmanabhuni/agentest/blob/main/docs/ARTICLE-TEST-COVERAGE.md).
+How the counts fit: the open [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) on Hugging Face holds 110 test designs (classes T1 to T7). Those 110 plus 20 extra checks, X-001 to X-020, are the 130 checks in a default run, which is why `agentest std run` reports results "over 1 agents x 130 IDs". Further checks are opt-in and not part of the default run: NT-001 to NT-030, plus T1-020, T1-021, T3-018, T3-019 and T7-017. Select opt-in checks by ID, for example `--ids NT-001` or `--ids T3-018`; `--ids NT` selects every NT check plus T1-020 and T1-021. NT-031 onward and the extension packs are outside the published set. See [how agentest relates to the checklist](https://github.com/srpadmanabhuni/agentest/blob/main/docs/CHECKLIST-AND-AGENTEST.md). Run selected IDs with `agentest std run --ids ...` (for example `--ids NT`). The mapping is in [Article-test coverage](https://github.com/srpadmanabhuni/agentest/blob/main/docs/ARTICLE-TEST-COVERAGE.md).
 
 Per-class table and packs: [What it checks](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#what-it-checks-per-class-table-and-packs).
 
