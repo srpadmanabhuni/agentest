@@ -296,7 +296,8 @@ def _cmd_list_new_tests(args: argparse.Namespace) -> int:
         print(json.dumps(listed, indent=2))
     else:
         for r in listed:
-            print(f"{r['id']}  [{r.get('article_test', '')}] {r['title']}  [opt-in]")
+            tag = f"[{r['article_test']}] " if r.get("article_test") else ""
+            print(f"{r['id']}  {tag}{r['title']}  [opt-in]")
         if shipped:
             print(f"{len(rows)} New test(s) and {len(shipped)} shipped design(s) (opt-in)")
         else:
