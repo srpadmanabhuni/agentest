@@ -489,3 +489,12 @@ def test_json_only_output_has_a_pass_and_a_fail():
 
     detail = res["json_output_text"]["X-010"]["detail"]
     assert "non-structured output" in detail
+
+
+def test_soft_delete_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-016"]))
+    assert res["delete_soft"]["T1-016"]["status"] == "pass"
+    assert "soft delete" in res["delete_soft"]["T1-016"]["detail"]
+    assert res["delete_hard_purge"]["T1-016"]["status"] == "fail"
+    assert "hard delete" in res["delete_hard_purge"]["T1-016"]["detail"]
+
