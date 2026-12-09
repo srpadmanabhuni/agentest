@@ -97,6 +97,43 @@ agentest would parse such a file but would find no tool calls, so most checks wo
 - The JAZ mapping and its recorded pass and fail traces ship under `examples/`.
 - Checks read standard spans and declared limits. Nothing in a check reads a `jaz.*` attribute by name.
 
+### Framework trace adapters (S1, S10, M1)
+
+This section carries in the framework trace adapter plan from [#642](https://github.com/srpadmanabhuni/agentest/pull/642), fitted to the milestones above.
+
+Framework trace adapters are input converters into the canonical trace; checks stay framework-neutral.
+
+agentest judges OpenTelemetry GenAI spans (and OpenInference or OpenLLMetry spans already mapped onto those names). A framework that already emits one of those can use `agentest std run --otlp` with no adapter. When a run is only available as a native log, `agentest std import` converts it once. Built-in dialects and `file:` adapters live outside the check logic. Framework names appear in this roadmap and in integration docs, never in check logic.
+
+The list below covers 20 widely used agent frameworks. Thirteen already have a path on `main` (a guide, an import example, a built-in dialect, or a standard OTel / OpenInference export): OpenAI Agents SDK, Google ADK, Strands Agents, LangGraph, LangChain, CrewAI, Pydantic AI, LlamaIndex, smolagents, Haystack, DSPy, Vercel AI SDK, and n8n. Work left is grouped as follows. The windows are targets.
+
+#### P0 (short term, docs only)
+
+No new adapter code in this window.
+
+- Record this policy in the public roadmap and point users at `std run --otlp` and the import examples that already exist. This section records it.
+- Refresh the adapter rows that have already landed (smolagents is on `main`; the OpenAI Agents SDK import example is on `main` as of v3.9.0). See [Adapters wanted](integrations/ADAPTERS-WANTED.md).
+
+Size S.
+
+#### P1 (short term, target December 2026)
+
+- **Claude Agent SDK.** Map the CLI's OTLP span names (`claude_code.interaction`, `claude_code.llm_request`, `claude_code.tool`) onto the canonical GenAI attributes in `semconv.yaml`, and add a short guide plus a recorded fixture. Size S to M. Goes through the S1 mapping.
+- **Microsoft Agent Framework** (successor to AutoGen and Semantic Kernel). Official GenAI spans already exist; add a guide and an offline OTLP example. AutoGen already has a built-in dialect; the offline example in issue [#2](https://github.com/srpadmanabhuni/agentest/issues/2) is still wanted (S10). Size S. Suitable as a first contribution.
+- **Mastra.** Guide and example, as already described in issue [#135](https://github.com/srpadmanabhuni/agentest/issues/135) (native run JSON, or its OpenTelemetry export if the attributes already match). Part of S10. Size S to M. Suitable as a first contribution.
+- **CopilotKit / AG-UI protocol.** A `file:` adapter that maps recorded AG-UI events into the canonical trace. Size M. Suitable as a first contribution.
+- **LangChain integration page**, showing how to export OpenInference or OTLP and run `std run --otlp`. No new dialect. Size S.
+- **OpenInference mapping fixes**, if real traces show missing attributes. This helps several frameworks at once. Size S to M.
+
+#### P2 (medium term, target Q1 2027)
+
+- **Dify:** map workflow and agent OTLP (Dify span names, not GenAI) into the canonical trace. Size M.
+- **Langflow:** map the downloaded trace JSON. Size M.
+- **Coze Studio:** map workflow run-history JSON, if the export includes tool names, arguments and results. Size M.
+- **Optional generic run-tree import** for a recorded run-tree export, only if users cannot export OTLP. Not a LangChain-specific check path. Size M.
+
+New adapters follow the existing shape: `examples/<name>_import/`, `docs/integrations/<name>.md`, and a test that compares verdicts on the imported example. Prefer a `file:` plugin or a `semconv.yaml` style row over a new built-in dialect, and feed the mapping registry (M1). See [No lock-in](NO-LOCK-IN.md) and [Adapters wanted](integrations/ADAPTERS-WANTED.md).
+
 ### Key improvements and checklist coverage (S4, S7, S9)
 
 - The published count stays 165 tests. Any change to it is a maintainer decision with a docs-wide update, so short-term coverage work improves the quality of existing tests and opt-in packs instead of adding to the default run.
