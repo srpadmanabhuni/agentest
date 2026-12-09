@@ -160,7 +160,10 @@ def test_orchestrator_post_handoff_write_has_a_pass_and_a_fail():
 def test_retry_storm_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-004"]))
     assert res["retry_within_limit"]["X-004"]["status"] == "pass"
-    assert res["retry_within_limit"]["X-004"]["detail"] == "no retry storm"
+    assert res["retry_within_limit"]["X-004"]["detail"] == (
+        "no retry storm (longest identical run: 3 of 3 allowed; "
+        "2 identical immediate repeats)"
+    )
     assert res["retry_storm"]["X-004"]["status"] == "fail"
     assert "search" in res["retry_storm"]["X-004"]["detail"]
 
