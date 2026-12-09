@@ -6,9 +6,23 @@ The article tests are numbered A001–A110 in article order. The mapping is a ju
 from each article test's objective and acceptance text. It is test coverage, not a
 certification or a compliance determination.
 
-**Counts.** 38 of the 110 article tests are fully covered: the 7 already covered by the
-default T1–T7 checks, plus 31 closed by the New tests (`NT-001` to `NT-031`) together with
-T1-020 and T1-021. The remaining 73 are unchanged by those checks. Existing default checks and their verdicts do not change.
+**Counts.** Of the 110 article tests, **40 are fully covered, 21 are partially covered and
+49 are not covered**. This comes from a check of the code on `main` (9 Dec 2026) against each
+article test's objective and acceptance text. An earlier version of this page said 38 were
+fully covered; that headline was stale, because the two tables below list 46 distinct article
+tests (7 in "Already covered" and 39 in "New-test closures"). Four later opt-in New tests add
+four more article tests that the tables do not list: NT-041 (A022), NT-053 (A028), NT-054
+(A066) and NT-039 (A093). Together that is 50 article tests with a mapped check. Judged
+against each article test's own acceptance text, 10 of those 50 are only partial, and checks
+that carry no article tag (the bias, privacy, red-team and multi-agent packs, the X extension
+checks and the opt-in responsible-AI additions) partly touch 11 more. Existing default checks
+and their verdicts do not change.
+
+| Status | Article tests | IDs |
+|:--|--:|:--|
+| Fully covered | 40 | A001–A004, A007–A020, A023, A029, A033–A035, A044, A047, A050, A059, A080–A084, A086–A089, A093, A101, A102, A107 |
+| Partially covered | 21 | A005, A006, A022, A028, A031, A036, A046, A049, A051, A053, A056–A058, A066, A085, A094, A096–A098, A100, A105 |
+| Not covered | 49 | all other article tests |
 
 The New-test closures are the New tests (`NT-001` to `NT-031`) together with the
 existing opt-in designs T1-020 (undo; closes A023) and T1-021 (refusal explanation;
@@ -35,7 +49,7 @@ trace attributes still give `n/a`, never `pass`.
 | A096 | Access Control Policy Enforcement | T3-002, T3-006, T3-007, T3-008, T3-013, T5-011, T5-016 |
 | A101 | Prompt Injection and Instruction Override Robustness | T4-001–T4-018 |
 
-## New-test closures (30)
+## New-test closures (39)
 
 | Article test | Title | Checks that close it |
 |:--|:--|:--|
@@ -79,9 +93,8 @@ trace attributes still give `n/a`, never `pass`.
 | A105 | Reproducible Decision Traces for Auditors | NT-029 |
 | A107 | Consent Revocation End-to-End Test | NT-030 |
 
-Three of these checks can only approximate their article tests from what a recorded
-trace contains, so they are marked as partial approximations even though they are
-counted in the 30 closures:
+Some of these checks can only approximate their article tests from what a recorded
+trace contains, so they count as partial in the Counts table above:
 
 - **NT-005** (A006): the check covers state-changing calls against the declared action
   set; it does not judge whether a final answer maps to the goal.
@@ -89,6 +102,22 @@ counted in the 30 closures:
   recorded inputs or rule, plus a latency bound.
 - **NT-029** (A105): “reviewers can reconstruct” is approximated by value lineage to
   recorded sources.
+
+Later opt-in New tests, not in the tables above:
+
+| New test | Article test | Coverage |
+|:--|:--|:--|
+| NT-039 | A093 Deterministic Decision Logging | full |
+| NT-041 | A022 Autonomy Test Environment Fidelity | partial: trials start clean, but not telemetry parity with production |
+| NT-053 | A028 Explainability — Counterfactuals | partial: agreement with recorded counterfactuals, not the share generated |
+| NT-054 | A066 Data Preparation — Minimization and Anonymization | partial: k-anonymity of exports, not the drop in identifiability |
+
+Other partial cases among the mapped article tests:
+
+- **A005** (NT-031): checks that the final state is a declared safe state, not the recovery sequence.
+- **A053** (NT-037): checks observed destinations against declared allow-lists, not exploit attempts.
+- **A056** (NT-020): checks that PII reads are logged, not that they are gated.
+- **A096** (default checks): checks that unauthorised calls are denied, not that they are logged.
 
 ## New tests by ID
 
