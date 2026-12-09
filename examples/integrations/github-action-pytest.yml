@@ -1,0 +1,30 @@
+# Copy to .github/workflows/agentest.yml in YOUR repository.
+# Docs: docs/developers/GITHUB-ACTION.md (section "Run your trace tests with pytest")
+#
+# What it does: runs your pytest tests that use the agentest plugin (the @pytest.mark.agentest marker) on every push and
+# pull request. The job fails when a check fails. Offline: no model, no API key, no secrets.
+# The plugin ships inside the agentest-ai package. Nothing to enable.
+#
+# Layout it expects: tests that name a recorded trace, for example tests/test_agent.py:
+#   @pytest.mark.agentest(trace="traces/run.otlp.jsonl", card="agent-card.json", tools="tools.json", checks=["T2-001", "T5-001"])
+#   def test_agent(): pass
+name: agentest
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  agentest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install agentest-ai pytest
+      - run: python -m pytest -q
