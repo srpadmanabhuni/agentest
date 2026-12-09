@@ -33,6 +33,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -q -e .
 | [`langgraph_import/`](langgraph_import/) | Import LangGraph / LangChain message lists | `python examples/langgraph_import/test_langgraph.py` |
 | [`smolagents_import/`](smolagents_import/) | Import smolagents memory steps; same verdicts as the LangGraph example | see its [README](smolagents_import/README.md) |
 | [`strands_import/`](strands_import/) | Import recorded Strands Agents `agent.messages` (Strands Agents 1.68.0) with a local adapter; same verdicts as the LangGraph example | see its [README](strands_import/README.md) |
+| [`claude_agent_sdk_import/`](claude_agent_sdk_import/) | Import recorded Claude Agent SDK message logs (Anthropic Messages content blocks) with a local adapter; one run passes T5-001, one calls an undeclared tool and fails it | see its [README](claude_agent_sdk_import/README.md) |
 | [`semantic_kernel_import/`](semantic_kernel_import/) | Import Semantic Kernel Python chat history | see its [README](semantic_kernel_import/README.md) |
 | [`pydanticai_import/`](pydanticai_import/) | Import a recorded Pydantic AI message history; same verdicts as the LangGraph example | see its [README](pydanticai_import/README.md) |
 | [`agno_import/`](agno_import/) | Import recorded Agno `RunOutput` messages with a local adapter; same verdicts as the LangGraph example | see its [README](agno_import/README.md) |

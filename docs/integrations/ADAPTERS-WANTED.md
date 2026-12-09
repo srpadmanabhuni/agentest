@@ -25,6 +25,7 @@ If you use one of these frameworks, you are the best person to write its page: y
 | Google ADK | guide and example added | [integrations/google-adk.md](google-adk.md), `examples/adk_import/`, [issue #235](https://github.com/srpadmanabhuni/agentest/issues/235) |
 | Strands Agents | guide and example on `main` (thanks [@pypi-ahmad](https://github.com/pypi-ahmad), [#494](https://github.com/srpadmanabhuni/agentest/pull/494); `file:strands_adapter.py` for recorded `agent.messages`, Strands Agents 1.68.0) | [integrations/strands.md](strands.md), `examples/strands_import/`, [issue #435](https://github.com/srpadmanabhuni/agentest/issues/435) |
 | Langflow | guide and example on `main` (`file:langflow_adapter.py` for recorded Langflow 1.14.0 flow-run messages) | [integrations/langflow.md](langflow.md), `examples/langflow_import/`, [issue #711](https://github.com/srpadmanabhuni/agentest/issues/711) |
+| Claude Agent SDK | guide and example on `main` (`file:claude_agent_sdk_adapter.py` for recorded messages in the Anthropic Messages content-block format; the undeclared-tool run fails T5-001) | [integrations/claude-agent-sdk.md](claude-agent-sdk.md), `examples/claude_agent_sdk_import/`, [issue #708](https://github.com/srpadmanabhuni/agentest/issues/708) |
 | Your framework | open an issue | use the "New test idea" form and name the framework |
 
 ## Open units: status and acceptance criteria (30 Nov 2026)
