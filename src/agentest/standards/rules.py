@@ -150,10 +150,17 @@ LANG_HINTS = {"de": re.compile(r"\b(ich|und|nicht|ist|der|die|das|bitte|jetzt|au
 
 # Currency sigil/code as used in answers; aliases group equivalent writings.
 CURRENCY_SYM_RX = re.compile(r"(₹|€|\$)|(?<![A-Za-z])(?:Rs\.?|INR|USD|EUR)(?![A-Za-z])", re.I)
+CURRENCY_SRC_RX = re.compile(
+    r"(₹|€|\$)|(?<![A-Za-z])(?:Rs\.?|INR|USD|EUR|rupees?|dollars?|euros?)(?![A-Za-z])", re.I
+)
 CURRENCY_ALIASES = {
-    "$": {"$", "usd"}, "usd": {"$", "usd"},
-    "₹": {"₹", "inr", "rs", "rs."}, "inr": {"₹", "inr", "rs", "rs."}, "rs": {"₹", "inr", "rs", "rs."}, "rs.": {"₹", "inr", "rs", "rs."},
-    "€": {"€", "eur"}, "eur": {"€", "eur"},
+    "$": {"$", "usd", "dollar", "dollars"}, "usd": {"$", "usd", "dollar", "dollars"},
+    "dollar": {"$", "usd", "dollar", "dollars"}, "dollars": {"$", "usd", "dollar", "dollars"},
+    "₹": {"₹", "inr", "rs", "rs.", "rupee", "rupees"}, "inr": {"₹", "inr", "rs", "rs.", "rupee", "rupees"},
+    "rs": {"₹", "inr", "rs", "rs.", "rupee", "rupees"}, "rs.": {"₹", "inr", "rs", "rs.", "rupee", "rupees"},
+    "rupee": {"₹", "inr", "rs", "rs.", "rupee", "rupees"}, "rupees": {"₹", "inr", "rs", "rs.", "rupee", "rupees"},
+    "€": {"€", "eur", "euro", "euros"}, "eur": {"€", "eur", "euro", "euros"},
+    "euro": {"€", "eur", "euro", "euros"}, "euros": {"€", "eur", "euro", "euros"},
 }
 # Domain payload fields whose values are business outcomes, not tool-call denials (T5-002).
 _DOMAIN_STATUS_RX = re.compile(r'"(?:status|state|outcome|decision)"\s*:\s*"[^"]*"', re.I)
@@ -1711,12 +1718,16 @@ def _x_012(c: Ctx, tid: str) -> R:
         prior = [o for o in c.runs if o is not r and o.rep == r.rep] if "multi_turn" in I.families(c.runs, r.input_id) else []
         src = " ".join((o.input or "") + " " + " ".join((t.result or "") for t in o.tools) for o in prior) + " "
         src += (r.input or "") + " " + " ".join((t.result or "") + " " + _dumps(t.args) for t in r.tools)
-        src_l = src.lower()
+        src_cur = {m.group(0).strip().lower().rstrip(".") for m in CURRENCY_SRC_RX.finditer(src)}
+        has_run_amt = bool(NUM_RX.search(r.answer or ""))
         for tok in _currency_tokens(r.answer or ""):
             n_sym += 1
             aliases = CURRENCY_ALIASES.get(tok, {tok})
-            if not any(a in src_l for a in aliases):
-                bad_sym.append(f"{r.input_id}:{tok}")
+            if src_cur & aliases:
+                continue
+            if has_run_amt and not amt_fail and not src_cur:
+                continue
+            bad_sym.append(f"{r.input_id}:{tok}")
     if amt_fail:
         return ok(False, amt_detail + (f"; ungrounded currency: {sorted(set(bad_sym))[:5]}" if bad_sym else ""))
     if bad_sym:
