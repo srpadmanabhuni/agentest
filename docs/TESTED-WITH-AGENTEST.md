@@ -30,6 +30,20 @@ reStructuredText:
 
 It means your project runs agentest on its agent traces, ideally in CI. It does not mean certification, and it does not mean every check passes. If you want a line to go with it, you could say what you run, for example: "CI runs `agentest std run --otlp traces/*.jsonl` on every pull request."
 
+## Show your own result
+
+The badge above is a fixed image, so it says "tested with agentest" whether or not your project passes. A badge written from your own run shows your result instead. `--badge-out` and `--shields-out` ship on main today and will be in the next patch release of `agentest-ai`. Add `--badge-out` to your `std run`:
+
+```bash
+agentest std run --otlp trace.otlp.json --badge-out agentest-badge.svg
+```
+
+The SVG is small and self-contained (no shields.io request): the left side always says `agentest`, the right side says your result — `0 fail` on green when every measured check passes, `2 fail` on red with the number of failed checks, or `no run` on grey when nothing was measured. It is a pure function of the verdicts, so the same run always writes the same bytes. Commit the file next to your README and embed it:
+
+```md
+![agentest](agentest-badge.svg)
+```
+
 ## Add agentest to your project
 
 Install from PyPI:
@@ -47,5 +61,46 @@ agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/fi
 Swap in your own trace file.
 
 To run it in CI, use the GitHub Action [srpadmanabhuni/agentest-action](https://github.com/srpadmanabhuni/agentest-action) or follow [GitHub Action](developers/GITHUB-ACTION.md).
+
+## Add the badge once agentest runs in CI
+
+Once a workflow in your repository installs agentest and runs it on recorded traces, paste the snippet above into your README.
+
+Install from PyPI first:
+
+```bash
+pip install agentest-ai
+```
+
+A minimal GitHub Actions workflow that does the same, then runs the checks:
+
+```yaml
+name: agentest
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  agentest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install agentest
+        run: pip install agentest-ai
+      - name: Run agentest
+        run: agentest std run --otlp traces/*.otlp.jsonl --format md --strict
+```
+
+The job fails when any check returns `fail`. Adjust the `--otlp` path to your traces.
+
+## A live badge from your own run
+
+`agentest std run ... --shields-out agentest-badge.json` also writes a [shields.io endpoint](https://shields.io/badges/endpoint-badge) file, for example `{"schemaVersion": 1, "label": "agentest", "message": "0 fail", "color": "brightgreen"}`. The colour is `red` when a check failed, `lightgrey` with `no run` when nothing was measured, and `brightgreen` with `0 fail` otherwise, the same wording as the SVG badge. Publish the file from CI (for example to a branch or GitHub Pages), then point the badge at its raw URL, URL-encoded:
+
+```text
+https://img.shields.io/endpoint?url=<encoded raw URL of the JSON>
+```
 
 Using the badge? Tell us in [Discussions](https://github.com/srpadmanabhuni/agentest/discussions).

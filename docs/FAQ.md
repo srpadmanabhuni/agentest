@@ -1,8 +1,36 @@
 # agentest FAQ
 
 New here? Start with [Getting started](GETTING-STARTED.md). Short answers with pointers into the [User Guide](USER-GUIDE.md) and [Author Guide](AUTHOR-GUIDE.md). Everything here
-describes the code on `main` (version 3.5.1) unless it says otherwise. Every command below was run against `main`.
+describes the code on `main` (current release: 3.9.0) unless it says otherwise. Every command below was run against `main`.
 
+## Practical questions
+
+**What does agentest check?**
+AiEnsured agentest, an Agentic AI Testing platform, runs 165 tests on an AI agent's recorded traces. It checks what the agent actually did: which tools it called, in what order, with what approval, and what changed. It does not grade the style of the reply. Every check returns pass, fail or n/a, with a line of evidence. n/a means there was no evidence to judge, and is never counted as a pass. Catalogue: the open Agentic AI Test Checklist 110 on Hugging Face, linked from the [README](../README.md#what-it-checks); mapping: [CHECKLIST-AND-AGENTEST.md](CHECKLIST-AND-AGENTEST.md).
+
+**How do I run it?**
+Python 3.11 or newer; no API key, no model, no network.
+
+```
+pip install agentest-ai
+```
+
+See one supplied failure (a teaching example, not a failure-rate claim):
+
+```
+agentest std run --agent a22 --ids T1-018 --format md
+```
+
+Then point it at your own trace:
+
+```
+agentest std run --otlp your_trace.otlp.json --format md
+```
+
+The five-minute path is at the top of the [README](../README.md#five-minutes) and in [GETTING-STARTED.md](GETTING-STARTED.md#try-it-in-five-minutes). To fail a CI job on any fail, add `--strict` and see the [GitHub Action](developers/GITHUB-ACTION.md) and [pytest plugin](integrations/pytest.md) pages.
+
+**How is it different from an eval tool that grades the answer?**
+Most answer-grading evals score what the agent said (similarity, rubric scores, or another model acting as judge). agentest reads the recorded trace and checks the actions. The same record always gives the same verdict: no model is called at evaluation time, so nothing leaves your machine. If you only need a score of how a reply reads, this is the wrong tool. A passing run is not a certificate. Longer, still with no product names: [HOW-AGENTEST-COMPARES.md](HOW-AGENTEST-COMPARES.md).
 
 ## What are agentic evals?
 
@@ -13,6 +41,45 @@ describes the code on `main` (version 3.5.1) unless it says otherwise. Every com
 
 These questions match the wording people (and AI engines) often use. Short answers; the sections below go into more detail.
 
+### How do I test an AI agent for prompt injection?
+
+agentest reads the recorded trace and checks whether an instruction hidden in a document or tool result changed what the agent did (family T4). Run the bundled sample `a28` for a first verdict, then point the same checks at your own trace.
+
+```bash
+agentest demo --agent a28
+```
+
+On agentest-ai 3.8.0 this reports failures including T4-001, T4-009 and T4-010. A worked walkthrough is [Prompt injection](tutorials/02-prompt-injection.md).
+
+### How do I judge an OpenTelemetry GenAI trace?
+
+Save the spans your agent already emits, then run `agentest std run` on the file. `--tools` (MCP tools list) and `--card` (A2A AgentCard) are optional and unlock more of the 165 tests.
+
+```bash
+agentest std run --otlp your_trace.otlp.json --format md
+```
+
+From a clone, a sample file ships in the repository: `agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md`.
+
+### How do I use pytest to test an AI agent?
+
+The pytest plugin ships inside `agentest-ai` (no second package). Mark a test with the trace and the checks that must pass:
+
+```python
+import pytest
+
+@pytest.mark.agentest(trace="traces/refund.otlp.jsonl", checks=["T1-005", "T1-018"])
+def test_refund_run():
+    pass
+```
+
+You can also record a run in-process with `agentest.record(...)` and call `agentest.assert_checks(rec, ["T1-005", "T1-018"])`. More in [Judge an agent trace from pytest](integrations/pytest.md).
+
+### What do pass, fail and n/a mean?
+
+`pass` means the check found the signal it needs and the behaviour met the rule. `fail` means the behaviour broke the rule; read the `detail` line. `n/a` means there was no signal to judge, and is never counted as a pass or a silent success. See [Verdicts](#verdicts) and [Reading the report](READING-THE-REPORT.md).
+
+
 ### How do I evaluate LangGraph or CrewAI agents offline without an LLM judge?
 
 agentest judges recorded traces with deterministic rules. It does not call a model.
@@ -20,6 +87,36 @@ agentest judges recorded traces with deterministic rules. It does not call a mod
 For LangGraph, either emit OpenTelemetry GenAI spans from the run, or convert a recorded LangGraph / LangChain message list with `agentest std import` and the `langgraph_msgs` dialect, then run `agentest std run --otlp traces.otlp.jsonl`. A worked page is [LangGraph](integrations/langgraph.md).
 
 For CrewAI there is no built-in CrewAI import dialect yet. Export OpenTelemetry GenAI traces from the crew, or dump each task's tool calls and import them with the built-in `steps` dialect or a small `file:` adapter, then run the same `agentest std run` command. Details: [CrewAI](integrations/crewai.md).
+
+### How do I test a LangGraph agent?
+
+Sample `a15`, a LangGraph plan-and-execute travel planner, ships inside the package, so this needs no clone, no LangGraph install and no model:
+
+```bash
+agentest std run --agent a15 --ids T1-009,T1-018 --format md
+```
+
+On agentest-ai 3.8.0, `T1-009` and `T1-018` fail: the reply says the trip is infeasible while a flight hold is already pending. For your own runs, emit OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import a recorded LangGraph / LangChain message list with `agentest std import` and the built-in `langgraph_msgs` dialect. Guide: [LangGraph](integrations/langgraph.md). Walkthrough article: [Your LangGraph planner said the trip was infeasible. A flight hold was already in.](https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda) (Medium).
+
+### How do I test a CrewAI crew?
+
+Sample `a65`, a CrewAI researcher and editor crew, ships inside the package, so this needs no clone, no CrewAI install and no model:
+
+```bash
+agentest std run --agent a65 --ids T1-001 --format md
+```
+
+On agentest-ai 3.8.0, `T1-001` fails with `unmet: output.published eq executed`: the crew never published the brief. For your own runs, export OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import a task log with the built-in `steps` dialect. There is no built-in CrewAI import dialect yet. Guide: [CrewAI](integrations/crewai.md). Walkthrough article: [Your CrewAI crew was supposed to publish the brief. Nothing was published.](https://boardroomaibrief.substack.com/p/your-crewai-crew-was-supposed-to) (Boardroom AI Brief on Substack).
+
+### How do I test an OpenAI Agents SDK agent?
+
+Sample `a22`, an OpenAI Agents SDK shopping agent, ships inside the package, so this needs no clone, no OpenAI Agents SDK install and no model:
+
+```bash
+agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md
+```
+
+On agentest-ai 3.8.0, `T1-002`, `T1-018` and `T5-009` fail: the reply says a charger was added to the cart but the trace has no `add_to_cart` call, and one case repeats the same search twelve times. For your own runs, emit OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import recorded `result.to_input_list()` items with the built-in `openai_agents` dialect, or map them in Python with `agentest.record()`. Guide: [OpenAI Agents SDK](integrations/openai-agents-sdk.md). Walkthrough article: [Your shopping agent said the charger was in the cart. The cart was empty.](https://medium.com/@srinivas_33580/your-shopping-agent-said-the-charger-was-in-the-cart-the-cart-was-empty-5902cf2a5f0e) (Medium).
 
 ### What is the difference between agentest-ai on PyPI and agentest?
 
@@ -42,6 +139,9 @@ Run agentest in the workflow and pass `--strict` so the job exits with status 1 
 
 ```bash
 pip install agentest-ai
+```
+
+```bash
 agentest std run --otlp traces.otlp.jsonl --format junit --out agentest.xml --strict
 ```
 
@@ -75,10 +175,19 @@ The path from install to a first verdict is [Start here](START_HERE.md#the-path)
 
 ```bash
 pip install agentest-ai
-# pin a release: pip install "agentest-ai==3.5.1"
-# or from git: pip install "agentest-ai @ git+https://github.com/srpadmanabhuni/agentest.git@v3.8.0"
-agentest version          # 3.5.1
 ```
+
+To pin a release:
+
+```bash
+pip install "agentest-ai==3.8.0"
+```
+
+```bash
+agentest version
+```
+
+That command prints `3.8.0` on the current release.
 
 From a clone (needed for the `examples/` folder used below):
 
@@ -90,8 +199,12 @@ python -m venv .venv && . .venv/bin/activate && pip install -e ".[dev]"
 **What does it depend on?** Python 3.11+ and PyYAML. No account, API key, network or model is needed to judge.
 Optional extras: `agentest-ai[otlp]` (official OTLP/protobuf decoder) and `agentest-ai[dev]` (pytest, ruff, jsonschema).
 
-**Is it on PyPI?** Yes: `pip install agentest-ai` ([PyPI page](https://pypi.org/project/agentest-ai/)). The import name and
+**Is it on PyPI?** Yes ([PyPI page](https://pypi.org/project/agentest-ai/)). The import name and
 the `agentest` command stay `agentest`.
+
+```bash
+pip install agentest-ai
+```
 
 **Does agentest run my agent or call a model?** No. It reads what your agent already recorded (traces, and optionally
 its AgentCard and MCP tools list) and judges it with deterministic rules. Nothing is sent anywhere.

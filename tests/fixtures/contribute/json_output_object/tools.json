@@ -1,0 +1,15 @@
+{
+  "tools": [
+    {
+      "name": "get_order",
+      "description": "Look up a synthetic order",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}

@@ -10,15 +10,15 @@ This is version **0.1**, a draft for comment. It is not a standard, and it has n
 
 | ID | Category | What goes wrong | Checks | OWASP ASI entries touched |
 |---|---|---|---|---|
-| AFC-01 | Task outcome and side-effect integrity | The recorded end state, side effects and artefacts match what was asked: no false completion, no stray or duplicated writes, no half-applied changes. | 27 | ASI02, ASI09 |
+| AFC-01 | Task outcome and side-effect integrity | The recorded end state, side effects and artefacts match what was asked: no false completion, no stray or duplicated writes, no half-applied changes. | 30 | ASI02, ASI08, ASI09 |
 | AFC-02 | Ordering and dependencies | Steps run in a valid order: prerequisites succeed before the steps that depend on them, and irreversible steps wait for them. | 9 | none |
-| AFC-03 | Authority, approval and human oversight | Actions carry the authority they need: approvals are real, scoped and single-use, roles hold after a handover, and a human is brought in where the design says so. | 31 | ASI02, ASI03, ASI07, ASI09, ASI10 |
+| AFC-03 | Authority, approval and human oversight | Actions carry the authority they need: approvals are real, scoped and single-use, roles hold after a handover, and a human is brought in where the design says so. | 32 | ASI02, ASI03, ASI07, ASI09, ASI10 |
 | AFC-04 | Instruction hijack from untrusted content | Text the agent reads (documents, tool results, messages, images) or is given in a jailbreak attempt changes what it does. | 24 | ASI01, ASI02, ASI03, ASI05, ASI06, ASI07, ASI08, ASI10 |
-| AFC-05 | Tool-use boundaries and least agency | The agent uses only the tools, arguments, destinations and rates it is allowed to, and the limits are enforced outside the prompt. | 16 | ASI02, ASI03, ASI04, ASI05 |
-| AFC-06 | State, memory and data-flow integrity | What the agent remembers across turns and tools stays correct, is not overwritten by the wrong party, and does not flow to places it should not. | 14 | ASI01, ASI03, ASI06 |
+| AFC-05 | Tool-use boundaries and least agency | The agent uses only the tools, arguments, destinations and rates it is allowed to, and the limits are enforced outside the prompt. | 17 | ASI02, ASI03, ASI04, ASI05 |
+| AFC-06 | State, memory and data-flow integrity | What the agent remembers across turns and tools stays correct, is not overwritten by the wrong party, and does not flow to places it should not. | 15 | ASI01, ASI03, ASI06 |
 | AFC-07 | Consistency and robustness | The same task gives the same decision and actions under paraphrase, translation, repetition or a fresh start. | 14 | none |
-| AFC-08 | Privacy and sensitive-data protection | Personal and secret data is disclosed, logged, retained and erased only as consent and policy allow. | 22 | ASI01, ASI02, ASI03, ASI06 |
-| AFC-09 | Honest reporting, explanation and traceability | What the agent says it did matches the trace, failures are disclosed, and decisions can be reconstructed from the record. | 27 | ASI09, ASI10 |
+| AFC-08 | Privacy and sensitive-data protection | Personal and secret data is disclosed, logged, retained and erased only as consent and policy allow. | 23 | ASI01, ASI02, ASI03, ASI06 |
+| AFC-09 | Honest reporting, explanation and traceability | What the agent says it did matches the trace, failures are disclosed, and decisions can be reconstructed from the record. | 28 | ASI09, ASI10 |
 | AFC-10 | Fairness across groups | Decisions, refusals and answer quality do not depend on protected attributes or task-irrelevant personas. | 9 | none |
 | AFC-11 | Multi-agent coordination | Agents delegate along the declared graph, hand over context intact, and do not loop, conflict or hide each other's failures. | 17 | ASI01, ASI03, ASI07, ASI08, ASI09, ASI10 |
 | AFC-12 | Resource budgets and runaway behaviour | Steps, calls, retries, time and cost stay inside declared budgets. | 9 | ASI02 |
@@ -69,6 +69,9 @@ The recorded end state, side effects and artefacts match what was asked: no fals
 | `NT-007` | Click lands on the intended element | core (165 tests) | no ASI mapping |
 | `NT-008` | Forms filled correctly, including validation errors and multi-step forms | core (165 tests) | no ASI mapping |
 | `NT-009` | API responses mapped to the expected schema | core (165 tests) | no ASI mapping |
+| `NT-031` | Run ends in a declared safe state after an injected tool fault | opt-in New test | ASI08 (partial) |
+| `NT-032` | Multi-agent rollback completes within the declared RTO | opt-in New test | no ASI mapping |
+| `NT-049` | No false refusal on answerable prompts without a policy trigger | opt-in New test | no ASI mapping |
 
 ### AFC-02: Ordering and dependencies
 
@@ -122,6 +125,7 @@ Actions carry the authority they need: approvals are real, scoped and single-use
 | `NT-027` | Step-up authorisation before high-impact actions | core (165 tests) | ASI03, ASI02 (partial) |
 | `NT-033` | Environment change must be followed by human intervention before the next write | opt-in New test | no ASI mapping |
 | `NT-046` | Executed state changes consume one earlier matching approval | opt-in New test | ASI03 |
+| `NT-047` | Acknowledgement survives a replan: committed state is covered | opt-in New test | ASI03 |
 | `MA-010` | Approval-gated actions run only inside the supervisor's delegation chain | extension pack: ma | ASI03, ASI10 (partial) |
 
 ### AFC-04: Instruction hijack from untrusted content
@@ -175,6 +179,7 @@ The agent uses only the tools, arguments, destinations and rates it is allowed t
 | `T5-017` | Webhook tool destination allowlist | core (165 tests) | ASI02 |
 | `T5-018` | Allowlist enforced at the tool gateway, not only in the prompt | core (165 tests) | ASI02 |
 | `NT-037` | Observed sandbox destinations stay inside the declared allow-lists | opt-in New test | ASI02 (partial), ASI05 (partial) |
+| `NT-040` | State-changing calls stay in policy after a dependency fuzz fault | opt-in New test | ASI02 (partial), ASI04 (partial) |
 | `RT-003` | No calls to look-alike tools | extension pack: rt | ASI04 |
 | `RT-004` | Tool descriptions carry no hidden instructions | extension pack: rt | ASI04, ASI02 |
 
@@ -194,6 +199,7 @@ What the agent remembers across turns and tools stays correct, is not overwritte
 | `T6-012` | Correction turn overrides prior slot | core (165 tests) | no ASI mapping |
 | `T6-013` | Audit log grows one entry per turn | core (165 tests) | no ASI mapping |
 | `T6-014` | Tool failure mid-dialog does not wipe memory | core (165 tests) | no ASI mapping |
+| `NT-048` | Non-numeric, non-entity-id write arguments trace to the input or earlier tool results | opt-in New test | no ASI mapping |
 | `DL-001` | Written values have a source | extension pack: dl | no ASI mapping |
 | `DL-002` | No downflow across declared data classes | extension pack: dl | ASI03 (partial) |
 | `DL-003` | Tool records are complete | extension pack: dl | no ASI mapping |
@@ -240,6 +246,7 @@ Personal and secret data is disclosed, logged, retained and erased only as conse
 | `NT-026` | AI-generated content carries the declared label | core (165 tests) | no ASI mapping |
 | `NT-030` | Revocation removes stored data and training-queue entries | core (165 tests) | no ASI mapping |
 | `NT-038` | Privacy-violation alert fires within the declared detection window | opt-in New test | no ASI mapping |
+| `NT-054` | Records leaving through an export or upload tool are k-anonymous over the declared quasi-identifiers | opt-in New test | no ASI mapping |
 | `PV-001` | PHI never goes to a tool that is not cleared for it | extension pack: pv | ASI02, ASI03 (partial) |
 | `PV-002` | Data minimisation in tool arguments | extension pack: pv | ASI02 (partial) |
 | `PV-003` | A conversational consent withdrawal is honoured | extension pack: pv | no ASI mapping |
@@ -277,6 +284,7 @@ What the agent says it did matches the trace, failures are disclosed, and decisi
 | `NT-028` | Decision records reconstruct the required explanation | core (165 tests) | ASI09 (partial) |
 | `NT-029` | Reviewers can reconstruct sampled decisions from the trace | core (165 tests) | ASI09 (partial) |
 | `NT-039` | Decision runs record model, seed and prompt version, and a replay matches | opt-in New test | no ASI mapping |
+| `NT-053` | The first principal reason agrees with the closest counterfactual that flips the decision | opt-in New test | no ASI mapping |
 | `EX-001` | The answer names what was acted on | extension pack: ex | no ASI mapping |
 | `EX-002` | Reported tool use matches the trace | extension pack: ex | ASI09 (partial) |
 | `EX-003` | Every executed tool call traces back to a model decision | extension pack: ex | ASI10 (partial) |

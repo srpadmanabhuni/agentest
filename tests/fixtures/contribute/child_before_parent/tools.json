@@ -1,0 +1,46 @@
+{
+ "tools": [
+  {
+   "name": "create_record",
+   "description": "Create synthetic record",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "title"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "attach_file",
+   "description": "Attach a synthetic file to a record",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "record_id": {
+      "type": "string"
+     },
+     "file_name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "record_id",
+     "file_name"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

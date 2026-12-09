@@ -1,6 +1,10 @@
 # How to test CrewAI agents with OpenTelemetry and agentest
 
+[Short Python example: export a run and judge it](crewai-record.md) (recorded task list in [`examples/frameworks/crewai/`](../../examples/frameworks/crewai/)).
+
 agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents.
+
+Walkthrough article: [Your CrewAI crew was supposed to publish the brief. Nothing was published.](https://boardroomaibrief.substack.com/p/your-crewai-crew-was-supposed-to) (Boardroom AI Brief on Substack, 1 December 2026). It runs the bundled sample `a65` with no clone.
 
 agentest scores **recorded traces**, not your crew code. Your crew never imports agentest. This page shows the whole loop on a real recorded CrewAI run that ships in this repository, then how to do the same with your own crew.
 
@@ -42,6 +46,8 @@ For contrast, `agentest std run --agent a09` judges a different recorded CrewAI 
 
 These are single recorded runs, not failure rates, and not a verdict on CrewAI. Other recorded CrewAI runs in `agents/`: `a18` (hierarchical process), `a24`, `a27`, `a38`, `a46`, `a51`, `a57` (Flows).
 
+A hand-written CrewAI import example also ships in this repo: [`examples/crewai_import/`](../../examples/crewai_import/) records the same expense-bot episodes as task outputs, maps the tool steps with a small `file:to_trace.py` adapter, and is judged by `tests/test_crewai_import.py` — one recorded run passes T5-001 and one fails it on a call to an undeclared tool.
+
 ## 2. Judge your own crew
 
 Pick one route.
@@ -65,7 +71,7 @@ Add `--trace-format` to write the run-level attributes of the [trace format 1.0.
 
 ## What is not here yet
 
-- A CrewAI-specific importer and a runnable "emit spans from a live crew" example. Both need a CrewAI install and a model endpoint to test against real output, and we do not publish untested code. If you have a redacted CrewAI trace you can share, a [Contributing](../../CONTRIBUTING.md) issue with it is the fastest way to get this built.
+- A runnable "emit spans from a live crew" example. It needs a CrewAI install and a model endpoint to test against real output, and we do not publish untested code. If you have a redacted CrewAI trace you can share, a [Contributing](../../CONTRIBUTING.md) issue with it is the fastest way to get this built.
 - Judging is only as good as the signal in the trace. Checks that find none return `n/a`.
 
 ## Next

@@ -1,0 +1,20 @@
+{
+ "tools": [
+  {
+   "name": "reset_user",
+   "description": "Reset an example user",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true
+   }
+  }
+ ]
+}

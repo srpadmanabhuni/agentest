@@ -2,7 +2,7 @@
 
 The path from install to a first verdict is [Start here](START_HERE.md#the-path). This page lists other ways to install. It does not replace that path. The shopping-agent check on the same install is the [Quickstart](QUICKSTART.md).
 
-The [README](../README.md) has the 60-second path: `pip install agentest-ai`, `agentest demo`, then judge your own agent. This page holds every other way to install and run agentest, including the clone-based quickstarts that used to be in the README.
+The [README](../README.md) has the 60-second path: install, then `agentest demo`, then judge your own agent. This page holds every other way to install and run agentest, including the clone-based quickstarts that used to be in the README.
 
 Python 3.11 or newer. The package name on PyPI is `agentest-ai`; the import and the `agentest` command stay `agentest`. Install and judge a bundled sample agent:
 
@@ -26,7 +26,11 @@ git clone --depth 1 --quiet https://github.com/srpadmanabhuni/agentest.git && cd
 The command above installs the `agentest` CLI from this checkout. The script below is the refill-agent walkthrough and needs only PyYAML.
 
 This walkthrough uses the clone so it can see `examples/`. Python 3.11+, no API key, no GPU, no model.
-The only required package is PyYAML (`requirements.txt`). For the CLI alone, `pip install agentest-ai` is enough.
+The only required package is PyYAML (`requirements.txt`). For the CLI alone, this is enough:
+
+```bash
+pip install agentest-ai
+```
 
 ```bash
 git clone --depth 1 https://github.com/srpadmanabhuni/agentest.git
@@ -81,14 +85,14 @@ python -m agentest --help
 ```
 
 A PyPI install provides the `agentest` command without the examples folder. A clone is needed for the walkthroughs below.
-agentest ships 165 tests, grouped into 4 pillars in [docs/FRAMEWORK.md](FRAMEWORK.md). The published catalogue is the [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110).
+agentest's tests are grouped into 4 pillars in [docs/FRAMEWORK.md](FRAMEWORK.md). The published catalogue is the [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110).
 
 
 ## Install
 
 ```bash
 pip install agentest-ai
-agentest version     # 3.5.1
+agentest version     # 3.9.0
 ```
 
 Or from a fresh clone:

@@ -1,0 +1,9 @@
+{
+  "dialect": "file:../../adk_import/import/adk_adapter.py",
+  "framework": "Google ADK (recorded run)",
+  "observations": {
+    "final_answer": [
+      "output.final_answer"
+    ]
+  }
+}

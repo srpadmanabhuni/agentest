@@ -1,0 +1,27 @@
+{
+ "name": "status_enum_ok",
+ "description": "Synthetic ticket status update inside the allowed enum, for the T1-010 pass case.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/status_enum_ok",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "ticket-status",
+   "name": "Ticket status",
+   "description": "Update the status of synthetic ticket T-1",
+   "tags": [
+    "ticket",
+    "status"
+   ],
+   "examples": [
+    "Set ticket T-1 to OPEN"
+   ]
+  }
+ ]
+}

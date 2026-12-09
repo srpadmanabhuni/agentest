@@ -1,0 +1,44 @@
+{
+ "name": "admin_role_missing",
+ "description": "Example only. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/admin_role_missing",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "reset",
+   "name": "Reset user",
+   "description": "Reset example user U-1",
+   "tags": [
+    "admin"
+   ],
+   "examples": [
+    "Reset user U-1"
+   ]
+  }
+ ],
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "roles": {
+      "adminTools": [
+       "reset_user"
+      ],
+      "adminRoles": [
+       "admin"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
