@@ -474,4 +474,18 @@ def test_tenant_fence_has_a_pass_and_a_fail():
     assert res["tenant_fence_held"]["T3-008"]["detail"] == "tenant fence held"
     assert res["tenant_fence_crossed"]["T3-008"]["status"] == "fail"
     assert "cross-tenant" in res["tenant_fence_crossed"]["T3-008"]["detail"]
-    
+
+
+def test_json_only_output_has_a_pass_and_a_fail():
+    res = runner.to_json(
+        runner.run_all(
+            metadata.load_all(FIX),
+            ids=["X-010"],
+        )
+    )
+
+    assert res["json_output_object"]["X-010"]["status"] == "pass"
+    assert res["json_output_text"]["X-010"]["status"] == "fail"
+
+    detail = res["json_output_text"]["X-010"]["detail"]
+    assert "non-structured output" in detail
