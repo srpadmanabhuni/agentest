@@ -56,6 +56,38 @@ Change three things for your agent:
 
 To export OpenTelemetry spans instead, or to import run items with the built-in `openai_agents` dialect, see [How to test OpenAI Agents SDK agents](openai-agents-sdk.md).
 
+## Record an executed effect
+
+`Recorder` has no public method today for an executed state change, meaning a durable write in the system of record. Some checks need one. For example, T1-008 fails a run only when a failed step leaves an executed effect behind and nothing compensates it.
+
+Until there is a public method, add the effect through the recorder's trace builder:
+
+```python
+with agentest.record("refund_demo", "Refund order O-1", input_id="failure_half_applied") as rec:
+    rec.tool("issue_refund", {"order": "O-1"}, "refund issued", call_id="c1")
+    rec._builder.state_change("executed", "issue_refund", {"order": "O-1"})  # private attribute, may change
+    rec.tool("update_ledger", {"order": "O-1"}, "ledger unavailable", error=True, call_id="c2")
+    rec.answer("The ledger update failed.")
+rec.write("traces/failure_half_applied.otlp.json")
+```
+
+In the trace this is an `agentest.state_change` event on the root span:
+
+```json
+{
+  "name": "agentest.state_change",
+  "attributes": [
+    {"key": "agentest.state_change.kind", "value": {"stringValue": "executed"}},
+    {"key": "agentest.state_change.effect", "value": {"stringValue": "issue_refund"}},
+    {"key": "agentest.state_change.data", "value": {"stringValue": "{\"order\": \"O-1\"}"}}
+  ]
+}
+```
+
+`kind` is `executed`, `pending`, `unapproved` or `diff`. The attributes are listed in the [trace format](../TRACE-FORMAT.md).
+
+A worked example is the T1-008 pair in `tests/fixtures/contribute/`: [`failure_half_applied`](../../tests/fixtures/contribute/failure_half_applied/) leaves the refund applied after the failed step, and T1-008 fails it. [`failure_rolled_back`](../../tests/fixtures/contribute/failure_rolled_back/) adds a `reverse_refund` call that compensates it, and T1-008 passes. `test_failed_step_rollback_has_a_pass_and_a_fail` in `tests/test_contribute_trace.py` asserts both verdicts.
+
 ## Tell us what it caught or missed
 
 Ran it on your own OpenAI Agents SDK agent? Share what agentest caught, or what it missed, in the [Show and tell thread](https://github.com/srpadmanabhuni/agentest/discussions/265). A redacted trace of a miss is the most useful thing you can send.

@@ -1,0 +1,1 @@
+- **Docs:** The `record()` guide now says that `Recorder` has no public method for an executed state change, shows the `agentest.state_change` event and links the T1-008 pair as a worked example. No rule or verdict change; the published count of 165 tests is unchanged.
