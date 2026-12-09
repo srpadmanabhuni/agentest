@@ -25,7 +25,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     parser = argparse.ArgumentParser(
         prog="agentest", formatter_class=argparse.RawDescriptionHelpFormatter,
-        description="pytest for AI Agents: 165 deterministic tests over OpenTelemetry GenAI traces",
+        description="pytest for AI Agents: deterministic tests over OpenTelemetry GenAI traces",
         epilog="quickstart:\n  pip install agentest-ai\n  agentest demo\n"
                "  # offline, no trace file of your own; prints pass/fail/n/a counts and a few findings\n"
                "  # write an HTML report with: agentest demo --html\n"
