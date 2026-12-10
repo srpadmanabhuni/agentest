@@ -132,7 +132,7 @@ The action already writes a job summary when `job-summary` is `true` (the defaul
 {
   echo "## agentest caught this"
   echo
-  echo "AiEnsured agentest, an Agentic AI Testing platform, checked a recorded run against 165 tests (offline, no LLM judge)."
+  echo "AiEnsured agentest, an Agentic AI Testing platform, checked a recorded run against the core tests (offline, no LLM judge)."
   echo
   echo "- Agent or trace: \`$AGENT_OR_TRACE\`"
   echo "- Failed checks: \`$FAILED_IDS\`"

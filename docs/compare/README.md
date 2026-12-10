@@ -1,6 +1,6 @@
 # agentest compared with other tools
 
-agentest (agentest-ai on PyPI) is **pytest for AI Agents**: it runs 165 deterministic, offline, rule-based tests against recorded AI agent traces. No LLM judge, no API costs, CI/CD ready.
+agentest (agentest-ai on PyPI) is **pytest for AI Agents**: it runs a default set of deterministic, offline, rule-based tests against recorded AI agent traces. No LLM judge, no API costs, CI/CD ready.
 
 These pages put agentest next to five tools people often ask about. They are written to help you choose, not to rank anything. Each page links the other tool's own documentation, so you can check every row yourself, and each page says where the other tool is the better fit.
 

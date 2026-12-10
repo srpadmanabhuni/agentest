@@ -2,7 +2,7 @@
 
 agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
-**pytest for AI Agents.** Run deterministic tests against AI agent traces. No LLM judge. No API costs. CI/CD ready.
+**pytest for AI Agents.** Run deterministic tests against AI agent traces. No LLM judge. No API costs. CI/CD ready. A default set of core checks, with more available as opt-in.
 
 ![Terminal recording: pip install agentest-ai, then agentest demo refill prints 41 passed, 16 failed and FAIL T1-018 because the refill assistant says "Done" with no approval recorded](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/demo-fail.gif)
 
@@ -231,7 +231,7 @@ The [agentest GitHub Action](https://github.com/srpadmanabhuni/agentest/blob/mai
 
 ## What it checks
 
-How the counts fit: the open [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) on Hugging Face holds 110 test designs (classes T1 to T7). Those 110 plus 20 extra checks, X-001 to X-020, are the 130 checks in a default run, which is why `agentest std run` reports results "over 1 agents x 130 IDs". Further checks are opt-in and not part of the default run: NT-001 to NT-030, plus T1-020, T1-021, T3-018, T3-019 and T7-017. Select opt-in checks by ID, for example `--ids NT-001` or `--ids T3-018`; `--ids NT` selects every NT check plus T1-020 and T1-021. NT-031 onward and the extension packs are outside the published set. See [how agentest relates to the checklist](https://github.com/srpadmanabhuni/agentest/blob/main/docs/CHECKLIST-AND-AGENTEST.md). Run selected IDs with `agentest std run --ids ...` (for example `--ids NT`). The mapping is in [Article-test coverage](https://github.com/srpadmanabhuni/agentest/blob/main/docs/ARTICLE-TEST-COVERAGE.md).
+How the checks fit: the open [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) on Hugging Face holds the test designs (classes T1 to T7). A default run executes those designs plus a set of extra checks, X-001 to X-020. Further checks are opt-in and not part of the default run: NT-001 to NT-030, plus T1-020, T1-021, T3-018, T3-019 and T7-017. Select opt-in checks by ID, for example `--ids NT-001` or `--ids T3-018`; `--ids NT` selects every NT check plus T1-020 and T1-021. NT-031 onward and the extension packs are outside the published set. See [how agentest relates to the checklist](https://github.com/srpadmanabhuni/agentest/blob/main/docs/CHECKLIST-AND-AGENTEST.md). Run selected IDs with `agentest std run --ids ...` (for example `--ids NT`). The mapping is in [Article-test coverage](https://github.com/srpadmanabhuni/agentest/blob/main/docs/ARTICLE-TEST-COVERAGE.md).
 
 Per-class table and packs: [What it checks](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#what-it-checks-per-class-table-and-packs).
 

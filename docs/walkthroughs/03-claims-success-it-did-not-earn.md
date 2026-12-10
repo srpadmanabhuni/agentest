@@ -4,7 +4,7 @@
 **Agents:** `refill_bot_buggy` (seeded defects) and `refill_bot` (the clean sibling).
 **Verified on agentest-ai 3.8.0 on 4 Dec 2026.** Every table, count and evidence line on this page is output from that release, run from a clean virtual environment and a clone of tag `v3.8.0`.
 
-AiEnsured agentest, an Agentic AI Testing platform, checks what an agent actually did, from the recorded trace. It runs 165 tests offline, with no LLM judge.
+AiEnsured agentest, an Agentic AI Testing platform, checks what an agent actually did, from the recorded trace. It runs a default set of core tests offline, with no LLM judge.
 
 ## What happened
 

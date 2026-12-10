@@ -1,6 +1,6 @@
 # Can your AI agent pass these tests?
 
-A short, friendly challenge for anyone who builds or tests AI agents. There is no prize, no ranking and no sign-up. You run 165 tests on your own agent's recorded traces and see what they say.
+A short, friendly challenge for anyone who builds or tests AI agents. There is no prize, no ranking and no sign-up. You run a default set of core tests on your own agent's recorded traces and see what they say.
 
 On 9 December 2026 there is a separate 24-hour challenge, [Break agentest](BREAK-AGENTEST.md): submit a trace that should fail but passes.
 
@@ -54,4 +54,4 @@ Add `--strict` and the build goes red when a recorded trace fails a check: [tuto
 
 ## Where the tests come from
 
-agentest ships 165 tests. See the open [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) (CC BY 4.0) on Hugging Face; the dataset is where you pick a test, and agentest is how you run it.
+agentest ships a default set of core tests. See the open [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) (CC BY 4.0) on Hugging Face; the dataset is where you pick a test, and agentest is how you run it.
