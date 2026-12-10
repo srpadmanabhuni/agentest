@@ -145,7 +145,7 @@ Copy the layout of [b5.py](src/agentest/standards/new_tests/b5.py). That batch a
 
 5. **Taxonomy row.** Add the check to [`taxonomy/asi-mapping.yaml`](taxonomy/asi-mapping.yaml): `python scripts/gen_taxonomy_docs.py --missing` prints a stub. Pick a failure category, map it to an [OWASP Agentic Top 10](docs/taxonomy/ASI-MAPPING.md) entry only where it fits (`direct` or `partial`), otherwise leave `no ASI mapping` with a reason. Then run `python scripts/gen_taxonomy_docs.py`. A test fails if a registered check has no row.
 
-6. **Changelog.** Add a short file under [`changelog.d/`](changelog.d/README.md) (one file per pull request). Say the check is opt-in and that the published count stays 165. Do not write a new total, and do not edit released sections of `CHANGELOG.md`.
+6. **Changelog.** Add a short file under [`changelog.d/`](changelog.d/README.md) (one file per pull request). Say the check is opt-in. Do not write a new total, and do not edit released sections of `CHANGELOG.md`.
 
 Run `python -m pytest -q tests/test_new_tests_b6.py`, then `python -m pytest -q`. Sign the commit (`git commit -s`) and open the pull request against `main`.
 

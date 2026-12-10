@@ -1,0 +1,1 @@
+- **Docs:** the changelog fragment guide (`changelog.d/README.md`) and the New test changelog step in `CONTRIBUTING.md` no longer ask contributors to mention the published test count.
