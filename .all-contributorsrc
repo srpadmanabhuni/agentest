@@ -551,6 +551,16 @@
       "contributions": [
         "test"
       ]
+    },
+    {
+      "login": "mrigankad",
+      "name": "mrigankad",
+      "avatar_url": "https://github.com/mrigankad.png",
+      "profile": "https://github.com/mrigankad",
+      "contributions": [
+        "code",
+        "doc"
+      ]
     }
   ]
 }

@@ -176,5 +176,6 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [AryaLolusare2712](https://github.com/AryaLolusare2712), [pull request #655](https://github.com/srpadmanabhuni/agentest/pull/655), artifact digest grounding traces
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #721](https://github.com/srpadmanabhuni/agentest/pull/721), pass/fail trace pair for T5-011
 - [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #686](https://github.com/srpadmanabhuni/agentest/pull/686), T1-008 pass/fail contribute trace pair
+- [mrigankad](https://github.com/mrigankad), [pull request #719](https://github.com/srpadmanabhuni/agentest/pull/719), Claude Agent SDK recorded-run import example
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

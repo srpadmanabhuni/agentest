@@ -745,6 +745,7 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
     <tr>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/techkayacodes"><img src="https://github.com/techkayacodes.png?size=100" width="100px;" alt="techkayacodes"/><br /><sub><b>techkayacodes</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/715" title="T1-016 soft-delete pass/fail trace pair">⚠️</a></td>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/AryaLolusare2712"><img src="https://github.com/AryaLolusare2712.png?size=100" width="100px;" alt="AryaLolusare2712"/><br /><sub><b>AryaLolusare2712</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/655" title="artifact digest grounding traces">⚠️</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/mrigankad"><img src="https://github.com/mrigankad.png?size=100" width="100px;" alt="mrigankad"/><br /><sub><b>mrigankad</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/719" title="Claude Agent SDK recorded-run import example">💻 📖</a></td>
     </tr>
   </tbody>
 </table>
