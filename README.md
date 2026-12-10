@@ -8,7 +8,7 @@ agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluat
 
 *Terminal recording: `pip install agentest-ai`, then `agentest demo refill`. The bundled refill assistant replies "Done" with no approval recorded, and agentest reports FAIL T1-018 (exit code 1).*
 
-[![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg?label=PyPI%20agentest-ai)](https://pypi.org/project/agentest-ai/) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg?label=PyPI%20agentest-ai)](https://pypi.org/project/agentest-ai/) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767)
 
 > **Live on Product Hunt today, 9 December 2026.** Try it in your browser or with `pip install agentest-ai` and `agentest demo refill`, then tell us what it caught or missed: [agentest on Product Hunt](https://www.producthunt.com/products/aiensured-agentest?launch=aiensured-agentest).
 
@@ -266,6 +266,21 @@ Contributors with merged pull requests: [contributor grid](https://github.com/sr
 - [Learn more: install options, tutorials, roadmap, comparisons](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#learn-more)
 - [Scan your agent in 2 minutes](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md), [Documentation index](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md)
 - [No lock-in](https://github.com/srpadmanabhuni/agentest/blob/main/docs/NO-LOCK-IN.md), [agent-independence audit](https://github.com/srpadmanabhuni/agentest/blob/main/docs/standards/AGENT-INDEPENDENCE-AUDIT.md)
+
+## Paper
+
+Paper: [Testing What Agents Do](https://arxiv.org/abs/2612.11767) (arXiv:2612.11767). Please cite:
+
+```bibtex
+@misc{padmanabhuni2026testing,
+  title={Testing What Agents Do: An Open Checklist of 110 Test Designs and an Offline, Deterministic Runner for Tool-Using LLM Agents},
+  author={Padmanabhuni, Srinivas},
+  year={2026},
+  eprint={2612.11767},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2612.11767}
+}
+```
 
 ## Author, citation, licence
 
