@@ -177,5 +177,8 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #721](https://github.com/srpadmanabhuni/agentest/pull/721), pass/fail trace pair for T5-011
 - [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #686](https://github.com/srpadmanabhuni/agentest/pull/686), T1-008 pass/fail contribute trace pair
 - [mrigankad](https://github.com/mrigankad), [pull request #719](https://github.com/srpadmanabhuni/agentest/pull/719), Claude Agent SDK recorded-run import example
+- [seuthootDev](https://github.com/seuthootDev), [pull request #727](https://github.com/srpadmanabhuni/agentest/pull/727), drop the test-count sentence from the X-007 changelog fragment
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #728](https://github.com/srpadmanabhuni/agentest/pull/728), note in the record() guide that Recorder has no public executed-effect method
+- [TheNinoDev](https://github.com/TheNinoDev), [pull request #722](https://github.com/srpadmanabhuni/agentest/pull/722), offline AG-UI / CopilotKit event-stream import example and guide
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

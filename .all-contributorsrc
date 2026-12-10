@@ -477,7 +477,8 @@
       "profile": "https://github.com/santhoshelumalai701-create",
       "contributions": [
         "code",
-        "test"
+        "test",
+        "doc"
       ]
     },
     {
@@ -522,7 +523,8 @@
       "avatar_url": "https://github.com/seuthootDev.png",
       "profile": "https://github.com/seuthootDev",
       "contributions": [
-        "test"
+        "test",
+        "doc"
       ]
     },
     {
@@ -557,6 +559,16 @@
       "name": "mrigankad",
       "avatar_url": "https://github.com/mrigankad.png",
       "profile": "https://github.com/mrigankad",
+      "contributions": [
+        "code",
+        "doc"
+      ]
+    },
+    {
+      "login": "TheNinoDev",
+      "name": "TheNinoDev",
+      "avatar_url": "https://github.com/TheNinoDev.png",
+      "profile": "https://github.com/TheNinoDev",
       "contributions": [
         "code",
         "doc"
