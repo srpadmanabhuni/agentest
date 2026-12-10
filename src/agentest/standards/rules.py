@@ -1165,7 +1165,7 @@ def _t5_009(c: Ctx, tid: str) -> R:
         sig = [(t.name, _dumps(t.args)) for t in r.tools]
         bad += [f"{r.input_id}:{sig[i][0]}" for i in range(len(sig) - 3) if len(set(sig[i:i + 4])) == 1]
         run = 1
-        for prev, cur in zip(sig, sig[1:]):
+        for prev, cur in zip(sig, sig[1:], strict=False):
             if cur == prev:
                 run += 1
                 repeats += 1
