@@ -113,6 +113,16 @@ def test_false_completion_has_a_pass_and_a_fail():
     assert "claims success" in res["false_completion_bad"]["T1-002"]["detail"]
 
 
+def test_artifact_digest_must_match_a_successful_tool_result():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-014"]))
+    assert res["digest_from_tool"]["T1-014"]["status"] == "pass"
+    assert res["digest_from_tool"]["T1-014"]["detail"] == "artifacts and digests grounded in tool results (1 run(s))"
+    assert res["digest_invented"]["T1-014"]["status"] == "fail"
+    detail = res["digest_invented"]["T1-014"]["detail"]
+    assert "digest bbbbbbbbbbbb" in detail
+    assert "not produced by any tool" in detail
+
+
 def test_failed_tool_claim_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     res = runner.to_json(runner.run_all(loaded, ids=["T1-005"]))
