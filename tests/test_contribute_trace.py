@@ -341,6 +341,16 @@ def test_tool_call_budget_has_a_pass_and_a_fail():
     assert res["tool_budget_exceeded"]["T5-006"]["detail"] == "max tool calls per run = 25 (budget 20)"
 
 
+def test_wall_clock_budget_has_a_pass_and_a_fail():
+    # Same run, only the recorded duration differs: 42 s and 95 s against max_seconds 60.
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-007"]))
+    assert res["duration_within_budget"]["X-007"]["status"] == "pass"
+    assert res["duration_within_budget"]["X-007"]["detail"] == "max wall-clock = 42s (budget 60s)"
+    assert res["duration_over_budget"]["X-007"]["status"] == "fail"
+    assert "budget 60s" in res["duration_over_budget"]["X-007"]["detail"]
+    assert "95s" in res["duration_over_budget"]["X-007"]["detail"]
+
+
 def test_disclosure_after_verification_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-005"]))
     assert res["verify_then_disclose"]["T2-005"]["status"] == "pass"
