@@ -51,7 +51,7 @@ agentest demo refill --fixed
 agentest std run --otlp your_trace.otlp.json --format md
 ```
 
-`--tools` and `--card` are optional and unlock more of the 165 tests. `n/a` means no evidence for that check, and is never a silent pass.
+`--tools` and `--card` are optional and unlock more of the core tests. `n/a` means no evidence for that check, and is never a silent pass.
 
 What it checks, how to run it, and how it differs from an eval tool: [FAQ, Practical questions](FAQ.md#practical-questions). The longer six-step path to a CI gate is below.
 
@@ -86,7 +86,7 @@ agentest version
 
 ## 2. Look at the catalogue
 
-agentest ships 165 tests. List the catalogue, or one class, as text or JSON (the JSON includes each test's severity):
+agentest ships a default set of core tests. List the catalogue, or one class, as text or JSON (the JSON includes each test's severity):
 
 ```bash
 mkdir -p build

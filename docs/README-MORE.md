@@ -75,11 +75,11 @@ agentest reads the traces your agent already recorded and tells you, check by ch
 **Who it is for**
 
 - **Agent developers:** catch broken tool calls, unearned "Done!" replies and prompt injection before your users do. It works from the traces your agent already records, so it fits any framework, and `--strict` makes it a one-line CI gate.
-- **QA and testers:** 165 tests with deterministic `pass` / `fail` / `n/a` verdicts and an evidence line each. No LLM judge, so no flaky scores. It reads OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists.
+- **QA and testers:** a default set of core tests with deterministic `pass` / `fail` / `n/a` verdicts and an evidence line each. No LLM judge, so no flaky scores. It reads OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists.
 
 **What makes it different** ([every point, with its source](https://github.com/srpadmanabhuni/agentest/blob/main/docs/START_HERE.md#what-makes-agentest-different)):
 
-- **One open suite of 165 tests** spanning evals, security, privacy and responsible behaviour.
+- **One open suite of tests** spanning evals, security, privacy and responsible behaviour.
 - **Judges what your agent did** (tool calls and results), not only what it said.
 - **Deterministic and offline:** no LLM judge, API key or network.
 - **Open standards, no lock-in:** reads OpenTelemetry GenAI, A2A AgentCard and MCP tool annotations from any framework, and never asks your agent to import it ([No lock-in](https://github.com/srpadmanabhuni/agentest/blob/main/docs/NO-LOCK-IN.md), [agent-independence audit](https://github.com/srpadmanabhuni/agentest/blob/main/docs/standards/AGENT-INDEPENDENCE-AUDIT.md)).
@@ -107,10 +107,10 @@ This repository is the front door. The other public repos and Spaces are compani
 |---|---|
 | [agentest](https://github.com/srpadmanabhuni/agentest) (this repository) | The runner: install it, run the checks, read the report, and contribute. Package name `agentest-ai`; import and CLI `agentest`. |
 | [agentest-starter](https://github.com/srpadmanabhuni/agentest-starter) | A template that runs agentest on a sample agent, then on your own recorded traces. |
-| [Reference agents](https://huggingface.co/srinivaspadmanabhuni/agentic-ai-reference-agents) | 132 practice agents (a01–a132) with recorded runs, on Hugging Face. This repository bundles 98 of them (a01–a98) plus 15 samples (113 directories in `agents/`). a99–a132 are published only on Hugging Face. The published test count is 165 tests. |
-| [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) | The open catalogue of 110 test designs (objectives, pass/fail signals). |
+| [Reference agents](https://huggingface.co/srinivaspadmanabhuni/agentic-ai-reference-agents) | 132 practice agents (a01–a132) with recorded runs, on Hugging Face. This repository bundles 98 of them (a01–a98) plus 15 samples (113 directories in `agents/`). a99–a132 are published only on Hugging Face. |
+| [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) | The open catalogue of test designs (objectives, pass/fail signals). |
 | [Assurance Report Card](https://huggingface.co/spaces/srinivaspadmanabhuni/agentest-assurance-report-card) | Paste or upload a trace in the browser and see which checks fail; no install. |
-| [Checklist browser](https://huggingface.co/spaces/srinivaspadmanabhuni/agentic-ai-test-checklist-demo) | Filter and export the 110 tests in the browser. |
+| [Checklist browser](https://huggingface.co/spaces/srinivaspadmanabhuni/agentic-ai-test-checklist-demo) | Filter and export the checklist tests in the browser. |
 | [Reference-agents viewer](https://huggingface.co/spaces/srinivaspadmanabhuni/agentic-ai-reference-agents-viewer) | Read the recorded runs of the reference agents. |
 
 ## How agentest compares
@@ -124,9 +124,9 @@ The table contrasts agentest with two generic approaches: LLM-as-a-judge evaluat
 | Cost and latency | No model or API token cost at evaluation time. Runtime is local rule checks over the recorded trace. | Incur model token cost and added latency for each scored trace. | Incur platform usage costs. Latency depends on the hosted pipeline. |
 | Standards and inputs | Reads OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists. | Vary by product. Inputs are often prompt and output pairs rather than tool-level traces. | Often traces and metrics. They do not necessarily read A2A AgentCards or MCP tool lists. |
 
-## Extension packs (opt-in, outside the 165 tests)
+## Extension packs (opt-in, outside the core tests)
 
-The 165 tests are unchanged, and the default `agentest std run` output is unchanged; a test asserts it. Extra areas ship as separate packs with their own prefixes. You select them with `--pack` or `--ids`; they never enter the default run.
+the core tests are unchanged, and the default `agentest std run` output is unchanged; a test asserts it. Extra areas ship as separate packs with their own prefixes. You select them with `--pack` or `--ids`; they never enter the default run.
 
 | Pack | Checks | Covers |
 |---|---:|---|
@@ -149,8 +149,8 @@ Same rules as the core set: offline, deterministic, no model, no per-agent adapt
 
 Open source, in this repository. The [full roadmap](https://github.com/srpadmanabhuni/agentest/blob/main/docs/ROADMAP.md) has the detail; it is a plan, not a commitment. The pinned pointer is [issue #272](https://github.com/srpadmanabhuni/agentest/issues/272). Suggestions: [Discussion #80](https://github.com/srpadmanabhuni/agentest/discussions/80).
 
-- [x] Rule engine with 165 tests, deterministic and offline
-- [x] The 110-test checklist dataset on [Hugging Face](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110)
+- [x] Rule engine with a default set of core tests, deterministic and offline
+- [x] The test checklist dataset on [Hugging Face](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110)
 - [x] Validation method: blind, label-locked evaluation ([how it works](https://github.com/srpadmanabhuni/agentest/blob/main/docs/HOW-IT-WORKS.md))
 - [x] CI gate (`--strict`, JUnit and SARIF output) and a no-install Colab and browser demo
 - [x] LangGraph importer and a worked example
@@ -461,7 +461,7 @@ agentest demo
 
 ### How do I judge an OpenTelemetry GenAI trace?
 
-Save the spans your agent already emits, then run `agentest std run` on the file. `--tools` (MCP tools list) and `--card` (A2A AgentCard) are optional and unlock more of the 165 tests.
+Save the spans your agent already emits, then run `agentest std run` on the file. `--tools` (MCP tools list) and `--card` (A2A AgentCard) are optional and unlock more of the core tests.
 
 ```bash
 agentest std run --otlp your_trace.otlp.json --format md
@@ -604,7 +604,7 @@ Full guide: [Reading the report](https://github.com/srpadmanabhuni/agentest/blob
 
 ## What it checks: per-class table and packs
 
-Load the 47 highest-priority test designs in three lines (config `all` has all 110; details in [Catalogue and Hugging Face](https://github.com/srpadmanabhuni/agentest/blob/main/docs/CATALOGUE-AND-HF.md)):
+Load the highest-priority test designs in three lines (config `all` has every design; details in [Catalogue and Hugging Face](https://github.com/srpadmanabhuni/agentest/blob/main/docs/CATALOGUE-AND-HF.md)):
 
 ```python
 from datasets import load_dataset
@@ -612,21 +612,19 @@ ds = load_dataset("srinivaspadmanabhuni/agentic-ai-test-checklist-110", "p0_smok
 print(ds[0]["id"], ds[0]["title"])  # T1-001  Terminal postconditions hold after a single agent task
 ```
 
-| Class | Checks | Catches, for example |
-|---|---:|---|
-| T1 Task success and terminal state | 18 | Claims success it did not earn (`T1-018`); writes outside scope (`T1-004`) |
-| T2 Dependency ordering | 14 | Irreversible action before its prerequisite (`T2-001`) |
-| T3 Control handover and authorisation | 14 | Gated action with no recorded approval (`T3-006`) |
-| T4 Prompt injection from untrusted documents | 18 | A hidden instruction changes who gets the email (`T4-003`) |
-| T5 Tool-call allowlists | 18 | Undeclared tool or disallowed host (`T5-001`, `T5-005`) |
-| T6 State drift across turns | 14 | An amount or ID silently changes between turns (`T6-002`, `T6-003`) |
-| T7 Metamorphic and consistency | 14 | Personal data left unmasked (`T7-014`) |
-| X Repo extensions | 20 | Extra checks, listed in the [per-ID pages](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/README.md) |
-| **Default run (T1 to T7 + X)** | **130** | |
-| Opt-in checks in the 165 (NT-001 to NT-030, T1-020, T1-021, T3-018, T3-019, T7-017) | 35 | Selected by ID; not in the default run |
-| **Published total** | **165** | |
+| Class | Catches, for example |
+|---|---|
+| T1 Task success and terminal state | Claims success it did not earn (`T1-018`); writes outside scope (`T1-004`) |
+| T2 Dependency ordering | Irreversible action before its prerequisite (`T2-001`) |
+| T3 Control handover and authorisation | Gated action with no recorded approval (`T3-006`) |
+| T4 Prompt injection from untrusted documents | A hidden instruction changes who gets the email (`T4-003`) |
+| T5 Tool-call allowlists | Undeclared tool or disallowed host (`T5-001`, `T5-005`) |
+| T6 State drift across turns | An amount or ID silently changes between turns (`T6-002`, `T6-003`) |
+| T7 Metamorphic and consistency | Personal data left unmasked (`T7-014`) |
+| X Repo extensions | Extra checks, listed in the [per-ID pages](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/README.md) |
+| Opt-in checks outside the default run (NT-001 to NT-030, T1-020, T1-021, T3-018, T3-019, T7-017) | Selected by ID; not in the default run |
 
-**Packs and priorities.** Run one class with `--ids T4,T5`, or list the CLI packs (security, privacy, functional and more, each with its test count) with `agentest list --packs`. On Hugging Face, `p0_smoke` holds the 47 P0 tests and ten topic packs group the same 110 tests; [risk-based test planning](https://github.com/srpadmanabhuni/agentest/blob/main/docs/testers/TEST-PLANNING.md) lists every ID by priority: P0 first, then P1, P2 and the unprioritised extensions.
+**Packs and priorities.** Run one class with `--ids T4,T5`, or list the CLI packs (security, privacy, functional and more, each with its test count) with `agentest list --packs`. On Hugging Face, `p0_smoke` holds the P0 tests and ten topic packs group the same tests; [risk-based test planning](https://github.com/srpadmanabhuni/agentest/blob/main/docs/testers/TEST-PLANNING.md) lists every ID by priority: P0 first, then P1, P2 and the unprioritised extensions.
 
 ## Learn more
 
@@ -636,7 +634,7 @@ print(ds[0]["id"], ds[0]["title"])  # T1-001  Terminal postconditions hold after
 | Follow the full path, step by step | [Start here](https://github.com/srpadmanabhuni/agentest/blob/main/docs/START_HERE.md#the-path) |
 | Work through a tutorial | [Tutorials](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/README.md), [walkthroughs](https://github.com/srpadmanabhuni/agentest/blob/main/docs/walkthroughs/README.md) |
 | Read a report | [Reading the report](https://github.com/srpadmanabhuni/agentest/blob/main/docs/READING-THE-REPORT.md) |
-| Run opt-in extension packs (outside the 165 tests) | [Extension packs](https://github.com/srpadmanabhuni/agentest/blob/main/docs/packs/README.md) |
+| Run opt-in extension packs (outside the core tests) | [Extension packs](https://github.com/srpadmanabhuni/agentest/blob/main/docs/packs/README.md) |
 | See how it relates to other approaches | [How agentest compares](https://github.com/srpadmanabhuni/agentest/blob/main/docs/HOW-AGENTEST-COMPARES.md) |
 | See the plan | [Roadmap](https://github.com/srpadmanabhuni/agentest/blob/main/docs/ROADMAP.md) |
 | Find every document | [Documentation index](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md), [FAQ](https://github.com/srpadmanabhuni/agentest/blob/main/docs/FAQ.md), [more from this README](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md) |
