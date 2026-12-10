@@ -90,7 +90,9 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/63484792?v=4",
       "profile": "https://github.com/shubhranillayek",
       "contributions": [
-        "doc"
+        "doc",
+        "test",
+        "code"
       ]
     },
     {
@@ -371,7 +373,9 @@
       "avatar_url": "https://github.com/jakalijey.png",
       "profile": "https://github.com/jakalijey",
       "contributions": [
-        "test"
+        "test",
+        "code",
+        "doc"
       ]
     },
     {
@@ -417,6 +421,135 @@
       "profile": "https://github.com/Govind29-rgb",
       "contributions": [
         "data"
+      ]
+    },
+    {
+      "login": "mir-ashiq",
+      "name": "mir-ashiq",
+      "avatar_url": "https://github.com/mir-ashiq.png",
+      "profile": "https://github.com/mir-ashiq",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "jseiden12",
+      "name": "jseiden12",
+      "avatar_url": "https://github.com/jseiden12.png",
+      "profile": "https://github.com/jseiden12",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "123-Amir",
+      "name": "123-Amir",
+      "avatar_url": "https://github.com/123-Amir.png",
+      "profile": "https://github.com/123-Amir",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "Theankitmishra",
+      "name": "Theankitmishra",
+      "avatar_url": "https://github.com/Theankitmishra.png",
+      "profile": "https://github.com/Theankitmishra",
+      "contributions": [
+        "code",
+        "test",
+        "doc"
+      ]
+    },
+    {
+      "login": "BishnoiNaveen",
+      "name": "BishnoiNaveen",
+      "avatar_url": "https://github.com/BishnoiNaveen.png",
+      "profile": "https://github.com/BishnoiNaveen",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "santhoshelumalai701-create",
+      "name": "santhoshelumalai701-create",
+      "avatar_url": "https://github.com/santhoshelumalai701-create.png",
+      "profile": "https://github.com/santhoshelumalai701-create",
+      "contributions": [
+        "code",
+        "test"
+      ]
+    },
+    {
+      "login": "francis-r-code",
+      "name": "francis-r-code",
+      "avatar_url": "https://github.com/francis-r-code.png",
+      "profile": "https://github.com/francis-r-code",
+      "contributions": [
+        "doc"
+      ]
+    },
+    {
+      "login": "mukeshahirwar9644",
+      "name": "mukeshahirwar9644",
+      "avatar_url": "https://github.com/mukeshahirwar9644.png",
+      "profile": "https://github.com/mukeshahirwar9644",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "charanreddy0006",
+      "name": "charanreddy0006",
+      "avatar_url": "https://github.com/charanreddy0006.png",
+      "profile": "https://github.com/charanreddy0006",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "aishwarya-wagh-ai",
+      "name": "aishwarya-wagh-ai",
+      "avatar_url": "https://github.com/aishwarya-wagh-ai.png",
+      "profile": "https://github.com/aishwarya-wagh-ai",
+      "contributions": [
+        "data"
+      ]
+    },
+    {
+      "login": "seuthootDev",
+      "name": "seuthootDev",
+      "avatar_url": "https://github.com/seuthootDev.png",
+      "profile": "https://github.com/seuthootDev",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "harsha6107",
+      "name": "harsha6107",
+      "avatar_url": "https://github.com/harsha6107.png",
+      "profile": "https://github.com/harsha6107",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "techkayacodes",
+      "name": "techkayacodes",
+      "avatar_url": "https://github.com/techkayacodes.png",
+      "profile": "https://github.com/techkayacodes",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "AryaLolusare2712",
+      "name": "AryaLolusare2712",
+      "avatar_url": "https://github.com/AryaLolusare2712.png",
+      "profile": "https://github.com/AryaLolusare2712",
+      "contributions": [
+        "test"
       ]
     }
   ]
