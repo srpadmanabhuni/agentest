@@ -41,6 +41,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -q -e .
 | [`open_agent_api_import/`](open_agent_api_import/) | Import offline approval outcomes and catch a missing grant | see its [README](open_agent_api_import/README.md) |
 | [`adk_import/`](adk_import/) | Import recorded Google ADK events with a local adapter; representative fixtures | see its [README](adk_import/README.md) |
 | [`ai_sdk_import/`](ai_sdk_import/) | Import saved Vercel AI SDK `UIMessage[]` streams (`ai@7` tool parts) | see its [README](ai_sdk_import/README.md) |
+| [`ag_ui_import/`](ag_ui_import/) | Import recorded AG-UI / CopilotKit event streams (AG-UI protocol 1.0) with a local adapter | see its [README](ag_ui_import/README.md) |
 | [`llamaindex_import/`](llamaindex_import/) | Import LlamaIndex Workflow `ToolCallResult` events | see its [README](llamaindex_import/README.md) |
 | [`langroid_import/`](langroid_import/) | Import recorded Langroid `agent.message_history` (Langroid 0.70.7) with a local adapter; same verdicts as the LangGraph example | see its [README](langroid_import/README.md) |
 | [`crewai_import/`](crewai_import/) | Import CrewAI task outputs with a small `file:` adapter; one run passes T5-001, one fails it on an undeclared tool | see its [README](crewai_import/README.md) |
