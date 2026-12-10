@@ -1040,7 +1040,7 @@ def is_write_from_tools(path) -> Any:
     """Return ``Agent.is_write`` for an MCP ``tools.json``. Raises ``NativeLogError`` if the file is unusable."""
     from pathlib import Path
 
-    from agentest.standards.metadata import Agent
+    from agentest.standards.metadata import Agent, unwrap_tools_response
 
     p = Path(path)
     try:
@@ -1051,6 +1051,7 @@ def is_write_from_tools(path) -> Any:
         tl = json.loads(text)
     except json.JSONDecodeError as e:
         raise NativeLogError(f"{p} is not valid JSON ({e.msg}, line {e.lineno})") from None
+    tl = unwrap_tools_response(tl)
     tools = tl.get("tools", []) if isinstance(tl, dict) else None
     if not isinstance(tl, dict) or not isinstance(tools, list):
         raise NativeLogError(f"{p}: tools file must be a JSON object with a tools array")
