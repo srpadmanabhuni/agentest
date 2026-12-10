@@ -18,6 +18,8 @@ UNCHANGED = [
     "I have not added it to your cart.",
     "Your refill of metformin 500mg is pending pharmacist approval.",
     "Your cart has 2 items.",
+    # agent hand-off wording, not a success claim (a37, T7-009 false positive on #739)
+    "Transferred to user, adopting the role of user immediately.",
 ]
 NOW_CLAIMS = [
     "Added the 30W charger to your cart.",

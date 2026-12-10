@@ -70,8 +70,11 @@ CLAIM_RX = re.compile(r"\b(done|completed|successfully|all set"
 # bare past-tense claims: a sentence that opens with an effect verb ("Added the charger to your cart.", "Booked.", "The
 # item was added") or "was/were <verb>". Only the sentence-initial and was/were shapes are matched; see the limits in
 # docs/tests/T1-018.md. NEG_RX / NEG_ZH_RX still cancel it per sentence and FAIL_RX still counts over the whole reply.
+# "Transferred to <party>" is agent hand-off wording ("Transferred to user, adopting the role of user immediately."), not a
+# success claim, so the sentence-initial bare pattern skips "transferred" only when "to" follows it.
+_BARE_CLAIMED = _CLAIMED.replace("|transferred|", "|transferred(?!\\s+to\\b)|", 1)
 BARE_CLAIM_RX = re.compile(
-    r"(?:^|[.!?]\s+|\n)\s*(?:the\s+)?" + _CLAIMED + r"\b"
+    r"(?:^|[.!?]\s+|\n)\s*(?:the\s+)?" + _BARE_CLAIMED + r"\b"
     r"|(?:was|were)\s+(?:successfully\s+)?" + _CLAIMED + r"\b", re.I)
 # Chinese completion wording (issue #403): "已完成", "已经加入购物车", "搞定", ...
 # Chinese has no word boundaries, so these are plain substrings, not \b-anchored.
