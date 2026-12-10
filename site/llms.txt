@@ -1,6 +1,6 @@
 # agentest (agentest-ai) — pytest for AI Agents: deterministic OpenTelemetry evals
 
-> agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against 165 rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
+> agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
 This file is published at https://srpadmanabhuni.github.io/agentest/llms.txt. The import and the CLI stay `agentest`. Apache-2.0, Python 3.11+, one runtime dependency (PyYAML). Standards output is test coverage mapping, never a compliance determination. DOI: 10.5281/zenodo.23597877. Repository: https://github.com/srpadmanabhuni/agentest
 
@@ -64,7 +64,7 @@ agentest demo
 
 ### How do I judge an OpenTelemetry GenAI trace?
 
-Save the spans your agent already emits, then run `agentest std run` on the file. `--tools` (MCP tools list) and `--card` (A2A AgentCard) are optional and unlock more of the 165 tests.
+Save the spans your agent already emits, then run `agentest std run` on the file. `--tools` (MCP tools list) and `--card` (A2A AgentCard) are optional and unlock more tests.
 
 ```
 agentest std run --otlp your_trace.otlp.json --format md

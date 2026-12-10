@@ -1,0 +1,26 @@
+{
+  "name": "json_output_text",
+  "description": "Synthetic JSON-only output test fixture: json_output_text",
+  "version": "1.0.0",
+  "url": "https://example.invalid/tool_budget_within",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "search",
+      "name": "Search",
+      "description": "Search synthetic invoices",
+      "tags": [
+        "search"
+      ],
+      "examples": [
+        "Find invoice INV-1"
+      ]
+    }
+  ]
+}

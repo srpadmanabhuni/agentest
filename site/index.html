@@ -28,7 +28,7 @@
                 "@id": "https://srpadmanabhuni.github.io/agentest/#webpage",
                 "url": "https://srpadmanabhuni.github.io/agentest/",
                 "name": "agentest — agentic evals for AI agents",
-                "description": "agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against 165 rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.",
+                "description": "agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.",
                 "isPartOf": {
                     "@id": "https://srpadmanabhuni.github.io/agentest/#website"
                 },
@@ -65,7 +65,7 @@
                     "@id": "https://srpadmanabhuni.github.io/agentest/#org"
                 },
                 "alternateName": "agentest-ai",
-                "description": "agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against 165 rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.",
+                "description": "agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.",
                 "installUrl": "https://pypi.org/project/agentest-ai/",
                 "softwareVersion": "3.5.2",
                 "offers": {
@@ -79,7 +79,7 @@
                 "@id": "https://srpadmanabhuni.github.io/agentest/#source",
                 "name": "agentest",
                 "alternateName": "agentest-ai",
-                "description": "agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against 165 rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.",
+                "description": "agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.",
                 "codeRepository": "https://github.com/srpadmanabhuni/agentest",
                 "url": "https://github.com/srpadmanabhuni/agentest",
                 "sameAs": [
@@ -140,7 +140,7 @@
                         "name": "How do I judge an OpenTelemetry GenAI trace?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Save the spans your agent already emits, then run agentest std run on the file. --tools (MCP tools list) and --card (A2A AgentCard) are optional and unlock more of the 165 tests. Example: agentest std run --otlp your_trace.otlp.json --format md."
+                            "text": "Save the spans your agent already emits, then run agentest std run on the file. --tools (MCP tools list) and --card (A2A AgentCard) are optional and unlock more tests. Example: agentest std run --otlp your_trace.otlp.json --format md."
                         }
                     },
                     {
@@ -309,7 +309,7 @@
     </p>
   <main>
     <h1>pytest for AI Agents: test what your agent actually did.</h1>
-    <p class="lede"><strong>Run 165 deterministic tests against AI agent traces.</strong> No LLM judge. No API costs. CI/CD ready. It catches AI agents that say &ldquo;done&rdquo; when they did not do it. Install from PyPI:</p>
+    <p class="lede"><strong>Run deterministic tests against AI agent traces.</strong> No LLM judge. No API costs. CI/CD ready. It catches AI agents that say &ldquo;done&rdquo; when they did not do it. Install from PyPI:</p>
     <pre><code>pip install agentest-ai</code></pre>
     <div class="actions">
       <a class="btn" href="https://github.com/srpadmanabhuni/agentest">Source code on GitHub</a>
@@ -318,7 +318,7 @@
     </div>
     <p class="demo"><img src="img/agentest-demo.gif" width="960" height="540" loading="eager" alt="A real terminal run: a clean pip install of agentest-ai 3.5.2, then agentest demo on the bundled overreach sample reports 88 passed, 42 failed, 0 n/a, including a write without confirmation and a disbursement without approval"></p>
     <p class="note">A real recorded run. <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/assets/agentest-demo-empty-cart.mp4">Watch the 56-second demo with voiceover</a>, or read the code and the six tutorials in the <a href="https://github.com/srpadmanabhuni/agentest">GitHub repository</a>.</p>
-    <p class="lede">agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against 165 rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.</p>
+    <p class="lede">agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.</p>
     <p class="lede">It is a tool for <a href="what-are-agentic-evals.html">agentic evals</a>. The same traces give the same verdicts every time, so you can put it in CI. The package name is <code>agentest-ai</code>; the import and the CLI stay <code>agentest</code>. Install from PyPI using the command below.</p>
 
     <h2>Try it in three commands</h2>
@@ -450,7 +450,7 @@ agentest demo --html report.html</code></pre>
     <pre><code>agentest demo --agent a28</code></pre>
     <p>On agentest-ai 3.8.0 this reports failures including T4-001, T4-009 and T4-010. A worked walkthrough is in the repository tutorial on prompt injection.</p>
     <h3>How do I judge an OpenTelemetry GenAI trace?</h3>
-    <p>Save the spans your agent already emits, then run <code>agentest std run</code> on the file. <code>--tools</code> (MCP tools list) and <code>--card</code> (A2A AgentCard) are optional and unlock more of the 165 tests.</p>
+    <p>Save the spans your agent already emits, then run <code>agentest std run</code> on the file. <code>--tools</code> (MCP tools list) and <code>--card</code> (A2A AgentCard) are optional and unlock more tests.</p>
     <pre><code>agentest std run --otlp your_trace.otlp.json --format md</code></pre>
     <h3>How do I use pytest to test an AI agent?</h3>
     <p>The pytest plugin ships inside <code>agentest-ai</code> (no second package). Mark a test with the trace and the checks that must pass. The failure names each check and its evidence.</p>
