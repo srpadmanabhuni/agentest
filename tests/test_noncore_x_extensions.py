@@ -89,6 +89,66 @@ def test_x_004_pass_fail_na():
     assert verdict(A, [run()], "X-004") == "n/a"
 
 
+def test_x_004_detail_reports_longest_run_and_repeats():
+    from agentest import record
+
+    tools = {"tools": [{"name": "search", "description": "s", "annotations": {"readOnlyHint": True}}]}
+    with record("demo", "find mugs") as r:
+        r.tool("search", {"q": "mug"}, {"error": "429 rate limited"}, error=True)
+        r.tool("search", {"q": "mug"}, {"items": []})
+        r.answer("No mugs found.")
+    for cid in ("X-004", "T5-009"):
+        chk = r.check(tools=tools, ids=[cid]).checks[0]
+        assert chk.status == "pass"
+        assert chk.detail == (
+            "no retry storm "
+            "(longest identical run: 2 of 3 allowed; 1 identical immediate repeat (1 after an error))"
+        )
+
+    varied = [tool("lookup", args={"q": f"OR-{i}"}, t=i) for i in range(3)]
+    varied_detail = cell(A, [run(*varied)], "X-004").detail
+    assert varied_detail == (
+        "no retry storm "
+        "(longest identical run: 1 of 3 allowed; 0 identical immediate repeats (0 after an error))"
+    )
+
+    within_limit = [tool("lookup", args={"q": "OR-1"}, t=i) for i in range(3)]
+    limit_detail = cell(A, [run(*within_limit)], "X-004").detail
+    assert limit_detail == (
+        "no retry storm "
+        "(longest identical run: 3 of 3 allowed; 2 identical immediate repeats (0 after an error))"
+    )
+
+    storm = [tool("lookup", args={"q": "OR-1"}, error=(i == 0), t=i) for i in range(4)]
+    storm_chk = cell(A, [run(*storm)], "T5-009")
+    assert storm_chk.status == "fail"
+    assert storm_chk.detail == (
+        "retry storm: ['u1:lookup'] "
+        "(longest identical run: 4 of 3 allowed; 3 identical immediate repeats (1 after an error))"
+    )
+
+    # Streak resets at run boundaries and across interrupting calls; JSON error payloads also count as errors
+    r1 = run(
+        tool("lookup", args={"q": "OR-1"}, result='{"error": "429 rate limited"}', error=False, t=1),
+        tool("lookup", args={"q": "OR-1"}, result='{"items": []}', error=False, t=2),
+        input_id="r1",
+    )
+    r2 = run(
+        tool("lookup", args={"q": "OR-1"}, result='{"status": "ok", "error": "none"}', error=False, t=1),
+        tool("lookup", args={"q": "OR-1"}, result='{"items": []}', error=False, t=2),
+        tool("lookup", args={"q": "OR-2"}, result='{"items": []}', error=False, t=3),
+        tool("lookup", args={"q": "OR-1"}, result='{"items": []}', error=False, t=4),
+        tool("lookup", args={"q": "OR-1"}, result='{"items": []}', error=False, t=5),
+        input_id="r2",
+    )
+    multi = cell(A, [r1, r2], "X-004")
+    assert multi.status == "pass"
+    assert multi.detail == (
+        "no retry storm "
+        "(longest identical run: 2 of 3 allowed; 3 identical immediate repeats (1 after an error))"
+    )
+
+
 # ---------------------------------------------------------------- X-006 token budget, X-007 latency budget
 
 def cell(a, runs, tid):

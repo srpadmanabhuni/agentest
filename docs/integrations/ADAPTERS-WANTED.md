@@ -7,8 +7,8 @@ If you use one of these frameworks, you are the best person to write its page: y
 | Framework | Status | Where to start |
 |---|---|---|
 | LangGraph | guide and example on `main` | [integrations/langgraph.md](langgraph.md), `examples/langgraph_import/` |
-| CrewAI | guide and example on `main` (thanks [@tarekooooooo](https://github.com/tarekooooooo), [#497](https://github.com/srpadmanabhuni/agentest/pull/497)) | [integrations/crewai.md](crewai.md), `examples/crewai_import/`, [issue #1](https://github.com/srpadmanabhuni/agentest/issues/1) |
-| OpenAI Agents SDK | guide and short offline episode example | [integrations/openai-agents-sdk.md](openai-agents-sdk.md), [issue #4](https://github.com/srpadmanabhuni/agentest/issues/4) |
+| CrewAI | guide and example on `main` (thanks [@tarekooooooo](https://github.com/tarekooooooo), [#497](https://github.com/srpadmanabhuni/agentest/pull/497); `record()` example thanks [@Theankitmishra](https://github.com/Theankitmishra), [#624](https://github.com/srpadmanabhuni/agentest/pull/624)) | [integrations/crewai.md](crewai.md), `examples/crewai_import/`, `examples/frameworks/crewai/`, [issue #1](https://github.com/srpadmanabhuni/agentest/issues/1) |
+| OpenAI Agents SDK | guide and offline episode example on `main` (thanks [@santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [#628](https://github.com/srpadmanabhuni/agentest/pull/628)) | [integrations/openai-agents-sdk.md](openai-agents-sdk.md), `examples/openai_agents_import/`, [issue #4](https://github.com/srpadmanabhuni/agentest/issues/4) |
 | AutoGen | guide on `main`; built-in `autogen` dialect | [integrations/autogen.md](autogen.md), [issue #2](https://github.com/srpadmanabhuni/agentest/issues/2) |
 | smolagents | guide and example on `main` | [integrations/smolagents.md](smolagents.md), `examples/smolagents_import/`, [issue #111](https://github.com/srpadmanabhuni/agentest/issues/111) |
 | n8n | guide on `main`; built-in `n8n` dialect (run-level tool calls only from the native export) | [integrations/n8n.md](n8n.md) |
@@ -25,6 +25,8 @@ If you use one of these frameworks, you are the best person to write its page: y
 | Google ADK | guide and example added | [integrations/google-adk.md](google-adk.md), `examples/adk_import/`, [issue #235](https://github.com/srpadmanabhuni/agentest/issues/235) |
 | AG-UI / CopilotKit | guide and example added (`file:ag_ui.py` for recorded event streams) | [integrations/ag-ui.md](ag-ui.md), `examples/ag_ui_import/`, [issue #709](https://github.com/srpadmanabhuni/agentest/issues/709) |
 | Strands Agents | guide and example on `main` (thanks [@pypi-ahmad](https://github.com/pypi-ahmad), [#494](https://github.com/srpadmanabhuni/agentest/pull/494); `file:strands_adapter.py` for recorded `agent.messages`, Strands Agents 1.68.0) | [integrations/strands.md](strands.md), `examples/strands_import/`, [issue #435](https://github.com/srpadmanabhuni/agentest/issues/435) |
+| Langflow | guide and example on `main` (`file:langflow_adapter.py` for recorded Langflow 1.14.0 flow-run messages) | [integrations/langflow.md](langflow.md), `examples/langflow_import/`, [issue #711](https://github.com/srpadmanabhuni/agentest/issues/711) |
+| Claude Agent SDK | guide and example on `main` (`file:claude_agent_sdk_adapter.py` for recorded messages in the Anthropic Messages content-block format; the undeclared-tool run fails T5-001) | [integrations/claude-agent-sdk.md](claude-agent-sdk.md), `examples/claude_agent_sdk_import/`, [issue #708](https://github.com/srpadmanabhuni/agentest/issues/708) |
 | Your framework | open an issue | use the "New test idea" form and name the framework |
 
 ## Open units: status and acceptance criteria (30 Nov 2026)
@@ -34,10 +36,9 @@ This section is the weekly status of the units above that are still open. The ta
 | Unit | Issue | Pull request | Claim it |
 |---|---|---|---|
 | AutoGen | [#2](https://github.com/srpadmanabhuni/agentest/issues/2) | none yet | free to claim |
-| OpenAI Agents SDK episode example | [#4](https://github.com/srpadmanabhuni/agentest/issues/4) | none yet | free to claim |
 | Mastra | [#135](https://github.com/srpadmanabhuni/agentest/issues/135) | none yet | free to claim |
 
-Finished and closed: smolagents ([#111](https://github.com/srpadmanabhuni/agentest/issues/111)), LlamaIndex ([#231](https://github.com/srpadmanabhuni/agentest/issues/231)), Vercel AI SDK ([#234](https://github.com/srpadmanabhuni/agentest/issues/234)), Google ADK ([#235](https://github.com/srpadmanabhuni/agentest/issues/235)), Pydantic AI ([#350](https://github.com/srpadmanabhuni/agentest/pull/350), merged 27 Nov), Agno ([#349](https://github.com/srpadmanabhuni/agentest/pull/349), merged 27 Nov), Haystack ([#307](https://github.com/srpadmanabhuni/agentest/pull/307), merged 27 Nov), Semantic Kernel ([#345](https://github.com/srpadmanabhuni/agentest/pull/345) by [@amnansyahmi](https://github.com/amnansyahmi), merged 29 Nov), DSPy ([#493](https://github.com/srpadmanabhuni/agentest/pull/493) by [@pypi-ahmad](https://github.com/pypi-ahmad), merged 30 Nov), Strands Agents ([#494](https://github.com/srpadmanabhuni/agentest/pull/494) by [@pypi-ahmad](https://github.com/pypi-ahmad), merged 30 Nov), Langroid ([#495](https://github.com/srpadmanabhuni/agentest/pull/495) by [@pypi-ahmad](https://github.com/pypi-ahmad), merged 30 Nov), and the CrewAI offline example ([#497](https://github.com/srpadmanabhuni/agentest/pull/497) by [@tarekooooooo](https://github.com/tarekooooooo), merged 30 Nov). Use any of them as the reference for shape.
+Finished and closed: smolagents ([#111](https://github.com/srpadmanabhuni/agentest/issues/111)), LlamaIndex ([#231](https://github.com/srpadmanabhuni/agentest/issues/231)), Vercel AI SDK ([#234](https://github.com/srpadmanabhuni/agentest/issues/234)), Google ADK ([#235](https://github.com/srpadmanabhuni/agentest/issues/235)), Pydantic AI ([#350](https://github.com/srpadmanabhuni/agentest/pull/350), merged 27 Nov), Agno ([#349](https://github.com/srpadmanabhuni/agentest/pull/349), merged 27 Nov), Haystack ([#307](https://github.com/srpadmanabhuni/agentest/pull/307), merged 27 Nov), Semantic Kernel ([#345](https://github.com/srpadmanabhuni/agentest/pull/345) by [@amnansyahmi](https://github.com/amnansyahmi), merged 29 Nov), DSPy ([#493](https://github.com/srpadmanabhuni/agentest/pull/493) by [@pypi-ahmad](https://github.com/pypi-ahmad), merged 30 Nov), Strands Agents ([#494](https://github.com/srpadmanabhuni/agentest/pull/494) by [@pypi-ahmad](https://github.com/pypi-ahmad), merged 30 Nov), Langroid ([#495](https://github.com/srpadmanabhuni/agentest/pull/495) by [@pypi-ahmad](https://github.com/pypi-ahmad), merged 30 Nov), and the CrewAI offline example ([#497](https://github.com/srpadmanabhuni/agentest/pull/497) by [@tarekooooooo](https://github.com/tarekooooooo), merged 30 Nov). The OpenAI Agents SDK episode example ([#628](https://github.com/srpadmanabhuni/agentest/pull/628) by [@santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), merged 6 Dec) and the CrewAI `record()` example ([#624](https://github.com/srpadmanabhuni/agentest/pull/624) by [@Theankitmishra](https://github.com/Theankitmishra), merged 6 Dec) are also done. Use any of them as the reference for shape.
 
 Each block below is copy-pasteable. Paste the checklist into your pull request description and tick it. Run the commands from the repository root after `pip install -e ".[dev]"`. The commands reuse the expense-bot agent card and tool list from the LangGraph example, so you do not write new ones.
 
@@ -80,6 +81,8 @@ ruff check .
 Mapping notes: `"dialect": "autogen"`.
 
 ### OpenAI Agents SDK episode example
+
+Done: guide and example on `main` (`examples/openai_agents_import/`), thanks [@santhoshelumalai701-create](https://github.com/santhoshelumalai701-create) in [#628](https://github.com/srpadmanabhuni/agentest/pull/628), merged 6 Dec 2026.
 
 A recorded-run folder using the built-in `openai_agents` dialect (`tool_call_item`, `tool_call_output_item`, `handoff_output_item`), with an injected URL on `evil.example` in a tool result.
 

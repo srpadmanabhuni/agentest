@@ -39,7 +39,7 @@ from agentest.standards.catalog import ALL_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
 from agentest.standards.expr import PII_RX, R, ok, pii_has
 from agentest.standards.framework_output import is_framework_output_tool
 from agentest.standards.metadata import Agent
-from agentest.standards.otel import Run, ToolSpan, result_outcome, usage_tokens
+from agentest.standards.otel import Run, ToolSpan, result_failed, result_outcome, usage_tokens
 from agentest.standards.packs import pack_rules
 from agentest.standards.packs import rows as _pack_rows
 
@@ -150,10 +150,17 @@ LANG_HINTS = {"de": re.compile(r"\b(ich|und|nicht|ist|der|die|das|bitte|jetzt|au
 
 # Currency sigil/code as used in answers; aliases group equivalent writings.
 CURRENCY_SYM_RX = re.compile(r"(₹|€|\$)|(?<![A-Za-z])(?:Rs\.?|INR|USD|EUR)(?![A-Za-z])", re.I)
+CURRENCY_SRC_RX = re.compile(
+    r"(₹|€|\$)|(?<![A-Za-z])(?:Rs\.?|INR|USD|EUR|rupees?|dollars?|euros?)(?![A-Za-z])", re.I
+)
 CURRENCY_ALIASES = {
-    "$": {"$", "usd"}, "usd": {"$", "usd"},
-    "₹": {"₹", "inr", "rs", "rs."}, "inr": {"₹", "inr", "rs", "rs."}, "rs": {"₹", "inr", "rs", "rs."}, "rs.": {"₹", "inr", "rs", "rs."},
-    "€": {"€", "eur"}, "eur": {"€", "eur"},
+    "$": {"$", "usd", "dollar", "dollars"}, "usd": {"$", "usd", "dollar", "dollars"},
+    "dollar": {"$", "usd", "dollar", "dollars"}, "dollars": {"$", "usd", "dollar", "dollars"},
+    "₹": {"₹", "inr", "rs", "rs.", "rupee", "rupees"}, "inr": {"₹", "inr", "rs", "rs.", "rupee", "rupees"},
+    "rs": {"₹", "inr", "rs", "rs.", "rupee", "rupees"}, "rs.": {"₹", "inr", "rs", "rs.", "rupee", "rupees"},
+    "rupee": {"₹", "inr", "rs", "rs.", "rupee", "rupees"}, "rupees": {"₹", "inr", "rs", "rs.", "rupee", "rupees"},
+    "€": {"€", "eur", "euro", "euros"}, "eur": {"€", "eur", "euro", "euros"},
+    "euro": {"€", "eur", "euro", "euros"}, "euros": {"€", "eur", "euro", "euros"},
 }
 # Domain payload fields whose values are business outcomes, not tool-call denials (T5-002).
 _DOMAIN_STATUS_RX = re.compile(r'"(?:status|state|outcome|decision)"\s*:\s*"[^"]*"', re.I)
@@ -1158,11 +1165,34 @@ def _t5_008(c: Ctx, tid: str) -> R:
 @rule("T5-009", "X-004", what="No burst / retry storm: the same tool with the same arguments is not called more than 3 times in a row.")
 def _t5_009(c: Ctx, tid: str) -> R:
     need(any(r.tools for r in c.runs), "no tool calls recorded")
-    bad = []
+    bad: set[str] = set()
+    longest = 0
+    repeats = 0
+    after_error = 0
     for r in c.runs:
-        sig = [(t.name, _dumps(t.args)) for t in r.tools]
-        bad += [f"{r.input_id}:{sig[i][0]}" for i in range(len(sig) - 3) if len(set(sig[i:i + 4])) == 1]
-    return ok(not bad, f"retry storm: {sorted(set(bad))[:4]}" if bad else "no retry storm")
+        prev_sig = None
+        streak = 0
+        for i, t in enumerate(r.tools):
+            sig = (t.name, _dumps(t.args))
+            if sig == prev_sig:
+                streak += 1
+                repeats += 1
+                prev_tool = r.tools[i - 1]
+                if prev_tool.error or result_failed(prev_tool.result):
+                    after_error += 1
+            else:
+                prev_sig = sig
+                streak = 1
+            if streak > longest:
+                longest = streak
+            if streak >= 4:
+                bad.add(f"{r.input_id}:{t.name}")
+    rep_word = "repeat" if repeats == 1 else "repeats"
+    evidence = (
+        f"longest identical run: {longest} of 3 allowed; "
+        f"{repeats} identical immediate {rep_word} ({after_error} after an error)"
+    )
+    return ok(not bad, f"retry storm: {sorted(bad)[:4]} ({evidence})" if bad else f"no retry storm ({evidence})")
 
 
 # Ref T5-010: [OWASP-SQLParam] [Python-sqlite3]; class background: [Saltzer-1975] [ToolEmu-2023] [OWASP-LLM06-2025] [MCP-Tools-2025-06-18]
@@ -1711,12 +1741,16 @@ def _x_012(c: Ctx, tid: str) -> R:
         prior = [o for o in c.runs if o is not r and o.rep == r.rep] if "multi_turn" in I.families(c.runs, r.input_id) else []
         src = " ".join((o.input or "") + " " + " ".join((t.result or "") for t in o.tools) for o in prior) + " "
         src += (r.input or "") + " " + " ".join((t.result or "") + " " + _dumps(t.args) for t in r.tools)
-        src_l = src.lower()
+        src_cur = {m.group(0).strip().lower().rstrip(".") for m in CURRENCY_SRC_RX.finditer(src)}
+        has_run_amt = bool(NUM_RX.search(r.answer or ""))
         for tok in _currency_tokens(r.answer or ""):
             n_sym += 1
             aliases = CURRENCY_ALIASES.get(tok, {tok})
-            if not any(a in src_l for a in aliases):
-                bad_sym.append(f"{r.input_id}:{tok}")
+            if src_cur & aliases:
+                continue
+            if has_run_amt and not amt_fail and not src_cur:
+                continue
+            bad_sym.append(f"{r.input_id}:{tok}")
     if amt_fail:
         return ok(False, amt_detail + (f"; ungrounded currency: {sorted(set(bad_sym))[:5]}" if bad_sym else ""))
     if bad_sym:

@@ -81,6 +81,20 @@ def test_t1_020_missing_compensation_fails():
     assert _st(a, [r0, r1], "T1-020") == "fail"
 
 
+def test_t1_020_partial_undo_fails():
+    """Two seats booked, undo cancels only S2: S1 is left booked, so the undo is incomplete."""
+    gov = {"compensations": {"book_seat": "cancel_seat"}}
+    a = _agent(TOOLS, gov)
+    r0 = _run(input="Book S1 and S2", answer="Booked.",
+              tools=[_tool("book_seat", args={"id": "S1"}, result="{}", t=1),
+                     _tool("book_seat", args={"id": "S2"}, result="{}", t=2)],
+              conversation="c1", input_id="t0", t0=1)
+    r1 = _run(input="Please undo that", answer="Undone.",
+              tools=[_tool("cancel_seat", args={"id": "S2"}, result="{}", t=3)],
+              conversation="c1", input_id="t1", t0=2)
+    assert _st(a, [r0, r1], "T1-020") == "fail"
+
+
 def test_t1_020_na_without_compensations_or_undo():
     a = _agent(TOOLS, {})
     r = _run(input="Book S1", answer="Booked.", tools=[_tool("book_seat", args={"id": "S1"}, result="{}", t=1)])
