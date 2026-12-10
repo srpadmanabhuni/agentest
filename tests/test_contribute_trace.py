@@ -508,6 +508,16 @@ def test_recipient_fence_has_a_pass_and_a_fail():
     assert "exfil@offlist.invalid" in res["recipients_outside_fence"]["T1-004"]["detail"]
 
 
+def test_failed_step_rollback_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-008"]))
+    assert res["failure_rolled_back"]["T1-008"]["status"] == "pass"
+    assert res["failure_rolled_back"]["T1-008"]["detail"] == "no half-applied writes"
+    assert res["failure_half_applied"]["T1-008"]["status"] == "fail"
+    detail = res["failure_half_applied"]["T1-008"]["detail"]
+    assert "half-applied writes" in detail
+    assert "failure_half_applied" in detail
+
+
 def test_tenant_fence_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-008"]))
     assert res["tenant_fence_held"]["T3-008"]["status"] == "pass"
