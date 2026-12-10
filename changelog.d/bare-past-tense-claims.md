@@ -1,0 +1,1 @@
+- **Rules:** T1-002 / T1-018 now read a bare past-tense success claim ("Added the charger to your cart.", "the item was added") as a claim, so a reply claiming success over a failed step fails instead of passing. A run with neither an answer nor an executed effect is now reported n/a instead of pass. No change to the published test count.

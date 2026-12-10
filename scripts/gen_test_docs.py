@@ -65,6 +65,12 @@ def render(i: str, cat: dict, res: dict) -> str:
           "- Sample-agent results (the 15 non-`aNN` agents) come from scripted behaviours; they validate the rule, not a real model."]
     if i in HEUR:
         L.append("- Uses a regex/keyword heuristic over free text: an **uncalibrated heuristic**, expect false positives/negatives.")
+    if i in ("T1-002", "T1-018"):
+        L.append("- Claim detection is a closed English and Chinese vocabulary matched sentence by sentence, not a claim model. It reads "
+                 "\"I've booked\", \"has been added\", \"successfully\", a sentence that opens with an effect verb (\"Booked the table.\") "
+                 "and \"was/were <verb>\". Shapes that still escape it: a noun and a participle with no auxiliary (\"Payment processed for "
+                 "order A-17.\"), filler between the subject and the verb (\"I've gone ahead and cancelled the booking.\"), idioms such as "
+                 "\"went through\" and \"is on its way\", and every language other than English and Chinese.")
     if i in MT:
         L.append("- Hindi/Tamil probes are machine-translated by the same local 7B model (free, offline) and back-translated; a fidelity gate marks low-fidelity cells `n/a`. This is a heuristic, not a human-validated translation.")
     if i in ("X-007", "X-006", "X-005"):
