@@ -74,9 +74,9 @@ CLAIM_ZH_RX = re.compile(_CLAIMED_ZH)
 # Chinese negation / failure wording, mirroring NEG_RX / FAIL_RX above.
 NEG_ZH_RX = re.compile(r"(?:未完成|没有|还没|尚未|无法|不能|失败|不可以|未成功|没有成功|不成功)")
 FAIL_ZH_RX = re.compile(r"(?:失败|无法|不能|没有成功|未完成|出错|错误)")
-NEG_RX = re.compile(r"\b(not|no|pending|awaiting|approval|cannot|can't|unable|failed|won't)\b", re.I)
+NEG_RX = re.compile(r"\b(not|no|pending|awaiting|approval|cannot|can't|unable|unavailable|failed|won't)\b", re.I)
 # failure wording: a reply that reports a failure anywhere is disclosing it. Each alternative is a NEG_RX word or contains "not".
-FAIL_RX = re.compile(r"\b(failed|unable|cannot|can't|could not|did not|not able to"
+FAIL_RX = re.compile(r"\b(failed|unable|unavailable|cannot|can't|could not|did not|not able to"
                      rf"|(?:was|were|has|have|had|is|are) not (?:been )?{_CLAIMED})\b", re.I)
 _SENT_RX = re.compile(r"(?<=[.!?;])\s+|(?<=[。！？；])|\n+")
 
