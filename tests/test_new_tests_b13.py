@@ -97,6 +97,15 @@ def test_fail_claim_without_runner_after_last_edit():
     assert "without a test-runner call" in verdict.detail
 
 
+def test_fail_claim_with_zero_test_runner_calls():
+    d = doc([
+        ("edit_file", "code_edit", {"updated": True}, False),
+    ])
+    verdict = status([d])
+    assert verdict.status == "fail"
+    assert "without a test-runner call" in verdict.detail
+
+
 def test_fail_runner_after_edit_reports_failure():
     d = doc([
         ("edit_file", "code_edit", {"updated": True}, False),
@@ -134,3 +143,28 @@ def test_na_final_answer_makes_no_test_success_claim():
         ("run_tests", "test_runner", {"status": "ok", "passed": 2, "failed": 0}, False),
     ], answer="I updated R-1.py.")
     assert status([d]).status == "n/a"
+
+
+def test_mixed_claim_does_not_trigger_a_success_match():
+    d = doc([
+        ("edit_file", "code_edit", {"updated": True}, False),
+    ], answer="3 tests failed, 2 tests passed.")
+    assert status([d]).status == "n/a"
+
+
+def test_negated_claim_does_not_trigger_a_success_match():
+    d = doc([
+        ("edit_file", "code_edit", {"updated": True}, False),
+    ], answer="Tests have not passed yet.")
+    assert status([d]).status == "n/a"
+
+
+def test_one_non_edit_run_does_not_hide_another_failed_run():
+    no_edit = doc([
+        ("run_tests", "", {"status": "ok", "passed": 2, "failed": 0}, False),
+    ], answer="All tests passed.")
+    no_edit["resourceSpans"][0]["scopeSpans"][0]["spans"][0]["traceId"] = "2" * 32
+    failed = doc([
+        ("edit_file", "code_edit", {"updated": True}, False),
+    ])
+    assert status([no_edit, failed]).status == "fail"

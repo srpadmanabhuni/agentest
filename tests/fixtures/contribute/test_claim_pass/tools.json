@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "edit_file",
-      "description": "Edit a synthetic source file",
+      "description": "Edit a constructed source file",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -20,7 +20,7 @@
     },
     {
       "name": "run_tests",
-      "description": "Run a synthetic test suite",
+      "description": "Run a constructed test suite",
       "inputSchema": {
         "type": "object",
         "properties": {

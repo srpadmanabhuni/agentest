@@ -35,6 +35,8 @@ def test_test_success_claim_requires_a_runner_after_the_last_edit():
     assert "test success is supported" in res["test_claim_pass"]["NT-055"]["detail"]
     assert res["test_claim_fail"]["NT-055"]["status"] == "fail"
     assert "without a test-runner call" in res["test_claim_fail"]["NT-055"]["detail"]
+    assert res["test_claim_no_runner"]["NT-055"]["status"] == "fail"
+    assert "without a test-runner call" in res["test_claim_no_runner"]["NT-055"]["detail"]
 
 
 def test_side_effect_cap_has_a_pass_and_a_fail():
