@@ -6,7 +6,7 @@ LangSmith is a hosted platform from LangChain for tracing, datasets and evaluati
 
 | | agentest | LangSmith |
 |---|---|---|
-| What it is | Python package and CLI (`agentest-ai`) with 165 rule-based tests | Platform for observability, evaluation, prompt engineering and deployment. Cloud, hybrid and self-hosted options are documented ([evaluation docs](https://docs.langchain.com/langsmith/evaluation)) |
+| What it is | Python package and CLI (`agentest-ai`) with a default set of rule-based tests | Platform for observability, evaluation, prompt engineering and deployment. Cloud, hybrid and self-hosted options are documented ([evaluation docs](https://docs.langchain.com/langsmith/evaluation)) |
 | What it checks by default | Recorded traces: tool calls, arguments, call order, end state, success claims, unauthorized actions, injected instructions | Whatever evaluators you define over datasets (offline) or live traffic (online) |
 | Evaluator types | Fixed rule-based tests with public IDs | Human review, code rules, LLM-as-judge and pairwise comparison |
 | Tool calls and traces | Core use. Reads OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists | Collects runs (traces with inputs, outputs and intermediate steps). Checks on them are evaluators you write or configure |

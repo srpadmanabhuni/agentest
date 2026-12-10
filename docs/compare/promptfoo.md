@@ -6,7 +6,7 @@ Promptfoo and agentest both run from the command line and in CI, and both are op
 
 | | agentest | Promptfoo |
 |---|---|---|
-| What it is | Python package and CLI (`agentest-ai`) with 165 rule-based tests | Node.js CLI and library for evaluating and red-teaming LLM apps ([intro](https://www.promptfoo.dev/docs/intro/)) |
+| What it is | Python package and CLI (`agentest-ai`) with a default set of rule-based tests | Node.js CLI and library for evaluating and red-teaming LLM apps ([intro](https://www.promptfoo.dev/docs/intro/)) |
 | What it checks by default | Recorded traces: tool calls, arguments, call order, end state, success claims, unauthorized actions, injected instructions | Model outputs against assertions you define in declarative config, plus red-team scans ([assertions](https://www.promptfoo.dev/docs/configuration/expected-outputs/)) |
 | Prompt and output checks | Some, such as success-claim and PII checks on the reply text. Some free-text checks are English regex heuristics and are uncalibrated | Core use: equality, regex, model-graded rubrics and more |
 | Tool calls and traces | Core use. Reads OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists | Has trajectory and trace assertions for traced agent runs, such as `trajectory:tool-used`, `trajectory:tool-args-match` and `trajectory:tool-sequence` |

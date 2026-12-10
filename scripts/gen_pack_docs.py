@@ -116,7 +116,7 @@ def esc(s: str) -> str:
 def render(pack: str) -> str:
     fname, title, intro = PACKS[pack]
     rs = rows(pack)
-    out = [f"# {title}", "", f"{len(rs)} opt-in checks, IDs `{rs[0]['id']}` to `{rs[-1]['id']}`. They sit **outside** the 165 tests, "
+    out = [f"# {title}", "", f"{len(rs)} opt-in checks, IDs `{rs[0]['id']}` to `{rs[-1]['id']}`. They sit **outside** the core tests, "
            "which are unchanged. Select them with `--pack " + pack + "` or `--ids " + rs[0]["id"] + "`; see [Extension packs](README.md).", "", intro.rstrip(), "", "## Checks", "",
            "| ID | Title | Rule | Needs | n/a when | Sources |", "|---|---|---|---|---|---|"]
     for r in rs:
@@ -131,8 +131,8 @@ def render(pack: str) -> str:
 
 def index() -> str:
     allrows = {p: rows(p) for p in PACKS}
-    out = ["# Extension packs (opt-in, outside the 165 tests)", "",
-           "The 165 tests are unchanged, and the default `agentest std run` output is unchanged. "
+    out = ["# Extension packs (opt-in, outside the core tests)", "",
+           "The core tests are unchanged, and the default `agentest std run` output is unchanged. "
            "Extension packs add checks with their own ID prefixes for areas the core set covers thinly. They are never part of the default run; "
            "select them with `--pack` or `--ids`.", "",
            "| Pack | Prefix | Checks | Covers | Page |", "|---|---|---:|---|---|"]
@@ -155,7 +155,7 @@ def index() -> str:
             "`catalog/packs/references.json` holds the cited sources. Sources are limited to resolvable references (arXiv, OWASP, specification pages, DOIs); none is invented.",
             "- **Examples.** `examples/multi_agent/` has clean control agents and seeded-defect agents; `agentest.standards.packs.synth` builds small sample traces for your own tests.",
             "", "## Why packs and not more core tests", "",
-            "Opt-in packs keep the published 165 tests and their measured behaviour stable while new areas mature. A pack check can graduate into the core set later "
+            "Opt-in packs keep the core tests and their measured behaviour stable while new areas mature. A pack check can graduate into the core set later "
             "by an explicit catalogue change; until then it never changes a default verdict.", ""]
     return "\n".join(out)
 

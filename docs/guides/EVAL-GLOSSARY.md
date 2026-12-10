@@ -37,7 +37,7 @@ A **trial** is a single, recorded execution attempt or episode of a given task b
 A **grader** (or evaluator) is the decision mechanism that inspects the agent's outputs, actions, intermediate tool calls, or final state changes to assign a verdict (such as pass, fail, or non-applicable). Unlike probabilistic LLM judges, agentest employs deterministic, rule-based graders that execute entirely offline.
 
 ### agentest Mapping
-* **Rules & Checks**: The 165 tests (spanning `T1-001` through `T7-014`, plus opt-in NT checks) serve as deterministic graders.
+* **Rules & Checks**: the core tests (spanning `T1-001` through `T7-014`, plus opt-in NT checks) serve as deterministic graders.
 * **CLI Command**: `agentest std run` acts as the execution runner invoking the check suite.
 * **Custom Graders**: Extra rule modules can be imported using the `--config` file's `rules_dir` parameter.
 

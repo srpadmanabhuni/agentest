@@ -1,6 +1,6 @@
 # Article-test coverage
 
-This page maps agentest checks to **The original 110 tests** in
+This page maps agentest checks to **The original checklist tests** in
 [Testing Agentic AI](https://www.linkedin.com/pulse/testing-agentic-ai-dr-srinivas-padmanabhuni-5stoc/).
 The article tests are numbered A001–A110 in article order. The mapping is a judgement
 from each article test's objective and acceptance text. It is test coverage, not a
