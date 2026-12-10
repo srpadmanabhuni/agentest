@@ -13,7 +13,7 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
@@ -104,7 +104,7 @@ jobs:
     # Offline demo agents only; nothing is published.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Action, OTLP files, good agent (must pass)
         id: good
         uses: ./
@@ -175,7 +175,7 @@ jobs:
     # Failure Lab end to end: the pinned framework version runs the example with a scripted model (no key, no network).
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -208,7 +208,7 @@ jobs:
     # (extra `otlp`) must agree with the stdlib codec.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
