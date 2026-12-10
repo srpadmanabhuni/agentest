@@ -12,6 +12,8 @@ These pages put agentest next to five tools people often ask about. They are wri
 | agentest vs Giskard | Open-source LLM testing library, plus a separate enterprise Hub | [giskard.md](giskard.md) |
 | agentest vs LangSmith | Hosted platform for tracing, datasets and evaluation | [langsmith.md](langsmith.md) |
 
+Three-way comparison: [agentest, DeepEval, Inspect AI: what each one actually checks](agentest-deepeval-inspect-ai.md).
+
 ## The one difference that matters most
 
 Many evaluation tools start from a prompt and an output and ask whether the output is good. agentest starts from a recorded run (OpenTelemetry GenAI spans) and asks whether what the agent did matches the rules: which tools it called, with what arguments, in what order, what state it left behind, and whether a success claim in the reply is backed by the trace.
