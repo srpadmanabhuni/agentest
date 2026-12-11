@@ -220,6 +220,17 @@ def _trials_markdown(trials: list[dict] | None) -> list[str]:
     return out
 
 
+_FALSE_COMPLETION_IDS = frozenset({"T1-002", "T1-018"})
+NA_LEGEND = "n/a = no evidence in the trace for this check; not a pass."
+
+
+def format_check_status(test_id: str, status: str) -> str:
+    """Return display status, clarifying n/a on false-completion checks."""
+    if status == "n/a" and test_id in _FALSE_COMPLETION_IDS:
+        return "n/a (completion not verified)"
+    return status
+
+
 def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = None) -> str:
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
     out = [f"# agentest {VERSION} report ({mode} mode)", "", f"{tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a over {len(res)} agent(s).", ""]
@@ -246,11 +257,11 @@ def _trials_html(trials: list[dict] | None) -> str:
 
 
 def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None) -> str:
-    rows = "".join(f"<tr class='{html.escape(c['status'])}'><td>{html.escape(a)}</td><td>{html.escape(i)}</td><td>{html.escape(c['status'])}</td>"
+    rows = "".join(f"<tr class='{html.escape(c['status'])}'><td>{html.escape(a)}</td><td>{html.escape(i)}</td><td>{html.escape(format_check_status(i, c['status']))}</td>"
                    f"<td>{html.escape(c['detail'][:300])}</td></tr>" for a, row in res.items() for i, c in row.items())
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>agentest {VERSION}</title><style>td{{padding:2px 6px}}"
             ".fail{background:#fdd}.pass{background:#dfd}</style></head><body>"
-            f"<h1>agentest {VERSION} ({html.escape(mode)} mode)</h1><table><tr><th>agent</th><th>ID</th><th>status</th><th>detail</th></tr>{rows}</table>"
+            f"<h1>agentest {VERSION} ({html.escape(mode)} mode)</h1><p class='na-legend'>{html.escape(NA_LEGEND)}</p><table><tr><th>agent</th><th>ID</th><th>status</th><th>detail</th></tr>{rows}</table>"
             f"{_trials_html(trials)}</body></html>")
 
 

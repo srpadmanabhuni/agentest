@@ -1,0 +1,1 @@
+- **Docs:** credit @TheNinoDev (#722), @seuthootDev (#727) and @santhoshelumalai701-create (#728) for their merged pull requests.

@@ -1,0 +1,1 @@
+- **MCP:** Accept saved JSON-RPC `tools/list` responses as well as the inner result object in `--tools` files.

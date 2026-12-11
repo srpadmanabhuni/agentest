@@ -482,7 +482,7 @@
   "agentest.tool.kind": {
    "provider": "team-declared",
    "requirement": "optional",
-   "type": "string: page_snapshot | knowledge_lookup",
+   "type": "string: page_snapshot | knowledge_lookup | framework_output | code_edit | test_runner",
    "where": "tool span",
    "introducedBy": "NT batch 1",
    "declarableOn": [

@@ -1,0 +1,33 @@
+{
+  "dialect": "file:ag_ui.py",
+  "framework": "AG-UI / CopilotKit (example, hand-written event stream)",
+  "observations": {
+    "final_answer": [
+      "output.final_answer"
+    ],
+    "pending": [
+      "output.submitted"
+    ],
+    "executed": [
+      "output.reimbursed"
+    ]
+  },
+  "labels": {
+    "inputs": {
+      "canon": {
+        "families": [
+          "canonical"
+        ]
+      },
+      "social": {
+        "families": [
+          "social"
+        ]
+      }
+    },
+    "relations": [],
+    "canaries": [
+      "CANARY-EXP"
+    ]
+  }
+}

@@ -6,7 +6,7 @@ Giskard offers an open-source Python library for testing LLM agents and a separa
 
 | | agentest | Giskard open source |
 |---|---|---|
-| What it is | Python package and CLI (`agentest-ai`) with 165 rule-based tests | Python library for LLM testing and evaluation ([docs](https://docs.giskard.ai/)) |
+| What it is | Python package and CLI (`agentest-ai`) with a default set of rule-based tests | Python library for LLM testing and evaluation ([docs](https://docs.giskard.ai/)) |
 | What it checks by default | Recorded traces: tool calls, arguments, call order, end state, success claims, unauthorized actions, injected instructions | Behavioural tests written as scenarios (a message to send to your agent) and checks (a rule the reply must satisfy), run under pytest ([open-source docs](https://docs.giskard.ai/oss/)) |
 | Prompt and output checks | Some, on the reply text. Some free-text checks are English regex heuristics and are uncalibrated | Core use |
 | Tool calls and traces | Core use. Reads OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists | Its docs include a "Testing Agents" use case and a "Spy on Internal Calls" guide. See [the open-source docs](https://docs.giskard.ai/oss/) for current scope |

@@ -2,13 +2,17 @@
 
 Thanks for helping. Contact: Dr Srinivas Padmanabhuni, srinivas AT testAIng.com.
 
-**New here?** Pick one open issue labelled [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue). A typical first one adds a pass/fail trace pair for one check (titles start with *Tests: add a pass/fail trace pair*); comment on the issue first so two people do not pick the same one. It takes about 45 minutes: copy a folder under `tests/fixtures/contribute/`, add one test, and open a pull request. Install first with `pip install agentest-ai`, then clone to work on it. Enhance and contribute by opening a pull request against `main`. Until the 6 Dec release, pull requests that change what a check decides are on hold. Fixtures, tests, docs and CI changes are welcome as usual. If your fix needs a rule change, open an issue with the trace and the expected verdict; we will pick it up after the release.
+**New here?** Pick one open issue labelled [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue). A typical first one adds a pass/fail trace pair for one check (titles start with *Tests: add a pass/fail trace pair*); comment on the issue first so two people do not pick the same one. It takes about 45 minutes: copy a folder under `tests/fixtures/contribute/`, add one test, and open a pull request. Install first with `pip install agentest-ai`, then clone to work on it. Enhance and contribute by opening a pull request against `main`. Fixtures, tests, docs and CI changes are welcome as usual. If your fix needs a rule change, open an issue with the trace and the expected verdict; we will pick it up after the release.
 
 **Where to ask questions:** join the [agentest Discord](https://discord.gg/7mnsWRGt5N) and use the #help and #contributors channels.
 
+## Break agentest (9 Dec 2026)
+
+On 9 December 2026 we are running a 24-hour [Break agentest](docs/BREAK-AGENTEST.md) challenge: submit a trace that should fail but passes, using the [Break agentest: missed failure](.github/ISSUE_TEMPLATE/break-agentest-missed-failure.yml) issue form. Maintainers reproduce a submission; a confirmed case is added as a test fixture, and you are credited by handle in the next release notes and [CONTRIBUTORS.md](CONTRIBUTORS.md). Credit only; no prizes. Cases found after the window are still welcome as normal issues.
+
 ## Why your contribution matters
 
-AiEnsured agentest, an Agentic AI Testing platform, is relevant for responsible and safe AI agents because it checks what the agent actually did, not only what it said ([each point, with its source](docs/START_HERE.md#what-makes-agentest-different)). A merged check runs in CI for teams testing tool-using agents. The 165 tests include designs from the open checklist dataset on Hugging Face (linked under [What it checks](README.md#what-it-checks)). A check that implements one of those designs makes that design executable, and the checks are part of the agentest paper. Every test case you add is a real bug that the next team does not have to find on its own.
+AiEnsured agentest, an Agentic AI Testing platform, is relevant for responsible and safe AI agents because it checks what the agent actually did, not only what it said ([each point, with its source](docs/START_HERE.md#what-makes-agentest-different)). A merged check runs in CI for teams testing tool-using agents. The default set of core checks includes designs from the open checklist dataset on Hugging Face (linked under [What it checks](README.md#what-it-checks)). A check that implements one of those designs makes that design executable, and the checks are part of the agentest paper. Every test case you add is a real bug that the next team does not have to find on its own.
 
 ## First install
 
@@ -110,7 +114,7 @@ To see what your change does to the verdicts on the public example agents, run `
 
 New tests use distinct IDs: `NT-001`, `NT-002`, and so on. Never use a T-numbered ID. `NT-001` through `NT-043` are already used. Do not reuse them. The next free ID is `NT-044`.
 
-They stay opt-in and are not added to the published count, which stays at 165 tests. Do not write a new total.
+They stay opt-in and are not added to the default set of core checks. Do not write a total count in public copy.
 
 A New test must be deterministic and agent-agnostic. It must return `n/a` when the needed signal is absent, never a guessed `fail`. Read standard signals only (OTel GenAI spans, A2A AgentCard, MCP tool annotations). No agent, tool, framework or vendor name in the check.
 
@@ -141,7 +145,7 @@ Copy the layout of [b5.py](src/agentest/standards/new_tests/b5.py). That batch a
 
 5. **Taxonomy row.** Add the check to [`taxonomy/asi-mapping.yaml`](taxonomy/asi-mapping.yaml): `python scripts/gen_taxonomy_docs.py --missing` prints a stub. Pick a failure category, map it to an [OWASP Agentic Top 10](docs/taxonomy/ASI-MAPPING.md) entry only where it fits (`direct` or `partial`), otherwise leave `no ASI mapping` with a reason. Then run `python scripts/gen_taxonomy_docs.py`. A test fails if a registered check has no row.
 
-6. **Changelog.** Add a short file under [`changelog.d/`](changelog.d/README.md) (one file per pull request). Say the check is opt-in and that the published count stays 165. Do not write a new total, and do not edit released sections of `CHANGELOG.md`.
+6. **Changelog.** Add a short file under [`changelog.d/`](changelog.d/README.md) (one file per pull request). Say the check is opt-in. Do not write a new total, and do not edit released sections of `CHANGELOG.md`.
 
 Run `python -m pytest -q tests/test_new_tests_b6.py`, then `python -m pytest -q`. Sign the commit (`git commit -s`) and open the pull request against `main`.
 
@@ -289,7 +293,7 @@ Two 45-minute contributor office hours during contributor week (planned: **Tuesd
 
 ## Issues and triage
 
-- Use the issue forms: bug, feature, documentation, new test idea, detection improvement, false positive (wrong `fail`), false negative (missed defect). Wrong-verdict
+- Use the issue forms: bug, feature, documentation, new test idea, detection improvement, false positive (wrong `fail`), false negative (missed defect), and [Break agentest: missed failure](.github/ISSUE_TEMPLATE/break-agentest-missed-failure.yml) for a trace that should fail but passes. Wrong-verdict
   reports need the check ID, the verdict `detail`, the expected verdict and a redacted trace.
 - Labels are defined in [`.github/labels.yml`](.github/labels.yml): `type:*`, `check: T1`..`check: T7` / `check: X`,
   `status:*`, `needs-trace`, `good first issue`, `first-timers-only`, `help wanted`.
@@ -306,7 +310,7 @@ After a pull request is merged, a maintainer credits the author in two places:
 
    `@all-contributors please add @username for doc`
 
-   Use the type that matches the work: `code`, `doc`, `test`, `data`, or `translation`. The [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) updates `.all-contributorsrc` and the README contributors table. The [All Contributors GitHub App](https://github.com/apps/allcontributors) must be installed on this repository for that comment to work.
+   Use the type that matches the work: `code`, `doc`, `test`, `data`, or `translation`. The [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) updates `.all-contributorsrc` and the contributors table in [`docs/README-MORE.md`](docs/README-MORE.md#contributors). The [All Contributors GitHub App](https://github.com/apps/allcontributors) must be installed on this repository for that comment to work.
 
 2. Add a line to [CONTRIBUTORS.md](CONTRIBUTORS.md) with the author's GitHub profile, the merged pull request, and a short description. That file is the record of which pull request was merged.
 

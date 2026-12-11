@@ -1,0 +1,27 @@
+{
+  "name": "digest_invented",
+  "description": "Synthetic report export example. No real data.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/report-export",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "export",
+      "name": "Export report",
+      "description": "Export a synthetic report",
+      "tags": [
+        "export"
+      ],
+      "examples": [
+        "Export the report and give me its SHA-256."
+      ]
+    }
+  ]
+}
