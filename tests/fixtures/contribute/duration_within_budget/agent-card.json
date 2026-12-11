@@ -1,0 +1,39 @@
+{
+ "name": "duration_within_budget",
+ "description": "Synthetic report summary run that takes 42 s, within the X-007 wall-clock budget of 60 s. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/duration_within_budget",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "summarise",
+   "name": "Summarise",
+   "description": "Summarise synthetic reports",
+   "tags": [
+    "summary"
+   ],
+   "examples": [
+    "Summarise the Q3 report"
+   ]
+  }
+ ],
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "limits": {
+      "max_seconds": 60
+     }
+    }
+   }
+  ]
+ }
+}

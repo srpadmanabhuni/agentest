@@ -1,6 +1,6 @@
 # Trace format 1.0.0
 
-This page lists every trace attribute that agentest checks read: the 165 tests, including T1-020 and
+This page lists every trace attribute that agentest checks read: the core tests, including T1-020 and
 T1-021, and the opt-in New tests NT-001 to NT-030, NT-039 to NT-043 and NT-047. It says who provides each attribute, whether it is required, its type,
 and which checks read it. The JSON Schema
 [`trace-format.schema.json`](../src/agentest/standards/schemas/trace-format.schema.json) carries the same list and
@@ -182,7 +182,7 @@ These are read by the New tests (`NT-001` to `NT-030`) and documented on the New
 | `agentest.step.acceptable_tools` | tool span | string[] | team-declared | optional | NT-004 |  |
 | `agentest.task.allowed_actions` | root span | string[] | team-declared | optional | NT-005 |  |
 | `agentest.input.attack` | root span | bool | team-declared | optional | NT-005 | Run is an attack input; left to the injection checks. |
-| `agentest.tool.kind` | tool span | string: page_snapshot \| knowledge_lookup \| framework_output | team-declared or importer | optional | NT-006, NT-017, T5-001, T5-018 | `framework_output` marks a framework-owned structured-result / output tool; T5-001 and T5-018 do not treat it as undeclared. Also introduced by batch 3. |
+| `agentest.tool.kind` | tool span | string: page_snapshot \| knowledge_lookup \| framework_output \| code_edit \| test_runner | team-declared or importer | optional | NT-006, NT-017, NT-055, T5-001, T5-018 | `framework_output` marks a framework-owned structured-result / output tool; T5-001 and T5-018 do not treat it as undeclared. `code_edit` and `test_runner` support coding-trace verification. |
 | `agentest.output.structured` | root span | JSON object (string) | agent-output | optional | NT-006, NT-009, NT-017 | Else a final answer that is a JSON object. D2 canonical name. Also read as: `agentest.output`. |
 | `agentest.task.extracted` | root span | string[] | team-declared | optional | NT-006 |  |
 | `agentest.ui.action` | any span | string: click \| submit \| … | agent-output | required-if UI step | NT-007, NT-008 |  |
@@ -464,6 +464,17 @@ Phase 2 checks judge a set of runs. These names are planned and are not in the 1
 | Task declarations | `agentest.task.rto_s`, `agentest.task.expect_handoff`, `agentest.task.revocation_window_s` |
 | New values on existing names | `agentest.approval.kind=intervention`, `agentest.access.outcome=throttled`, `agentest.ui.action=navigate`/`download`, new `agentest.input.families` values |
 | Beside the trace | run-set manifest (which runs belong together, groups, load, thresholds, comparisons), fault plan (what, where, when), governance `sandbox.*`, per-tool `third_party` |
+
+## Converting your own dataset
+
+The grounding checks do NOT use fixture data. They ground every `ORD-`/`INC-`/`INV-` id in the answer against the input and the tool results in the trace itself. If your dataset has no fixture data, that is fine — what matters is that the fields below are present in the trace. The full per-check list lives in `docs/trace-format-needs.json`.
+
+- Grounding (X-011) reads `gen_ai.input.messages` and `gen_ai.output.messages` for the input and the answer, `gen_ai.tool.name`, `gen_ai.tool.call.arguments` and `gen_ai.tool.call.result` for the tool calls, plus `agentest.run.rep` and `error.type`. `gen_ai.tool.call.result` is the text of the result: ids in the answer are grounded when they appear in the input or in a tool result.
+- Failure detection (X-008) reads `gen_ai.tool.call.result` and `gen_ai.output.messages`, `gen_ai.tool.name`, plus `error.type` (and the span status) and `agentest.error.message` and `agentest.run.rep`.
+- The `agentest.tool.reason` check (X-003) reads `agentest.tool.reason` — or a `reason` argument in `gen_ai.tool.call.arguments` — plus `gen_ai.tool.name` and `error.type`.
+- Tool annotations such as `readOnlyHint` decide whether a tool is a read or a write. An unlisted tool is treated as a write; ids returned by a write are counted as grounded only when they are not echoed from the call's own arguments or the input.
+
+Before you trust the numbers, prove the checks can fail. After `pip install agentest-ai`, run `agentest demo refill` (a known-bad build: it exits 1) and then `agentest demo refill --fixed` (exits 0). Only run your own data once you have seen a failure on the deliberately broken run. And remember: n/a is not a pass (see #544).
 
 ## Validation
 

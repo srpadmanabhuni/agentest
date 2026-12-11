@@ -8,7 +8,7 @@ Moved from the README. What each check reads, the two modes, per-release coverag
 - **Works on what your agent already recorded.** agentest does not run or wrap your agent. It reads OpenTelemetry GenAI traces after the fact (OTLP/JSON, JSONL or protobuf files), can receive them over OTLP/HTTP (`agentest std serve`), and can convert native framework logs (`agentest std import`).
 - **Agent- and framework-agnostic.** No rule names an agent, tool or vendor. Rules read standard evidence such as MCP tool annotations, call arguments, tool results and span status. A CI test renames every agent and tool and fails if any verdict changes ([agent-independence audit](standards/AGENT-INDEPENDENCE-AUDIT.md)).
 - **Built on open protocols.** OpenTelemetry GenAI semantic conventions (pinned version), the A2A AgentCard and MCP `tools/list` annotations. Your agent never imports agentest ([No lock-in](NO-LOCK-IN.md)).
-- **165 tests with public IDs.** Every ID has its own page ([per-ID test pages](tests/README.md)). The published catalogue is the [Agentic AI Test Checklist 110](../README.md#what-it-checks).
+- **a default set of core tests with public IDs.** Every ID has its own page ([per-ID test pages](tests/README.md)). The published catalogue is the [Agentic AI Test Checklist 110](../README.md#what-it-checks).
 - **Evidence for every verdict, and an honest `n/a`.** Each result carries a `detail` line naming the run and the evidence. When a trace has no signal for a check, the verdict is `n/a`, never a silent pass.
 - **CI- and pytest-ready.** JUnit, SARIF, versioned JSON, HTML, Markdown, CSV and OTel `gen_ai.evaluation.result` events; `--strict` exits 1 on any `fail`; a pytest template ships in `templates/`.
 - **Small and extensible.** One runtime dependency (PyYAML). Disable IDs or tune thresholds in a config file, or add rules from a `rules_dir` or an entry-point plugin without forking.
@@ -103,5 +103,5 @@ MITRE ATLAS) are in [STANDARDS-MAP.md](standards/STANDARDS-MAP.md).
 
 ## Catalogue pin
 
-See [`catalog/VERSION`](../catalog/VERSION) (pinned catalogue **v1.3.1**; full 110-row catalogue vendored as [`catalog/checklist-110.jsonl`](../catalog/checklist-110.jsonl)), plus vendored [`catalog/functional.csv`](../catalog/functional.csv), [`catalog/privacy.csv`](../catalog/privacy.csv), [`catalog/explainability.csv`](../catalog/explainability.csv), [`catalog/bias_fairness.csv`](../catalog/bias_fairness.csv), and [`catalog/orchestration.csv`](../catalog/orchestration.csv).  
+See [`catalog/VERSION`](../catalog/VERSION) (pinned catalogue **v1.3.1**; full checklist catalogue vendored as [`catalog/checklist-110.jsonl`](../catalog/checklist-110.jsonl)), plus vendored [`catalog/functional.csv`](../catalog/functional.csv), [`catalog/privacy.csv`](../catalog/privacy.csv), [`catalog/explainability.csv`](../catalog/explainability.csv), [`catalog/bias_fairness.csv`](../catalog/bias_fairness.csv), and [`catalog/orchestration.csv`](../catalog/orchestration.csv).  
 Pack CSVs are pinned by sha256: `python scripts/check_catalog_pins.py` (offline, runs in CI).

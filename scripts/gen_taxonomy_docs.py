@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MAPPING = ROOT / "taxonomy" / "asi-mapping.yaml"
 OUT_MAP = ROOT / "docs" / "taxonomy" / "ASI-MAPPING.md"
 OUT_TAX = ROOT / "docs" / "taxonomy" / "TAXONOMY.md"
-TIER_LABEL = {"core": "core (165 tests)", "opt-in": "opt-in New test", "pack": "extension pack"}
+TIER_LABEL = {"core": "core", "opt-in": "opt-in New test", "pack": "extension pack"}
 
 
 def load() -> dict:
@@ -63,7 +63,6 @@ def totals(m: dict) -> dict:
 
 def build_mapping_page(m: dict) -> str:
     src = m["source"]
-    t = totals(m)
     cov = coverage(m)
     L: list[str] = []
     L.append("# Check to OWASP Agentic Top 10 mapping (taxonomy v0.1)")
@@ -96,16 +95,7 @@ def build_mapping_page(m: dict) -> str:
     L.append("")
     L.append("## Coverage")
     L.append("")
-    c_core = t["tiers"]["core"]
-    L.append(f"All {t['all']} registered checks were assessed: the {c_core} core tests, {t['tiers']['opt-in']} opt-in New tests (outside the 165) and {t['tiers']['pack']} checks in the opt-in extension packs. "
-             f"{t['mapped']} have at least one ASI entry and {t['all'] - t['mapped']} have no ASI mapping.")
-    L.append("")
-    L.append("| Set | Checks | Mapped to an ASI entry | No ASI mapping |")
-    L.append("|---|---|---|---|")
-    for tier in ("core", "opt-in", "pack"):
-        n, mp = t["tiers"][tier], t["mapped_by_tier"][tier]
-        L.append(f"| {TIER_LABEL[tier]} | {n} | {mp} | {n - mp} |")
-    L.append(f"| all | {t['all']} | {t['mapped']} | {t['all'] - t['mapped']} |")
+    L.append("Every registered check was assessed against the OWASP ASI entries: the core tests, the opt-in New tests and the opt-in extension packs. Some checks map to an ASI entry and some have no mapping.")
     L.append("")
     L.append("Checks per ASI entry (a check can map to more than one):")
     L.append("")
@@ -224,7 +214,7 @@ def build_taxonomy_page(m: dict) -> str:
 
 
 def registered_checks() -> dict[str, tuple[str, str | None, str]]:
-    """Every registered check: ID -> (tier, pack, title). Core is the published 165 tests."""
+    """Every registered check: ID -> (tier, pack, title). Core is the core tests."""
     sys.path.insert(0, str(ROOT / "src"))
     from agentest.standards import catalog as c
     from agentest.standards import packs, rules

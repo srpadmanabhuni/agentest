@@ -4,7 +4,7 @@ This is a draft section for the next release notes. It does not publish a releas
 
 ## Thank you, contributors
 
-16 people outside the maintainer team had pull requests merged since v3.8.0 (list built on 30 Nov 2026 from merged pull requests; the published count of 165 tests is unchanged by this file). Thank you. The full list, with every merged pull request, is in [CONTRIBUTORS.md](../CONTRIBUTORS.md).
+16 people outside the maintainer team had pull requests merged since v3.8.0 (list built on 30 Nov 2026 from merged pull requests; the published count of the core tests is unchanged by this file). Thank you. The full list, with every merged pull request, is in [CONTRIBUTORS.md](../CONTRIBUTORS.md).
 
 - [@Aadithya-kl](https://github.com/Aadithya-kl): [#349](https://github.com/srpadmanabhuni/agentest/pull/349), [#350](https://github.com/srpadmanabhuni/agentest/pull/350)
 - [@AdithyaKotian](https://github.com/AdithyaKotian): [#326](https://github.com/srpadmanabhuni/agentest/pull/326), [#409](https://github.com/srpadmanabhuni/agentest/pull/409), [#446](https://github.com/srpadmanabhuni/agentest/pull/446), [#476](https://github.com/srpadmanabhuni/agentest/pull/476)

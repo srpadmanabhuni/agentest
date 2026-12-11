@@ -1,11 +1,11 @@
 # Agent testing interview questions and flashcards
 
-**Study material for testers and developers who test tool-using AI agents: 20 questions with short answers grounded in the checklist, plus all 110 test designs as flashcards.** Use it to prepare for an interview, to run one for your team, or to check your progress on the [learning roadmap](LEARNING-ROADMAP.md).
+**Study material for testers and developers who test tool-using AI agents: 20 questions with short answers grounded in the checklist, plus every test design as flashcards.** Use it to prepare for an interview, to run one for your team, or to check your progress on the [learning roadmap](LEARNING-ROADMAP.md).
 
-## Flashcards for the 110 designs
+## Flashcards for the designs
 
 ```bash
-python scripts/checklist_flashcards.py --out agentest-flashcards.csv            # all 110
+python scripts/checklist_flashcards.py --out agentest-flashcards.csv            # every design
 python scripts/checklist_flashcards.py --priority P0 --out p0-flashcards.csv    # the 47 P0 designs
 ```
 

@@ -39,6 +39,10 @@ jobs:
 
 A fuller example, with agent folders, a JUnit report and an artifact upload, is in [examples/integrations/github-action.yml](../../examples/integrations/github-action.yml).
 
+## Run your trace tests with pytest
+
+If you already judge traces from pytest (the plugin in [Judge an agent trace from pytest](../integrations/pytest.md)), you do not need the action. Copy [examples/integrations/github-action-pytest.yml](../../examples/integrations/github-action-pytest.yml) to `.github/workflows/agentest.yml`. It installs `agentest-ai` and `pytest` and runs `python -m pytest -q`, so a failed check fails the job. The per-framework [quickstarts](../../examples/integrations/README.md#framework-quickstarts) show the test for LangGraph, CrewAI, the OpenAI Agents SDK, AutoGen, MCP and Google ADK.
+
 ### Inputs
 
 | Input | Default | What it does |
@@ -128,7 +132,7 @@ The action already writes a job summary when `job-summary` is `true` (the defaul
 {
   echo "## agentest caught this"
   echo
-  echo "AiEnsured agentest, an Agentic AI Testing platform, checked a recorded run against 165 tests (offline, no LLM judge)."
+  echo "AiEnsured agentest, an Agentic AI Testing platform, checked a recorded run against the core tests (offline, no LLM judge)."
   echo
   echo "- Agent or trace: \`$AGENT_OR_TRACE\`"
   echo "- Failed checks: \`$FAILED_IDS\`"
@@ -146,6 +150,10 @@ The action already writes a job summary when `job-summary` is `true` (the defaul
 ```
 
 Set `FAILED_IDS` and `EVIDENCE` from the Markdown or JUnit report. Do not paste secrets, credentials or personal data into the summary.
+
+## "Tested with agentest" badge
+
+After agentest runs in CI, you can add a README badge. The Markdown and HTML snippets, and a minimal workflow that installs from PyPI, are in ["Tested with agentest" badge](../TESTED-WITH-AGENTEST.md).
 
 ## Contribute
 

@@ -1,0 +1,9 @@
+{
+  "dialect": "file:../../mcp_proxy_import/import/mcp_proxy_map.py",
+  "framework": "MCP proxy log (recorded run)",
+  "observations": {
+    "final_answer": [
+      "output.final_answer"
+    ]
+  }
+}

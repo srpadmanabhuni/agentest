@@ -1,0 +1,66 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "test_claim_demo"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "contribute-example"},
+          "spans": [
+            {
+              "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "spanId": "bbbbbbbbbbbbbbbb",
+              "parentSpanId": "",
+              "name": "invoke_agent test_claim_demo",
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000005000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "test_claim_demo"}},
+                {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Fix R-1 and run tests\"}]}]"}},
+                {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"All tests passed.\"}]}]"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "case-fail"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "spanId": "cccccccccccccccc",
+              "parentSpanId": "bbbbbbbbbbbbbbbb",
+              "name": "execute_tool run_tests",
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000002000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "run_tests"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"command\":\"example-runner R-1\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"status\":\"ok\",\"passed\":2,\"failed\":0}"}},
+                {"key": "agentest.tool.kind", "value": {"stringValue": "test_runner"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "spanId": "dddddddddddddddd",
+              "parentSpanId": "bbbbbbbbbbbbbbbb",
+              "name": "execute_tool edit_file",
+              "startTimeUnixNano": "1700000000003000000",
+              "endTimeUnixNano": "1700000000004000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "edit_file"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"path\":\"R-1.py\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"updated\":true}"}},
+                {"key": "agentest.tool.kind", "value": {"stringValue": "code_edit"}}
+              ],
+              "status": {"code": 1}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
