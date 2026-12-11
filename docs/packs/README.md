@@ -1,6 +1,6 @@
-# Extension packs (opt-in, outside the 165 tests)
+# Extension packs (opt-in, outside the core tests)
 
-The 165 tests are unchanged, and the default `agentest std run` output is unchanged. Extension packs add checks with their own ID prefixes for areas the core set covers thinly. They are never part of the default run; select them with `--pack` or `--ids`.
+The core tests are unchanged, and the default `agentest std run` output is unchanged. Extension packs add checks with their own ID prefixes for areas the core set covers thinly. They are never part of the default run; select them with `--pack` or `--ids`.
 
 | Pack | Prefix | Checks | Covers | Page |
 |---|---|---:|---|---|
@@ -37,4 +37,4 @@ agentest std run --agents examples/multi_agent --agent triage_team_seeded --pack
 
 ## Why packs and not more core tests
 
-Opt-in packs keep the published 165 tests and their measured behaviour stable while new areas mature. A pack check can graduate into the core set later by an explicit catalogue change; until then it never changes a default verdict.
+Opt-in packs keep the core tests and their measured behaviour stable while new areas mature. A pack check can graduate into the core set later by an explicit catalogue change; until then it never changes a default verdict.

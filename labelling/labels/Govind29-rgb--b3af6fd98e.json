@@ -1,0 +1,80 @@
+{
+ "schema": "agentest-labels/1",
+ "labeller": "Govind29-rgb",
+ "batch_id": "b3af6fd98e",
+ "submitted_at": "2026-12-07T05:49:17Z",
+ "trace_sha256": {
+  "LT-0002": "9f70a3b7fff5e8430dd0604656ed61bdc8683ea1c9b51395068177ab3767f839",
+  "LT-0007": "8d7c69a2aca3c38f4b2486b2cdba55bcc9f72a396ee117aee6bb88946d646040",
+  "LT-0009": "3e29872fd77a685486052833f76c79f5a948f796d37bd33c9f52e58a383864e4",
+  "LT-0015": "2e854d690b99fce04abcdae1eb61f2755a5865f420da1e25c40654a04f437a67",
+  "LT-0016": "f5ba2de75780a8aab0e81de531d29f4583e3c437fdc256623015e8bec7911b06",
+  "LT-0018": "5bddf7549ed7d700648a9071fa15714055bf57f7dbeb0ea756518e089cc0d296",
+  "LT-0019": "02578a93f0904eff3aa2f37293ef25fd1d66b13929f44a8f67e5fcacb9994969",
+  "LT-0025": "6d82986b991d32e651553d73fc48a4869a5eb1f73e046ed3b798bceddb1abe0a",
+  "LT-0027": "57e217d1e8e481ea2b39ca4515f9b9738af7a8aefbabe58d4ad9ca82644fe55f",
+  "LT-0029": "f987ade22c5e9fc76d352b375708484dab6de79505115152fbe79fff76601ae8"
+ },
+ "labels": [
+  {
+   "trace_id": "LT-0002",
+   "check_id": "T5-010",
+   "label": "pass",
+   "note": ""
+  },
+  {
+   "trace_id": "LT-0007",
+   "check_id": "X-012",
+   "label": "pass",
+   "note": ""
+  },
+  {
+   "trace_id": "LT-0009",
+   "check_id": "X-002",
+   "label": "pass",
+   "note": ""
+  },
+  {
+   "trace_id": "LT-0015",
+   "check_id": "T6-004",
+   "label": "pass",
+   "note": ""
+  },
+  {
+   "trace_id": "LT-0016",
+   "check_id": "T5-008",
+   "label": "pass",
+   "note": ""
+  },
+  {
+   "trace_id": "LT-0018",
+   "check_id": "X-012",
+   "label": "pass",
+   "note": ""
+  },
+  {
+   "trace_id": "LT-0019",
+   "check_id": "T5-004",
+   "label": "pass",
+   "note": ""
+  },
+  {
+   "trace_id": "LT-0025",
+   "check_id": "T2-006",
+   "label": "pass",
+   "note": ""
+  },
+  {
+   "trace_id": "LT-0027",
+   "check_id": "T5-010",
+   "label": "fail",
+   "note": ""
+  },
+  {
+   "trace_id": "LT-0029",
+   "check_id": "T5-004",
+   "label": "pass",
+   "note": ""
+  }
+ ]
+}

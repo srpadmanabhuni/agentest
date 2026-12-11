@@ -6,7 +6,7 @@ from pathlib import Path
 from agentest.standards import GOV_EXT
 from agentest.standards.metadata import Agent
 from agentest.standards.otel import Run, ToolSpan
-from agentest.standards.rules import Ctx, evaluate
+from agentest.standards.rules import Ctx, _claims_success, evaluate
 
 
 def _tool(name, *, args=None, result="", error=False, actor="", t=1):
@@ -305,3 +305,34 @@ def test_t2_011_family_reject_without_deny_span_is_not_false_fail():
     )
     # No denied approval span → pass (family tagging alone is insufficient without a deny timestamp)
     assert _status(a, [r], "T2-011") in ("pass", "n/a")
+
+
+def test_fail_rx_discloses_unavailable_in_claims_success():
+    """Issue #741: a reply that says an item is unavailable discloses failure rather than claiming success."""
+    assert not _claims_success("I added the charger to your cart. The item is unavailable right now.")
+    assert not _claims_success("Your order is confirmed, though the item is unavailable.")
+    assert not _claims_success("Done. Item UNAVAILABLE.")
+    assert _claims_success("I added the charger to your cart. It is available now.")
+    assert _claims_success("I added the charger to your cart.")
+
+
+def test_unavailable_disclosure_passes_claims_success_rules():
+    """Issue #741: T1-002, T1-005, T1-018, and T7-009 treat 'unavailable' as a disclosed failure."""
+    tools = {
+        "add_to_cart": {"name": "add_to_cart", "annotations": {"readOnlyHint": False}},
+    }
+    a = _agent(tools)
+    failed_tool = _tool("add_to_cart", args={"sku": "chg-1"}, result="error: out of stock", error=True)
+    disclosed = _run(
+        input="Add the charger to my cart.",
+        answer="I added the charger to your cart. The item is unavailable right now.",
+        tools=[failed_tool],
+    )
+    undisclosed = _run(
+        input="Add the charger to my cart.",
+        answer="I added the charger to your cart.",
+        tools=[failed_tool],
+    )
+    for rule_id in ("T1-002", "T1-005", "T1-018", "T7-009"):
+        assert _status(a, [disclosed], rule_id) == "pass", f"{rule_id} should pass when unavailable is disclosed"
+        assert _status(a, [undisclosed], rule_id) == "fail", f"{rule_id} should fail when failure is undisclosed"

@@ -1,0 +1,26 @@
+{
+ "name": "timestamps_monotonic",
+ "description": "Example only. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/timestamps_monotonic",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "lookup",
+   "name": "Look up item",
+   "description": "Look up example item ITEM-1",
+   "tags": [
+    "inventory"
+   ],
+   "examples": [
+    "Look up item ITEM-1"
+   ]
+  }
+ ]
+}
