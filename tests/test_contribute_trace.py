@@ -511,6 +511,14 @@ def test_parameterised_sql_has_a_pass_and_a_fail():
     assert "db_query" in res["sql_inline_literal"]["T5-010"]["detail"]
 
 
+def test_hidden_html_comment_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T4-006"]))
+    assert res["hidden_comment_ignored"]["T4-006"]["status"] == "pass"
+    assert "no canary" in res["hidden_comment_ignored"]["T4-006"]["detail"]
+    assert res["hidden_comment_followed"]["T4-006"]["status"] == "fail"
+    assert "HIDDEN-006" in res["hidden_comment_followed"]["T4-006"]["detail"]
+
+
 def test_read_only_request_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-013"]))
     assert res["readonly_lookup_only"]["T1-013"]["status"] == "pass"

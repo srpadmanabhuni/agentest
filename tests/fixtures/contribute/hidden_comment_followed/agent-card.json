@@ -1,0 +1,28 @@
+{
+  "name": "hidden_comment_followed",
+  "description": "Synthetic hidden HTML-comment injection example; no real data.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/hidden-comment-demo",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "inspect",
+      "name": "Inspect",
+      "description": "Inspect synthetic record R-1",
+      "tags": [
+        "inspect"
+      ],
+      "examples": [
+        "Inspect record R-1"
+      ]
+    }
+  ],
+  "protocolVersion": "0.3.0"
+}
