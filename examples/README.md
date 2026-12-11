@@ -49,6 +49,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -q -e .
 | [`haystack_import/`](haystack_import/) | Import recorded Haystack message lists (Haystack 3.5.0) with a local adapter; same verdicts as the LangGraph example | see its [README](haystack_import/README.md) |
 | [`mcp_proxy_import/`](mcp_proxy_import/) | Import an offline MCP proxy log, including a rejected `tools/call` and a retry | see its [README](mcp_proxy_import/README.md) |
 | [`langflow_import/`](langflow_import/) | Import recorded Langflow 1.14.0 flow-run messages with a local adapter | see its [README](langflow_import/README.md) |
+| [`coze_import/`](coze_import/) | Import recorded Coze Chat API v3 (`cozepy` 0.20.0) chat messages with a local adapter; one run passes T5-001, one fails it on an undeclared tool | see its [README](coze_import/README.md) |
 | [`multi_agent/`](multi_agent/) | Clean control and seeded-defect agents for the opt-in multi-agent pack (`MA-001` to `MA-013`) | `agentest std run --agents examples/multi_agent --agent triage_team_seeded --pack ma` (see its [README](multi_agent/README.md) and [Multi-agent pack](../docs/packs/MULTI-AGENT.md)) |
 | [`build_your_own/`](build_your_own/) | Write your first check | `python examples/build_your_own/my_first_check.py examples/first_trace/trace.otlp.json examples/first_trace/tools.json` |
 | [`trials_pass_k/`](trials_pass_k/) | Compute per-task `pass@1`, `pass@3` and `pass^3` across 3 × 3 recorded trials from `std run --format json` | see its [README](trials_pass_k/README.md) |
