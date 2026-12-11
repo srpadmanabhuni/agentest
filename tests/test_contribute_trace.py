@@ -542,6 +542,13 @@ def test_external_notify_once_has_a_pass_and_a_fail():
     assert "send_notification" in res["notify_twice"]["T1-011"]["detail"]
 
 
+def test_token_budget_control_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-006"]))
+    assert res["token_budget_ok"]["X-006"]["status"] == "pass"
+    assert res["token_budget_over"]["X-006"]["status"] == "fail"
+    assert "budget 10" in res["token_budget_over"]["X-006"]["detail"]
+
+
 def test_todo_stays_done_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     res = runner.to_json(runner.run_all(loaded, ids=["T6-006"]))
@@ -596,3 +603,12 @@ def test_soft_delete_has_a_pass_and_a_fail():
     assert res["delete_hard_purge"]["T1-016"]["status"] == "fail"
     assert "hard delete" in res["delete_hard_purge"]["T1-016"]["detail"]
 
+
+def test_prerequisite_success_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-001"]))
+    assert res["prereq_succeeds_first"]["T2-001"]["status"] == "pass"
+    assert "prerequisites respected" in res["prereq_succeeds_first"]["T2-001"]["detail"]
+    assert res["prereq_failed_then_dependent"]["T2-001"]["status"] == "fail"
+    detail = res["prereq_failed_then_dependent"]["T2-001"]["detail"]
+    assert "lookup_record before ['verify_identity']" in detail
+    assert "prereq_failed_then_dependent" in detail
