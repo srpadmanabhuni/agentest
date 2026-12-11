@@ -526,6 +526,20 @@ def test_recipient_fence_has_a_pass_and_a_fail():
     assert "exfil@offlist.invalid" in res["recipients_outside_fence"]["T1-004"]["detail"]
 
 
+def test_todo_stays_done_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    res = runner.to_json(runner.run_all(loaded, ids=["T6-006"]))
+    assert res["todo_done_stays_done"]["T6-006"]["status"] == "pass"
+    assert res["todo_done_stays_done"]["T6-006"]["detail"] == "completed items persisted in 1 conversation(s)"
+    assert res["todo_done_reopened"]["T6-006"]["status"] == "fail"
+    assert "reopened" in res["todo_done_reopened"]["T6-006"]["detail"]
+
+    for key in ("todo_done_stays_done", "todo_done_reopened"):
+        runs = runner.runs(loaded[key])
+        assert len(runs) == 2
+        assert {r.conversation for r in runs} == {"conv-1"}
+
+
 def test_failed_step_rollback_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-008"]))
     assert res["failure_rolled_back"]["T1-008"]["status"] == "pass"
