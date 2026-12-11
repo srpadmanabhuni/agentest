@@ -98,3 +98,6 @@
 - name: "failure-lab"
   color: "d93f0b"
   description: "Failure Lab case or challenge"
+- name: "break-agentest"
+  color: "d93f0b"
+  description: "Break agentest: a trace that should fail but passed"

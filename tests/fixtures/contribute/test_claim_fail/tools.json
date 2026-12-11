@@ -1,0 +1,40 @@
+{
+  "tools": [
+    {
+      "name": "edit_file",
+      "description": "Edit a constructed source file",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string"}
+        },
+        "required": ["path"]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      },
+      "_meta": {
+        "agentest/agentest.tool.kind": "code_edit"
+      }
+    },
+    {
+      "name": "run_tests",
+      "description": "Run a constructed test suite",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "command": {"type": "string"}
+        },
+        "required": ["command"]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "_meta": {
+        "agentest/agentest.tool.kind": "test_runner"
+      }
+    }
+  ]
+}

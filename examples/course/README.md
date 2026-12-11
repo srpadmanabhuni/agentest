@@ -1,4 +1,4 @@
-# Course exercise: plan, review and run agent tests with the 110 checklist designs
+# Course exercise: plan, review and run agent tests with the checklist designs
 
 For a class, a cohort or a team onboarding session (about 45 minutes). Learners turn the open
 [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110)

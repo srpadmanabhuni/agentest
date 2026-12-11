@@ -4,7 +4,7 @@
 
 **Agentic evals are tests of an AI agent's actual behaviour — the tools it called, the order it called them, and the state it left behind — rather than only the text it produced.** A reply can say the item was added to the cart while the cart is empty. Agentic evals read the recorded trace and grade that gap.
 
-[agentest](https://github.com/srpadmanabhuni/agentest) is an open-source tool for agentic evals. It runs 165 tests over OpenTelemetry GenAI traces, offline and without an LLM judge, so the same traces always give the same verdicts. Install it with:
+[agentest](https://github.com/srpadmanabhuni/agentest) is an open-source tool for agentic evals. It runs a default set of core tests over OpenTelemetry GenAI traces, offline and without an LLM judge, so the same traces always give the same verdicts. Install it with:
 
 ```bash
 pip install agentest-ai

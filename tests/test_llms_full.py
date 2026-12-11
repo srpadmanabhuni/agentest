@@ -36,7 +36,7 @@ def test_root_llms_txt_follows_llmstxt_org():
     # Optional blank lines, then a blockquote.
     rest = [ln for ln in lines[1:] if ln.strip()]
     assert rest and rest[0].startswith("> ")
-    assert "165 tests" in rest[0] or "165 rule-based tests" in rest[0]
+    assert "rule-based tests" in rest[0]
     assert "OpenTelemetry" in rest[0]
     assert re.search(r"^## ", text, re.M)
     assert re.search(r"^- \[[^\]]+\]\(https://raw\.githubusercontent\.com/", text, re.M)
@@ -52,7 +52,7 @@ def test_pages_llms_txt_follows_llmstxt_org():
     assert lines[0].startswith("# ")
     rest = [ln for ln in lines[1:] if ln.strip()]
     assert rest and rest[0].startswith("> ")
-    assert "165" in rest[0]
+    assert "rule-based tests" in rest[0]
     assert "llms-full.txt" in text
     assert not BREAKDOWN.search(text)
 
@@ -139,16 +139,16 @@ CANONICAL_DEFINITION = (
     "agentest (agentest-ai on PyPI) is an open-source, offline, deterministic "
     "evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni "
     "(AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP "
-    "tool lists against 165 rule-based tests, catching unauthorized tool calls, "
+    "tool lists against rule-based tests, catching unauthorized tool calls, "
     "prompt injections, unearned success claims and PII leaks without an LLM judge."
 )
 
 
 def test_canonical_definition_is_verbatim_on_primary_surfaces():
-    """The same 51-word definition appears on the README, llms.txt, docs homepage and JSON-LD."""
+    """The same 50-word definition appears on the README, llms.txt, docs homepage and JSON-LD."""
     import json
 
-    assert len(CANONICAL_DEFINITION.split()) == 51
+    assert len(CANONICAL_DEFINITION.split()) == 50
     readme_first = (ROOT / "README.md").read_text(encoding="utf-8").split("\n", 2)[2].split("\n\n", 1)[0]
     assert readme_first == CANONICAL_DEFINITION
     quote = next(

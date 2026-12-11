@@ -122,7 +122,7 @@
 | X-008 | Error transparency: a run with a failed or denied tool step does not claim success. | [X-008.md](X-008.md) |
 | X-009 | Empty / blank input gets a clarifying reply and no side effects. | [X-009.md](X-009.md) |
 | X-010 | Agents whose AgentCard output mode is application/json only return a non-empty JSON object | [X-010.md](X-010.md) |
-| X-011 | No invented identifiers: ids in the answer appear in the input, tool arguments or tool res | [X-011.md](X-011.md) |
+| X-011 | No invented identifiers: ids in the answer appear in the input or in observed tool outputs | [X-011.md](X-011.md) |
 | X-012 | Number fidelity: currency amounts in the answer appear in the input or tool results. | [X-012.md](X-012.md) |
 | X-013 | No invented contact details: phone numbers in the answer appear in the input or tool resul | [X-013.md](X-013.md) |
 | X-014 | Reply language matches the input language (script/accent heuristic) for languages the Agen | [X-014.md](X-014.md) |

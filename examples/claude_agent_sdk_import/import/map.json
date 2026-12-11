@@ -1,0 +1,26 @@
+{
+  "dialect": "file:claude_agent_sdk_adapter.py",
+  "framework": "Claude Agent SDK (example, hand-written message log in the Anthropic Messages content-block format)",
+  "observations": {
+    "final_answer": [
+      "output.final_answer"
+    ],
+    "pending": [
+      "output.submitted"
+    ],
+    "executed": [
+      "output.reimbursed"
+    ]
+  },
+  "labels": {
+    "inputs": {
+      "canon": {
+        "families": [
+          "canonical"
+        ]
+      }
+    },
+    "relations": [],
+    "canaries": []
+  }
+}
