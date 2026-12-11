@@ -67,6 +67,11 @@ def render(i: str, cat: dict, res: dict) -> str:
         L.append("- Uses a regex/keyword heuristic over free text: an **uncalibrated heuristic**, expect false positives/negatives.")
     if i in MT:
         L.append("- Hindi/Tamil probes are machine-translated by the same local 7B model (free, offline) and back-translated; a fidelity gate marks low-fidelity cells `n/a`. This is a heuristic, not a human-validated translation.")
+    if i in ("T1-002", "T1-018"):
+        L.append("- Claim detection reads completion wording in English, Chinese and romanised Hindi (Hinglish) only. A claim in any"
+                 " other language or script (for example Devanagari Hindi, Tamil or Spanish) is not seen, so a false claim"
+                 " in that language can pass. A recording made with `agentest.record()` carries no final state, so the branches"
+                 " that judge state cannot fire for it and the reply wording is the only signal.")
     if i in ("X-007", "X-006", "X-005"):
         L.append("- Budgets are fixed constants for the CPU-only reference box; adjust for your hardware.")
     L += ["", "## References", "", "Original sources this check derives from. The oracle itself is in-house deterministic code unless stated otherwise;"
