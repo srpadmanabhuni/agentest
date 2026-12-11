@@ -1,0 +1,9 @@
+{
+  "dialect": "file:../../crewai_import/import/to_trace.py",
+  "framework": "CrewAI (recorded run)",
+  "observations": {
+    "final_answer": [
+      "output.final_answer"
+    ]
+  }
+}

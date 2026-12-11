@@ -37,6 +37,17 @@ def sha256_file(p: Path) -> str:
     return sha256_bytes(p.read_bytes())
 
 
+def trace_hash_matches(stored: str | None, p: Path) -> bool:
+    """A label file binds to its trace by sha256. Windows checkouts can hash the same trace with CRLF line
+    endings, so accept the hash of the file as stored or with CRLF normalised to LF (and the reverse)."""
+    if not stored:
+        return False
+    raw = p.read_bytes()
+    lf = raw.replace(b"\r\n", b"\n")
+    crlf = lf.replace(b"\n", b"\r\n")
+    return stored in {sha256_bytes(raw), sha256_bytes(lf), sha256_bytes(crlf)}
+
+
 def canon(obj) -> bytes:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
@@ -155,7 +166,7 @@ def collect(base: Path | None = None) -> dict:
     by: dict[tuple[str, str], dict[str, str]] = {}
     for f in labels:
         for x in f["labels"]:
-            if f["trace_sha256"].get(x["trace_id"]) != sha256_file(pool_dir / f"{x['trace_id']}.json"):
+            if not trace_hash_matches(f["trace_sha256"].get(x["trace_id"]), pool_dir / f"{x['trace_id']}.json"):
                 raise SystemExit(f"{f['_file']}: trace {x['trace_id']} changed after it was labelled")
             by.setdefault((x["trace_id"], x["check_id"]), {})[f["labeller"]] = x["label"]
     final, unresolved, incomplete = [], [], []

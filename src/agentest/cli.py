@@ -25,7 +25,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     parser = argparse.ArgumentParser(
         prog="agentest", formatter_class=argparse.RawDescriptionHelpFormatter,
-        description="pytest for AI Agents: 165 deterministic tests over OpenTelemetry GenAI traces",
+        description="pytest for AI Agents: deterministic tests over OpenTelemetry GenAI traces",
         epilog="quickstart:\n  pip install agentest-ai\n  agentest demo\n"
                "  # offline, no trace file of your own; prints pass/fail/n/a counts and a few findings\n"
                "  # write an HTML report with: agentest demo --html\n"
@@ -296,7 +296,8 @@ def _cmd_list_new_tests(args: argparse.Namespace) -> int:
         print(json.dumps(listed, indent=2))
     else:
         for r in listed:
-            print(f"{r['id']}  [{r.get('article_test', '')}] {r['title']}  [opt-in]")
+            tag = f"[{r['article_test']}] " if r.get("article_test") else ""
+            print(f"{r['id']}  {tag}{r['title']}  [opt-in]")
         if shipped:
             print(f"{len(rows)} New test(s) and {len(shipped)} shipped design(s) (opt-in)")
         else:
@@ -351,9 +352,12 @@ def _cmd_run(args: argparse.Namespace) -> int:
     out = Path(args.out) if args.out else local.DEFAULT_RESULTS
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(saved, indent=1))
+    from agentest.standards import reports
+
     res = saved["results"]
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
     print(f"pack {saved['pack']}: {tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a; saved to {out}")
+    print(reports.NA_LEGEND)
     print("next: agentest report --format markdown" + (f" --input {out}" if args.out else ""))
     return 1 if args.strict and tot["fail"] else 0
 
@@ -474,6 +478,8 @@ def format_demo_report(
     def p(text: str, code: str) -> str:
         return _paint(text, code, color)
 
+    from agentest.standards import reports
+
     lines = [
         f"{p('agentest ' + version, bold)}  ·  bundled sample {p(agent, '36')}",
         "",
@@ -483,6 +489,7 @@ def format_demo_report(
         + p(f"{tot['fail']} failed", red)
         + "    "
         + p(f"{tot['n/a']} n/a", yellow),
+        "  " + p(reports.NA_LEGEND, dim),
         "",
     ]
     if findings:
@@ -501,9 +508,11 @@ def format_demo_report(
     elif tot["fail"] == 0:
         lines.append("  No failures on this sample.")
         lines.append("")
-    if lead and row.get(lead, {}).get("status") == "pass":
+    if lead and row.get(lead, {}).get("status") in ("pass", "n/a"):
         title = _finding_title(lead)
-        lines.append(f"    {p('PASS', green + ';1')}  {p(lead, bold)}" + (f"  {title}" if title else ""))
+        st = row[lead]["status"]
+        badge = p("PASS", green + ";1") if st == "pass" else p(reports.format_check_status(lead, st), yellow + ";1")
+        lines.append(f"    {badge}  {p(lead, bold)}" + (f"  {title}" if title else ""))
         if row[lead].get("detail"):
             lines.append(f"          {p(row[lead]['detail'], dim)}")
         lines.append("")

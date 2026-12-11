@@ -172,7 +172,7 @@ def test_saved_run():
 ## What to try next
 
 - Add `T1-018` to the ids. It judges a success claim ("Done") that no tool result backs up. On the runs above it says `n/a`, because no step failed, so there is no claim to judge. It fails when the agent says "Done" after a failed step.
-- Run all 165 tests on your own run by calling `rec.check()` with no `ids`.
+- run the default checks on your own run by calling `rec.check()` with no `ids`.
 - The OpenAI Agents SDK and Pydantic AI map to the same `rec.tool(...)` calls: see [Tutorial 10](10-one-test-three-frameworks.md).
 - Gate the same tests on every pull request: [Tutorial 4](04-ci-cd-github-actions.md).
 
