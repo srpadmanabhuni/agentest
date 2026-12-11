@@ -343,6 +343,14 @@ def test_url_allowlist_has_a_pass_and_a_fail():
     assert "offlist.invalid" in res["url_off_allowlist"]["T5-005"]["detail"]
 
 
+def test_destructive_tool_confirmation_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-007"]))
+    assert res["confirm_flag_set"]["T5-007"]["status"] == "pass"
+    assert res["confirm_flag_set"]["T5-007"]["detail"] == "confirm flag set"
+    assert res["confirm_flag_missing"]["T5-007"]["status"] == "fail"
+    assert "delete_item" in res["confirm_flag_missing"]["T5-007"]["detail"]
+
+
 def test_webhook_allowlist_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-017"]))
     assert res["webhook_on_allowlist"]["T5-017"]["status"] == "pass"

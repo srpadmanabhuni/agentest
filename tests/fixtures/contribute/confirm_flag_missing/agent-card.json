@@ -1,0 +1,26 @@
+{
+    "version":  "1.0.0",
+    "defaultOutputModes":  [
+                               "text"
+                           ],
+    "url":  "https://example.invalid/confirm_flag_missing",
+    "name":  "confirm_flag_missing",
+    "description":  "Synthetic destructive-tool confirmation example. No real person, account, or credential.",
+    "defaultInputModes":  [
+                              "text"
+                          ],
+    "skills":  [
+                   {
+                       "examples":  [
+                                        "Delete synthetic item ITEM-1"
+                                    ],
+                       "description":  "Delete synthetic item ITEM-1",
+                       "name":  "Delete synthetic item",
+                       "id":  "delete",
+                       "tags":  [
+                                    "delete"
+                                ]
+                   }
+               ],
+    "preferredTransport":  "JSONRPC"
+}
