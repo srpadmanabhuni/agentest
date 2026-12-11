@@ -65,7 +65,7 @@ The rest of this page explains what an agent test is and how to read a longer sa
 
 **agentest catches AI agents that say "done" when they did not do it.** [Watch the 56-second demo](assets/agentest-demo-empty-cart.mp4).
 
-**Test AI agents with 165 tests. Open source, deterministic, and framework-independent.** Find out in 60 seconds, with no API key, no network and no model.
+**Test AI agents with a default set of core tests. Open source, deterministic, and framework-independent.** Find out in 60 seconds, with no API key, no network and no model.
 
 [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](../LICENSE) [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](../pyproject.toml) [![Hugging Face checklist](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Checklist%20110-yellow.svg)](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110)
 
@@ -79,7 +79,7 @@ The rest of this page explains what an agent test is and how to read a longer sa
 
 | If you build agents | If you test them |
 |---|---|
-| Catch broken tool calls, unearned "Done!" replies and prompt injection before your users do. | Get 165 tests instead of writing your own from scratch. |
+| Catch broken tool calls, unearned "Done!" replies and prompt injection before your users do. | Get a default set of core tests instead of writing your own from scratch. |
 | Works from the traces your agent already records, so it fits any framework: no wrapper, no SDK, your agent never imports agentest. | Every verdict is a deterministic `pass`, `fail` or `n/a` with an evidence line. No LLM judge, so no flaky scores. |
 | Gate CI in one line: add `--strict` and the command exits 1 on any `fail`. | Reads open OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists. |
 
@@ -94,7 +94,7 @@ The rest of this page explains what an agent test is and how to read a longer sa
 
 ## What makes agentest different
 
-**One open suite of 165 tests for responsible agentic AI, judged from what your agent actually did.** Each point is backed by a file or a test in this repo.
+**One open suite of tests for responsible agentic AI, judged from what your agent actually did.** Each point is backed by a file or a test in this repo.
 
 - **Four pillars in one run.** Evals (task success and reliability), security (prompt injection, tool allowlists, authorisation), privacy (identity checks, masking) and responsible behaviour (human approval, audit trails, fairness under rewording). See the [framework](FRAMEWORK.md) and [per-ID pages](tests/README.md).
 - **It checks what the agent did, not only what it said.** T1-005 and T1-018 compare the final reply with the recorded tool steps, so "Done!" after a failed call is flagged ([T1-018](tests/T1-018.md)).
@@ -103,7 +103,7 @@ The rest of this page explains what an agent test is and how to read a longer sa
 - **Open standards in, open formats out.** It reads OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists. It writes JUnit, SARIF, JSON, HTML, Markdown and CSV, and `--strict` exits 1 on any `fail`, so it drops into CI ([standards map](standards/STANDARDS-MAP.md), [CI guide](developers/CI.md)).
 - **Mapped to recognised controls, honestly.** Checks point to OWASP, NIST AI RMF and ISO/IEC 42001 controls they give evidence for. That is coverage, not certification ([standards map](standards/STANDARDS-MAP.md)).
 - **Honest about gaps.** A check with no evidence says `n/a`, never a silent pass, and known limits are listed ([Reading the report](READING-THE-REPORT.md), [How it works](HOW-IT-WORKS.md)).
-- **Paired with an open checklist.** The 110 test designs are published as the [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) dataset on Hugging Face (CC BY 4.0).
+- **Paired with an open checklist.** The test designs are published as the [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) dataset on Hugging Face (CC BY 4.0).
 
 ## What is an AI agent test?
 

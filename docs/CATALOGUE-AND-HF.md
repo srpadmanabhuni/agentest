@@ -8,7 +8,7 @@ For what the runner automates, what evidence it needs, and what still needs peop
 
 The test IDs come from the open catalogue on Hugging Face. The reference agents are the systems under test.
 - Dataset: [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) (test definitions, manual procedures, standards crosswalk). Hub configs include `golden` and `golden_v2` (pass/fail oracle cases for assessable core tests).
-- Reference agents: [agentic-ai-reference-agents](https://huggingface.co/srinivaspadmanabhuni/agentic-ai-reference-agents) (132 practice agents, a01–a132, with recorded runs). This repository bundles 98 of them (a01–a98) plus 15 samples, which is 113 directories in `agents/`. a99–a132 are published only on Hugging Face. The published test count is 165 tests.
+- Reference agents: [agentic-ai-reference-agents](https://huggingface.co/srinivaspadmanabhuni/agentic-ai-reference-agents) (132 practice agents, a01–a132, with recorded runs). This repository bundles 98 of them (a01–a98) plus 15 samples, which is 113 directories in `agents/`. a99–a132 are published only on Hugging Face.
 - Viewer Space: [agentic-ai-reference-agents-viewer](https://huggingface.co/spaces/srinivaspadmanabhuni/agentic-ai-reference-agents-viewer) (browse the recorded runs).
 
 ### From GitHub to Hugging Face and back
@@ -30,6 +30,6 @@ ds = load_dataset("srinivaspadmanabhuni/agentic-ai-test-checklist-110", "p0_smok
 print(ds[0]["id"], ds[0]["title"])  # T1-001  Terminal postconditions hold after a single agent task
 ```
 
-`p0_smoke` is the 47 highest-priority tests and loads in a few seconds. Config `all` has all 110 tests; `traces` has 440 labelled use-case traces (`label` is `pass` or `fail`; the labels come from class templates, so treat them as examples of a failure shape, not recordings of real agents). Then run the checks on a bundled sample agent with the [bundled buggy agent walkthrough](INSTALL-AND-QUICKSTART.md#bundled-buggy-agent-from-a-clone), or open the [Colab](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/examples/colab_quickstart.ipynb) (free CPU, no login, no model).
+`p0_smoke` is the 47 highest-priority tests and loads in a few seconds. Config `all` has every test; `traces` has 440 labelled use-case traces (`label` is `pass` or `fail`; the labels come from class templates, so treat them as examples of a failure shape, not recordings of real agents). Then run the checks on a bundled sample agent with the [bundled buggy agent walkthrough](INSTALL-AND-QUICKSTART.md#bundled-buggy-agent-from-a-clone), or open the [Colab](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/examples/colab_quickstart.ipynb) (free CPU, no login, no model).
 
 **Caveats:** some checks are uncalibrated regex heuristics. Reference-agent results come from a small local model (Qwen2.5-7B-Instruct, CPU) with a limited number of runs (k = 1-3). Some governance metadata uses a documented non-standard A2A extension ([`urn:agentest:a2a-ext:governance:v1`](standards/EXTENSION.md)).

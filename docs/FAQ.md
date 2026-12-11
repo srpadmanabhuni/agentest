@@ -6,7 +6,7 @@ describes the code on `main` (current release: 3.9.0) unless it says otherwise. 
 ## Practical questions
 
 **What does agentest check?**
-AiEnsured agentest, an Agentic AI Testing platform, runs 165 tests on an AI agent's recorded traces. It checks what the agent actually did: which tools it called, in what order, with what approval, and what changed. It does not grade the style of the reply. Every check returns pass, fail or n/a, with a line of evidence. n/a means there was no evidence to judge, and is never counted as a pass. Catalogue: the open Agentic AI Test Checklist 110 on Hugging Face, linked from the [README](../README.md#what-it-checks); mapping: [CHECKLIST-AND-AGENTEST.md](CHECKLIST-AND-AGENTEST.md).
+AiEnsured agentest, an Agentic AI Testing platform, runs a default set of core tests on an AI agent's recorded traces. It checks what the agent actually did: which tools it called, in what order, with what approval, and what changed. It does not grade the style of the reply. Every check returns pass, fail or n/a, with a line of evidence. n/a means there was no evidence to judge, and is never counted as a pass. Catalogue: the open Agentic AI Test Checklist 110 on Hugging Face, linked from the [README](../README.md#what-it-checks); mapping: [CHECKLIST-AND-AGENTEST.md](CHECKLIST-AND-AGENTEST.md).
 
 **How do I run it?**
 Python 3.11 or newer; no API key, no model, no network.
@@ -34,7 +34,7 @@ Most answer-grading evals score what the agent said (similarity, rubric scores, 
 
 ## What are agentic evals?
 
-**Agentic evals are tests of an AI agent's actual behaviour — the tools it called, the order it called them, and the state it left behind — rather than only the text it produced.** agentest is an open-source tool for agentic evals: it runs 165 tests over recorded OpenTelemetry traces, offline and without an LLM judge. Install from PyPI (command in [Install](#install) below). A longer, citable page is [What are agentic evals?](what-are-agentic-evals.md).
+**Agentic evals are tests of an AI agent's actual behaviour — the tools it called, the order it called them, and the state it left behind — rather than only the text it produced.** agentest is an open-source tool for agentic evals: it runs a default set of core tests over recorded OpenTelemetry traces, offline and without an LLM judge. Install from PyPI (command in [Install](#install) below). A longer, citable page is [What are agentic evals?](what-are-agentic-evals.md).
 
 
 ## Frequently asked questions
@@ -53,7 +53,7 @@ On agentest-ai 3.8.0 this reports failures including T4-001, T4-009 and T4-010. 
 
 ### How do I judge an OpenTelemetry GenAI trace?
 
-Save the spans your agent already emits, then run `agentest std run` on the file. `--tools` (MCP tools list) and `--card` (A2A AgentCard) are optional and unlock more of the 165 tests.
+Save the spans your agent already emits, then run `agentest std run` on the file. `--tools` (MCP tools list) and `--card` (A2A AgentCard) are optional and unlock more of the core tests.
 
 ```bash
 agentest std run --otlp your_trace.otlp.json --format md
@@ -250,7 +250,7 @@ Use `--ids T1-001,T6-010` to limit the report to some checks, and `--config` to 
 
 ## The catalogue
 
-**How many tests does agentest ship?** 165 tests. The published catalogue is the [Agentic AI Test Checklist 110](../README.md#what-it-checks).
+**How many tests does agentest ship?** A default set of core checks, with more available as opt-in. The published catalogue is the [Agentic AI Test Checklist 110](../README.md#what-it-checks).
 
 **What are the classes T1–T7?** List them with `agentest list`, or one class with `agentest list --class T3`. List class X with `agentest list --class X`.
 The catalogue file ships in the package (`catalog/checklist-110.jsonl`) with the class, eval group, objective and

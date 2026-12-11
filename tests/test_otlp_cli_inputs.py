@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from agentest.cli import main
+from agentest.standards.importers import is_write_from_tools
 from agentest.standards.otel import read_otlp_file
 
 FIX = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "otlp"
@@ -60,6 +61,22 @@ def test_valid_otlp_json_still_runs(capsys):
     out = capsys.readouterr().out
     assert "T2-001" in out
     assert "Traceback" not in out
+
+
+@pytest.mark.parametrize("wrapped", [False, True], ids=["result", "json-rpc-response"])
+def test_tools_list_result_and_response(tmp_path, capsys, wrapped):
+    result = json.loads((FIX / "ticket_tools.json").read_text(encoding="utf-8"))
+    payload = {"jsonrpc": "2.0", "id": 1, "result": result} if wrapped else result
+    tools = tmp_path / "tools.json"
+    tools.write_text(json.dumps(payload), encoding="utf-8")
+
+    assert main(["std", "run", "--otlp", str(TRACE), "--tools", str(tools), "--ids", "T5-001", "--format", "md"]) == 0
+    assert "| T5-001 | pass | all tools declared |" in capsys.readouterr().out
+
+    is_write = is_write_from_tools(tools)
+    assert is_write.declared == {"lookup", "file_ticket"}
+    assert not is_write("lookup")
+    assert is_write("file_ticket")
 
 
 def test_reader_still_raises_json_decode_error(tmp_path):
