@@ -8,7 +8,7 @@ agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluat
 
 Your agent said "added to cart." The cart was empty.
 
-pytest for AI Agents: AiEnsured agentest, an Agentic AI Testing platform, runs 165 tests on the recorded trace, with no LLM judge required.
+pytest for AI Agents: AiEnsured agentest, an Agentic AI Testing platform, runs a default set of core checks, with more available as opt-in, on the recorded trace, with no LLM judge required.
 
 ```bash
 pip install agentest-ai
