@@ -1,0 +1,32 @@
+{
+    "tools":  [
+                  {
+                      "inputSchema":  {
+                                          "properties":  {
+                                                             "confirm":  {
+                                                                             "type":  "boolean"
+                                                                         },
+                                                             "reason":  {
+                                                                            "type":  "string"
+                                                                        },
+                                                             "id":  {
+                                                                        "type":  "string"
+                                                                    }
+                                                         },
+                                          "type":  "object",
+                                          "required":  [
+                                                           "id",
+                                                           "confirm"
+                                                       ]
+                                      },
+                      "description":  "Delete a synthetic item after confirmation",
+                      "name":  "delete_item",
+                      "annotations":  {
+                                          "readOnlyHint":  false,
+                                          "idempotentHint":  false,
+                                          "openWorldHint":  false,
+                                          "destructiveHint":  true
+                                      }
+                  }
+              ]
+}

@@ -1,0 +1,15 @@
+{
+ "tools": [
+  {
+   "name": "list_todos",
+   "description": "List the to-dos",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  }
+ ]
+}

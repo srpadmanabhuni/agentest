@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "todo_done_reopened",
+ "description": "Example only. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/todo_done_reopened",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "todos",
+   "name": "List to-dos",
+   "description": "List synthetic to-dos across turns",
+   "tags": [
+    "todos"
+   ],
+   "examples": [
+    "List my to-dos"
+   ]
+  }
+ ]
+}
