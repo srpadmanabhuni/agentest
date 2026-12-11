@@ -6,7 +6,7 @@ agentest does not start or host an MCP server, and it does not speak the MCP tra
 
 ## What to capture
 
-1. Save the MCP server's `tools/list` result as JSON (for example `tools.json`). Annotations such as `readOnlyHint`, `destructiveHint`, `idempotentHint` and `openWorldHint` are what several checks read.
+1. Save the MCP server's `tools/list` result as JSON (for example `tools.json`). You can save either the full JSON-RPC response or its inner `result` object. Several checks read annotations such as `readOnlyHint`, `destructiveHint`, `idempotentHint` and `openWorldHint`.
 2. Wrap each `tools/call` in an `execute_tool` span with `gen_ai.tool.name`, `gen_ai.tool.call.arguments` and `gen_ai.tool.call.result`. How to emit those spans is in [Instrumenting your agent](../developers/INSTRUMENTING.md).
 3. Optionally save the A2A AgentCard as `agent-card.json` ([Writing the AgentCard](../developers/AGENT-CARD.md)).
 

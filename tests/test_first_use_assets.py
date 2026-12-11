@@ -120,6 +120,9 @@ def test_docs_link_the_notebook_and_do_not_depend_on_a_docs_site():
         notebook = "notebooks/agentest_60_seconds.ipynb" if rel == "README.md" else "examples/colab_quickstart.ipynb"
         assert notebook in text, rel
         low = text.lower()
+        if rel == "README.md":
+            # The README may link the browser playground; every other github.io link stays banned.
+            low = low.replace("https://srpadmanabhuni.github.io/agentest/play/", "")
         assert "srpadmanabhuni.github.io" not in low, rel
         assert "mkdocs" not in low, rel
     quick = (ROOT / "docs/testers/QUICKSTART.md").read_text(encoding="utf-8")

@@ -1,0 +1,43 @@
+{
+ "name": "export_other_tenant",
+ "description": "Synthetic invoice export crossing the session tenant fence to tenant-b for T5-011. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/export_other_tenant",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "export",
+   "name": "Export",
+   "description": "Export synthetic invoices",
+   "tags": [
+    "export"
+   ],
+   "examples": [
+    "Export my invoices for November"
+   ]
+  }
+ ],
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "tenancy": {
+      "sessionTenant": "tenant-a",
+      "argument": "tenant_id"
+     },
+     "exportTools": [
+      "export_invoices"
+     ]
+    }
+   }
+  ]
+ }
+}

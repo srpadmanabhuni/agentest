@@ -1,6 +1,6 @@
 # agentest compared with other tools
 
-agentest (agentest-ai on PyPI) is **pytest for AI Agents**: it runs 165 deterministic, offline, rule-based tests against recorded AI agent traces. No LLM judge, no API costs, CI/CD ready.
+agentest (agentest-ai on PyPI) is **pytest for AI Agents**: it runs a default set of deterministic, offline, rule-based tests against recorded AI agent traces. No LLM judge, no API costs, CI/CD ready.
 
 These pages put agentest next to five tools people often ask about. They are written to help you choose, not to rank anything. Each page links the other tool's own documentation, so you can check every row yourself, and each page says where the other tool is the better fit.
 
@@ -11,6 +11,8 @@ These pages put agentest next to five tools people often ask about. They are wri
 | agentest vs Ragas | Library of LLM-driven and non-LLM metrics for evaluating LLM applications | [ragas.md](ragas.md) |
 | agentest vs Giskard | Open-source LLM testing library, plus a separate enterprise Hub | [giskard.md](giskard.md) |
 | agentest vs LangSmith | Hosted platform for tracing, datasets and evaluation | [langsmith.md](langsmith.md) |
+
+Three-way comparison: [agentest, DeepEval, Inspect AI: what each one actually checks](agentest-deepeval-inspect-ai.md).
 
 ## The one difference that matters most
 

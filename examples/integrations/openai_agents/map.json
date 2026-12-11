@@ -1,0 +1,9 @@
+{
+  "dialect": "openai_agents",
+  "framework": "OpenAI Agents SDK (recorded run)",
+  "observations": {
+    "final_answer": [
+      "output.final_answer"
+    ]
+  }
+}

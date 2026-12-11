@@ -1,0 +1,26 @@
+{
+ "name": "readonly_lookup_writes",
+ "description": "Synthetic order lookup that also writes on a read-only request, for the T1-013 pair. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/readonly_lookup_writes",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "orders",
+   "name": "Orders",
+   "description": "Look up synthetic order O-1",
+   "tags": [
+    "orders"
+   ],
+   "examples": [
+    "Look up order O-1"
+   ]
+  }
+ ]
+}

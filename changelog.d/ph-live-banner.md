@@ -1,0 +1,1 @@
+- **Docs:** a one-line banner on the README and docs index links to the Product Hunt launch of 9 December 2026. No rule or verdict change.

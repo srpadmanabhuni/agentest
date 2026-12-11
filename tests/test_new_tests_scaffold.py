@@ -23,7 +23,8 @@ def test_rows_and_rules_agree():
     for i, r in new_tests().items():
         assert NT_RX.match(i) and r["class_id"] == "NT"
         assert REQUIRED <= set(r), (i, REQUIRED - set(r))
-        assert re.match(r"^A\d{3}$", r["article_test"])
+        # An empty article_test means the New test matches none of the 110 article tests (NT-049).
+        assert r["article_test"] == "" or re.match(r"^A\d{3}$", r["article_test"])
 
 
 def test_new_tests_stay_out_of_the_default_set():

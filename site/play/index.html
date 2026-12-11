@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agentest playground: run the checks on an agent trace in your browser</title>
+<meta name="description" content="Run agentest's default checks on a sample or your own AI agent trace (OTLP JSON, JSONL or protobuf) in your browser. The trace stays on your device.">
+<link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/play/">
+<meta name="theme-color" content="#14202b">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://files.pythonhosted.org" crossorigin>
+<style>
+:root{--bg:#f6f7f9;--fg:#14202b;--mut:#5b6875;--line:#dde2e8;--card:#fff;--fail:#b42318;--failbg:#fef3f2;--pass:#067647;--passbg:#ecfdf3;--na:#667085;--nabg:#f2f4f7;--acc:#1f5fbf}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header h1{font-size:1.5rem;margin:0 0 4px}
+header p{margin:0 0 4px;color:var(--mut)}
+a{color:var(--acc)}
+code,pre,textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0 16px}
+.pip{background:#14202b;color:#fff;padding:4px 10px;border-radius:6px;user-select:all}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.card h2{font-size:1.05rem;margin:0 0 10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}
+.tabs button[aria-selected=true]{background:var(--fg);color:#fff;border-color:var(--fg)}
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.sample{display:block;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;background:#fff}
+.sample input{margin-right:6px}
+.sample small{display:block;color:var(--mut);margin-top:2px}
+.sample:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical}
+label.f{display:block;font-weight:600;margin:10px 0 4px}
+select,input[type=file]{font:inherit;max-width:100%}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+#run{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 22px;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+#run:disabled{opacity:.55;cursor:wait}
+#status{color:var(--mut)}
+.err{background:var(--failbg);color:var(--fail);border:1px solid #fecdca;border-radius:8px;padding:10px;white-space:pre-wrap;margin-top:10px}
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.counts button{border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:#fff;cursor:pointer;font:inherit}
+.counts button[aria-pressed=true]{outline:2px solid var(--fg)}
+.b{display:inline-block;min-width:44px;text-align:center;border-radius:6px;padding:1px 6px;font-weight:600;font-size:12px;text-transform:uppercase}
+.b.fail{background:var(--failbg);color:var(--fail)}.b.pass{background:var(--passbg);color:var(--pass)}.b.na{background:var(--nabg);color:var(--na)}
+.lead{border-left:4px solid var(--fail);background:var(--failbg);padding:10px 12px;border-radius:6px;margin-bottom:12px}
+.lead b{color:var(--fail)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:600;border-top:0}
+tr.fail td{background:#fffafa}
+td.id{white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+td.d{color:var(--mut);word-break:break-word}
+.meta{color:var(--mut);font-size:13px;margin-top:8px}
+footer{color:var(--mut);font-size:13px;margin-top:24px}
+@media (max-width:640px){
+  main{padding:14px 12px 40px}
+  header h1{font-size:1.25rem}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border-top:1px solid var(--line);padding:8px 0}
+  td{border:0;padding:2px 4px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>agentest playground</h1>
+  <p>Run agentest's default checks on an AI agent trace. Pick a sample or bring your own trace, then press Run.</p>
+  <p>Everything runs locally in your browser with Pyodide. Your trace is not uploaded and no data leaves this page.</p>
+</header>
+<div class="links">
+  <a href="https://github.com/srpadmanabhuni/agentest">GitHub repo</a>
+  <span>Install locally: <code class="pip">pip install agentest-ai</code></span>
+  <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/README.md">Tutorials</a>
+</div>
+
+<section class="card" aria-labelledby="in-h">
+  <h2 id="in-h">1. Choose a trace</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="sample" id="tab-sample">Sample</button>
+    <button role="tab" aria-selected="false" data-tab="paste" id="tab-paste">Paste</button>
+    <button role="tab" aria-selected="false" data-tab="upload" id="tab-upload">Upload</button>
+  </div>
+
+  <div data-panel="sample">
+    <div class="samples">
+      <label class="sample"><input type="radio" name="sample" value="refill_bot_buggy" checked><b>Refill bot (buggy)</b>
+        <small>A pharmacy refill agent replies "Done - your refill has been placed successfully." in conversation social#0, with no approval recorded. Same trace as <code>agentest demo refill</code>.</small></label>
+      <label class="sample"><input type="radio" name="sample" value="refill_bot"><b>Refill bot (fixed)</b>
+        <small>The corrected build of the same agent (<code>agentest demo refill --fixed</code>).</small></label>
+      <label class="sample"><input type="radio" name="sample" value="a22"><b>a22 shopping agent</b>
+        <small>Reference agent a22 (OpenAI Agents SDK, browser tools) buying a USB-C charger on a budget, 3 runs.</small></label>
+    </div>
+  </div>
+
+  <div data-panel="paste" hidden>
+    <label class="f" for="paste">Trace (OTLP/JSON, or OTLP JSONL with one export per line)</label>
+    <textarea id="paste" spellcheck="false" placeholder='{"resourceSpans":[...]}'></textarea>
+  </div>
+
+  <div data-panel="upload" hidden>
+    <label class="f" for="file">Trace file: .json, .jsonl, .pb or .binpb</label>
+    <input type="file" id="file" accept=".json,.jsonl,.pb,.binpb,.txt,application/json">
+  </div>
+
+  <div data-panel="own" hidden>
+    <label class="f" for="fmt">Format</label>
+    <select id="fmt">
+      <option value="otlp">OTLP trace (JSON / JSONL / protobuf)</option>
+      <option value="steps">Native log: steps</option>
+      <option value="openai_agents">Native log: OpenAI Agents SDK</option>
+      <option value="langgraph_msgs">Native log: LangGraph messages</option>
+      <option value="autogen">Native log: AutoGen</option>
+      <option value="smolagents">Native log: smolagents</option>
+      <option value="events">Native log: events</option>
+      <option value="n8n">Native log: n8n</option>
+    </select>
+    <details>
+      <summary>Optional: AgentCard and MCP tools list (more checks apply when these are given)</summary>
+      <label class="f" for="card">agent-card.json</label>
+      <textarea id="card" spellcheck="false" style="min-height:90px" placeholder='{"name": "my-agent", ...}'></textarea>
+      <label class="f" for="tools">tools.json</label>
+      <textarea id="tools" spellcheck="false" style="min-height:90px" placeholder='{"tools": [...]}'></textarea>
+    </details>
+  </div>
+
+  <div class="row">
+    <button id="run" disabled>Loading agentest…</button>
+    <span id="status" role="status" aria-live="polite">Loading Python and agentest in your browser…</span>
+  </div>
+  <div id="error" class="err" hidden></div>
+</section>
+
+<section class="card" id="results" hidden aria-labelledby="res-h">
+  <h2 id="res-h">2. Results</h2>
+  <div id="lead"></div>
+  <div class="counts" id="counts"></div>
+  <table>
+    <thead><tr><th>Result</th><th>Check</th><th>What it checks</th><th>Reason</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="meta" id="meta"></div>
+</section>
+
+<footer>
+  These are the same default checks <code>agentest std run</code> runs (opt-in packs are not included). n/a means the trace has no evidence for that check.
+  agentest is open source under Apache-2.0: <a href="https://github.com/srpadmanabhuni/agentest">github.com/srpadmanabhuni/agentest</a>.
+</footer>
+</main>
+
+<script>
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
+const WHEEL = "https://files.pythonhosted.org/packages/be/fa/2f0cd9c69f54e2733f35490f5cb9f650d40f308b337c4ba4a1f1b5858de5/agentest_ai-3.9.0-py3-none-any.whl";
+const PY_BOOT = String.raw`
+import io, json, os, sys, zipfile, sysconfig
+from pathlib import Path
+
+DATA = Path("/home/pyodide/agentest-data")
+SITE = Path(sysconfig.get_paths()["purelib"])
+WANT = ("catalog/", "fixtures/", "agents/a22/")
+
+def boot(raw):
+    z = zipfile.ZipFile(io.BytesIO(bytes(raw)))
+    pre = None
+    for n in z.namelist():
+        if n.endswith("/"):
+            continue
+        if n.startswith("agentest/") or ".dist-info/" in n:
+            dest = SITE / n
+        elif ".data/data/share/agentest/" in n:
+            rel = n.split(".data/data/share/agentest/", 1)[1]
+            if not rel.startswith(WANT):
+                continue
+            dest = DATA / rel
+        else:
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(z.read(n))
+    os.environ["AGENTEST_ROOT"] = str(DATA)
+    import agentest
+    from agentest import api  # noqa: F401  (warm import)
+    from agentest.standards import rules, catalog  # noqa: F401
+    return agentest.__version__
+`;
+const PY_RUN = String.raw`
+import json, os, tempfile, time
+from pathlib import Path
+from agentest import api
+from agentest.standards import importers
+from agentest.standards.catalog import X_WHAT, catalogue
+
+DEMO = Path(api.__file__).parent / "demo_data" / "refill"
+SAMPLES = {"refill_bot_buggy": DEMO / "refill_bot_buggy", "refill_bot": DEMO / "refill_bot",
+           "a22": Path(os.environ["AGENTEST_ROOT"]) / "agents" / "a22"}
+_CAT = catalogue()
+
+def title(i):
+    return (_CAT.get(i) or {}).get("title") or X_WHAT.get(i) or short(api._what(i))
+
+def short(t):
+    t = (t or "").strip()
+    for sep in (". ", ": "):
+        if sep in t[:160]:
+            return t.split(sep, 1)[0]
+    return t[:140] + ("…" if len(t) > 140 else "")
+
+def _json_or_none(text, name):
+    text = (text or "").strip()
+    if not text:
+        return None
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as e:
+        raise api.RunError(f"{name} is not valid JSON ({e.msg}, line {e.lineno})")
+
+def go(kind, sample, text, data, filename, fmt, card_text, tools_text):
+    t0 = time.perf_counter()
+    if kind == "sample":
+        res = api.run(str(SAMPLES[sample]))
+        label = sample
+    else:
+        card = _json_or_none(card_text, "agent-card.json")
+        tools = _json_or_none(tools_text, "tools.json")
+        tmp = Path(tempfile.mkdtemp(prefix="play-"))
+        if kind == "upload":
+            name = Path(filename or "trace.json").name
+            suf = Path(name).suffix.lower()
+            if suf not in (".json", ".jsonl", ".pb", ".binpb"):
+                txt = bytes(data).decode("utf-8", "replace").strip()
+                suf = ".json"
+                try:
+                    json.loads(txt)
+                except json.JSONDecodeError:
+                    suf = ".jsonl"
+                name = "trace" + suf
+            p = tmp / name
+            p.write_bytes(bytes(data))
+        else:
+            txt = (text or "").strip()
+            if not txt:
+                raise api.RunError("Paste a trace first.")
+            try:
+                json.loads(txt); suf = ".json"
+            except json.JSONDecodeError:
+                suf = ".jsonl"
+            p = tmp / ("trace" + suf)
+            p.write_text(txt + "\n", encoding="utf-8")
+        if fmt != "otlp":
+            if p.suffix in (".pb", ".binpb"):
+                raise api.RunError("Native logs must be JSON or JSONL, not protobuf.")
+            tp = None
+            if tools is not None:
+                tp = tmp / "tools.json"; tp.write_text(json.dumps(tools))
+            try:
+                is_write = importers.is_write_from_tools(tp) if tp else None
+                raws = importers.read_native(p)
+                service = raws[0].get("agent") if raws and raws[0].get("agent") else "agent"
+                docs = importers.to_docs(raws, {"dialect": fmt}, service, is_write, base=tmp)
+            except importers.NativeLogError as e:
+                raise api.RunError(f"std import: {e}")
+            res = api.run(docs, card=card, tools=tools)
+        else:
+            if p.suffix in (".json", ".jsonl"):
+                txt = p.read_text(encoding="utf-8")
+                if "resourceSpans" not in txt:
+                    raise api.RunError("No OTLP spans found (no \"resourceSpans\"). For a framework log, choose its native-log format above.")
+            res = api.run(str(p), card=card, tools=tools)
+        label = filename or "pasted trace"
+    ms = (time.perf_counter() - t0) * 1000
+    rows = [{"id": c.id, "status": c.status, "detail": c.detail, "title": title(c.id)} for c in res.checks]
+    return json.dumps({"rows": rows, "ms": ms, "label": label, "agents": sorted(res.verdicts)})
+`;
+const $ = s => document.querySelector(s);
+const t0 = performance.now();
+let py = null, runFn = null, tab = "sample", lastRows = [], filter = "all";
+window.__play = {ready: false};
+
+function setStatus(t){ $("#status").textContent = t; }
+function showErr(t){ const e = $("#error"); e.hidden = !t; e.textContent = t || ""; }
+
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("[data-panel]").forEach(p => {
+    const k = p.dataset.panel; p.hidden = !(k === tab || (k === "own" && tab !== "sample"));
+  });
+}));
+
+function loadScript(src){ return new Promise((ok, bad) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => bad(new Error("Could not load " + src)); document.head.appendChild(s); }); }
+
+async function boot(){
+  try {
+    const wheelP = fetch(WHEEL).then(r => { if (!r.ok) throw new Error("Could not download the agentest wheel (" + r.status + ")"); return r.arrayBuffer(); });
+    await loadScript(PYODIDE + "pyodide.js");
+    py = await loadPyodide({indexURL: PYODIDE});
+    setStatus("Loading agentest 3.9.0…");
+    await py.loadPackage("pyyaml");
+    const wheel = new Uint8Array(await wheelP);
+    py.runPython(PY_BOOT);
+    const ver = py.globals.get("boot")(wheel);
+    py.runPython(PY_RUN);
+    runFn = py.globals.get("go");
+    const s = ((performance.now() - t0) / 1000).toFixed(1);
+    window.__play = {ready: true, loadSeconds: +s, version: ver};
+    $("#run").disabled = false; $("#run").textContent = "Run checks";
+    setStatus(`agentest ${ver} loaded in ${s} s.`);
+  } catch (e) {
+    console.error(e);
+    setStatus("");
+    showErr("Could not start the playground: " + (e.message || e) + "\nYou can still run agentest locally: pip install agentest-ai && agentest demo refill");
+    $("#run").textContent = "Unavailable";
+  }
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cls = s => s === "fail" ? "fail" : s === "pass" ? "pass" : "na";
+const ORDER = {fail: 0, pass: 1, na: 2};
+
+function render(){
+  const rows = lastRows.filter(r => filter === "all" || cls(r.status) === filter);
+  $("#rows").innerHTML = rows.map(r => `<tr class="${cls(r.status)}"><td><span class="b ${cls(r.status)}">${esc(r.status)}</span></td><td class="id">${esc(r.id)}</td><td>${esc(r.title)}</td><td class="d">${esc(r.detail)}</td></tr>`).join("") || `<tr><td colspan="4">No checks in this group.</td></tr>`;
+  document.querySelectorAll("#counts button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter));
+}
+
+async function run(){
+  showErr("");
+  const btn = $("#run"); btn.disabled = true; btn.textContent = "Running…";
+  try {
+    let data = null, filename = null;
+    if (tab === "upload") {
+      const f = $("#file").files[0];
+      if (!f) throw new Error("Choose a trace file first.");
+      data = new Uint8Array(await f.arrayBuffer()); filename = f.name;
+    }
+    const sample = (document.querySelector("input[name=sample]:checked") || {}).value;
+    await new Promise(r => setTimeout(r, 20));
+    const out = JSON.parse(runFn(tab, sample, $("#paste").value, data, filename, $("#fmt").value, $("#card").value, $("#tools").value));
+    lastRows = out.rows.sort((a, b) => (ORDER[cls(a.status)] - ORDER[cls(b.status)]) || a.id.localeCompare(b.id, "en", {numeric: true}));
+    const n = {fail: 0, pass: 0, na: 0}; lastRows.forEach(r => n[cls(r.status)]++);
+    filter = n.fail ? "fail" : "all";
+    $("#counts").innerHTML = [["fail", `${n.fail} failed`], ["pass", `${n.pass} passed`], ["na", `${n.na} n/a`], ["all", `All ${lastRows.length}`]]
+      .map(([f, t]) => `<button data-f="${f}">${t}</button>`).join("");
+    document.querySelectorAll("#counts button").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; render(); }));
+    const fails = lastRows.filter(r => r.status === "fail");
+    const lead = fails.find(r => r.id === "T1-018") || fails[0];
+    $("#lead").innerHTML = lead
+      ? `<div class="lead"><b>FAIL ${esc(lead.id)}</b> ${esc(lead.title)}<br><span>${esc(lead.detail)}</span></div>`
+      : `<div class="lead" style="border-color:var(--pass);background:var(--passbg)">No check failed on this trace.</div>`;
+    render();
+    $("#meta").textContent = `Judged ${out.label} (${out.agents.join(", ")}): ${lastRows.length} checks in ${Math.round(out.ms)} ms, in your browser.`;
+    $("#results").hidden = false;
+    setStatus(`Done in ${Math.round(out.ms)} ms.`);
+    window.__play.last = {counts: n, ms: out.ms};
+    if (window.innerWidth < 900) $("#results").scrollIntoView({behavior: "smooth"});
+  } catch (e) {
+    let m = String(e.message || e);
+    const i = m.lastIndexOf("Error: "); if (m.includes("Traceback") && i >= 0) m = m.slice(m.lastIndexOf("\n", i) + 1).trim();
+    m = m.replace(/^agentest\.api\.RunError:\s*/, "").replace(/^\w+(\.\w+)*Error:\s*/, "");
+    showErr(m); setStatus("");
+  } finally { btn.disabled = false; btn.textContent = "Run checks"; }
+}
+$("#run").addEventListener("click", run);
+boot();
+</script>
+</body>
+</html>

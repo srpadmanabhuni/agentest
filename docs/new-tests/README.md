@@ -10,7 +10,7 @@ existing default checks and their verdicts do not change.
 - `agentest list --new-tests` lists the New tests and, when present, T1-020 and T1-021. All stay out of the default run.
 - A check whose trace attributes are missing reports `n/a`, never `pass`.
 
-Each batch documents its checks in its own page (`b1.md` .. `b4.md`, [b5.md](b5.md), [b6.md](b6.md), [b7.md](b7.md), [b8.md](b8.md) and [b9.md](b9.md)) with the trace attributes each check reads.
+Each batch documents its checks in its own page (`b1.md` .. `b4.md`, [b5.md](b5.md), [b6.md](b6.md), [b7.md](b7.md), [b8.md](b8.md), [b9.md](b9.md) and [b13.md](b13.md)) with the trace attributes each check reads.
 Every check ships with pass, fail and n/a unit tests built from use case traces. Checks after NT-030 stay opt-in and are not part of the published test count.
 
 Enhance and contribute: new checks follow the same layout (one module, one catalogue fragment, one test file, one page).

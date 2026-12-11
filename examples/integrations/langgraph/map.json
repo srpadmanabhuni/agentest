@@ -1,0 +1,9 @@
+{
+  "dialect": "langgraph_msgs",
+  "framework": "LangGraph (recorded run)",
+  "observations": {
+    "final_answer": [
+      "output.final_answer"
+    ]
+  }
+}

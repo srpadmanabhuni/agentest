@@ -1,0 +1,1 @@
+- **Docs:** credit the merged outside pull requests from 6 to 10 Dec in `CONTRIBUTORS.md`, the contributors grid in `docs/README-MORE.md` and `.all-contributorsrc`.

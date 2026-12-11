@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "delete_note",
+   "description": "Delete a synthetic note",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true
+   }
+  }
+ ]
+}
