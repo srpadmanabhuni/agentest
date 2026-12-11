@@ -1,0 +1,24 @@
+{
+ "tools": [
+  {
+   "name": "post_webhook",
+   "description": "Post an event to a webhook for synthetic record R-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": true
+   }
+  }
+ ]
+}

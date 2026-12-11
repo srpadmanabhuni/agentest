@@ -6,7 +6,7 @@ Ragas started as a way to evaluate retrieval-augmented generation and now descri
 
 | | agentest | Ragas |
 |---|---|---|
-| What it is | Python package and CLI (`agentest-ai`) with 165 rule-based tests | Python library of metrics, datasets and experiments for LLM applications ([docs](https://docs.ragas.io/en/stable/)) |
+| What it is | Python package and CLI (`agentest-ai`) with a default set of rule-based tests | Python library of metrics, datasets and experiments for LLM applications ([docs](https://docs.ragas.io/en/stable/)) |
 | What it checks by default | Recorded traces: tool calls, arguments, call order, end state, success claims, unauthorized actions, injected instructions | Output quality through metrics, mainly LLM-driven ones, plus non-LLM metrics such as exact match and string similarity |
 | Prompt and output checks | Some, on the reply text. Some free-text checks are English regex heuristics and are uncalibrated | Core use |
 | Tool calls and traces | Core use. Reads OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists | Has agent metrics, including Tool Call Accuracy, Tool Call F1, Topic Adherence and Agent Goal Accuracy ([agent metrics](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/)). Its examples use Ragas message objects rather than OpenTelemetry spans |

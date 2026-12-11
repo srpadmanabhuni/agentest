@@ -85,14 +85,14 @@ python -m agentest --help
 ```
 
 A PyPI install provides the `agentest` command without the examples folder. A clone is needed for the walkthroughs below.
-agentest ships 165 tests, grouped into 4 pillars in [docs/FRAMEWORK.md](FRAMEWORK.md). The published catalogue is the [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110).
+agentest's tests are grouped into 4 pillars in [docs/FRAMEWORK.md](FRAMEWORK.md). The published catalogue is the [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110).
 
 
 ## Install
 
 ```bash
 pip install agentest-ai
-agentest version     # 3.8.0
+agentest version     # 3.9.0
 ```
 
 Or from a fresh clone:

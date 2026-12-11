@@ -1,0 +1,1 @@
+- **Docs:** README now shows a visible "Try it in your browser" link to the [agentest playground](https://srpadmanabhuni.github.io/agentest/play/) under the badges. The all-contributors config and CONTRIBUTING.md now point at the contributors table in `docs/README-MORE.md`, where the grid moved. No rule or verdict change.

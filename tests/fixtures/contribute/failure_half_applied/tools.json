@@ -1,0 +1,61 @@
+{
+ "tools": [
+  {
+   "name": "issue_refund",
+   "description": "Refund synthetic order O-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "order": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "update_ledger",
+   "description": "Record the refund of synthetic order O-1 in the ledger",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "order": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "reverse_refund",
+   "description": "Undo the refund of synthetic order O-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "order": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

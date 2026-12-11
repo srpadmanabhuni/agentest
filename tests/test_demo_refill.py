@@ -128,7 +128,8 @@ def test_docs_name_both_commands_and_keep_public_wording():
     for rel in ("README.md", "docs/GETTING-STARTED.md"):
         text = (ROOT / rel).read_text(encoding="utf-8")
         assert "agentest demo refill" in text and "agentest demo refill --fixed" in text, rel
-    cl = (ROOT / "changelog.d" / "demo-refill.md").read_text(encoding="utf-8").lower()
+    full = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    cl = full.split("## [3.9.0]", 1)[1].split("\n## [", 1)[0].lower()
     assert "165 tests" in cl
     for word in ("synthetic", "fork"):
         assert word not in cl

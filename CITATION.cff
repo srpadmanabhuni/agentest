@@ -6,9 +6,9 @@ authors:
     given-names: Srinivas
     affiliation: "AiEnsured (testAIng.com)"
 type: software
-version: 3.5.1
-date-released: 2026-11-19
-abstract: "agentest is an open-source, offline, deterministic test runner for AI agents. It runs 165 tests on an agent's OpenTelemetry GenAI traces, A2A AgentCard and MCP tools list, with no LLM judge. Maintained by Dr Srinivas Padmanabhuni, CTO and Co-founder, AiEnsured (testAIng.com). Contact: srinivas AT testAIng.com"
+version: 3.9.0
+date-released: 2026-12-06
+abstract: "agentest is an open-source, offline, deterministic test runner for AI agents. It runs a default set of core checks, with more available as opt-in, on an agent's OpenTelemetry GenAI traces, A2A AgentCard and MCP tools list, with no LLM judge. Maintained by Dr Srinivas Padmanabhuni, CTO and Co-founder, AiEnsured (testAIng.com). Contact: srinivas AT testAIng.com"
 license: Apache-2.0
 repository-code: "https://github.com/srpadmanabhuni/agentest"
 url: "https://srpadmanabhuni.github.io/agentest/"
@@ -21,3 +21,15 @@ identifiers:
     value: 10.5281/zenodo.23597877
     description: "Agentic AI Test Checklist 110, all versions (Zenodo concept DOI; resolves to the latest version)"
 keywords: [agentic-ai, ai-agents, agent-testing, ai-testing, ai-safety, llm-evaluation, llm-security, prompt-injection, opentelemetry, mcp, a2a, responsible-ai]
+preferred-citation:
+  type: article
+  title: "Testing What Agents Do: An Open Checklist of 110 Test Designs and an Offline, Deterministic Runner for Tool-Using LLM Agents"
+  authors:
+    - family-names: Padmanabhuni
+      given-names: Srinivas
+  year: 2026
+  doi: 10.48550/arXiv.2612.11767
+  url: "https://arxiv.org/abs/2612.11767"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.11767"

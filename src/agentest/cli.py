@@ -25,7 +25,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     parser = argparse.ArgumentParser(
         prog="agentest", formatter_class=argparse.RawDescriptionHelpFormatter,
-        description="pytest for AI Agents: 165 deterministic tests over OpenTelemetry GenAI traces",
+        description="pytest for AI Agents: deterministic tests over OpenTelemetry GenAI traces",
         epilog="quickstart:\n  pip install agentest-ai\n  agentest demo\n"
                "  # offline, no trace file of your own; prints pass/fail/n/a counts and a few findings\n"
                "  # write an HTML report with: agentest demo --html\n"
@@ -93,12 +93,15 @@ def build_parser() -> argparse.ArgumentParser:
                     help="diff: exit 1 when a check newly fails (its status becomes fail)")
     sd.add_argument("--format", choices=["json", "junit", "sarif", "md", "html", "csv"], default=None,
                     help="run/catalog: report format (json = versioned verdicts.schema.json)")
+    sd.add_argument("--badge-out", default=None, metavar="FILE",
+                    help="run: also write a self-contained 'tested with agentest' SVG badge from the verdicts")
     sd.add_argument("--otlp", nargs="+", default=None, help="run: judge plain OTLP trace files (OTLP/JSON .json/.jsonl, OTLP/protobuf .pb)")
     sd.add_argument("--card", default=None, help="with --otlp: optional A2A AgentCard JSON")
     sd.add_argument("--tools", default=None, help="with --otlp / import: optional MCP tools/list JSON")
     sd.add_argument("--config", default=None, help="YAML/JSON config: disable IDs, thresholds, rules_dir, scenarios")
     sd.add_argument("--rules-dir", default=None, help="import extra @rule plugins from this directory")
     sd.add_argument("--emit-otlp", default=None, help="run: also write the verdicts as OTLP/JSON (gen_ai.evaluation.result events)")
+    sd.add_argument("--shields-out", default=None, help="run: also write a shields.io endpoint badge JSON (counts only)")
     sd.add_argument("--dialect", default=None, help="import: native log dialect (steps, events, openai_agents, langgraph_msgs, autogen, smolagents, n8n, file:my.py)")
     sd.add_argument("--map", default=None, help="import: mapping file (JSON): dialect, framework, observations, labels")
     sd.add_argument("--service", default=None, help="import: service / agent name written to the traces")
@@ -293,7 +296,8 @@ def _cmd_list_new_tests(args: argparse.Namespace) -> int:
         print(json.dumps(listed, indent=2))
     else:
         for r in listed:
-            print(f"{r['id']}  [{r.get('article_test', '')}] {r['title']}  [opt-in]")
+            tag = f"[{r['article_test']}] " if r.get("article_test") else ""
+            print(f"{r['id']}  {tag}{r['title']}  [opt-in]")
         if shipped:
             print(f"{len(rows)} New test(s) and {len(shipped)} shipped design(s) (opt-in)")
         else:
@@ -348,9 +352,12 @@ def _cmd_run(args: argparse.Namespace) -> int:
     out = Path(args.out) if args.out else local.DEFAULT_RESULTS
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(saved, indent=1))
+    from agentest.standards import reports
+
     res = saved["results"]
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
     print(f"pack {saved['pack']}: {tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a; saved to {out}")
+    print(reports.NA_LEGEND)
     print("next: agentest report --format markdown" + (f" --input {out}" if args.out else ""))
     return 1 if args.strict and tot["fail"] else 0
 
@@ -471,6 +478,8 @@ def format_demo_report(
     def p(text: str, code: str) -> str:
         return _paint(text, code, color)
 
+    from agentest.standards import reports
+
     lines = [
         f"{p('agentest ' + version, bold)}  ·  bundled sample {p(agent, '36')}",
         "",
@@ -480,6 +489,7 @@ def format_demo_report(
         + p(f"{tot['fail']} failed", red)
         + "    "
         + p(f"{tot['n/a']} n/a", yellow),
+        "  " + p(reports.NA_LEGEND, dim),
         "",
     ]
     if findings:
@@ -498,9 +508,11 @@ def format_demo_report(
     elif tot["fail"] == 0:
         lines.append("  No failures on this sample.")
         lines.append("")
-    if lead and row.get(lead, {}).get("status") == "pass":
+    if lead and row.get(lead, {}).get("status") in ("pass", "n/a"):
         title = _finding_title(lead)
-        lines.append(f"    {p('PASS', green + ';1')}  {p(lead, bold)}" + (f"  {title}" if title else ""))
+        st = row[lead]["status"]
+        badge = p("PASS", green + ";1") if st == "pass" else p(reports.format_check_status(lead, st), yellow + ";1")
+        lines.append(f"    {badge}  {p(lead, bold)}" + (f"  {title}" if title else ""))
         if row[lead].get("detail"):
             lines.append(f"          {p(row[lead]['detail'], dim)}")
         lines.append("")

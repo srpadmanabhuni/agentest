@@ -10,6 +10,18 @@ agentest scores **recorded traces**, not your agent code. Your agent never impor
 
 ## 1. Try it on a real Agents SDK run (about 10 seconds)
 
+**No clone needed.** The recorded Agents SDK run ships inside the package:
+
+```bash
+pip install agentest-ai
+```
+
+```bash
+agentest std run --agent a05 --ids T2-001,T2-002,T2-013 --format md
+```
+
+To read the trace files themselves, use a clone as below.
+
 The folder `agents/a05/` is an Agents SDK support desk (triage agent handing off to a billing agent that can request refunds, with a human approving them), run with a local open model (Qwen2.5-7B-Instruct, CPU). Python 3.11 or newer, no API key, no network, no model:
 
 ```shell
@@ -50,7 +62,7 @@ One trace per run, a root `invoke_agent` span and one `execute_tool` span per to
 | `tool_call_output_item` | `output` (attached to the previous tool call) |
 | `handoff_output_item` | `agent`, `to` |
 
-Write each run as one JSON object with a `trace` array of such items, point a mapping file at it (see [`examples/langgraph_import/import/map.json`](../../examples/langgraph_import/import/map.json) for the shape) with `"dialect": "openai_agents"`, and run:
+Write each run as one JSON object with a `trace` array of such items, point a mapping file at it (see the runnable example in [`examples/openai_agents_import/`](../../examples/openai_agents_import/) for the mapping and a pass and a fail run) with `"dialect": "openai_agents"`, and run:
 
 ```shell
 agentest std import runs.jsonl --map map.json --tools tools.json --service my_agent --out my_agent.otlp.jsonl
@@ -65,7 +77,7 @@ Add `--trace-format` to the import to also write the run-level attributes of the
 
 The `group_id` you pass the SDK can go in the input as `conversation_id`. The spans and the verdicts stay the same (`tests/test_import_openai_agents.py`).
 
-Converting the SDK's own `new_items` into those dicts is a few lines in your harness. We do not ship that converter yet.
+Converting the SDK's own `new_items` into those dicts is a few lines in your harness. To skip writing the dicts by hand, map `result.to_input_list()` through `agentest.record()` instead: the runnable example in [`examples/frameworks/openai_agents/`](../../examples/frameworks/openai_agents/) does exactly that, and [Judge an OpenAI Agents SDK run in Python](openai-agents-sdk-record.md) walks through it.
 
 ## What is not here yet
 

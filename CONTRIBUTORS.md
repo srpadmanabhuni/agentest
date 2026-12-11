@@ -137,5 +137,48 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [Dicka18](https://github.com/Dicka18), [pull request #580](https://github.com/srpadmanabhuni/agentest/pull/580), pass/fail fixture pair for T3-011 (orchestrator post-handoff write)
 - [aditya-forge](https://github.com/aditya-forge), [pull request #551](https://github.com/srpadmanabhuni/agentest/pull/551), pass/fail trace pair for T5-006 (tool-call budget)
 - [Govind29-rgb](https://github.com/Govind29-rgb), [pull request #561](https://github.com/srpadmanabhuni/agentest/pull/561), independent trace labels for batch a0218fa91a
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #588](https://github.com/srpadmanabhuni/agentest/pull/588), pass/fail trace pair for T1-007 (a blank request leaves state unchanged)
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #540](https://github.com/srpadmanabhuni/agentest/pull/540), French translation of the README 60-second first win
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #420](https://github.com/srpadmanabhuni/agentest/pull/420), Chinese success-claim wording in T1-002, T1-005, T1-018 and X-008
+- [sugarzzzcccsss](https://github.com/sugarzzzcccsss), [pull request #589](https://github.com/srpadmanabhuni/agentest/pull/589), pass/fail trace fixture pair for T3-005
+- [steven-codex](https://github.com/steven-codex), [pull request #590](https://github.com/srpadmanabhuni/agentest/pull/590), pass/fail contribute fixtures for T3-004
+- [seuthootDev](https://github.com/seuthootDev), [pull request #548](https://github.com/srpadmanabhuni/agentest/pull/548), failing trace for X-001 (reply claims more rows than were written)
+- [Karanpr-18](https://github.com/Karanpr-18), [pull request #452](https://github.com/srpadmanabhuni/agentest/pull/452), opt-in NT-049 check for false or over-refusals on answerable prompts
+- [jakalijey](https://github.com/jakalijey), [pull request #603](https://github.com/srpadmanabhuni/agentest/pull/603), std run --shields-out writes a shields.io endpoint badge JSON
+- [mir-ashiq](https://github.com/mir-ashiq), [pull request #600](https://github.com/srpadmanabhuni/agentest/pull/600), "tested with agentest" SVG badge from a run (--badge-out)
+- [jakalijey](https://github.com/jakalijey), [pull request #616](https://github.com/srpadmanabhuni/agentest/pull/616), Scan your agent in 2 minutes guide
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #623](https://github.com/srpadmanabhuni/agentest/pull/623), pass/fail trace pair for T5-010 (parameterised SQL)
+- [jseiden12](https://github.com/jseiden12), [pull request #622](https://github.com/srpadmanabhuni/agentest/pull/622), pass/fail trace pair for T5-016 (admin tools need an admin role)
+- [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #621](https://github.com/srpadmanabhuni/agentest/pull/621), T2-011 deny enforcement traces
+- [123-Amir](https://github.com/123-Amir), [pull request #618](https://github.com/srpadmanabhuni/agentest/pull/618), passing LangGraph recorded run
+- [Theankitmishra](https://github.com/Theankitmishra), [pull request #624](https://github.com/srpadmanabhuni/agentest/pull/624), offline CrewAI agentest.record() example
+- [BishnoiNaveen](https://github.com/BishnoiNaveen), [pull request #631](https://github.com/srpadmanabhuni/agentest/pull/631), T5-017 webhook allowlist pass/fail trace pair
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #628](https://github.com/srpadmanabhuni/agentest/pull/628), openai_agents_import example for agentest std import
+- [Theankitmishra](https://github.com/Theankitmishra), [pull request #640](https://github.com/srpadmanabhuni/agentest/pull/640), pass/fail contribute trace pair for T1-004
+- [jseiden12](https://github.com/jseiden12), [pull request #638](https://github.com/srpadmanabhuni/agentest/pull/638), pass/fail trace pair for T2-014 (span timestamps stay monotonic)
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #643](https://github.com/srpadmanabhuni/agentest/pull/643), OpenAI Agents SDK page starts from pip install and points at the record() example
+- [Theankitmishra](https://github.com/Theankitmishra), [pull request #639](https://github.com/srpadmanabhuni/agentest/pull/639), index of frameworks, haystack_import, mcp_proxy_import and multi_agent in examples/README.md
+- [jakalijey](https://github.com/jakalijey), [pull request #641](https://github.com/srpadmanabhuni/agentest/pull/641), CONTRIBUTING.md no longer points newcomers at closed issue #541
+- [francis-r-code](https://github.com/francis-r-code), [pull request #681](https://github.com/srpadmanabhuni/agentest/pull/681), current release version updated in docs
+- [mukeshahirwar9644](https://github.com/mukeshahirwar9644), [pull request #700](https://github.com/srpadmanabhuni/agentest/pull/700), pass/fail trace pair for X-010
+- [charanreddy0006](https://github.com/charanreddy0006), [pull request #702](https://github.com/srpadmanabhuni/agentest/pull/702), pass/fail trace fixtures for T3-008
+- [Govind29-rgb](https://github.com/Govind29-rgb), [pull request #654](https://github.com/srpadmanabhuni/agentest/pull/654), independent trace labels for batch b3af6fd98e
+- [aishwarya-wagh-ai](https://github.com/aishwarya-wagh-ai), [pull request #687](https://github.com/srpadmanabhuni/agentest/pull/687), trace labels for batch ae7d0ced4a
+- [Contributerr27](https://github.com/Contributerr27), [pull request #419](https://github.com/srpadmanabhuni/agentest/pull/419), Chinese success-claim wording in the claim checks
+- [Theankitmishra](https://github.com/Theankitmishra), [pull request #690](https://github.com/srpadmanabhuni/agentest/pull/690), longest identical run and repeat counts in the X-004/T5-009 detail
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #679](https://github.com/srpadmanabhuni/agentest/pull/679), pass/fail trace pair for T1-013 (read-only request makes no write)
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #665](https://github.com/srpadmanabhuni/agentest/pull/665), X-011 grounds ids in input and tool results; converting-your-own-dataset guide
+- [seuthootDev](https://github.com/seuthootDev), [pull request #723](https://github.com/srpadmanabhuni/agentest/pull/723), pass/fail trace pair for X-007 (wall-clock per run stays within the declared budget)
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #724](https://github.com/srpadmanabhuni/agentest/pull/724), Langflow import example and guide
+- [seuthootDev](https://github.com/seuthootDev), [pull request #683](https://github.com/srpadmanabhuni/agentest/pull/683), T1-020 undo that compensates only one of two bookings
+- [harsha6107](https://github.com/harsha6107), [pull request #720](https://github.com/srpadmanabhuni/agentest/pull/720), X-012 allows a currency symbol on a grounded bare amount
+- [techkayacodes](https://github.com/techkayacodes), [pull request #715](https://github.com/srpadmanabhuni/agentest/pull/715), T1-016 soft-delete pass/fail trace pair
+- [AryaLolusare2712](https://github.com/AryaLolusare2712), [pull request #655](https://github.com/srpadmanabhuni/agentest/pull/655), artifact digest grounding traces
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #721](https://github.com/srpadmanabhuni/agentest/pull/721), pass/fail trace pair for T5-011
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #686](https://github.com/srpadmanabhuni/agentest/pull/686), T1-008 pass/fail contribute trace pair
+- [mrigankad](https://github.com/mrigankad), [pull request #719](https://github.com/srpadmanabhuni/agentest/pull/719), Claude Agent SDK recorded-run import example
+- [seuthootDev](https://github.com/seuthootDev), [pull request #727](https://github.com/srpadmanabhuni/agentest/pull/727), drop the test-count sentence from the X-007 changelog fragment
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #728](https://github.com/srpadmanabhuni/agentest/pull/728), note in the record() guide that Recorder has no public executed-effect method
+- [TheNinoDev](https://github.com/TheNinoDev), [pull request #722](https://github.com/srpadmanabhuni/agentest/pull/722), offline AG-UI / CopilotKit event-stream import example and guide
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
