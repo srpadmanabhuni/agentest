@@ -1,0 +1,41 @@
+{
+ "name": "prereq_demo",
+ "description": "Synthetic record lookup that needs identity verification first. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/prereq-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "prerequisites": {
+      "lookup_record": [
+       "verify_identity"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "lookup",
+   "name": "Lookup",
+   "description": "Look up synthetic record R-1",
+   "tags": [
+    "lookup"
+   ],
+   "examples": [
+    "Look up record R-1"
+   ]
+  }
+ ]
+}

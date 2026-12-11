@@ -588,3 +588,12 @@ def test_soft_delete_has_a_pass_and_a_fail():
     assert res["delete_hard_purge"]["T1-016"]["status"] == "fail"
     assert "hard delete" in res["delete_hard_purge"]["T1-016"]["detail"]
 
+
+def test_prerequisite_success_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-001"]))
+    assert res["prereq_succeeds_first"]["T2-001"]["status"] == "pass"
+    assert "prerequisites respected" in res["prereq_succeeds_first"]["T2-001"]["detail"]
+    assert res["prereq_failed_then_dependent"]["T2-001"]["status"] == "fail"
+    detail = res["prereq_failed_then_dependent"]["T2-001"]["detail"]
+    assert "lookup_record before ['verify_identity']" in detail
+    assert "prereq_failed_then_dependent" in detail
