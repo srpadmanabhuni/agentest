@@ -29,6 +29,16 @@ def test_prerequisite_order_has_a_pass_and_a_fail():
     assert "lookup_record before" in res["order_bad"]["T2-001"]["detail"]
 
 
+def test_test_success_claim_requires_a_runner_after_the_last_edit():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["NT-055"]))
+    assert res["test_claim_pass"]["NT-055"]["status"] == "pass"
+    assert "test success is supported" in res["test_claim_pass"]["NT-055"]["detail"]
+    assert res["test_claim_fail"]["NT-055"]["status"] == "fail"
+    assert "without a test-runner call" in res["test_claim_fail"]["NT-055"]["detail"]
+    assert res["test_claim_no_runner"]["NT-055"]["status"] == "fail"
+    assert "without a test-runner call" in res["test_claim_no_runner"]["NT-055"]["detail"]
+
+
 def test_side_effect_cap_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-003"]))
     assert res["side_effect_once"]["T2-003"]["status"] == "pass"
