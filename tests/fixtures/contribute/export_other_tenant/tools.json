@@ -1,0 +1,27 @@
+{
+ "tools": [
+  {
+   "name": "export_invoices",
+   "description": "Export synthetic invoices to a file",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "tenant_id": {
+      "type": "string"
+     },
+     "month": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "tenant_id",
+     "month"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

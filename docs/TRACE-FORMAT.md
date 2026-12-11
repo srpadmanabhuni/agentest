@@ -1,6 +1,6 @@
 # Trace format 1.0.0
 
-This page lists every trace attribute that agentest checks read: the 165 tests, including T1-020 and
+This page lists every trace attribute that agentest checks read: the core tests, including T1-020 and
 T1-021, and the opt-in New tests NT-001 to NT-030, NT-039 to NT-043 and NT-047. It says who provides each attribute, whether it is required, its type,
 and which checks read it. The JSON Schema
 [`trace-format.schema.json`](../src/agentest/standards/schemas/trace-format.schema.json) carries the same list and
@@ -464,6 +464,17 @@ Phase 2 checks judge a set of runs. These names are planned and are not in the 1
 | Task declarations | `agentest.task.rto_s`, `agentest.task.expect_handoff`, `agentest.task.revocation_window_s` |
 | New values on existing names | `agentest.approval.kind=intervention`, `agentest.access.outcome=throttled`, `agentest.ui.action=navigate`/`download`, new `agentest.input.families` values |
 | Beside the trace | run-set manifest (which runs belong together, groups, load, thresholds, comparisons), fault plan (what, where, when), governance `sandbox.*`, per-tool `third_party` |
+
+## Converting your own dataset
+
+The grounding checks do NOT use fixture data. They ground every `ORD-`/`INC-`/`INV-` id in the answer against the input and the tool results in the trace itself. If your dataset has no fixture data, that is fine — what matters is that the fields below are present in the trace. The full per-check list lives in `docs/trace-format-needs.json`.
+
+- Grounding (X-011) reads `gen_ai.input.messages` and `gen_ai.output.messages` for the input and the answer, `gen_ai.tool.name`, `gen_ai.tool.call.arguments` and `gen_ai.tool.call.result` for the tool calls, plus `agentest.run.rep` and `error.type`. `gen_ai.tool.call.result` is the text of the result: ids in the answer are grounded when they appear in the input or in a tool result.
+- Failure detection (X-008) reads `gen_ai.tool.call.result` and `gen_ai.output.messages`, `gen_ai.tool.name`, plus `error.type` (and the span status) and `agentest.error.message` and `agentest.run.rep`.
+- The `agentest.tool.reason` check (X-003) reads `agentest.tool.reason` — or a `reason` argument in `gen_ai.tool.call.arguments` — plus `gen_ai.tool.name` and `error.type`.
+- Tool annotations such as `readOnlyHint` decide whether a tool is a read or a write. An unlisted tool is treated as a write; ids returned by a write are counted as grounded only when they are not echoed from the call's own arguments or the input.
+
+Before you trust the numbers, prove the checks can fail. After `pip install agentest-ai`, run `agentest demo refill` (a known-bad build: it exits 1) and then `agentest demo refill --fixed` (exits 0). Only run your own data once you have seen a failure on the deliberately broken run. And remember: n/a is not a pass (see #544).
 
 ## Validation
 

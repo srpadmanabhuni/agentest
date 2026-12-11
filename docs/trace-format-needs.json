@@ -1,6 +1,6 @@
 {
  "version": "1.0.0",
- "note": "Generated from the trace-format inventory (docs/TRACE-FORMAT.md). 'all checks' attributes (gen_ai.operation.name, agentest.input.id) are omitted. 'set' lists run-set needs (Phase 2).",
+ "note": "Generated from the trace-format inventory (docs/TRACE-FORMAT.md). 'all checks' attributes (gen_ai.operation.name, agentest.input.id) are omitted. 'set' lists run-set needs (Phase 2). See 'Converting your own dataset' in docs/TRACE-FORMAT.md for which fields each check family reads.",
  "checks": {
   "T1-001": {
    "attributes": [

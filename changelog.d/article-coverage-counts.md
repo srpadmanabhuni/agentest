@@ -1,0 +1,1 @@
+- **Docs:** `docs/ARTICLE-TEST-COVERAGE.md` now reports the checked coverage of the 110 article tests (40 fully covered, 21 partially covered, 49 not covered), and NT-049 no longer carries an article tag, because it checks over-refusal on answerable requests, which is not one of the 110. No rule or verdict change.

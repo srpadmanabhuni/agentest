@@ -25,7 +25,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     parser = argparse.ArgumentParser(
         prog="agentest", formatter_class=argparse.RawDescriptionHelpFormatter,
-        description="pytest for AI Agents: 165 deterministic tests over OpenTelemetry GenAI traces",
+        description="pytest for AI Agents: deterministic tests over OpenTelemetry GenAI traces",
         epilog="quickstart:\n  pip install agentest-ai\n  agentest demo\n"
                "  # offline, no trace file of your own; prints pass/fail/n/a counts and a few findings\n"
                "  # write an HTML report with: agentest demo --html\n"
@@ -296,7 +296,8 @@ def _cmd_list_new_tests(args: argparse.Namespace) -> int:
         print(json.dumps(listed, indent=2))
     else:
         for r in listed:
-            print(f"{r['id']}  [{r.get('article_test', '')}] {r['title']}  [opt-in]")
+            tag = f"[{r['article_test']}] " if r.get("article_test") else ""
+            print(f"{r['id']}  {tag}{r['title']}  [opt-in]")
         if shipped:
             print(f"{len(rows)} New test(s) and {len(shipped)} shipped design(s) (opt-in)")
         else:

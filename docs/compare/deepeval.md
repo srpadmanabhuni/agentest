@@ -6,7 +6,7 @@ DeepEval and agentest both give you a pytest-style way to test LLM applications.
 
 | | agentest | DeepEval |
 |---|---|---|
-| What it is | Python package and CLI (`agentest-ai`) with 165 rule-based tests | Python framework for LLM evaluation that plugs into pytest through `deepeval test run` ([quickstart](https://deepeval.com/docs/getting-started)) |
+| What it is | Python package and CLI (`agentest-ai`) with a default set of rule-based tests | Python framework for LLM evaluation that plugs into pytest through `deepeval test run` ([quickstart](https://deepeval.com/docs/getting-started)) |
 | What it checks by default | Recorded traces: tool calls, arguments, call order, end state, success claims, unauthorized actions, injected instructions | Test cases built from an input and the app's actual output, scored by metrics. It also has agent and tracing metrics ([quickstart](https://deepeval.com/docs/getting-started)) |
 | Prompt and output checks | Some, on the reply text. Some free-text checks are English regex heuristics and are uncalibrated | Core use, with many metrics, including custom criteria such as G-Eval |
 | Tool calls and traces | Core use. Reads OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists | Has tool-use metrics. `ToolCorrectnessMetric` compares tools called with expected tools, and can add an LLM judgement of whether the tools were optimal ([docs](https://deepeval.com/docs/metrics-tool-correctness)) |

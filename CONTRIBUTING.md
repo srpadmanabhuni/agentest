@@ -12,7 +12,7 @@ On 9 December 2026 we are running a 24-hour [Break agentest](docs/BREAK-AGENTEST
 
 ## Why your contribution matters
 
-AiEnsured agentest, an Agentic AI Testing platform, is relevant for responsible and safe AI agents because it checks what the agent actually did, not only what it said ([each point, with its source](docs/START_HERE.md#what-makes-agentest-different)). A merged check runs in CI for teams testing tool-using agents. The 165 tests include designs from the open checklist dataset on Hugging Face (linked under [What it checks](README.md#what-it-checks)). A check that implements one of those designs makes that design executable, and the checks are part of the agentest paper. Every test case you add is a real bug that the next team does not have to find on its own.
+AiEnsured agentest, an Agentic AI Testing platform, is relevant for responsible and safe AI agents because it checks what the agent actually did, not only what it said ([each point, with its source](docs/START_HERE.md#what-makes-agentest-different)). A merged check runs in CI for teams testing tool-using agents. The default set of core checks includes designs from the open checklist dataset on Hugging Face (linked under [What it checks](README.md#what-it-checks)). A check that implements one of those designs makes that design executable, and the checks are part of the agentest paper. Every test case you add is a real bug that the next team does not have to find on its own.
 
 ## First install
 
@@ -114,7 +114,7 @@ To see what your change does to the verdicts on the public example agents, run `
 
 New tests use distinct IDs: `NT-001`, `NT-002`, and so on. Never use a T-numbered ID. `NT-001` through `NT-043` are already used. Do not reuse them. The next free ID is `NT-044`.
 
-They stay opt-in and are not added to the published count, which stays at 165 tests. Do not write a new total.
+They stay opt-in and are not added to the default set of core checks. Do not write a total count in public copy.
 
 A New test must be deterministic and agent-agnostic. It must return `n/a` when the needed signal is absent, never a guessed `fail`. Read standard signals only (OTel GenAI spans, A2A AgentCard, MCP tool annotations). No agent, tool, framework or vendor name in the check.
 
@@ -145,7 +145,7 @@ Copy the layout of [b5.py](src/agentest/standards/new_tests/b5.py). That batch a
 
 5. **Taxonomy row.** Add the check to [`taxonomy/asi-mapping.yaml`](taxonomy/asi-mapping.yaml): `python scripts/gen_taxonomy_docs.py --missing` prints a stub. Pick a failure category, map it to an [OWASP Agentic Top 10](docs/taxonomy/ASI-MAPPING.md) entry only where it fits (`direct` or `partial`), otherwise leave `no ASI mapping` with a reason. Then run `python scripts/gen_taxonomy_docs.py`. A test fails if a registered check has no row.
 
-6. **Changelog.** Add a short file under [`changelog.d/`](changelog.d/README.md) (one file per pull request). Say the check is opt-in and that the published count stays 165. Do not write a new total, and do not edit released sections of `CHANGELOG.md`.
+6. **Changelog.** Add a short file under [`changelog.d/`](changelog.d/README.md) (one file per pull request). Say the check is opt-in. Do not write a new total, and do not edit released sections of `CHANGELOG.md`.
 
 Run `python -m pytest -q tests/test_new_tests_b6.py`, then `python -m pytest -q`. Sign the commit (`git commit -s`) and open the pull request against `main`.
 

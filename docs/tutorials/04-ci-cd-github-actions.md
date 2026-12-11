@@ -6,7 +6,7 @@ Install and the first verdict: [Start here](../START_HERE.md#the-path). This tut
 
 **Checks:** gated with `--strict`. **Agents:** the bundled `refill_bot` (clean) and `refill_bot_buggy` (has defects). **Time:** the local commands below each finished in well under a second on 3.8.0 (4 Dec 2026); allow one CI cycle on top for your own repository.
 
-A prompt change, a model upgrade or a new tool can quietly make an agent worse. This tutorial shows how to run agentest on every pull request so the build goes red when a recorded agent trace fails a check. It needs no model, no API key and no secrets: agentest judges traces that your own test run already recorded across 165 tests.
+A prompt change, a model upgrade or a new tool can quietly make an agent worse. This tutorial shows how to run agentest on every pull request so the build goes red when a recorded agent trace fails a check. It needs no model, no API key and no secrets: agentest judges traces that your own test run already recorded across the core tests.
 
 **Verified on agentest-ai 3.8.0 on 4 Dec 2026.** The `total:` lines are shortened: the tool also prints the number of IDs it ran, which is left out here. The counts, exit codes and failed-ID lists below are output from that release, run from a clean virtual environment and a clone of tag `v3.8.0`. Under `--mode strict` the `refill_bot_buggy` fail list does not include T1-018: that check reports `pass` for this agent in strict mode and `fail` in the default `examples` mode.
 

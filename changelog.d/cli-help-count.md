@@ -1,0 +1,1 @@
+- **CLI:** the `agentest --help` description no longer states a total test count.

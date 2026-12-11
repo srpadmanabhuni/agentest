@@ -154,3 +154,26 @@ def test_cli_batch_status_and_docs(work, tmp_path, capsys):
     doc = (ROOT / "docs" / "contributing" / "LABELLING.md").read_text(encoding="utf-8")
     for needle in ("python scripts/labelling.py batch", "python scripts/labelling.py submit", "pass", "fail", "n/a", "two independent", "lock"):
         assert needle in doc.lower() or needle in doc, needle
+
+
+def test_collect_accepts_trace_hashes_made_with_crlf_line_endings(work, tmp_path):
+    labels_file, _ = _submit(work, tmp_path, "alice", lambda i: "pass")
+    d = json.loads(labels_file.read_text())
+    for t in d["trace_sha256"]:
+        lf = (work / "pool" / f"{t}.json").read_bytes().replace(b"\r\n", b"\n")
+        d["trace_sha256"][t] = lb.sha256_bytes(lf.replace(b"\n", b"\r\n"))
+    labels_file.write_text(json.dumps(d), encoding="utf-8")
+    lb.collect(work)  # same trace, Windows line endings: not "changed"
+    # a real edit is still refused
+    p = work / "pool" / f"{d['labels'][0]['trace_id']}.json"
+    t = json.loads(p.read_text())
+    t["turns"][0]["answer"] += " (edited)"
+    p.write_text(json.dumps(t), encoding="utf-8")
+    with pytest.raises(SystemExit) as e:
+        lb.collect(work)
+    assert "changed after it was labelled" in str(e.value)
+
+
+def test_collect_runs_on_the_repository_label_files():
+    r = lb.collect()
+    assert isinstance(r["final"], list)

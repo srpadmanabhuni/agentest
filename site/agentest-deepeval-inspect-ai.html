@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>agentest, DeepEval, Inspect AI: what each one actually checks — agentest</title>
+  <meta name="description" content="A fair look at what agentest, DeepEval and Inspect AI actually check, based on each project's own documentation.">
+  <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/agentest-deepeval-inspect-ai.html">
+  <meta property="og:title" content="agentest, DeepEval, Inspect AI: what each one actually checks">
+  <meta property="og:description" content="A fair look at what agentest, DeepEval and Inspect AI actually check, based on each project's own documentation.">
+  <meta property="og:url" content="https://srpadmanabhuni.github.io/agentest/agentest-deepeval-inspect-ai.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://srpadmanabhuni.github.io/agentest/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="agentest, DeepEval, Inspect AI: what each one actually checks">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="agentest, DeepEval, Inspect AI: what each one actually checks">
+  <meta name="twitter:description" content="A fair look at what agentest, DeepEval and Inspect AI actually check, based on each project's own documentation.">
+  <meta name="twitter:image" content="https://srpadmanabhuni.github.io/agentest/social-preview.png">
+  <meta name="theme-color" content="#14202b">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14202b;
+      --paper: #f6f4ef;
+      --card: #fffdf8;
+      --muted: #5b6670;
+      --line: #d9d3c7;
+      --accent: #0f766e;
+      --accent-ink: #0b4f4a;
+      --fail: #9f2d2d;
+      --pass: #1f6b3a;
+      --na: #6b6258;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-ink); }
+    a:hover { color: var(--accent); }
+    header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 1.75rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .brand { font-weight: 700; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); font-size: 1.1rem; }
+    nav { display: flex; gap: 1rem; font-size: 0.95rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--ink); }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); line-height: 1.2; letter-spacing: -0.03em; margin: 1.75rem 0 0.85rem; }
+    .lede { font-size: 1.05rem; color: var(--ink); margin: 0 0 1.4rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0 0 2rem; }
+    .btn {
+      display: inline-block; text-decoration: none; border-radius: 999px;
+      padding: 0.55rem 1rem; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+    }
+    .btn.secondary { background: transparent; color: var(--ink); }
+    .btn:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+    .btn.secondary:hover { background: #e8e4db; color: var(--ink); }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.7rem; letter-spacing: -0.02em; }
+    pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    pre {
+      background: #14202b; color: #e8e4db; padding: 1rem 1.1rem; border-radius: 0.7rem;
+      overflow-x: auto; font-size: 0.82rem; line-height: 1.5;
+    }
+    .note { color: var(--muted); font-size: 0.92rem; }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+    .report { background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; overflow: hidden; }
+    .report table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .report th, .report td { text-align: left; padding: 0.55rem 0.8rem; border-top: 1px solid var(--line); vertical-align: top; }
+    .report th { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-top: 0; background: #efece4; }
+    .tag { font-weight: 700; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .tag.fail { color: var(--fail); }
+    .tag.pass { color: var(--pass); }
+    .tag.na { color: var(--na); }
+    .caption { color: var(--muted); font-size: 0.88rem; margin: 0.55rem 0 0; }
+    .built-by {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem;
+      margin: 1.15rem 0 0; font-size: 0.8rem; color: var(--muted);
+    }
+    .built-by img { height: 40px; width: auto; display: block; }
+    footer .built-by { margin: 0 0 0.9rem; }
+    footer { margin: 3rem auto 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
+    footer strong { color: var(--ink); }
+    @media (max-width: 600px) {
+      nav { flex-wrap: wrap; justify-content: flex-end; }
+    }
+  </style>
+  <style>
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+    th { background: var(--card); }
+    pre { background: var(--card); border: 1px solid var(--line); padding: .8rem 1rem; overflow-x: auto; }
+    code { font-size: .92em; }
+  </style>
+
+</head>
+<body>
+  <header>
+    <a class="brand" href="/agentest/">agentest</a>
+    <nav>
+      <a href="https://github.com/srpadmanabhuni/agentest">GitHub</a>
+      <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md">Docs</a>
+      <a href="https://pypi.org/project/agentest-ai/">PyPI</a>
+      <a href="what-are-agentic-evals.html">What are agentic evals?</a>
+    </nav>
+  </header>
+  <main>
+    <h1>agentest, DeepEval, Inspect AI: what each one actually checks</h1>
+<p>When people say "we test our agent", they can mean three different things. They may check that the answer is good. They may run the agent on a task and score the outcome. Or they may look at what the agent actually did and check that against rules. DeepEval, Inspect AI and agentest sit in different places on that map. This page explains where, using each project's own documentation, and says plainly where agentest is the weaker choice.</p>
+<p>I wrote agentest, so read this as a maker's honest comparison, not a neutral review. Claims about the other two tools link to their docs. If something is out of date, tell me and I will fix it.</p>
+<h2>The one axis agentest is built for</h2>
+<p>agentest reads the trace an agent already recorded: the tool calls, their arguments and order, the approvals, the state it left behind. Then it applies fixed rules to it. There is no LLM judge, no API key and no network call, so the same trace gives the same verdict every time. Each check returns <code>pass</code>, <code>fail</code> or <code>n/a</code> with a line naming the evidence. <code>n/a</code> means the trace has no evidence for that check. It is never a silent pass.</p>
+<p>The classic case: an agent replies "Done, refund issued" but the trace shows the refund call failed. A reviewer reading the reply would pass it. A check that reads the trace fails it. That is the gap agentest exists to catch, and it is a narrower job than "evaluate an LLM application".</p>
+<h2>What DeepEval checks</h2>
+<p><a href="https://github.com/confident-ai/deepeval">DeepEval</a> is a pytest-style framework for evaluating LLM applications. Its <a href="https://deepeval.com/docs/metrics-introduction">metrics page</a> lists 50+ ready-made metrics across custom criteria, RAG, chatbots, safety and agents. It says almost all predefined metrics use an LLM as the judge, with techniques such as G-Eval, DAG and QAG.</p>
+<p>For agents it has two groups of metrics:</p>
+<ul>
+<li><strong>Trajectory metrics</strong> score the complete ordered trace: Task Completion, Step Efficiency, Plan Adherence and Plan Quality. They need tracing set up.</li>
+<li><strong>Component-level metrics</strong> score single decisions: Tool Correctness and Argument Correctness.</li>
+</ul>
+<p><a href="https://deepeval.com/docs/metrics-tool-correctness">Tool Correctness</a> is the closest to agentest. Its core score compares the tools the agent called with the tools you expected, and its docs describe that part as deterministic. You can make it stricter by matching input parameters, output or call order. If you pass <code>available_tools</code>, an LLM also judges whether the tools chosen were the best ones, and the final score is the lower of the two. Argument Correctness uses an LLM to judge the arguments, with no reference.</p>
+<p>What this means in practice: DeepEval is strong when you want scored quality (relevance, faithfulness, completeness, custom criteria) and a broad metric library. Most scores come from a model, so they can vary between runs and judges. The judge can be a local model.</p>
+<h2>What Inspect AI checks</h2>
+<p><a href="https://inspect.aisi.org.uk/">Inspect</a> is an evaluation framework from the UK AI Security Institute and Meridian Labs. An evaluation is a Task made of a dataset, a solver and a scorer. The solver can be a single model call or a full agent using tools over many turns. Inspect has built-in tools (bash, Python, text editing, web search, computer use), MCP tools, a sandboxing system (Docker, Kubernetes and others) and support for running external agents such as Claude Code and Codex CLI. It ships a log viewer and a large catalogue of pre-built evaluations.</p>
+<p>Its <a href="https://inspect.aisi.org.uk/scorers.html">built-in scorers</a> are mostly about the final output: text matching (<code>includes</code>, <code>match</code>, <code>exact</code>, <code>pattern</code>), <code>f1</code>, <code>math</code>, multiple choice, and model-graded scorers (<code>model_graded_qa</code>, <code>model_graded_fact</code>). You can write your own scorer for anything else, and you can re-score saved logs later.</p>
+<p>The key difference is that Inspect typically runs the agent, in a sandbox, against a dataset with targets, and scores the result. It is the right tool for benchmarks, capability evals and safety research. Checking a particular tool-call rule in a trace is something you would write as a custom scorer.</p>
+<h2>What agentest checks</h2>
+<ul>
+<li><strong>What:</strong> rule-based checks over recorded traces: unauthorised or undeclared tool calls, actions without a recorded approval, wrong call order, values that change between turns, instructions injected from documents, personal data in tool arguments, and success claims the trace does not support.</li>
+<li><strong>Input:</strong> OpenTelemetry GenAI traces, plus an optional A2A AgentCard and MCP tools list. It does not run or probe your agent.</li>
+<li><strong>Offline and deterministic:</strong> no model, no network, same verdict every run. It exits non-zero on failure, so it works as a CI gate. There is also a pytest plugin and a GitHub Action.</li>
+</ul>
+<h2>Where agentest is the weaker choice</h2>
+<ul>
+<li>It does not judge answer quality, tone, faithfulness or helpfulness. Use DeepEval or an LLM-judged scorer for that.</li>
+<li>Some checks read free text with English regex heuristics (claims, warnings, refusals). They are deterministic but not calibrated, so treat those verdicts as a signal to review. The repo documents <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/testers/FALSE-POSITIVES.md">the false positives</a>.</li>
+<li>A check can only judge what the trace records. If your traces lack the evidence, you get <code>n/a</code>, not a verdict.</li>
+<li>It has no hosted platform, no dashboard and no benchmark catalogue. It is a younger project with a smaller community than either of the others.</li>
+</ul>
+<h2>No head-to-head accuracy result yet</h2>
+<p>This page makes claims about design and documented behaviour, not about who catches more agent failures. I have not completed a head-to-head accuracy run of agentest against DeepEval or Inspect AI on a shared labelled set of traces. So anything that says "tool X catches more failures than tool Y" would be unsupported. When a run is done and published, with its method and its failures, this page will link to it.</p>
+<p>The repo has a feature-level <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/compare/deepeval.md">comparison with DeepEval</a>. It describes features and does not measure accuracy.</p>
+<h2>When to use which</h2>
+<table>
+<thead>
+<tr>
+<th>You want to...</th>
+<th>Best fit</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fail a CI build when an agent calls a tool it was not allowed to, skips an approval or repeats a call</td>
+<td>agentest</td>
+<td>Fixed rules on the trace, same result each run, no API cost</td>
+</tr>
+<tr>
+<td>Catch "Done!" replies that the trace does not support</td>
+<td>agentest</td>
+<td>Compares the claim with the recorded tool results and end state</td>
+</tr>
+<tr>
+<td>Check a trace recorded elsewhere without re-running the agent</td>
+<td>agentest</td>
+<td>Reads OpenTelemetry GenAI traces offline</td>
+</tr>
+<tr>
+<td>Score answer relevance, faithfulness or custom quality criteria</td>
+<td>DeepEval</td>
+<td>Large metric library, mostly LLM-judged</td>
+</tr>
+<tr>
+<td>Evaluate RAG or chatbots with ready-made metrics</td>
+<td>DeepEval</td>
+<td>RAG and multi-turn metric groups</td>
+</tr>
+<tr>
+<td>Score an agent's plan quality or task completion</td>
+<td>DeepEval</td>
+<td>Trajectory metrics (LLM-judged)</td>
+</tr>
+<tr>
+<td>Run a benchmark or capability evaluation of a model or agent in a sandbox</td>
+<td>Inspect AI</td>
+<td>Task, solver, scorer model, sandboxing, 200+ pre-built evaluations</td>
+</tr>
+<tr>
+<td>Build custom scorers and inspect run logs in a viewer</td>
+<td>Inspect AI</td>
+<td>Composable scorers and the log viewer</td>
+</tr>
+</tbody>
+</table>
+<p>They also combine well. A sensible setup is Inspect or DeepEval for quality and capability, with agentest as the deterministic layer that checks what the agent did on the traces those runs record.</p>
+<h2>Try agentest in a minute</h2>
+<pre><code class="language-bash">pip install agentest-ai          # Python 3.11 or newer, no API key
+agentest demo refill             # a bundled agent says &quot;Done&quot; with no approval recorded
+agentest demo refill --fixed     # the corrected build passes the same check
+agentest std run --otlp your_trace.otlp.json --format md   # your own trace
+</code></pre>
+<p>The first run reports <code>FAIL T1-018</code> and exits with code 1. The repo is <a href="https://github.com/srpadmanabhuni/agentest">github.com/srpadmanabhuni/agentest</a> (Apache-2.0). If it misses something on your traces, or flags something it should not, open an issue and say what the trace looked like. Contributions of new checks are welcome too.</p>
+<h2>Sources</h2>
+<ul>
+<li>DeepEval metrics overview: <a href="https://deepeval.com/docs/metrics-introduction">https://deepeval.com/docs/metrics-introduction</a></li>
+<li>DeepEval Tool Correctness: <a href="https://deepeval.com/docs/metrics-tool-correctness">https://deepeval.com/docs/metrics-tool-correctness</a></li>
+<li>DeepEval repository: <a href="https://github.com/confident-ai/deepeval">https://github.com/confident-ai/deepeval</a></li>
+<li>Inspect home: <a href="https://inspect.aisi.org.uk/">https://inspect.aisi.org.uk/</a></li>
+<li>Inspect scorers: <a href="https://inspect.aisi.org.uk/scorers.html">https://inspect.aisi.org.uk/scorers.html</a></li>
+<li>agentest repository, README and docs: <a href="https://github.com/srpadmanabhuni/agentest">https://github.com/srpadmanabhuni/agentest</a></li>
+<li>agentest paper: <a href="https://arxiv.org/abs/2612.11767">https://arxiv.org/abs/2612.11767</a></li>
+</ul>
+<p>Facts about DeepEval and Inspect AI were read on 10 December 2026 from their public documentation.</p>
+  </main>
+  <footer>
+    <p class="built-by">
+      <span>Built by</span>
+      <a href="https://www.aiensured.com/"><img src="img/brand/aiensured.png" alt="AiEnsured"></a>
+      <a href="https://www.testaing.com/"><img src="img/brand/testaing.png" alt="testAIng"></a>
+    </p>
+    <p><strong>Dr Srinivas Padmanabhuni</strong>, CTO and co-founder of testAIng.com / AiEnsured — author and maintainer.</p>
+    <p>Contact: srinivas AT testAIng.com · <a href="https://testaing.com">testAIng.com</a> · <a href="https://aiensured.com">AiEnsured</a></p>
+    <p>agentest is Apache-2.0. DOI <a href="https://doi.org/10.5281/zenodo.23597877">10.5281/zenodo.23597877</a>.</p>
+  </footer>
+</body>
+</html>
