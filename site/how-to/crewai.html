@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to test CrewAI agents with OpenTelemetry and agentest</title>
-  <meta name="description" content="How to test CrewAI agents with OpenTelemetry and agentest. agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents.">
+  <meta name="description" content="Test a CrewAI crew from its recorded trace: run a bundled CrewAI sample with no clone, then judge your own crew with OpenTelemetry GenAI spans or the steps importer. Offline, no LLM judge.">
   <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/how-to/crewai.html">
   <link rel="alternate" type="text/markdown" href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/crewai.md">
   <meta property="og:title" content="How to test CrewAI agents with OpenTelemetry and agentest">
-  <meta property="og:description" content="agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents.">
+  <meta property="og:description" content="Test a CrewAI crew from its recorded trace: run a bundled CrewAI sample with no clone, then judge your own crew with OpenTelemetry GenAI spans or the steps importer. Offline, no LLM judge.">
   <meta property="og:url" content="https://srpadmanabhuni.github.io/agentest/how-to/crewai.html">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://srpadmanabhuni.github.io/agentest/social-preview.png">
@@ -23,9 +23,9 @@
   "name": "How to test CrewAI agents with OpenTelemetry and agentest",
   "url": "https://srpadmanabhuni.github.io/agentest/how-to/crewai.html",
   "mainEntityOfPage": "https://srpadmanabhuni.github.io/agentest/how-to/crewai.html",
-  "description": "How to test CrewAI agents with OpenTelemetry and agentest. agentest (agentest-ai) \u2014 deterministic OpenTelemetry evals for AI agents.",
+  "description": "Test a CrewAI crew from its recorded trace: run a bundled CrewAI sample with no clone, then judge your own crew with OpenTelemetry GenAI spans or the steps importer. Offline, no LLM judge.",
   "datePublished": "2026-11-19",
-  "dateModified": "2026-11-19",
+  "dateModified": "2026-12-01",
   "author": {
     "@type": "Person",
     "name": "Dr Srinivas Padmanabhuni",
@@ -48,7 +48,37 @@
     "@id": "https://srpadmanabhuni.github.io/agentest/#source"
   },
   "proficiencyLevel": "Beginner",
-  "dependencies": "agentest-ai"
+  "dependencies": "agentest-ai",
+  "citation": {
+    "@type": "Article",
+    "headline": "Your CrewAI crew was supposed to publish the brief. Nothing was published.",
+    "url": "https://boardroomaibrief.substack.com/p/your-crewai-crew-was-supposed-to"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://srpadmanabhuni.github.io/agentest/how-to/crewai.html#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I test a CrewAI crew?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sample a65, a CrewAI researcher and editor crew, ships inside the agentest-ai package. Run agentest std run --agent a65 --ids T1-001 --format md with no clone and no model. On agentest-ai 3.8.0, T1-001 fails with unmet: output.published eq executed, because the crew never published the brief. For your own runs, export OpenTelemetry GenAI spans and run agentest std run --otlp, or import a task log with the built-in steps dialect. There is no built-in CrewAI import dialect yet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does testing a CrewAI agent with agentest need an API key or an LLM judge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. agentest judges the recorded trace offline with deterministic rules, so the same trace always gives the same pass, fail or n/a. No API key, network or model is in the pass/fail path."
+      }
+    }
+  ]
 }
   </script>
   <style>
@@ -160,6 +190,19 @@
 <pre><code>agentest std run --otlp traces.otlp.jsonl --card agent-card.json --tools tools.json</code></pre>
 <p><strong>B. Convert a log you already keep.</strong> Dump each task's tool calls and import them with the built-in <code>steps</code> dialect (a task list of <code>{"agent": …, "output": …}</code>, optionally with a node log of tool steps) or a <code>file:my_dialect.py</code> adapter: <code>agentest std import --dialect file:my_dialect.py</code>.</p>
 <p>The full guide is <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/crewai.md">docs/integrations/crewai.md</a>.</p>
+
+<h2>Run a recorded CrewAI sample (no clone)</h2>
+<p>AiEnsured agentest, an Agentic AI Testing platform. Sample <code>a65</code>, a CrewAI researcher and editor crew, ships inside the package:</p>
+<pre><code>agentest std run --agent a65 --ids T1-001 --format md</code></pre>
+<p>Walkthrough article: <a href="https://boardroomaibrief.substack.com/p/your-crewai-crew-was-supposed-to">Your CrewAI crew was supposed to publish the brief. Nothing was published.</a> (Boardroom AI Brief on Substack).</p>
+
+<section id="faq">
+<h2>Questions</h2>
+<h3>How do I test a CrewAI crew?</h3>
+<p>Sample a65, a CrewAI researcher and editor crew, ships inside the agentest-ai package. Run agentest std run --agent a65 --ids T1-001 --format md with no clone and no model. On agentest-ai 3.8.0, T1-001 fails with unmet: output.published eq executed, because the crew never published the brief. For your own runs, export OpenTelemetry GenAI spans and run agentest std run --otlp, or import a task log with the built-in steps dialect. There is no built-in CrewAI import dialect yet.</p>
+<h3>Does testing a CrewAI agent with agentest need an API key or an LLM judge?</h3>
+<p>No. agentest judges the recorded trace offline with deterministic rules, so the same trace always gives the same pass, fail or n/a. No API key, network or model is in the pass/fail path.</p>
+</section>
 
     <h2>Other frameworks</h2>
     <p><a href="langgraph.html">LangGraph</a> · <a href="openai-agents-sdk.html">OpenAI Agents SDK</a> · <a href="autogen.html">AutoGen</a> · <a href="smolagents.html">smolagents</a> · <a href="n8n.html">n8n</a> · <a href="mcp.html">MCP</a></p>

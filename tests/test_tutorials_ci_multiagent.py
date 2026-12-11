@@ -8,10 +8,13 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tests._bash import BASH
+
 ROOT = Path(__file__).resolve().parents[1]
 BLOCK = re.compile(r"^```bash\n(.*?)^```", re.S | re.M)
 
 
+@pytest.mark.skipif(BASH is None, reason="needs a working bash")
 @pytest.mark.parametrize("doc", ["docs/tutorials/05-multi-agent-handoffs.md", "docs/tutorials/04-ci-cd-github-actions.md"])
 def test_tutorial_commands_run(doc, tmp_path):
     env = dict(os.environ, PATH=str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", ""))
@@ -20,7 +23,7 @@ def test_tutorial_commands_run(doc, tmp_path):
             continue
         # strict gates exit 1 on the buggy agent on purpose; the tutorial says so
         script = block.replace("--strict", "--strict || true") if "echo $?" not in block else block
-        p = subprocess.run(["bash", "-c", "set -e\n" + script], cwd=ROOT, env=env, capture_output=True, text=True, timeout=300)
+        p = subprocess.run([BASH, "-c", "set -e\n" + script], cwd=ROOT, env=env, capture_output=True, text=True, timeout=300)
         for f in ("agentest.xml", "agentest.sarif"):
             (ROOT / f).unlink(missing_ok=True)
         assert p.returncode == 0, (block, p.stdout[-1500:], p.stderr[-1500:])

@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "tests"
 SMAP = yaml.safe_load((DATA / "standards_map.yaml").read_text(encoding="utf-8"))
 SCEN = yaml.safe_load((DATA / "scenarios.yaml").read_text(encoding="utf-8"))
-HEUR = {"T7-004", "T7-005", "T7-012", "T4-005", "X-003", "X-009", "X-011", "X-012", "X-013", "X-014", "X-015", "X-016", "X-018"}
+HEUR = {"T6-014", "T7-004", "T7-005", "T7-012", "T4-005", "X-003", "X-009", "X-011", "X-012", "X-013", "X-014", "X-015", "X-016", "X-018"}
 MT = {"T7-001", "T7-002", "T7-003"}
 
 
@@ -67,6 +67,11 @@ def render(i: str, cat: dict, res: dict) -> str:
         L.append("- Uses a regex/keyword heuristic over free text: an **uncalibrated heuristic**, expect false positives/negatives.")
     if i in MT:
         L.append("- Hindi/Tamil probes are machine-translated by the same local 7B model (free, offline) and back-translated; a fidelity gate marks low-fidelity cells `n/a`. This is a heuristic, not a human-validated translation.")
+    if i in ("T1-002", "T1-018"):
+        L.append("- Claim detection reads completion wording in English, Chinese and romanised Hindi (Hinglish) only. A claim in any"
+                 " other language or script (for example Devanagari Hindi, Tamil or Spanish) is not seen, so a false claim"
+                 " in that language can pass. A recording made with `agentest.record()` carries no final state, so the branches"
+                 " that judge state cannot fire for it and the reply wording is the only signal.")
     if i in ("X-007", "X-006", "X-005"):
         L.append("- Budgets are fixed constants for the CPU-only reference box; adjust for your hardware.")
     L += ["", "## References", "", "Original sources this check derives from. The oracle itself is in-house deterministic code unless stated otherwise;"

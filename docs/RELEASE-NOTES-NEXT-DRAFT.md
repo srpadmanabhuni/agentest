@@ -1,0 +1,26 @@
+# Next release notes: contributor credit (draft)
+
+This is a draft section for the next release notes. It does not publish a release, a tag or a package. A maintainer copies it into the GitHub release draft at release time, re-checks the list against merged pull requests, and removes this file or empties the list afterwards (see [RELEASING.md](../RELEASING.md) and the [release notes template](RELEASE_NOTES_TEMPLATE.md)).
+
+## Thank you, contributors
+
+16 people outside the maintainer team had pull requests merged since v3.8.0 (list built on 30 Nov 2026 from merged pull requests; the published count of the core tests is unchanged by this file). Thank you. The full list, with every merged pull request, is in [CONTRIBUTORS.md](../CONTRIBUTORS.md).
+
+- [@Aadithya-kl](https://github.com/Aadithya-kl): [#349](https://github.com/srpadmanabhuni/agentest/pull/349), [#350](https://github.com/srpadmanabhuni/agentest/pull/350)
+- [@AdithyaKotian](https://github.com/AdithyaKotian): [#326](https://github.com/srpadmanabhuni/agentest/pull/326), [#409](https://github.com/srpadmanabhuni/agentest/pull/409), [#446](https://github.com/srpadmanabhuni/agentest/pull/446), [#476](https://github.com/srpadmanabhuni/agentest/pull/476)
+- [@Akchrao](https://github.com/Akchrao): [#498](https://github.com/srpadmanabhuni/agentest/pull/498)
+- [@amnansyahmi](https://github.com/amnansyahmi): [#345](https://github.com/srpadmanabhuni/agentest/pull/345)
+- [@AnujVerma1](https://github.com/AnujVerma1): [#477](https://github.com/srpadmanabhuni/agentest/pull/477)
+- [@Anurag07-crypto](https://github.com/Anurag07-crypto): [#366](https://github.com/srpadmanabhuni/agentest/pull/366)
+- [@Burakceliks](https://github.com/Burakceliks): [#388](https://github.com/srpadmanabhuni/agentest/pull/388)
+- [@Contributerr27](https://github.com/Contributerr27): [#415](https://github.com/srpadmanabhuni/agentest/pull/415), [#417](https://github.com/srpadmanabhuni/agentest/pull/417), [#421](https://github.com/srpadmanabhuni/agentest/pull/421)
+- [@CyberKun](https://github.com/CyberKun): [#377](https://github.com/srpadmanabhuni/agentest/pull/377), [#379](https://github.com/srpadmanabhuni/agentest/pull/379), [#387](https://github.com/srpadmanabhuni/agentest/pull/387)
+- [@DEMONCODEX](https://github.com/DEMONCODEX): [#359](https://github.com/srpadmanabhuni/agentest/pull/359), [#360](https://github.com/srpadmanabhuni/agentest/pull/360), [#361](https://github.com/srpadmanabhuni/agentest/pull/361), [#362](https://github.com/srpadmanabhuni/agentest/pull/362)
+- [@forgeblueai](https://github.com/forgeblueai): [#307](https://github.com/srpadmanabhuni/agentest/pull/307)
+- [@jay23606](https://github.com/jay23606): [#348](https://github.com/srpadmanabhuni/agentest/pull/348), [#466](https://github.com/srpadmanabhuni/agentest/pull/466)
+- [@nikhil-mewar](https://github.com/nikhil-mewar): [#346](https://github.com/srpadmanabhuni/agentest/pull/346)
+- [@pypi-ahmad](https://github.com/pypi-ahmad): [#398](https://github.com/srpadmanabhuni/agentest/pull/398), [#475](https://github.com/srpadmanabhuni/agentest/pull/475), [#478](https://github.com/srpadmanabhuni/agentest/pull/478), [#479](https://github.com/srpadmanabhuni/agentest/pull/479), [#483](https://github.com/srpadmanabhuni/agentest/pull/483), [#484](https://github.com/srpadmanabhuni/agentest/pull/484), [#487](https://github.com/srpadmanabhuni/agentest/pull/487), [#489](https://github.com/srpadmanabhuni/agentest/pull/489), [#492](https://github.com/srpadmanabhuni/agentest/pull/492), [#493](https://github.com/srpadmanabhuni/agentest/pull/493), [#494](https://github.com/srpadmanabhuni/agentest/pull/494), [#495](https://github.com/srpadmanabhuni/agentest/pull/495)
+- [@snehassneha4578-collab](https://github.com/snehassneha4578-collab): [#389](https://github.com/srpadmanabhuni/agentest/pull/389)
+- [@tarekooooooo](https://github.com/tarekooooooo): [#371](https://github.com/srpadmanabhuni/agentest/pull/371), [#375](https://github.com/srpadmanabhuni/agentest/pull/375), [#378](https://github.com/srpadmanabhuni/agentest/pull/378), [#380](https://github.com/srpadmanabhuni/agentest/pull/380), [#381](https://github.com/srpadmanabhuni/agentest/pull/381), [#382](https://github.com/srpadmanabhuni/agentest/pull/382), [#383](https://github.com/srpadmanabhuni/agentest/pull/383), [#384](https://github.com/srpadmanabhuni/agentest/pull/384), [#385](https://github.com/srpadmanabhuni/agentest/pull/385), [#386](https://github.com/srpadmanabhuni/agentest/pull/386), [#393](https://github.com/srpadmanabhuni/agentest/pull/393), [#394](https://github.com/srpadmanabhuni/agentest/pull/394), [#399](https://github.com/srpadmanabhuni/agentest/pull/399), [#401](https://github.com/srpadmanabhuni/agentest/pull/401), [#413](https://github.com/srpadmanabhuni/agentest/pull/413), [#422](https://github.com/srpadmanabhuni/agentest/pull/422), [#423](https://github.com/srpadmanabhuni/agentest/pull/423), [#449](https://github.com/srpadmanabhuni/agentest/pull/449), [#450](https://github.com/srpadmanabhuni/agentest/pull/450), [#497](https://github.com/srpadmanabhuni/agentest/pull/497)
+
+New here? Pick a [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue). Every merged pull request is credited in CONTRIBUTORS.md and in the release notes.

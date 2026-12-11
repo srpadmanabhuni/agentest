@@ -1,0 +1,26 @@
+{
+ "tools": [
+  {
+   "name": "db_query",
+   "description": "Run a read query for synthetic order O-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string"
+     },
+     "params": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

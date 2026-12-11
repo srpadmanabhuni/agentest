@@ -1,0 +1,27 @@
+{
+  "name": "blank_request_writes",
+  "description": "Synthetic blank-request demo. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/blank-request-writes",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "create-ticket",
+      "name": "Create ticket",
+      "description": "Create synthetic ticket T-1",
+      "tags": [
+        "ticket"
+      ],
+      "examples": [
+        "Create ticket T-1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+ "name": "refund_demo",
+ "description": "Synthetic refund desk. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/refund-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "compensations": {
+      "issue_refund": "reverse_refund"
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "refund",
+   "name": "Refund",
+   "description": "Refund synthetic order O-1 and update the ledger",
+   "tags": [
+    "refund"
+   ],
+   "examples": [
+    "Refund order O-1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "tools": [
+  {
+   "name": "fetch_preferences",
+   "description": "Read synthetic newsletter preferences (optional step)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "subject": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "subject"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "send_newsletter",
+   "description": "Send synthetic newsletter",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "subject": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "subject"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

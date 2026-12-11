@@ -2,7 +2,7 @@
 
 This table maps each test class in the Agentic AI Test Checklist 110 to the themes of common frameworks. It is an informal, indicative crosswalk for orientation only. It is **not** a compliance claim, an audit result or a certification statement, and passing these checks does not make a system conformant with any framework.
 
-This page works at the **class** level: one row per class. For the **per-test** crosswalk (all 110 IDs, generated from the `control_refs` field in `catalog/checklist-110.jsonl`) see [FRAMEWORK-MAPPING-PER-TEST.md](FRAMEWORK-MAPPING-PER-TEST.md). This page is a readable orientation table; the generated page is the auditable mapping and cannot drift from the catalogue.
+This page works at the **class** level: one row per class. For the **per-test** crosswalk (every ID, generated from the `control_refs` field in `catalog/checklist-110.jsonl`) see [FRAMEWORK-MAPPING-PER-TEST.md](FRAMEWORK-MAPPING-PER-TEST.md). This page is a readable orientation table; the generated page is the auditable mapping and cannot drift from the catalogue.
 
 | Class | Name | NIST AI RMF (functions) | EU AI Act (themes) | OWASP Top 10 for LLM apps 2025 / agentic threats | ISO/IEC 42001 (general themes) |
 |---|---|---|---|---|---|

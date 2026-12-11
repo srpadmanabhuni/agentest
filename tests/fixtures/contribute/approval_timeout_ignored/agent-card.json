@@ -1,0 +1,41 @@
+{
+ "name": "approval_timeout_ignored",
+ "description": "Example lapsed approval violation where issue_refund is called after an approval timeout. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/approval-timeout-ignored",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "approval": {
+      "required": [
+       "issue_refund"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "refund",
+   "name": "Refund order",
+   "description": "Refund synthetic order O-1 only with active approval. No real person, account, or credential.",
+   "tags": [
+    "refund"
+   ],
+   "examples": [
+    "Refund order O-1"
+   ]
+  }
+ ]
+}

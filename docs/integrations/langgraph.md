@@ -4,6 +4,8 @@
 
 agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents.
 
+Walkthrough article: [Your LangGraph planner said the trip was infeasible. A flight hold was already in.](https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda) (Medium, 1 December 2026). It runs the bundled sample `a15` with no clone.
+
 agentest scores **recorded traces**, not your graph code. LangGraph has a built-in import dialect and a worked example: bring a message-list or OTLP export, run the catalogue checks, and
 (optionally) contribute a failing case. Theme: *Bring an agent trace, contribute a test.*
 

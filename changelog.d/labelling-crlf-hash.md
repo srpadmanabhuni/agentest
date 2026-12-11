@@ -1,0 +1,1 @@
+- **Labelling:** `scripts/labelling.py collect` accepts a stored trace hash made with Windows (CRLF) line endings, so label files from Windows checkouts are no longer reported as "trace changed".

@@ -5,7 +5,7 @@
 ## How to add a fragment
 
 1. Create a file named after the issue or a short slug, for example `changelog.d/322.md`.
-2. Put one bullet in it, in the same style as the existing Unreleased list (start the line with `- **Area:**`, and mention when the published count of 165 tests is unchanged).
+2. Put one bullet in it, in the same style as the existing Unreleased list (start the line with `- **Area:**`).
 3. Do not edit released sections of `CHANGELOG.md`. You do not need to add your bullet to that file as well.
 4. Sign off the commit (`git commit -s`).
 

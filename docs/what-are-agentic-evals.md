@@ -4,7 +4,7 @@
 
 **Agentic evals are tests of an AI agent's actual behaviour — the tools it called, the order it called them, and the state it left behind — rather than only the text it produced.** A reply can say the item was added to the cart while the cart is empty. Agentic evals read the recorded trace and grade that gap.
 
-[agentest](https://github.com/srpadmanabhuni/agentest) is an open-source tool for agentic evals. It runs 165 tests over OpenTelemetry GenAI traces, offline and without an LLM judge, so the same traces always give the same verdicts. Install it with:
+[agentest](https://github.com/srpadmanabhuni/agentest) is an open-source tool for agentic evals. It runs a default set of core tests over OpenTelemetry GenAI traces, offline and without an LLM judge, so the same traces always give the same verdicts. Install it with:
 
 ```bash
 pip install agentest-ai
@@ -33,6 +33,8 @@ agentest std run --otlp my_traces.otlp.jsonl
 
 `--strict` exits with status 1 if any verdict is `fail`. A check with no evidence in the trace is reported as `n/a`, not as a pass. Worked examples and the 56-second demo are in the [repository README](https://github.com/srpadmanabhuni/agentest#try-it). A template you can copy is [agentest-starter](https://github.com/srpadmanabhuni/agentest-starter). Recorded practice agents are listed in the [repository README](https://github.com/srpadmanabhuni/agentest#where-things-live).
 
+See also [Evals for agentic AI: questions developers ask](guides/EVALS-FOR-AGENTIC-AI.md) for the Python, pytest, CI and OpenTelemetry answers.
+
 ## FAQ
 
 **What are agentic evals?**
@@ -42,7 +44,11 @@ Tests of what an AI agent actually did — tool calls, order and end state — n
 No. It reads traces your agent already recorded. No API key, network or LLM judge is used in the pass/fail path.
 
 **How do I install it?**
-`pip install agentest-ai` (Python 3.11+).
+Python 3.11+:
+
+```bash
+pip install agentest-ai
+```
 
 **Where is the source?**
 [github.com/srpadmanabhuni/agentest](https://github.com/srpadmanabhuni/agentest).

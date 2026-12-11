@@ -4,7 +4,7 @@
   "repoType": "github",
   "repoHost": "https://github.com",
   "files": [
-    "README.md"
+    "docs/README-MORE.md"
   ],
   "imageSize": 100,
   "commit": false,
@@ -48,7 +48,8 @@
       "profile": "https://github.com/CyberKun",
       "contributions": [
         "code",
-        "doc"
+        "doc",
+        "test"
       ]
     },
     {
@@ -67,7 +68,9 @@
       "profile": "https://github.com/AdithyaKotian",
       "contributions": [
         "data",
-        "test"
+        "test",
+        "code",
+        "doc"
       ]
     },
     {
@@ -76,7 +79,9 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/266135177?v=4",
       "profile": "https://github.com/snehassneha4578-collab",
       "contributions": [
-        "doc"
+        "doc",
+        "code",
+        "test"
       ]
     },
     {
@@ -85,7 +90,9 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/63484792?v=4",
       "profile": "https://github.com/shubhranillayek",
       "contributions": [
-        "doc"
+        "doc",
+        "test",
+        "code"
       ]
     },
     {
@@ -223,6 +230,347 @@
       "avatar_url": "https://github.com/AlienatedAliens.png",
       "profile": "https://github.com/AlienatedAliens",
       "contributions": [
+        "doc"
+      ]
+    },
+    {
+      "login": "tarekooooooo",
+      "name": "tarekooooooo",
+      "avatar_url": "https://github.com/tarekooooooo.png",
+      "profile": "https://github.com/tarekooooooo",
+      "contributions": [
+        "code",
+        "doc",
+        "translation",
+        "test"
+      ]
+    },
+    {
+      "login": "DEMONCODEX",
+      "name": "DEMONCODEX",
+      "avatar_url": "https://github.com/DEMONCODEX.png",
+      "profile": "https://github.com/DEMONCODEX",
+      "contributions": [
+        "code",
+        "doc"
+      ]
+    },
+    {
+      "login": "Aadithya-kl",
+      "name": "Aadithya-kl",
+      "avatar_url": "https://github.com/Aadithya-kl.png",
+      "profile": "https://github.com/Aadithya-kl",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "divya-o",
+      "name": "divya-o",
+      "avatar_url": "https://github.com/divya-o.png",
+      "profile": "https://github.com/divya-o",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "Anurag07-crypto",
+      "name": "Anurag07-crypto",
+      "avatar_url": "https://github.com/Anurag07-crypto.png",
+      "profile": "https://github.com/Anurag07-crypto",
+      "contributions": [
+        "translation",
+        "doc"
+      ]
+    },
+    {
+      "login": "cisheengai",
+      "name": "cisheengai",
+      "avatar_url": "https://github.com/cisheengai.png",
+      "profile": "https://github.com/cisheengai",
+      "contributions": [
+        "doc"
+      ]
+    },
+    {
+      "login": "forgeblueai",
+      "name": "forgeblueai",
+      "avatar_url": "https://github.com/forgeblueai.png",
+      "profile": "https://github.com/forgeblueai",
+      "contributions": [
+        "doc"
+      ]
+    },
+    {
+      "login": "Contributerr27",
+      "name": "Contributerr27",
+      "avatar_url": "https://github.com/Contributerr27.png",
+      "profile": "https://github.com/Contributerr27",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "pypi-ahmad",
+      "name": "pypi-ahmad",
+      "avatar_url": "https://github.com/pypi-ahmad.png",
+      "profile": "https://github.com/pypi-ahmad",
+      "contributions": [
+        "code",
+        "test",
+        "doc"
+      ]
+    },
+    {
+      "login": "AnujVerma1",
+      "name": "AnujVerma1",
+      "avatar_url": "https://github.com/AnujVerma1.png",
+      "profile": "https://github.com/AnujVerma1",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "Akchrao",
+      "name": "Akchrao",
+      "avatar_url": "https://github.com/Akchrao.png",
+      "profile": "https://github.com/Akchrao",
+      "contributions": [
+        "doc"
+      ]
+    },
+    {
+      "login": "amnansyahmi",
+      "name": "amnansyahmi",
+      "avatar_url": "https://github.com/amnansyahmi.png",
+      "profile": "https://github.com/amnansyahmi",
+      "contributions": [
+        "code",
+        "doc"
+      ]
+    },
+    {
+      "login": "Eugenescat",
+      "name": "Eugenescat",
+      "avatar_url": "https://github.com/Eugenescat.png",
+      "profile": "https://github.com/Eugenescat",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "abhicodes-007",
+      "name": "abhicodes-007",
+      "avatar_url": "https://github.com/abhicodes-007.png",
+      "profile": "https://github.com/abhicodes-007",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "jakalijey",
+      "name": "jakalijey",
+      "avatar_url": "https://github.com/jakalijey.png",
+      "profile": "https://github.com/jakalijey",
+      "contributions": [
+        "test",
+        "code",
+        "doc"
+      ]
+    },
+    {
+      "login": "pranjal292",
+      "name": "pranjal292",
+      "avatar_url": "https://github.com/pranjal292.png",
+      "profile": "https://github.com/pranjal292",
+      "contributions": [
+        "translation"
+      ]
+    },
+    {
+      "login": "akashyadav1284",
+      "name": "akashyadav1284",
+      "avatar_url": "https://github.com/akashyadav1284.png",
+      "profile": "https://github.com/akashyadav1284",
+      "contributions": [
+        "tool"
+      ]
+    },
+    {
+      "login": "Dicka18",
+      "name": "Dicka18",
+      "avatar_url": "https://github.com/Dicka18.png",
+      "profile": "https://github.com/Dicka18",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "aditya-forge",
+      "name": "aditya-forge",
+      "avatar_url": "https://github.com/aditya-forge.png",
+      "profile": "https://github.com/aditya-forge",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "Govind29-rgb",
+      "name": "Govind29-rgb",
+      "avatar_url": "https://github.com/Govind29-rgb.png",
+      "profile": "https://github.com/Govind29-rgb",
+      "contributions": [
+        "data"
+      ]
+    },
+    {
+      "login": "mir-ashiq",
+      "name": "mir-ashiq",
+      "avatar_url": "https://github.com/mir-ashiq.png",
+      "profile": "https://github.com/mir-ashiq",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "jseiden12",
+      "name": "jseiden12",
+      "avatar_url": "https://github.com/jseiden12.png",
+      "profile": "https://github.com/jseiden12",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "123-Amir",
+      "name": "123-Amir",
+      "avatar_url": "https://github.com/123-Amir.png",
+      "profile": "https://github.com/123-Amir",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "Theankitmishra",
+      "name": "Theankitmishra",
+      "avatar_url": "https://github.com/Theankitmishra.png",
+      "profile": "https://github.com/Theankitmishra",
+      "contributions": [
+        "code",
+        "test",
+        "doc"
+      ]
+    },
+    {
+      "login": "BishnoiNaveen",
+      "name": "BishnoiNaveen",
+      "avatar_url": "https://github.com/BishnoiNaveen.png",
+      "profile": "https://github.com/BishnoiNaveen",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "santhoshelumalai701-create",
+      "name": "santhoshelumalai701-create",
+      "avatar_url": "https://github.com/santhoshelumalai701-create.png",
+      "profile": "https://github.com/santhoshelumalai701-create",
+      "contributions": [
+        "code",
+        "test",
+        "doc"
+      ]
+    },
+    {
+      "login": "francis-r-code",
+      "name": "francis-r-code",
+      "avatar_url": "https://github.com/francis-r-code.png",
+      "profile": "https://github.com/francis-r-code",
+      "contributions": [
+        "doc"
+      ]
+    },
+    {
+      "login": "mukeshahirwar9644",
+      "name": "mukeshahirwar9644",
+      "avatar_url": "https://github.com/mukeshahirwar9644.png",
+      "profile": "https://github.com/mukeshahirwar9644",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "charanreddy0006",
+      "name": "charanreddy0006",
+      "avatar_url": "https://github.com/charanreddy0006.png",
+      "profile": "https://github.com/charanreddy0006",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "aishwarya-wagh-ai",
+      "name": "aishwarya-wagh-ai",
+      "avatar_url": "https://github.com/aishwarya-wagh-ai.png",
+      "profile": "https://github.com/aishwarya-wagh-ai",
+      "contributions": [
+        "data"
+      ]
+    },
+    {
+      "login": "seuthootDev",
+      "name": "seuthootDev",
+      "avatar_url": "https://github.com/seuthootDev.png",
+      "profile": "https://github.com/seuthootDev",
+      "contributions": [
+        "test",
+        "doc"
+      ]
+    },
+    {
+      "login": "harsha6107",
+      "name": "harsha6107",
+      "avatar_url": "https://github.com/harsha6107.png",
+      "profile": "https://github.com/harsha6107",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "techkayacodes",
+      "name": "techkayacodes",
+      "avatar_url": "https://github.com/techkayacodes.png",
+      "profile": "https://github.com/techkayacodes",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "AryaLolusare2712",
+      "name": "AryaLolusare2712",
+      "avatar_url": "https://github.com/AryaLolusare2712.png",
+      "profile": "https://github.com/AryaLolusare2712",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "mrigankad",
+      "name": "mrigankad",
+      "avatar_url": "https://github.com/mrigankad.png",
+      "profile": "https://github.com/mrigankad",
+      "contributions": [
+        "code",
+        "doc"
+      ]
+    },
+    {
+      "login": "TheNinoDev",
+      "name": "TheNinoDev",
+      "avatar_url": "https://github.com/TheNinoDev.png",
+      "profile": "https://github.com/TheNinoDev",
+      "contributions": [
+        "code",
         "doc"
       ]
     }

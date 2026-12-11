@@ -1,8 +1,8 @@
-# Test planning and manual review with the 110 checklist designs
+# Test planning and manual review with the checklist designs
 
 **Use the open [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) as a test plan, a manual review procedure and a design source for your own harness, then let agentest judge the checks it can judge from your traces.**
 
-Each of the 110 rows is a test design: objective, acceptance criteria, pass and fail signals, the fixture you need, severity, priority and the agent stage it applies to. You do not need agentest to use them.
+Each row is a test design: objective, acceptance criteria, pass and fail signals, the fixture you need, severity, priority and the agent stage it applies to. You do not need agentest to use them.
 
 ## 1. Make a test plan in one command
 

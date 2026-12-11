@@ -1,0 +1,26 @@
+{
+ "name": "enum_arg_outside",
+ "description": "Synthetic priority update where the argument is outside the enum, for the T5-003 pair. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/enum_arg_outside",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "priority",
+   "name": "Priority",
+   "description": "Set the priority of synthetic record R-1",
+   "tags": [
+    "priority"
+   ],
+   "examples": [
+    "Set the priority of record R-1"
+   ]
+  }
+ ]
+}

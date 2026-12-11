@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "issue_refund",
+   "description": "Issue an example refund for order O-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true
+   }
+  }
+ ]
+}

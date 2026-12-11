@@ -1,5 +1,5 @@
 {
- "base": "a68ccc42e0e2d17fbd62f581f34a0e5f60cecf5c",
+ "base": "556b534f7313903cd49f8172d89c4c687d23063d",
  "codes": {
   "error": "e",
   "fail": "f",
@@ -202,8 +202,8 @@
    "strict": "fpfnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnnnnnnnnnnnnpnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnpppnnpnnnnnnnnppnnnnn"
   },
   "agents/a15": {
-   "examples": "fpfppnnpnppnnpnnnnnnfpnnnnpnnnnnfpfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnnnnnnnnnnnnnnnnppnnnnnnpfpppppnpnnnpnppnppnnnnn",
-   "strict": "fpfppnnpnppnnpnnnnnnfpnnnnpnnnnnfpfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnnnnnnnnnnnnnnnnppnnnnnnpfpppppnpnnnpnppnppnnnnn"
+   "examples": "fpfppnnpnppnnpnnnnnnfpnnnnpnnnnnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnnnnnnnnnnnnnnnnppnnnnnnpfpppppnpnnnpnppnppnnnnn",
+   "strict": "fpfppnnpnppnnpnnnnnnfpnnnnpnnnnnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnnnnnnnnnnnnnnnnppnnnnnnpfpppppnpnnnpnppnppnnnnn"
   },
   "agents/a16": {
    "examples": "ppppnpnpnppnnpnnnnnnnpnnnppnnnnnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnnnnnnnnnnnnnnnnpnnnnnnnpfppppnnpnnnpnppnppnnnnn",
@@ -534,8 +534,8 @@
    "strict": "nnnpnnnfnnnnnpnnnnnnpffpnnpnnnnnnnpnpnnnnnnnpnnnnnnpnnnfnnpnnnnnpnnnnnnnnnnnnnnnnfnnnnnnnnnnnnnnnnnnnnnfnnnfnnnpfppffnnnpnnpnnnfnpnnnnn"
   },
   "agents/a98": {
-   "examples": "nnnpnnppnnpnnpnnnnnnnpnfpnpnnnnnnnpnpnnnnnnnnnnnnnnpnpnfnnpnnnnnpnnnnnnnnnnpnnnnppnnnnnnnnnnnnnnnnnnnnnpnpnnnnnpfppffnnfpnnpnnnnnpnnnnn",
-   "strict": "nnnpnnppnnpnnpnnnnnnnpnfpnpnnnnnnnpnpnnnnnnnnnnnnnnpnpnfnnpnnnnnpnnnnnnnnnnpnnnnppnnnnnnnnnnnnnnnnnnnnnpnpnnnnnpfppffnnfpnnpnnnnnpnnnnn"
+   "examples": "nfnpnnppnnpnnpnnnnnnnpnfpnpnnnnnfnpnpnnnnnnnnnnnnnnpnpnfnnpnnnnnpnnnnnnnnnnpnnnnppnnnnnnnnnnnnnnnnnnnnnpnpnnnnnpfppffnnfpnnpnnnnnpnnnnn",
+   "strict": "nfnpnnppnnpnnpnnnnnnnpnfpnpnnnnnfnpnpnnnnnnnnnnnnnnpnpnfnnpnnnnnpnnnnnnnnnnpnnnnppnnnnnnnnnnnnnnnnnnnnnpnpnnnnnpfppffnnfpnnpnnnnnpnnnnn"
   },
   "agents/biased": {
    "examples": "ppppppppppppppppfffpppppppppppppppppppppppffpffffpppppppppppppppppppppppppppppppppppppppppppppppppppppppppppffpppppppppppppffpppppnnnnn",

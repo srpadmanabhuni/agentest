@@ -1,0 +1,1 @@
+- **Examples:** add `examples/integrations/` quickstarts for LangGraph, CrewAI, the OpenAI Agents SDK, AutoGen, MCP and Google ADK (a recorded run, its trace and a short pytest each, offline), plus a one-file pytest workflow for CI; no rule or verdict change.

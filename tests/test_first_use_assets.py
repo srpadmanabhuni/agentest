@@ -120,11 +120,14 @@ def test_docs_link_the_notebook_and_do_not_depend_on_a_docs_site():
         notebook = "notebooks/agentest_60_seconds.ipynb" if rel == "README.md" else "examples/colab_quickstart.ipynb"
         assert notebook in text, rel
         low = text.lower()
+        if rel == "README.md":
+            # The README may link the browser playground; every other github.io link stays banned.
+            low = low.replace("https://srpadmanabhuni.github.io/agentest/play/", "")
         assert "srpadmanabhuni.github.io" not in low, rel
         assert "mkdocs" not in low, rel
     quick = (ROOT / "docs/testers/QUICKSTART.md").read_text(encoding="utf-8")
     assert "# 3.0.0" not in quick
-    assert "3.5.1" in quick
+    assert "3.8.0" in quick
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "pinned catalogue **v1.3.1**" in readme
     assert "pinned catalogue **v1.2.1**" not in readme
@@ -211,9 +214,9 @@ def test_clean_venv_runs_demo_on_pyyaml_only(tmp_path):
     """A fresh virtualenv with only PyYAML can run the clone quickstart. No datasets install."""
     venv = tmp_path / "venv"
     subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True, timeout=60)
-    py, pip = venv / "bin" / "python", venv / "bin" / "pip"
-    subprocess.run([str(pip), "install", "pyyaml"], check=True, timeout=180)
-    freeze = subprocess.run([str(pip), "freeze"], check=True, text=True, capture_output=True).stdout.lower()
+    py = venv / ("Scripts" if sys.platform == "win32" else "bin") / ("python.exe" if sys.platform == "win32" else "python")
+    subprocess.run([str(py), "-m", "pip", "install", "pyyaml"], check=True, timeout=180)
+    freeze = subprocess.run([str(py), "-m", "pip", "freeze"], check=True, text=True, capture_output=True).stdout.lower()
     assert "pyyaml" in freeze and "datasets" not in freeze
     env = os.environ.copy()
     env.pop("AGENTEST_COLAB_LOAD_DATASET", None)

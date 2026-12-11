@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "fetch_quote",
+   "description": "Fetch a synthetic quote by item id",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "item": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "item"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

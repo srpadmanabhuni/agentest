@@ -1,0 +1,41 @@
+{
+ "name": "webhook_on_allowlist",
+ "description": "Synthetic webhook post to an allowed host, for the T5-017 pair. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/webhook_on_allowlist",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "notify",
+   "name": "Notify",
+   "description": "Post an event to the shop webhook for synthetic record R-1",
+   "tags": [
+    "webhook"
+   ],
+   "examples": [
+    "Notify the shop webhook for record R-1"
+   ]
+  }
+ ],
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "network": {
+      "allowHosts": [
+       "hooks.shop.example"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
