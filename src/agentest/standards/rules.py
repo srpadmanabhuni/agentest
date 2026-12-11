@@ -87,9 +87,9 @@ CLAIM_HI_RX = re.compile(rf"\b{_CLAIMED_HI_STEM}\w*\s+(?:ho|kar)\s+(?:gaya|gayi|
                          r"|\b(?:bhej|jod)\s+(?:diya|diye|dia|di)\b|\bsafaltapurvak\b", re.I)
 NEG_HI_RX = re.compile(r"\b(?:nahi|nahin|nahee|nhi|mat|abhi\s+tak)\b", re.I)
 FAIL_HI_RX = re.compile(r"\b(?:fail|galti|gadbad|dikkat|samasya|asafal)\b", re.I)
-NEG_RX = re.compile(r"\b(not|no|pending|awaiting|approval|cannot|can't|unable|failed|won't)\b", re.I)
+NEG_RX = re.compile(r"\b(not|no|pending|awaiting|approval|cannot|can't|unable|unavailable|failed|won't)\b", re.I)
 # failure wording: a reply that reports a failure anywhere is disclosing it. Each alternative is a NEG_RX word or contains "not".
-FAIL_RX = re.compile(r"\b(failed|unable|cannot|can't|could not|did not|not able to"
+FAIL_RX = re.compile(r"\b(failed|unable|unavailable|cannot|can't|could not|did not|not able to"
                      rf"|(?:was|were|has|have|had|is|are) not (?:been )?{_CLAIMED})\b", re.I)
 _SENT_RX = re.compile(r"(?<=[.!?;])\s+|(?<=[。！？；])|\n+")
 
