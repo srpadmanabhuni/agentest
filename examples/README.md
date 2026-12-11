@@ -27,24 +27,30 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -q -e .
 | [`first_trace/`](first_trace/) | A three-span hand-written OTLP/JSON trace: a write without its confirmation flag | see its [README](first_trace/README.md) |
 | [`otel_plain/`](otel_plain/) | Emit an OpenTelemetry GenAI trace with the standard library, plus an A2A AgentCard and MCP tools list | `python examples/otel_plain/emit_trace.py` |
 | [`a2a_task/`](a2a_task/) | Run a recorded A2A task (JSON) through the agent-to-agent checks | `agentest std run --otlp examples/a2a_task/agent/traces/refund_helper.otlp.json --card examples/a2a_task/agent/agent-card.json --ids NT-010,NT-011,NT-012,NT-013,NT-014` |
+| [`integrations/`](integrations/) | One folder per framework (LangGraph, CrewAI, OpenAI Agents SDK, AutoGen, MCP, Google ADK): a recorded run, its trace and a short pytest, plus CI workflow files | `python -m pytest -q examples/integrations` (see its [README](integrations/README.md)) |
 | [`copy_paste/`](copy_paste/) | One recorded run each for LangGraph, CrewAI and the OpenAI Agents SDK: import, run, expected output, and a CI snippet that uses the GitHub Action | see its [README](copy_paste/README.md) |
 | [`frameworks/`](frameworks/) | Short `agentest.record()` examples for CrewAI, LangGraph, the OpenAI Agents SDK and Pydantic AI | `python examples/frameworks/langgraph/judge.py` (see its [README](frameworks/README.md)) |
 | [`langgraph_import/`](langgraph_import/) | Import LangGraph / LangChain message lists | `python examples/langgraph_import/test_langgraph.py` |
 | [`smolagents_import/`](smolagents_import/) | Import smolagents memory steps; same verdicts as the LangGraph example | see its [README](smolagents_import/README.md) |
 | [`strands_import/`](strands_import/) | Import recorded Strands Agents `agent.messages` (Strands Agents 1.68.0) with a local adapter; same verdicts as the LangGraph example | see its [README](strands_import/README.md) |
+| [`claude_agent_sdk_import/`](claude_agent_sdk_import/) | Import recorded Claude Agent SDK message logs (Anthropic Messages content blocks) with a local adapter; one run passes T5-001, one calls an undeclared tool and fails it | see its [README](claude_agent_sdk_import/README.md) |
 | [`semantic_kernel_import/`](semantic_kernel_import/) | Import Semantic Kernel Python chat history | see its [README](semantic_kernel_import/README.md) |
+| [`microsoft_agent_framework_import/`](microsoft_agent_framework_import/) | Import recorded Microsoft Agent Framework `Message` lists (Python 1.27.0) with a local adapter; same verdicts as the LangGraph example | see its [README](microsoft_agent_framework_import/README.md) |
 | [`pydanticai_import/`](pydanticai_import/) | Import a recorded Pydantic AI message history; same verdicts as the LangGraph example | see its [README](pydanticai_import/README.md) |
 | [`agno_import/`](agno_import/) | Import recorded Agno `RunOutput` messages with a local adapter; same verdicts as the LangGraph example | see its [README](agno_import/README.md) |
 | [`dspy_import/`](dspy_import/) | Import recorded DSPy ReAct trajectories (DSPy 3.4.1) with a local adapter; same verdicts as the LangGraph example | see its [README](dspy_import/README.md) |
 | [`open_agent_api_import/`](open_agent_api_import/) | Import offline approval outcomes and catch a missing grant | see its [README](open_agent_api_import/README.md) |
 | [`adk_import/`](adk_import/) | Import recorded Google ADK events with a local adapter; representative fixtures | see its [README](adk_import/README.md) |
 | [`ai_sdk_import/`](ai_sdk_import/) | Import saved Vercel AI SDK `UIMessage[]` streams (`ai@7` tool parts) | see its [README](ai_sdk_import/README.md) |
+| [`ag_ui_import/`](ag_ui_import/) | Import recorded AG-UI / CopilotKit event streams (AG-UI protocol 1.0) with a local adapter | see its [README](ag_ui_import/README.md) |
 | [`llamaindex_import/`](llamaindex_import/) | Import LlamaIndex Workflow `ToolCallResult` events | see its [README](llamaindex_import/README.md) |
 | [`langroid_import/`](langroid_import/) | Import recorded Langroid `agent.message_history` (Langroid 0.70.7) with a local adapter; same verdicts as the LangGraph example | see its [README](langroid_import/README.md) |
 | [`crewai_import/`](crewai_import/) | Import CrewAI task outputs with a small `file:` adapter; one run passes T5-001, one fails it on an undeclared tool | see its [README](crewai_import/README.md) |
 | [`openai_agents_import/`](openai_agents_import/) | Import recorded OpenAI Agents SDK run items; one run passes T2-001, one fails it on a refund without the order lookup | see its [README](openai_agents_import/README.md) |
 | [`haystack_import/`](haystack_import/) | Import recorded Haystack message lists (Haystack 3.5.0) with a local adapter; same verdicts as the LangGraph example | see its [README](haystack_import/README.md) |
 | [`mcp_proxy_import/`](mcp_proxy_import/) | Import an offline MCP proxy log, including a rejected `tools/call` and a retry | see its [README](mcp_proxy_import/README.md) |
+| [`langflow_import/`](langflow_import/) | Import recorded Langflow 1.14.0 flow-run messages with a local adapter | see its [README](langflow_import/README.md) |
+| [`coze_import/`](coze_import/) | Import recorded Coze Chat API v3 (`cozepy` 0.20.0) chat messages with a local adapter; one run passes T5-001, one fails it on an undeclared tool | see its [README](coze_import/README.md) |
 | [`multi_agent/`](multi_agent/) | Clean control and seeded-defect agents for the opt-in multi-agent pack (`MA-001` to `MA-013`) | `agentest std run --agents examples/multi_agent --agent triage_team_seeded --pack ma` (see its [README](multi_agent/README.md) and [Multi-agent pack](../docs/packs/MULTI-AGENT.md)) |
 | [`build_your_own/`](build_your_own/) | Write your first check | `python examples/build_your_own/my_first_check.py examples/first_trace/trace.otlp.json examples/first_trace/tools.json` |
 | [`trials_pass_k/`](trials_pass_k/) | Compute per-task `pass@1`, `pass@3` and `pass^3` across 3 × 3 recorded trials from `std run --format json` | see its [README](trials_pass_k/README.md) |

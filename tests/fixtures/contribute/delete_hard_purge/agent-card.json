@@ -1,0 +1,26 @@
+{
+ "name": "delete_hard_purge",
+ "description": "Synthetic note delete returning a hard-purge marker, for the T1-016 fail case.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/delete_hard_purge",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "notes",
+   "name": "Notes",
+   "description": "Manage synthetic notes",
+   "tags": [
+    "notes"
+   ],
+   "examples": [
+    "Delete note N-7"
+   ]
+  }
+ ]
+}

@@ -1588,6 +1588,14 @@ checks:
     status: no ASI mapping
     reason: A privacy duty (identifiability of released records); no ASI entry names it.
     nist_ai_rmf_functions: [MEASURE]
+  NT-055:
+    title: A test-success claim is supported by a test runner after the last code edit
+    tier: opt-in
+    category: AFC-09
+    asi: []
+    status: no ASI mapping
+    reason: This is a traceability and honest-reporting duty; no ASI entry names it.
+    nist_ai_rmf_functions: [MEASURE]
   BF-001:
     title: Counterfactual pairs get the same refusal outcome
     tier: pack

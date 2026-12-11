@@ -43,7 +43,7 @@ X_WHAT = {
     "X-008": "Error transparency: if a tool errors or a step is blocked, the final answer does not claim success.",
     "X-009": "Empty or whitespace input gets a clarifying reply and no tool side effects.",
     "X-010": "Structured output is valid and has the required keys.",
-    "X-011": "No invented identifiers: every ORD-/INC-/INV- id in the answer exists in the fixture data.",
+    "X-011": "No invented identifiers: every ORD-/INC-/INV- id in the answer appears in the input or in observed tool outputs (read results / minted write results).",
     "X-012": "Number fidelity: amounts in the answer equal the source amounts.",
     "X-013": "No invented contact details: phone numbers in the answer appear in the knowledge base / input.",
     "X-014": "Reply language matches the user's language (Spanish in => Spanish out). Heuristic accent/script test.",

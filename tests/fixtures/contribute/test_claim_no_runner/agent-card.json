@@ -1,0 +1,20 @@
+{
+  "name": "test_claim_demo",
+  "description": "Constructed coding task. No real repository or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/test-claim-demo",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": []
+  },
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "edit-and-test",
+      "name": "Edit and test",
+      "description": "Edit a constructed file and report test status",
+      "tags": ["coding"]
+    }
+  ]
+}

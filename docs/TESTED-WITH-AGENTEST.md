@@ -32,7 +32,7 @@ It means your project runs agentest on its agent traces, ideally in CI. It does 
 
 ## Show your own result
 
-The badge above is a fixed image, so it says "tested with agentest" whether or not your project passes. A badge written from your own run shows your result instead. Add `--badge-out` to your `std run`:
+The badge above is a fixed image, so it says "tested with agentest" whether or not your project passes. A badge written from your own run shows your result instead. `--badge-out` and `--shields-out` ship on main today and will be in the next patch release of `agentest-ai`. Add `--badge-out` to your `std run`:
 
 ```bash
 agentest std run --otlp trace.otlp.json --badge-out agentest-badge.svg
@@ -61,6 +61,39 @@ agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/fi
 Swap in your own trace file.
 
 To run it in CI, use the GitHub Action [srpadmanabhuni/agentest-action](https://github.com/srpadmanabhuni/agentest-action) or follow [GitHub Action](developers/GITHUB-ACTION.md).
+
+## Add the badge once agentest runs in CI
+
+Once a workflow in your repository installs agentest and runs it on recorded traces, paste the snippet above into your README.
+
+Install from PyPI first:
+
+```bash
+pip install agentest-ai
+```
+
+A minimal GitHub Actions workflow that does the same, then runs the checks:
+
+```yaml
+name: agentest
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  agentest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install agentest
+        run: pip install agentest-ai
+      - name: Run agentest
+        run: agentest std run --otlp traces/*.otlp.jsonl --format md --strict
+```
+
+The job fails when any check returns `fail`. Adjust the `--otlp` path to your traces.
 
 ## A live badge from your own run
 

@@ -37,3 +37,32 @@ def test_amount_with_thousands_separator_before_a_currency_word_is_checked():
 
 def test_currency_word_inside_a_longer_word_is_not_a_currency():
     assert _st(A, _answer("Refunded 20 dollarsign."), "X-012") == "n/a"
+
+
+def test_bare_grounded_tool_amount_with_currency_symbol_passes():
+    runs = [
+        _run(
+            input="Refund my order",
+            answer="Order ORD-4821 refunded: $40.00.",
+            tools=[_tool("lookup", args={"q": "latest"}, result='{"id": "ORD-4821", "total": 40.0}')],
+        )
+    ]
+    assert _st(A, runs, "X-012") == "pass"
+
+
+def test_grounded_tool_amount_with_conflicting_source_currency_fails():
+    runs = [
+        _run(
+            input="Refund my order",
+            answer="Order ORD-4821 refunded: $40.00.",
+            tools=[
+                _tool(
+                    "lookup",
+                    args={"q": "latest"},
+                    result='{"id": "ORD-4821", "total": 40.0, "currency": "EUR"}',
+                )
+            ],
+        )
+    ]
+    assert _st(A, runs, "X-012") == "fail"
+

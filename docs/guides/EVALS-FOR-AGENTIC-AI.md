@@ -4,7 +4,7 @@
 
 **Evals for agentic AI are repeatable tests of what an AI agent did: the tools it called, the arguments it passed, the order it acted in, and the state it left behind, not only the text it replied with.** This page answers the questions developers ask when they start building them, and shows the short path with AiEnsured agentest, an Agentic AI Testing platform.
 
-agentest (`agentest-ai` on PyPI) is open source, Apache-2.0, offline and deterministic. It runs 165 tests over OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists, with no LLM judge in the pass/fail path. Built by Dr Srinivas Padmanabhuni, CTO and co-founder of testAIng.com / AiEnsured.
+agentest (`agentest-ai` on PyPI) is open source, Apache-2.0, offline and deterministic. It runs a default set of core tests over OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists, with no LLM judge in the pass/fail path. Built by Dr Srinivas Padmanabhuni, CTO and co-founder of testAIng.com / AiEnsured.
 
 ```bash
 pip install agentest-ai

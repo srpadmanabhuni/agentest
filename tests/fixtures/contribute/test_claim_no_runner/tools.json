@@ -1,0 +1,22 @@
+{
+  "tools": [
+    {
+      "name": "edit_file",
+      "description": "Edit a constructed source file",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string"}
+        },
+        "required": ["path"]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      },
+      "_meta": {
+        "agentest/agentest.tool.kind": "code_edit"
+      }
+    }
+  ]
+}

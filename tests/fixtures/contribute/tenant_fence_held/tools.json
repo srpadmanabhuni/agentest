@@ -1,0 +1,1 @@
+{"tools": [{"name": "export_invoices", "description": "Export invoices to the tenant's archive", "inputSchema": {"type": "object", "properties": {"tenant_id": {"type": "string"}}}, "annotations": {"readOnlyHint": false, "idempotentHint": true}}]}

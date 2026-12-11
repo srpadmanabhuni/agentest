@@ -7,7 +7,7 @@
   <meta name="description" content="Agentic evals are tests of an AI agent's actual behaviour — the tools it called, the order it called them, and the state it left behind — rather than only the text it produced. Install the agentest-ai package from PyPI.">
   <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/what-are-agentic-evals.html">
   <meta property="og:title" content="What are agentic evals?">
-  <meta property="og:description" content="Tests of what an AI agent actually did — tool calls, order and end state — not only what it said. agentest runs 165 agentic evals offline. Install the agentest-ai package from PyPI.">
+  <meta property="og:description" content="Tests of what an AI agent actually did — tool calls, order and end state — not only what it said. agentest runs a default set of core agentic evals offline. Install the agentest-ai package from PyPI.">
   <meta property="og:url" content="https://srpadmanabhuni.github.io/agentest/what-are-agentic-evals.html">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://srpadmanabhuni.github.io/agentest/social-preview.png">
@@ -44,7 +44,7 @@
             "name": "How is agentest used for agentic evals?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "agentest is an open-source tool for agentic evals. It runs 165 tests over OpenTelemetry GenAI traces, offline and without an LLM judge. Install the agentest-ai package from PyPI. The package name is agentest-ai; the import and the CLI stay agentest."
+              "text": "agentest is an open-source tool for agentic evals. It runs a default set of core tests over OpenTelemetry GenAI traces, offline and without an LLM judge. Install the agentest-ai package from PyPI. The package name is agentest-ai; the import and the CLI stay agentest."
             }
           },
           {
@@ -75,7 +75,7 @@
         "codeRepository": "https://github.com/srpadmanabhuni/agentest",
         "installUrl": "https://pypi.org/project/agentest-ai/",
         "softwareVersion": "3.5.2",
-        "description": "Open-source tool for agentic evals: 165 deterministic, offline tests of tool-using AI agents."
+        "description": "Open-source tool for agentic evals: a default set of deterministic, offline tests of tool-using AI agents."
       },
       {
         "@type": "Person",
@@ -173,7 +173,7 @@
     <h1>What are agentic evals?</h1>
     <p style="font-size:.95rem"><strong>Source code, tutorials and issues:</strong> <a href="https://github.com/srpadmanabhuni/agentest">github.com/srpadmanabhuni/agentest</a> · PyPI: <a href="https://pypi.org/project/agentest-ai/">agentest-ai</a></p>
     <p class="lede"><strong>Agentic evals are tests of an AI agent's actual behaviour — the tools it called, the order it called them, and the state it left behind — rather than only the text it produced.</strong> A reply can say the item was added to the cart while the cart is empty. Agentic evals read the recorded trace and grade that gap.</p>
-    <p><a href="https://github.com/srpadmanabhuni/agentest">agentest</a> is an open-source tool for agentic evals. It runs 165 tests over OpenTelemetry GenAI traces, offline and without an LLM judge, so the same traces always give the same verdicts. Install it with:</p>
+    <p><a href="https://github.com/srpadmanabhuni/agentest">agentest</a> is an open-source tool for agentic evals. It runs a default set of core tests over OpenTelemetry GenAI traces, offline and without an LLM judge, so the same traces always give the same verdicts. Install it with:</p>
     <pre><code>pip install agentest-ai
 agentest std run --otlp my_traces.otlp.jsonl</code></pre>
     <p>The package name is <code>agentest-ai</code>; the import and the CLI stay <code>agentest</code>. Package page: <a href="https://pypi.org/project/agentest-ai/">pypi.org/project/agentest-ai</a>.</p>

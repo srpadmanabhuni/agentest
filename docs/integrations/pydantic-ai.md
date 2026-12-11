@@ -51,7 +51,7 @@ Then map it to agentest calls. The example does exactly this in about 15 lines:
 Change three things for your agent:
 
 1. Write your own `agent-card.json` and `tools.json` (start from [`examples/frameworks/shared/`](../../examples/frameworks/shared/)). The card holds the rules, such as prerequisites; the tools file says which tools change state.
-2. Drop `ids=` from `rec.check()` to run all 165 tests, not just the three order checks.
+2. Drop `ids=` from `rec.check()` to run the default checks, not just the three order checks.
 3. To keep the trace, call `rec.write("run.otlp.jsonl")` and judge it later with `agentest std run --otlp run.otlp.jsonl --card agent-card.json --tools tools.json`.
 
 Pydantic AI can also emit OpenTelemetry spans; to judge an exported span file instead, run `agentest std run --otlp traces.otlp.jsonl --card agent-card.json --tools tools.json`. The span names, and an offline import of a recorded message history with `agentest std import`, are in [How to test Pydantic AI agents with OpenTelemetry and agentest](pydantic-ai-import.md).

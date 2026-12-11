@@ -59,4 +59,4 @@ Doc checks live in the test suite:
 | Tutorial notebooks | `notebooks/tutorials/` |
 | CLI entry | `src/agentest/cli.py` |
 
-When a public page states a test count, state 165 tests. Do not publish a breakdown of that count.
+Public pages do not state a total test count. Describe agentest as a default set of core checks, with more available as opt-in. Do not publish a breakdown of the set.
