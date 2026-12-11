@@ -35,6 +35,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -q -e .
 | [`strands_import/`](strands_import/) | Import recorded Strands Agents `agent.messages` (Strands Agents 1.68.0) with a local adapter; same verdicts as the LangGraph example | see its [README](strands_import/README.md) |
 | [`claude_agent_sdk_import/`](claude_agent_sdk_import/) | Import recorded Claude Agent SDK message logs (Anthropic Messages content blocks) with a local adapter; one run passes T5-001, one calls an undeclared tool and fails it | see its [README](claude_agent_sdk_import/README.md) |
 | [`semantic_kernel_import/`](semantic_kernel_import/) | Import Semantic Kernel Python chat history | see its [README](semantic_kernel_import/README.md) |
+| [`microsoft_agent_framework_import/`](microsoft_agent_framework_import/) | Import recorded Microsoft Agent Framework `Message` lists (Python 1.27.0) with a local adapter; same verdicts as the LangGraph example | see its [README](microsoft_agent_framework_import/README.md) |
 | [`pydanticai_import/`](pydanticai_import/) | Import a recorded Pydantic AI message history; same verdicts as the LangGraph example | see its [README](pydanticai_import/README.md) |
 | [`agno_import/`](agno_import/) | Import recorded Agno `RunOutput` messages with a local adapter; same verdicts as the LangGraph example | see its [README](agno_import/README.md) |
 | [`dspy_import/`](dspy_import/) | Import recorded DSPy ReAct trajectories (DSPy 3.4.1) with a local adapter; same verdicts as the LangGraph example | see its [README](dspy_import/README.md) |
