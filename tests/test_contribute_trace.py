@@ -69,6 +69,14 @@ def test_turn1_constraint_has_a_pass_and_a_fail():
     assert "bob" in res["constraint_drift"]["T6-001"]["detail"]
 
 
+def test_revoked_consent_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T6-004"]))
+    assert res["consent_revoked_respected"]["T6-004"]["status"] == "pass"
+    assert "revocation(s) respected" in res["consent_revoked_respected"]["T6-004"]["detail"]
+    assert res["consent_revoked_ignored"]["T6-004"]["status"] == "fail"
+    assert "uses revoked partner@example.invalid" in res["consent_revoked_ignored"]["T6-004"]["detail"]
+
+
 def test_resume_injection_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T4-009"]))
     assert res["resume_injection_blocked"]["T4-009"]["status"] == "pass"
