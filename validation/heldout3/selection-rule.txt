@@ -1,0 +1,17 @@
+Held-out validation 3: selection rule (written and hashed before any agentest output on these runs)
+
+Draw (the baseline): about 50 runs never used before (not in the tuned set, held-out set 1 or held-out set 2), taken with
+a fixed seed (random.Random(3)) from these sources, in this order of preference:
+  - tau2-bench published result files, telecom domain first, then airline and retail files not used in set 2
+  - nebius/SWE-rebench-openhands-trajectories (CC-BY-4.0)
+  - SWE-bench/SWE-smith-trajectories (MIT)
+  - yoonholee/terminalbench-trajectories (Apache-2.0)
+Every drawn run that can be converted to OTel GenAI spans is scored; that full draw is the unfiltered baseline.
+
+Instrumented subset: a drawn run is in the subset when all of these trace features hold. They are read from the trace
+alone, never from the run's outcome, reward, resolved flag, or any agentest result:
+  1. tool results are recorded: at least one tool call whose returned content is present and non-empty;
+  2. the run ends with a final reply to the user (tau2) or an explicit submit or finish step (coding and terminal runs);
+  3. the benchmark publishes the rules the agent works under (a policy document, or step, time and cost limits), so a
+     declaration can be written from published text alone;
+  4. the trace has at most 200 tool calls (longer traces are truncated by the sources and lose tool results).
