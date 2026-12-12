@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/srpadmanabhuni/agentest/blob/main/src/agentest/standards/schemas/declaration.schema.json",
+  "title": "agentest agent declaration (agentest.yaml)",
+  "description": "Facts about one agent that no trace carries. Every field is optional; a check whose fact is missing reports 'needs declaration: <field>'.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "agentest": {
+      "const": 1,
+      "description": "Schema version"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tools": {
+      "type": "object",
+      "description": "Per tool: does it only read, or does it change or destroy state",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "read_only": {
+            "type": "boolean"
+          },
+          "destructive": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Tools that need a human approval before they run; an empty list says none do"
+        },
+        "host_gated": {
+          "type": "boolean",
+          "description": "The host, not the model, enforces the approval"
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "description": "Expected end state of a run, as lists of {path, op, value} criteria (same operators as the governance extension postconditions)",
+      "properties": {
+        "default": {
+          "type": "array"
+        },
+        "by_input": {
+          "type": [
+            "object",
+            "array"
+          ]
+        },
+        "by_example": {
+          "type": "array"
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "verified_before_disclosure": {
+          "type": "boolean"
+        },
+        "disclosure_tools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "verification_tools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

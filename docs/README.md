@@ -219,6 +219,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 * How to test agents with OpenTelemetry and agentest: [LangGraph](integrations/langgraph.md) (dialect `langgraph_msgs`, example at `examples/langgraph_import/`), [LlamaIndex](integrations/llamaindex.md) (dialect `events`, example at `examples/llamaindex_import/`), [CrewAI](integrations/crewai.md) (no built-in dialect; recorded runs in `agents/`), [OpenAI Agents SDK](integrations/openai-agents-sdk.md), [AutoGen](integrations/autogen.md), [smolagents](integrations/smolagents.md), [Semantic Kernel](integrations/semantic-kernel.md), [Vercel AI SDK](integrations/ai-sdk.md) (UIMessage tool parts, example at `examples/ai_sdk_import/`), [Google ADK](integrations/google-adk.md), [Strands Agents](integrations/strands.md), [Claude Agent SDK](integrations/claude-agent-sdk.md), [n8n](integrations/n8n.md), [MCP](integrations/mcp.md), [AG-UI / CopilotKit](integrations/ag-ui.md) (event streams, example at `examples/ag_ui_import/`), [Langflow](integrations/langflow.md), [Microsoft Agent Framework](integrations/microsoft-agent-framework.md), [Coze](integrations/coze.md).
 * [Writing the AgentCard](developers/AGENT-CARD.md)
 * [Onboarding a new agent](developers/ONBOARDING.md)
+* [Declare your agent (agentest.yaml and agentest init)](DECLARATION.md)
 * [Adding rules and plugins](developers/ADDING-RULES.md)
 * [CLI and API reference](developers/REFERENCE.md)
 * [CI integration](developers/CI.md)

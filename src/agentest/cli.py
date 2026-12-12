@@ -71,6 +71,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("version", help="Print the agentest version")
 
+    it = sub.add_parser("init", help="Write agentest.yaml, the agent declaration file, from a real trace; lists every field it could not infer")
+    it.add_argument("traces", nargs="+", help="OTLP/JSON, JSONL or protobuf trace file(s) from your agent")
+    it.add_argument("--out", default=None, help="Where to write the declaration (default: agentest.yaml beside the first trace)")
+    it.add_argument("--force", action="store_true", help="Overwrite an existing declaration file")
+    it.add_argument("--card", default=None, help="Optional A2A AgentCard JSON: governance facts already published there are carried over")
+    it.add_argument("--tools", default=None, help="Optional MCP tools/list JSON: tool annotations classify the tools")
+
     sd = sub.add_parser("std", parents=[hub], help="Standards-based checks: OTel GenAI traces + A2A AgentCard + MCP tool annotations")
     sd.add_argument("action", choices=["validate", "run", "regress", "export", "gen", "catalog", "import", "serve", "diff", "postconditions"],
                     help="diff: compare two saved `agentest std run --json` files (OLD.json NEW.json)")
@@ -96,6 +103,7 @@ def build_parser() -> argparse.ArgumentParser:
     sd.add_argument("--badge-out", default=None, metavar="FILE",
                     help="run: also write a self-contained 'tested with agentest' SVG badge from the verdicts")
     sd.add_argument("--otlp", nargs="+", default=None, help="run: judge plain OTLP trace files (OTLP/JSON .json/.jsonl, OTLP/protobuf .pb)")
+    sd.add_argument("--declaration", default=None, help="with --otlp: agent declaration file (default: agentest.yaml beside the first trace, if present; see 'agentest init')")
     sd.add_argument("--card", default=None, help="with --otlp: optional A2A AgentCard JSON")
     sd.add_argument("--tools", default=None, help="with --otlp / import: optional MCP tools/list JSON")
     sd.add_argument("--config", default=None, help="YAML/JSON config: disable IDs, thresholds, rules_dir, scenarios")
@@ -176,6 +184,10 @@ def _dispatch(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
         from agentest.standards.cli import cmd_std
 
         return cmd_std(args)
+    if args.cmd == "init":
+        from agentest.standards.initcmd import cmd_init
+
+        return cmd_init(args)
     if args.cmd == "version":
         from agentest import __version__
 

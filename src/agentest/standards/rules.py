@@ -33,6 +33,7 @@ from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import unquote
 
+from agentest.standards import declaration as DECL
 from agentest.standards import inputs as I
 from agentest.standards import postconditions as PC
 from agentest.standards.catalog import ALL_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
@@ -3296,6 +3297,9 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
             u = (RULES.get(i) or packs[i])[1](c) if (i in RULES or i in packs) else R("n/a", "no rule")
         except NA as e:
             u = R("n/a", f"no standard signal: {e} ({NA_CAUSE[e.kind]})")
+            fld = DECL.needs_field(agent, i) if agent.declaration is not None else None
+            if fld:  # a declaration file is in use and still lacks the fact this check reads
+                u = R("n/a", f"needs declaration: {fld} ({DECL.FIELDS[fld]})")
         # a test-owned scenario oracle judges its own fixture; elsewhere the universal rule decides
         out[i] = scen[i] if i in scen else u  # the scenario oracle is authoritative for its own fixture
         if i in off:
