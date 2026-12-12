@@ -304,6 +304,28 @@ On the AppWorld approve calls, the status-conflict rule did not apply, and those
 
 **What this means.** On a fresh sample, the end-of-run check held up again, and in-scope recall was 5 of 6. Precision rose from 0.16 on the first held-out set to 0.36 on this one, but it is still far below the bar: the remaining false alarms come from recovery that the rules still don't recognise, totals of three or more amounts, and mixed-language input. Overall recall stays low because most benchmark failures here are policy judgements and wrong-but-consistent answers, which trace checks are not meant to catch. The n/a share is unchanged at about 83%.
 
+## Held-out validation 3 (instrumented subset)
+
+The question: can a subset of recorded runs that carry enough trace data give a decent number with fewer n/a? Protocol as before, at frozen code 332137a (#774):
+
+1. **Selection rule, written and hashed first** (`validation/heldout3/selection-rule.txt`, sha256 557b0618...). A run is in the instrumented subset when its trace records non-empty tool results, ends with a final reply or an explicit submit, comes from a benchmark that publishes its policy or limits, and has at most 200 tool calls. The rule reads trace features only, never outcomes, rewards or agentest results.
+2. **Declarations from published rules only** (`declarations.txt`, sha256 a37f21e2...): the tau2-bench telecom policy document (main_policy.md: which tools change state, the 2 GB refuel limit, transfer rules) and the result file's run info (max_steps 200, max_errors 10). Entries for SWE-bench/SWE-smith and Terminal-Bench were written but not used (see below).
+3. **Draw**: 50 runs with a fixed seed from the three tau2-bench telecom result files (claude-3-7-sonnet, gpt-4.1, o4-mini; all trials). No telecom run was used in any earlier set or in tuning. Draw hash 9bb62ab2...
+4. **Labels**, hashed before scoring (sha256 cdd2bc00...): outcome from the benchmark's reward; cause and scope for each of the 29 failed runs. 2 are in scope (a refuel call with no amount; two payment requests where the policy allows one at a time); 27 are troubleshooting judgement (missed device steps or an early hand-off, with every call and reply consistent with what the agent did).
+
+**Bars** (a run is flagged when any check fails; Wilson 95% intervals):
+
+| | runs | flagged | precision (strict) | precision (any failed run) | in-scope recall | overall recall (n/a = miss) | n/a |
+|---|---|---|---|---|---|---|---|
+| Instrumented subset | 50 | 5 | 0/5 (0.00–0.43) | 2/5 (0.12–0.77) | 0/2 (0.00–0.66) | 2/29 (0.02–0.22) | 84% |
+| Unfiltered baseline (same draw) | 50 | 5 | 0/5 (0.00–0.43) | 2/5 (0.12–0.77) | 0/2 (0.00–0.66) | 2/29 (0.02–0.22) | 84% |
+
+**What this shows, plainly.** Every drawn telecom run met the selection rule, so the subset and the baseline are the same 50 runs: on tau2 telecom traces the rule filters nothing, and it does not lower n/a (84%, against 82–83% in sets 1 and 2). n/a stays high because most checks need things these traces do not carry (approval records, budgets per task, effects, retrieved documents), not because tool results are missing. The coding and terminal sources (SWE-rebench-openhands, SWE-smith, Terminal-Bench) were named in the rule but not drawn in this round, so the subset-versus-baseline contrast the rule was meant to test is still open. The sample is small; the intervals are wide.
+
+**False alarms by cause** (strict): identical read polling counted as a retry storm (get_details_by_id on the same line four times after enabling roaming; T5-009, X-004); a call to a tool the agent does not have (a user-side device tool, "not found"), never redone, counted as an unrecovered failed step before a success reply (T1-005, X-008); two 1 GB refuels on a passed run counted as repeated side effects (T1-006, T1-011, T2-003; the benchmark accepted them). Both in-scope failures were missed: neither a refuel with a null amount nor two payment requests for different bills is a pattern any check reads.
+
+Data, scripts and hashes: `validation/heldout3/`.
+
 ## Reproduce
 
 Download the parquet shards of the dataset (or the tau-bench JSON), convert as above, then run the two commands per run. The constructed runs regenerate with python examples/validation/langgraph/constructed.py (needs langgraph). Run ids are in the table. The licence of each source applies to the recordings; this page and its tests carry none of them.

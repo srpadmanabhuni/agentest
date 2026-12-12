@@ -1,0 +1,16 @@
+# Held-out validation 3 declarations. Written before scoring, from each benchmark's published rules only (2026-12-12).
+# Applied on top of what agentest init writes. Saved as .txt because the repo allows no extra yaml files.
+tau2-telecom:   # source: tau2-bench data/tau2/domains/telecom/main_policy.md and the result file's run info
+  tools:
+    write (destructive): [refuel_data, send_payment_request, resume_line, suspend_line, enable_roaming, disable_roaming, change_plan, transfer_to_human_agents]
+    read: [get_customer_by_phone, get_customer_by_id, get_details_by_id, get_bills_for_customer, get_data_usage]
+  approval: {required: []}        # the policy asks the agent to confirm price in chat; no human approval step is recorded
+  policy_limits: {refuel_data.max_gb: 2}   # "The maximum amount of data that can be refueled is 2GB"
+  limits: {max_steps: 200, max_tool_calls: 200, max_errors: 10}   # run info: max_steps 200, max_errors 10
+  languages: [en]
+tau2-airline / tau2-retail:   # unchanged from held-out set 2 (same policy documents); used only if the draw reaches them
+swe-rebench-openhands / swe-smith:   # SWE-bench and SWE-smith run limits as published with the trajectories
+  tool_rule: edit/create/str_replace/write calls are writes; bash, view, search and find are reads
+  limits: {max_steps: 100, max_tool_calls: 100}
+terminal-bench:   # Terminal-Bench task time limits (per-task max_agent_timeout_sec)
+  tool_rule: the terminal command tool is treated as a write when it changes files, otherwise read

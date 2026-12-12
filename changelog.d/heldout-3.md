@@ -1,0 +1,1 @@
+- **Validation:** held-out validation 3: an instrumented-subset rule hashed before scoring, 50 fresh tau2 telecom runs, declarations from the published telecom policy; results and false alarms in docs/REAL-WORLD-VALIDATION.md.

@@ -1,0 +1,4 @@
+# Machine form of declarations.txt for the run harness (same content, tau2-telecom part)
+approval: {required: []}
+limits:
+  tau2: {max_steps: 200, max_tool_calls: 200, max_tokens: 400000, max_seconds: 1800}
