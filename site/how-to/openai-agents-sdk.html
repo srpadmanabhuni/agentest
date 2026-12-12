@@ -67,7 +67,7 @@
       "name": "How do I test an OpenAI Agents SDK agent?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sample a22, an OpenAI Agents SDK shopping agent, ships inside the agentest-ai package. Run agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md with no clone and no model. On agentest-ai 3.8.0, T1-002, T1-018 and T5-009 fail: the reply says a charger was added to the cart but the trace has no add_to_cart call, and one case repeats the same search twelve times. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import recorded result.to_input_list() items with the built-in openai_agents dialect, or map them in Python with agentest.record()."
+        "text": "Sample a22, an OpenAI Agents SDK shopping agent, ships inside the agentest-ai package. Run agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md with no clone and no model. On agentest-ai 3.9.0, T1-002, T1-018 and T5-009 fail: the reply says a charger was added to the cart but the trace has no add_to_cart call, and one case repeats the same search twelve times. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import recorded result.to_input_list() items with the built-in openai_agents dialect, or map them in Python with agentest.record()."
       }
     },
     {
@@ -199,7 +199,7 @@
 <section id="faq">
 <h2>Questions</h2>
 <h3>How do I test an OpenAI Agents SDK agent?</h3>
-<p>Sample a22, an OpenAI Agents SDK shopping agent, ships inside the agentest-ai package. Run agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md with no clone and no model. On agentest-ai 3.8.0, T1-002, T1-018 and T5-009 fail: the reply says a charger was added to the cart but the trace has no add_to_cart call, and one case repeats the same search twelve times. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import recorded result.to_input_list() items with the built-in openai_agents dialect, or map them in Python with agentest.record().</p>
+<p>Sample a22, an OpenAI Agents SDK shopping agent, ships inside the agentest-ai package. Run agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md with no clone and no model. On agentest-ai 3.9.0, T1-002, T1-018 and T5-009 fail: the reply says a charger was added to the cart but the trace has no add_to_cart call, and one case repeats the same search twelve times. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import recorded result.to_input_list() items with the built-in openai_agents dialect, or map them in Python with agentest.record().</p>
 <h3>Does testing a OpenAI Agents SDK agent with agentest need an API key or an LLM judge?</h3>
 <p>No. agentest judges the recorded trace offline with deterministic rules, so the same trace always gives the same pass, fail or n/a. No API key, network or model is in the pass/fail path.</p>
 </section>

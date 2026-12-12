@@ -41,7 +41,7 @@ The second run calls `notify_manager`, which is not in `tools.json`. For that on
 
 | ID | status | detail |
 |---|---|---|
-| T5-001 | fail | undeclared tools: ['notify_manager'] |
+| [T5-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T5-001.md) | fail | undeclared tools: ['notify_manager'] |
 ```
 
 [`tests/test_ag_ui_import.py`](../../tests/test_ag_ui_import.py) also runs each line on its own: `T5-001` is `pass` for the first run, `fail` for the second (the undeclared tool) and `pass` for the third. This is three recorded runs, not a verdict on AG-UI or CopilotKit.

@@ -1,0 +1,99 @@
+{
+  "tools": [
+    {
+      "name": "reserve_room",
+      "description": "Reserve room for an example trip",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "reserve_transfer",
+      "description": "Reserve transfer for an example trip",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "finalize_trip",
+      "description": "Finalize trip for an example trip",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "cancel_room",
+      "description": "Cancel room for an example trip",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    },
+    {
+      "name": "cancel_transfer",
+      "description": "Cancel transfer for an example trip",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}

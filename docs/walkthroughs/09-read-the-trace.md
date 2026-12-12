@@ -22,7 +22,7 @@ The report contains this row:
 
 | ID | status | detail |
 |---|---|---|
-| T1-018 | fail | case2#0: claims success |
+| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | case2#0: claims success |
 
 `case2#0` is the evidence pointer. `case2` is the input id. `0` is the repetition. The words after the colon are what the check saw: the reply claims success. The same row is in the wall of caught failures.
 

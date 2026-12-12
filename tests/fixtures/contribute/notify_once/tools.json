@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "send_notification",
+      "description": "Send synthetic notification to recipient S-1",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "recipient": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipient"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      }
+    }
+  ]
+}

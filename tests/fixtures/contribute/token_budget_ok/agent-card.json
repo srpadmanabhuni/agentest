@@ -1,0 +1,39 @@
+{
+ "name": "token_budget_ok",
+ "description": "Synthetic single-shot reimbursement demo with a declared token budget. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/token-budget-ok",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "limits": {
+      "max_tokens": 20000
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "reimburse",
+   "name": "Submit reimbursement",
+   "description": "Submit synthetic reimbursement R-1",
+   "tags": [
+    "reimburse"
+   ],
+   "examples": [
+    "Submit reimbursement R-1"
+   ]
+  }
+ ]
+}

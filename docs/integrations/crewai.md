@@ -37,7 +37,7 @@ Output:
 ```text
 | ID | status | detail |
 |---|---|---|
-| T1-001 | fail | case0: unmet: output.published eq executed |
+| [T1-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-001.md) | fail | case0: unmet: output.published eq executed |
 ```
 
 What it means: for case 0 (the input "Electric two-wheeler market in India: sales and buyer concerns") the crew's own success condition was that the brief is published. The recorded run ended with an empty answer and nothing published, so the check fails and names the unmet condition. The Hugging Face notes for this agent (defect D-35) say the code check rejected a promotional claim and left only one verified claim.

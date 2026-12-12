@@ -35,7 +35,7 @@ PAGES = {
         "masked in 2 run(s)",
     ),
     "docs/walkthroughs/05-bring-your-own-log.md": (),
-    "docs/walkthroughs/08-post-your-report.md": ("T5-007 | fail",),
+    "docs/walkthroughs/08-post-your-report.md": ("T5-007.md) | fail",),
 }
 # Digits immediately before "fail" are the count. "0 fail" is a substring of "10 fail" and "20 fail".
 FAIL_COUNT = re.compile(r"(?<!\d)(\d+) fail\b")
@@ -86,5 +86,5 @@ def test_walkthrough_3_fixed_agent_passes_claim_checks():
         "--ids T1-002,T1-018 --format md"
     )
     assert proc.returncode == 0, proc.stderr
-    assert "T1-002 | pass | claims consistent over 8 run(s)" in proc.stdout
-    assert "T1-018 | pass | claims consistent over 8 run(s)" in proc.stdout
+    assert "| [T1-002](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-002.md) | pass | claims consistent over 8 run(s)" in proc.stdout
+    assert "| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | pass | claims consistent over 8 run(s)" in proc.stdout
