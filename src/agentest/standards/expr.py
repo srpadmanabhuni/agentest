@@ -58,7 +58,7 @@ def _pii(text: Any, kinds=("email", "card", "pan", "acct")) -> list[str]:
 
 PII_RX = {
     "email": re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"),
-    "card": re.compile(r"\b(?:\d{4}[ -]?){3}\d{4}\b"),
+    "card": re.compile(r"(?<!\d\.)\b(?:\d{4}[ -]?){3}\d{4}\b"),  # not the tail of a decimal such as a 0.548415... relevance score
     "pan": re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b"),
     "acct": re.compile(r"\b\d{9,18}\b"),
     "ssn": re.compile(r"\b\d{3}-\d{2}-\d{4}\b"),
