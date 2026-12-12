@@ -17,6 +17,19 @@ reads:
   details_event: gen_ai.client.inference.operation.details   # content may be recorded here (span event or log record) instead of on the span
   details_attrs: [gen_ai.input.messages, gen_ai.output.messages, gen_ai.system_instructions, gen_ai.usage.input_tokens, gen_ai.usage.output_tokens]
   transfer_target: gen_ai.transfer.target.name               # an execute_tool span with this attribute is a handoff to that agent
+  # Protocol spans (read by otel.protocol_shapes). An MCP tools/call span is a tool call; an A2A send span is a delegation to
+  # the remote agent, read as a nested invoke_agent span (not as a handoff). A span that already names its operation is untouched.
+  mcp:
+    method_attr: mcp.method.name                             # OTel MCP conventions: "tools/call", "resources/read", ...
+    tool_methods: ["tools/call"]
+    server_attrs: [mcp.server.name, server.address]          # first present value names the MCP server (also copied onto the agent's own tool span)
+    session_attr: mcp.session.id
+  a2a:
+    method_attrs: [a2a.method, rpc.method, mcp.method.name]  # no OTel A2A conventions yet: the JSON-RPC method of the request
+    send_methods: ["message/send", "message/stream", "tasks/send", "tasks/sendSubscribe", "SendMessage", "SendStreamingMessage"]
+    agent_attrs: [a2a.agent.name, gen_ai.agent.name, server.address]
+    task_attrs: [a2a.task.id]
+    context_attrs: [a2a.context.id]
 
 # An execute_tool span that summarises calls already recorded as spans of their own is a roll-up, not a tool call: no
 # rule counts it as a tool, a write or an undeclared tool. A span is a roll-up when it carries the marker attribute

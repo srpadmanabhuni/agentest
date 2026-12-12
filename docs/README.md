@@ -159,6 +159,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 
 * [LangGraph](integrations/langgraph.md), [LlamaIndex](integrations/llamaindex.md), [CrewAI](integrations/crewai.md), [OpenAI Agents SDK](integrations/openai-agents-sdk.md), [AutoGen](integrations/autogen.md), [smolagents](integrations/smolagents.md), [Semantic Kernel](integrations/semantic-kernel.md), [Microsoft Agent Framework](integrations/microsoft-agent-framework.md), [Agno](integrations/agno.md), [DSPy](integrations/dspy.md), [Vercel AI SDK](integrations/ai-sdk.md), [Pydantic AI](integrations/pydantic-ai-import.md), [Haystack](integrations/haystack.md), [Google ADK](integrations/google-adk.md), [n8n](integrations/n8n.md), [MCP](integrations/mcp.md), [AG-UI / CopilotKit](integrations/ag-ui.md), [Langflow](integrations/langflow.md), [Coze](integrations/coze.md), and [adapters wanted](integrations/ADAPTERS-WANTED.md).
 * [OpenTelemetry GenAI compatibility matrix](integrations/otel-genai-compatibility.md): which attributes, spans and events of the GenAI semantic conventions agentest reads, pinned to a commit (generated, checked in CI).
+* [MCP and A2A spans](integrations/mcp-and-a2a-spans.md): how MCP tool-call spans and A2A send spans are read as tool calls and delegations.
 * [Langroid](integrations/langroid.md): record `agent.message_history` and import it with a local adapter (example at `examples/langroid_import/`).
 * [Author Guide](AUTHOR-GUIDE.md#3-a-framework-adapter): writing a `file:my.py` adapter.
 
