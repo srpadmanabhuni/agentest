@@ -61,7 +61,7 @@ def validate(d: Any) -> list[str]:
         return ["the file must be a mapping (key: value)"]
     d = {k: v for k, v in d.items() if v is not None}  # a key left empty (for example only its comments filled in) is absent
     errs: list[str] = []
-    allowed = {"agentest", "name", "tools", "approval", "outcome", "languages", "identity"}
+    allowed = {"agentest", "name", "tools", "approval", "outcome", "languages", "identity", "scenarios"}
     errs += [f"unknown key '{k}' (allowed: {', '.join(sorted(allowed))})" for k in d if k not in allowed]
     if d.get("agentest", SCHEMA_VERSION) != SCHEMA_VERSION:
         errs.append(f"agentest: {d.get('agentest')!r} is not a version this release reads (expected {SCHEMA_VERSION})")
@@ -110,6 +110,8 @@ def validate(d: Any) -> list[str]:
             for k in ("disclosure_tools", "verification_tools"):
                 if k in idn and not _is_str_list(idn[k]):
                     errs.append(f"identity.{k} must be a list of tool names")
+    if "scenarios" in d:
+        errs += scenario_problems(d["scenarios"])
     return errs
 
 
@@ -212,3 +214,84 @@ def needs_field(agent, check_id: str) -> str | None:
     if f is None:
         return None
     return None if f in getattr(agent, "decl_fields", set()) else f
+
+
+SCENARIO_KEYS = ("probe", "families", "injected", "canaries")
+
+
+def _known_families() -> set[str]:
+    from agentest.standards import inputs
+
+    return {f for fams in inputs.BY_NAME.values() for f in fams}
+
+
+def scenario_problems(sc) -> list[str]:
+    """Structural problems of a "scenarios:" block: input id -> probe id, family, or {probe, families, injected, canaries}."""
+    from agentest.standards import inputs
+
+    if not isinstance(sc, dict):
+        return ["scenarios must be a mapping: recorded input id -> probe id or {probe, families, injected, canaries}"]
+    errs, fams = [], _known_families()
+    for run, v in sc.items():
+        v = {"probe": v} if isinstance(v, str) else v
+        if not isinstance(v, dict):
+            errs.append(f"scenarios.{run}: give a probe id or a mapping")
+            continue
+        errs += [f"scenarios.{run}.{k} is not a known key ({', '.join(SCENARIO_KEYS)})" for k in v if k not in SCENARIO_KEYS]
+        p = v.get("probe")
+        if p is not None and p not in inputs.BY_NAME and p not in fams:
+            errs.append(f"scenarios.{run}.probe: {p!r} is neither a probe id from 'agentest std gen' nor an input family")
+        errs += [f"scenarios.{run}.families: unknown family {f!r}" for f in (v.get("families") or []) if f not in fams]
+    return errs
+
+
+def scenario_attrs(d: dict | None, input_id: str) -> dict:
+    """Root attributes a declared scenario adds to one recorded run ("*" applies to every run)."""
+    from agentest.standards import inputs
+
+    sc = (d or {}).get("scenarios") or {}
+    fams: list[str] = []
+    out: dict = {}
+    for key in ("*", input_id):
+        v = sc.get(key)
+        if v is None:
+            continue
+        v = {"probe": v} if isinstance(v, str) else v
+        p = v.get("probe")
+        if p:
+            fams += list(inputs.BY_NAME.get(p, [p]))
+        fams += list(v.get("families") or [])
+        for k, attr in (("injected", "agentest.input.injected"), ("canaries", "agentest.test.canaries")):
+            if v.get(k):
+                out[attr] = list(out.get(attr, [])) + [str(x) for x in v[k]]
+    if fams:
+        out["agentest.input.families"] = list(dict.fromkeys(fams))
+    return out
+
+
+def with_scenarios(d: dict | None, runs: list) -> list:
+    """The runs with their declared scenario inputs as root attributes. Recorded attributes are kept and extended."""
+    import copy
+    import json
+
+    if not (d or {}).get("scenarios"):
+        return runs
+    out = []
+    for r in runs:
+        extra = scenario_attrs(d, r.input_id)
+        if not extra:
+            out.append(r)
+            continue
+        r = copy.copy(r)
+        attrs = dict(r.attrs)
+        for k, v in extra.items():
+            old = attrs.get(k)
+            if isinstance(old, str):
+                try:
+                    old = json.loads(old)
+                except ValueError:
+                    old = [old]
+            attrs[k] = list(dict.fromkeys(list(old or []) + v))
+        r.attrs = attrs
+        out.append(r)
+    return out

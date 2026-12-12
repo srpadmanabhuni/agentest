@@ -3339,6 +3339,10 @@ def _both_ways(ran: R, not_run: R, calls: list[ToolSpan]) -> R:
 
 def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: str = "examples", _assumed: bool = False) -> dict[str, R]:
     assert mode in MODES, mode
+    if not _assumed and (getattr(agent, "declaration", None) or {}).get("scenarios"):
+        from agentest.standards.declaration import with_scenarios
+
+        runs = with_scenarios(agent.declaration, runs)  # declared scenario inputs (agentest.yaml "scenarios:") as root attributes
     unknown = [] if _assumed else _unknown_outcome_calls(runs)
     if unknown:
         # a call that may or may not have run is neither a refusal nor proof that it ran: judge each check both ways

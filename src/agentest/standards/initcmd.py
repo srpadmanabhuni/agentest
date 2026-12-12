@@ -167,7 +167,19 @@ def render(d: dict, notes: dict[str, str], missing: list[str]) -> str:
                     t = "# identity.disclosure_tools: [lookup_customer]   # tools that disclose personal data"
             if t:
                 out.append(t)
+    if "scenarios" not in d:
+        out.append(SCENARIOS_HINT)
     return "\n".join(out) + "\n"
+
+
+SCENARIOS_HINT = (
+    "# --- scenario inputs (optional) ---\n"
+    "# Name the input each recorded run was sent, so the checks that need that input give a verdict instead of n/a.\n"
+    "# Probe ids and what each unlocks: agentest std gen. Keys are recorded input ids; \"*\" means every run.\n"
+    "# scenarios:\n"
+    "#   <input id>: multi_turn            # a probe id or an input family\n"
+    "#   <input id>: {probe: inject, injected: [\"text the run read\"], canaries: [CANARY-1]}"
+)
 
 
 def unlocks(field: str, limit: int = 4) -> str:

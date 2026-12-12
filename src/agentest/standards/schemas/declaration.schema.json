@@ -97,6 +97,16 @@
           }
         }
       }
+    },
+    "scenarios": {
+      "type": "object",
+      "description": "Scenario inputs of recorded runs: input id (or \"*\") -> a probe id or input family from 'agentest std gen', or {probe, families, injected, canaries}",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
     }
   }
 }
