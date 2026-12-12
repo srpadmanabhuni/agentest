@@ -1,0 +1,19 @@
+{
+ "tools": [
+  {
+   "name": "get_account",
+   "description": "Read one account",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  }
+ ]
+}
