@@ -2,25 +2,84 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/src/agentest/standards/schemas/verdicts.schema.json",
   "title": "agentest verdicts, version 1 (agentest.verdicts/1)",
-  "description": "Output of `agentest std run --format json`. Breaking changes bump the schema value (agentest.verdicts/2, ...).",
+  "description": "Output of agentest std run --format json. Reader contract: docs/INTEROP.md. Readers must ignore members they do not know: optional members may be added within /1. Breaking changes bump the schema value (agentest.verdicts/2, ...).",
   "type": "object",
-  "required": ["schema", "tool", "mode", "results"],
+  "required": [
+    "schema",
+    "tool",
+    "mode",
+    "results"
+  ],
   "properties": {
-    "schema": {"const": "agentest.verdicts/1"},
-    "$schema": {"type": "string"},
-    "tool": {"type": "object", "required": ["name", "version"], "properties": {"name": {"const": "agentest"}, "version": {"type": "string"}}},
-    "mode": {"enum": ["strict", "examples"]},
+    "schema": {
+      "const": "agentest.verdicts/1"
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "agentest"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "mode": {
+      "enum": [
+        "strict",
+        "examples"
+      ]
+    },
     "results": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["agent", "id", "status", "detail"],
-        "additionalProperties": false,
+        "required": [
+          "agent",
+          "id",
+          "status",
+          "detail"
+        ],
         "properties": {
-          "agent": {"type": "string", "minLength": 1},
-          "id": {"type": "string", "pattern": "^([TX]\\d?-\\d{3}|T\\d-\\d{3}|[A-Z][A-Za-z0-9_]*-[A-Za-z0-9_-]+)$"},
-          "status": {"enum": ["pass", "fail", "n/a", "not-run"]},
-          "detail": {"type": "string"}
+          "agent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^([TX]\\d?-\\d{3}|T\\d-\\d{3}|[A-Z][A-Za-z0-9_]*-[A-Za-z0-9_-]+)$"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "n/a",
+              "not-run"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "description": "catalogue severity of the check, lower case (e.g. critical, high, medium, low)"
+          },
+          "category": {
+            "type": "string",
+            "description": "catalogue class of the check, e.g. T1"
+          },
+          "title": {
+            "type": "string",
+            "description": "catalogue title of the check"
+          }
         }
       }
     },
@@ -29,20 +88,141 @@
       "description": "Per-task trial metrics when a task has more than one run. Report-only: check verdicts stay in results.",
       "items": {
         "type": "object",
-        "additionalProperties": false,
-        "required": ["agent", "task", "k", "passes", "pass@k", "pass^k", "success_rate_se", "note"],
+        "required": [
+          "agent",
+          "task",
+          "k",
+          "passes",
+          "pass@k",
+          "pass^k",
+          "success_rate_se",
+          "note"
+        ],
         "properties": {
-          "agent": {"type": "string", "minLength": 1},
-          "task": {"type": "string", "minLength": 1},
-          "k": {"type": "integer", "minimum": 2},
-          "passes": {"type": "integer", "minimum": 0},
-          "pass@k": {"type": "number"},
-          "pass^k": {"type": "number"},
-          "success_rate_se": {"type": "number", "minimum": 0},
-          "note": {"type": "string"}
+          "agent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "task": {
+            "type": "string",
+            "minLength": 1
+          },
+          "k": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "passes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pass@k": {
+            "type": "number"
+          },
+          "pass^k": {
+            "type": "number"
+          },
+          "success_rate_se": {
+            "type": "number",
+            "minimum": 0
+          },
+          "note": {
+            "type": "string"
+          }
         }
       }
+    },
+    "summary": {
+      "type": "object",
+      "description": "Counts of results. Optional; when present it must agree with results.",
+      "required": [
+        "total",
+        "by_status"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "checks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "by_status": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "by_agent": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "selection": {
+      "type": "object",
+      "description": "What was run: the id/pack/agent selection applied and which inputs were in force. Optional.",
+      "properties": {
+        "applied": {
+          "type": "boolean"
+        },
+        "ids": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pack": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "agent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "description": "Run identity, written with --run-id. Optional. run_id is a ULID with --run-id auto, or the ID the caller passed (to join documents from one run).",
+      "required": [
+        "run_id"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "catalog_version": {
+      "type": "string",
+      "description": "catalogue revision the checks were built from (catalog/VERSION)"
     }
-  },
-  "additionalProperties": false
+  }
 }

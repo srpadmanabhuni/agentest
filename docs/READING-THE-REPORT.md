@@ -271,3 +271,5 @@ A report is a *coverage* measurement of the recorded traces against the catalogu
 It is not a certification, an audit, a safety guarantee or a ranking. A `pass` means the rule
 held on the traces you supplied, nothing more, and agentest does not assign a single overall
 score or leaderboard position. (The [FAQ](FAQ.md) has the same point under *Known limits*.)
+
+**Two JSON outputs.** `--format json` writes the `agentest.verdicts/1` interchange document (see [INTEROP.md](INTEROP.md)). `--json FILE` writes the internal verdict map `{agent: {id: {status, detail}}}`, which has no identifier or schema; `agentest std diff` reads both, other tools should read `--format json`.

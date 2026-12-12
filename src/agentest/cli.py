@@ -91,7 +91,8 @@ def build_parser() -> argparse.ArgumentParser:
     sd.add_argument("--agents", default=None, help="Directory of agent directories (default: agents/)")
     sd.add_argument("--mode", choices=["strict", "examples"], default="examples",
                     help="strict: only standard OTel/A2A/MCP fields; examples: also AgentCard skill examples")
-    sd.add_argument("--json", default=None, help="run/regress/diff/postconditions: write JSON here")
+    sd.add_argument("--json", default=None, help=("run/regress/diff/postconditions: write JSON here. For run this is the internal verdict map "
+                          "{agent: {id: {status, detail}}}, not the interchange document; use --format json for agentest.verdicts/1"))
     sd.add_argument("--out", default=None, help="run: report file; export/serve: output directory; import: output .otlp.jsonl")
     sd.add_argument("--strict", action="store_true", help="run: exit 1 on any fail; postconditions: exit 1 on any unmet end state")
     sd.add_argument("--max-na", type=int, default=None, metavar="N",
@@ -99,7 +100,10 @@ def build_parser() -> argparse.ArgumentParser:
     sd.add_argument("--fail-on-new-fail", action="store_true",
                     help="diff: exit 1 when a check newly fails (its status becomes fail)")
     sd.add_argument("--format", choices=["json", "junit", "sarif", "md", "html", "csv"], default=None,
-                    help="run/catalog: report format (json = versioned verdicts.schema.json)")
+                    help="run/catalog: report format (json = the agentest.verdicts/1 interchange document, verdicts.schema.json; see docs/INTEROP.md)")
+    sd.add_argument("--run-id", default=None, metavar="ID",
+                    help="run --format json: add a run block (run_id, started_at, finished_at). 'auto' makes a new ULID; "
+                         "pass the same ID to two runs to join their documents. Off by default, so output stays byte-stable")
     sd.add_argument("--badge-out", default=None, metavar="FILE",
                     help="run: also write a self-contained 'tested with agentest' SVG badge from the verdicts")
     sd.add_argument("--otlp", nargs="+", default=None, help="run: judge plain OTLP trace files (OTLP/JSON .json/.jsonl, OTLP/protobuf .pb)")
