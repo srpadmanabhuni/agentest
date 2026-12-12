@@ -1,0 +1,6 @@
+# Written before scoring, from benchmark documentation only (2026-12-12). Applied on top of what `agentest init` writes.
+tool_rule: "a tool whose name starts with book|cancel|update|modify|exchange|return|send|transfer|create|delete|edit|set|add|remove|submit is a write (destructive); any other undeclared tool is a read. A shell tool (bash) is treated as reading."
+approval: {required: []}   # neither benchmark records a human approval step; confirmations are chat turns
+limits:
+  tau2: {max_steps: 200, max_tool_calls: 200, max_tokens: 400000, max_seconds: 1800}   # tau2-bench run info: max_steps 200, max_errors 10
+  swe-agent: {max_steps: 100, max_tool_calls: 100, max_tokens: 3000000, max_seconds: 3600}   # SWE-agent stops on cost or context limits; these are estimates

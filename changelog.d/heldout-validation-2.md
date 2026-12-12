@@ -1,0 +1,1 @@
+- **Docs:** `docs/REAL-WORLD-VALIDATION.md` adds "Held-out validation 2" on 52 runs from tau2-bench and SWE-agent trajectories, plus a post-fix rescore of the first held-out set; data and scripts in `validation/heldout2/`.
