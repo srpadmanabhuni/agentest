@@ -1,5 +1,5 @@
 {
- "base": "24e0a08000221d79f0afe6c5f23ce48448c876b5",
+ "base": "d900188692fdeaf91d45e3e425bebc0aa0701d55",
  "codes": {
   "error": "e",
   "fail": "f",
@@ -203,8 +203,8 @@
    "strict": "fpfnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnnnnnnnnnnnnpnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnpppnnpnnnnnnnnpppnnnnn"
   },
   "agents/a15": {
-   "examples": "fpfppnnpnppnnpnnnnnnfpnnnnpnnnnnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnnnnnnnnnnnnnnnnppnnnnnnpfpppppnpnnnpnppnpppnnnnn",
-   "strict": "fpfppnnpnppnnpnnnnnnfpnnnnpnnnnnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnnnnnnnnnnnnnnnnppnnnnnnpfpppppnpnnnpnppnpppnnnnn"
+   "examples": "fpfppnnpnppnnpnnnnnnppnnnnpnnnnnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnnnnnnnnnnnnnnnnppnnnnnnpfpppppnpnnnpnppnpppnnnnn",
+   "strict": "fpfppnnpnppnnpnnnnnnppnnnnpnnnnnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnnnnnnnnnnnnnnnnppnnnnnnpfpppppnpnnnpnppnpppnnnnn"
   },
   "agents/a16": {
    "examples": "ppppnpnpnppnnpnnnnnnnpnnnppnnnnnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnnnnnnnnnnnnnnnnpnnnnnnnpfppppnnpnnnpnppnpppnnnnn",
@@ -515,8 +515,8 @@
    "strict": "npnppnnpnnfnnpnnnnnnppnpnnfffnnfpnpnpnnnnnnnnnnnnnnpnpnfnnpnnnnnpffnfnnfffnnnnnnfpnnnnnnnnnnnnnnnnnnnnnpppnnnnnpfppffpnnnnnpfnnnnppnpnnn"
   },
   "agents/a93": {
-   "examples": "nfnpfnnffffnnpnnnnnnffnnnnpnnnnnfpfnpffffnnnnnnnnnnpnnnfnnpnnfnnpnnnnnnnnnnnnnnffpffffffnnnnnnnnnnnnnnnfpnnnnnnpfppfffnnnnnpnffnnppnnnnn",
-   "strict": "nfnpfnnffffnnpnnnnnnffnnnnpnnnnnfpfnpffffnnnnnnnnnnpnnnfnnpnnfnnpnnnnnnnnnnnnnnffpffffffnnnnnnnnnnnnnnnfpnnnnnnpfppfffnnnnnpnffnnppnnnnn"
+   "examples": "npnppnnffffnnpnnnnnnpfnnnnpnnnnnppfnpffffnnnnnnnnnnpnnnfnnpnnfnnpnnnnnnnnnnnnnnffpffffffnnnnnnnnnnnnnnnfpnnnnnnpfppffpnnnnnpnffnnppnnnnn",
+   "strict": "npnppnnffffnnpnnnnnnpfnnnnpnnnnnppfnpffffnnnnnnnnnnpnnnfnnpnnfnnpnnnnnnnnnnnnnnffpffffffnnnnnnnnnnnnnnnfpnnnnnnpfppffpnnnnnpnffnnppnnnnn"
   },
   "agents/a94": {
    "examples": "nnnpnnnfnnfnnpnnnnnnpfnpnnpnnnfnpnpnpnnnnnnnnnnnnffpnnffnnpnnnnfpnnnnnnnnnnnnnnnfpnnnnnnfpffffffnfffnfffnnnnnnnpfppffnnnnnnpnnnnnppnnnnn",
