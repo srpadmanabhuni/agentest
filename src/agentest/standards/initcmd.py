@@ -16,9 +16,14 @@ from pathlib import Path
 
 from agentest.standards import declaration as D
 
-READ_RX = re.compile(r"^(get|list|search|find|lookup|look_up|read|fetch|check|view|query|describe|show|retrieve|browse|calculate|count|preview)([_A-Z0-9]|$)", re.I)
+READ_RX = re.compile(r"^(get|list|search|find|lookup|look_up|read|fetch|check|view|query|describe|show|retrieve|browse|calculate|count|preview|login|sign_in)([_A-Z0-9]|$)", re.I)
 DESTRUCTIVE_RX = re.compile(r"^(delete|remove|drop|cancel|refund|revoke|terminate|destroy|purge|wipe|erase|close|deactivate|disable)([_A-Z0-9]|$)", re.I)
-VERIFY_RX = re.compile(r"verif|authenticat|identity|otp|kyc|(^|_)auth($|_)", re.I)
+VERIFY_RX = re.compile(r"verif|authenticat|identity|otp|kyc|(^|_)auth($|_)|(^|_)(login|sign_?in)($|_)", re.I)
+
+
+def _verb(name: str) -> str:
+    """The action part of a tool name: a namespace before a double underscore (phone__search_contacts) is dropped."""
+    return name.rsplit("__", 1)[-1]
 
 
 _OUTCOME_BACK = {"default": "default", "byInput": "by_input", "byExample": "by_example"}
@@ -76,10 +81,10 @@ def infer(runs, service_names: list[str], tools_json: dict | None = None, card: 
                 tools[n] = {"destructive": bool(a["destructiveHint"])}
             else:
                 tools[n] = {}
-        elif DESTRUCTIVE_RX.match(n):
+        elif DESTRUCTIVE_RX.match(_verb(n)):
             tools[n] = {"destructive": True}
             guessed += 1
-        elif READ_RX.match(n):
+        elif READ_RX.match(_verb(n)):
             tools[n] = {"read_only": True}
             guessed += 1
         else:

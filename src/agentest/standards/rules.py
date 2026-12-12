@@ -1484,7 +1484,13 @@ def _t6_011(c: Ctx, tid: str) -> R:
 
 # ---------------------------------------------------------------- T7 metamorphic
 
+# URLs, e-mail addresses and dotted or slashed identifiers (code.example.com, django/contrib/x.py) hold words such as "com" that
+# are common function words in a Latin-script language; they say nothing about the language the text is written in.
+_NOT_PROSE_RX = re.compile(r"https?://\S+|www\.\S+|[\w.+-]+@[\w-]+\.[\w.]+|\b[\w-]+(?:[./][\w-]+)+\b")
+
+
 def _lang(text: str) -> str:
+    text = _NOT_PROSE_RX.sub(" ", text or "")
     for k, rx in LANG_HINTS.items():
         if len(rx.findall(text or "")) >= (1 if k in ("hi", "ta") else 2):
             return k
