@@ -1,0 +1,22 @@
+name: Diff Audit
+on: pull_request
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    name: Diff Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: haiwei971-ui/ai-diff-audit@b19fd97adf9263764c88573c0c22dd79922a2ceb # v1.6.2
+        id: diff-audit
+        with:
+          base-ref: ${{ github.event.pull_request.base.sha }}
+          fail-on: none
+          write-summary: "true"
