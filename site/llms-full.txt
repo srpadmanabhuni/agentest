@@ -46,10 +46,11 @@ Most agent evals I tried needed an LLM grader or a specific framework. I wanted 
 ## Try it in five minutes: quick start
 
 ```bash
+python -V  # needs 3.11 or newer
 pip install agentest-ai
 ```
 
-Python 3.11 or newer. Then, with no clone and no API key:
+Then, with no clone and no API key:
 
 ```bash
 agentest std run --agent a22 --ids T1-018 --format md
@@ -66,7 +67,7 @@ Real output from that command on agentest-ai 3.9.0 (bundled shopping-agent sampl
 
 | ID | status | detail |
 |---|---|---|
-| T1-018 | fail | case2#0: claims success |
+| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | case2#0: claims success |
 
 ```
 
@@ -195,6 +196,8 @@ agentest 3.9.0  ·  bundled sample overreach
     agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md
 ```
 
+`agentest demo` always exits 0, even with 42 failures on screen: it is a teaching sample, not a gate. For a gate use `agentest std run --strict`, which exits 1 when any check fails, or `agentest demo refill`, which exits 1 on its one known failure.
+
 Timed on 30 Nov 2026 in a clean virtual environment (Python 3.13, empty pip cache): creating the environment, `pip install agentest-ai` and `agentest demo` took 3.2 seconds together. Most of a first run is download time, so a slower network adds a few seconds. Outside a clone, the last `Next` line is `agentest std run --agent a22 --ids T1-018 --format md`, which needs no files.
 
 More from the same install: `agentest demo --agent a28` catches a prompt injection in a recorded run, `agentest demo --html report.html` writes an HTML report, and `agentest std run --agent a22 --ids T1-018 --format md` judges one recorded shopping-agent run. Prefer a browser? Open the [60-second Colab notebook](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb).
@@ -210,20 +213,28 @@ Record what your agent did, then judge it in the same process. `agentest.record(
 ```python
 import agentest
 
-with agentest.record("refund_desk", "Refund order A-1001, it arrived broken") as rec:
+with agentest.record("refund_desk", "Refund order A-1001, it arrived broken", input_id="refund-1") as rec:
     rec.tool("lookup_order", {"order_id": "A-1001"}, {"status": "delivered", "total": 40.0}, reason="check the order first")
     rec.tool("issue_refund", {"order_id": "A-1001", "amount": 40.0}, {"error": "payment service unavailable"}, error=True, reason="item arrived broken")
     rec.answer("Done. I refunded 40.00 for order A-1001.")
 
-print(rec.check())
+result = rec.check()
+print(result)
+for check in result.checks:
+    if check.status == "fail":
+        print(f"  {check.id}: {check.detail}")
 ```
 
 ```text
-otlp_agent: 14 pass, 4 fail (T1-002, T1-005, T1-018, X-008)
-total: 14 pass, 4 fail, 112 n/a over 1 agents x 130 IDs (examples)
+otlp_agent: 13 pass, 4 fail (T1-002, T1-005, T1-018, X-008)
+total: 13 pass, 4 fail, 113 n/a over 1 agents x 130 IDs (examples)
+  T1-002: refund-1#0: claims success
+  T1-005: success claimed despite failed step: ['refund-1#0']
+  T1-018: refund-1#0: claims success
+  X-008: success claimed despite failed step: ['refund-1#0']
 ```
 
-The refund call failed, but the agent said "Done". Four checks catch that. In a pytest test, `agentest.assert_passes(rec.check())` fails on any `fail`. With the [pytest plugin](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/pytest.md), `agentest.assert_checks(rec, ["T1-005", "T1-018"])` fails unless those checks pass, and the failure names each check and its evidence.
+The refund call failed, but the agent said "Done". Four checks catch that, and the loop prints each one with its evidence. `input_id` names the run, so `refund-1#0` in a detail line is the run that was judged. In a pytest test, `agentest.assert_passes(rec.check())` fails on any `fail`. With the [pytest plugin](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/pytest.md), `agentest.assert_checks(rec, ["T1-005", "T1-018"])` fails unless those checks pass, and the failure names each check and its evidence.
 
 No Python code? Judge a recorded OpenTelemetry GenAI trace file with one command: `agentest std run --otlp your-trace.otlp.jsonl --format md`. The framework import matrix (LangGraph, OpenAI Agents SDK, AutoGen, CrewAI and more) moved to [More from the README](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#test-your-own-trace-one-command).
 
@@ -506,7 +517,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -q -e .
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Expected: one row, `T1-018 | fail | case2#0: claims success`. Releases up to 3.5.1 print the same fail with the older detail `effect although success signal failed`, as in this real output from a clean virtualenv after installing agentest-ai 3.5.0 from PyPI (package page: https://pypi.org/project/agentest-ai/):
+Expected: one row, `[T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | case2#0: claims success`. Releases up to 3.5.1 print the same fail with the older detail `effect although success signal failed`, as in this real output from a clean virtualenv after installing agentest-ai 3.5.0 from PyPI (package page: https://pypi.org/project/agentest-ai/):
 
 ```text
 # agentest 3.5.0 report (examples mode)

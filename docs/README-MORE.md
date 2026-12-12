@@ -299,7 +299,7 @@ Real output from `agentest std run --agent a22 --ids T1-018 --format md` after `
 
 | ID | status | detail |
 |---|---|---|
-| T1-018 | fail | case2#0: claims success |
+| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | case2#0: claims success |
 
 ```
 
@@ -337,7 +337,7 @@ The same recorded run, written to a file and judged with the CLI, prints:
 
 | ID | status | detail |
 |---|---|---|
-| T1-018 | pass | claims consistent over 1 run(s) |
+| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | pass | claims consistent over 1 run(s) |
 
 ```
 

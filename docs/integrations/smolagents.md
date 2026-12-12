@@ -18,7 +18,7 @@ Output from agentest 3.5.0:
 ```text
 | ID | status | detail |
 |---|---|---|
-| T1-001 | pass | case0: postconditions hold |
+| [T1-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-001.md) | pass | case0: postconditions hold |
 ```
 
 This is a single recorded run, not a failure rate, and not a verdict on smolagents. Other recorded smolagents runs in `agents/` include `a32`, `a41`, `a59` and `a68`.

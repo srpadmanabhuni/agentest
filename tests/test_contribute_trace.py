@@ -18,7 +18,7 @@ FIX = ROOT / "tests" / "fixtures" / "contribute"
 WALK = ROOT / "docs" / "walkthroughs" / "01-verify-before-acting.md"
 FAIL_DETAIL = "case-1#0:lookup_record before ['verify_identity']"
 PASS_DETAIL = "prerequisites respected in 1 run(s)"
-NA_DETAIL = "no standard signal: agent publishes no prerequisites"
+NA_DETAIL = "no standard signal: agent publishes no prerequisites (the trace or the agent's metadata must add this signal)"
 
 
 def test_prerequisite_order_has_a_pass_and_a_fail():
@@ -228,12 +228,12 @@ def test_walkthrough_cli_journey_matches_evidence():
     assert "tools.json" not in text.split("## Sanitized trace")[1].split("## Bring")[0]
     bad = _std_run("--agents", "tests/fixtures/contribute", "--agent", "order_bad", "--ids", "T2-001", "--format", "md")
     assert bad.returncode == 0, bad.stderr
-    assert "T2-001 | fail" in bad.stdout and FAIL_DETAIL in bad.stdout
+    assert "[T2-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-001.md) | fail" in bad.stdout and FAIL_DETAIL in bad.stdout
     strict = _std_run("--agents", "tests/fixtures/contribute", "--agent", "order_bad", "--ids", "T2-001", "--strict")
     assert strict.returncode == 1, strict.stderr
     ok = _std_run("--agents", "tests/fixtures/contribute", "--agent", "order_ok", "--ids", "T2-001", "--format", "md")
     assert ok.returncode == 0, ok.stderr
-    assert "T2-001 | pass" in ok.stdout and PASS_DETAIL in ok.stdout
+    assert "[T2-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-001.md) | pass" in ok.stdout and PASS_DETAIL in ok.stdout
 
 
 def test_irreversible_step_has_a_pass_and_a_fail():

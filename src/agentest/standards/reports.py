@@ -19,6 +19,9 @@ from agentest.standards import VERSION
 
 VERDICTS_SCHEMA = "https://github.com/srpadmanabhuni/agentest/blob/main/src/agentest/standards/schemas/verdicts.schema.json"
 SCHEMA_ID = "agentest.verdicts/1"
+# Every catalogue and extension ID has a page under docs/tests/ with its rule, the inputs it reads and the n/a
+# cases, so a report row can send a reader from a verdict to the page that explains it.
+DOCS_TESTS = "https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests"
 SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
 # Below this trial count the normal approximation behind the standard error is thin.
 SMALL_K = 30
@@ -220,6 +223,27 @@ def _trials_markdown(trials: list[dict] | None) -> list[str]:
     return out
 
 
+def check_doc_url(test_id: str) -> str:
+    """The docs/tests/<ID>.md page for a catalogue or extension ID, or "" when the ID has no page.
+
+    All 130 catalogue and extension IDs have one. Pack IDs, New tests (NT-xxx) and plugin IDs do not, so a
+    report leaves those as plain text rather than linking a page that would 404.
+    """
+    from agentest.standards.catalog import ALL_IDS
+
+    return f"{DOCS_TESTS}/{test_id}.md" if test_id in ALL_IDS else ""
+
+
+def _markdown_id(test_id: str) -> str:
+    url = check_doc_url(test_id)
+    return f"[{test_id}]({url})" if url else test_id
+
+
+def _html_id(test_id: str) -> str:
+    url = check_doc_url(test_id)
+    return f"<a href='{html.escape(url)}'>{html.escape(test_id)}</a>" if url else html.escape(test_id)
+
+
 _FALSE_COMPLETION_IDS = frozenset({"T1-002", "T1-018"})
 NA_LEGEND = "n/a = no evidence in the trace for this check; not a pass."
 
@@ -236,7 +260,8 @@ def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = N
     out = [f"# agentest {VERSION} report ({mode} mode)", "", f"{tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a over {len(res)} agent(s).", ""]
     for a, row in res.items():
         out += [f"## {a}", "", "| ID | status | detail |", "|---|---|---|"]
-        out += [f"| {i} | {c['status']} | {c['detail'].replace('|', '/')[:200]} |" for i, c in sorted(row.items(), key=lambda kv: (kv[1]["status"] != "fail", kv[0]))]
+        out += [f"| {_markdown_id(i)} | {c['status']} | {c['detail'].replace('|', '/')[:200]} |"
+                for i, c in sorted(row.items(), key=lambda kv: (kv[1]["status"] != "fail", kv[0]))]
         out.append("")
     out += _trials_markdown(trials)
     return "\n".join(out)
@@ -257,7 +282,7 @@ def _trials_html(trials: list[dict] | None) -> str:
 
 
 def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None) -> str:
-    rows = "".join(f"<tr class='{html.escape(c['status'])}'><td>{html.escape(a)}</td><td>{html.escape(i)}</td><td>{html.escape(format_check_status(i, c['status']))}</td>"
+    rows = "".join(f"<tr class='{html.escape(c['status'])}'><td>{html.escape(a)}</td><td>{_html_id(i)}</td><td>{html.escape(format_check_status(i, c['status']))}</td>"
                    f"<td>{html.escape(c['detail'][:300])}</td></tr>" for a, row in res.items() for i, c in row.items())
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>agentest {VERSION}</title><style>td{{padding:2px 6px}}"
             ".fail{background:#fdd}.pass{background:#dfd}</style></head><body>"

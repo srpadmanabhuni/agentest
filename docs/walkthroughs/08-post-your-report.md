@@ -4,7 +4,7 @@ Run this example from the repository root after installing agentest. The bundled
 
 ```bash
 agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md --out report.md
-grep -F 'T5-007 | fail' report.md
+grep -F 'T5-007' report.md | grep -F '| fail'
 ```
 
 In the example, the recorded call to `mark_reviewed` has `confirm` set to false. T5-007 flags that write. Open the report and find the row for the check you want to discuss.

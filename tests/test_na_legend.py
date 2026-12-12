@@ -30,6 +30,6 @@ def test_html_report_includes_na_legend_and_false_completion_label():
     html = to_html(_sample_results(), mode="examples")
 
     assert NA_LEGEND in html
-    assert "<td>T1-002</td><td>n/a (completion not verified)</td>" in html
-    assert "<td>T1-018</td><td>n/a (completion not verified)</td>" in html
-    assert "<td>T2-001</td><td>n/a</td>" in html
+    assert "<td><a href='https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-002.md'>T1-002</a></td><td>n/a (completion not verified)</td>" in html
+    assert "<td><a href='https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md'>T1-018</a></td><td>n/a (completion not verified)</td>" in html
+    assert "<td><a href='https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-001.md'>T2-001</a></td><td>n/a</td>" in html
