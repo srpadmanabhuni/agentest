@@ -1,0 +1,41 @@
+{
+  "name": "compensation_newest_first",
+  "description": "Synthetic trip rollback example; no real booking or personal data.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/compensation-demo",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "compensations": {
+            "reserve_room": "cancel_room",
+            "reserve_transfer": "cancel_transfer"
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "reserve",
+      "name": "Reserve",
+      "description": "Reserve the example trip R-1",
+      "tags": [
+        "reserve"
+      ],
+      "examples": [
+        "Reserve trip R-1"
+      ]
+    }
+  ],
+  "protocolVersion": "0.3.0"
+}
