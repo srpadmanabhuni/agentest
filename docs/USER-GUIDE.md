@@ -263,3 +263,5 @@ per-agent profiles return, or if verdicts change when every agent and tool is re
 
 **How do I report a wrong verdict?** Open an issue with the trace file, the AgentCard and the tools list
 (or contact srinivas AT testAIng.com).
+
+**Reading the JSON from a program?** The reader-side contract for the `agentest.verdicts/1` document (schema URL, conformance corpus, stability promise, gate rules) is [INTEROP.md](INTEROP.md).

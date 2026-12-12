@@ -44,3 +44,5 @@ your card, and both are ignored by every other tool.
    OASIS licence notice if you redistribute the tests.
 7. **Framework instrumentation naming.** Some frameworks emit non-GenAI span names. These need rows in
    `semconv.yaml` (attribute and event names only) or a dialect for `agentest std import`.
+
+**Reading the JSON from a program?** The reader-side contract for the `agentest.verdicts/1` document (schema URL, conformance corpus, stability promise, gate rules) is [INTEROP.md](INTEROP.md).
