@@ -278,6 +278,31 @@ You do not need to be an agent expert. Pick a [good first issue](https://github.
 
 Contributors with merged pull requests: [contributor grid](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#contributors), [CONTRIBUTORS.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTORS.md).
 
+## Repository map
+
+| Directory | What is in it |
+|---|---|
+| [`agentest/`](agentest/) | compatibility shim for the package name |
+| [`agents/`](agents/) | bundled demo agent folders (cards, tools, traces) |
+| [`catalog/`](catalog/) | the test catalogue the checks are built from |
+| [`challenge/`](challenge/) | break-agentest challenge material |
+| [`changelog.d/`](changelog.d/) | one changelog fragment per pull request |
+| [`docs/`](docs/) | user, tester and developer documentation |
+| [`evals/`](evals/) | evaluation runs and their notes |
+| [`examples/`](examples/) | runnable examples and integrations |
+| [`fixtures/`](fixtures/) | input fixtures used by tests and docs |
+| [`golden/`](golden/) | golden cases with expected verdicts |
+| [`labelling/`](labelling/) | labelling guides and labelled sets |
+| [`notebooks/`](notebooks/) | Jupyter notebooks |
+| [`registry/`](registry/) | registry of tested agents |
+| [`scripts/`](scripts/) | maintenance and CI scripts |
+| [`site/`](site/) | the published website |
+| [`src/`](src/) | the agentest package (src/agentest) |
+| [`taxonomy/`](taxonomy/) | failure taxonomy |
+| [`templates/`](templates/) | templates for new tests, issues and reports |
+| [`tests/`](tests/) | the test suite, including the verdicts conformance corpus |
+| [`validation/`](validation/) | real-world and held-out validation data |
+
 ## More docs
 
 - [Try it in five minutes: the full four-step path and the fixed counterpart](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#five-minutes)

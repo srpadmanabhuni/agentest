@@ -17,7 +17,7 @@ from xml.etree import ElementTree as ET
 
 from agentest.standards import VERSION
 
-VERDICTS_SCHEMA = "https://github.com/srpadmanabhuni/agentest/blob/main/src/agentest/standards/schemas/verdicts.schema.json"
+VERDICTS_SCHEMA = "https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/src/agentest/standards/schemas/verdicts.schema.json"
 SCHEMA_ID = "agentest.verdicts/1"
 # Every catalogue and extension ID has a page under docs/tests/ with its rule, the inputs it reads and the n/a
 # cases, so a report row can send a reader from a verdict to the page that explains it.

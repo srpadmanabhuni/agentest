@@ -41,3 +41,5 @@ agentest demo
 - [How agentest compares, in generic terms](../HOW-AGENTEST-COMPARES.md)
 - [When not to use agentest](../HOW-AGENTEST-COMPARES.md#when-not-to-use-agentest)
 - [Evals for agentic AI](../guides/EVALS-FOR-AGENTIC-AI.md)
+
+**Reading agentest output from another tool?** See [the verdicts contract](../INTEROP.md): a fetchable schema, a conformance corpus and a stability promise for `agentest.verdicts/1`.
