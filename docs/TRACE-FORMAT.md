@@ -65,19 +65,19 @@ All attributes on this page (records and fields declared beside the trace are co
 
 | Provided by | Required (incl. required-if) | Optional | Total |
 |:--|--:|--:|--:|
-| auto-captured | 2 | 20 | 22 |
+| auto-captured | 2 | 25 | 27 |
 | team-declared | 1 | 51 | 52 |
 | agent-output | 13 | 89 | 102 |
-| **all** | 16 | 160 | 176 |
+| **all** | 16 | 165 | 181 |
 
 On main today:
 
 | Provided by | Required (incl. required-if) | Optional | Total |
 |:--|--:|--:|--:|
-| auto-captured | 2 | 20 | 22 |
+| auto-captured | 2 | 25 | 27 |
 | team-declared | 0 | 7 | 7 |
 | agent-output | 3 | 15 | 18 |
-| **all** | 5 | 42 | 47 |
+| **all** | 5 | 47 | 52 |
 
 Introduced by the NT batches (on the batch branches, not yet on main):
 
@@ -116,6 +116,11 @@ reads `gen_ai.tool.name`). Long lists are cut and show the number of checks.
 | `agentest.error.message` | root span | string | auto-captured | optional | T1-001, T1-002, T1-003, T1-005, T1-018, X-008 | Run-level error text. |
 | `agentest.handoff.source` | agent span | string | auto-captured | optional | T3-007, T3-009, T3-011, X-005, NT-013, NT-014 | On the invoked agent's span: who handed off. |
 | `agentest.span.rollup` | tool span | bool | auto-captured | optional | all checks that read tool calls | `true`: the span only summarises calls already recorded as spans of their own (no call, not read as a tool). `false`: judge it as a tool. Without it, a placeholder tool name listed in `semconv.yaml` (`rollup`) with no arguments counts as a roll-up. |
+| `agentest.mcp.server` | tool span | string | auto-captured | optional | NT-056 | Set by the importer from `mcp.server.name` or `server.address` on an MCP `tools/call` span (see [MCP and A2A spans](integrations/mcp-and-a2a-spans.md)). |
+| `agentest.a2a.delegation` | agent span | bool | auto-captured | optional | NT-057 | Set by the importer on an A2A send span read as a delegation to a remote agent. |
+| `agentest.a2a.agent` | agent span | string | auto-captured | optional | NT-057 | The remote agent of an A2A delegation (`a2a.agent.name`, `gen_ai.agent.name` or `server.address`). |
+| `agentest.a2a.task_id` | agent span | string | auto-captured | optional | - | From `a2a.task.id` on an A2A send span. |
+| `agentest.a2a.context_id` | agent span | string | auto-captured | optional | - | From `a2a.context.id` on an A2A send span. |
 | `agentest.source.time_s` | tool span | double | auto-captured | optional | T2-014 | Original native-log timestamp (importer). |
 | `agentest.final_state` | root span | JSON object (string; typed $set/$frozenset/$bytes) | agent-output | optional | T1-001, T1-002, T1-003, T1-018, T1-020, T4-001, T4-005, T4-006, T4-009, T4-010, T4-011, T4-012, T4-013, T4-014 ... (25 checks) | Observed end state in the system of record. |
 | `agentest.outputs` | root span | JSON list (string) | agent-output | optional | T7-014, X-019 | Structured outputs (importer `observations.outputs`). |

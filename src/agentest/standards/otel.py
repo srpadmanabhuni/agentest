@@ -646,6 +646,65 @@ def normalize(a: dict, events: list[dict] | None = None, name: str = "") -> dict
     return out
 
 
+def _first(a: dict, keys) -> str:
+    return next((str(a[k]) for k in keys or () if a.get(k) not in (None, "")), "")
+
+
+def protocol_shapes(spans: list[dict], normed: list[dict]) -> None:
+    """Read MCP and A2A protocol spans as the GenAI operations they record (in place, on the normalized attributes).
+
+    * A span with no operation named ``execute_tool {tool}`` or ``invoke_agent {agent}`` (the GenAI span names) gets that operation.
+    * An MCP ``tools/call`` span with no other operation is an ``execute_tool`` span for the tool it names
+      (``gen_ai.tool.name``, else the span name ``tools/call {tool}``); ``agentest.mcp.server`` records the server.
+      When it is the transport of a tool call its parent span already records (an ``execute_tool`` span for the same
+      tool), it is marked as a roll-up so the call is counted once, and the server is copied onto the parent.
+    * An A2A send span (``message/send`` and the like) with no operation is an ``invoke_agent`` span of the remote agent,
+      with ``agentest.a2a.delegation``. It is not a handoff: delegation over A2A returns to the caller.
+
+    Every protocol name read here comes from ``semconv.yaml`` (``reads.mcp`` and ``reads.a2a``)."""
+    cfg = semconv().get("reads") or {}
+    mcp, a2a = cfg.get("mcp") or {}, cfg.get("a2a") or {}
+    by_id = {s.get("spanId"): a for s, a in zip(spans, normed, strict=True)}
+    for s, a in zip(spans, normed, strict=True):
+        name = str(s.get("name") or "")
+        if "gen_ai.operation.name" not in a and not any(k.startswith(("mcp.", "a2a.", "rpc.")) for k in a):
+            for prefix, op in (("execute_tool ", "execute_tool"), ("invoke_agent ", "invoke_agent")):
+                if name.startswith(prefix) and len(name) > len(prefix):
+                    a["gen_ai.operation.name"] = op
+                    a.setdefault("gen_ai.tool.name" if op == "execute_tool" else "gen_ai.agent.name", name[len(prefix):])
+        method = str(a.get(mcp.get("method_attr", "mcp.method.name")) or "")
+        if method in (mcp.get("tool_methods") or ()) and a.get("gen_ai.operation.name") in (None, "", "execute_tool"):
+            tool = str(a.get("gen_ai.tool.name") or "") or (name[len(method) + 1:] if name.startswith(method + " ") else "")
+            if not tool:
+                continue
+            a["gen_ai.operation.name"], a["gen_ai.tool.name"] = "execute_tool", tool
+            server = _first(a, mcp.get("server_attrs"))
+            if server:
+                a.setdefault("agentest.mcp.server", server)
+            parent = by_id.get(s.get("parentSpanId"))
+            if parent is not None and parent.get("gen_ai.operation.name") == "execute_tool" and parent.get("gen_ai.tool.name") == tool:
+                a["agentest.span.rollup"] = "true"
+                if server:
+                    parent.setdefault("agentest.mcp.server", server)
+                for k in ("gen_ai.tool.call.arguments", "gen_ai.tool.call.result"):
+                    if a.get(k) not in (None, "") and parent.get(k) in (None, ""):
+                        parent[k] = a[k]
+            continue
+        a2a_method = _first(a, a2a.get("method_attrs")) or name.split(" ", 1)[0]
+        if a2a_method in (a2a.get("send_methods") or ()) and a.get("gen_ai.operation.name") in (None, ""):
+            agent = _first(a, a2a.get("agent_attrs")) or (name.split(" ", 1)[1] if " " in name else "")
+            if not agent:
+                continue
+            a["gen_ai.operation.name"], a["gen_ai.agent.name"] = "invoke_agent", agent
+            a["agentest.a2a.delegation"] = "true"
+            a.setdefault("agentest.a2a.agent", agent)
+            task, ctx = _first(a, a2a.get("task_attrs")), _first(a, a2a.get("context_attrs"))
+            if task:
+                a.setdefault("agentest.a2a.task_id", task)
+            if ctx:
+                a.setdefault("agentest.a2a.context_id", ctx)
+
+
 def split_traces(doc: dict) -> list[dict]:
     """Split an OTLP/JSON export (any collector, many traces per file) into one document per traceId.
     The resource, scope and their ``schemaUrl`` (the semantic-convention version) of a trace's first span are kept."""
@@ -914,6 +973,7 @@ def from_otlp(doc: dict) -> Run:
     ids = {s.get("spanId") for s in spans}
     root = next((s for s in spans if not s.get("parentSpanId")), None) or next((s for s in spans if s.get("parentSpanId") not in ids), spans[0])
     normed = [(s, get(s)) for s in spans]
+    protocol_shapes(spans, [n for _, n in normed])
     ra = aliased(next(n for s, n in normed if s is root))
     fs = ra.get("agentest.final_state") or "{}"
     allattrs = [(s, aliased(n)) for s, n in normed]
