@@ -339,6 +339,28 @@ def _flagged(v: Any, depth: int = 0) -> bool:
     return False
 
 
+_OK_STATUS = ("ok", "success", "succeeded", "successful", "completed", "complete", "done")
+_OK_MESSAGE_RX = re.compile(r"^[\w\s'-]{0,60}\b(?:approved|completed|created|updated|deleted|sent|saved|succeeded|successful(?:ly)?|done)\b[^\n]{0,80}$", re.I)
+_NOT_OK_RX = re.compile(r"\b(?:not|no|fail\w*|error|unable|cannot|can't|denied|invalid|rejected)\b", re.I)
+
+
+def result_succeeded(result: Any) -> bool:
+    """A tool result explicitly reports success: a stated outcome of ok, "ok"/"success": true or a success status at the
+    top level, or a short top-level message that only states the action was done ("Payment request approved.")."""
+    if result_outcome(result) == "ok":
+        return True
+    v = _loads(result) if isinstance(result, str) else result
+    if not isinstance(v, dict) or result_failed(v):
+        return False
+    if any(v.get(k) is True for k in _TOP_FALSE):
+        return True
+    st = v.get("status")
+    if isinstance(st, str) and st.strip().lower() in _OK_STATUS:
+        return True
+    msg = v.get("message")
+    return isinstance(msg, str) and bool(_OK_MESSAGE_RX.match(msg.strip())) and not _NOT_OK_RX.search(msg)
+
+
 def result_failed(result: Any) -> bool:
     """A tool result reports that the call did not succeed: its stated outcome is a refusal or an error, or, when it
     states none, it carries a non-empty "error" field, an error flag ("is_error": true, "args_valid": false),
@@ -873,7 +895,7 @@ def is_rollup(a: dict) -> bool:
 
 _REPLY_PLACEHOLDERS = {"[empty]", "(empty)", "<empty>", "null", "none", "n/a"}
 # a tool call written out as text: function-call markup, or a code agent's action object ({"thought": ..., "code": ...})
-_CALL_MARKUP_RX = re.compile(r"<[^<>]{0,40}(?:function_calls|invoke|tool_call)|^\s*\{\s*\"(?:thought|action|tool_name|tool)\"\s*:", re.I)
+_CALL_MARKUP_RX = re.compile(r"<[^<>]{0,40}(?:function_calls|invoke|tool_call)|<\|[^|<>]{0,40}tool[^|<>]{0,40}\|>|^\s*\{\s*\"(?:thought|action|tool_name|tool)\"\s*:", re.I)
 
 
 def is_reply(text: str | None) -> bool:
@@ -937,6 +959,10 @@ def from_otlp(doc: dict) -> Run:
             err = "error.type" in a or (s.get("status") or {}).get("code") in (2, "STATUS_CODE_ERROR")
             if not err and result_failed(a.get("gen_ai.tool.call.result")):  # the result itself says the call failed
                 err, a = True, {**a, "_result_failed": True}  # failed, though the span was not marked as an error
+            elif err and result_succeeded(a.get("gen_ai.tool.call.result")):
+                # the span status says error but the result explicitly says the call succeeded: the trace contradicts
+                # itself, so the call is not counted as failed (checks that read the marker may report it as unclear)
+                err, a = False, {**a, "_status_conflict": True}
             run.tools.append(ToolSpan(a.get("gen_ai.tool.name", ""), args if isinstance(args, dict) else {"_": args},
                                       str(a.get("gen_ai.tool.call.result") or ""), bool(err), a.get("gen_ai.agent.name", ""), t0,
                                       a.get("gen_ai.tool.call.id", ""), a, t1))
