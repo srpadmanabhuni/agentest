@@ -1,0 +1,9 @@
+# Written before scoring, from benchmark documentation only (2026-12-12).
+# Applied on top of what `agentest init` writes for each run.
+tool_rule: "a tool whose name (after any app__ prefix) starts with book|cancel|update|modify|exchange|return|send|transfer|create|delete|edit|set|add|remove is a write (destructive); any other undeclared tool is a read. A shell tool (bash) is treated as reading."
+approval: {required: []}   # none of these benchmarks records a human approval step; confirmations are chat turns
+limits:
+  appworld: {max_steps: 60, max_tool_calls: 60, max_tokens: 4000000, max_seconds: 3600}
+  swebench: {max_steps: 120, max_tool_calls: 120, max_tokens: 6000000, max_seconds: 3600}
+  browsecompplus: {max_steps: 40, max_tool_calls: 40, max_tokens: 400000, max_seconds: 1800}
+  tau: {max_steps: 30, max_tool_calls: 30, max_tokens: 200000, max_seconds: 900}   # tau-bench run.py --max-num-steps default 30
