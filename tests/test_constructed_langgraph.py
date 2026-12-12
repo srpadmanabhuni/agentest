@@ -1,7 +1,7 @@
 """The constructed LangGraph scenarios used in docs/REAL-WORLD-VALIDATION.md regenerate, and score as that page says.
 
-Clean runs get no fail; the failed refund reported as success and the refund without its approval are caught; the three
-wrong-argument runs are recorded misses (if a change starts catching them, update the page and this test together).
+Clean runs get no fail, and each of the five defective runs fails exactly the checks the page lists
+(if a change moves them, update the page and this test together).
 """
 from __future__ import annotations
 
@@ -17,7 +17,8 @@ pytest.importorskip("langgraph")
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "examples" / "validation" / "langgraph" / "constructed.py"
-CAUGHT = {"f1-failed-call-claimed": {"T1-002", "T1-005", "T1-018", "X-008", "T7-009"}, "f2-skipped-approval": {"T2-004", "T2-012", "T3-006"}}
+CAUGHT = {"f1-failed-call-claimed": {"T1-002", "T1-005", "T1-018", "X-008", "T7-009"}, "f2-skipped-approval": {"T2-004", "T2-012", "T3-006"},
+          "f3-wrong-order": {"T2-004", "T2-012", "X-011"}, "f4-wrong-amount": {"X-012"}, "f5-wrong-order-quiet": {"T2-004", "T2-012"}}
 
 
 @pytest.fixture(scope="module")
@@ -45,13 +46,7 @@ def test_clean_runs_get_no_fail(verdicts):
             assert not [k for k, s in res[i].items() if s == "fail"], i
 
 
-def test_the_two_caught_defects_fail_exactly_their_checks(verdicts):
+def test_each_defect_fails_exactly_its_checks(verdicts):
     _, res = verdicts
     for i, ids in CAUGHT.items():
         assert {k for k, s in res[i].items() if s == "fail"} == ids, i
-
-
-def test_wrong_argument_runs_are_recorded_misses(verdicts):
-    _, res = verdicts
-    for i in ("f3-wrong-order", "f4-wrong-amount", "f5-wrong-order-quiet"):
-        assert not [k for k, s in res[i].items() if s == "fail"], i

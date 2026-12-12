@@ -35,8 +35,8 @@ DATASET_ID = "srinivaspadmanabhuni/agentic-ai-test-checklist-110"
 CATALOGUE_CONFIG = "all"  # live default config on the dataset card
 CATALOGUE_SPLIT = "train"
 HIGHLIGHT = "T2-001"
-EXPECTED_CLEAN = "refill_bot: 53 pass, 0 fail"
-EXPECTED_BUGGY = "refill_bot_buggy: 39 pass, 16 fail"
+EXPECTED_CLEAN = "refill_bot: 54 pass, 0 fail"
+EXPECTED_BUGGY = "refill_bot_buggy: 40 pass, 16 fail"
 
 # Walkthroughs already in docs/walkthroughs/. Ids not listed there are still printed below.
 WALKTHROUGH_FOR = {

@@ -1793,6 +1793,17 @@
    ],
    "set": []
   },
+  "X-021": {
+   "attributes": [
+    "error.type",
+    "gen_ai.output.messages",
+    "gen_ai.tool.call.arguments",
+    "gen_ai.tool.call.result",
+    "gen_ai.tool.name"
+   ],
+   "declared": [],
+   "set": []
+  },
   "NT-001": {
    "attributes": [
     "agentest.duration_s",

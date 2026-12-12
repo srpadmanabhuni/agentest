@@ -53,6 +53,6 @@ def check(raws: list[dict], mapping: dict, service: str, agent: Agent, is_write=
         assert set(ra) - set(rb) <= RUN_LEVEL and all(ra[k] == rb[k] for k in rb)
         assert run_key(a) == run_key(b)
     got, want = verdicts(agent, after), verdicts(agent, before)
-    assert len(want) == len(ALL_IDS) == 130
+    assert len(want) == len(ALL_IDS) == 131
     assert got == want, {k: (got.get(k), w) for k, w in want.items() if got.get(k) != w}
     return after, got

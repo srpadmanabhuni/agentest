@@ -9,7 +9,7 @@ failure conditions for every test ID the runner knows. Run:
 
 The script overwrites llms-full.txt and site/llms-full.txt. A unit test checks
 that those files match a fresh build so the bundle stays in sync on every
-change to the README, the CLI or the 165 test definitions.
+change to the README, the CLI or the 166 test definitions.
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ def _ids() -> list[str]:
         except ValueError:
             return family, class_n, 0
 
-    # Opt-in New tests after NT-030 stay out of this public list, so the published count stays 165.
+    # Opt-in New tests after NT-030 stay out of this public list, so the published count stays 166.
     published = {i for i in set(ALL_IDS) | set(NEW_TEST_IDS) | set(RAI_ADDITION_IDS) if not (i.startswith("NT-") and i > "NT-030")}
     return sorted(published, key=key)
 
@@ -141,8 +141,8 @@ def build() -> str:
         sys.path.insert(0, str(ROOT / "src"))
 
     ids = _ids()
-    if len(ids) != 165:
-        raise SystemExit(f"expected 165 test IDs, found {len(ids)}")
+    if len(ids) != 166:
+        raise SystemExit(f"expected 166 test IDs, found {len(ids)}")
 
     lines: list[str] = []
     lines.append("# agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents")

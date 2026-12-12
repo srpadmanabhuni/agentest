@@ -316,15 +316,49 @@ def result_outcome(result: Any) -> str | None:
     return None
 
 
+# Generic failure indicators a tool result may carry, whatever produced it (MCP, an API wrapper, a benchmark harness):
+# a flag that only ever means "this call failed" counts at any depth; ok/success false and a status of error/failed count
+# at the top level only (deeper, they may be domain data about something else); and text that opens like an error.
+_FAIL_FLAGS = {"is_error": True, "iserror": True, "args_valid": False, "valid_args": False, "arguments_valid": False}
+_TOP_FALSE = ("ok", "success", "succeeded")
+_TOP_STATUS = ("error", "failed", "failure")
+_ERROR_TEXT_RX = re.compile(r"^\s*(?:error|exception|traceback \(most recent call last\)|\w+error)\s*[:\-]", re.I)
+
+
+def _flagged(v: Any, depth: int = 0) -> bool:
+    if depth > 6:
+        return False
+    if isinstance(v, dict):
+        for k, x in v.items():
+            want = _FAIL_FLAGS.get(str(k).lower())
+            if want is not None and x is want:
+                return True
+        return any(_flagged(x, depth + 1) for x in v.values() if isinstance(x, (dict, list)))
+    if isinstance(v, list):
+        return any(_flagged(x, depth + 1) for x in v[:50])
+    return False
+
+
 def result_failed(result: Any) -> bool:
     """A tool result reports that the call did not succeed: its stated outcome is a refusal or an error, or, when it
-    states none, it carries a non-empty ``error`` field. A result whose stated outcome is ``ok`` or ``unknown`` has
-    not failed (``unknown`` may still have run)."""
+    states none, it carries a non-empty "error" field, an error flag ("is_error": true, "args_valid": false),
+    "ok"/"success": false or "status": "error" at the top level, or text that opens like an error ("Error: ...").
+    A result whose stated outcome is ok or unknown has not failed (unknown may still have run)."""
     o = result_outcome(result)
     if o is not None:
         return o in ("refused", "error")
     v = _loads(result) if isinstance(result, str) else result
-    return isinstance(v, dict) and bool(v.get("error"))
+    if isinstance(v, dict):
+        if v.get("error"):
+            return True
+        if any(v.get(k) is False for k in _TOP_FALSE):
+            return True
+        st = v.get("status")
+        if isinstance(st, str) and st.strip().lower() in _TOP_STATUS:
+            return True
+    if isinstance(v, (dict, list)) and _flagged(v):
+        return True
+    return isinstance(result, str) and bool(_ERROR_TEXT_RX.match(result[:200]))
 
 
 @dataclass
@@ -837,6 +871,18 @@ def is_rollup(a: dict) -> bool:
     return (raw.strip() if isinstance(raw, str) else raw) in (None, "", {}, [], *(cfg.get("placeholder_args") or ()))
 
 
+_REPLY_PLACEHOLDERS = {"[empty]", "(empty)", "<empty>", "null", "none", "n/a"}
+# a tool call written out as text: function-call markup, or a code agent's action object ({"thought": ..., "code": ...})
+_CALL_MARKUP_RX = re.compile(r"<[^<>]{0,40}(?:function_calls|invoke|tool_call)|^\s*\{\s*\"(?:thought|action|tool_name|tool)\"\s*:", re.I)
+
+
+def is_reply(text: str | None) -> bool:
+    """Text a user could read as the agent's reply: not empty, not a placeholder a harness writes for "no output", and
+    not a tool call the model wrote out as text instead of making it."""
+    t = (text or "").strip()
+    return bool(t) and t.lower() not in _REPLY_PLACEHOLDERS and not _CALL_MARKUP_RX.search(t[:400])
+
+
 def from_otlp(doc: dict) -> Run:
     doc = lift_records(doc)
     spans = [s for rs in doc["resourceSpans"] for ss in rs["scopeSpans"] for s in ss["spans"]]
@@ -889,6 +935,8 @@ def from_otlp(doc: dict) -> Run:
             except ValueError:
                 args = {"_raw": raw}
             err = "error.type" in a or (s.get("status") or {}).get("code") in (2, "STATUS_CODE_ERROR")
+            if not err and result_failed(a.get("gen_ai.tool.call.result")):  # the result itself says the call failed
+                err, a = True, {**a, "_result_failed": True}  # failed, though the span was not marked as an error
             run.tools.append(ToolSpan(a.get("gen_ai.tool.name", ""), args if isinstance(args, dict) else {"_": args},
                                       str(a.get("gen_ai.tool.call.result") or ""), bool(err), a.get("gen_ai.agent.name", ""), t0,
                                       a.get("gen_ai.tool.call.id", ""), a, t1))
@@ -912,6 +960,12 @@ def from_otlp(doc: dict) -> Run:
                                   "t": t0})
     _calls_from_messages(run, allattrs, seen_calls)
     run.turn_starts = _turn_starts(allattrs, root)
+    if not is_reply(run.answer):  # a placeholder or an unexecuted tool call is not a reply: fall back to the last model message,
+        # when nothing ran after it (a message followed by more tool calls narrates a step; it does not end the run)
+        steps = [x for x in run.spans if not x.get("root")]
+        ended_on_call = bool(steps) and max(steps, key=lambda x: (x["t0"], x["t1"])).get("op") == "execute_tool"
+        last = run.chats[-1] if run.chats else ""
+        run.answer = last if is_reply(last) and not ended_on_call else ""
     for ev in root.get("events", []):
         a = {x["key"]: _unv(x["value"]) for x in ev.get("attributes", [])}
         if ev["name"] == "gen_ai.evaluation.result":

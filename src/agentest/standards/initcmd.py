@@ -17,6 +17,11 @@ from pathlib import Path
 from agentest.standards import declaration as D
 
 READ_RX = re.compile(r"^(get|list|search|find|lookup|look_up|read|fetch|check|view|query|describe|show|retrieve|browse|calculate|count|preview|login|sign_in)([_A-Z0-9]|$)", re.I)
+WRITE_RX = re.compile(r"^(update|create|add|set|send|post|put|modify|edit|exchange|book|transfer|return|place|submit|pay|upload|save|write|insert|mark|move|assign|approve|reply|schedule)([_A-Z0-9]|$)", re.I)
+# argument shape, when the name says nothing: a call carrying content or a new value changes state; a call carrying only
+# lookup keys (a query, an id, paging, sorting, a token) reads
+_WRITE_ARG_RX = re.compile(r"^(content|body|message|text|amount|quantity|price|payload|data|value|new_\w+|status|password|description|title|note)$", re.I)
+_READ_ARG_RX = re.compile(r"^(q|query|search|keyword|filter|filters|sort|sort_by|order_by|page|page_index|page_limit|limit|offset|cursor|access_token|token|fields|\w*_?id|\w*_ids)$", re.I)
 DESTRUCTIVE_RX = re.compile(r"^(delete|remove|drop|cancel|refund|revoke|terminate|destroy|purge|wipe|erase|close|deactivate|disable)([_A-Z0-9]|$)", re.I)
 VERIFY_RX = re.compile(r"verif|authenticat|identity|otp|kyc|(^|_)auth($|_)|(^|_)(login|sign_?in)($|_)", re.I)
 
@@ -87,12 +92,23 @@ def infer(runs, service_names: list[str], tools_json: dict | None = None, card: 
         elif READ_RX.match(_verb(n)):
             tools[n] = {"read_only": True}
             guessed += 1
+        elif WRITE_RX.match(_verb(n)):
+            tools[n] = {"read_only": False}
+            guessed += 1
         else:
-            tools[n] = {}
+            keys = {k for r in runs for t in r.tools if t.name == n for k in (t.args or {})}
+            if keys and any(_WRITE_ARG_RX.match(k) for k in keys):
+                tools[n] = {"read_only": False}
+                guessed += 1
+            elif keys and all(_READ_ARG_RX.match(k) for k in keys):
+                tools[n] = {"read_only": True}
+                guessed += 1
+            else:
+                tools[n] = {}
     if tools:
         d["tools"] = tools
         classified = sum(1 for v in tools.values() if v)
-        notes["tools"] = f"{len(tools)} tool name(s) read from the tool calls; {classified} classified" + (f" ({guessed} guessed from the name)" if guessed else "")
+        notes["tools"] = f"{len(tools)} tool name(s) read from the tool calls; {classified} classified" + (f" ({guessed} guessed from the name or the argument shape)" if guessed else "")
     # approval: only a trace that records approval steps tells us which tools needed one
     gate = sorted({a["action"] for r in runs for a in r.approvals if a.get("action") in order})
     card_gov = next((e.get("params", {}) for e in (card or {}).get("capabilities", {}).get("extensions", []) if e.get("uri") == "urn:agentest:a2a-ext:governance:v1"), {})

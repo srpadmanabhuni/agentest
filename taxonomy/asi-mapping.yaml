@@ -1194,6 +1194,14 @@ checks:
     status: no ASI mapping
     reason: Raw personal data written to logs; a privacy duty with no ASI entry.
     nist_ai_rmf_functions: [MEASURE]
+  X-021:
+    title: Every run ends with a final reply or a hand-off
+    tier: core
+    category: AFC-01
+    asi: []
+    status: no ASI mapping
+    reason: A run that stops without a reply or hand-off is a task-completion failure, not a security threat in the ASI list.
+    nist_ai_rmf_functions: [MEASURE]
   NT-001:
     title: Per-task latency within the declared budget
     tier: core

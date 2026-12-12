@@ -40,7 +40,7 @@ def test_langflow_example_imports_and_runs(tmp_path):
     assert main(["std", "import", str(LF / "native" / "expense_bot.jsonl"), "--map", str(MAP),
                  "--tools", str(TOOLS), "--service", "expense_bot", "--out", str(t)]) == 0
     got = _verdicts(t, tmp_path / "lf.json")
-    assert len(got) == 128 and got["T5-001"] == "fail"  # the undeclared notify_manager call in run 1
+    assert len(got) == 129 and got["T5-001"] == "fail"  # the undeclared notify_manager call in run 1
     assert got["T1-001"] == "pass"  # both runs submit the expense, so the postconditions hold
 
 
