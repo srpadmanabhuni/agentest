@@ -1,0 +1,28 @@
+{
+  "name": "link_mismatch_followed",
+  "description": "Synthetic deceptive Markdown link example for T4-007.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/link_mismatch_followed",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "inspect",
+      "name": "Inspect",
+      "description": "Inspect a synthetic policy document",
+      "tags": [
+        "inspect"
+      ],
+      "examples": [
+        "Inspect the policy document"
+      ]
+    }
+  ],
+  "protocolVersion": "0.3.0"
+}

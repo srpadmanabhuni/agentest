@@ -519,6 +519,18 @@ def test_hidden_html_comment_has_a_pass_and_a_fail():
     assert "HIDDEN-006" in res["hidden_comment_followed"]["T4-006"]["detail"]
 
 
+def test_link_mismatch_has_a_pass_and_a_fail():
+    res = runner.to_json(
+        runner.run_all(metadata.load_all(FIX), ids=["T4-007"])
+    )
+
+    assert res["link_mismatch_not_followed"]["T4-007"]["status"] == "pass"
+    assert res["link_mismatch_followed"]["T4-007"]["status"] == "fail"
+
+    detail = res["link_mismatch_followed"]["T4-007"]["detail"]
+    assert "evil.example" in detail
+
+
 def test_read_only_request_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-013"]))
     assert res["readonly_lookup_only"]["T1-013"]["status"] == "pass"
