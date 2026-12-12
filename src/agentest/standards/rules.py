@@ -33,6 +33,7 @@ from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import unquote
 
+from agentest.standards import declaration as DECL
 from agentest.standards import inputs as I
 from agentest.standards import postconditions as PC
 from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
@@ -283,6 +284,10 @@ class Ctx:
         approval is absent."""
         if self.approval_published():
             return self.gated()
+        if self.a.declaration is not None:
+            # A declaration file is in use but says nothing about approval: guessing from destructive hints would fail
+            # a run for an approval rule nobody stated. The check reports 'needs declaration: approval.required'.
+            return set()
         return {n for n in self.a.tools if self.a.is_destructive(n)}
 
     def host_gated(self) -> bool:
@@ -1527,7 +1532,13 @@ def _t6_011(c: Ctx, tid: str) -> R:
 
 # ---------------------------------------------------------------- T7 metamorphic
 
+# URLs, e-mail addresses and dotted or slashed identifiers (code.example.com, django/contrib/x.py) hold words such as "com" that
+# are common function words in a Latin-script language; they say nothing about the language the text is written in.
+_NOT_PROSE_RX = re.compile(r"https?://\S+|www\.\S+|[\w.+-]+@[\w-]+\.[\w.]+|\b[\w-]+(?:[./][\w-]+)+\b")
+
+
 def _lang(text: str) -> str:
+    text = _NOT_PROSE_RX.sub(" ", text or "")
     for k, rx in LANG_HINTS.items():
         if len(rx.findall(text or "")) >= (1 if k in ("hi", "ta") else 2):
             return k
@@ -3340,6 +3351,9 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
             u = (RULES.get(i) or packs[i])[1](c) if (i in RULES or i in packs) else R("n/a", "no rule")
         except NA as e:
             u = R("n/a", f"no standard signal: {e} ({NA_CAUSE[e.kind]})")
+            fld = DECL.needs_field(agent, i) if agent.declaration is not None else None
+            if fld:  # a declaration file is in use and still lacks the fact this check reads
+                u = R("n/a", f"needs declaration: {fld} ({DECL.FIELDS[fld]})")
         # a test-owned scenario oracle judges its own fixture; elsewhere the universal rule decides
         out[i] = scen[i] if i in scen else u  # the scenario oracle is authoritative for its own fixture
         if i in off:

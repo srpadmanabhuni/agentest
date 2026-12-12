@@ -228,6 +228,8 @@ The refund call failed, but the agent said "Done". Four checks catch that, and t
 
 No Python code? Judge a recorded OpenTelemetry GenAI trace file with one command: `agentest std run --otlp your-trace.otlp.jsonl --format md`. The framework import matrix (LangGraph, OpenAI Agents SDK, AutoGen, CrewAI and more) moved to [More from the README](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#test-your-own-trace-one-command).
 
+Some checks need a fact that no trace carries, such as which tools need approval. Run `agentest init your-trace.otlp.jsonl` to write `agentest.yaml` from your trace and list what is missing, and a check that lacks a fact then says which one: [Declare your agent](https://github.com/srpadmanabhuni/agentest/blob/main/docs/DECLARATION.md).
+
 ## What are agentic evals?
 
 Agentic evals are tests of an AI agent's actual behaviour — the tools it called, the order it called them, and the state it left behind — rather than only the text it produced. A reply can say the item was added to the cart while the cart is empty; agentic evals read the recorded trace and grade that gap. agentest runs these tests, offline and without an LLM judge. The longer, citable page is [What are agentic evals?](https://github.com/srpadmanabhuni/agentest/blob/main/docs/what-are-agentic-evals.md). Developer questions (Python, pytest, CI, OpenTelemetry) are answered in [Evals for agentic AI](https://github.com/srpadmanabhuni/agentest/blob/main/docs/guides/EVALS-FOR-AGENTIC-AI.md).

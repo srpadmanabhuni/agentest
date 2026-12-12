@@ -130,6 +130,16 @@ def _otlp_agent(args):
             src = _require_file(args.tools)
             _require_json(src)
             shutil.copy(src, d / "tools.json")
+        from agentest.standards import declaration
+
+        dsrc = Path(args.declaration) if getattr(args, "declaration", None) else declaration.find(Path(args.otlp[0]).resolve().parent)
+        if dsrc is not None:
+            src = _require_file(dsrc)
+            try:
+                declaration.load_file(src)
+            except declaration.DeclarationError as e:
+                raise StdInputError(str(e)) from None
+            shutil.copy(src, d / declaration.FILENAME)
         return {"otlp_agent": metadata.load(d)}
     except Exception:
         shutil.rmtree(root, ignore_errors=True)
