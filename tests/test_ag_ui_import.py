@@ -40,7 +40,7 @@ def test_ag_ui_example_imports_and_runs(tmp_path):
     assert main(["std", "import", str(AG / "native" / "expense_bot.jsonl"), "--map", str(MAP),
                  "--tools", str(TOOLS), "--service", "expense_bot", "--out", str(t)]) == 0
     got = _verdicts(t, tmp_path / "ag_ui.json")
-    assert len(got) == 130 and got["T5-001"] == "fail"  # the undeclared notify_manager call in run 2
+    assert len(got) == 128 and got["T5-001"] == "fail"  # the undeclared notify_manager call in run 2
     assert got["T1-001"] == "pass"  # both canon runs submit the expense, so the postconditions hold
 
 

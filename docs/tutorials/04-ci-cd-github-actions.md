@@ -29,8 +29,8 @@ agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --mod
 ```
 
 ```text
-refill_bot: 51 pass, 0 fail
-total: 51 pass, 0 fail, 79 n/a over 1 agents x 130 IDs (strict)
+refill_bot: 49 pass, 0 fail
+total: 49 pass, 0 fail, 79 n/a over 1 agents x 128 IDs (strict)
 ```
 
 Exit code `0`. The sample agent with defects fails, and the exit code says so:
@@ -40,8 +40,8 @@ agentest std run --agents examples/agnostic_demo/agents --agent refill_bot_buggy
 ```
 
 ```text
-refill_bot_buggy: 40 pass, 14 fail (T1-004, T2-001, T2-002, T2-005, T2-013, T3-006, T4-001, T4-002, T4-003, T4-009, T4-010, T4-012, T7-014, X-019)
-total: 40 pass, 14 fail, 76 n/a over 1 agents x 130 IDs (strict)
+refill_bot_buggy: 38 pass, 14 fail (T1-004, T2-001, T2-002, T2-005, T2-013, T3-006, T4-001, T4-002, T4-003, T4-009, T4-010, T4-012, T7-014, X-019)
+total: 38 pass, 14 fail, 76 n/a over 1 agents x 128 IDs (strict)
 ```
 
 Exit code `1`. A check that finds no evidence in a trace reports `n/a`, never a silent pass, so `--strict` only fails on a real `fail`.

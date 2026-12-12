@@ -46,7 +46,7 @@ def fail_counts(text: str) -> list[int]:
 
 
 def test_fail_count_rejects_ten_and_twenty():
-    assert fail_counts("55 pass, 0 fail, 75 n/a") == [0]
+    assert fail_counts("53 pass, 0 fail, 75 n/a") == [0]
     assert fail_counts("10 fail") == [10]
     assert fail_counts("20 fail") == [20]
     assert "0 fail" in "10 fail" and "0 fail" in "20 fail"

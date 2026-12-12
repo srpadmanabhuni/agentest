@@ -51,8 +51,8 @@ agentest std run --otlp before.otlp.jsonl --card agent/agent-card.json --tools a
 ```
 
 ```text
-otlp_agent: 23 pass, 2 fail (T2-004, T2-012)
-total: 23 pass, 2 fail, 105 n/a over 1 agents x 130 IDs (examples)
+otlp_agent: 21 pass, 2 fail (T2-004, T2-012)
+total: 21 pass, 2 fail, 105 n/a over 1 agents x 128 IDs (examples)
 ```
 
 Two checks already fail on the good run. Read why (add `--format md` to see the `detail` column): `issue_refund` ran without an approval step. The AgentCard declares no approval flow, so this is a real gap to decide about, not noise. Fix it later, or accept it for now. Either way you do not want it to block every pull request today. `105 n/a` means those checks found no evidence in the trace, which is not a pass.
@@ -68,8 +68,8 @@ echo $?
 ```
 
 ```text
-otlp_agent: 19 pass, 5 fail (T2-001, T2-002, T2-004, T2-012, T2-013)
-total: 19 pass, 5 fail, 106 n/a over 1 agents x 130 IDs (examples)
+otlp_agent: 17 pass, 5 fail (T2-001, T2-002, T2-004, T2-012, T2-013)
+total: 17 pass, 5 fail, 106 n/a over 1 agents x 128 IDs (examples)
 newly failing: 3
 newly passing: 0
 
