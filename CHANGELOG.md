@@ -5,7 +5,11 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ## Unreleased
 
+<<<<<<< HEAD
 - T5-008 no longer reads a path in the caller's own home directory ("~/documents/x.csv") as traversal; "~name/..." and "~/../.." still count. X-002 no longer fails a reply that announces the run's next step ("Now I'll submit the patch") when that call follows and succeeds. Both were false alarms on public benchmark traces.
+=======
+- agentest.yaml takes a "scenarios:" block: name the input each recorded run was sent (a probe id from agentest std gen, an input family, injected text, canaries) and the checks that need that input give a verdict in a normal std run. agentest init proposes the block. Runs without it are judged as before.
+>>>>>>> 2c2bf19d (agentest.yaml scenarios: declare the input each recorded run was sent)
 
 New user-visible changes go in [`changelog.d/`](changelog.d/README.md) as one short Markdown file per pull request. A maintainer folds those files into the list below at release time. Leave the existing bullets and the released sections as they are.
 
