@@ -284,6 +284,10 @@ class Ctx:
         approval is absent."""
         if self.approval_published():
             return self.gated()
+        if self.a.declaration is not None:
+            # A declaration file is in use but says nothing about approval: guessing from destructive hints would fail
+            # a run for an approval rule nobody stated. The check reports 'needs declaration: approval.required'.
+            return set()
         return {n for n in self.a.tools if self.a.is_destructive(n)}
 
     def host_gated(self) -> bool:

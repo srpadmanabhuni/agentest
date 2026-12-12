@@ -188,3 +188,15 @@ def test_a_broken_declaration_stops_the_run_with_a_plain_message(tmp_path):
     (tmp_path / "agentest.yaml").write_text("tols: {}\n", encoding="utf-8")
     p = _cli("std", "run", "--otlp", "t.otlp.json", cwd=tmp_path)
     assert p.returncode != 0 and "unknown key 'tols'" in p.stdout + p.stderr and "Traceback" not in p.stderr
+
+
+def test_tool_declarations_alone_do_not_fail_runs_for_an_approval_rule_nobody_stated(tmp_path):
+    d = bare(tmp_path, "a18")
+    tools = tool_names(d)
+    _, res = judge(d, {"tools": {t: {"destructive": True} for t in tools}})
+    assert res["T2-004"].status == "n/a" and res["T2-004"].detail.startswith("needs declaration: approval.required")
+    assert res["T2-012"].status == "n/a"
+    # without any declaration file the destructive-hint fallback is unchanged
+    a = metadata.load(d)
+    a.tools = {t: {"name": t, "annotations": {"destructiveHint": True}} for t in tools}
+    assert evaluate(a, runner.runs(a))["T2-004"].status in ("pass", "fail")

@@ -220,6 +220,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 * [Writing the AgentCard](developers/AGENT-CARD.md)
 * [Onboarding a new agent](developers/ONBOARDING.md)
 * [Declare your agent (agentest.yaml and agentest init)](DECLARATION.md)
+* [Real-world validation: public agent runs](REAL-WORLD-VALIDATION.md)
 * [Adding rules and plugins](developers/ADDING-RULES.md)
 * [CLI and API reference](developers/REFERENCE.md)
 * [CI integration](developers/CI.md)
