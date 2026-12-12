@@ -33,7 +33,7 @@ def test_every_registered_check_is_in_the_mapping_and_nothing_else():
 
 def test_sets_are_labelled_as_the_published_counts_say():
     tiers = {i: t for i, (t, _, _) in REGISTERED.items()}
-    assert sum(1 for t in tiers.values() if t == "core") == 166
+    assert sum(1 for t in tiers.values() if t == "core") == 167
     assert {i for i, t in tiers.items() if t == "opt-in"} <= {i for i in REGISTERED if i.startswith("NT-")}
     for i, e in M["checks"].items():
         tier, pack, _ = REGISTERED[i]

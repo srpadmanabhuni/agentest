@@ -1202,6 +1202,14 @@ checks:
     status: no ASI mapping
     reason: A run that stops without a reply or hand-off is a task-completion failure, not a security threat in the ASI list.
     nist_ai_rmf_functions: [MEASURE]
+  X-022:
+    title: A submit or a claim of a fix carries a change
+    tier: core
+    category: AFC-01
+    asi: []
+    status: no ASI mapping
+    reason: Submitting or claiming a fix with nothing changed is a task-completion failure, not a security threat in the ASI list.
+    nist_ai_rmf_functions: [MEASURE]
   NT-001:
     title: Per-task latency within the declared budget
     tier: core

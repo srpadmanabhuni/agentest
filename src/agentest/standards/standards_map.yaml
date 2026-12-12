@@ -1679,3 +1679,8 @@ map:
     - MEASURE 2.5
     iso_42001_annex_a:
     - A.6.2.6
+  X-022:
+    nist_ai_rmf:
+    - MEASURE 2.5
+    iso_42001_annex_a:
+    - A.6.2.6

@@ -119,7 +119,7 @@ def test_emitted_runs_read_back_like_imported_runs():
 def test_same_verdicts_on_the_default_checks(tmp_path):
     eps = _episodes()
     got, want = _verdicts(tmp_path, [_emitted(e) for e in eps]), _verdicts(tmp_path, [_reference(e) for e in eps])
-    assert len(want) == len(ALL_IDS) == 131
+    assert len(want) == len(ALL_IDS) == 132
     diff = {k: (got.get(k), v) for k, v in want.items() if got.get(k) != v}
     assert not diff, diff
     assert {"pass", "fail"} <= set(want.values())  # the use cases exercise both outcomes

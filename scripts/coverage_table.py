@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from agentest.standards import metadata, runner  # noqa: E402
-from agentest.standards.catalog import ALL_IDS, ANNOTATION_IDS  # noqa: E402
+from agentest.standards.catalog import ALL_IDS, ANNOTATION_IDS, OPT_IN_X_IDS  # noqa: E402
 
 OUT = ROOT / "docs" / "COVERAGE.md"
 BUCKETS = (("0", 0, 0), ("1-9", 1, 9), ("10-49", 10, 49), ("50-69", 50, 69), ("70+", 70, 10**6))
@@ -50,7 +50,7 @@ def render(names: list[str], tab: dict) -> str:
     lines += ["", "## Per test", "", "| ID | strict decided (pass/fail) | examples decided (pass/fail) |", "|---|---|---|"]
     for i in ALL_IDS:
         (sp, sf), (ep, ef) = tab["strict"][i], tab["examples"][i]
-        lines.append(f"| {i}{' (opt-in)' if i in ANNOTATION_IDS else ''} | {sp + sf} ({sp}/{sf}) | {ep + ef} ({ep}/{ef}) |")
+        lines.append(f"| {i}{' (opt-in)' if i in ANNOTATION_IDS or i in OPT_IN_X_IDS else ''} | {sp + sf} ({sp}/{sf}) | {ep + ef} ({ep}/{ef}) |")
     lines += ["", f"## Tests without both a pass and a fail (examples mode): {len(one_sided)}", "",
               ", ".join(f"{i} ({'pass only' if tab['examples'][i][0] else 'fail only' if tab['examples'][i][1] else 'undecided'})" for i in one_sided) or "none", ""]
     return "\n".join(lines)
