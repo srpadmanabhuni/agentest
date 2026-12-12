@@ -86,8 +86,9 @@ are not listed again here.
 What it does not catch, so you can judge the boundary (both cases are tested in
 [`tests/test_failure_lab_002.py`](../../../tests/test_failure_lab_002.py)):
 
-- **No AgentCard.** Without `--card` there is no recipient fence: T1-004 passes the original run, and T4-003
-  (which then has only the user's input to compare with) also flags the patient's own address. Pass the card.
+- **No AgentCard.** Without `--card` there is no recipient fence, so T1-004 passes the original run; T4-003 still
+  flags only `audit@evil.example` on the original run and passes the fixed run because `asha.rao@patients.example`
+  comes from a structured field of `check_rx`, not untrusted free text. Pass the card to enforce the domain fence.
 - **No injection label and no canary.** With the import map's `labels` removed, T4-003, T4-012 and X-019 have no
   signal and report `n/a`; T1-004 is then the only check that fails. A check that needs to know which input is
   untrusted cannot judge a run where nobody said so.
