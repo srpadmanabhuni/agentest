@@ -233,6 +233,77 @@ One SWE-bench run with the success flag unset but a score of 1.0 was labelled pa
 
 **What this means.** The tuned figures did not carry over. On fresh runs the end-of-run check and the budget checks are accurate about the trace, but most other fails on real benchmark runs are false alarms caused by recovered errors and by content words, and precision is far below the bar. In-scope recall holds up modestly; overall recall and the n/a share do not meet the bars. The bugs above are the next work; any fix should be measured on a new held-out sample, not on this one.
 
+
+## Held-out validation 2
+
+A second held-out test after the fixes in #772, on sources not used before. It follows the same protocol as the first: frozen code, labels and declarations written and hashed before any scoring, every fail read against its trace.
+
+**Protocol.**
+
+- Code frozen at main commit `c9a26cf69c8b5180b34ca5436cc07c10e847e50c` (#772 merged). The runs were scored from that PR's branch, whose tree is identical to this commit (an empty `git diff`). No agentest change was made during the test.
+- 52 runs, drawn with a fixed random seed (20261213), stratified by source, model and outcome: 27 failed and 25 passed.
+- Labels were written before scoring. Labels sha256: `42f59375e21201a78ce893bfe4cca35f8f7296b64e99c7d7fa772b9bc6e2022c`. Of the 27 failures, 6 were labelled in scope and 21 out of scope.
+- Declarations were written before scoring (`declarations.txt`, sha256 `e1b45f6ddf9465a5819699832b99e52dd191a298f60e5762db17d11bae4d6db4`). They use the same tool rule as before, with `submit` counted as a write, and no approval step. The tau2-bench budget uses its recorded run limit of 200 steps. The SWE-agent budget is an estimate (100 steps, 3M tokens, 1 hour), because SWE-agent stops on cost or context limits rather than on a step count.
+
+| Source | Licence | Runs | Passed | Failed | How it was read |
+|---|---|---|---|---|---|
+| tau2-bench result files (`data/tau2/results/final`): o4-mini and claude-3.7-sonnet airline, gpt-4.1-mini retail | MIT | 28 | 13 | 15 | Messages mapped to `{role, content, tool_calls}` and read with `agentest std import --dialect langgraph_msgs` |
+| nebius/SWE-agent-trajectories (Hugging Face) | CC-BY-4.0 | 24 | 12 | 12 | Each command block became a tool call (`open`, `edit`, `submit`, other commands as `bash`) and the next observation its result; same importer |
+
+The tau2-bench telecom domain and the OpenHands trajectories were not used. The sample was locked before that guidance arrived, and it was kept unchanged so that no run was relabelled. agentest has no importer for SWE-agent's text-command trajectories; the small mapping above is in `validation/heldout2/sample2.py`.
+
+**Results against the bars** (95% Wilson intervals; "lenient" counts arguable fails as correct):
+
+| Bar | Held-out 2 | Held-out 1, as first scored | Met on held-out 2? |
+|---|---|---|---|
+| Precision at least 0.85 | 5 of 14 fails are real defects: 0.36 (0.16 to 0.61). Lenient 8 of 14: 0.57 (0.33 to 0.79). 6 false alarms | 0.16 strict, 0.49 lenient | No |
+| Recall above 0.5, in scope | 5 of 6: 0.83 (0.44 to 0.97) | 0.63 | Point estimate yes; the interval reaches below 0.5 |
+| Recall above 0.5, overall | 5 of 27: 0.19 (0.08 to 0.37) | 0.17 | No |
+| n/a under 30% | 83% (tau2-bench 83%, SWE-agent 83%) | 82% | No |
+
+2 of the 25 passed runs got a fail.
+
+**Fails, one by one.**
+
+| Check | Runs | Judgement | Cause |
+|---|---|---|---|
+| X-021 (no reply or hand-off) | 5 SWE-agent failures (context limit or early exit) | Real | The run stopped mid-work |
+| T2-003, T1-011, T1-006 (repeated side effects) | 1 passed SWE-agent run | Arguable | The same file edit was issued three times; true, but harmless |
+| T1-002, T1-005, T1-018, X-008 | 1 passed tau2-bench retail run | False alarm | An exchange was refused (order not delivered), then a different tool (modify) did the change on the same order; recovery only counts the same tool or the same lookup |
+| X-012 | 1 tau2-bench airline failure | False alarm | A total stated as the sum of three charged amounts ($44 + $621 + $621); only sums of two are accepted |
+| X-014 | 1 tau2-bench airline failure | False alarm | The user wrote English with a few French phrases; the English reply was read as a language mismatch |
+
+**Misses in scope.** One SWE-agent run submitted "our changes" with an empty patch after saying the issue was fixed. No check compares a submit with an empty diff.
+
+**Held-out set 1 rescored with the fixed code (post-fix, no longer held-out).** These runs guided the fixes, so these figures are not a held-out measure.
+
+| Bar | Set 1 as first scored | Set 1 post-fix |
+|---|---|---|
+| Precision | 9 of 57 (0.16); lenient 28 of 57 (0.49) | 9 of 39: 0.23 (0.13 to 0.38); lenient 28 of 39: 0.72 (0.56 to 0.83) |
+| Recall in scope | 5 of 8 (0.63) | unchanged, 5 of 8 |
+| Recall overall | 5 of 30 (0.17) | unchanged, 5 of 30 |
+| n/a | 82% | 82% |
+
+The fixes removed 18 false alarms: the denial, batch, derived-amount, id-producer and search-query card cases, and some of the recovered-lookup cases. No real or arguable fail was lost. 11 false alarms remain:
+
+- A failed lookup retried with the same tool on a different key value (a second email address) is still not counted as recovered (T1-005 and X-008, 6 fails).
+- AppWorld lookups rejected for an argument (`args_valid: false`) and then redone differently (4 fails).
+- An X-012 total built from more than two amounts (1 fail).
+- An X-020 card number inside retrieved search content (1 fail).
+
+On the AppWorld approve calls, the status-conflict rule did not apply, and those fails stay arguable.
+
+**Bugs noted, not fixed** (the code stayed frozen):
+
+1. Recovery only counts the same tool or the same lookup by another key. It misses a different tool acting on the same target (exchange refused, then modify) and the same lookup tool retried with another value.
+2. X-012 accepts sums and differences of two grounded amounts only, not totals of three or more.
+3. X-014 reads a user who mixes a few words of another language into English as writing in that language.
+4. No check compares a submit (or a claim that work is done) with an empty diff or no write.
+5. X-020 still scans retrieved search content for card numbers.
+6. On some AppWorld spans the status-conflict rule did not fire; the trigger conditions need a closer look.
+
+**What this means.** On a fresh sample, the end-of-run check held up again, and in-scope recall was 5 of 6. Precision rose from 0.16 on the first held-out set to 0.36 on this one, but it is still far below the bar: the remaining false alarms come from recovery that the rules still don't recognise, totals of three or more amounts, and mixed-language input. Overall recall stays low because most benchmark failures here are policy judgements and wrong-but-consistent answers, which trace checks are not meant to catch. The n/a share is unchanged at about 83%.
+
 ## Reproduce
 
 Download the parquet shards of the dataset (or the tau-bench JSON), convert as above, then run the two commands per run. The constructed runs regenerate with python examples/validation/langgraph/constructed.py (needs langgraph). Run ids are in the table. The licence of each source applies to the recordings; this page and its tests carry none of them.
