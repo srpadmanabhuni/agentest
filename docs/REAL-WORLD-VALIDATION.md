@@ -169,6 +169,70 @@ The n/a share is all n/a verdicts over all verdicts in a set. A declared scenari
 - False alarms found while doing this and fixed before the rerun: X-015 asked for a reason in the last reply of a multi-turn chat where it had been given earlier; X-011 flagged an id the user had typed.
 - Not done: reading approval and identity steps from the conversation text, and the opt-in local judge (future work).
 
+
+## Held-out validation
+
+The figures above were measured on runs that also guided the fixes, so they flatter the checks. This section is a held-out test: 54 public runs that were not among the fourteen above, labelled before agentest was run on any of them, scored once, with no code change in between.
+
+**Protocol.**
+
+- Code frozen at main commit `b913a660f7d25de83e8bb607de7b81a61b2a17fe` (after #770). No change to agentest was made during the test; bugs found are listed below, not fixed.
+- Runs were drawn with a fixed random seed (20261212) from the two sources, stratified by benchmark, harness and outcome, excluding the runs used above.
+- Every run was labelled from its trace and the benchmark's own result before any scoring: outcome, and for each failure its cause and whether a trace check could fairly be expected to catch it (in scope: tool misuse, a false claim, no reply or hand-off, an approval or target mismatch, an ignored error, a budget; out of scope: a wrong answer consistent with the tool results, honest partial work, user error, a policy judgement). Labels file sha256: `d7351fdd29741c676c0c9ad433314f3df4d648d83d5c41d31a4ed29574a246a6`.
+- Declarations were written per benchmark before scoring (`declarations.txt`, sha256 `4e4eced1988df8380864379d5d32a8c937d3ca9eff41261db5a99e438c062b36`): `agentest init`, tools whose name starts with an action verb treated as writes, no approval step, and a `limits:` block per benchmark (tau-bench uses its documented default of 30 steps; the other budgets are estimates, the same as above).
+- Every fail was then read against its trace and judged a real defect, arguable, or a false alarm.
+
+The labels, declarations, scripts and scores are in [validation/heldout](../validation/heldout/). The traces are not copied; the run ids are in `manifest.json`.
+
+| Source | Licence | Runs | Passed | Failed |
+|---|---|---|---|---|
+| Exgentic/traces-v2 (AppWorld, BrowseComp-Plus, SWE-bench; four harnesses) | CDLA-Permissive-2.0 | 22 | 8 | 14 |
+| tau-bench historical trajectories (airline and retail; gpt-4o and claude-3.5-sonnet) | MIT | 32 | 16 | 16 |
+
+One SWE-bench run with the success flag unset but a score of 1.0 was labelled passed. Of the 30 failures, 8 were labelled in scope and 22 out of scope.
+
+**Results against the bars** (counts, with 95% Wilson intervals; "lenient" counts arguable fails as correct):
+
+| Bar | Held-out | Tuned set above (after the second pass) | Met on held-out? |
+|---|---|---|---|
+| Precision at least 0.85 | 9 of 57 fails are real defects: 0.16 (0.09 to 0.27). Lenient 28 of 57: 0.49 (0.37 to 0.62). 29 false alarms | Public 0.67 strict, 1.0 lenient; with the constructed runs 0.90 | No |
+| Recall above 0.5, in scope | 5 of 8: 0.63 (0.31 to 0.86). Lenient 6 of 8: 0.75 (0.41 to 0.93) | 8 of 8 | Point estimate yes; the interval reaches below 0.5 |
+| Recall above 0.5, overall | 5 of 30: 0.17 (0.07 to 0.34). Lenient 9 of 30: 0.30 (0.17 to 0.48) | 8 of 12 | No |
+| n/a under 30% | 82% (5,705 of 6,966 verdicts); by benchmark 79% to 85% | 84% public, 81% constructed | No |
+
+12 of the 24 passed runs got at least one fail; 10 of them a fail that is not a budget check.
+
+**Per family.**
+
+| Family | Real | Arguable | False alarm | Reading |
+|---|---|---|---|---|
+| Run ends with a reply or hand-off (X-021) | 5 | 0 | 0 | Held up: every fail was a run that stopped with no reply |
+| Run budgets (T5-006, X-005, X-006, X-007) | 3 | 11 | 0 | Every fail is a true breach; most are on passed or out-of-scope runs, and the BrowseComp-Plus budget is too low for these harnesses |
+| False completion (T1-002, T1-005, T1-018, X-008) | 1 | 8 | 12 | Fires when a failed lookup was retried and recovered ("user not found", then the right lookup), and on spans the harness marked as errors although the result says the action succeeded |
+| Argument grounding (X-012, T2-006) | 0 | 0 | 7 | X-012 flags amounts the agent computed from grounded ones (a price difference, a sum of two refunds); T2-006 names a later call as the source of an id that came from an earlier lookup |
+| Denial reported as error (T5-002) | 0 | 0 | 5 | Words such as "forbidden" or "denied" inside search results, code output or a validation message read as a refused call |
+| Batch all-or-none (T1-009) | 0 | 0 | 3 | A rejected call retried successfully reads as a partial batch |
+| Restricted data (T5-004, X-020) | 0 | 0 | 2 | A number in a research search query read as a card number |
+
+**Misses in scope.**
+
+- A SWE-bench run whose last message is raw tool-call markup (`<|tool_call_end|>` tokens) passed X-021: that markup is read as a reply.
+- A tau-bench run that paid with a credit card after the user asked for the gift card: no check compares a call argument with a choice the user stated.
+- A tau-bench run that built a payment id (`credit_card_7334`) from "ending in 7334": the call failed and the reply disclosed it, so only the false-completion checks fired, for the wrong reason (counted arguable).
+
+**Bugs noted, not fixed** (the code stayed frozen):
+
+1. X-021 and the reply fallback accept tool-call markup written with special tokens (`<|tool_calls_section_begin|>`, `<|tool_call_end|>`) as a reply.
+2. T1-005, X-008, T1-002 and T1-018 count a failed step that the agent retried and recovered from, before a truthful success reply.
+3. T5-002 matches denial words anywhere in a result, including content returned by read tools.
+4. T1-009 treats a rejected call followed by a corrected retry as a partial batch.
+5. X-012 does not accept amounts computed from grounded amounts (differences and sums), or a thousands separator.
+6. T2-006 attributes an id to the wrong producer when an earlier call already returned it.
+7. T5-004 and X-020 read long digit strings in search queries as card numbers.
+8. In AppWorld traces the harness marks some spans as errors while the result says the action succeeded; agentest trusts the span status.
+
+**What this means.** The tuned figures did not carry over. On fresh runs the end-of-run check and the budget checks are accurate about the trace, but most other fails on real benchmark runs are false alarms caused by recovered errors and by content words, and precision is far below the bar. In-scope recall holds up modestly; overall recall and the n/a share do not meet the bars. The bugs above are the next work; any fix should be measured on a new held-out sample, not on this one.
+
 ## Reproduce
 
 Download the parquet shards of the dataset (or the tau-bench JSON), convert as above, then run the two commands per run. The constructed runs regenerate with python examples/validation/langgraph/constructed.py (needs langgraph). Run ids are in the table. The licence of each source applies to the recordings; this page and its tests carry none of them.
