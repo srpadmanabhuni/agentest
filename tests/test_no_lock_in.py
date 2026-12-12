@@ -15,7 +15,7 @@ import jsonschema
 import pytest
 
 from agentest.standards import ext, metadata, reports, rules, runner
-from agentest.standards.catalog import ALL_IDS
+from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "src" / "agentest" / "standards" / "schemas"
@@ -107,7 +107,7 @@ def test_junit_structure(res):
     assert x.tag == "testsuites" and len(x) == len(res)
     for s in x:
         cases = s.findall("testcase")
-        assert int(s.get("tests")) == len(cases) == len(ALL_IDS)
+        assert int(s.get("tests")) == len(cases) == len(DEFAULT_IDS)
         assert int(s.get("failures")) == len([c for c in cases if c.find("failure") is not None])
         assert int(s.get("skipped")) == len([c for c in cases if c.find("skipped") is not None])
 
@@ -139,8 +139,8 @@ def test_extension_is_optional_absent_means_na():
     a.gov = {}
     a.card = {k: v for k, v in a.card.items() if k != "capabilities"}
     without = rules.evaluate(a, runner.runs(a))
-    flipped = [i for i in ALL_IDS if with_ext[i].status == "fail" and without[i].status == "fail"]
-    assert all(without[i].status in ("pass", "fail", "n/a") for i in ALL_IDS)
+    flipped = [i for i in DEFAULT_IDS if with_ext[i].status == "fail" and without[i].status == "fail"]
+    assert all(without[i].status in ("pass", "fail", "n/a") for i in DEFAULT_IDS)
     # T2-001 stays governance-only (n/a without the extension). T2-004 may still decide via MCP
     # destructiveHint when approval.required is absent (v3.3 fallback) — that is not a guessed verdict.
     assert without["T2-001"].status == "n/a", without["T2-001"]

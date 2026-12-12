@@ -233,7 +233,7 @@ def registered_checks() -> dict[str, tuple[str, str | None, str]]:
     for i in rules.RULES:
         out[i] = ("core" if i in core else "opt-in", None, titles.get(i, ""))
     for name, ids in packs.known_packs().items():
-        if name in ("packs", "rai"):
+        if name in ("packs", "rai", "annotations"):
             continue
         for i in ids:
             out[i] = ("pack", name, packs.rows()[i]["title"] if i in packs.rows() else "")

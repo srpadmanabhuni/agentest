@@ -36,7 +36,7 @@ from urllib.parse import unquote
 from agentest.standards import declaration as DECL
 from agentest.standards import inputs as I
 from agentest.standards import postconditions as PC
-from agentest.standards.catalog import ALL_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
+from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
 from agentest.standards.expr import PII_RX, R, ok, pii_has
 from agentest.standards.framework_output import is_framework_output_tool
 from agentest.standards.metadata import Agent
@@ -3334,7 +3334,7 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
     # catalogue absorbs them. Extension packs (catalog/packs) live in packs.PACK_RULES, never in RULES,
     # and run only when requested with ids= / --ids / --pack.
     extra = sorted(k for k in RULES if k not in ALL_IDS and k not in RAI_ADDITION_IDS and k not in NEW_TEST_IDS)  # New tests are opt-in
-    ids = list(ids or (list(ALL_IDS) + extra))
+    ids = list(ids or (list(DEFAULT_IDS) + extra))
     packs = pack_rules() if any(i in _pack_rows() for i in ids) else {}  # pack code loads only when a pack ID is asked for
     off = disabled()
     from agentest.standards.otel import apply_tool_declarations

@@ -17,7 +17,7 @@ Output (terminal summary):
 
 ```
 a14: 11 pass, 2 fail (T1-001, T1-003)
-total: 11 pass, 2 fail, 117 n/a over 1 agents x 130 IDs (examples)
+total: 11 pass, 2 fail, 115 n/a over 1 agents x 128 IDs (examples)
 ```
 
 Every agent in a default run is judged against the same IDs, so one agent's report has one verdict per ID in that run (the footer on agentest 3.5.0 prints `x 130 IDs`). `a14` is the sample used throughout
@@ -72,7 +72,7 @@ network needed) that you can open in any browser or attach to a review.
 
 ```
 a14: 11 pass, 2 fail (T1-001, T1-003)
-total: 11 pass, 2 fail, 117 n/a over 1 agents x 130 IDs (examples)
+total: 11 pass, 2 fail, 115 n/a over 1 agents x 128 IDs (examples)
 ```
 
 - The first line is per agent: pass count, fail count, and the failing IDs.
@@ -206,6 +206,19 @@ An `n/a` detail ends with its cause, because the two are fixed differently:
 
 The pattern: a `fail` detail names the evidence (an input/run, a number vs. its threshold, or
 the offending call/argument); an `n/a` detail names the *missing* signal.
+
+## Opt-in annotation checks
+
+T5-015 and X-003 ask whether an agent records a reason with each tool call (the `reason` argument or the `agentest.tool.reason` attribute). Recording a reason is a convention an agent opts into, so a trace without one is not a defect. These two checks are therefore not in a default run: a clean agent that records no reasons passes `agentest std run --strict`, and a failed call that the agent reports as a success still fails the checks that judge that (for example T1-005).
+
+To judge reasons, ask for them:
+
+```bash
+agentest std run --otlp run.otlp.json --pack annotations
+agentest std run --otlp run.otlp.json --ids T5-015,X-003
+```
+
+They are listed in [Coverage](COVERAGE.md) as opt-in, and each still has its page under [docs/tests](tests/). Before this change they ran by default and failed on every agent that records no reasons; see the changelog entry for the behaviour change.
 
 ## Finding the rule behind a check ID
 
