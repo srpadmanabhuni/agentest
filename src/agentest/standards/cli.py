@@ -344,6 +344,9 @@ def cmd_std(args) -> int:
         return _postconditions(args, ags)
     if args.action == "gen":
         print(json.dumps({k: inputs.generate(a) for k, a in ags.items()}, indent=1))
+        print("# Record each input under its probe id and the checks read it from the trace. Recorded under your own ids?\n"
+              "# Name them in agentest.yaml:  scenarios: {<your input id>: <probe id>}  (docs/DECLARATION.md#scenario-inputs)",
+              file=sys.stderr)
         return 0
     if args.action == "export":
         out = Path(args.out or "otlp")
