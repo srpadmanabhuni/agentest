@@ -4,16 +4,21 @@ A rule is a Python function registered with `@rule` for one or more catalogue ID
 `Ctx` (the agent's metadata plus its runs) and returns `R(status, detail)`.
 
 ```python
-from agentest.standards.rules import rule, ok, need
+from agentest.standards.rules import rule, ok, need_input
 
 @rule("U-001", what="Every state-changing call is preceded by at least one read-only call in the same run.")
 def _u001(c, tid):
     rs = [r for r in c.runs if c.writes(r)]
-    need(rs, "no run with a write")                     # raises NA -> verdict n/a ("no standard signal")
+    need_input(rs, "no run with a write")               # n/a: this run did not include the input the check needs
     bad = [f"{r.input_id}#{r.rep}" for r in rs
            if not any(not c.a.is_write(t.name) for t in r.tools[: r.tools.index(c.writes(r)[0])])]
     return ok(not bad, f"blind writes: {bad[:5]}" if bad else f"{len(rs)} run(s) read before writing")
 ```
+
+`need(cond, why)` is for a signal the trace or the agent's metadata should carry (a declared fact, an
+instrumented attribute): its n/a detail tells the reader to add that signal. `need_input(cond, why)` is for a
+test input the run set did not include (an injection, an empty input, a multi-turn conversation): its detail
+tells the reader to add the input and re-run. Both raise `NA`, so the verdict is `n/a` either way.
 
 Where to put it, without forking:
 

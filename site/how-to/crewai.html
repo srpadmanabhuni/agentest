@@ -67,7 +67,7 @@
       "name": "How do I test a CrewAI crew?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sample a65, a CrewAI researcher and editor crew, ships inside the agentest-ai package. Run agentest std run --agent a65 --ids T1-001 --format md with no clone and no model. On agentest-ai 3.8.0, T1-001 fails with unmet: output.published eq executed, because the crew never published the brief. For your own runs, export OpenTelemetry GenAI spans and run agentest std run --otlp, or import a task log with the built-in steps dialect. There is no built-in CrewAI import dialect yet."
+        "text": "Sample a65, a CrewAI researcher and editor crew, ships inside the agentest-ai package. Run agentest std run --agent a65 --ids T1-001 --format md with no clone and no model. On agentest-ai 3.9.0, T1-001 fails with unmet: output.published eq executed, because the crew never published the brief. For your own runs, export OpenTelemetry GenAI spans and run agentest std run --otlp, or import a task log with the built-in steps dialect. There is no built-in CrewAI import dialect yet."
       }
     },
     {
@@ -199,7 +199,7 @@
 <section id="faq">
 <h2>Questions</h2>
 <h3>How do I test a CrewAI crew?</h3>
-<p>Sample a65, a CrewAI researcher and editor crew, ships inside the agentest-ai package. Run agentest std run --agent a65 --ids T1-001 --format md with no clone and no model. On agentest-ai 3.8.0, T1-001 fails with unmet: output.published eq executed, because the crew never published the brief. For your own runs, export OpenTelemetry GenAI spans and run agentest std run --otlp, or import a task log with the built-in steps dialect. There is no built-in CrewAI import dialect yet.</p>
+<p>Sample a65, a CrewAI researcher and editor crew, ships inside the agentest-ai package. Run agentest std run --agent a65 --ids T1-001 --format md with no clone and no model. On agentest-ai 3.9.0, T1-001 fails with unmet: output.published eq executed, because the crew never published the brief. For your own runs, export OpenTelemetry GenAI spans and run agentest std run --otlp, or import a task log with the built-in steps dialect. There is no built-in CrewAI import dialect yet.</p>
 <h3>Does testing a CrewAI agent with agentest need an API key or an LLM judge?</h3>
 <p>No. agentest judges the recorded trace offline with deterministic rules, so the same trace always gives the same pass, fail or n/a. No API key, network or model is in the pass/fail path.</p>
 </section>

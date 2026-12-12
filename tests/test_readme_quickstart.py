@@ -50,5 +50,5 @@ def test_quickstart_prints_the_expected_row():
     p = subprocess.run(argv, cwd=ROOT, env=env, capture_output=True, text=True, timeout=300)
     assert p.returncode == 0, (p.stdout[-1500:], p.stderr[-1500:])
     rows = [[c.strip() for c in ln.strip().strip("|").split("|")]
-            for ln in p.stdout.splitlines() if ln.startswith("| T")]
+            for ln in p.stdout.splitlines() if ln.startswith(("| T", "| [T", "| X-"))]
     assert rows == [_expected_row()], p.stdout[-1500:]

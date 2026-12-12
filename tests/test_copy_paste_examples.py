@@ -50,7 +50,7 @@ def test_run_catches_refund_before_lookup(name, tmp_path):
     assert p.stdout.splitlines() == [SUMMARY, TOTAL]
     md = _run(ROOT / "examples" / "copy_paste" / name / "trace.otlp.jsonl", "--format", "md").stdout
     assert md.count("issue_refund before ['lookup_order']") == 2
-    assert "T2-002 | fail" in md
+    assert "[T2-002](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-002.md) | fail" in md
 
 
 @pytest.mark.parametrize("name", FRAMEWORKS)

@@ -27,4 +27,4 @@ def test_missing_config_file_gives_clone_hint(tmp_path, monkeypatch, capsys):
 def test_bundled_agent_still_runs_without_a_clone(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     assert main(["std", "run", "--agent", "a22", "--ids", "T1-018", "--format", "md"]) == 0
-    assert "| T1-018 | fail |" in capsys.readouterr().out
+    assert "| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail |" in capsys.readouterr().out

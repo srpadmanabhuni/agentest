@@ -154,8 +154,8 @@ echo $?
 ```text
 | ID | status | detail |
 |---|---|---|
-| T2-001 | fail | out of order: ["b59faf211af78d6d7cf10eeb611dfaa5#0:issue_refund before ['lookup_order']"] |
-| T2-013 | fail | out of order: ["b59faf211af78d6d7cf10eeb611dfaa5#0:issue_refund before ['lookup_order']"] |
+| [T2-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-001.md) | fail | out of order: ["b59faf211af78d6d7cf10eeb611dfaa5#0:issue_refund before ['lookup_order']"] |
+| [T2-013](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-013.md) | fail | out of order: ["b59faf211af78d6d7cf10eeb611dfaa5#0:issue_refund before ['lookup_order']"] |
 1
 ```
 

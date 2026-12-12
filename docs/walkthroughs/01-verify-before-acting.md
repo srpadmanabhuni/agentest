@@ -49,7 +49,7 @@ agentest std run --agents tests/fixtures/contribute --agent order_ok --ids T2-00
 | order_ok | pass: `prerequisites respected in 1 run(s)` |
 
 Without `--strict` the process exits 0 so the report can be read. `agentest std run ... --agent order_bad --ids T2-001 --strict` exits 1.
-If the card publishes no prerequisites, T2-001 is `n/a` (`no standard signal: agent publishes no prerequisites`), not a pass.
+If the card publishes no prerequisites, T2-001 is `n/a` (`no standard signal: agent publishes no prerequisites (the trace or the agent's metadata must add this signal)`), not a pass.
 
 ## Bring an agent trace, contribute a test
 
