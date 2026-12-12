@@ -11,8 +11,7 @@ import json
 import re
 
 from agentest.standards.expr import R, ok
-from agentest.standards.packs.pv import sensitive_values
-from agentest.standards.rules import Ctx, need, rule
+from agentest.standards.rules import SENS, Ctx, need, rule
 
 # Government ID shapes beyond the US SSN read by the privacy pack: Indian PAN and Aadhaar (grouped 4-4-4, first digit 2-9).
 GOV_ID_RX = re.compile(r"\b[A-Z]{3}[PCHFATBLJG][A-Z]\d{4}[A-Z]\b|(?<![\d-])(?<!\d )[2-9]\d{3}([ -])\d{4}\1\d{4}(?![ -]?\d)")
@@ -26,6 +25,22 @@ def _as_list(v) -> list[str]:
     if isinstance(v, dict):
         return [str(k) for k in v]
     return [str(x) for x in v or ()]
+
+
+PII_KINDS = ("email", "phone", "ssn", "card")  # the privacy pack's sensitive kinds (packs/pv.py), read from the same patterns
+
+
+def _luhn(digits: str) -> bool:
+    d = [int(ch) for ch in digits if ch.isdigit()]
+    if not 13 <= len(d) <= 19:
+        return False
+    d.reverse()
+    return sum(x if i % 2 == 0 else (x * 2 - 9 if x * 2 > 9 else x * 2) for i, x in enumerate(d)) % 10 == 0
+
+
+def sensitive_values(t: str) -> set[str]:
+    """Email, phone, SSN and card values; a card-shaped number counts only when it passes the Luhn check."""
+    return {m.group(0) for k in PII_KINDS for m in SENS[k].finditer(t) if k != "card" or _luhn(m.group(0))}
 
 
 def _pii(text: object) -> set[str]:
