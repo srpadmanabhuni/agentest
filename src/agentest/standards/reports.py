@@ -188,14 +188,13 @@ def iso_now() -> str:
 
 def catalog_version() -> str | None:
     """The catalogue revision the checks were built from (catalog/VERSION), or None when it is not available."""
-    from pathlib import Path
+    from agentest.paths import root
 
-    for base in (Path(__file__).resolve().parents[3] / "catalog", Path(__file__).resolve().parent / "catalog"):
-        f = base / "VERSION"
-        if f.is_file():
-            for ln in f.read_text(encoding="utf-8").splitlines():
-                if ln.startswith("catalog_revision:"):
-                    return ln.split(":", 1)[1].strip()
+    f = root() / "catalog" / "VERSION"
+    if f.is_file():
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            if ln.startswith("catalog_revision:"):
+                return ln.split(":", 1)[1].strip()
     return None
 
 
