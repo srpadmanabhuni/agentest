@@ -1,0 +1,1 @@
+- **Docs:** docs/REAL-WORLD-VALIDATION.md reads the seven benchmark failures one by one (three in scope, four out of scope), adds constructed LangGraph scenarios with labelled defects (examples/validation/langgraph), and reports per-family precision, recall and n/a with before and after figures against the acceptance bars.
