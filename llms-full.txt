@@ -8,13 +8,21 @@ This file concatenates the README, install steps, the live CLI reference and the
 
 ## README
 
-# AiEnsured agentest, an Agentic AI Testing platform
+# pytest for AI agents: AiEnsured agentest, an Agentic AI Testing platform
 
 agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
-**pytest for AI Agents.** Run deterministic tests against AI agent traces. No LLM judge. No API costs. CI/CD ready. A default set of core checks, with more available as opt-in.
+**pytest for AI agents.** Deterministic, offline tests for what your agent actually did. No LLM judge, no API costs, CI/CD ready. A default set of core checks, with more available as opt-in.
 
-![Terminal recording: pip install agentest-ai, then agentest demo refill prints 41 passed, 16 failed and FAIL T1-018 because the refill assistant says "Done" with no approval recorded](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/demo-fail.gif)
+```python
+import pytest  # pip install agentest-ai: pytest loads the plugin by itself, nothing to enable
+@pytest.mark.agentest(trace="run.otlp.json", checks=["T1-005", "T1-018"])
+def test_agent(): pass
+```
+
+Run `pytest`. A check that fails fails the test and prints the evidence from the trace. [More pytest patterns](docs/integrations/pytest.md).
+
+![Terminal recording: pip install agentest-ai, then agentest demo refill prints failing checks, including FAIL T1-018, because the refill assistant says "Done" with no approval recorded](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/demo-fail.gif)
 
 *Terminal recording: `pip install agentest-ai`, then `agentest demo refill`. The bundled refill assistant replies "Done" with no approval recorded, and agentest reports FAIL T1-018 (exit code 1).*
 
