@@ -172,8 +172,8 @@ def test_demo_script_is_offline(tmp_path, monkeypatch):
     )
     assert proc.returncode == 0, (proc.stdout[-2000:], proc.stderr[-2000:])
     out = proc.stdout
-    assert "refill_bot: 55 pass, 0 fail" in out
-    assert "refill_bot_buggy: 41 pass, 16 fail" in out
+    assert "refill_bot: 53 pass, 0 fail" in out
+    assert "refill_bot_buggy: 39 pass, 16 fail" in out
     assert "Hub catalogue was not loaded" in out
     assert "| T2-001 | pass | fail |" in out
     assert "docs/walkthroughs/01-verify-before-acting.md" in out
@@ -202,8 +202,8 @@ def test_notebook_cells_run_offline(monkeypatch, capsys):
     monkeypatch.delenv("COLAB_RELEASE_TAG", raising=False)
     _exec_notebook(monkeypatch)
     out = capsys.readouterr().out
-    assert "refill_bot: 55 pass, 0 fail" in out
-    assert "refill_bot_buggy: 41 pass, 16 fail" in out
+    assert "refill_bot: 53 pass, 0 fail" in out
+    assert "refill_bot_buggy: 39 pass, 16 fail" in out
     assert "Hub catalogue was not loaded" in out
     assert "after   T2-001  pass" in out
     assert "not a pass rate and not certification" in out
@@ -302,8 +302,8 @@ def test_load_mode_precedence(monkeypatch):
 def test_colab_tag_soft_skips_when_datasets_missing():
     proc = _run_blocked(["colab_quickstart.py"], {"COLAB_RELEASE_TAG": "2026.11"})
     assert proc.returncode == 0, (proc.stdout[-2000:], proc.stderr[-2000:])
-    assert "refill_bot: 55 pass, 0 fail" in proc.stdout
-    assert "refill_bot_buggy: 41 pass, 16 fail" in proc.stdout
+    assert "refill_bot: 53 pass, 0 fail" in proc.stdout
+    assert "refill_bot_buggy: 39 pass, 16 fail" in proc.stdout
     assert "Hub catalogue load skipped: the datasets package is not installed" in proc.stdout
     assert "Hub config all" not in proc.stdout
     assert proc.stderr == ""
@@ -312,7 +312,7 @@ def test_colab_tag_soft_skips_when_datasets_missing():
 def test_explicit_flag_exits_when_datasets_missing():
     proc = _run_blocked(["colab_quickstart.py", "--load-dataset"], {})
     assert proc.returncode == 2, (proc.stdout[-1500:], proc.stderr[-1500:])
-    assert "refill_bot_buggy: 41 pass, 16 fail" in proc.stdout
+    assert "refill_bot_buggy: 39 pass, 16 fail" in proc.stdout
     assert "pip install datasets" in proc.stderr
     assert "Hub catalogue load skipped" not in proc.stdout
 
@@ -332,8 +332,8 @@ def test_notebook_colab_tag_soft_skips_when_datasets_missing(monkeypatch, capsys
     _exec_notebook(monkeypatch)
     captured = capsys.readouterr()
     out, err = captured.out, captured.err
-    assert "refill_bot: 55 pass, 0 fail" in out
-    assert "refill_bot_buggy: 41 pass, 16 fail" in out
+    assert "refill_bot: 53 pass, 0 fail" in out
+    assert "refill_bot_buggy: 39 pass, 16 fail" in out
     assert "Hub catalogue load skipped: the datasets package is not installed" in out
     assert "Hub config all" not in out
     assert "pip install datasets" not in err

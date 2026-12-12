@@ -11,7 +11,7 @@ from agentest.cli import main
 from agentest.local import packs as local_packs
 from agentest.standards import metadata
 from agentest.standards import packs as P
-from agentest.standards.catalog import ALL_IDS, CATALOGUE_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS, X_IDS, what
+from agentest.standards.catalog import ALL_IDS, CATALOGUE_IDS, DEFAULT_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS, X_IDS, what
 from agentest.standards.rules import RULES, evaluate, missing_ids
 from tests.packs_harness import Synth, agent, runs
 
@@ -36,15 +36,15 @@ def test_pack_rules_never_enter_the_core_registry():
     assert set(P.pack_rules()) == set(P.PACK_IDS)
 
 
-def test_default_run_is_exactly_the_130():
+def test_default_run_is_the_default_ids():
     a = agent({})
     out = evaluate(a, runs(Synth("x", "hi").answer("hello").build()))
-    assert list(out) == list(ALL_IDS) and len(out) == 130
+    assert list(out) == list(DEFAULT_IDS) and len(out) == 128
 
 
-def test_default_cli_run_still_reports_130_ids(capsys):
+def test_default_cli_run_reports_the_default_ids(capsys):
     assert main(["std", "run", "--agent", "a01"]) == 0
-    assert "x 130 IDs" in capsys.readouterr().out
+    assert "x 128 IDs" in capsys.readouterr().out
 
 
 def test_every_pack_row_is_complete_and_has_a_rule():
@@ -69,7 +69,7 @@ def test_ids_are_consecutive_per_pack():
 
 def test_packs_are_selectable_and_listed(capsys):
     pk = local_packs()
-    assert len(pk["all"]) == 130 and len(pk["extensions"]) == 20
+    assert len(pk["all"]) == 128 and len(pk["extensions"]) == 19
     for n, c in COUNTS.items():
         assert len(pk[n]) == c
     assert len(pk["packs"]) == 41 and set(pk["rai"]) == set(RAI_ADDITION_IDS)

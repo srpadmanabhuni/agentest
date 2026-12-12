@@ -42,7 +42,7 @@ def test_haystack_example_matches_langgraph_verdicts(tmp_path):
         LG / "agents" / "expense_bot" / "traces" / "expense_bot.otlp.jsonl",
         tmp_path / "langgraph.json",
     )
-    assert len(got) == 130
+    assert len(got) == 128
     assert got == want
     assert any(status == "fail" for status in got.values())
 

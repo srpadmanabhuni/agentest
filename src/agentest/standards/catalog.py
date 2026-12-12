@@ -63,6 +63,12 @@ RAI_ADDITION_IDS = tuple(
 ) if _RAI_PATH.is_file() else ()
 ALL_IDS = CATALOGUE_IDS + X_IDS  # 110 catalogue + 20 repo extensions; RAI additions are opt-in, not in ALL_IDS
 
+# Annotation checks: they ask whether an agent records a reason with each tool call. That is a convention the agent opts
+# into (the `reason` argument or `agentest.tool.reason`), not a defect, so they are opt-in like the New tests:
+# `--pack annotations` or `--ids T5-015,X-003`. They stay in ALL_IDS (docs, catalogue export, links) but not in DEFAULT_IDS.
+ANNOTATION_IDS = ("T5-015", "X-003")
+DEFAULT_IDS = [i for i in ALL_IDS if i not in ANNOTATION_IDS]  # what a default run judges
+
 # "New tests" (NT-xxx): opt-in, not in ALL_IDS. Rows live in per-batch fragments
 # catalog/new-tests/*.jsonl (one file per batch, so batches never edit the same file); IDs are sorted.
 _NT_DIR = root() / "catalog" / "new-tests"

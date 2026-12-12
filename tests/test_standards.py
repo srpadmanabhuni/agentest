@@ -5,7 +5,7 @@ import json
 import pytest
 
 from agentest.standards import inputs, metadata, otel, rules, runner
-from agentest.standards.catalog import ALL_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
+from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
 
 AGENTS = metadata.load_all()
 
@@ -39,13 +39,13 @@ def test_otlp_roundtrip_is_lossless_for_rules(aid):
 def test_rules_return_valid_statuses_for_every_agent():
     res = runner.run_all()
     for row in res.values():
-        assert set(row) == set(ALL_IDS)
+        assert set(row) == set(DEFAULT_IDS)
         assert {r.status for r in row.values()} <= {"pass", "fail", "n/a"}
 
 
 @pytest.mark.parametrize("mode,floor", [("strict", 384), ("examples", 390)])
 def test_regression_floor_vs_v2(mode, floor):
-    g = runner.regress(runner.to_json(runner.run_all(mode=mode)), runner.baseline())
+    g = runner.regress(runner.to_json(runner.run_all(mode=mode, ids=list(ALL_IDS))), runner.baseline())
     assert g["tally"]["v2_fail"] == 394
     assert g["tally"]["caught"] >= floor, g["missed"]
 

@@ -48,7 +48,7 @@ Concrete classes, grounded in the catalogue and the bundled `refill_bot_buggy` d
 | **Tool misuse** | Write before `verify_identity`; call outside the allowlist | T2-001, T2-005, T5-001 |
 | **Ungrounded values** | Reply invents a currency amount or code not seen in tools/input | X-012 |
 
-The README documents the demo summary as **refill_bot: 55 pass, 0 fail** and **refill_bot_buggy: 41 pass, 16 fail**. The Colab / `examples/colab_quickstart.py` path also shows a minimal temporary repair (insert verification before dependent calls) and re-runs so you can see two checks flip while other seeded defects remain. That is a teaching demo, not a pass-rate claim and not certification.
+The README documents the demo summary as **refill_bot: 53 pass, 0 fail** and **refill_bot_buggy: 39 pass, 16 fail**. The Colab / `examples/colab_quickstart.py` path also shows a minimal temporary repair (insert verification before dependent calls) and re-runs so you can see two checks flip while other seeded defects remain. That is a teaching demo, not a pass-rate claim and not certification.
 
 LangGraph is the flagship framework example on `main`: recorded message lists under `examples/langgraph_import/`, import dialect `langgraph_msgs`, and `docs/integrations/langgraph.md`. Other dialects (`openai_agents`, `autogen`, `n8n`, …) exist for recorded logs when you are not emitting OTLP yet.
 
