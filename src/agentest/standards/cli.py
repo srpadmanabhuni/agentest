@@ -70,9 +70,12 @@ def restrict_ids(res: dict, ags: dict, ids: str, mode: str) -> dict:
     return {k: {i: c for i, c in row.items() if i in want} for k, row in res.items()}
 
 
-def format_run_summary(res: dict, mode: str) -> str:
-    """The summary ``agentest std run`` prints for a finished run."""
-    lines = []
+def format_run_summary(res: dict, mode: str, declared: set[str] | None = None) -> str:
+    """The summary 'agentest std run' prints for a finished run. For an agent that has a declaration file, a coverage line
+    (assessed, needs a declaration, needs a scenario) comes first; without one the output is unchanged."""
+    from agentest.standards import reports
+
+    lines = [f"{k} coverage: {reports.coverage_line(row)}" for k, row in res.items() if k in (declared or ())]
     for k, row in res.items():
         failed = sorted(i for i, c in row.items() if c["status"] == "fail")
         n_pass = sum(c["status"] == "pass" for c in row.values())
@@ -385,6 +388,7 @@ def cmd_std(args) -> int:
     if getattr(args, "badge_out", None) and args.action == "run":
         # A pure function of the verdicts: the same run always writes the same bytes (#593).
         Path(args.badge_out).write_text(reports.to_badge_svg(res), encoding="utf-8")
+    declared = {k for k, a in ags.items() if getattr(a, "declaration", None) is not None}
     fmt = getattr(args, "format", None)
     if fmt:
         trials = None
@@ -392,13 +396,13 @@ def cmd_std(args) -> int:
             trials = [row for name, agent in ags.items() for row in reports.trial_rows(name, agent, runner.runs(agent), args.mode)]
         out = {"json": lambda: json.dumps(reports.to_versioned_json(res, args.mode, trials), indent=1),
                "junit": lambda: reports.to_junit(res, args.mode), "sarif": lambda: json.dumps(reports.to_sarif(res, args.mode), indent=1),
-               "md": lambda: reports.to_markdown(res, args.mode, trials), "html": lambda: reports.to_html(res, args.mode, trials),
+               "md": lambda: reports.to_markdown(res, args.mode, trials, declared), "html": lambda: reports.to_html(res, args.mode, trials, declared),
                "csv": lambda: "agent,id,status,detail\n" + "".join(f'{a},{i},{c["status"]},"{c["detail"].replace(chr(34), chr(39))}"\n' for a, row in res.items() for i, c in row.items())}[fmt]()
         if not args.out:  # report to stdout, so it can be piped
             print(out)
             return _run_exit_code(args, res)
         Path(args.out).write_text(out)
-    print(format_run_summary(res, args.mode))
+    print(format_run_summary(res, args.mode, declared))
     if args.json:
         Path(args.json).write_text(json.dumps(res, indent=1))
     return _run_exit_code(args, res)

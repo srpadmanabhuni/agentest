@@ -255,9 +255,42 @@ def format_check_status(test_id: str, status: str) -> str:
     return status
 
 
-def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = None) -> str:
+def coverage(row: dict) -> dict:
+    """What a run covered, from one agent's verdicts: 'assessed' (pass or fail), 'declaration' (n/a for a declaration field
+    nobody stated, by field), 'scenario' (n/a because the run did not include the input) and 'signal' (n/a because the trace
+    or the agent's metadata lacks what the check reads)."""
+    out: dict = {"assessed": 0, "declaration": {}, "scenario": 0, "signal": 0}
+    for c in row.values():
+        status, detail = c["status"], c.get("detail", "")
+        if status in ("pass", "fail"):
+            out["assessed"] += 1
+        elif status != "n/a":
+            continue
+        elif detail.startswith("needs declaration: "):
+            field = detail[len("needs declaration: "):].split(" (", 1)[0]
+            out["declaration"][field] = out["declaration"].get(field, 0) + 1
+        elif "did not include the input" in detail:
+            out["scenario"] += 1
+        else:
+            out["signal"] += 1
+    return out
+
+
+def coverage_line(row: dict) -> str:
+    """One plain line that says how many checks were judged and what each of the rest is waiting for."""
+    cov = coverage(row)
+    fields = sorted(cov["declaration"].items(), key=lambda kv: (-kv[1], kv[0]))
+    n_decl = sum(cov["declaration"].values())
+    named = f" ({', '.join(f'{f} x{n}' if n > 1 else f for f, n in fields)})" if fields else ""
+    return (f"{cov['assessed']} assessed; {n_decl} need a declaration{named}; "
+            f"{cov['scenario']} need a scenario; {cov['signal']} need a signal the trace lacks")
+
+
+def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None) -> str:
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
-    out = [f"# agentest {VERSION} report ({mode} mode)", "", f"{tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a over {len(res)} agent(s).", ""]
+    lead = [f"**Coverage, {a}:** {coverage_line(row)}." for a, row in res.items() if a in (declared or ())]
+    out = [f"# agentest {VERSION} report ({mode} mode)", "", *([*lead, ""] if lead else []),
+           f"{tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a over {len(res)} agent(s).", ""]
     for a, row in res.items():
         out += [f"## {a}", "", "| ID | status | detail |", "|---|---|---|"]
         out += [f"| {_markdown_id(i)} | {c['status']} | {c['detail'].replace('|', '/')[:200]} |"
@@ -281,12 +314,13 @@ def _trials_html(trials: list[dict] | None) -> str:
             f"{body}</table>")
 
 
-def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None) -> str:
+def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None) -> str:
     rows = "".join(f"<tr class='{html.escape(c['status'])}'><td>{html.escape(a)}</td><td>{_html_id(i)}</td><td>{html.escape(format_check_status(i, c['status']))}</td>"
                    f"<td>{html.escape(c['detail'][:300])}</td></tr>" for a, row in res.items() for i, c in row.items())
+    lead = "".join(f"<p class='coverage'><b>Coverage, {html.escape(a)}:</b> {html.escape(coverage_line(row))}.</p>" for a, row in res.items() if a in (declared or ()))
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>agentest {VERSION}</title><style>td{{padding:2px 6px}}"
             ".fail{background:#fdd}.pass{background:#dfd}</style></head><body>"
-            f"<h1>agentest {VERSION} ({html.escape(mode)} mode)</h1><p class='na-legend'>{html.escape(NA_LEGEND)}</p><table><tr><th>agent</th><th>ID</th><th>status</th><th>detail</th></tr>{rows}</table>"
+            f"<h1>agentest {VERSION} ({html.escape(mode)} mode)</h1>{lead}<p class='na-legend'>{html.escape(NA_LEGEND)}</p><table><tr><th>agent</th><th>ID</th><th>status</th><th>detail</th></tr>{rows}</table>"
             f"{_trials_html(trials)}</body></html>")
 
 
