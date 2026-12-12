@@ -9,10 +9,9 @@ the order excuses the sentence; a read of something else after the promise does 
 """
 from __future__ import annotations
 
+import copy
 import json
 from pathlib import Path
-
-import copy
 
 from agentest.standards import declaration, metadata, rules
 from agentest.standards.otel import from_otlp
