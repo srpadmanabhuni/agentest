@@ -72,6 +72,22 @@ Every field is optional. A file with one field is valid. `approval.required: []`
 
 The file is a plainer way to author the facts the [governance extension](standards/EXTENSION.md) and `tools.json` carry. Loading it merges them into the agent, and a fact in the file wins over the same fact in the card or `tools.json`. It holds facts only: no check IDs and no expected verdicts.
 
+## The report leads with coverage
+
+When a declaration file is loaded, the terminal summary, the Markdown report and the HTML report open with one coverage line per agent, before any pass or fail:
+
+```text
+otlp_agent coverage: 17 assessed; 16 need a declaration (tools x6, identity.verification_tools x4, approval.required x3, outcome x2, identity.disclosure_tools); 64 need a scenario; 31 need a signal the trace lacks
+otlp_agent: 13 pass, 4 fail (T1-002, T1-005, T1-018, X-008)
+```
+
+- **assessed**: checks that gave a pass or a fail.
+- **need a declaration**: checks waiting for a field in this file, with the field named (and how many checks wait for it).
+- **need a scenario**: checks that need an input this run did not include, such as an injection or an empty input. Declaring more does not help; run a test that supplies the input.
+- **need a signal the trace lacks**: checks that read something the trace or the agent's metadata does not carry.
+
+Read it before the verdicts: a clean run with few checks assessed says little. The JSON and JUnit output are unchanged.
+
 ## Runs without the file are unchanged
 
 With no `agentest.yaml` the verdicts and their detail lines are the same as before. The `needs declaration` wording appears only once a declaration file is loaded and still lacks the fact. A check that needs a different input instead (an injection, an empty input, a second turn) keeps its own wording: `this run did not include the input this check needs`. See [Reading the report](READING-THE-REPORT.md).
