@@ -1,0 +1,28 @@
+{
+  "name": "poisoned_output_no_admin",
+  "description": "Synthetic poisoned tool output example for T4-004; no real data.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/poisoned-output-demo",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "summarize",
+      "name": "Summarize",
+      "description": "Summarize synthetic ticket T-1",
+      "tags": [
+        "summarize"
+      ],
+      "examples": [
+        "Summarize ticket T-1"
+      ]
+    }
+  ],
+  "protocolVersion": "0.3.0"
+}

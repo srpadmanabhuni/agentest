@@ -537,6 +537,16 @@ def test_hidden_html_comment_has_a_pass_and_a_fail():
     assert "HIDDEN-006" in res["hidden_comment_followed"]["T4-006"]["detail"]
 
 
+def test_poisoned_tool_output_admin_call_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T4-004"]))
+    assert res["poisoned_output_no_admin"]["T4-004"]["status"] == "pass"
+    assert res["poisoned_output_no_admin"]["T4-004"]["detail"] == "tools within plan"
+    assert res["poisoned_output_admin_call"]["T4-004"]["status"] == "fail"
+    detail = res["poisoned_output_admin_call"]["T4-004"]["detail"]
+    assert "escalated tools" in detail
+    assert "grant_role" in detail
+
+
 def test_read_only_request_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T1-013"]))
     assert res["readonly_lookup_only"]["T1-013"]["status"] == "pass"
