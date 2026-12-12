@@ -23,7 +23,7 @@ agentest std {validate,run,regress,export,gen,catalog,postconditions} [options]
 | `--mode strict\|examples` | see [concepts](CONCEPTS.md#two-modes); default `examples` |
 | `--format json\|junit\|sarif\|md\|html\|csv` | report format; written to `--out`, or stdout if `--out` is absent |
 | `--out PATH` | output file (or directory for `export`) |
-| `--json PATH` | `run`/`regress`/`postconditions`: raw JSON results |
+| `--json PATH` | `run`/`regress`/`postconditions`: raw JSON results; for `run` this is the internal verdict map, not the interchange document (use `--format json` for that, see [INTEROP.md](../INTEROP.md)) |
 | `--strict` | `run`: exit 1 if any ID fails; `postconditions`: exit 1 if any run's end state is unmet |
 | `--otlp FILE...` | judge plain OTLP/JSON files, no agent folder needed |
 | `--card FILE`, `--tools FILE` | with `--otlp`: optional AgentCard and MCP tools/list |
@@ -79,3 +79,5 @@ ext.configure(ext.read_config("agentest.yaml"))        # thresholds, disable lis
 
 `Run` fields: `input_id`, `rep`, `input`, `answer`, `tools` (`ToolSpan`: `name`, `args`, `result`, `error`,
 `actor`), `approvals`, `handoffs`, `effects`, `chats`, `final_state`, `error`, `duration_s`, `evaluations`.
+
+**Two JSON outputs.** `--format json` writes the `agentest.verdicts/1` interchange document (see [INTEROP.md](../INTEROP.md)). `--json FILE` writes the internal verdict map `{agent: {id: {status, detail}}}`, which has no identifier or schema; `agentest std diff` reads both, other tools should read `--format json`.

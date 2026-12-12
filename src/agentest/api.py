@@ -13,7 +13,7 @@ import os
 import shutil
 import tempfile
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -46,6 +46,17 @@ class Result:
     verdicts: dict[str, dict[str, dict[str, str]]]
     mode: str = "examples"
     strict: bool = False
+    selection: dict | None = field(default=None, compare=False, repr=False)
+
+    def to_document(self, *, run: dict | None = None) -> dict:
+        """The agentest.verdicts/1 document for these verdicts, the same document as ``agentest std run --format json``.
+
+        It validates against verdicts.schema.json (docs/INTEROP.md). Pass ``run`` (``{"run_id", "started_at",
+        "finished_at"}``) to carry run identity; the CLI always does. Trial metrics (report-only) are not included.
+        """
+        from agentest.standards.reports import to_versioned_json
+
+        return to_versioned_json(self.verdicts, self.mode, selection=self.selection, run=run)
 
     @property
     def exit_code(self) -> int:
@@ -250,10 +261,15 @@ def run(
             tools_path = _as_json_file(tools, tmp_path, "tools.json")
             ags, staged = _load(trace_or_path, card_path, tools_path, agent, tmp_path)
             verdicts = _judge(ags, mode, id_text)
+            declared = any(getattr(a, "declaration", None) is not None for a in ags.values())
     finally:
         for folder in staged:
             shutil.rmtree(folder, ignore_errors=True)
-    return Result(verdicts, mode, strict)
+    from agentest.standards.reports import selection_block
+
+    sel = selection_block(ids=id_text, agent=agent, config=config is not None, card=card is not None, tools=tools is not None,
+                          declaration=declared)
+    return Result(verdicts, mode, strict, sel)
 
 
 def assert_passes(result: Result, ids: str | Sequence[str] | None = None) -> None:

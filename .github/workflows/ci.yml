@@ -89,6 +89,11 @@ jobs:
           grep "social#0: claims success" /tmp/refill-fail.txt
           /tmp/w/bin/agentest demo refill --fixed > /tmp/refill-pass.txt
           grep -E "PASS +T1-018" /tmp/refill-pass.txt
+      - name: Verdicts contract from the installed wheel (conformance corpus, outside the checkout's src)
+        run: |
+          /tmp/w/bin/pip install pytest jsonschema
+          cd /tmp && /tmp/w/bin/python -c "import agentest, sys; assert 'site-packages' in agentest.__file__, agentest.__file__"
+          cd /tmp && /tmp/w/bin/python -m pytest -q -p no:cacheprovider --rootdir /tmp -c /dev/null "$GITHUB_WORKSPACE/tests/test_verdicts_contract.py" "$GITHUB_WORKSPACE/tests/test_cli_exit_codes.py"
       - name: Fresh-clone install
         run: |
           git clone --depth 1 "file://$GITHUB_WORKSPACE" /tmp/fresh && cd /tmp/fresh

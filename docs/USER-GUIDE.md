@@ -265,3 +265,5 @@ per-agent profiles return, or if verdicts change when every agent and tool is re
 (or contact srinivas AT testAIng.com).
 
 **Reading the JSON from a program?** The reader-side contract for the `agentest.verdicts/1` document (schema URL, conformance corpus, stability promise, gate rules) is [INTEROP.md](INTEROP.md).
+
+**Two JSON outputs.** `--format json` writes the `agentest.verdicts/1` interchange document (see [INTEROP.md](INTEROP.md)). `--json FILE` writes the internal verdict map `{agent: {id: {status, detail}}}`, which has no identifier or schema; `agentest std diff` reads both, other tools should read `--format json`.

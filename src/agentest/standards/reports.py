@@ -144,11 +144,95 @@ def _what(tid: str) -> str:
     return RULES[tid][0] if tid in RULES else ""
 
 
-def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None) -> dict:
+STATUSES = ("pass", "fail", "n/a", "not-run")
+
+
+def _counts(cells) -> dict:
+    c = dict.fromkeys(STATUSES, 0)
+    for st in cells:
+        c[st] = c.get(st, 0) + 1
+    return c
+
+
+def verdicts_summary(res: dict) -> dict:
+    """Counts by status, overall and per agent, for the optional summary member of agentest.verdicts/1."""
+    rows = [c["status"] for row in res.values() for c in row.values()]
+    return {"total": len(rows), "checks": len({i for row in res.values() for i in row}), "by_status": _counts(rows),
+            "by_agent": {a: _counts(c["status"] for c in row.values()) for a, row in res.items()}}
+
+
+def selection_block(*, ids: str | None = None, pack: str | None = None, agent: str | None = None, config: bool = False,
+                    card: bool = False, tools: bool = False, declaration: bool = False) -> dict:
+    """What was run, for the optional selection member: the id/pack/agent selection applied and the inputs in force."""
+    return {"applied": bool(ids or pack or agent), "ids": ids or None, "pack": pack or None, "agent": agent or None,
+            "inputs": {"config": bool(config), "card": bool(card), "tools": bool(tools), "declaration": bool(declaration)}}
+
+
+_CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
+
+
+def new_run_id(now_ms: int | None = None) -> str:
+    """A ULID (26 Crockford base32 characters: 48-bit millisecond time, 80 random bits), unique per invocation."""
+    import os
+    import time
+
+    n = ((int(time.time() * 1000) if now_ms is None else now_ms) << 80) | int.from_bytes(os.urandom(10), "big")
+    return "".join(_CROCKFORD[(n >> (5 * k)) & 31] for k in range(25, -1, -1))
+
+
+def iso_now() -> str:
+    from datetime import UTC, datetime
+
+    return datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+def catalog_version() -> str | None:
+    """The catalogue revision the checks were built from (catalog/VERSION), or None when it is not available."""
+    from pathlib import Path
+
+    for base in (Path(__file__).resolve().parents[3] / "catalog", Path(__file__).resolve().parent / "catalog"):
+        f = base / "VERSION"
+        if f.is_file():
+            for ln in f.read_text(encoding="utf-8").splitlines():
+                if ln.startswith("catalog_revision:"):
+                    return ln.split(":", 1)[1].strip()
+    return None
+
+
+def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *, selection: dict | None = None,
+                      run: dict | None = None) -> dict:
+    """The agentest.verdicts/1 document (docs/INTEROP.md).
+
+    Required members are unchanged since /1 was published. Optional members added within /1: summary
+    (counts), selection (what was run, when known), run (run_id and timestamps, when given),
+    catalog_version, and per result severity, category and title when the id is in the catalogue.
+    """
+    cat = _catalog()
+
+    def row(a: str, i: str, c: dict) -> dict:
+        r = {"agent": a, "id": i, "status": c["status"], "detail": c["detail"]}
+        meta = cat.get(i)
+        if meta:
+            if meta.get("severity"):
+                r["severity"] = str(meta["severity"]).lower()
+            if meta.get("class_id"):
+                r["category"] = meta["class_id"]
+            if meta.get("title"):
+                r["title"] = meta["title"]
+        return r
+
     doc = {"schema": SCHEMA_ID, "$schema": VERDICTS_SCHEMA, "tool": {"name": "agentest", "version": VERSION}, "mode": mode,
-           "results": [{"agent": a, "id": i, "status": c["status"], "detail": c["detail"]} for a, row in res.items() for i, c in row.items()]}
+           "results": [row(a, i, c) for a, cells in res.items() for i, c in cells.items()]}
     if trials:
         doc["trials"] = trials
+    doc["summary"] = verdicts_summary(res)
+    if selection is not None:
+        doc["selection"] = selection
+    if run is not None:
+        doc["run"] = run
+    cv = catalog_version()
+    if cv:
+        doc["catalog_version"] = cv
     return doc
 
 

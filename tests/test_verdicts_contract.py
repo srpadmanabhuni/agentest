@@ -110,3 +110,78 @@ def test_reader_contract_page_names_identifier_and_schema():
     assert "src/agentest/standards/schemas/verdicts.schema.json" in page
     for status in ("pass", "fail", "n/a", "not-run"):
         assert TICK + status + TICK in page
+
+
+# --- Phase 2 and 3: the format grows additively (docs/INTEROP.md, "Optional members") ---
+
+
+def _first_trace(capsys, *extra: str) -> dict:
+    return _cli_json(capsys, ["std", "run", "--otlp", str(ROOT / "examples" / "first_trace" / "trace.otlp.json"), *extra, "--format", "json"])
+
+
+def test_unknown_members_are_accepted_and_required_ones_still_checked():
+    doc = json.loads((CORPUS / "valid-unknown-members.json").read_text())
+    assert contract_errors(doc) == []
+    bad = json.loads(json.dumps(doc))
+    bad["mode"] = 3
+    assert contract_errors(bad)
+
+
+def test_summary_counts_equal_a_recount(capsys):
+    doc = _first_trace(capsys)
+    s = doc["summary"]
+    assert s["total"] == len(doc["results"])
+    for status in ("pass", "fail", "n/a", "not-run"):
+        assert s["by_status"][status] == sum(r["status"] == status for r in doc["results"])
+    assert contract_errors(doc) == []
+
+
+def test_selection_says_what_was_run(capsys):
+    thin = _first_trace(capsys, "--ids", "T1-001,T5-004")
+    assert thin["selection"]["applied"] is True and thin["selection"]["ids"] == "T1-001,T5-004"
+    assert thin["summary"]["checks"] == 2
+    full = _first_trace(capsys)
+    assert full["selection"]["applied"] is False and full["selection"]["ids"] is None
+    assert full["summary"]["checks"] > thin["summary"]["checks"]
+
+
+def test_run_identity_differs_per_invocation(capsys):
+    import re
+    from datetime import datetime
+
+    plain = _first_trace(capsys, "--ids", "T1-001")
+    assert "run" not in plain and plain == _first_trace(capsys, "--ids", "T1-001")  # byte-stable by default
+    a, b = _first_trace(capsys, "--ids", "T1-001", "--run-id", "auto"), _first_trace(capsys, "--ids", "T1-001", "--run-id", "auto")
+    joined = [_first_trace(capsys, "--ids", "T1-001", "--mode", m, "--run-id", "nightly-42") for m in ("strict", "examples")]
+    assert {d["run"]["run_id"] for d in joined} == {"nightly-42"}
+    assert a["run"]["run_id"] != b["run"]["run_id"]
+    for doc in (a, b):
+        assert re.fullmatch(r"[0-9A-HJKMNP-TV-Z]{26}", doc["run"]["run_id"])
+        start = datetime.fromisoformat(doc["run"]["started_at"].replace("Z", "+00:00"))
+        end = datetime.fromisoformat(doc["run"]["finished_at"].replace("Z", "+00:00"))
+        assert start <= end
+        assert contract_errors(doc) == []
+    assert a["run"]["started_at"] <= b["run"]["started_at"]
+
+
+def test_results_carry_catalogue_metadata_and_a_severity_gate_works(capsys):
+    doc = _first_trace(capsys)
+    known = [r for r in doc["results"] if r["id"].startswith("T")]
+    assert known and all(r.get("severity") and r.get("title") and r.get("category") for r in known)
+    assert doc.get("catalog_version")
+    # a gate that blocks on a failed critical check, from the document alone
+    buggy = _cli_json(capsys, ["std", "run", "--agents", str(ROOT / "examples" / "agnostic_demo" / "agents"),
+                               "--agent", "refill_bot_buggy", "--format", "json"])
+    critical_fails = [r for r in buggy["results"] if r["status"] == "fail" and r.get("severity") == "critical"]
+    assert critical_fails
+
+
+def test_python_api_produces_the_same_document_as_the_cli(capsys):
+    import agentest
+
+    trace = ROOT / "examples" / "first_trace" / "trace.otlp.json"
+    api_doc = agentest.run(trace, ids="T1-001,T5-004").to_document()
+    cli_doc = _first_trace(capsys, "--ids", "T1-001,T5-004")
+    assert api_doc == cli_doc
+    assert contract_errors(api_doc) == []
+    assert "Result" in agentest.__all__

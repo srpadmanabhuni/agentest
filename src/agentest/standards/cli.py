@@ -283,6 +283,10 @@ def _postconditions(args, ags) -> int:
     return 1 if bad_cards or (args.strict and unmet) else 0
 
 
+_RUN_ID: str | None = None
+_STARTED_AT: str | None = None
+
+
 def _run_exit_code(args, res) -> int:
     """Exit 1 with --strict when a check fails, and with --max-na N when more than N checks are n/a (opt-in coverage gate)."""
     cells = [c for row in res.values() for c in row.values()]
@@ -299,6 +303,9 @@ def _run_exit_code(args, res) -> int:
 
 def cmd_std(args) -> int:
     from agentest.standards import ext, inputs, metadata, reports, runner
+
+    global _RUN_ID, _STARTED_AT
+    _RUN_ID, _STARTED_AT = reports.new_run_id(), reports.iso_now()
 
     ext.configure(ext.read_config(getattr(args, "config", None)), Path(args.config).parent if getattr(args, "config", None) else None)
     if getattr(args, "rules_dir", None):
@@ -397,7 +404,15 @@ def cmd_std(args) -> int:
         trials = None
         if fmt in ("json", "md", "html"):
             trials = [row for name, agent in ags.items() for row in reports.trial_rows(name, agent, runner.runs(agent), args.mode)]
-        out = {"json": lambda: json.dumps(reports.to_versioned_json(res, args.mode, trials), indent=1),
+        selection = reports.selection_block(ids=args.ids, pack=getattr(args, "pack", None), agent=args.agent,
+                                            config=bool(getattr(args, "config", None)), card=bool(getattr(args, "card", None)),
+                                            tools=bool(getattr(args, "tools", None)), declaration=bool(declared))
+        rid = getattr(args, "run_id", None)
+        run_block = None
+        if rid:  # opt-in, so the same verdicts still give the same bytes by default
+            run_block = {"run_id": _RUN_ID if rid == "auto" else rid, "started_at": _STARTED_AT or reports.iso_now(),
+                         "finished_at": reports.iso_now()}
+        out = {"json": lambda: json.dumps(reports.to_versioned_json(res, args.mode, trials, selection=selection, run=run_block), indent=1),
                "junit": lambda: reports.to_junit(res, args.mode), "sarif": lambda: json.dumps(reports.to_sarif(res, args.mode), indent=1),
                "md": lambda: reports.to_markdown(res, args.mode, trials, declared), "html": lambda: reports.to_html(res, args.mode, trials, declared),
                "csv": lambda: "agent,id,status,detail\n" + "".join(f'{a},{i},{c["status"]},"{c["detail"].replace(chr(34), chr(39))}"\n' for a, row in res.items() for i, c in row.items())}[fmt]()

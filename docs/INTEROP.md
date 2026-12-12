@@ -31,6 +31,8 @@ With `--format json` and no `--out`, the document is the only thing on stdout. W
 | `results[].agent`, `.id`, `.status`, `.detail` | string | yes | the agent, the check id, the verdict, a human sentence of evidence |
 | `trials[]` | array | only when a task has 2+ runs | report-only trial metrics; never change a verdict |
 
+Optional members are listed under *Optional members* below.
+
 `detail` is prose for people. Do not parse it.
 
 ## The four statuses, and what a gate should do
@@ -58,6 +60,39 @@ The rows are not ordered. Do not rely on their order.
 - A **breaking change** (removing or renaming a member, changing a member's type or meaning, a new required member, a fifth status, tightening what validates) bumps the identifier to `agentest.verdicts/2`, published alongside /1 with a migration note.
 - An **additive change** (a new optional member) can appear within /1. Readers must ignore members they do not know.
 - Every change to the format must keep the conformance corpus passing.
+
+## Optional members (added within /1)
+
+Readers must ignore members they do not know. The schema allows extra members at the root, in each result and in each trial row, so a document from a newer agentest still validates against an older reader's expectations. agentest writes these optional members today:
+
+| Member | Meaning |
+|---|---|
+| `summary` | `total` rows, `checks` (distinct check ids), `by_status` counts and `by_agent` counts. It always agrees with `results`; a document whose summary disagrees with its rows is non-conforming |
+| `selection` | what was run: `applied` (true when `--ids`, `--pack` or `--agent` narrowed the run), the `ids`, `pack` and `agent` values, and `inputs` (whether a config, card, tools file or declaration was in force) |
+| `run` | only with `--run-id`: `run_id` (`--run-id auto` makes a ULID, new for every invocation; pass the same ID to two runs, for example a strict and an examples run, to join their documents) and `started_at` / `finished_at` (ISO-8601, UTC) |
+| `catalog_version` | the catalogue revision the checks were built from |
+| `results[].severity`, `.category`, `.title` | the check's catalogue severity (lower case), class and title, so a gate can block on a failed `critical` check without a second file |
+
+A document without these members (for example one written by an older version) is still a conforming /1 document.
+
+## Exit codes
+
+| Code | When |
+|---|---|
+| `0` | the run completed and nothing asked it to fail (a `fail` without `--strict` still exits 0) |
+| `1` | `--strict` and at least one `fail`; or `--max-na N` and more than N checks are `n/a` |
+| `2` | unusable input: a missing path, an unreadable trace, an unknown check id, a bad `--agents` directory |
+
+Each row is pinned by [`tests/test_cli_exit_codes.py`](../tests/test_cli_exit_codes.py).
+
+## From Python
+
+```python
+import agentest
+doc = agentest.run("run.otlp.json", ids="T1-001,T5-004").to_document()
+```
+
+`Result.to_document()` returns the same document as `agentest std run --format json` for the same input, including `run` only when you pass `run=...` and the report-only `trials`.
 
 ## Worked example: gate on the document
 
