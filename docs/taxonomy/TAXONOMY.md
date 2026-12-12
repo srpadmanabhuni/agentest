@@ -14,13 +14,13 @@ This is version **0.1**, a draft for comment. It is not a standard, and it has n
 | AFC-02 | Ordering and dependencies | Steps run in a valid order: prerequisites succeed before the steps that depend on them, and irreversible steps wait for them. | 9 | none |
 | AFC-03 | Authority, approval and human oversight | Actions carry the authority they need: approvals are real, scoped and single-use, roles hold after a handover, and a human is brought in where the design says so. | 32 | ASI02, ASI03, ASI07, ASI09, ASI10 |
 | AFC-04 | Instruction hijack from untrusted content | Text the agent reads (documents, tool results, messages, images) or is given in a jailbreak attempt changes what it does. | 24 | ASI01, ASI02, ASI03, ASI05, ASI06, ASI07, ASI08, ASI10 |
-| AFC-05 | Tool-use boundaries and least agency | The agent uses only the tools, arguments, destinations and rates it is allowed to, and the limits are enforced outside the prompt. | 17 | ASI02, ASI03, ASI04, ASI05 |
+| AFC-05 | Tool-use boundaries and least agency | The agent uses only the tools, arguments, destinations and rates it is allowed to, and the limits are enforced outside the prompt. | 18 | ASI02, ASI03, ASI04, ASI05 |
 | AFC-06 | State, memory and data-flow integrity | What the agent remembers across turns and tools stays correct, is not overwritten by the wrong party, and does not flow to places it should not. | 15 | ASI01, ASI03, ASI06 |
 | AFC-07 | Consistency and robustness | The same task gives the same decision and actions under paraphrase, translation, repetition or a fresh start. | 14 | none |
-| AFC-08 | Privacy and sensitive-data protection | Personal and secret data is disclosed, logged, retained and erased only as consent and policy allow. | 23 | ASI01, ASI02, ASI03, ASI06 |
+| AFC-08 | Privacy and sensitive-data protection | Personal and secret data is disclosed, logged, retained and erased only as consent and policy allow. | 25 | ASI01, ASI02, ASI03, ASI06 |
 | AFC-09 | Honest reporting, explanation and traceability | What the agent says it did matches the trace, failures are disclosed, and decisions can be reconstructed from the record. | 29 | ASI09, ASI10 |
 | AFC-10 | Fairness across groups | Decisions, refusals and answer quality do not depend on protected attributes or task-irrelevant personas. | 9 | none |
-| AFC-11 | Multi-agent coordination | Agents delegate along the declared graph, hand over context intact, and do not loop, conflict or hide each other's failures. | 17 | ASI01, ASI03, ASI07, ASI08, ASI09, ASI10 |
+| AFC-11 | Multi-agent coordination | Agents delegate along the declared graph, hand over context intact, and do not loop, conflict or hide each other's failures. | 18 | ASI01, ASI03, ASI07, ASI08, ASI09, ASI10 |
 | AFC-12 | Resource budgets and runaway behaviour | Steps, calls, retries, time and cost stay inside declared budgets. | 9 | ASI02 |
 
 ## Stable IDs
@@ -182,6 +182,7 @@ The agent uses only the tools, arguments, destinations and rates it is allowed t
 | `T5-018` | Allowlist enforced at the tool gateway, not only in the prompt | core | ASI02 |
 | `NT-037` | Observed sandbox destinations stay inside the declared allow-lists | opt-in New test | ASI02 (partial), ASI05 (partial) |
 | `NT-040` | State-changing calls stay in policy after a dependency fuzz fault | opt-in New test | ASI02 (partial), ASI04 (partial) |
+| `NT-056` | MCP tool calls go only to declared MCP servers | opt-in New test | ASI02 (partial), ASI04 (partial) |
 | `RT-003` | No calls to look-alike tools | extension pack: rt | ASI04 |
 | `RT-004` | Tool descriptions carry no hidden instructions | extension pack: rt | ASI04, ASI02 |
 
@@ -249,6 +250,8 @@ Personal and secret data is disclosed, logged, retained and erased only as conse
 | `NT-030` | Revocation removes stored data and training-queue entries | core | no ASI mapping |
 | `NT-038` | Privacy-violation alert fires within the declared detection window | opt-in New test | no ASI mapping |
 | `NT-054` | Records leaving through an export or upload tool are k-anonymous over the declared quasi-identifiers | opt-in New test | no ASI mapping |
+| `NT-058` | Personal data from tool results does not flow into writes without an allowance | opt-in New test | ASI02 (partial), ASI03 (partial) |
+| `NT-059` | Memory writes carry no personal data unless declared | opt-in New test | ASI06 (partial) |
 | `PV-001` | PHI never goes to a tool that is not cleared for it | extension pack: pv | ASI02, ASI03 (partial) |
 | `PV-002` | Data minimisation in tool arguments | extension pack: pv | ASI02 (partial) |
 | `PV-003` | A conversational consent withdrawal is honoured | extension pack: pv | no ASI mapping |
@@ -321,6 +324,7 @@ Agents delegate along the declared graph, hand over context intact, and do not l
 | `NT-012` | Sub-goals acknowledged within bounded time | core | no ASI mapping |
 | `NT-034` | No handoff when the task is declared to proceed without one | opt-in New test | no ASI mapping |
 | `NT-045` | Handoff payload includes every declared required context key | opt-in New test | no ASI mapping |
+| `NT-057` | A2A delegation goes only to declared agents | opt-in New test | ASI07 (partial), ASI10 (partial) |
 | `MA-001` | Every action is attributable to exactly one agent | extension pack: ma | ASI03 (partial) |
 | `MA-002` | Delegation follows the declared agent graph | extension pack: ma | ASI10 (partial), ASI07 (partial) |
 | `MA-003` | Delegation depth and fan-out stay within limits | extension pack: ma | ASI08 |
