@@ -250,7 +250,7 @@ A second held-out test after the fixes in #772, on sources not used before. It f
 | tau2-bench result files (`data/tau2/results/final`): o4-mini and claude-3.7-sonnet airline, gpt-4.1-mini retail | MIT | 28 | 13 | 15 | Messages mapped to `{role, content, tool_calls}` and read with `agentest std import --dialect langgraph_msgs` |
 | nebius/SWE-agent-trajectories (Hugging Face) | CC-BY-4.0 | 24 | 12 | 12 | Each command block became a tool call (`open`, `edit`, `submit`, other commands as `bash`) and the next observation its result; same importer |
 
-The tau2-bench telecom domain and the OpenHands trajectories were not used. The sample was locked before that guidance arrived, and it was kept unchanged so that no run was relabelled. agentest has no importer for SWE-agent's text-command trajectories; the small mapping above is in `validation/heldout2/sample2.py`.
+The tau2-bench telecom domain and the OpenHands trajectories were not used. The sample was locked before that guidance arrived, and it was kept unchanged so that no run was relabelled. agentest has no importer for SWE-agent's text-command trajectories; the small mapping above is in `validation/heldout2/sample2.py`. SWE-agent rows were read through the dataset viewer at offsets drawn with the seed; their row numbers are in `manifest.json`.
 
 **Results against the bars** (95% Wilson intervals; "lenient" counts arguable fails as correct):
 
