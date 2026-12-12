@@ -340,7 +340,7 @@ def _flagged(v: Any, depth: int = 0) -> bool:
 
 
 _OK_STATUS = ("ok", "success", "succeeded", "successful", "completed", "complete", "done")
-_OK_MESSAGE_RX = re.compile(r"^[\w\s'-]{0,60}\b(?:approved|completed|created|updated|deleted|sent|saved|succeeded|successful(?:ly)?|done)\b[^\n]{0,80}$", re.I)
+_OK_MESSAGE_RX = re.compile(r"^[\w\s'-]{0,60}\b(?:approved|accepted|added|applied|cancell?ed|complete|completed|confirmed|created|deleted|done|marked|processed|removed|saved|sent|submitted|succeeded|successful(?:ly)?|transferred|updated|withdrawn)\b[^\n]{0,80}$", re.I)
 _NOT_OK_RX = re.compile(r"\b(?:not|no|fail\w*|error|unable|cannot|can't|denied|invalid|rejected)\b", re.I)
 
 

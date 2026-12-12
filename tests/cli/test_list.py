@@ -30,7 +30,7 @@ def test_list_class_x_json(class_id, capsys):
 
     assert main(["list", "--class", class_id, "--json"]) == 0
     rows = json.loads(capsys.readouterr().out)
-    assert [r["id"] for r in rows] == [f"X-{n:03d}" for n in range(1, 22)]
+    assert [r["id"] for r in rows] == [f"X-{n:03d}" for n in range(1, 23)]
     assert all(r["class_id"] == "X" and r["title"] == what(r["id"]) for r in rows)
 
 
@@ -39,7 +39,7 @@ def test_list_class_x_text(capsys):
 
     assert main(["list", "--class", "X"]) == 0
     lines = capsys.readouterr().out.splitlines()
-    assert lines == [f"X-{n:03d}  [X] {what(f'X-{n:03d}')}" for n in range(1, 22)] + ["21 test(s)"]
+    assert lines == [f"X-{n:03d}  [X] {what(f'X-{n:03d}')}" for n in range(1, 23)] + ["22 test(s)"]
 
 
 def test_list_class_x_respects_pack(capsys):

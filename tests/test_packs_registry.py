@@ -22,7 +22,7 @@ COUNTS = {"ma": 13, "pv": 8, "rt": 6, "bf": 5, "ex": 5, "dl": 4}
 
 def test_110_and_130_are_frozen():
     assert len(CATALOGUE_IDS) == len(set(CATALOGUE_IDS)) == 110
-    assert len(ALL_IDS) == len(set(ALL_IDS)) == 131 and len(X_IDS) == 21
+    assert len(ALL_IDS) == len(set(ALL_IDS)) == 132 and len(X_IDS) == 22
     assert len((ROOT / "catalog" / "checklist-110.jsonl").read_text().splitlines()) == 110
     assert not set(P.PACK_IDS) & set(ALL_IDS) and not set(P.PACK_IDS) & set(RAI_ADDITION_IDS)
     assert missing_ids() == []
@@ -69,7 +69,7 @@ def test_ids_are_consecutive_per_pack():
 
 def test_packs_are_selectable_and_listed(capsys):
     pk = local_packs()
-    assert len(pk["all"]) == 129 and len(pk["extensions"]) == 20
+    assert len(pk["all"]) == 129 and len(pk["extensions"]) == 21
     for n, c in COUNTS.items():
         assert len(pk[n]) == c
     assert len(pk["packs"]) == 41 and set(pk["rai"]) == set(RAI_ADDITION_IDS)
