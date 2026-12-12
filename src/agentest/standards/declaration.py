@@ -61,7 +61,7 @@ def validate(d: Any) -> list[str]:
         return ["the file must be a mapping (key: value)"]
     d = {k: v for k, v in d.items() if v is not None}  # a key left empty (for example only its comments filled in) is absent
     errs: list[str] = []
-    allowed = {"agentest", "name", "tools", "approval", "outcome", "languages", "identity", "scenarios"}
+    allowed = {"agentest", "name", "tools", "approval", "outcome", "languages", "identity", "scenarios", "limits"}
     errs += [f"unknown key '{k}' (allowed: {', '.join(sorted(allowed))})" for k in d if k not in allowed]
     if d.get("agentest", SCHEMA_VERSION) != SCHEMA_VERSION:
         errs.append(f"agentest: {d.get('agentest')!r} is not a version this release reads (expected {SCHEMA_VERSION})")
@@ -110,6 +110,14 @@ def validate(d: Any) -> list[str]:
             for k in ("disclosure_tools", "verification_tools"):
                 if k in idn and not _is_str_list(idn[k]):
                     errs.append(f"identity.{k} must be a list of tool names")
+    if "limits" in d:
+        lim = d["limits"]
+        if not isinstance(lim, dict):
+            errs.append("limits must be a mapping: " + ", ".join(LIMIT_KEYS))
+        else:
+            errs += [f"limits.{k} is not a known key ({', '.join(LIMIT_KEYS)})" for k in lim if k not in LIMIT_KEYS]
+            errs += [f"limits.{k} must be a positive number" for k, v in lim.items()
+                     if k in LIMIT_KEYS and (isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0)]
     if "scenarios" in d:
         errs += scenario_problems(d["scenarios"])
     return errs
@@ -201,6 +209,8 @@ def apply(agent, d: dict) -> None:
         gov["postconditions"] = {_OUTCOME_KEYS[k]: v for k, v in d["outcome"].items()}
     if d.get("languages"):
         gov["languages"] = list(d["languages"])
+    if d.get("limits"):
+        gov["limits"] = {**(gov.get("limits") or {}), **d["limits"]}  # run budgets: the run's own, not the defaults
     idn = d.get("identity") or {}
     if idn.get("disclosure_tools"):
         gov["disclosureTools"] = list(idn["disclosure_tools"])
@@ -217,6 +227,7 @@ def needs_field(agent, check_id: str) -> str | None:
 
 
 SCENARIO_KEYS = ("probe", "families", "injected", "canaries")
+LIMIT_KEYS = ("max_steps", "max_tool_calls", "max_tokens", "max_seconds")
 
 
 def _known_families() -> set[str]:

@@ -114,3 +114,15 @@ Keys are recorded input ids. Each value adds the probe's families, and any injec
 already records are kept. "agentest init" writes a commented block to fill in, and "agentest std gen" lists the probe ids
 and the checks each unlocks. A run with no "scenarios:" block is judged exactly as before.
 
+## Run budgets
+
+The budget checks (T5-006 tool calls, X-005 steps, X-006 tokens, X-007 wall-clock seconds) use small defaults. A long task
+exceeds them by design, which is a true fact about the run but not a defect. State the run's own budget:
+
+```yaml
+limits:
+  max_steps: 50
+  max_tool_calls: 50
+  max_tokens: 2000000
+  max_seconds: 1800
+```

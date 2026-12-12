@@ -106,7 +106,7 @@ agentest std validate --agents examples/agnostic_demo/agents
 agentest std run --agents examples/agnostic_demo/agents
 ```
 
-Expected summary: `refill_bot: 53 pass, 0 fail` and `refill_bot_buggy: 39 pass, 16 fail (...)`. The remaining checks are `n/a`: the traces do not carry the signal those rules need. `n/a` is never counted as a pass.
+Expected summary: `refill_bot: 54 pass, 0 fail` and `refill_bot_buggy: 40 pass, 16 fail (...)`. The remaining checks are `n/a`: the traces do not carry the signal those rules need. `n/a` is never counted as a pass.
 
 The same two agents are judged in [examples/colab_quickstart.ipynb](../examples/colab_quickstart.ipynb) (free CPU, no login, no model). Per-check write-ups are in [walkthroughs](walkthroughs/README.md).
 For a three-span episode you can read and edit by hand, try [First trace](../examples/first_trace/README.md):

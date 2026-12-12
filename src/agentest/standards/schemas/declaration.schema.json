@@ -107,6 +107,29 @@
           "object"
         ]
       }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Run budgets that replace the defaults (T5-006, X-005, X-006, X-007)",
+      "properties": {
+        "max_steps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_tool_calls": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_tokens": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
     }
   }
 }

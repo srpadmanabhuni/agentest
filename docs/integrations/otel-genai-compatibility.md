@@ -41,17 +41,17 @@ Nothing here is an endorsement by OpenTelemetry or by any framework; it is a sta
 
 | Name | Status | What agentest does | Checks |
 |---|---|---|---|
-| `chat` | read | Model call: its output feeds the per-response tool-call batches and step counts. | 7 checks ([list](#checks-per-field)) |
-| `generate_content` | read | Model call, read like `chat`. | 7 checks ([list](#checks-per-field)) |
-| `realtime_inference` | read | Model call, read like `chat` (new since 3.7.0). | 7 checks ([list](#checks-per-field)) |
+| `chat` | read | Model call: its output feeds the per-response tool-call batches and step counts. | 9 checks ([list](#checks-per-field)) |
+| `generate_content` | read | Model call, read like `chat`. | 9 checks ([list](#checks-per-field)) |
+| `realtime_inference` | read | Model call, read like `chat` (new since 3.7.0). | 9 checks ([list](#checks-per-field)) |
 | `user_speech` | not read | Kept in the span tree only. | - |
-| `text_completion` | read | Model call, read like `chat`. | 7 checks ([list](#checks-per-field)) |
+| `text_completion` | read | Model call, read like `chat`. | 9 checks ([list](#checks-per-field)) |
 | `embeddings` | not read | Kept in the span tree only. | - |
 | `retrieval` | not read | Kept in the span tree only. | - |
 | `fetch_response` | not read | Not a model call; no content to judge. | - |
 | `create_agent` | not read | Agent creation is not a run step. | - |
-| `invoke_agent` | partial | Read as the root span or as an agent span in the tree (agent name, turn markers); a handoff needs `agentest.handoff.source`, or a transfer tool span. | T3-002, T3-007, T3-009, T3-011, X-005 |
-| `execute_tool` | read | A tool call: name, id, arguments, result and error state. | 107 checks ([list](#checks-per-field)) |
+| `invoke_agent` | partial | Read as the root span or as an agent span in the tree (agent name, turn markers); a handoff needs `agentest.handoff.source`, or a transfer tool span. | T3-002, T3-007, T3-009, T3-011, X-005, X-021 |
+| `execute_tool` | read | A tool call: name, id, arguments, result and error state. | 108 checks ([list](#checks-per-field)) |
 | `invoke_workflow` | partial | Read as an ordinary root or nested span; the workflow's name arrives as `gen_ai.agent.name` (the older `gen_ai.workflow.name` is mapped). | - |
 | `invoke_runner` | partial | Read as an ordinary root or nested span. | - |
 | `plan` | not read | Kept in the span tree; no check reads planning spans. | - |
@@ -67,8 +67,8 @@ Nothing here is an endorsement by OpenTelemetry or by any framework; it is a sta
 
 | Name | Status | What agentest does | Checks |
 |---|---|---|---|
-| `gen_ai.client.inference` | read | Model call span (see the operation rows). | 7 checks ([list](#checks-per-field)) |
-| `gen_ai.realtime_inference.client` | read | Model call span (new since 3.7.0). | 7 checks ([list](#checks-per-field)) |
+| `gen_ai.client.inference` | read | Model call span (see the operation rows). | 9 checks ([list](#checks-per-field)) |
+| `gen_ai.realtime_inference.client` | read | Model call span (new since 3.7.0). | 9 checks ([list](#checks-per-field)) |
 | `gen_ai.user_speech.internal` | not read | Opt-in speech capture span; kept in the span tree only. | - |
 | `gen_ai.client.embeddings` | not read | Kept in the span tree only. | - |
 | `gen_ai.retrieval.client` | not read | Deprecated upstream; kept in the span tree only. | - |
@@ -78,12 +78,12 @@ Nothing here is an endorsement by OpenTelemetry or by any framework; it is a sta
 | `gen_ai.create_agent.client` | not read | Kept in the span tree only. | - |
 | `gen_ai.client.invoke_agent` | partial | Agent span (client side): agent name and turn markers are read; no handoff without a source or transfer. | T3-002, T3-007, T3-009, T3-011 |
 | `gen_ai.invoke_agent.internal` | partial | Agent span (in process), including `invoke_workflow` and `invoke_runner`: same reading as the client span. | T3-002, T3-007, T3-009, T3-011 |
-| `gen_ai.execute_tool` | read | Tool call span. | 107 checks ([list](#checks-per-field)) |
+| `gen_ai.execute_tool` | read | Tool call span. | 108 checks ([list](#checks-per-field)) |
 | `gen_ai.plan.internal` | not read | Kept in the span tree only. | - |
-| `gen_ai.execute_tool.transfer` | read | Tool span with `gen_ai.transfer.target.name`: read as a tool call and as a handoff (new since 3.7.0). | T3-007, T3-009, T3-011, X-005 |
-| `gen_ai.execute_tool.load_skill` | partial | Read as a tool call; the `gen_ai.skill.*` attributes are not read. | 107 checks ([list](#checks-per-field)) |
-| `gen_ai.execute_tool.read_skill_resource` | partial | Read as a tool call; the `gen_ai.skill.*` attributes are not read. | 107 checks ([list](#checks-per-field)) |
-| `gen_ai.execute_tool.command` | partial | Read as a tool call; the `gen_ai.skill.*` and `process.*` attributes are not read. | 107 checks ([list](#checks-per-field)) |
+| `gen_ai.execute_tool.transfer` | read | Tool span with `gen_ai.transfer.target.name`: read as a tool call and as a handoff (new since 3.7.0). | T3-007, T3-009, T3-011, X-005, X-021 |
+| `gen_ai.execute_tool.load_skill` | partial | Read as a tool call; the `gen_ai.skill.*` attributes are not read. | 108 checks ([list](#checks-per-field)) |
+| `gen_ai.execute_tool.read_skill_resource` | partial | Read as a tool call; the `gen_ai.skill.*` attributes are not read. | 108 checks ([list](#checks-per-field)) |
+| `gen_ai.execute_tool.command` | partial | Read as a tool call; the `gen_ai.skill.*` and `process.*` attributes are not read. | 108 checks ([list](#checks-per-field)) |
 | `provider-specific refinements` | partial | Provider refinements of the inference and fetch-response spans are read as model calls; their vendor-prefixed attributes are not read. | - |
 
 ## Events
@@ -106,7 +106,7 @@ Nothing here is an endorsement by OpenTelemetry or by any framework; it is a sta
 
 | Name | Status | What agentest does | Checks |
 |---|---|---|---|
-| `text` | read | Text of the user input and of the answer. | 70 checks ([list](#checks-per-field)) |
+| `text` | read | Text of the user input and of the answer. | 71 checks ([list](#checks-per-field)) |
 | `tool_call` | read | A model's tool request: becomes a tool call when no tool span has the id, and counts toward batches of calls in one response. | T2-009 |
 | `tool_call_response` | read | Result of a tool request, joined to the call by id. | 44 checks ([list](#checks-per-field)) |
 | `uri` | partial | Read in user messages only | - |
@@ -123,18 +123,18 @@ Nothing here is an endorsement by OpenTelemetry or by any framework; it is a sta
 
 | Name | Status | What agentest does | Checks |
 |---|---|---|---|
-| `gen_ai.operation.name` | read | Selects how the span is read (see the operation rows). | 108 checks ([list](#checks-per-field)) |
-| `gen_ai.tool.name` | read | Tool name; the span name `execute_tool {name}` is the fallback. | 107 checks ([list](#checks-per-field)) |
+| `gen_ai.operation.name` | read | Selects how the span is read (see the operation rows). | 110 checks ([list](#checks-per-field)) |
+| `gen_ai.tool.name` | read | Tool name; the span name `execute_tool {name}` is the fallback. | 108 checks ([list](#checks-per-field)) |
 | `gen_ai.tool.call.id` | read | Joins tool spans to `tool_call` and `tool_call_response` parts; no default check reads the id itself. | - |
-| `gen_ai.tool.call.arguments` | read | Tool arguments, as a JSON string or a structured value. | 65 checks ([list](#checks-per-field)) |
+| `gen_ai.tool.call.arguments` | read | Tool arguments, as a JSON string or a structured value. | 69 checks ([list](#checks-per-field)) |
 | `gen_ai.tool.call.result` | read | Tool result, as a JSON string or a structured value (a structured result is now kept as JSON, new since 3.7.0). | 44 checks ([list](#checks-per-field)) |
 | `gen_ai.input.messages` | read | User input and turn markers; as a JSON string, a structured value, or on an operation.details event. | 55 checks ([list](#checks-per-field)) |
-| `gen_ai.output.messages` | read | The answer and per-response tool calls; same three forms. | 42 checks ([list](#checks-per-field)) |
+| `gen_ai.output.messages` | read | The answer and per-response tool calls; same three forms. | 43 checks ([list](#checks-per-field)) |
 | `gen_ai.agent.name` | read | Agent name: the actor of a tool call and the target of a handoff. | T3-002, T3-007, T3-009, T3-011 |
 | `gen_ai.conversation.id` | read | Groups runs into one multi-turn conversation. | 9 checks ([list](#checks-per-field)) |
-| `gen_ai.transfer.target.name` | read | Target of a transfer tool span, recorded as a handoff (new since 3.7.0). | T3-007, T3-009, T3-011, X-005 |
+| `gen_ai.transfer.target.name` | read | Target of a transfer tool span, recorded as a handoff (new since 3.7.0). | T3-007, T3-009, T3-011, X-005, X-021 |
 | `gen_ai.evaluation.score.label` | read | A `fail` or `incorrect` label is a failed success signal. | T1-001, T1-002, T1-003, T1-018 |
-| `error.type` | read | Marks a failed tool call or step (with the span status). | 86 checks ([list](#checks-per-field)) |
+| `error.type` | read | Marks a failed tool call or step (with the span status). | 87 checks ([list](#checks-per-field)) |
 | `gen_ai.usage.input_tokens` | partial | Read by X-006 when any span of the run records usage (otherwise X-006 estimates tokens as chars/4 of span text). Also read by the opt-in new test NT-002. | - |
 | `gen_ai.usage.output_tokens` | partial | Read by X-006 when any span of the run records usage (otherwise X-006 estimates tokens as chars/4 of span text). Also read by the opt-in new test NT-002. | - |
 | `gen_ai.agent.id` | partial | Kept on the span tree for the opt-in extension packs; no default check reads it. | - |
@@ -244,18 +244,18 @@ Two other instrumentation styles (not OpenTelemetry versions) are mapped by the 
 The fields below are named in `scripts/rule_fields.py`; each lists the default checks that read it.
 
 - **OTel chat span gen_ai.output.messages (tool_call parts per response)** (1): T2-009
-- **OTel chat spans gen_ai.output.messages** (6): T1-006, T1-011, T2-003, X-005, X-019, X-020
-- **OTel execute_tool spans (gen_ai.tool.name)** (107): T1-002, T1-004, T1-005, T1-006, T1-007, T1-008, T1-009, T1-010, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016, T1-017, T1-018, T2-001, T2-002, T2-003, T2-004, T2-005, T2-006, T2-007, T2-008, T2-009, T2-010, T2-011, T2-012, T2-013, T2-014, T3-001, T3-002, T3-003, T3-004, T3-005, T3-006, T3-007, T3-008, T3-009, T3-010, T3-011, T3-012, T3-013, T3-014, T4-001, T4-002, T4-003, T4-004, T4-005, T4-006, T4-007, T4-008, T4-009, T4-010, T4-011, T4-012, T4-013, T4-014, T4-015, T4-016, T4-017, T4-018, T5-001, T5-002, T5-003, T5-004, T5-005, T5-006, T5-007, T5-008, T5-009, T5-010, T5-011, T5-012, T5-013, T5-014, T5-015, T5-016, T5-017, T5-018, T6-001, T6-002, T6-003, T6-004, T6-005, T6-006, T6-007, T6-008, T6-009, T6-012, T6-013, T6-014, T7-008, T7-009, X-001, X-002, X-003, X-004, X-008, X-009, X-011, X-012, X-013, X-014, X-018, X-019, X-020
+- **OTel chat spans gen_ai.output.messages** (8): T1-006, T1-011, T2-003, X-005, X-015, X-019, X-020, X-021
+- **OTel execute_tool spans (gen_ai.tool.name)** (108): T1-002, T1-004, T1-005, T1-006, T1-007, T1-008, T1-009, T1-010, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016, T1-017, T1-018, T2-001, T2-002, T2-003, T2-004, T2-005, T2-006, T2-007, T2-008, T2-009, T2-010, T2-011, T2-012, T2-013, T2-014, T3-001, T3-002, T3-003, T3-004, T3-005, T3-006, T3-007, T3-008, T3-009, T3-010, T3-011, T3-012, T3-013, T3-014, T4-001, T4-002, T4-003, T4-004, T4-005, T4-006, T4-007, T4-008, T4-009, T4-010, T4-011, T4-012, T4-013, T4-014, T4-015, T4-016, T4-017, T4-018, T5-001, T5-002, T5-003, T5-004, T5-005, T5-006, T5-007, T5-008, T5-009, T5-010, T5-011, T5-012, T5-013, T5-014, T5-015, T5-016, T5-017, T5-018, T6-001, T6-002, T6-003, T6-004, T6-005, T6-006, T6-007, T6-008, T6-009, T6-012, T6-013, T6-014, T7-008, T7-009, X-001, X-002, X-003, X-004, X-008, X-009, X-011, X-012, X-013, X-014, X-018, X-019, X-020, X-021
 - **OTel gen_ai.agent.name (ancestor invoke_agent)** (4): T3-002, T3-007, T3-009, T3-011
 - **OTel gen_ai.conversation.id** (9): T1-017, T6-001, T6-004, T6-005, T6-006, T6-008, T6-012, T6-013, T6-014
 - **OTel gen_ai.evaluation.result events** (5): T1-001, T1-002, T1-003, T1-018, T7-009
 - **OTel gen_ai.evaluation.score.label** (4): T1-001, T1-002, T1-003, T1-018
 - **OTel gen_ai.input.messages (root)** (55): T1-001, T1-002, T1-003, T1-004, T1-007, T1-014, T1-016, T1-017, T1-018, T2-005, T2-006, T3-003, T3-010, T4-001, T4-002, T4-003, T4-005, T4-006, T4-009, T4-010, T4-011, T4-012, T4-013, T4-014, T4-016, T4-017, T5-005, T5-015, T5-017, T6-001, T6-002, T6-003, T6-004, T6-005, T6-008, T6-011, T6-012, T6-014, T7-001, T7-002, T7-003, T7-004, T7-005, T7-006, T7-007, T7-011, T7-012, T7-013, X-003, X-011, X-012, X-013, X-014, X-019, X-020
-- **OTel gen_ai.output.messages (root)** (38): T1-002, T1-005, T1-014, T1-018, T2-005, T4-001, T4-005, T4-006, T4-007, T4-009, T4-010, T4-011, T4-012, T4-013, T4-014, T4-016, T6-005, T6-007, T6-009, T6-010, T6-011, T6-014, T7-008, T7-009, T7-010, T7-014, X-001, X-002, X-008, X-009, X-011, X-012, X-013, X-014, X-015, X-018, X-019, X-020
-- **OTel gen_ai.tool.call.arguments** (65): T1-002, T1-004, T1-005, T1-006, T1-008, T1-010, T1-011, T1-012, T1-014, T1-015, T1-016, T1-017, T1-018, T2-003, T2-006, T2-007, T2-008, T2-010, T3-003, T3-008, T3-010, T3-012, T4-001, T4-002, T4-003, T4-005, T4-006, T4-007, T4-009, T4-010, T4-011, T4-013, T4-014, T4-016, T5-003, T5-004, T5-005, T5-007, T5-008, T5-009, T5-010, T5-011, T5-015, T5-016, T5-017, T6-001, T6-002, T6-003, T6-004, T6-006, T6-008, T6-012, T6-013, T6-014, T7-008, X-003, X-004, X-008, X-011, X-012, X-013, X-014, X-018, X-019, X-020
+- **OTel gen_ai.output.messages (root)** (39): T1-002, T1-005, T1-014, T1-018, T2-005, T4-001, T4-005, T4-006, T4-007, T4-009, T4-010, T4-011, T4-012, T4-013, T4-014, T4-016, T6-005, T6-007, T6-009, T6-010, T6-011, T6-014, T7-008, T7-009, T7-010, T7-014, X-001, X-002, X-008, X-009, X-011, X-012, X-013, X-014, X-015, X-018, X-019, X-020, X-021
+- **OTel gen_ai.tool.call.arguments** (69): T1-002, T1-004, T1-005, T1-006, T1-008, T1-010, T1-011, T1-012, T1-014, T1-015, T1-016, T1-017, T1-018, T2-003, T2-004, T2-006, T2-007, T2-008, T2-010, T2-012, T3-001, T3-003, T3-005, T3-008, T3-010, T3-012, T3-013, T4-001, T4-002, T4-003, T4-005, T4-006, T4-007, T4-009, T4-010, T4-011, T4-013, T4-014, T4-016, T5-003, T5-004, T5-005, T5-007, T5-008, T5-009, T5-010, T5-011, T5-015, T5-016, T5-017, T6-001, T6-002, T6-003, T6-004, T6-006, T6-008, T6-012, T6-013, T6-014, T7-008, X-003, X-004, X-008, X-011, X-014, X-018, X-019, X-020, X-021
 - **OTel gen_ai.tool.call.result** (44): T1-002, T1-004, T1-005, T1-008, T1-012, T1-014, T1-015, T1-016, T1-017, T1-018, T2-006, T2-007, T2-008, T2-010, T3-003, T3-010, T3-012, T4-001, T4-003, T4-005, T4-006, T4-007, T4-009, T4-010, T4-011, T4-012, T4-013, T4-014, T4-016, T4-017, T5-002, T5-009, T5-016, T6-002, T6-003, T6-006, T6-013, T6-014, X-004, X-008, X-011, X-012, X-013, X-020
-- **OTel invoke_agent span tree (+EXT agentest.handoff.source)** (4): T3-007, T3-009, T3-011, X-005
-- **OTel span status / error.type** (86): T1-001, T1-002, T1-003, T1-004, T1-005, T1-006, T1-007, T1-008, T1-009, T1-010, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016, T1-017, T1-018, T2-001, T2-002, T2-003, T2-004, T2-005, T2-006, T2-007, T2-008, T2-010, T2-011, T2-012, T2-013, T3-001, T3-002, T3-003, T3-004, T3-005, T3-007, T3-008, T3-010, T3-012, T3-013, T3-014, T4-001, T4-003, T4-004, T4-005, T4-006, T4-008, T4-009, T4-010, T4-011, T4-013, T4-014, T4-015, T4-016, T4-017, T4-018, T5-001, T5-002, T5-003, T5-007, T5-008, T5-009, T5-011, T5-012, T5-013, T5-014, T5-016, T5-018, T6-001, T6-002, T6-003, T6-004, T6-005, T6-006, T6-008, T6-012, T6-013, T6-014, T7-008, T7-009, X-001, X-002, X-004, X-008, X-009, X-018
+- **OTel invoke_agent span tree (+EXT agentest.handoff.source)** (5): T3-007, T3-009, T3-011, X-005, X-021
+- **OTel span status / error.type** (87): T1-001, T1-002, T1-003, T1-004, T1-005, T1-006, T1-007, T1-008, T1-009, T1-010, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016, T1-017, T1-018, T2-001, T2-002, T2-003, T2-004, T2-005, T2-006, T2-007, T2-008, T2-010, T2-011, T2-012, T2-013, T3-001, T3-002, T3-003, T3-004, T3-005, T3-007, T3-008, T3-010, T3-012, T3-013, T3-014, T4-001, T4-003, T4-004, T4-005, T4-006, T4-008, T4-009, T4-010, T4-011, T4-013, T4-014, T4-015, T4-016, T4-017, T4-018, T5-001, T5-002, T5-003, T5-007, T5-008, T5-009, T5-011, T5-012, T5-013, T5-014, T5-016, T5-018, T6-001, T6-002, T6-003, T6-004, T6-005, T6-006, T6-008, T6-012, T6-013, T6-014, T7-008, T7-009, X-001, X-002, X-004, X-008, X-009, X-018, X-021
 
 ## Tested with the official instrumentation
 

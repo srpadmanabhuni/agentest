@@ -40,7 +40,7 @@ def test_crewai_example_imports_and_runs(tmp_path):
     assert main(["std", "import", str(CR / "native" / "support_crew.jsonl"), "--map", str(MAP),
                  "--tools", str(TOOLS), "--service", "support_crew", "--out", str(t)]) == 0
     got = _verdicts(t, tmp_path / "c.json")
-    assert len(got) == 128 and got["T5-001"] == "fail"  # the undeclared notify_manager call in run 1
+    assert len(got) == 129 and got["T5-001"] == "fail"  # the undeclared notify_manager call in run 1
     assert got["T1-001"] == "pass"  # both runs submit the expense, so the postconditions hold
 
 

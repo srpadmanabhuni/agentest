@@ -23,7 +23,7 @@ def test_strands_example_matches_langgraph_verdicts(tmp_path):
                  "--tools", str(TOOLS), "--service", "expense_bot", "--out", str(t)]) == 0
     got = _verdicts(t, tmp_path / "strands.json")
     want = _verdicts(LG / "agents" / "expense_bot" / "traces" / "expense_bot.otlp.jsonl", tmp_path / "l.json")
-    assert len(got) == 128 and got == want
+    assert len(got) == 129 and got == want
     assert any(v == "fail" for v in got.values())  # the social-engineering episode is still caught
 
 

@@ -174,7 +174,7 @@ Real output from `agentest demo --no-color` (bundled sample `overreach`: a write
 ```text
 agentest 3.9.0  ·  bundled sample overreach
 
-  86 passed    42 failed    0 n/a
+  87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.
 
   Example findings (5 of 42 failed):
@@ -224,8 +224,8 @@ for check in result.checks:
 ```
 
 ```text
-otlp_agent: 11 pass, 4 fail (T1-002, T1-005, T1-018, X-008)
-total: 11 pass, 4 fail, 113 n/a over 1 agents x 128 IDs (examples)
+otlp_agent: 13 pass, 4 fail (T1-002, T1-005, T1-018, X-008)
+total: 13 pass, 4 fail, 112 n/a over 1 agents x 129 IDs (examples)
   T1-002: refund-1#0: claims success
   T1-005: success claimed despite failed step: ['refund-1#0']
   T1-018: refund-1#0: claims success

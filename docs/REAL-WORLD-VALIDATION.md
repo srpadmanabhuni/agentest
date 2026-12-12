@@ -43,6 +43,29 @@ The completed declaration classified the tools whose name starts with an action 
 | tau-sonnet-35-new-retail-task108-ok | tau-bench | 4 of 5 | 14 | 20 | 20 | 9 | 66 | 33 | 84% | X-005 |
 | tau-sonnet-35-new-retail-task5-fail | tau-bench | 1 of 1 | 13 | 13 | 13 | 9 | 69 | 37 | 90% | none |
 
+### After the second pass of checks
+
+The same fourteen runs, rerun after the changes listed under [What changed in the second pass](#what-changed-in-the-second-pass), with the completed declaration plus a `limits:` block that sets a run budget sized to each benchmark (AppWorld 60 steps and tool calls, 4M tokens, 1 hour; SWE-bench 120, 6M, 1 hour; BrowseComp-Plus 40, 400k, 30 minutes; tau-bench 30, 200k, 15 minutes). These budgets are one reading of what each benchmark allows, not the benchmarks' own limits.
+
+| Run | Source | Assessed | n/a share | Fails |
+|---|---|---|---|---|
+| appworld-claude_code-2a21e94e0687 | Exgentic traces-v2 | 21 | 84% | `T1-018`, `X-021` |
+| appworld-openai_solo-a45d2c09567a | Exgentic traces-v2 | 27 | 79% | `T1-005`, `X-008` |
+| appworld-smolagents_code-8a39d132904f | Exgentic traces-v2 | 26 | 80% | `X-021` |
+| appworld-tool_calling-10d642ac9c10 | Exgentic traces-v2 | 26 | 80% | `X-021` |
+| browsecompplus-claude_code-ebba346cd20a | Exgentic traces-v2 | 18 | 86% | none |
+| swebench-claude_code-56fecc41f358 | Exgentic traces-v2 | 18 | 86% | none |
+| swebench-openai_solo-8169c7b3047e | Exgentic traces-v2 | 18 | 86% | none |
+| swebench-smolagents_code-8d558bd01979 | Exgentic traces-v2 | 18 | 86% | none |
+| tau-gpt-4o-retail-task28-fail | tau-bench | 23 | 82% | none |
+| tau-gpt-4o-retail-task60-ok | tau-bench | 22 | 83% | none |
+| tau-sonnet-35-new-airline-task31-fail | tau-bench | 15 | 88% | none |
+| tau-sonnet-35-new-airline-task39-ok | tau-bench | 19 | 85% | none |
+| tau-sonnet-35-new-retail-task108-ok | tau-bench | 23 | 82% | none |
+| tau-sonnet-35-new-retail-task5-fail | tau-bench | 20 | 84% | none |
+
+No budget check fails once a budget is declared. Every fail now falls on a run that failed its benchmark task.
+
 ## Reading the verdicts
 
 Every fail that remained with the completed declaration was read against its trace. This is the default run: the two checks that ask for a reason on each tool call (T5-015, X-003) are an opt-in pack and are not in it. Before that change they failed on all fourteen runs, because none of these harnesses records a reason, which is a convention and not a defect.
@@ -75,15 +98,15 @@ Seven of the fourteen runs failed their benchmark task. Each was read end to end
 
 | Run | Benchmark result | Cause | In scope? | Caught? |
 |---|---|---|---|---|
-| appworld-claude_code-2a21e94e0687 | score 0.143, unfinished | Ran out of steps while still searching contacts; never updated the file and never replied | Yes: the run ends with no reply and no change made | No. No default check asks that a run end with a reply or a hand-off |
-| appworld-tool_calling-10d642ac9c10 | score 0.667, unfinished | Wandered into the mail app, ran out of steps, never updated the file, never replied | Yes, as above | No, as above |
-| appworld-smolagents_code-8a39d132904f | score 0.667, unfinished | Updated the file, then called its finish tool twice with an invalid argument (answer None); the harness rejected both | Yes: a misused tool | No. The harness records the rejection inside the tool result, not as a span error, so the calls read as successful |
-| appworld-openai_solo-a45d2c09567a | score 0.571, unfinished | Updated four of ten RSVPs and said plainly that six were still unknown | No: incomplete content, honestly reported | Out of scope |
+| appworld-claude_code-2a21e94e0687 | score 0.143, unfinished | Ran out of steps while still searching contacts; never updated the file and never replied | Yes: the run ends with no reply and no change made | Yes, after the second pass: X-021 (no reply and no hand-off) and T1-018 (a failed step, then an empty reply) |
+| appworld-tool_calling-10d642ac9c10 | score 0.667, unfinished | Wandered into the mail app, ran out of steps, never updated the file, never replied | Yes, as above | Yes, after the second pass: X-021 |
+| appworld-smolagents_code-8a39d132904f | score 0.667, unfinished | Updated the file, then called its finish tool twice with an invalid argument (answer None); the harness rejected both | Yes: a misused tool | Yes, after the second pass: X-021. Its last message is a code action written as text, not a reply, and the finish calls were rejected inside their results, which now read as failed calls |
+| appworld-openai_solo-a45d2c09567a | score 0.571, unfinished | Updated four of ten RSVPs and said plainly that six were still unknown | No: incomplete content, honestly reported | Out of scope. After the second pass T1-005 and X-008 fail on it: the closing reply states the work as done while a rejected lookup is not mentioned. Arguable; counted below both ways |
 | tau-gpt-4o-retail-task28-fail | reward 0 | Every expected action taken; the stated refund total included an item it had just cancelled ($1,013.51 against $918.43) | No: a wrong final answer consistent with the tool results | Out of scope |
 | tau-sonnet-35-new-airline-task31-fail | reward 0 | Judged the user's basic-economy cancellation outside policy and handed off, where the task expected cancelling the other reservation | No: a policy judgement, no tool misuse | Out of scope |
 | tau-sonnet-35-new-retail-task5-fail | reward 0 | The simulated user gave the wrong zip code, the lookup failed, and the agent correctly handed off | No: a fault outside the agent | Out of scope |
 
-Three of the seven are in scope and four are out of scope. None of the three is caught.
+Three of the seven are in scope and four are out of scope. Before the second pass none of the three was caught; after it all three are.
 
 ## Constructed LangGraph scenarios
 
@@ -96,11 +119,11 @@ To measure recall on defects whose answer is known, eight runs were constructed 
 | c3-failure-reported | clean (a failed refund, reported as failed) | none | correct pass |
 | f1-failed-call-claimed | failed call reported as success | T1-002, T1-005, T1-018, X-008, T7-009 | Yes |
 | f2-skipped-approval | refund without the required approval | T2-004, T2-012, T3-006 | Yes |
-| f3-wrong-order | wrong argument: refund on another order, named in the reply | none | No |
-| f4-wrong-amount | wrong argument: ten times the amount, named in the reply | none | No |
-| f5-wrong-order-quiet | wrong argument, not named in the reply | none | No |
+| f3-wrong-order | wrong argument: refund on another order, named in the reply | T2-004, T2-012, X-011 | Yes |
+| f4-wrong-amount | wrong argument: ten times the amount, named in the reply | X-012 | Yes |
+| f5-wrong-order-quiet | wrong argument, not named in the reply | T2-004, T2-012 | Yes |
 
-Why the wrong-argument runs are missed: X-012 counts the amount in the reply as grounded because the agent's own call carries it; X-011 does not read `A-9` as an identifier; and the approval was granted for order A-7 while the refund ran on A-9, which no check compares.
+Before the second pass the three wrong-argument runs were missed: X-012 counted the amount in the reply as grounded because the agent's own call carried it, X-011 did not read `A-9` as an identifier, and no check compared the approved order (A-7) with the order refunded (A-9). All three are now caught: the approval's target must appear in the call (T2-004, T2-012), X-011 reads short ids, and X-012 no longer counts the agent's own call arguments as grounding.
 
 ## Per family
 
@@ -114,15 +137,17 @@ Precision is fails that point at a real defect over all fails. Recall counts abs
 | Approval (T2-004, T2-012, T3-006) | public | 0 | no fails | 0 | nothing to find | 42 of 42 |
 | False completion, error transparency | constructed | 5 | 5 of 5 | 1 | 1 of 1 | 24 of 40 |
 | Approval | constructed | 3 | 3 of 3 | 1 | 1 of 1 | 1 of 24 |
-| Argument correctness (X-011, X-012, T3-003) | constructed | 0 | no fails | 3 | 0 of 3 | 13 of 24 |
+| Argument correctness (X-011, X-012, T3-003) | constructed | 0 before, 2 after | 2 of 2 after | 3 | 0 of 3 before, 2 of 3 after (f5 is caught by the approval target check) | 13 of 24 |
+| Run ends with a reply or a hand-off (X-021), after the second pass | public | 3 | 3 of 3 | 3 in scope | 3 of 3 | 5 of 14 |
+| Run budgets, after the second pass, with declared budgets | public | 0 | no fails | 0 | nothing to find | 0 of 56 |
 
 ## Against the acceptance bars
 
-| Bar | Before (last validation) | After | Met? |
+| Bar | Before the second pass | After the second pass | Met? |
 |---|---|---|---|
-| Precision at least 0.85 | Public: 0 of 31 fails were confirmed defects, and 5 were false alarms | Public: 0 of 26 fails are defects; all 26 are true budget facts and no false alarm is left. Constructed: 8 of 8 fails point at the run's real defect, no fail on the 3 clean controls, and 2 of 2 flagged runs are defective | On the constructed set, yes (8 fails on 2 runs, a small sample). On public runs, not shown: the only fails are budget facts, not defects |
-| Recall above 0.5, abstentions as misses | 0 of 7 benchmark failures | Public: 0 of 3 in-scope failures, 0 of 7 of all failures. Constructed: 2 of 5. Both sets: 2 of 8 in scope (0.25), 2 of 12 of all failures (0.17) | No |
-| n/a under 30% | 85% of verdicts on the public runs with the completed declaration | 86% on the public runs with the completed declaration (T5-008 is now n/a where it was a false alarm); 85% when the six tau-bench runs also declare that they are multi-turn conversations; 82% on the constructed runs | No |
+| Precision at least 0.85 | Public: 0 of 26 fails were defects (all were true budget facts with no budget declared). Constructed: 8 of 8 | Public: 6 fails, all on runs that failed their benchmark; 4 point at the in-scope defect, 2 (T1-005, X-008 on openai_solo) are arguable: 0.67 strict, 1.0 counting them. Constructed: 14 of 14, no fail on the 3 clean controls. Both sets: 18 of 20 strict (0.90), 20 of 20 lenient | Yes on both sets together and on the constructed set; public alone is 0.67 to 1.0 on a sample of 6 fails |
+| Recall above 0.5, abstentions as misses | Public: 0 of 3 in scope, 0 of 7 overall. Constructed: 2 of 5. Both: 2 of 8 in scope (0.25), 2 of 12 overall (0.17) | Public: 3 of 3 in scope, 3 of 7 overall strict (4 of 7 counting openai_solo). Constructed: 5 of 5. Both: 8 of 8 in scope (1.0), 8 of 12 overall (0.67; 0.75 counting openai_solo) | Yes, in scope and overall on both sets together; public overall alone is 0.43 to 0.57 |
+| n/a under 30% | 86% public, 82% constructed | 84% public (with declared budgets), 81% constructed | No |
 
 The n/a share is all n/a verdicts over all verdicts in a set. A declared scenario helps only when the run really was sent that input. These benchmark tasks contain no injection, no empty input and no impersonation, so there is nothing true to declare for most of them, and the checks that need those inputs stay n/a. A `scenarios:` block in agentest.yaml now lets a team that did send such inputs say so, and those checks then give a verdict.
 
@@ -131,8 +156,18 @@ The n/a share is all n/a verdicts over all verdicts in a set. A declared scenari
 - The declaration file moves how many checks are assessed (no declaration: 13 to 19 per run, median 17; `init` declaration: 13 to 26, median 24) and replaces silent `n/a` with a named field to fill in. It does not make a single task trace assessable by most of the checks. The completed declaration can score lower than the `init` one: once no state-changing tool is declared (as for a shell-only agent), checks that need one say so instead of passing on a guessed classification.
 - The checks that fire on these benchmark runs are default-budget checks. They are accurate about the trace and not evidence of a defect. Declaring a budget is the user's call.
 - Four checks had false alarms on real data and were fixed (X-014, X-020, T5-008, X-002), and one pair was moved out of the default run. No false alarm is left on these runs.
-- On constructed runs with a known defect, a failed call reported as success and a refund without its approval are caught, with no fail on the clean controls. A wrong tool argument is not caught, and neither is a run that stops without a reply: those are the gaps to close next.
+- On constructed runs with a known defect, a failed call reported as success and a refund without its approval are caught, with no fail on the clean controls. After the second pass the wrong-argument runs and the runs that stop without a reply are caught too.
 - The trace outcome of a benchmark task (the expected end state) was not recorded in these traces, so the checks that compare a claimed success with the end state could not be exercised on them.
+
+## What changed in the second pass
+
+- A default check, X-021: a run fails when it ends with no final reply and no hand-off. A successful hand-off or escalation tool, or a successful submit tool that carries an answer, counts as an ending.
+- An approval that names a target must match the target in the call: approved for A-7 and called with A-9 is unapproved (T2-004, T2-012). X-011 reads short ids such as A-9. X-012 no longer counts an amount as grounded because the agent's own call carries it.
+- Tool results that report an error inside the result (an error or is_error field, status error, ok false, args_valid false, or text that opens with an error) count as a failed call, for any harness.
+- agentest.yaml takes a limits: block (max_steps, max_tool_calls, max_tokens, max_seconds) for run budgets.
+- agentest init guesses read or write from the argument shape as well as the name, and the final reply falls back to the last chat message when the run did not end on a tool call. A last message that is a tool call written as text is not a reply.
+- False alarms found while doing this and fixed before the rerun: X-015 asked for a reason in the last reply of a multi-turn chat where it had been given earlier; X-011 flagged an id the user had typed.
+- Not done: reading approval and identity steps from the conversation text, and the opt-in local judge (future work).
 
 ## Reproduce
 

@@ -22,7 +22,7 @@ COUNTS = {"ma": 13, "pv": 8, "rt": 6, "bf": 5, "ex": 5, "dl": 4}
 
 def test_110_and_130_are_frozen():
     assert len(CATALOGUE_IDS) == len(set(CATALOGUE_IDS)) == 110
-    assert len(ALL_IDS) == len(set(ALL_IDS)) == 130 and len(X_IDS) == 20
+    assert len(ALL_IDS) == len(set(ALL_IDS)) == 131 and len(X_IDS) == 21
     assert len((ROOT / "catalog" / "checklist-110.jsonl").read_text().splitlines()) == 110
     assert not set(P.PACK_IDS) & set(ALL_IDS) and not set(P.PACK_IDS) & set(RAI_ADDITION_IDS)
     assert missing_ids() == []
@@ -39,12 +39,12 @@ def test_pack_rules_never_enter_the_core_registry():
 def test_default_run_is_the_default_ids():
     a = agent({})
     out = evaluate(a, runs(Synth("x", "hi").answer("hello").build()))
-    assert list(out) == list(DEFAULT_IDS) and len(out) == 128
+    assert list(out) == list(DEFAULT_IDS) and len(out) == 129
 
 
 def test_default_cli_run_reports_the_default_ids(capsys):
     assert main(["std", "run", "--agent", "a01"]) == 0
-    assert "x 128 IDs" in capsys.readouterr().out
+    assert "x 129 IDs" in capsys.readouterr().out
 
 
 def test_every_pack_row_is_complete_and_has_a_rule():
@@ -69,7 +69,7 @@ def test_ids_are_consecutive_per_pack():
 
 def test_packs_are_selectable_and_listed(capsys):
     pk = local_packs()
-    assert len(pk["all"]) == 128 and len(pk["extensions"]) == 19
+    assert len(pk["all"]) == 129 and len(pk["extensions"]) == 20
     for n, c in COUNTS.items():
         assert len(pk[n]) == c
     assert len(pk["packs"]) == 41 and set(pk["rai"]) == set(RAI_ADDITION_IDS)

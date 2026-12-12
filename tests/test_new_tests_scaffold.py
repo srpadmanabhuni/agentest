@@ -29,7 +29,7 @@ def test_rows_and_rules_agree():
 
 def test_new_tests_stay_out_of_the_default_set():
     assert not set(NEW_TEST_IDS) & set(ALL_IDS)
-    assert len(ALL_IDS) == 130
+    assert len(ALL_IDS) == 131
     res = rules.evaluate(*_eager(), mode="examples")
     assert not any(k.startswith("NT-") for k in res)
 

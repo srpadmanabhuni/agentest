@@ -47,7 +47,7 @@ def test_adk_example_matches_langgraph_verdicts(tmp_path):
         tmp_path / "langgraph.json",
     )
 
-    assert len(got) == 128
+    assert len(got) == 129
     assert got == want
     assert any(status == "fail" for status in got.values())
 

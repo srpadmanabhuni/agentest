@@ -46,7 +46,7 @@ These examples come from the bundled demo (`examples/agnostic_demo`) and from th
 | **Tool misuse** | A write runs before a required verify/lookup; or a non-allowlisted tool is invoked | T2-001 / T2-005 (verify before acting / before PII disclosure); T5-001 (only allowlisted tools) |
 | **Ungrounded values** | Currency amounts or codes appear in the answer that were not in the input or tool results | X-012 (number / currency fidelity) |
 
-On the shipped demo, `refill_bot` (clean) and `refill_bot_buggy` (seeded defects) are judged side by side. The README / Getting Started docs document the summary as **53 pass, 0 fail** on the clean agent and **39 pass, 16 fail** on the buggy one; remaining IDs are `n/a` because those traces do not carry the needed signal. `n/a` is **never** counted as a pass.
+On the shipped demo, `refill_bot` (clean) and `refill_bot_buggy` (seeded defects) are judged side by side. The README / Getting Started docs document the summary as **53 pass, 0 fail** on the clean agent and **40 pass, 16 fail** on the buggy one; remaining IDs are `n/a` because those traces do not carry the needed signal. `n/a` is **never** counted as a pass.
 
 Walkthroughs that explain the evidence line by line live under `docs/walkthroughs/` (verify-before-acting, injected instructions in tool output, false success claims, unmasked personal data).
 

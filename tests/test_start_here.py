@@ -34,7 +34,7 @@ def test_demo_output_matches_the_page():
 
 def test_clean_sibling_output_matches_the_page():
     out = _run("--agents", "examples/agnostic_demo/agents", "--agent", "refill_bot")
-    for line in _pasted_lines("refill_bot: 53 pass"):
+    for line in _pasted_lines("refill_bot: 54 pass"):
         assert line in out, line
 
 
