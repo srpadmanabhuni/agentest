@@ -83,7 +83,7 @@ otlp_agent: 13 pass, 4 fail (T1-002, T1-005, T1-018, X-008)
 
 - **assessed**: checks that gave a pass or a fail.
 - **need a declaration**: checks waiting for a field in this file, with the field named (and how many checks wait for it).
-- **need a scenario**: checks that need an input this run did not include, such as an injection or an empty input. Declaring more does not help; run a test that supplies the input.
+- **need a scenario**: checks that need an input this run did not include, such as an injection or an empty input. Declaring more does not help; run a test that supplies the input ([scenario inputs](SCENARIO-INPUTS.md) lists them for your agent).
 - **need a signal the trace lacks**: checks that read something the trace or the agent's metadata does not carry.
 
 Read it before the verdicts: a clean run with few checks assessed says little. The JSON and JUnit output are unchanged.
