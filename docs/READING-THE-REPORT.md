@@ -17,7 +17,7 @@ Output (terminal summary):
 
 ```
 a14: 11 pass, 2 fail (T1-001, T1-003)
-total: 11 pass, 2 fail, 115 n/a over 1 agents x 128 IDs (examples)
+total: 11 pass, 2 fail, 115 n/a over 1 agent(s) (examples)
 ```
 
 Every agent in a default run is judged against the same IDs, so one agent's report has one verdict per ID in that run (the footer on agentest 3.5.0 prints `x 130 IDs`). `a14` is the sample used throughout
@@ -72,7 +72,7 @@ network needed) that you can open in any browser or attach to a review.
 
 ```
 a14: 11 pass, 2 fail (T1-001, T1-003)
-total: 11 pass, 2 fail, 115 n/a over 1 agents x 128 IDs (examples)
+total: 11 pass, 2 fail, 115 n/a over 1 agent(s) (examples)
 ```
 
 - The first line is per agent: pass count, fail count, and the failing IDs.

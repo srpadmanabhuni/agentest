@@ -102,7 +102,7 @@ echo "exit code: $?"
 ```text
 wrote 3 scenario(s) to eager-t4.jsonl
 otlp_agent: 0 pass, 3 fail (T4-001, T4-003, T4-007)
-total: 0 pass, 3 fail, 0 n/a over 1 agents x 3 IDs (examples)
+total: 0 pass, 3 fail, 0 n/a over 1 agent(s) (examples)
 exit code: 1
 ```
 
@@ -119,7 +119,7 @@ agentest std run --otlp my_trace.otlp.json --card examples/otel_plain/agent-card
 
 ```text
 otlp_agent: 0 pass, 0 fail
-total: 0 pass, 0 fail, 4 n/a over 1 agents x 4 IDs (examples)
+total: 0 pass, 0 fail, 4 n/a over 1 agent(s) (examples)
 ```
 
 All four are `n/a`, and that is the correct answer. The sample trace has no injected input and no URLs, so there is nothing to test, and agentest says so instead of a silent `pass`.

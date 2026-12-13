@@ -263,7 +263,7 @@ print(rec.check(ids="T1-018"))
 
 ```text
 otlp_agent: 1 pass, 0 fail
-total: 1 pass, 0 fail, 0 n/a over 1 agents x 1 IDs (examples)
+total: 1 pass, 0 fail, 0 n/a over 1 agent(s) (examples)
 ```
 
 Each `detail` names the evidence in the trace. Add `--strict` and the command exits 1, so the same check can block a pull request. More caught failures, each with its trace: [Wall of caught failures](https://github.com/srpadmanabhuni/agentest/blob/main/docs/WALL-OF-CAUGHT-FAILURES.md).
@@ -323,7 +323,7 @@ Real output from that snippet on agentest-ai 3.9.0:
 
 ```text
 otlp_agent: 1 pass, 0 fail
-total: 1 pass, 0 fail, 0 n/a over 1 agents x 1 IDs (examples)
+total: 1 pass, 0 fail, 0 n/a over 1 agent(s) (examples)
 ```
 
 The same recorded run, written to a file and judged with the CLI, prints:

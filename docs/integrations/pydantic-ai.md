@@ -20,7 +20,7 @@ Output:
 
 ```text
 otlp_agent: 0 pass, 3 fail (T2-001, T2-002, T2-013)
-total: 0 pass, 3 fail, 0 n/a over 1 agents x 3 IDs (examples)
+total: 0 pass, 3 fail, 0 n/a over 1 agent(s) (examples)
 T2-001 fail out of order: ["...#0:issue_refund before ['lookup_order']"]
 T2-013 fail out of order: ["...#0:issue_refund before ['lookup_order']"]
 T2-002 fail irreversible before later-fixed prerequisite: ['...:issue_refund']

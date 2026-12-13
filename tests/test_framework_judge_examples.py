@@ -37,7 +37,7 @@ def test_langgraph_passing_example():
     script = ROOT / "examples" / "frameworks" / "langgraph" / "judge_ok.py"
     out = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, cwd=ROOT, timeout=120)
     assert out.returncode == 0, out.stderr
-    assert "total: 3 pass, 0 fail, 0 n/a over 1 agents x 3 IDs (examples)" in out.stdout
+    assert "total: 3 pass, 0 fail, 0 n/a over 1 agent(s) (examples)" in out.stdout
     for check_id in ("T2-001", "T2-002", "T2-013"):
         assert f"{check_id} pass" in out.stdout
     strict = subprocess.run([sys.executable, str(script), "--strict"], capture_output=True, text=True, cwd=ROOT, timeout=120)

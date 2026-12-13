@@ -84,8 +84,7 @@ def format_run_summary(res: dict, mode: str, declared: set[str] | None = None) -
             line += f" ({', '.join(failed)})"
         lines.append(line)
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
-    n_ids = len(next(iter(res.values()), {}))
-    lines.append(f"total: {tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a over {len(res)} agents x {n_ids} IDs ({mode})")
+    lines.append(f"total: {tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a over {len(res)} agent(s) ({mode})")
     return "\n".join(lines)
 
 

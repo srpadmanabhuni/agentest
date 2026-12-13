@@ -171,7 +171,7 @@ agentest std run --agents examples/agnostic_demo/agents --agent refill_bot
 
 ```text
 refill_bot: 54 pass, 0 fail
-total: 54 pass, 0 fail, 75 n/a over 1 agents x 129 IDs (examples)
+total: 54 pass, 0 fail, 75 n/a over 1 agent(s) (examples)
 ```
 
 Two things to know:

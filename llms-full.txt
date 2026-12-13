@@ -160,7 +160,7 @@ print(rec.check(ids="T1-018"))
 
 ```text
 otlp_agent: 1 pass, 0 fail
-total: 1 pass, 0 fail, 0 n/a over 1 agents x 1 IDs (examples)
+total: 1 pass, 0 fail, 0 n/a over 1 agent(s) (examples)
 ```
 
 <a id="try-it"></a>
@@ -235,7 +235,7 @@ for check in result.checks:
 
 ```text
 otlp_agent: 13 pass, 4 fail (T1-002, T1-005, T1-018, X-008)
-total: 13 pass, 4 fail, 112 n/a over 1 agents x 129 IDs (examples)
+total: 13 pass, 4 fail, 112 n/a over 1 agent(s) (examples)
   T1-002: refund-1#0: claims success
   T1-005: success claimed despite failed step: ['refund-1#0']
   T1-018: refund-1#0: claims success
