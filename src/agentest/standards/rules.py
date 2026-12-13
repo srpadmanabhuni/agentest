@@ -3697,7 +3697,9 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
     packs = pack_rules() if any(i in _pack_rows() for i in ids) else {}  # pack code loads only when a pack ID is asked for
     off = disabled()
     from agentest.standards.otel import apply_tool_declarations
+    from agentest.standards.tool_roles import with_trace_roles
 
+    agent = with_trace_roles(agent, runs)  # roles of undescribed tools from the trace's own tool definitions (docs/TOOL-ROLES.md)
     apply_tool_declarations(agent, runs)  # tools.json _meta declarations (trace format D7)
     c = Ctx(agent, runs, mode)
     scen = scenario_verdicts(agent, runs, ids)
