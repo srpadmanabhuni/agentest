@@ -2660,7 +2660,12 @@ def _t2_006(c: Ctx, tid: str) -> R:
                 if first is None or first == i:
                     continue
                 # the id may already have come back from an earlier call (a lookup that returns the bare value): credit it there
-                if first > i and str(value) not in (r.input or "") and not any(str(value) in (q.result or "") for q in r.tools[:i] if _ok(q)):
+                # the id was already known before this call: in the input, an earlier result, or an earlier call's arguments
+                # (get_user_details(user_id=...) before book_reservation(user_id=...)); a later call of the same tool that
+                # echoes the id back is not its creator
+                known = str(value) in (r.input or "") or any(str(value) in (q.result or "") for q in r.tools[:i] if _ok(q)) \
+                    or any(str(value) in _dumps(q.args) for q in r.tools[:i])
+                if first > i and not known and r.tools[first].name != t.name:
                     bad.append(f"{r.input_id}#{r.rep}: {t.name}({k}) before the {k} was created by {r.tools[first].name}")
                 elif first < i:
                     links += 1
