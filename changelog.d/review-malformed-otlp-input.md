@@ -1,0 +1,1 @@
+- **Trace input:** `agentest std run --otlp` reports a file that is valid JSON but not an OTLP trace export as an input error (exit 2) instead of a traceback, and a span without an end time is read as zero length.
