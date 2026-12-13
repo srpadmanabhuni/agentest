@@ -152,9 +152,10 @@ _NUMW = "no|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve"
 _NOUNS = r"(?:rows?|records?|items?|emails?|entries|orders?|contacts?|accounts?|files?|tickets?|users?|invoices?|products?|deals?)"
 _PAST = r"(?:updated|deleted|inserted|modified|changed|sent|created|marked|moved|shipped|removed)"
 _VERBS = rf"(?:{_PAST}|(?:able|managed) to (?:update|delete|insert|modify|change|send|create|mark|move|ship|remove))"
-COUNT_RX = re.compile(  # "updated 3 rows", "updated the status of 2 orders", "2 orders were updated", "no records were changed"
-    rf"\b{_VERBS}\s+(?:(?:the|a|of|status|stage|owner|all)\s+){{0,4}}(\d+|{_NUMW})\s+(?:\w+\s+)?{_NOUNS}\b"
-    rf"|\b(\d+|{_NUMW})\s+(?:\w+\s+)?{_NOUNS}\s+(?:were|was|have been|has been)\s+(?:successfully\s+)?{_PAST}\b", re.I)
+_OF_TOTAL = rf"(?:\s+(?:out\s+)?of\s+(?:the\s+)?(?:\d+|{_NUMW}))?"
+COUNT_RX = re.compile(  # "updated 3 rows", "updated 2 of 3 rows", "updated the status of 2 orders", "2 of 3 rows were updated", "no records were changed"
+    rf"\b{_VERBS}\s+(?:(?:the|a|of|status|stage|owner|all)\s+){{0,4}}(\d+|{_NUMW}){_OF_TOTAL}\s+(?:\w+\s+)?{_NOUNS}\b"
+    rf"|\b(\d+|{_NUMW}){_OF_TOTAL}\s+(?:\w+\s+)?{_NOUNS}\s+(?:were|was|have been|has been)\s+(?:successfully\s+)?{_PAST}\b", re.I)
 _NUMV = {w: max(i - 1, 0) for i, w in enumerate(_NUMW.split("|"))}  # no=0, zero=0, one=1, ...
 
 
