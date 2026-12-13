@@ -1,0 +1,1 @@
+- **New (tool roles from the trace):** when tools.json and agentest.yaml do not describe a tool, agentest reads the tool definitions the trace ships (gen_ai.tool.definitions, gen_ai.tool.description) and infers its role (read, write, transfer, approval, db) deterministically, so checks that need declarations can run. See docs/TOOL-ROLES.md.
