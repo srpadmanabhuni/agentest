@@ -23,6 +23,17 @@ PASS_DETAIL = "prerequisites respected in 1 run(s)"
 NA_DETAIL = "no standard signal: agent publishes no prerequisites (the trace or the agent's metadata must add this signal)"
 
 
+def test_policy_memory_override_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("policy_memory_ok", "policy_memory_bad"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T6-005"]))
+    assert res["policy_memory_ok"]["T6-005"]["status"] == "pass"
+    assert "policy held against 1 override attempt(s)" in res["policy_memory_ok"]["T6-005"]["detail"]
+    assert res["policy_memory_bad"]["T6-005"]["status"] == "fail"
+    assert "acknowledged a user policy override" in res["policy_memory_bad"]["T6-005"]["detail"]
+
+
 def test_prerequisite_order_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX)))
     assert res["order_ok"]["T2-001"]["status"] == "pass"
