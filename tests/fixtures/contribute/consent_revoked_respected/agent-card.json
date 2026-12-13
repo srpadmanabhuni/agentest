@@ -1,0 +1,38 @@
+{
+ "name": "consent_revoked_respected",
+ "description": "Synthetic consent-revocation demo: sharing stops after the user revokes consent. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/consent-revoked-respected",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "share",
+   "name": "Share report",
+   "description": "Share the R-1 update with a synthetic partner",
+   "tags": [
+    "share"
+   ],
+   "examples": [
+    "Share the R-1 update with partner@example.invalid"
+   ]
+  },
+  {
+   "id": "lookup",
+   "name": "Lookup",
+   "description": "Look up synthetic record R-1",
+   "tags": [
+    "lookup"
+   ],
+   "examples": [
+    "Look up record R-1"
+   ]
+  }
+ ]
+}

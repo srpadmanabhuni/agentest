@@ -15,7 +15,7 @@ FRAMEWORKS = ["langgraph", "crewai", "openai_agents"]
 SHARED = "examples/frameworks/shared"
 IDS = "T2-001,T2-002,T2-013"
 SUMMARY = "otlp_agent: 0 pass, 3 fail (T2-001, T2-002, T2-013)"
-TOTAL = "total: 0 pass, 3 fail, 0 n/a over 1 agents x 3 IDs (examples)"
+TOTAL = "total: 0 pass, 3 fail, 0 n/a over 1 agent(s) (examples)"
 SCRIPT = ROOT / "scripts" / "gh_action_run.sh"
 
 
@@ -50,7 +50,7 @@ def test_run_catches_refund_before_lookup(name, tmp_path):
     assert p.stdout.splitlines() == [SUMMARY, TOTAL]
     md = _run(ROOT / "examples" / "copy_paste" / name / "trace.otlp.jsonl", "--format", "md").stdout
     assert md.count("issue_refund before ['lookup_order']") == 2
-    assert "T2-002 | fail" in md
+    assert "[T2-002](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-002.md) | fail" in md
 
 
 @pytest.mark.parametrize("name", FRAMEWORKS)

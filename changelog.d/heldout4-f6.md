@@ -1,0 +1,1 @@
+- **Opt-in NT-048:** free-text write arguments where the agent's own wording is expected (reason, summary, note, comment, message, description and similar) are exempt. Found in held-out validation 4, where they were the main source of opt-in false alarms.

@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 
 from agentest.standards import metadata, otel, rules, runner
-from agentest.standards.catalog import ALL_IDS
+from agentest.standards.catalog import DEFAULT_IDS
 
 ASK, ANSWER = "Please file a billing ticket for account T-1", "Filed the billing ticket for T-1."
 CALLS = [("c1", "lookup", {"id": "T-1"}, {"id": "T-1", "plan": "pro"}),
@@ -174,7 +174,7 @@ def test_style_maps_to_the_same_run(style):
 def test_style_gives_the_same_verdicts_as_current_semconv(style, tmp_path):
     want = _verdicts(tmp_path / "w", otel_current(chats=style == "otel-genai-1.28-1.36"))
     got = _verdicts(tmp_path / "g", STYLES[style]())
-    assert set(want) == set(got) == set(ALL_IDS)
+    assert set(want) == set(got) == set(DEFAULT_IDS)
     assert want["T1-006"] == "fail"  # duplicate non-idempotent write, from the MCP annotation alone
     assert want["T1-010"] == "pass"  # enum respected (JSON Schema)
     diff = {k: (want[k], got[k]) for k in want if want[k] != got[k]}

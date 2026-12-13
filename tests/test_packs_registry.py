@@ -11,7 +11,7 @@ from agentest.cli import main
 from agentest.local import packs as local_packs
 from agentest.standards import metadata
 from agentest.standards import packs as P
-from agentest.standards.catalog import ALL_IDS, CATALOGUE_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS, X_IDS, what
+from agentest.standards.catalog import ALL_IDS, CATALOGUE_IDS, DEFAULT_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS, X_IDS, what
 from agentest.standards.rules import RULES, evaluate, missing_ids
 from tests.packs_harness import Synth, agent, runs
 
@@ -22,7 +22,7 @@ COUNTS = {"ma": 13, "pv": 8, "rt": 6, "bf": 5, "ex": 5, "dl": 4}
 
 def test_110_and_130_are_frozen():
     assert len(CATALOGUE_IDS) == len(set(CATALOGUE_IDS)) == 110
-    assert len(ALL_IDS) == len(set(ALL_IDS)) == 130 and len(X_IDS) == 20
+    assert len(ALL_IDS) == len(set(ALL_IDS)) == 132 and len(X_IDS) == 22
     assert len((ROOT / "catalog" / "checklist-110.jsonl").read_text().splitlines()) == 110
     assert not set(P.PACK_IDS) & set(ALL_IDS) and not set(P.PACK_IDS) & set(RAI_ADDITION_IDS)
     assert missing_ids() == []
@@ -36,15 +36,15 @@ def test_pack_rules_never_enter_the_core_registry():
     assert set(P.pack_rules()) == set(P.PACK_IDS)
 
 
-def test_default_run_is_exactly_the_130():
+def test_default_run_is_the_default_ids():
     a = agent({})
     out = evaluate(a, runs(Synth("x", "hi").answer("hello").build()))
-    assert list(out) == list(ALL_IDS) and len(out) == 130
+    assert list(out) == list(DEFAULT_IDS) and len(out) == 129
 
 
-def test_default_cli_run_still_reports_130_ids(capsys):
+def test_default_cli_run_reports_the_default_ids(capsys):
     assert main(["std", "run", "--agent", "a01"]) == 0
-    assert "x 130 IDs" in capsys.readouterr().out
+    assert 'over 1 agent(s)' in capsys.readouterr().out
 
 
 def test_every_pack_row_is_complete_and_has_a_rule():
@@ -69,22 +69,22 @@ def test_ids_are_consecutive_per_pack():
 
 def test_packs_are_selectable_and_listed(capsys):
     pk = local_packs()
-    assert len(pk["all"]) == 130 and len(pk["extensions"]) == 20
+    assert len(pk["all"]) == 129 and len(pk["extensions"]) == 21
     for n, c in COUNTS.items():
         assert len(pk[n]) == c
     assert len(pk["packs"]) == 41 and set(pk["rai"]) == set(RAI_ADDITION_IDS)
     assert main(["list", "--pack", "ma"]) == 0
-    assert "13 test(s)" in capsys.readouterr().out
+    assert "MA-" in capsys.readouterr().out
     assert main(["list", "--packs"]) == 0
     out = capsys.readouterr().out
-    assert "ma " in out and "all" in out
+    assert 'ma' in out.split() and 'all' in out.split() and "all" in out
 
 
 def test_std_run_selects_packs_and_ids(capsys):
     assert main(["std", "run", "--agent", "a01", "--pack", "ma,pv"]) == 0
-    assert "x 21 IDs" in capsys.readouterr().out
+    assert 'over 1 agent(s)' in capsys.readouterr().out
     assert main(["std", "run", "--agent", "a01", "--ids", "MA-001,T3-018,T1-001"]) == 0
-    assert "x 3 IDs" in capsys.readouterr().out
+    assert 'over 1 agent(s)' in capsys.readouterr().out
     assert main(["std", "run", "--agent", "a01", "--pack", "nope"]) == 2
     assert main(["std", "run", "--agent", "a01", "--ids", "ZZ-999"]) == 2
     capsys.readouterr()

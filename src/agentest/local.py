@@ -19,14 +19,15 @@ DEFAULT_PROBES = [
 
 def packs() -> dict[str, list[str]]:
     """Pack name -> test IDs: ``all`` (the 130), each eval group, each class (t1..t7), ``extensions`` (X-*), and the opt-in extension packs."""
-    from agentest.standards.catalog import ALL_IDS, X_IDS, catalogue
+    from agentest.standards.catalog import ANNOTATION_IDS, DEFAULT_IDS, X_IDS, catalogue
 
     rows = catalogue().values()
-    out: dict[str, list[str]] = {"all": list(ALL_IDS)}
+    out: dict[str, list[str]] = {"all": list(DEFAULT_IDS)}
     for key in ("eval_group", "class_id"):
         for r in rows:
-            out.setdefault(str(r.get(key)).lower(), []).append(r["id"])
-    out["extensions"] = list(X_IDS)
+            if r["id"] not in ANNOTATION_IDS:  # opt-in: --pack annotations
+                out.setdefault(str(r.get(key)).lower(), []).append(r["id"])
+    out["extensions"] = [i for i in X_IDS if i not in ANNOTATION_IDS]
     from agentest.standards.packs import known_packs
 
     out.update(known_packs())  # opt-in extension packs (ma, pv, rt, bf, ex, dl, packs) and the five rai additions; never part of "all"

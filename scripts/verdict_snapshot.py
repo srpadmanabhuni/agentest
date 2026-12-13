@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from agentest.standards import metadata, runner  # noqa: E402
-from agentest.standards.catalog import ALL_IDS  # noqa: E402
+from agentest.standards.catalog import DEFAULT_IDS as ALL_IDS  # noqa: E402  # what a default run judges
 
 OUT = ROOT / "fixtures" / "standards" / "v3-verdicts.json"
 CODE = {"pass": "P", "fail": "F", "n/a": "-"}

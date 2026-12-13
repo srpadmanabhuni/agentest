@@ -47,8 +47,9 @@ def _inside(root: Path, p: Path) -> bool:
 
 def compute(root: Path, ids: list[str] | None = None, extra: list[Path] | None = None) -> dict:
     """Verdicts of every check on every public example agent under ``root``, in both modes."""
-    from agentest.standards import metadata, runner
-    from agentest.standards.catalog import ALL_IDS
+    from agentest.standards import catalog, metadata, runner
+
+    ALL_IDS = getattr(catalog, "DEFAULT_IDS", catalog.ALL_IDS)  # an older checkout (--base) has only ALL_IDS
 
     root = Path(root)
     if not (root / "agents").is_dir():

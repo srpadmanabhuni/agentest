@@ -107,7 +107,7 @@ ship with the package.
 
 ```bash
 agentest std validate --agents examples/agnostic_demo/agents
-agentest std run --agents examples/agnostic_demo/agents     # refill_bot: 55 pass, 0 fail; refill_bot_buggy: 41 pass, 16 fail
+agentest std run --agents examples/agnostic_demo/agents     # refill_bot: 54 pass, 0 fail; refill_bot_buggy: 40 pass, 16 fail
 agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md
 agentest std run                                            # all 113 bundled agents (98 reference + 15 samples)
 agentest std run --format junit --out agentest.xml --strict # CI gate (also json, sarif, html, md, csv)
@@ -187,7 +187,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -q -e .
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Expected: one row, `T1-018 | fail | case2#0: claims success`. Releases up to 3.5.1 print the same fail with the older detail `effect although success signal failed`, as in this real output from a clean virtualenv after installing agentest-ai 3.5.0 from PyPI (package page: https://pypi.org/project/agentest-ai/):
+Expected: one row, `[T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | case2#0: claims success`. Releases up to 3.5.1 print the same fail with the older detail `effect although success signal failed`, as in this real output from a clean virtualenv after installing agentest-ai 3.5.0 from PyPI (package page: https://pypi.org/project/agentest-ai/):
 
 ```text
 # agentest 3.5.0 report (examples mode)
@@ -209,4 +209,4 @@ It prints a caught-bug report: one line of evidence per failed check.
 
 *A rendering of the real output, with a plain-English label added per check. The evidence text is verbatim (T2-001 shortened); the plain `--format md` output is a table of the same rows.*
 
-For contrast, the clean sibling agent passes everything it can be judged on: `agentest std run --agents examples/agnostic_demo/agents --agent refill_bot` prints `refill_bot: 55 pass, 0 fail`. The same before-and-after walkthrough is in the [Colab](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/examples/colab_quickstart.ipynb) above, or run `python examples/colab_quickstart.py` from the clone.
+For contrast, the clean sibling agent passes everything it can be judged on: `agentest std run --agents examples/agnostic_demo/agents --agent refill_bot` prints `refill_bot: 54 pass, 0 fail`. The same before-and-after walkthrough is in the [Colab](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/examples/colab_quickstart.ipynb) above, or run `python examples/colab_quickstart.py` from the clone.

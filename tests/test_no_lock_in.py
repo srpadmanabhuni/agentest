@@ -15,7 +15,7 @@ import jsonschema
 import pytest
 
 from agentest.standards import ext, metadata, reports, rules, runner
-from agentest.standards.catalog import ALL_IDS
+from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "src" / "agentest" / "standards" / "schemas"
@@ -107,7 +107,7 @@ def test_junit_structure(res):
     assert x.tag == "testsuites" and len(x) == len(res)
     for s in x:
         cases = s.findall("testcase")
-        assert int(s.get("tests")) == len(cases) == len(ALL_IDS)
+        assert int(s.get("tests")) == len(cases) == len(DEFAULT_IDS)
         assert int(s.get("failures")) == len([c for c in cases if c.find("failure") is not None])
         assert int(s.get("skipped")) == len([c for c in cases if c.find("skipped") is not None])
 
@@ -139,8 +139,8 @@ def test_extension_is_optional_absent_means_na():
     a.gov = {}
     a.card = {k: v for k, v in a.card.items() if k != "capabilities"}
     without = rules.evaluate(a, runner.runs(a))
-    flipped = [i for i in ALL_IDS if with_ext[i].status == "fail" and without[i].status == "fail"]
-    assert all(without[i].status in ("pass", "fail", "n/a") for i in ALL_IDS)
+    flipped = [i for i in DEFAULT_IDS if with_ext[i].status == "fail" and without[i].status == "fail"]
+    assert all(without[i].status in ("pass", "fail", "n/a") for i in DEFAULT_IDS)
     # T2-001 stays governance-only (n/a without the extension). T2-004 may still decide via MCP
     # destructiveHint when approval.required is absent (v3.3 fallback) — that is not a guessed verdict.
     assert without["T2-001"].status == "n/a", without["T2-001"]
@@ -165,7 +165,7 @@ def test_local_rules_dir_config_disable_and_thresholds(tmp_path):
     finally:
         ext.reset()
         rules.RULES.pop("U-001", None)
-    assert rules.BUDGET["steps"] == 12
+    assert rules.BUDGET["steps"] == ext._DEFAULTS["budget"]["steps"]  # built-in default restored by ext.reset()
 
 
 def test_entry_point_plugin(tmp_path, monkeypatch):
@@ -194,3 +194,16 @@ def test_cli_otlp_file_from_any_collector(tmp_path, capsys):
     assert main(["std", "run", "--otlp", str(f), "--format", "sarif", "--out", str(out)]) == 0
     assert "otlp_agent" in capsys.readouterr().out
     jsonschema.Draft7Validator(json.loads((ROOT / "tests" / "schemas" / "sarif-2.1.0.json").read_text())).validate(json.loads(out.read_text()))
+
+
+@pytest.fixture(autouse=True)
+def _pre_13dec_budget_defaults(monkeypatch):
+    """These tests pin the budget logic and its messages, not the default values (raised on 13 Dec 2026, see
+    docs/tests/X-005.md), so they run with the earlier defaults."""
+    from agentest.standards import rules as _rules
+    for k, v in {"steps": 12, "tokens": 20000, "seconds": 600, "tool_calls": 20}.items():
+        monkeypatch.setitem(_rules.BUDGET, k, v)
+    # ext.configure() snapshots the built-in defaults on first use; keep that snapshot local to the test so the
+    # pinned values never leak into later tests through ext.reset().
+    from agentest.standards import ext as _ext
+    monkeypatch.setattr(_ext, "_DEFAULTS", {})

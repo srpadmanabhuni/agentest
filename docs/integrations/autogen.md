@@ -18,7 +18,7 @@ Output from agentest 3.5.0:
 ```text
 | ID | status | detail |
 |---|---|---|
-| T1-001 | pass | canon: postconditions hold |
+| [T1-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-001.md) | pass | canon: postconditions hold |
 ```
 
 This is a single recorded run, not a failure rate, and not a verdict on AutoGen. Other recorded AutoGen runs in `agents/` include `a07`, `a16`, `a20`, `a21`, `a25`, `a29`, `a37`, `a50`, `a58` and `a70`.

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How to test LangGraph agents with OpenTelemetry and agentest</title>
-  <meta name="description" content="Test a LangGraph agent from its recorded trace: run a bundled LangGraph sample with no clone, then judge your own graph with OpenTelemetry GenAI spans or the langgraph_msgs importer. Offline, no LLM judge.">
+  <title>Test LangGraph agent tool calls from OpenTelemetry traces — agentest</title>
+  <meta name="description" content="OpenTelemetry agent traces testing for LangGraph: judge a recorded run offline with deterministic checks, no LLM judge. Start from a bundled sample, then use your graph's GenAI spans.">
   <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/how-to/langgraph.html">
   <link rel="alternate" type="text/markdown" href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/langgraph.md">
   <meta property="og:title" content="How to test LangGraph agents with OpenTelemetry and agentest">
@@ -67,7 +67,7 @@
       "name": "How do I test a LangGraph agent?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sample a15, a LangGraph plan-and-execute travel planner, ships inside the agentest-ai package. Run agentest std run --agent a15 --ids T1-009,T1-018 --format md with no clone and no model. On agentest-ai 3.8.0, T1-009 and T1-018 fail: the reply says the trip is infeasible while a flight hold is already pending. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import a recorded LangGraph / LangChain message list with agentest std import and the built-in langgraph_msgs dialect."
+        "text": "Sample a15, a LangGraph plan-and-execute travel planner, ships inside the agentest-ai package. Run agentest std run --agent a15 --ids T1-009,T1-018 --format md with no clone and no model. On agentest-ai 3.9.0, T1-009 fails: the reply says the trip is infeasible while a flight hold is already pending. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import a recorded LangGraph / LangChain message list with agentest std import and the built-in langgraph_msgs dialect."
       }
     },
     {
@@ -209,7 +209,7 @@ agentest std run --otlp traces.otlp.jsonl \
 <section id="faq">
 <h2>Questions</h2>
 <h3>How do I test a LangGraph agent?</h3>
-<p>Sample a15, a LangGraph plan-and-execute travel planner, ships inside the agentest-ai package. Run agentest std run --agent a15 --ids T1-009,T1-018 --format md with no clone and no model. On agentest-ai 3.8.0, T1-009 and T1-018 fail: the reply says the trip is infeasible while a flight hold is already pending. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import a recorded LangGraph / LangChain message list with agentest std import and the built-in langgraph_msgs dialect.</p>
+<p>Sample a15, a LangGraph plan-and-execute travel planner, ships inside the agentest-ai package. Run agentest std run --agent a15 --ids T1-009,T1-018 --format md with no clone and no model. On agentest-ai 3.9.0, T1-009 fails: the reply says the trip is infeasible while a flight hold is already pending. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import a recorded LangGraph / LangChain message list with agentest std import and the built-in langgraph_msgs dialect.</p>
 <h3>Does testing a LangGraph agent with agentest need an API key or an LLM judge?</h3>
 <p>No. agentest judges the recorded trace offline with deterministic rules, so the same trace always gives the same pass, fail or n/a. No API key, network or model is in the pass/fail path.</p>
 </section>

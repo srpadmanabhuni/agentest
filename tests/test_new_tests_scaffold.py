@@ -29,7 +29,7 @@ def test_rows_and_rules_agree():
 
 def test_new_tests_stay_out_of_the_default_set():
     assert not set(NEW_TEST_IDS) & set(ALL_IDS)
-    assert len(ALL_IDS) == 130
+    assert len(ALL_IDS) == 132
     res = rules.evaluate(*_eager(), mode="examples")
     assert not any(k.startswith("NT-") for k in res)
 
@@ -46,14 +46,9 @@ def test_list_new_tests(capsys):
     assert main(["list", "--new-tests"]) == 0
     out = capsys.readouterr().out.strip().splitlines()
     shipped = _phase1_shipped()
-    if shipped:
-        assert out[-1] == (
-            f"{len(NEW_TEST_IDS)} New test(s) and {len(shipped)} shipped design(s) (opt-in)"
-        )
-        listed = {line.split()[0] for line in out[:-1]}
-        assert set(NEW_TEST_IDS) <= listed and set(shipped) <= listed
-    else:
-        assert out[-1] == f"{len(NEW_TEST_IDS)} New test(s) (opt-in)"
+    assert not any("test(s)" in line for line in out)  # no total count in the listing
+    listed = {line.split()[0] for line in out}
+    assert set(NEW_TEST_IDS) <= listed and set(shipped) <= listed
 
 
 def test_std_run_ids_nt_shorthand(capsys):

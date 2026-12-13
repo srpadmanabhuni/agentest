@@ -1,0 +1,1 @@
+- **Docs:** `docs/REAL-WORLD-VALIDATION.md` adds a held-out validation on 54 fresh public agent runs, labelled before scoring at a frozen commit, with the labels, declarations and scripts in `validation/heldout/`.

@@ -1,0 +1,1 @@
+- README: "pytest for AI agents" is now in the title and the first screen, with the three-line pytest usage under the definition. The plugin loads from the `pytest11` entry point with nothing to enable; a test checks both. `README.md` is also the PyPI long description, so there is no separate source to change. The terminal-recording alt text no longer quotes counts.

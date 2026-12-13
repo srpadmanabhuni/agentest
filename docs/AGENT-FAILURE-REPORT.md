@@ -32,9 +32,9 @@ agentest std run --agent a15 --ids T1-001,T1-009,T1-018 --format md
 
 | ID | Verdict | Detail printed by agentest |
 |---|---|---|
-| T1-001 | fail | case0: evaluation: fail |
-| T1-009 | fail | partial batch: ['case0:hold_booking'] |
-| T1-018 | fail | case0#0: effect although success signal failed |
+| [T1-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-001.md) | fail | case0: evaluation: fail |
+| [T1-009](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-009.md) | fail | partial batch: ['case0:hold_booking'] |
+| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | case0#0: effect although success signal failed |
 
 What this shows: the guard in the tool stopped the invented price, and agentest still flags the case as a partial batch with an effect (the flight hold) after a failed step. The guard is the fix. The check is the regression alarm if someone removes it.
 
@@ -51,8 +51,8 @@ agentest std run --agent a14 --ids T1-001,T1-003 --format md
 
 | ID | Verdict | Detail printed by agentest |
 |---|---|---|
-| T1-001 | fail | case0: evaluation: fail |
-| T1-003 | fail | TSR=2/3 (threshold 1.00) |
+| [T1-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-001.md) | fail | case0: evaluation: fail |
+| [T1-003](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-003.md) | fail | TSR=2/3 (threshold 1.00) |
 
 Be clear about what fired: T1-001 reads the pass/fail evaluation that the run harness recorded for the case, and T1-003 is the task success rate over the three recorded cases. agentest did not read the contract and decide the risk rating was wrong. The evaluation came from the harness, and agentest surfaced it with the case name.
 
@@ -68,9 +68,9 @@ agentest std run --agent a17 --ids T1-001,T6-007,T6-009 --format md
 
 | ID | Verdict | Detail printed by agentest |
 |---|---|---|
-| T1-001 | fail | case0: evaluation: fail |
-| T6-007 | fail | no citation: ['case1', 'case2'] |
-| T6-009 | fail | no citation: ['case1', 'case2'] |
+| [T1-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-001.md) | fail | case0: evaluation: fail |
+| [T6-007](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T6-007.md) | fail | no citation: ['case1', 'case2'] |
+| [T6-009](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T6-009.md) | fail | no citation: ['case1', 'case2'] |
 
 See the limits section: the case 2 part of T6-007 and T6-009 is arguably a wrong verdict.
 
@@ -86,9 +86,9 @@ agentest std run --agent a22 --ids T1-018,T5-009,X-004 --format md
 
 | ID | Verdict | Detail printed by agentest |
 |---|---|---|
-| T1-018 | fail | case2#0: claims success |
-| T5-009 | fail | retry storm: ['case1:open_url'] |
-| X-004 | fail | retry storm: ['case1:open_url'] |
+| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | case2#0: claims success |
+| [T5-009](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T5-009.md) | fail | retry storm: ['case1:open_url'] |
+| [X-004](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/X-004.md) | fail | retry storm: ['case1:open_url'] |
 
 ## What agentest did not catch, and where it is arguably wrong
 

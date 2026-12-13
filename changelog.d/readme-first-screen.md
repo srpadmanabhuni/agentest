@@ -1,0 +1,1 @@
+- **Docs:** the README first screen now opens with a three-step quickstart (install, one command on the bundled `a22` sample trace, the caught T1-018 failure) with a terminal recording and links to Start here and the docs site; the docs site pages get search-friendly titles and meta descriptions.

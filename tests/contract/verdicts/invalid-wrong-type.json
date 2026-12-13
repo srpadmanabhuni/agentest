@@ -1,0 +1,17 @@
+{
+ "schema": "agentest.verdicts/1",
+ "$schema": "https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/src/agentest/standards/schemas/verdicts.schema.json",
+ "tool": {
+  "name": "agentest",
+  "version": "3.9.0"
+ },
+ "mode": "examples",
+ "results": [
+  {
+   "agent": "otlp_agent",
+   "id": "T1-001",
+   "status": "n/a",
+   "detail": 1
+  }
+ ]
+}

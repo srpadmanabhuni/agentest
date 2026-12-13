@@ -146,5 +146,5 @@ def test_std_run_json_and_markdown_include_the_trials_section(tmp_path, capsys):
     jsonschema.Draft202012Validator(SCHEMA).validate(doc)
     assert main(["std", "run", "--otlp", *paths, "--format", "md", "--ids", "T1-001"]) == 0
     md = capsys.readouterr().out
-    assert "| T1-001 |" in md
+    assert "| [T1-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-001.md) |" in md
     assert "| otlp_agent | book | 2 | 1 | 1 | 0 |" in md

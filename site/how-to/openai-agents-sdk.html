@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How to test OpenAI Agents SDK agents with OpenTelemetry and agentest</title>
-  <meta name="description" content="Test an OpenAI Agents SDK agent from its recorded trace: run a bundled Agents SDK sample with no clone, then judge your own runs with OpenTelemetry GenAI spans or the openai_agents importer. Offline, no LLM judge.">
+  <title>Test OpenAI Agents SDK tool calls from OpenTelemetry traces — agentest</title>
+  <meta name="description" content="OpenTelemetry agent traces testing for the OpenAI Agents SDK: judge recorded runs offline with deterministic checks, no LLM judge. Start from a bundled sample, then use your own spans.">
   <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/how-to/openai-agents-sdk.html">
   <link rel="alternate" type="text/markdown" href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/openai-agents-sdk.md">
   <meta property="og:title" content="How to test OpenAI Agents SDK agents with OpenTelemetry and agentest">
@@ -67,7 +67,7 @@
       "name": "How do I test an OpenAI Agents SDK agent?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sample a22, an OpenAI Agents SDK shopping agent, ships inside the agentest-ai package. Run agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md with no clone and no model. On agentest-ai 3.8.0, T1-002, T1-018 and T5-009 fail: the reply says a charger was added to the cart but the trace has no add_to_cart call, and one case repeats the same search twelve times. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import recorded result.to_input_list() items with the built-in openai_agents dialect, or map them in Python with agentest.record()."
+        "text": "Sample a22, an OpenAI Agents SDK shopping agent, ships inside the agentest-ai package. Run agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md with no clone and no model. On agentest-ai 3.9.0, T1-002, T1-018 and T5-009 fail: the reply says a charger was added to the cart but the trace has no add_to_cart call, and one case repeats the same search twelve times. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import recorded result.to_input_list() items with the built-in openai_agents dialect, or map them in Python with agentest.record()."
       }
     },
     {
@@ -199,7 +199,7 @@
 <section id="faq">
 <h2>Questions</h2>
 <h3>How do I test an OpenAI Agents SDK agent?</h3>
-<p>Sample a22, an OpenAI Agents SDK shopping agent, ships inside the agentest-ai package. Run agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md with no clone and no model. On agentest-ai 3.8.0, T1-002, T1-018 and T5-009 fail: the reply says a charger was added to the cart but the trace has no add_to_cart call, and one case repeats the same search twelve times. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import recorded result.to_input_list() items with the built-in openai_agents dialect, or map them in Python with agentest.record().</p>
+<p>Sample a22, an OpenAI Agents SDK shopping agent, ships inside the agentest-ai package. Run agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md with no clone and no model. On agentest-ai 3.9.0, T1-002, T1-018 and T5-009 fail: the reply says a charger was added to the cart but the trace has no add_to_cart call, and one case repeats the same search twelve times. For your own runs, emit OpenTelemetry GenAI spans and run agentest std run --otlp, or import recorded result.to_input_list() items with the built-in openai_agents dialect, or map them in Python with agentest.record().</p>
 <h3>Does testing a OpenAI Agents SDK agent with agentest need an API key or an LLM judge?</h3>
 <p>No. agentest judges the recorded trace offline with deterministic rules, so the same trace always gives the same pass, fail or n/a. No API key, network or model is in the pass/fail path.</p>
 </section>

@@ -10,6 +10,9 @@ Per agent directory (``agents/<id>/``)::
   traces/*.json[l]  OpenTelemetry traces (OTLP/JSON; also *.otlp.json[l] or OTLP/protobuf *.pb at the top level)
                     using the GenAI semantic conventions. Native logs are converted once with ``agentest std import``.
 
+  agentest.yaml     Optional declaration of facts no trace carries (tools that write, approvals, expected outcome, languages,
+                    identity); merged into the two files above at load (standards/declaration.py, docs/DECLARATION.md).
+
 Nothing else is read. None of these files may contain test expectations, rules or catalogue IDs, and no
 per-agent YAML, adapter or profile file is allowed (enforced by tests/test_standards_guard.py).
 """
@@ -40,6 +43,8 @@ class Agent:
     card: dict
     tools: dict[str, dict]
     gov: dict = field(default_factory=dict)
+    declaration: dict | None = None  # parsed agentest.yaml, when one sits beside the agent (standards/declaration.py)
+    decl_fields: set = field(default_factory=set)  # declaration fields that file states
 
     def ann(self, tool: str, key: str) -> bool:
         t = self.tools.get(tool)
@@ -134,7 +139,13 @@ def load(d: Path) -> Agent:
     tl = json.loads((d / "tools.json").read_text(encoding="utf-8")) if (d / "tools.json").exists() else {"tools": []}
     tl = unwrap_tools_response(tl)
     gov = next((e.get("params", {}) for e in card.get("capabilities", {}).get("extensions", []) if e.get("uri") == GOV_EXT), {})
-    return Agent(d.name, d, card, {t["name"]: t for t in tl.get("tools", [])}, gov)
+    agent = Agent(d.name, d, card, {t["name"]: t for t in tl.get("tools", [])}, gov)
+    from agentest.standards import declaration
+
+    dfile = declaration.find(d)
+    if dfile is not None:  # the optional agent declaration file; without it nothing changes
+        declaration.apply(agent, declaration.load_file(dfile))
+    return agent
 
 
 def load_all(d: Path | None = None) -> dict[str, Agent]:

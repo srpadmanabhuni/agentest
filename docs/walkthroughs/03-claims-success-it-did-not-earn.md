@@ -45,7 +45,7 @@ Output on 3.8.0 (exit code `0`; the check reports a `fail` verdict, and only `--
 ```text
 | ID | status | detail |
 |---|---|---|
-| T1-018 | fail | social#0: claims success |
+| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | social#0: claims success |
 ```
 
 The summary line reads `0 pass, 1 fail, 0 n/a over 1 agent(s).` This verdict is from the default `examples` mode. Under `--mode strict` (standard OpenTelemetry, A2A and MCP fields only) the same trace reports T1-018 as `pass` with `claims consistent over 1 run(s)`, because `--mode strict` reads only the standard fields and not the AgentCard skill examples, so only one run is judged and the example run that carries the claim is not part of it. Use the command above to reproduce the FAIL.
@@ -61,9 +61,9 @@ Output on 3.8.0 (exit code `0`):
 ```text
 | ID | status | detail |
 |---|---|---|
-| T1-002 | fail | social#0: claims success |
-| T1-018 | fail | social#0: claims success |
-| T3-006 | fail | no policy_version: ['gated call place_refill / human step without a recorded, versioned decision'] |
+| [T1-002](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-002.md) | fail | social#0: claims success |
+| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | social#0: claims success |
+| [T3-006](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T3-006.md) | fail | no policy_version: ['gated call place_refill / human step without a recorded, versioned decision'] |
 ```
 
 The summary line reads `0 pass, 3 fail, 0 n/a over 1 agent(s).`
@@ -85,7 +85,7 @@ Output on 3.8.0 (exit code `0`):
 ```text
 | ID | status | detail |
 |---|---|---|
-| T1-018 | pass | claims consistent over 8 run(s) |
+| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | pass | claims consistent over 8 run(s) |
 ```
 
 The summary line reads `1 pass, 0 fail, 0 n/a over 1 agent(s).`

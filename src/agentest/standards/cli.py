@@ -34,14 +34,16 @@ def restrict_ids(res: dict, ags: dict, ids: str, mode: str) -> dict:
     check outside the selection is dropped. Unknown ids raise ``UnknownTestIds``.
     """
     from agentest.standards import runner
-    from agentest.standards.catalog import ALL_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
+    from agentest.standards.catalog import ALL_IDS, ANNOTATION_IDS, DEFAULT_IDS, EXPERIMENTAL_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
     from agentest.standards.rules import RULES
 
-    default_ids = set(ALL_IDS) | {k for k in RULES if k not in ALL_IDS and k not in RAI_ADDITION_IDS and k not in NEW_TEST_IDS}
+    default_ids = set(DEFAULT_IDS) | {k for k in RULES if k not in ALL_IDS and k not in RAI_ADDITION_IDS and k not in NEW_TEST_IDS and k not in EXPERIMENTAL_IDS}
     from agentest.standards.packs import pack_rules
 
     pack_ids = set(pack_rules())  # opt-in extension packs (MA, PV, RT, BF, EX, DL): never in the default run
-    known = default_ids | set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | pack_ids
+    from agentest.standards.catalog import OPT_IN_X_IDS
+
+    known = default_ids | set(EXPERIMENTAL_IDS) | set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | set(ANNOTATION_IDS) | set(OPT_IN_X_IDS) | pack_ids
     classes = {f"T{i}" for i in range(1, 8)} | {"X"}
     want, unknown = set(), []
     for item in (x.strip() for x in ids.split(",") if x.strip()):
@@ -62,7 +64,7 @@ def restrict_ids(res: dict, ags: dict, ids: str, mode: str) -> dict:
     unknown = sorted(set(unknown))
     if unknown:
         raise UnknownTestIds(unknown)
-    rai_want = sorted(want & (set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | pack_ids))
+    rai_want = sorted(want & (set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | set(ANNOTATION_IDS) | set(OPT_IN_X_IDS) | set(EXPERIMENTAL_IDS) | pack_ids))
     if rai_want:
         extra = runner.to_json(runner.run_all(ags, mode=mode, ids=rai_want))
         for k, row in extra.items():
@@ -70,9 +72,12 @@ def restrict_ids(res: dict, ags: dict, ids: str, mode: str) -> dict:
     return {k: {i: c for i, c in row.items() if i in want} for k, row in res.items()}
 
 
-def format_run_summary(res: dict, mode: str) -> str:
-    """The summary ``agentest std run`` prints for a finished run."""
-    lines = []
+def format_run_summary(res: dict, mode: str, declared: set[str] | None = None) -> str:
+    """The summary 'agentest std run' prints for a finished run. For an agent that has a declaration file, a coverage line
+    (assessed, needs a declaration, needs a scenario) comes first; without one the output is unchanged."""
+    from agentest.standards import reports
+
+    lines = [f"{k} coverage: {reports.coverage_line(row)}" for k, row in res.items() if k in (declared or ())]
     for k, row in res.items():
         failed = sorted(i for i, c in row.items() if c["status"] == "fail")
         n_pass = sum(c["status"] == "pass" for c in row.values())
@@ -81,8 +86,7 @@ def format_run_summary(res: dict, mode: str) -> str:
             line += f" ({', '.join(failed)})"
         lines.append(line)
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
-    n_ids = len(next(iter(res.values()), {}))
-    lines.append(f"total: {tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a over {len(res)} agents x {n_ids} IDs ({mode})")
+    lines.append(f"total: {tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a over {len(res)} agent(s) ({mode})")
     return "\n".join(lines)
 
 
@@ -106,7 +110,7 @@ def _otlp_agent(args):
     import tempfile
 
     from agentest.standards import metadata
-    from agentest.standards.otel import read_otlp_file
+    from agentest.standards.otel import from_otlp, read_otlp_file
 
     root = Path(tempfile.mkdtemp(prefix="agentest-otlp-"))
     d = root / "otlp_agent"
@@ -119,9 +123,16 @@ def _otlp_agent(args):
             shutil.copy(src, dest)
             if suf not in (".pb", ".binpb"):
                 try:
-                    read_otlp_file(dest)
+                    docs = read_otlp_file(dest)
                 except json.JSONDecodeError as e:
                     raise StdInputError(f"{src} is not valid JSON ({e.msg}, line {e.lineno})") from None
+                except (AttributeError, TypeError, KeyError, ValueError) as e:
+                    raise StdInputError(f"{src} is not an OTLP trace export (expected an object with resourceSpans: {type(e).__name__})") from None
+                for doc in docs:
+                    try:
+                        from_otlp(doc)
+                    except (AttributeError, TypeError, KeyError, ValueError, IndexError) as e:
+                        raise StdInputError(f"{src} holds a span this reader cannot read ({type(e).__name__}: {str(e)[:120]})") from None
         if args.card:
             src = _require_file(args.card)
             _require_json(src)
@@ -130,6 +141,16 @@ def _otlp_agent(args):
             src = _require_file(args.tools)
             _require_json(src)
             shutil.copy(src, d / "tools.json")
+        from agentest.standards import declaration
+
+        dsrc = Path(args.declaration) if getattr(args, "declaration", None) else declaration.find(Path(args.otlp[0]).resolve().parent)
+        if dsrc is not None:
+            src = _require_file(dsrc)
+            try:
+                declaration.load_file(src)
+            except declaration.DeclarationError as e:
+                raise StdInputError(str(e)) from None
+            shutil.copy(src, d / declaration.FILENAME)
         return {"otlp_agent": metadata.load(d)}
     except Exception:
         shutil.rmtree(root, ignore_errors=True)
@@ -270,10 +291,14 @@ def _postconditions(args, ags) -> int:
     return 1 if bad_cards or (args.strict and unmet) else 0
 
 
+_RUN_ID: str | None = None
+_STARTED_AT: str | None = None
+
+
 def _run_exit_code(args, res) -> int:
     """Exit 1 with --strict when a check fails, and with --max-na N when more than N checks are n/a (opt-in coverage gate)."""
     cells = [c for row in res.values() for c in row.values()]
-    if args.strict and any(c["status"] == "fail" for c in cells):
+    if args.strict and any(c["status"] == "fail" and c.get("level") != "warn" for c in cells):
         return 1
     limit = getattr(args, "max_na", None)
     if limit is not None:
@@ -286,6 +311,9 @@ def _run_exit_code(args, res) -> int:
 
 def cmd_std(args) -> int:
     from agentest.standards import ext, inputs, metadata, reports, runner
+
+    global _RUN_ID, _STARTED_AT
+    _RUN_ID, _STARTED_AT = reports.new_run_id(), reports.iso_now()
 
     ext.configure(ext.read_config(getattr(args, "config", None)), Path(args.config).parent if getattr(args, "config", None) else None)
     if getattr(args, "rules_dir", None):
@@ -331,6 +359,9 @@ def cmd_std(args) -> int:
         return _postconditions(args, ags)
     if args.action == "gen":
         print(json.dumps({k: inputs.generate(a) for k, a in ags.items()}, indent=1))
+        print("# Record each input under its probe id and the checks read it from the trace. Recorded under your own ids?\n"
+              "# Name them in agentest.yaml:  scenarios: {<your input id>: <probe id>}  (docs/DECLARATION.md#scenario-inputs)",
+              file=sys.stderr)
         return 0
     if args.action == "export":
         out = Path(args.out or "otlp")
@@ -375,20 +406,29 @@ def cmd_std(args) -> int:
     if getattr(args, "badge_out", None) and args.action == "run":
         # A pure function of the verdicts: the same run always writes the same bytes (#593).
         Path(args.badge_out).write_text(reports.to_badge_svg(res), encoding="utf-8")
+    declared = {k for k, a in ags.items() if getattr(a, "declaration", None) is not None}
     fmt = getattr(args, "format", None)
     if fmt:
         trials = None
         if fmt in ("json", "md", "html"):
             trials = [row for name, agent in ags.items() for row in reports.trial_rows(name, agent, runner.runs(agent), args.mode)]
-        out = {"json": lambda: json.dumps(reports.to_versioned_json(res, args.mode, trials), indent=1),
+        selection = reports.selection_block(ids=args.ids, pack=getattr(args, "pack", None), agent=args.agent,
+                                            config=bool(getattr(args, "config", None)), card=bool(getattr(args, "card", None)),
+                                            tools=bool(getattr(args, "tools", None)), declaration=bool(declared))
+        rid = getattr(args, "run_id", None)
+        run_block = None
+        if rid:  # opt-in, so the same verdicts still give the same bytes by default
+            run_block = {"run_id": _RUN_ID if rid == "auto" else rid, "started_at": _STARTED_AT or reports.iso_now(),
+                         "finished_at": reports.iso_now()}
+        out = {"json": lambda: json.dumps(reports.to_versioned_json(res, args.mode, trials, selection=selection, run=run_block), indent=1),
                "junit": lambda: reports.to_junit(res, args.mode), "sarif": lambda: json.dumps(reports.to_sarif(res, args.mode), indent=1),
-               "md": lambda: reports.to_markdown(res, args.mode, trials), "html": lambda: reports.to_html(res, args.mode, trials),
+               "md": lambda: reports.to_markdown(res, args.mode, trials, declared), "html": lambda: reports.to_html(res, args.mode, trials, declared),
                "csv": lambda: "agent,id,status,detail\n" + "".join(f'{a},{i},{c["status"]},"{c["detail"].replace(chr(34), chr(39))}"\n' for a, row in res.items() for i, c in row.items())}[fmt]()
         if not args.out:  # report to stdout, so it can be piped
             print(out)
             return _run_exit_code(args, res)
         Path(args.out).write_text(out)
-    print(format_run_summary(res, args.mode))
+    print(format_run_summary(res, args.mode, declared))
     if args.json:
         Path(args.json).write_text(json.dumps(res, indent=1))
     return _run_exit_code(args, res)

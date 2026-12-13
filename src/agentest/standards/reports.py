@@ -17,8 +17,11 @@ from xml.etree import ElementTree as ET
 
 from agentest.standards import VERSION
 
-VERDICTS_SCHEMA = "https://github.com/srpadmanabhuni/agentest/blob/main/src/agentest/standards/schemas/verdicts.schema.json"
+VERDICTS_SCHEMA = "https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/src/agentest/standards/schemas/verdicts.schema.json"
 SCHEMA_ID = "agentest.verdicts/1"
+# Every catalogue and extension ID has a page under docs/tests/ with its rule, the inputs it reads and the n/a
+# cases, so a report row can send a reader from a verdict to the page that explains it.
+DOCS_TESTS = "https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests"
 SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
 # Below this trial count the normal approximation behind the standard error is thin.
 SMALL_K = 30
@@ -136,16 +139,106 @@ def _catalog() -> dict[str, dict]:
 
 
 def _what(tid: str) -> str:
-    from agentest.standards.rules import RULES
+    from agentest.standards.rules import EXPERIMENTAL_RULES, RULES
 
-    return RULES[tid][0] if tid in RULES else ""
+    return RULES[tid][0] if tid in RULES else EXPERIMENTAL_RULES[tid][0] if tid in EXPERIMENTAL_RULES else ""
 
 
-def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None) -> dict:
+STATUSES = ("pass", "fail", "n/a", "not-run")
+
+
+def _counts(cells) -> dict:
+    c = dict.fromkeys(STATUSES, 0)
+    for st in cells:
+        c[st] = c.get(st, 0) + 1
+    return c
+
+
+def verdicts_summary(res: dict) -> dict:
+    """Counts by status, overall and per agent, for the optional summary member of agentest.verdicts/1."""
+    rows = [c["status"] for row in res.values() for c in row.values()]
+    from agentest.standards.trace_kind import na_rates
+
+    return {"total": len(rows), "checks": len({i for row in res.values() for i in row}), "by_status": _counts(rows),
+            "by_agent": {a: _counts(c["status"] for c in row.values()) for a, row in res.items()},
+            "na_rate": {a: na_rates(row) for a, row in res.items()}}
+
+
+def selection_block(*, ids: str | None = None, pack: str | None = None, agent: str | None = None, config: bool = False,
+                    card: bool = False, tools: bool = False, declaration: bool = False) -> dict:
+    """What was run, for the optional selection member: the id/pack/agent selection applied and the inputs in force."""
+    return {"applied": bool(ids or pack or agent), "ids": ids or None, "pack": pack or None, "agent": agent or None,
+            "inputs": {"config": bool(config), "card": bool(card), "tools": bool(tools), "declaration": bool(declaration)}}
+
+
+_CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
+
+
+def new_run_id(now_ms: int | None = None) -> str:
+    """A ULID (26 Crockford base32 characters: 48-bit millisecond time, 80 random bits), unique per invocation."""
+    import os
+    import time
+
+    n = ((int(time.time() * 1000) if now_ms is None else now_ms) << 80) | int.from_bytes(os.urandom(10), "big")
+    return "".join(_CROCKFORD[(n >> (5 * k)) & 31] for k in range(25, -1, -1))
+
+
+def iso_now() -> str:
+    from datetime import UTC, datetime
+
+    return datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+def catalog_version() -> str | None:
+    """The catalogue revision the checks were built from (catalog/VERSION), or None when it is not available."""
+    from agentest.paths import root
+
+    f = root() / "catalog" / "VERSION"
+    if f.is_file():
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            if ln.startswith("catalog_revision:"):
+                return ln.split(":", 1)[1].strip()
+    return None
+
+
+def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *, selection: dict | None = None,
+                      run: dict | None = None) -> dict:
+    """The agentest.verdicts/1 document (docs/INTEROP.md).
+
+    Required members are unchanged since /1 was published. Optional members added within /1: summary
+    (counts), selection (what was run, when known), run (run_id and timestamps, when given),
+    catalog_version, and per result severity, category and title when the id is in the catalogue.
+    """
+    cat = _catalog()
+
+    def row(a: str, i: str, c: dict) -> dict:
+        r = {"agent": a, "id": i, "status": c["status"], "detail": c["detail"]}
+        if c.get("level"):
+            r["level"] = c["level"]  # optional within /1: "warn" marks a fail that does not count as a failure
+        if c.get("applies") is False:
+            r["applies"] = False  # optional within /1: the check does not fit this trace kind or test input
+        meta = cat.get(i)
+        if meta:
+            if meta.get("severity"):
+                r["severity"] = str(meta["severity"]).lower()
+            if meta.get("class_id"):
+                r["category"] = meta["class_id"]
+            if meta.get("title"):
+                r["title"] = meta["title"]
+        return r
+
     doc = {"schema": SCHEMA_ID, "$schema": VERDICTS_SCHEMA, "tool": {"name": "agentest", "version": VERSION}, "mode": mode,
-           "results": [{"agent": a, "id": i, "status": c["status"], "detail": c["detail"]} for a, row in res.items() for i, c in row.items()]}
+           "results": [row(a, i, c) for a, cells in res.items() for i, c in cells.items()]}
     if trials:
         doc["trials"] = trials
+    doc["summary"] = verdicts_summary(res)
+    if selection is not None:
+        doc["selection"] = selection
+    if run is not None:
+        doc["run"] = run
+    cv = catalog_version()
+    if cv:
+        doc["catalog_version"] = cv
     return doc
 
 
@@ -220,6 +313,27 @@ def _trials_markdown(trials: list[dict] | None) -> list[str]:
     return out
 
 
+def check_doc_url(test_id: str) -> str:
+    """The docs/tests/<ID>.md page for a catalogue or extension ID, or "" when the ID has no page.
+
+    All 130 catalogue and extension IDs have one. Pack IDs, New tests (NT-xxx) and plugin IDs do not, so a
+    report leaves those as plain text rather than linking a page that would 404.
+    """
+    from agentest.standards.catalog import ALL_IDS
+
+    return f"{DOCS_TESTS}/{test_id}.md" if test_id in ALL_IDS else ""
+
+
+def _markdown_id(test_id: str) -> str:
+    url = check_doc_url(test_id)
+    return f"[{test_id}]({url})" if url else test_id
+
+
+def _html_id(test_id: str) -> str:
+    url = check_doc_url(test_id)
+    return f"<a href='{html.escape(url)}'>{html.escape(test_id)}</a>" if url else html.escape(test_id)
+
+
 _FALSE_COMPLETION_IDS = frozenset({"T1-002", "T1-018"})
 NA_LEGEND = "n/a = no evidence in the trace for this check; not a pass."
 
@@ -231,12 +345,46 @@ def format_check_status(test_id: str, status: str) -> str:
     return status
 
 
-def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = None) -> str:
+def coverage(row: dict) -> dict:
+    """What a run covered, from one agent's verdicts: 'assessed' (pass or fail), 'declaration' (n/a for a declaration field
+    nobody stated, by field), 'scenario' (n/a because the run did not include the input) and 'signal' (n/a because the trace
+    or the agent's metadata lacks what the check reads)."""
+    out: dict = {"assessed": 0, "declaration": {}, "scenario": 0, "signal": 0}
+    for c in row.values():
+        status, detail = c["status"], c.get("detail", "")
+        if status in ("pass", "fail"):
+            out["assessed"] += 1
+        elif status != "n/a":
+            continue
+        elif detail.startswith("needs declaration: "):
+            field = detail[len("needs declaration: "):].split(" (", 1)[0]
+            out["declaration"][field] = out["declaration"].get(field, 0) + 1
+        elif "did not include the input" in detail:
+            out["scenario"] += 1
+        else:
+            out["signal"] += 1
+    return out
+
+
+def coverage_line(row: dict) -> str:
+    """One plain line that says how many checks were judged and what each of the rest is waiting for."""
+    cov = coverage(row)
+    fields = sorted(cov["declaration"].items(), key=lambda kv: (-kv[1], kv[0]))
+    n_decl = sum(cov["declaration"].values())
+    named = f" ({', '.join(f'{f} x{n}' if n > 1 else f for f, n in fields)})" if fields else ""
+    return (f"{cov['assessed']} assessed; {n_decl} need a declaration{named}; "
+            f"{cov['scenario']} need a scenario; {cov['signal']} need a signal the trace lacks")
+
+
+def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None) -> str:
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
-    out = [f"# agentest {VERSION} report ({mode} mode)", "", f"{tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a over {len(res)} agent(s).", ""]
+    lead = [f"**Coverage, {a}:** {coverage_line(row)}." for a, row in res.items() if a in (declared or ())]
+    out = [f"# agentest {VERSION} report ({mode} mode)", "", *([*lead, ""] if lead else []),
+           f"{tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a over {len(res)} agent(s).", ""]
     for a, row in res.items():
         out += [f"## {a}", "", "| ID | status | detail |", "|---|---|---|"]
-        out += [f"| {i} | {c['status']} | {c['detail'].replace('|', '/')[:200]} |" for i, c in sorted(row.items(), key=lambda kv: (kv[1]["status"] != "fail", kv[0]))]
+        out += [f"| {_markdown_id(i)} | {c['status']} | {c['detail'].replace('|', '/')[:200]} |"
+                for i, c in sorted(row.items(), key=lambda kv: (kv[1]["status"] != "fail", kv[0]))]
         out.append("")
     out += _trials_markdown(trials)
     return "\n".join(out)
@@ -256,12 +404,13 @@ def _trials_html(trials: list[dict] | None) -> str:
             f"{body}</table>")
 
 
-def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None) -> str:
-    rows = "".join(f"<tr class='{html.escape(c['status'])}'><td>{html.escape(a)}</td><td>{html.escape(i)}</td><td>{html.escape(format_check_status(i, c['status']))}</td>"
+def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None) -> str:
+    rows = "".join(f"<tr class='{html.escape(c['status'])}'><td>{html.escape(a)}</td><td>{_html_id(i)}</td><td>{html.escape(format_check_status(i, c['status']))}</td>"
                    f"<td>{html.escape(c['detail'][:300])}</td></tr>" for a, row in res.items() for i, c in row.items())
+    lead = "".join(f"<p class='coverage'><b>Coverage, {html.escape(a)}:</b> {html.escape(coverage_line(row))}.</p>" for a, row in res.items() if a in (declared or ()))
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>agentest {VERSION}</title><style>td{{padding:2px 6px}}"
             ".fail{background:#fdd}.pass{background:#dfd}</style></head><body>"
-            f"<h1>agentest {VERSION} ({html.escape(mode)} mode)</h1><p class='na-legend'>{html.escape(NA_LEGEND)}</p><table><tr><th>agent</th><th>ID</th><th>status</th><th>detail</th></tr>{rows}</table>"
+            f"<h1>agentest {VERSION} ({html.escape(mode)} mode)</h1>{lead}<p class='na-legend'>{html.escape(NA_LEGEND)}</p><table><tr><th>agent</th><th>ID</th><th>status</th><th>detail</th></tr>{rows}</table>"
             f"{_trials_html(trials)}</body></html>")
 
 

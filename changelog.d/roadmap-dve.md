@@ -1,0 +1,1 @@
+- **Roadmap:** new item D1, deterministic verification engine expansion, with sub-items D1.1 to D1.10 marked shipped or partial and the planned work for each ([docs/ROADMAP.md](../docs/ROADMAP.md)).

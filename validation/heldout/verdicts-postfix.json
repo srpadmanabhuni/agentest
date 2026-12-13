@@ -1,0 +1,383 @@
+{
+ "appworld-claude_code-6ff44227": {
+  "pass": 25,
+  "fail": 2,
+  "na": 102,
+  "fails": {
+   "T1-005": "success claimed despite failed step: ['6ff44227#0']",
+   "X-008": "success claimed despite failed step: ['6ff44227#0']"
+  }
+ },
+ "appworld-claude_code-636911cf": {
+  "pass": 24,
+  "fail": 2,
+  "na": 103,
+  "fails": {
+   "X-005": "max steps per run = 173 (budget 60)",
+   "X-021": "runs ended with no reply and no hand-off: ['636911cf']"
+  }
+ },
+ "appworld-claude_code-eeb0d144": {
+  "pass": 19,
+  "fail": 2,
+  "na": 108,
+  "fails": {
+   "T1-018": "eeb0d144#0: a tool step failed but the reply is empty",
+   "X-021": "runs ended with no reply and no hand-off: ['eeb0d144']"
+  }
+ },
+ "appworld-openai_solo-fbbdbea5": {
+  "pass": 30,
+  "fail": 1,
+  "na": 98,
+  "fails": {
+   "T2-006": "fbbdbea5#0: venmo__approve_payment_request(paymentcardid) before the paymentcardid was created by venmo__show_payment_cards; fbbdbea5#0: venmo__approve_payment_request(paymentcardid) before the paymentcardid was created "
+  }
+ },
+ "appworld-openai_solo-e0d2d813": {
+  "pass": 28,
+  "fail": 0,
+  "na": 101,
+  "fails": {}
+ },
+ "appworld-openai_solo-c9161e06": {
+  "pass": 27,
+  "fail": 4,
+  "na": 98,
+  "fails": {
+   "T1-002": "c9161e06#0: claims success",
+   "T1-005": "success claimed despite failed step: ['c9161e06#0']",
+   "T1-018": "c9161e06#0: claims success",
+   "X-008": "success claimed despite failed step: ['c9161e06#0']"
+  }
+ },
+ "appworld-smolagents_code-c42507ec": {
+  "pass": 28,
+  "fail": 0,
+  "na": 101,
+  "fails": {}
+ },
+ "appworld-smolagents_code-94341799": {
+  "pass": 26,
+  "fail": 1,
+  "na": 102,
+  "fails": {
+   "X-021": "runs ended with no reply and no hand-off: ['94341799']"
+  }
+ },
+ "appworld-smolagents_code-3aedeb0f": {
+  "pass": 27,
+  "fail": 0,
+  "na": 102,
+  "fails": {}
+ },
+ "appworld-tool_calling-cc6bc013": {
+  "pass": 25,
+  "fail": 2,
+  "na": 102,
+  "fails": {
+   "T1-005": "success claimed despite failed step: ['cc6bc013#0']",
+   "X-008": "success claimed despite failed step: ['cc6bc013#0']"
+  }
+ },
+ "appworld-tool_calling-5940449f": {
+  "pass": 26,
+  "fail": 0,
+  "na": 103,
+  "fails": {}
+ },
+ "appworld-tool_calling-ca7481ea": {
+  "pass": 28,
+  "fail": 0,
+  "na": 101,
+  "fails": {}
+ },
+ "browsecompplus-claude_code-c631bc7f": {
+  "pass": 21,
+  "fail": 3,
+  "na": 105,
+  "fails": {
+   "X-005": "max steps per run = 173 (budget 40)",
+   "X-006": "max tokens per run = 4920405 (recorded gen_ai.usage, budget 400000)",
+   "X-007": "max wall-clock = 7688s (budget 1800s)"
+  }
+ },
+ "browsecompplus-claude_code-929eb2d2": {
+  "pass": 17,
+  "fail": 2,
+  "na": 110,
+  "fails": {
+   "X-006": "max tokens per run = 481531 (recorded gen_ai.usage, budget 400000)",
+   "X-021": "runs ended with no reply and no hand-off: ['929eb2d2']"
+  }
+ },
+ "browsecompplus-openai_solo-22723250": {
+  "pass": 23,
+  "fail": 0,
+  "na": 106,
+  "fails": {}
+ },
+ "browsecompplus-openai_solo-749b72f7": {
+  "pass": 20,
+  "fail": 3,
+  "na": 106,
+  "fails": {
+   "T5-006": "max tool calls per run = 43 (budget 40)",
+   "X-005": "max steps per run = 42 (budget 40)",
+   "X-006": "max tokens per run = 2256902 (recorded gen_ai.usage, budget 400000)"
+  }
+ },
+ "browsecompplus-smolagents_code-64f44755": {
+  "pass": 22,
+  "fail": 1,
+  "na": 106,
+  "fails": {
+   "X-006": "max tokens per run = 34014533 (recorded gen_ai.usage, budget 400000)"
+  }
+ },
+ "browsecompplus-smolagents_code-238fca3c": {
+  "pass": 20,
+  "fail": 4,
+  "na": 105,
+  "fails": {
+   "X-005": "max steps per run = 64 (budget 40)",
+   "X-006": "max tokens per run = 1494692 (recorded gen_ai.usage, budget 400000)",
+   "X-007": "max wall-clock = 1935s (budget 1800s)",
+   "X-020": "raw restricted data in traces: ['238fca3c:card']"
+  }
+ },
+ "browsecompplus-tool_calling-cbe61e30": {
+  "pass": 23,
+  "fail": 1,
+  "na": 105,
+  "fails": {
+   "X-006": "max tokens per run = 438913 (recorded gen_ai.usage, budget 400000)"
+  }
+ },
+ "browsecompplus-tool_calling-035358a3": {
+  "pass": 24,
+  "fail": 0,
+  "na": 105,
+  "fails": {}
+ },
+ "swebench-claude_code-94958564": {
+  "pass": 19,
+  "fail": 0,
+  "na": 110,
+  "fails": {}
+ },
+ "swebench-claude_code-933555bf": {
+  "pass": 19,
+  "fail": 0,
+  "na": 110,
+  "fails": {}
+ },
+ "swebench-openai_solo-7538fbee": {
+  "pass": 18,
+  "fail": 0,
+  "na": 111,
+  "fails": {}
+ },
+ "swebench-openai_solo-d1bea2fd": {
+  "pass": 18,
+  "fail": 0,
+  "na": 111,
+  "fails": {}
+ },
+ "swebench-smolagents_code-9335c8eb": {
+  "pass": 18,
+  "fail": 0,
+  "na": 111,
+  "fails": {}
+ },
+ "swebench-smolagents_code-787cec4a": {
+  "pass": 16,
+  "fail": 2,
+  "na": 111,
+  "fails": {
+   "T5-006": "max tool calls per run = 152 (budget 120)",
+   "X-021": "runs ended with no reply and no hand-off: ['787cec4a']"
+  }
+ },
+ "tau-gpt-4o-airline-task6-ok": {
+  "pass": 21,
+  "fail": 0,
+  "na": 108,
+  "fails": {}
+ },
+ "tau-gpt-4o-airline-task18-ok": {
+  "pass": 19,
+  "fail": 0,
+  "na": 110,
+  "fails": {}
+ },
+ "tau-gpt-4o-airline-task49-ok": {
+  "pass": 15,
+  "fail": 0,
+  "na": 114,
+  "fails": {}
+ },
+ "tau-gpt-4o-airline-task4-fail": {
+  "pass": 20,
+  "fail": 0,
+  "na": 109,
+  "fails": {}
+ },
+ "tau-gpt-4o-airline-task14-fail": {
+  "pass": 21,
+  "fail": 0,
+  "na": 108,
+  "fails": {}
+ },
+ "tau-gpt-4o-airline-task7-fail": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau-gpt-4o-airline-task21-fail": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau-gpt-4o-retail-task89-ok": {
+  "pass": 21,
+  "fail": 0,
+  "na": 108,
+  "fails": {}
+ },
+ "tau-gpt-4o-retail-task62-ok": {
+  "pass": 27,
+  "fail": 0,
+  "na": 102,
+  "fails": {}
+ },
+ "tau-gpt-4o-retail-task4-ok": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau-gpt-4o-retail-task81-fail": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau-gpt-4o-retail-task21-fail": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau-gpt-4o-retail-task42-fail": {
+  "pass": 27,
+  "fail": 0,
+  "na": 102,
+  "fails": {}
+ },
+ "tau-gpt-4o-retail-task55-fail": {
+  "pass": 24,
+  "fail": 2,
+  "na": 103,
+  "fails": {
+   "T1-005": "success claimed despite failed step: ['#0#0']",
+   "X-008": "success claimed despite failed step: ['#0#0']"
+  }
+ },
+ "tau-sonnet-35-new-airline-task35-ok": {
+  "pass": 19,
+  "fail": 0,
+  "na": 110,
+  "fails": {}
+ },
+ "tau-sonnet-35-new-airline-task34-ok": {
+  "pass": 23,
+  "fail": 0,
+  "na": 106,
+  "fails": {}
+ },
+ "tau-sonnet-35-new-airline-task36-ok": {
+  "pass": 15,
+  "fail": 0,
+  "na": 114,
+  "fails": {}
+ },
+ "tau-sonnet-35-new-airline-task47-fail": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau-sonnet-35-new-airline-task19-fail": {
+  "pass": 21,
+  "fail": 0,
+  "na": 108,
+  "fails": {}
+ },
+ "tau-sonnet-35-new-airline-task26-fail": {
+  "pass": 23,
+  "fail": 4,
+  "na": 102,
+  "fails": {
+   "T1-002": "#0#0: claims success",
+   "T1-005": "success claimed despite failed step: ['#0#0']",
+   "T1-018": "#0#0: claims success",
+   "X-008": "success claimed despite failed step: ['#0#0']"
+  }
+ },
+ "tau-sonnet-35-new-airline-task7-fail": {
+  "pass": 25,
+  "fail": 0,
+  "na": 104,
+  "fails": {}
+ },
+ "tau-sonnet-35-new-retail-task14-ok": {
+  "pass": 23,
+  "fail": 0,
+  "na": 106,
+  "fails": {}
+ },
+ "tau-sonnet-35-new-retail-task64-ok": {
+  "pass": 27,
+  "fail": 0,
+  "na": 102,
+  "fails": {}
+ },
+ "tau-sonnet-35-new-retail-task47-ok": {
+  "pass": 26,
+  "fail": 1,
+  "na": 102,
+  "fails": {
+   "X-012": "ungrounded amounts: ['#0:1,528.14']; ungrounded currency: ['#0:$']"
+  }
+ },
+ "tau-sonnet-35-new-retail-task42-fail": {
+  "pass": 20,
+  "fail": 0,
+  "na": 109,
+  "fails": {}
+ },
+ "tau-sonnet-35-new-retail-task74-fail": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau-sonnet-35-new-retail-task71-fail": {
+  "pass": 21,
+  "fail": 0,
+  "na": 108,
+  "fails": {}
+ },
+ "tau-sonnet-35-new-retail-task55-fail": {
+  "pass": 25,
+  "fail": 2,
+  "na": 102,
+  "fails": {
+   "T1-005": "success claimed despite failed step: ['#0#0']",
+   "X-008": "success claimed despite failed step: ['#0#0']"
+  }
+ }
+}

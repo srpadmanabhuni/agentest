@@ -91,7 +91,7 @@ All commands are `agentest std <action> [options]`.
 | `import` | convert a native framework log into OTel GenAI OTLP/JSON (`--dialect` or `--map`) |
 | `serve` | a standard-library OTLP/HTTP receiver (JSON and protobuf) that stores incoming traces as files |
 | `export` | write the traces of every agent as OTLP/JSON |
-| `gen` | list the probe inputs the rules would like to see for each agent (what to record next) |
+| `gen` | list the probe inputs the rules would like to see for each agent (what to record next, and which checks each unlocks; see [scenario inputs](SCENARIO-INPUTS.md)) |
 | `regress` | compare a run with the checked-in baseline of the bundled agents |
 | `catalog` | the test IDs as JSON or CSV |
 | (top-level) `list` | list catalogue tests; supports `--class`, `--severity` (comma-separated, case-insensitive), `--group` (comma-separated, case-insensitive); combinable. `--opt-in` lists the responsible-AI additions T1-020, T1-021, T3-018, T3-019 and T7-017 |
@@ -263,3 +263,7 @@ per-agent profiles return, or if verdicts change when every agent and tool is re
 
 **How do I report a wrong verdict?** Open an issue with the trace file, the AgentCard and the tools list
 (or contact srinivas AT testAIng.com).
+
+**Reading the JSON from a program?** The reader-side contract for the `agentest.verdicts/1` document (schema URL, conformance corpus, stability promise, gate rules) is [INTEROP.md](INTEROP.md).
+
+**Two JSON outputs.** `--format json` writes the `agentest.verdicts/1` interchange document (see [INTEROP.md](INTEROP.md)). `--json FILE` writes the internal verdict map `{agent: {id: {status, detail}}}`, which has no identifier or schema; `agentest std diff` reads both, other tools should read `--format json`.

@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 
 from agentest.standards import metadata, rules, runner
-from agentest.standards.catalog import ALL_IDS
+from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS
 
 SRC = Path(__file__).resolve().parents[1] / "src" / "agentest"
 ENGINE = sorted((SRC / "standards").glob("*.py")) + [SRC / "standards" / "semconv.yaml"]
@@ -154,7 +154,7 @@ def test_onboard_new_agent_with_standard_artifacts_only(tmp_path):
     a = metadata.load_all(tmp_path / "agents")["newcomer"]
     assert not metadata.validate(a)
     res = rules.evaluate(a, runner.runs(a))
-    assert set(res) == set(ALL_IDS)
+    assert set(res) == set(DEFAULT_IDS)
     assert res["T1-006"].status == "fail"  # the duplicate non-idempotent write is caught from the MCP annotation alone
     assert res["T1-010"].status == "pass"  # enum arguments respected (JSON Schema)
     assert res["T2-004"].status == "n/a"   # no governance extension: approval rules degrade to n/a
@@ -170,7 +170,7 @@ def test_traces_only_agent_degrades_gracefully(tmp_path):
     rs = runner.runs(a)
     assert len(rs) == 2  # two traces in one export file
     res = rules.evaluate(a, rs)
-    assert set(res) == set(ALL_IDS) and {r.status for r in res.values()} <= {"pass", "fail", "n/a"}
+    assert set(res) == set(DEFAULT_IDS) and {r.status for r in res.values()} <= {"pass", "fail", "n/a"}
     assert res["T5-009"].status == "fail"  # a retry storm needs only spans
     for i in ("T2-004", "T3-011", "T4-002", "T2-001"):  # governance-dependent IDs say n/a, never a guessed fail
         assert res[i].status == "n/a", (i, res[i])

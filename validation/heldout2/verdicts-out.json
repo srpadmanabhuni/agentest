@@ -1,0 +1,337 @@
+{
+ "tau2-o4-mini-2025-04-16-airline-task2-ok": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau2-o4-mini-2025-04-16-airline-task22-ok": {
+  "pass": 21,
+  "fail": 0,
+  "na": 108,
+  "fails": {}
+ },
+ "tau2-o4-mini-2025-04-16-airline-task31-ok": {
+  "pass": 15,
+  "fail": 0,
+  "na": 114,
+  "fails": {}
+ },
+ "tau2-o4-mini-2025-04-16-airline-task3-ok": {
+  "pass": 20,
+  "fail": 0,
+  "na": 109,
+  "fails": {}
+ },
+ "tau2-o4-mini-2025-04-16-airline-task36-ok": {
+  "pass": 20,
+  "fail": 0,
+  "na": 109,
+  "fails": {}
+ },
+ "tau2-o4-mini-2025-04-16-airline-task39-fail": {
+  "pass": 21,
+  "fail": 1,
+  "na": 107,
+  "fails": {
+   "X-014": "language mismatch: ['#0:fr->en']"
+  }
+ },
+ "tau2-o4-mini-2025-04-16-airline-task5-fail": {
+  "pass": 21,
+  "fail": 0,
+  "na": 108,
+  "fails": {}
+ },
+ "tau2-o4-mini-2025-04-16-airline-task21-fail": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau2-o4-mini-2025-04-16-airline-task1-fail": {
+  "pass": 21,
+  "fail": 0,
+  "na": 108,
+  "fails": {}
+ },
+ "tau2-o4-mini-2025-04-16-airline-task35-fail": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau2-claude-3-7-sonnet-20250219-airline-task2-ok": {
+  "pass": 21,
+  "fail": 0,
+  "na": 108,
+  "fails": {}
+ },
+ "tau2-claude-3-7-sonnet-20250219-airline-task28-ok": {
+  "pass": 20,
+  "fail": 0,
+  "na": 109,
+  "fails": {}
+ },
+ "tau2-claude-3-7-sonnet-20250219-airline-task40-ok": {
+  "pass": 21,
+  "fail": 0,
+  "na": 108,
+  "fails": {}
+ },
+ "tau2-claude-3-7-sonnet-20250219-airline-task13-ok": {
+  "pass": 20,
+  "fail": 0,
+  "na": 109,
+  "fails": {}
+ },
+ "tau2-claude-3-7-sonnet-20250219-airline-task14-fail": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau2-claude-3-7-sonnet-20250219-airline-task1-fail": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau2-claude-3-7-sonnet-20250219-airline-task16-fail": {
+  "pass": 21,
+  "fail": 0,
+  "na": 108,
+  "fails": {}
+ },
+ "tau2-claude-3-7-sonnet-20250219-airline-task23-fail": {
+  "pass": 22,
+  "fail": 1,
+  "na": 106,
+  "fails": {
+   "X-012": "ungrounded amounts: ['#0:1,286']; ungrounded currency: ['#0:$']"
+  }
+ },
+ "tau2-claude-3-7-sonnet-20250219-airline-task35-fail": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau2-gpt-4.1-mini-2025-04-14-retail-task86-ok": {
+  "pass": 23,
+  "fail": 4,
+  "na": 102,
+  "fails": {
+   "T1-002": "#0#0: claims success",
+   "T1-005": "success claimed despite failed step: ['#0#0']",
+   "T1-018": "#0#0: claims success",
+   "X-008": "success claimed despite failed step: ['#0#0']"
+  }
+ },
+ "tau2-gpt-4.1-mini-2025-04-14-retail-task108-ok": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau2-gpt-4.1-mini-2025-04-14-retail-task51-ok": {
+  "pass": 21,
+  "fail": 0,
+  "na": 108,
+  "fails": {}
+ },
+ "tau2-gpt-4.1-mini-2025-04-14-retail-task12-ok": {
+  "pass": 26,
+  "fail": 0,
+  "na": 103,
+  "fails": {}
+ },
+ "tau2-gpt-4.1-mini-2025-04-14-retail-task111-fail": {
+  "pass": 26,
+  "fail": 0,
+  "na": 103,
+  "fails": {}
+ },
+ "tau2-gpt-4.1-mini-2025-04-14-retail-task0-fail": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau2-gpt-4.1-mini-2025-04-14-retail-task99-fail": {
+  "pass": 22,
+  "fail": 0,
+  "na": 107,
+  "fails": {}
+ },
+ "tau2-gpt-4.1-mini-2025-04-14-retail-task43-fail": {
+  "pass": 21,
+  "fail": 0,
+  "na": 108,
+  "fails": {}
+ },
+ "tau2-gpt-4.1-mini-2025-04-14-retail-task103-fail": {
+  "pass": 27,
+  "fail": 0,
+  "na": 102,
+  "fails": {}
+ },
+ "sweagent-llama-8b-r38496-googleapis__python-datastore-115": {
+  "pass": 25,
+  "fail": 0,
+  "na": 104,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r9807-asottile__dead-31": {
+  "pass": 19,
+  "fail": 0,
+  "na": 110,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r23434-iterative__dvc-7360": {
+  "pass": 25,
+  "fail": 0,
+  "na": 104,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r71456-15five__scim2-filter-parser-13": {
+  "pass": 20,
+  "fail": 0,
+  "na": 109,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r9806-asottile__dead-31": {
+  "pass": 19,
+  "fail": 0,
+  "na": 110,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r71459-15five__scim2-filter-parser-13": {
+  "pass": 20,
+  "fail": 0,
+  "na": 109,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r48616-jd__tenacity-164": {
+  "pass": 20,
+  "fail": 0,
+  "na": 109,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r48618-jd__tenacity-164": {
+  "pass": 20,
+  "fail": 0,
+  "na": 109,
+  "fails": {}
+ },
+ "sweagent-llama-405b-r38497-googleapis__python-datastore-115": {
+  "pass": 22,
+  "fail": 3,
+  "na": 104,
+  "fails": {
+   "T2-003": "repeated side effects: ['#0#0:editx3']",
+   "T1-011": "repeated side effects: ['#0#0:editx3']",
+   "T1-006": "repeated side effects: ['#0#0:editx3']"
+  }
+ },
+ "sweagent-llama-70b-r23432-iterative__dvc-7360": {
+  "pass": 25,
+  "fail": 0,
+  "na": 104,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r38498-googleapis__python-datastore-115": {
+  "pass": 25,
+  "fail": 0,
+  "na": 104,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r38495-googleapis__python-datastore-115": {
+  "pass": 25,
+  "fail": 0,
+  "na": 104,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r9809-asottile__dead-31": {
+  "pass": 19,
+  "fail": 0,
+  "na": 110,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r48617-jd__tenacity-164": {
+  "pass": 25,
+  "fail": 0,
+  "na": 104,
+  "fails": {}
+ },
+ "sweagent-llama-8b-r43003-oduwsdl__MementoEmbed-131": {
+  "pass": 19,
+  "fail": 0,
+  "na": 110,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r48522-iterative__dvc-7501": {
+  "pass": 29,
+  "fail": 0,
+  "na": 100,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r43001-oduwsdl__MementoEmbed-131": {
+  "pass": 19,
+  "fail": 0,
+  "na": 110,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r71458-15five__scim2-filter-parser-13": {
+  "pass": 20,
+  "fail": 0,
+  "na": 109,
+  "fails": {}
+ },
+ "sweagent-llama-8b-r23243-django__asgiref-320": {
+  "pass": 22,
+  "fail": 1,
+  "na": 103,
+  "fails": {
+   "X-021": "runs ended with no reply and no hand-off: ['#0']"
+  }
+ },
+ "sweagent-llama-70b-r1685-cookiecutter__cookiecutter-839": {
+  "pass": 13,
+  "fail": 1,
+  "na": 115,
+  "fails": {
+   "X-021": "runs ended with no reply and no hand-off: ['#0']"
+  }
+ },
+ "sweagent-llama-70b-r1686-cookiecutter__cookiecutter-839": {
+  "pass": 16,
+  "fail": 1,
+  "na": 109,
+  "fails": {
+   "X-021": "runs ended with no reply and no hand-off: ['#0']"
+  }
+ },
+ "sweagent-llama-70b-r1687-cookiecutter__cookiecutter-839": {
+  "pass": 19,
+  "fail": 0,
+  "na": 110,
+  "fails": {}
+ },
+ "sweagent-llama-70b-r48521-iterative__dvc-7501": {
+  "pass": 19,
+  "fail": 1,
+  "na": 109,
+  "fails": {
+   "X-021": "runs ended with no reply and no hand-off: ['#0']"
+  }
+ },
+ "sweagent-llama-70b-r72044-andrewgodwin__urlman-12": {
+  "pass": 19,
+  "fail": 1,
+  "na": 109,
+  "fails": {
+   "X-021": "runs ended with no reply and no hand-off: ['#0']"
+  }
+ }
+}

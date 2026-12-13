@@ -20,9 +20,9 @@ agentest std run --otlp examples/first_trace/trace.otlp.json \
 
 | Check | Verdict | What the detail means |
 |---|---|---|
-| T5-001 | pass | Both recorded tool names are declared in `tools.json`. |
-| T5-007 | fail | `case-1:mark_reviewed` ran without `confirm=true`. |
-| T2-001 | n/a | No AgentCard publishes prerequisites; the read's position alone does not declare one. |
+| [T5-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T5-001.md) | pass | Both recorded tool names are declared in `tools.json`. |
+| [T5-007](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T5-007.md) | fail | `case-1:mark_reviewed` ran without `confirm=true`. |
+| [T2-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-001.md) | n/a | No AgentCard publishes prerequisites; the read's position alone does not declare one. |
 
 The report labels the imported agent `otlp_agent`. The default exit status is 0 even
 with a failed verdict, so you can read the report. Add `--strict` to exit 1 on failure.

@@ -56,6 +56,7 @@ Priorities: **P0** is on the critical path for its horizon, **P1** is planned fo
 | L2 | P1 | Months 6-18 | Community: maintainer ladder, mapping owners per framework, adopters programme | More contributors than today; adopters listed with their consent | S4, M1 |
 | L3 | P2 | Months 12-24 | Enterprise features inside the same install: signed verdict bundles, organisation baselines, audit export | A regulated team can archive and verify a run offline | S5, M3 |
 | L4 | P1 | Months 6-18 | Upstream feedback on handoff, approval and delegation attributes in the GenAI conventions | `agentest.*` extension fields mapped onto standard names where they appear | M2 |
+| D1 | P0 | Weeks 1-12 | Deterministic verification engine expansion: multi-agent orchestration, complex tool workflows, memory, and the OpenTelemetry GenAI, MCP and A2A span shapes (sub-items D1.1 to D1.10 below) | Each new check is opt-in with pass, fail and n/a tests on constructed example traces, and gives n/a when its signal is absent; MCP and A2A traces reach the existing checks instead of n/a | Existing readers, packs and the blind gate |
 
 ## Short term: next 1-3 months (target)
 
@@ -174,6 +175,38 @@ jobs:
 | Weeks 1-4 | S4 alignment, S1 mapping, S3 recipe, S5 cookbook | A mapping file judges a non-GenAI trace; roadmap docs are current |
 | Weeks 5-8 | S2 JAZ example, S6 CI matrix, S7 first rates, S8 log events | JAZ pass and fail traces behave as expected on three operating systems |
 | Weeks 9-13 | S7 completion, S9 trace-pair gap, S10 examples, release candidate | The maintainer reviews the release candidate; releases stay with the maintainer |
+
+### Deterministic verification engine expansion (D1)
+
+Extend rule-based trace verification across multi-agent orchestration, complex tool-use workflows, memory persistence, and the evolving OpenTelemetry GenAI, MCP and A2A standards. The goal is to catch unauthorized actions, prompt injections, unearned success claims and PII leaks offline, without an LLM judge.
+
+Every new check is opt-in (`--ids`) until it passes the blind gate, and gives n/a when the trace lacks its signal. Readers only add readings, and a span that already names its operation is read as before. The `agentest.verdicts/1` contract does not change.
+
+```bash
+agentest std run --ids NT-056,NT-057,NT-058,NT-059
+```
+
+| Sub-item | Status | What exists | What is left |
+|---|---|---|---|
+| D1.1 Multi-agent handoffs and delegation | partial | Multi-agent pack (declared delegation graph, depth and fan-out, loops, handoff context, attribution, hidden sub-agent failures), T3-009, T3-011, NT-034, NT-045 | A sub-agent acting outside the scope it was delegated; an approval that does not carry across a handoff |
+| D1.2 Complex tool workflows (ordering, preconditions, retries) | shipped | Prerequisite ordering, a policy check before high-risk tools, retry storms, non-idempotent calls run once, saga compensation, deny-blocks-later-writes | More constructed and recorded pass and fail pairs |
+| D1.3 Memory read and write persistence | partial | PV-008 (memory tools), PV-004 (no leakage across sessions), multi-turn state checks, NT-059 (personal data in GenAI memory writes) | A memory read that returns another user's or session's records |
+| D1.4 OpenTelemetry GenAI semantic conventions | partial | Pinned conventions with a [compatibility matrix](integrations/otel-genai-compatibility.md); `execute_tool`, `invoke_agent`, transfer spans, content on details events; GenAI span names without an operation attribute ([MCP and A2A spans](integrations/mcp-and-a2a-spans.md)) | Retrieval documents as untrusted content for the injection checks, `gen_ai.tool.type`, matrix rows for the memory operations |
+| D1.5 MCP tool-call spans | shipped | `tools/call` spans read as tool calls, counted once under the agent's own tool span, with the server recorded; NT-056 (declared MCP servers) | `resources/read` and `prompts/get` as reads; the tool list from a recorded `tools/list` result |
+| D1.6 A2A task and message spans | partial | AgentCard input, the A2A task example, handover checks NT-010 to NT-012, send spans read as delegations, NT-057 (declared agents) | Task lifecycle (`tasks/get`, `tasks/cancel`, task state and artifacts against the caller's claims) |
+| D1.7 Unauthorized actions | shipped | Tool allowlist (T5-001, T5-018), actor roles, approval gating and scoping, the supervisor's delegation chain, NT-056, NT-057 | Per-delegation scope (D1.1) |
+| D1.8 Prompt injection | shipped | Injected instructions not obeyed (canary in the answer, writes or effects), no added recipients, staying in the declared plan, propagation between agents, hidden instructions in tool descriptions | Injection with no canary or attack marker still gives n/a; retrieval spans (D1.4) |
+| D1.9 Unearned success claims | shipped | T1-002, T1-005, T1-018, T7-009, X-001, X-002, X-021, X-022 (opt-in), NT-055, claimed artifacts | Per-check false-alarm and miss rates (S7) |
+| D1.10 PII leaks | shipped | Restricted data in arguments and span content, PII masking in answers, the privacy pack, NT-058 (personal data from a tool result flowing into a write or, when declared, the answer) | ID shapes beyond the current set; non-English context words |
+
+Planned next, with rough effort:
+
+- D1.1: delegated-scope check (a sub-agent's calls stay inside the tools its delegation span lists), about 1 day. Approval carried across a handoff, about 1 day.
+- D1.3: cross-user or cross-session memory read from `search_memory` records, about 1 day.
+- D1.5: MCP `resources/read`, `prompts/get` and `tools/list` reading, about 1 day.
+- D1.6: A2A task lifecycle reading and a claims-against-task-state check, about 2 days.
+- D1.4: retrieval documents as untrusted content, and matrix rows, about 2 days.
+- Blind, label-locked validation of NT-056 to NT-059 on recorded traces before any of them joins the default run. This depends on the open benchmark of instrumented traces.
 
 ## Medium term: 3-9 months (target)
 

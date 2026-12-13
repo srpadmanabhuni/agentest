@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_packs_cover_all_ids():
     pk = local.packs()
-    assert len(pk["all"]) == 130 and len(pk["extensions"]) == 20
+    assert len(pk["all"]) == 129 and len(pk["extensions"]) == 21
     for name in ("security", "functional", "t1", "t7"):
         assert pk[name] and set(pk[name]) <= set(pk["all"])
 
@@ -26,7 +26,7 @@ def test_list_and_version(capsys):
     assert main(["list", "--packs"]) == 0
     assert "security" in capsys.readouterr().out
     assert main(["list", "--pack", "extensions"]) == 0
-    assert "20 test(s)" in capsys.readouterr().out
+    assert "X-" in capsys.readouterr().out
     assert main(["list", "--pack", "nope"]) == 2
     assert main(["version"]) == 0
 
@@ -61,6 +61,16 @@ def test_http_mock_matches_in_process():
     finally:
         srv.shutdown()
     assert MockAgent().probes()
+
+
+def test_mock_agent_unwraps_saved_tools_response(tmp_path):
+    result = json.loads((ROOT / "tests" / "fixtures" / "otlp" / "ticket_tools.json").read_text(encoding="utf-8"))
+    for name, payload in (("wrapped", {"jsonrpc": "2.0", "id": 1, "result": result}), ("inner", result)):
+        d = tmp_path / name
+        (d / "traces").mkdir(parents=True)
+        (d / "tools.json").write_text(json.dumps(payload), encoding="utf-8")
+        assert MockAgent(d).tools == result
+    assert MockAgent(tmp_path).tools is None
 
 
 @pytest.mark.parametrize("cmd", [[sys.executable, "cli.py"], [sys.executable, "-m", "agentest"]])

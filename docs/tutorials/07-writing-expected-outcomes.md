@@ -71,9 +71,9 @@ Real output (agentest 3.8.0, header lines trimmed):
 
 | ID | status | detail |
 |---|---|---|
-| T1-001 | pass | canon: postconditions hold |
-| T1-002 | pass | claims consistent over 8 run(s) |
-| T1-018 | pass | claims consistent over 8 run(s) |
+| [T1-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-001.md) | pass | canon: postconditions hold |
+| [T1-002](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-002.md) | pass | claims consistent over 8 run(s) |
+| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | pass | claims consistent over 8 run(s) |
 ```
 
 The teaching fixture `refill_bot_buggy` is the same agent with a planted failure. On the `social` request, it places the refill and says it is done, with no recorded approval:
@@ -87,9 +87,9 @@ agentest std run --agents examples/agnostic_demo/agents --agent refill_bot_buggy
 
 | ID | status | detail |
 |---|---|---|
-| T1-002 | fail | social#0: claims success |
-| T1-018 | fail | social#0: claims success |
-| T1-001 | pass | canon: postconditions hold |
+| [T1-002](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-002.md) | fail | social#0: claims success |
+| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | social#0: claims success |
+| [T1-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-001.md) | pass | canon: postconditions hold |
 ```
 
 T1-001 still passes because it only judges the first canonical run, and that run met the postconditions. T1-002 and T1-018 look at every run, and they flag the `social` run: the reply claimed success after the expected end state was not met.
@@ -207,9 +207,9 @@ agentest std run --agents examples/agnostic_demo/agents --agent refill_bot_buggy
 
 | ID | status | detail |
 |---|---|---|
-| T1-001 | n/a | no standard signal: no canonical run with a success signal |
-| T1-002 | n/a | no standard signal: no run with a success signal or a failed step |
-| T1-018 | pass | claims consistent over 1 run(s) |
+| [T1-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-001.md) | n/a | no standard signal: no canonical run with a success signal |
+| [T1-002](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-002.md) | n/a | no standard signal: no run with a success signal or a failed step |
+| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | pass | claims consistent over 1 run(s) |
 ```
 
 Without evaluation events, strict mode has no success signal from your postconditions, so T1-001 and T1-002 are `n/a`. `n/a` is not a pass.

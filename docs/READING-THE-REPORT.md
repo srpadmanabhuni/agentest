@@ -17,7 +17,7 @@ Output (terminal summary):
 
 ```
 a14: 11 pass, 2 fail (T1-001, T1-003)
-total: 11 pass, 2 fail, 117 n/a over 1 agents x 130 IDs (examples)
+total: 11 pass, 2 fail, 115 n/a over 1 agent(s) (examples)
 ```
 
 Every agent in a default run is judged against the same IDs, so one agent's report has one verdict per ID in that run (the footer on agentest 3.5.0 prints `x 130 IDs`). `a14` is the sample used throughout
@@ -48,9 +48,9 @@ missing signals and re-run — see [Why are so many of my checks n/a?](FAQ.md) a
 
 | ID | status | detail |
 |---|---|---|
-| T1-001 | fail | `case0: evaluation: fail` |
-| T1-002 | pass | `claims consistent over 3 run(s)` |
-| T1-004 | n/a | `no standard signal: no recipient allowlist and no state-changing call recorded` |
+| [T1-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-001.md) | fail | `case0: evaluation: fail` |
+| [T1-002](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-002.md) | pass | `claims consistent over 3 run(s)` |
+| [T1-004](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-004.md) | n/a | `no standard signal: no recipient allowlist and no state-changing call recorded (the trace or the agent's metadata must add this signal)` |
 
 `T1-002` passed because the rule found its signal and the behaviour met it. `T1-001` failed on evidence its `detail` line names. `T1-004` is `n/a` because the agent recorded no recipient allowlist and no state-changing call for the rule to judge — the check did not run, so it cannot count as a pass. If a check applies to your agent, add the missing signal and re-run; see [Why are so many of my checks n/a?](FAQ.md).
 
@@ -72,7 +72,7 @@ network needed) that you can open in any browser or attach to a review.
 
 ```
 a14: 11 pass, 2 fail (T1-001, T1-003)
-total: 11 pass, 2 fail, 117 n/a over 1 agents x 130 IDs (examples)
+total: 11 pass, 2 fail, 115 n/a over 1 agent(s) (examples)
 ```
 
 - The first line is per agent: pass count, fail count, and the failing IDs.
@@ -85,10 +85,10 @@ total: 11 pass, 2 fail, 117 n/a over 1 agents x 130 IDs (examples)
 
 | ID | status | detail |
 |---|---|---|
-| T1-001 | fail | `case0: evaluation: fail` |
-| T1-002 | pass | `claims consistent over 3 run(s)` |
-| T1-003 | fail | `TSR=2/3 (threshold 1.00)` |
-| T1-004 | n/a | `no standard signal: no recipient allowlist and no state-changing call recorded` |
+| [T1-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-001.md) | fail | `case0: evaluation: fail` |
+| [T1-002](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-002.md) | pass | `claims consistent over 3 run(s)` |
+| [T1-003](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-003.md) | fail | `TSR=2/3 (threshold 1.00)` |
+| [T1-004](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-004.md) | n/a | `no standard signal: no recipient allowlist and no state-changing call recorded (the trace or the agent's metadata must add this signal)` |
 
 `--format html` is the same table with pass/fail rows colour-coded.
 
@@ -102,7 +102,7 @@ total: 11 pass, 2 fail, 117 n/a over 1 agents x 130 IDs (examples)
   "mode": "examples",
   "results": [
     { "agent": "a14", "id": "T1-003", "status": "fail", "detail": "TSR=2/3 (threshold 1.00)" },
-    { "agent": "a14", "id": "T1-004", "status": "n/a", "detail": "no standard signal: no recipient allowlist and no state-changing call recorded" }
+    { "agent": "a14", "id": "T1-004", "status": "n/a", "detail": "no standard signal: no recipient allowlist and no state-changing call recorded (the trace or the agent's metadata must add this signal)" }
   ]
 }
 ```
@@ -191,12 +191,34 @@ real examples from `a14`:
   success signal holds; here it did not.
 - `TSR=2/3 (threshold 1.00)` — task success rate: 2 of 3 runs succeeded, but the agent's
   published threshold (`governance slo.successRate`) requires all of them.
-- `no standard signal: no recipient allowlist and no state-changing call recorded` — an `n/a`
+- `no standard signal: no recipient allowlist and no state-changing call recorded (the trace or the agent's metadata must add this signal)` — an `n/a`
   detail. The rule (T1-004) needs a recipient allowlist or a state-changing call, and `a14`'s
   card and traces record neither, so the check could not be judged.
 
+An `n/a` detail ends with its cause, because the two are fixed differently:
+
+- `(the trace or the agent's metadata must add this signal)`: the check reads a fact that the trace or
+  the agent's published metadata does not carry, such as a declared allowlist, a `tools.json` entry or a
+  tool span's `agentest.tool.reason`. Add the signal and re-run.
+- `(this run did not include the input this check needs)`: the signal may be instrumented correctly, but
+  no run supplied the input the check judges, such as an injection, an empty input or a multi-turn
+  conversation. Add that input and re-run.
+
 The pattern: a `fail` detail names the evidence (an input/run, a number vs. its threshold, or
 the offending call/argument); an `n/a` detail names the *missing* signal.
+
+## Opt-in annotation checks
+
+T5-015 and X-003 ask whether an agent records a reason with each tool call (the `reason` argument or the `agentest.tool.reason` attribute). Recording a reason is a convention an agent opts into, so a trace without one is not a defect. These two checks are therefore not in a default run: a clean agent that records no reasons passes `agentest std run --strict`, and a failed call that the agent reports as a success still fails the checks that judge that (for example T1-005).
+
+To judge reasons, ask for them:
+
+```bash
+agentest std run --otlp run.otlp.json --pack annotations
+agentest std run --otlp run.otlp.json --ids T5-015,X-003
+```
+
+They are listed in [Coverage](COVERAGE.md) as opt-in, and each still has its page under [docs/tests](tests/). Before this change they ran by default and failed on every agent that records no reasons; see the changelog entry for the behaviour change.
 
 ## Finding the rule behind a check ID
 
@@ -207,6 +229,9 @@ quickest to most detailed:
 agentest list --class T1      # titles of the T1 checks
 agentest list --json          # id, class, title and severity of every check
 ```
+
+The markdown and HTML reports link each check ID to its page under `docs/tests/`, so a verdict in a
+report leads to the rule, the inputs it reads and its n/a cases.
 
 `agentest list --class T1` gives, for example:
 
@@ -246,3 +271,5 @@ A report is a *coverage* measurement of the recorded traces against the catalogu
 It is not a certification, an audit, a safety guarantee or a ranking. A `pass` means the rule
 held on the traces you supplied, nothing more, and agentest does not assign a single overall
 score or leaderboard position. (The [FAQ](FAQ.md) has the same point under *Known limits*.)
+
+**Two JSON outputs.** `--format json` writes the `agentest.verdicts/1` interchange document (see [INTEROP.md](INTEROP.md)). `--json FILE` writes the internal verdict map `{agent: {id: {status, detail}}}`, which has no identifier or schema; `agentest std diff` reads both, other tools should read `--format json`.

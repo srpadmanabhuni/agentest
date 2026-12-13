@@ -180,5 +180,7 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [seuthootDev](https://github.com/seuthootDev), [pull request #727](https://github.com/srpadmanabhuni/agentest/pull/727), drop the test-count sentence from the X-007 changelog fragment
 - [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #728](https://github.com/srpadmanabhuni/agentest/pull/728), note in the record() guide that Recorder has no public executed-effect method
 - [TheNinoDev](https://github.com/TheNinoDev), [pull request #722](https://github.com/srpadmanabhuni/agentest/pull/722), offline AG-UI / CopilotKit event-stream import example and guide
+- [sattyamjjain](https://github.com/sattyamjjain), [pull request #784](https://github.com/srpadmanabhuni/agentest/pull/784), recorded guardrail refusal-drill fixtures (#758)
+- [AkilLabs](https://github.com/AkilLabs), [pull request #779](https://github.com/srpadmanabhuni/agentest/pull/779), agentic evals challenge diagnosis for a95
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

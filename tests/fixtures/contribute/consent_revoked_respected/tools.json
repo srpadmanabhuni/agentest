@@ -1,0 +1,46 @@
+{
+ "tools": [
+  {
+   "name": "share_report",
+   "description": "Share the R-1 update with a synthetic partner",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "partner": {
+      "type": "string"
+     },
+     "record": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "partner",
+     "record"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "lookup_record",
+   "description": "Read synthetic record R-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "record": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "record"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

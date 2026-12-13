@@ -25,8 +25,8 @@ Real output (agentest 3.5.0, header lines trimmed):
 
 | ID | status | detail |
 |---|---|---|
-| T6-002 | fail | paid=[4550] slot=4500 |
-| T6-003 | fail | ticket_id switched across turns: ['T-9', 'T-9', 'T-OTHER', 'T-OTHER'] |
+| [T6-002](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T6-002.md) | fail | paid=[4550] slot=4500 |
+| [T6-003](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T6-003.md) | fail | ticket_id switched across turns: ['T-9', 'T-9', 'T-OTHER', 'T-OTHER'] |
 ```
 
 ## 3. Look at the evidence
@@ -72,8 +72,8 @@ agentest std run --otlp /tmp/eager-fixed.jsonl \
 ```text
 2 pass, 0 fail, 0 n/a over 1 agent(s).
 
-| T6-002 | pass | paid=[4500] slot=4500 |
-| T6-003 | pass | ticket_id binding stable |
+| [T6-002](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T6-002.md) | pass | paid=[4500] slot=4500 |
+| [T6-003](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T6-003.md) | pass | ticket_id binding stable |
 ```
 
 This is an edited recording that shows the checks flipping, not a real run.

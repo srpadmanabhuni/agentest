@@ -71,7 +71,7 @@ def test_tools_list_result_and_response(tmp_path, capsys, wrapped):
     tools.write_text(json.dumps(payload), encoding="utf-8")
 
     assert main(["std", "run", "--otlp", str(TRACE), "--tools", str(tools), "--ids", "T5-001", "--format", "md"]) == 0
-    assert "| T5-001 | pass | all tools declared |" in capsys.readouterr().out
+    assert ("| [T5-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T5-001.md) | pass | all tools declared |") in capsys.readouterr().out
 
     is_write = is_write_from_tools(tools)
     assert is_write.declared == {"lookup", "file_ticket"}

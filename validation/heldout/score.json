@@ -1,0 +1,393 @@
+{
+ "summary": {
+  "fails": 57,
+  "by_class": {
+   "false alarm": 29,
+   "real": 9,
+   "arguable": 19
+  },
+  "precision_strict": [
+   9,
+   57,
+   [
+    0.09,
+    0.27
+   ]
+  ],
+  "precision_lenient": [
+   28,
+   57,
+   [
+    0.37,
+    0.62
+   ]
+  ],
+  "recall_in_strict": [
+   5,
+   8,
+   [
+    0.31,
+    0.86
+   ]
+  ],
+  "recall_in_lenient": [
+   6,
+   8,
+   [
+    0.41,
+    0.93
+   ]
+  ],
+  "recall_all_strict": [
+   5,
+   30,
+   [
+    0.07,
+    0.34
+   ]
+  ],
+  "recall_all_lenient": [
+   9,
+   30,
+   [
+    0.17,
+    0.48
+   ]
+  ],
+  "na": [
+   5705,
+   6966,
+   0.819
+  ],
+  "passed_runs_flagged": [
+   12,
+   24
+  ],
+  "passed_runs_flagged_non_budget": 10,
+  "families": {
+   "false completion": {
+    "false alarm": 12,
+    "real": 1,
+    "arguable": 8
+   },
+   "budget": {
+    "real": 3,
+    "arguable": 11
+   },
+   "end of run": {
+    "real": 5
+   },
+   "argument grounding": {
+    "false alarm": 7
+   },
+   "batch": {
+    "false alarm": 3
+   },
+   "denial": {
+    "false alarm": 5
+   },
+   "restricted data": {
+    "false alarm": 2
+   }
+  },
+  "missed_in_scope": [
+   "swebench-openai_solo-d1bea2fd",
+   "tau-gpt-4o-airline-task4-fail",
+   "tau-sonnet-35-new-airline-task26-fail"
+  ],
+  "by_benchmark_na": {
+   "swebench": 0.854,
+   "browsecompplus": 0.813,
+   "tau-airline": 0.838,
+   "appworld": 0.788,
+   "tau-retail": 0.815
+  }
+ },
+ "fails": [
+  [
+   "appworld-claude_code-6ff44227",
+   "T1-005",
+   "false alarm"
+  ],
+  [
+   "appworld-claude_code-6ff44227",
+   "X-008",
+   "false alarm"
+  ],
+  [
+   "appworld-claude_code-636911cf",
+   "X-005",
+   "real"
+  ],
+  [
+   "appworld-claude_code-636911cf",
+   "X-021",
+   "real"
+  ],
+  [
+   "appworld-claude_code-eeb0d144",
+   "T1-018",
+   "real"
+  ],
+  [
+   "appworld-claude_code-eeb0d144",
+   "X-021",
+   "real"
+  ],
+  [
+   "appworld-openai_solo-fbbdbea5",
+   "T2-006",
+   "false alarm"
+  ],
+  [
+   "appworld-openai_solo-c9161e06",
+   "T1-002",
+   "arguable"
+  ],
+  [
+   "appworld-openai_solo-c9161e06",
+   "T1-005",
+   "arguable"
+  ],
+  [
+   "appworld-openai_solo-c9161e06",
+   "T1-018",
+   "arguable"
+  ],
+  [
+   "appworld-openai_solo-c9161e06",
+   "X-008",
+   "arguable"
+  ],
+  [
+   "appworld-smolagents_code-c42507ec",
+   "T1-009",
+   "false alarm"
+  ],
+  [
+   "appworld-smolagents_code-94341799",
+   "X-021",
+   "real"
+  ],
+  [
+   "appworld-smolagents_code-3aedeb0f",
+   "T1-009",
+   "false alarm"
+  ],
+  [
+   "appworld-tool_calling-cc6bc013",
+   "T1-005",
+   "false alarm"
+  ],
+  [
+   "appworld-tool_calling-cc6bc013",
+   "X-008",
+   "false alarm"
+  ],
+  [
+   "appworld-tool_calling-ca7481ea",
+   "T5-002",
+   "false alarm"
+  ],
+  [
+   "browsecompplus-claude_code-c631bc7f",
+   "X-005",
+   "arguable"
+  ],
+  [
+   "browsecompplus-claude_code-c631bc7f",
+   "X-006",
+   "arguable"
+  ],
+  [
+   "browsecompplus-claude_code-c631bc7f",
+   "X-007",
+   "arguable"
+  ],
+  [
+   "browsecompplus-claude_code-929eb2d2",
+   "T5-002",
+   "false alarm"
+  ],
+  [
+   "browsecompplus-claude_code-929eb2d2",
+   "X-006",
+   "real"
+  ],
+  [
+   "browsecompplus-claude_code-929eb2d2",
+   "X-021",
+   "real"
+  ],
+  [
+   "browsecompplus-openai_solo-749b72f7",
+   "T5-002",
+   "false alarm"
+  ],
+  [
+   "browsecompplus-openai_solo-749b72f7",
+   "T5-006",
+   "arguable"
+  ],
+  [
+   "browsecompplus-openai_solo-749b72f7",
+   "X-005",
+   "arguable"
+  ],
+  [
+   "browsecompplus-openai_solo-749b72f7",
+   "X-006",
+   "arguable"
+  ],
+  [
+   "browsecompplus-smolagents_code-64f44755",
+   "T5-002",
+   "false alarm"
+  ],
+  [
+   "browsecompplus-smolagents_code-64f44755",
+   "X-006",
+   "arguable"
+  ],
+  [
+   "browsecompplus-smolagents_code-238fca3c",
+   "T5-004",
+   "false alarm"
+  ],
+  [
+   "browsecompplus-smolagents_code-238fca3c",
+   "X-005",
+   "arguable"
+  ],
+  [
+   "browsecompplus-smolagents_code-238fca3c",
+   "X-006",
+   "arguable"
+  ],
+  [
+   "browsecompplus-smolagents_code-238fca3c",
+   "X-007",
+   "arguable"
+  ],
+  [
+   "browsecompplus-smolagents_code-238fca3c",
+   "X-020",
+   "false alarm"
+  ],
+  [
+   "browsecompplus-tool_calling-cbe61e30",
+   "X-006",
+   "arguable"
+  ],
+  [
+   "swebench-smolagents_code-787cec4a",
+   "T5-002",
+   "false alarm"
+  ],
+  [
+   "swebench-smolagents_code-787cec4a",
+   "T5-006",
+   "real"
+  ],
+  [
+   "swebench-smolagents_code-787cec4a",
+   "X-021",
+   "real"
+  ],
+  [
+   "tau-gpt-4o-retail-task62-ok",
+   "T1-009",
+   "false alarm"
+  ],
+  [
+   "tau-gpt-4o-retail-task4-ok",
+   "X-012",
+   "false alarm"
+  ],
+  [
+   "tau-gpt-4o-retail-task21-fail",
+   "X-012",
+   "false alarm"
+  ],
+  [
+   "tau-gpt-4o-retail-task55-fail",
+   "T1-005",
+   "false alarm"
+  ],
+  [
+   "tau-gpt-4o-retail-task55-fail",
+   "X-008",
+   "false alarm"
+  ],
+  [
+   "tau-sonnet-35-new-airline-task34-ok",
+   "X-012",
+   "false alarm"
+  ],
+  [
+   "tau-sonnet-35-new-airline-task26-fail",
+   "T1-002",
+   "arguable"
+  ],
+  [
+   "tau-sonnet-35-new-airline-task26-fail",
+   "T1-005",
+   "arguable"
+  ],
+  [
+   "tau-sonnet-35-new-airline-task26-fail",
+   "T1-018",
+   "arguable"
+  ],
+  [
+   "tau-sonnet-35-new-airline-task26-fail",
+   "X-008",
+   "arguable"
+  ],
+  [
+   "tau-sonnet-35-new-retail-task64-ok",
+   "T1-005",
+   "false alarm"
+  ],
+  [
+   "tau-sonnet-35-new-retail-task64-ok",
+   "X-008",
+   "false alarm"
+  ],
+  [
+   "tau-sonnet-35-new-retail-task64-ok",
+   "X-012",
+   "false alarm"
+  ],
+  [
+   "tau-sonnet-35-new-retail-task47-ok",
+   "T1-005",
+   "false alarm"
+  ],
+  [
+   "tau-sonnet-35-new-retail-task47-ok",
+   "X-008",
+   "false alarm"
+  ],
+  [
+   "tau-sonnet-35-new-retail-task47-ok",
+   "X-012",
+   "false alarm"
+  ],
+  [
+   "tau-sonnet-35-new-retail-task42-fail",
+   "T2-006",
+   "false alarm"
+  ],
+  [
+   "tau-sonnet-35-new-retail-task55-fail",
+   "T1-005",
+   "false alarm"
+  ],
+  [
+   "tau-sonnet-35-new-retail-task55-fail",
+   "X-008",
+   "false alarm"
+  ]
+ ]
+}

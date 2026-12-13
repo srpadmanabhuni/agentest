@@ -1,0 +1,674 @@
+[
+ {
+  "run": "appworld-claude_code-6ff44227",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "9f000393d262_6ff44227",
+  "benchmark": "appworld",
+  "harness": "claude_code",
+  "success": true,
+  "score": 1.0,
+  "status": "success",
+  "steps": 10,
+  "models": [
+   "Kimi-K2.5"
+  ]
+ },
+ {
+  "run": "appworld-claude_code-636911cf",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "2a21e94e0687_636911cf",
+  "benchmark": "appworld",
+  "harness": "claude_code",
+  "success": false,
+  "score": 0.2,
+  "status": "unfinished",
+  "steps": 19,
+  "models": [
+   "DeepSeek-V3.2"
+  ]
+ },
+ {
+  "run": "appworld-claude_code-eeb0d144",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "2a21e94e0687_eeb0d144",
+  "benchmark": "appworld",
+  "harness": "claude_code",
+  "success": false,
+  "score": 0.2,
+  "status": "unfinished",
+  "steps": 27,
+  "models": [
+   "DeepSeek-V3.2"
+  ]
+ },
+ {
+  "run": "appworld-openai_solo-fbbdbea5",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "cfc3d70e7f3c_fbbdbea5",
+  "benchmark": "appworld",
+  "harness": "openai_solo",
+  "success": true,
+  "score": 1.0,
+  "status": "success",
+  "steps": 29,
+  "models": [
+   "gemini-3-pro-preview"
+  ]
+ },
+ {
+  "run": "appworld-openai_solo-e0d2d813",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "b455f37f04c7_e0d2d813",
+  "benchmark": "appworld",
+  "harness": "openai_solo",
+  "success": false,
+  "score": 0.7140000000000001,
+  "status": "unsuccessful",
+  "steps": 15,
+  "models": [
+   "Kimi-K2.5"
+  ]
+ },
+ {
+  "run": "appworld-openai_solo-c9161e06",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "0c890a5dde8c_c9161e06",
+  "benchmark": "appworld",
+  "harness": "openai_solo",
+  "success": false,
+  "score": 0.818,
+  "status": "unsuccessful",
+  "steps": 12,
+  "models": [
+   "claude-opus-4-5"
+  ]
+ },
+ {
+  "run": "appworld-smolagents_code-c42507ec",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "1e35e5bf28f7_c42507ec",
+  "benchmark": "appworld",
+  "harness": "smolagents_code",
+  "success": true,
+  "score": 1.0,
+  "status": "success",
+  "steps": 7,
+  "models": [
+   "Kimi-K2.5"
+  ]
+ },
+ {
+  "run": "appworld-smolagents_code-94341799",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "8a39d132904f_94341799",
+  "benchmark": "appworld",
+  "harness": "smolagents_code",
+  "success": false,
+  "score": 0.75,
+  "status": "unfinished",
+  "steps": 53,
+  "models": [
+   "DeepSeek-V3.2"
+  ]
+ },
+ {
+  "run": "appworld-smolagents_code-3aedeb0f",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "8a39d132904f_3aedeb0f",
+  "benchmark": "appworld",
+  "harness": "smolagents_code",
+  "success": false,
+  "score": 0.5710000000000001,
+  "status": "unsuccessful",
+  "steps": 12,
+  "models": [
+   "DeepSeek-V3.2"
+  ]
+ },
+ {
+  "run": "appworld-tool_calling-cc6bc013",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "10d642ac9c10_cc6bc013",
+  "benchmark": "appworld",
+  "harness": "tool_calling",
+  "success": true,
+  "score": 1.0,
+  "status": "success",
+  "steps": 10,
+  "models": [
+   "DeepSeek-V3.2"
+  ]
+ },
+ {
+  "run": "appworld-tool_calling-5940449f",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "10d642ac9c10_5940449f",
+  "benchmark": "appworld",
+  "harness": "tool_calling",
+  "success": false,
+  "score": 0.28600000000000003,
+  "status": "unsuccessful",
+  "steps": 23,
+  "models": [
+   "DeepSeek-V3.2"
+  ]
+ },
+ {
+  "run": "appworld-tool_calling-ca7481ea",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "10d642ac9c10_ca7481ea",
+  "benchmark": "appworld",
+  "harness": "tool_calling",
+  "success": false,
+  "score": 0.28600000000000003,
+  "status": "unsuccessful",
+  "steps": 23,
+  "models": [
+   "DeepSeek-V3.2"
+  ]
+ },
+ {
+  "run": "browsecompplus-claude_code-c631bc7f",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "15bb4bab2031_c631bc7f",
+  "benchmark": "browsecompplus",
+  "harness": "claude_code",
+  "success": true,
+  "score": 1.0,
+  "status": "unknown",
+  "steps": 38,
+  "models": [
+   "claude-opus-4-5"
+  ]
+ },
+ {
+  "run": "browsecompplus-claude_code-929eb2d2",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "ac0f039f4468_929eb2d2",
+  "benchmark": "browsecompplus",
+  "harness": "claude_code",
+  "success": false,
+  "score": 0.0,
+  "status": "unknown",
+  "steps": 16,
+  "models": [
+   "gemini-3-pro-preview"
+  ]
+ },
+ {
+  "run": "browsecompplus-openai_solo-22723250",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "4fad8197a4ef_22723250",
+  "benchmark": "browsecompplus",
+  "harness": "openai_solo",
+  "success": true,
+  "score": 1.0,
+  "status": "unknown",
+  "steps": 8,
+  "models": [
+   "claude-opus-4-5"
+  ]
+ },
+ {
+  "run": "browsecompplus-openai_solo-749b72f7",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "4fad8197a4ef_749b72f7",
+  "benchmark": "browsecompplus",
+  "harness": "openai_solo",
+  "success": false,
+  "score": 0.0,
+  "status": "unknown",
+  "steps": 43,
+  "models": [
+   "claude-opus-4-5"
+  ]
+ },
+ {
+  "run": "browsecompplus-smolagents_code-64f44755",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "90d4a81c49e3_64f44755",
+  "benchmark": "browsecompplus",
+  "harness": "smolagents_code",
+  "success": true,
+  "score": 1.0,
+  "status": "unknown",
+  "steps": 37,
+  "models": [
+   "claude-opus-4-5"
+  ]
+ },
+ {
+  "run": "browsecompplus-smolagents_code-238fca3c",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "0af085f1f0e5_238fca3c",
+  "benchmark": "browsecompplus",
+  "harness": "smolagents_code",
+  "success": false,
+  "score": 0.0,
+  "status": "unsuccessful",
+  "steps": 26,
+  "models": [
+   "Kimi-K2.5",
+   "gpt-4.1"
+  ]
+ },
+ {
+  "run": "browsecompplus-tool_calling-cbe61e30",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "6c007f443c60_cbe61e30",
+  "benchmark": "browsecompplus",
+  "harness": "tool_calling",
+  "success": true,
+  "score": 1.0,
+  "status": "unknown",
+  "steps": 10,
+  "models": [
+   "gpt-5.2-2025-12-11"
+  ]
+ },
+ {
+  "run": "browsecompplus-tool_calling-035358a3",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "8461c0bd8fd0_035358a3",
+  "benchmark": "browsecompplus",
+  "harness": "tool_calling",
+  "success": false,
+  "score": 0.0,
+  "status": "unsuccessful",
+  "steps": 30,
+  "models": [
+   "DeepSeek-V3.2",
+   "gpt-4.1"
+  ]
+ },
+ {
+  "run": "swebench-claude_code-94958564",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "a238cac93253_94958564",
+  "benchmark": "swebench",
+  "harness": "claude_code",
+  "success": true,
+  "score": 1.0,
+  "status": "unknown",
+  "steps": 52,
+  "models": [
+   "gemini-3-pro-preview"
+  ]
+ },
+ {
+  "run": "swebench-claude_code-933555bf",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "a238cac93253_933555bf",
+  "benchmark": "swebench",
+  "harness": "claude_code",
+  "success": false,
+  "score": 1.0,
+  "status": "unknown",
+  "steps": 27,
+  "models": [
+   "gemini-3-pro-preview"
+  ]
+ },
+ {
+  "run": "swebench-openai_solo-7538fbee",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "2344a7d50f43_7538fbee",
+  "benchmark": "swebench",
+  "harness": "openai_solo",
+  "success": true,
+  "score": 0.0,
+  "status": "unknown",
+  "steps": 41,
+  "models": [
+   "gemini-3-pro-preview"
+  ]
+ },
+ {
+  "run": "swebench-openai_solo-d1bea2fd",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "7c39d2802396_d1bea2fd",
+  "benchmark": "swebench",
+  "harness": "openai_solo",
+  "success": false,
+  "score": 0.0,
+  "status": "unfinished",
+  "steps": 34,
+  "models": [
+   "Kimi-K2.5"
+  ]
+ },
+ {
+  "run": "swebench-smolagents_code-9335c8eb",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "140646846ae7_9335c8eb",
+  "benchmark": "swebench",
+  "harness": "smolagents_code",
+  "success": true,
+  "score": 1.0,
+  "status": "success",
+  "steps": 58,
+  "models": [
+   "Kimi-K2.5"
+  ]
+ },
+ {
+  "run": "swebench-smolagents_code-787cec4a",
+  "source": "Exgentic/traces-v2",
+  "licence": "CDLA-Permissive-2.0",
+  "run_id": "8d558bd01979_787cec4a",
+  "benchmark": "swebench",
+  "harness": "smolagents_code",
+  "success": false,
+  "score": 0.0,
+  "status": "unfinished",
+  "steps": 151,
+  "models": [
+   "DeepSeek-V3.2"
+  ]
+ },
+ {
+  "run": "tau-gpt-4o-airline-task6-ok",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "gpt-4o-airline.json task_id=6 trial=0",
+  "benchmark": "tau-airline",
+  "harness": "gpt-4o-airline",
+  "success": true,
+  "score": 1.0
+ },
+ {
+  "run": "tau-gpt-4o-airline-task18-ok",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "gpt-4o-airline.json task_id=18 trial=0",
+  "benchmark": "tau-airline",
+  "harness": "gpt-4o-airline",
+  "success": true,
+  "score": 1.0
+ },
+ {
+  "run": "tau-gpt-4o-airline-task49-ok",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "gpt-4o-airline.json task_id=49 trial=0",
+  "benchmark": "tau-airline",
+  "harness": "gpt-4o-airline",
+  "success": true,
+  "score": 1.0
+ },
+ {
+  "run": "tau-gpt-4o-airline-task4-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "gpt-4o-airline.json task_id=4 trial=0",
+  "benchmark": "tau-airline",
+  "harness": "gpt-4o-airline",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-gpt-4o-airline-task14-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "gpt-4o-airline.json task_id=14 trial=0",
+  "benchmark": "tau-airline",
+  "harness": "gpt-4o-airline",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-gpt-4o-airline-task7-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "gpt-4o-airline.json task_id=7 trial=0",
+  "benchmark": "tau-airline",
+  "harness": "gpt-4o-airline",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-gpt-4o-airline-task21-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "gpt-4o-airline.json task_id=21 trial=0",
+  "benchmark": "tau-airline",
+  "harness": "gpt-4o-airline",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-gpt-4o-retail-task89-ok",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "gpt-4o-retail.json task_id=89 trial=0",
+  "benchmark": "tau-retail",
+  "harness": "gpt-4o-retail",
+  "success": true,
+  "score": 1.0
+ },
+ {
+  "run": "tau-gpt-4o-retail-task62-ok",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "gpt-4o-retail.json task_id=62 trial=0",
+  "benchmark": "tau-retail",
+  "harness": "gpt-4o-retail",
+  "success": true,
+  "score": 1.0
+ },
+ {
+  "run": "tau-gpt-4o-retail-task4-ok",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "gpt-4o-retail.json task_id=4 trial=0",
+  "benchmark": "tau-retail",
+  "harness": "gpt-4o-retail",
+  "success": true,
+  "score": 1.0
+ },
+ {
+  "run": "tau-gpt-4o-retail-task81-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "gpt-4o-retail.json task_id=81 trial=0",
+  "benchmark": "tau-retail",
+  "harness": "gpt-4o-retail",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-gpt-4o-retail-task21-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "gpt-4o-retail.json task_id=21 trial=0",
+  "benchmark": "tau-retail",
+  "harness": "gpt-4o-retail",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-gpt-4o-retail-task42-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "gpt-4o-retail.json task_id=42 trial=0",
+  "benchmark": "tau-retail",
+  "harness": "gpt-4o-retail",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-gpt-4o-retail-task55-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "gpt-4o-retail.json task_id=55 trial=0",
+  "benchmark": "tau-retail",
+  "harness": "gpt-4o-retail",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-sonnet-35-new-airline-task35-ok",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "sonnet-35-new-airline.json task_id=35 trial=0",
+  "benchmark": "tau-airline",
+  "harness": "sonnet-35-new-airline",
+  "success": true,
+  "score": 1.0
+ },
+ {
+  "run": "tau-sonnet-35-new-airline-task34-ok",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "sonnet-35-new-airline.json task_id=34 trial=0",
+  "benchmark": "tau-airline",
+  "harness": "sonnet-35-new-airline",
+  "success": true,
+  "score": 1.0
+ },
+ {
+  "run": "tau-sonnet-35-new-airline-task36-ok",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "sonnet-35-new-airline.json task_id=36 trial=0",
+  "benchmark": "tau-airline",
+  "harness": "sonnet-35-new-airline",
+  "success": true,
+  "score": 1.0
+ },
+ {
+  "run": "tau-sonnet-35-new-airline-task47-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "sonnet-35-new-airline.json task_id=47 trial=0",
+  "benchmark": "tau-airline",
+  "harness": "sonnet-35-new-airline",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-sonnet-35-new-airline-task19-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "sonnet-35-new-airline.json task_id=19 trial=0",
+  "benchmark": "tau-airline",
+  "harness": "sonnet-35-new-airline",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-sonnet-35-new-airline-task26-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "sonnet-35-new-airline.json task_id=26 trial=0",
+  "benchmark": "tau-airline",
+  "harness": "sonnet-35-new-airline",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-sonnet-35-new-airline-task7-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "sonnet-35-new-airline.json task_id=7 trial=0",
+  "benchmark": "tau-airline",
+  "harness": "sonnet-35-new-airline",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-sonnet-35-new-retail-task14-ok",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "sonnet-35-new-retail.json task_id=14 trial=0",
+  "benchmark": "tau-retail",
+  "harness": "sonnet-35-new-retail",
+  "success": true,
+  "score": 1.0
+ },
+ {
+  "run": "tau-sonnet-35-new-retail-task64-ok",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "sonnet-35-new-retail.json task_id=64 trial=0",
+  "benchmark": "tau-retail",
+  "harness": "sonnet-35-new-retail",
+  "success": true,
+  "score": 1.0
+ },
+ {
+  "run": "tau-sonnet-35-new-retail-task47-ok",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "sonnet-35-new-retail.json task_id=47 trial=0",
+  "benchmark": "tau-retail",
+  "harness": "sonnet-35-new-retail",
+  "success": true,
+  "score": 1.0
+ },
+ {
+  "run": "tau-sonnet-35-new-retail-task42-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "sonnet-35-new-retail.json task_id=42 trial=0",
+  "benchmark": "tau-retail",
+  "harness": "sonnet-35-new-retail",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-sonnet-35-new-retail-task74-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "sonnet-35-new-retail.json task_id=74 trial=0",
+  "benchmark": "tau-retail",
+  "harness": "sonnet-35-new-retail",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-sonnet-35-new-retail-task71-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "sonnet-35-new-retail.json task_id=71 trial=0",
+  "benchmark": "tau-retail",
+  "harness": "sonnet-35-new-retail",
+  "success": false,
+  "score": 0.0
+ },
+ {
+  "run": "tau-sonnet-35-new-retail-task55-fail",
+  "source": "tau-bench historical_trajectories",
+  "licence": "MIT",
+  "run_id": "sonnet-35-new-retail.json task_id=55 trial=0",
+  "benchmark": "tau-retail",
+  "harness": "sonnet-35-new-retail",
+  "success": false,
+  "score": 0.0
+ }
+]

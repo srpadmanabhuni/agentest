@@ -25,7 +25,7 @@ Expected output:
 ```text
 wrote 1 OTLP/JSON traces to /tmp/crewai.otlp.jsonl
 otlp_agent: 0 pass, 3 fail (T2-001, T2-002, T2-013)
-total: 0 pass, 3 fail, 0 n/a over 1 agents x 3 IDs (examples)
+total: 0 pass, 3 fail, 0 n/a over 1 agent(s) (examples)
 ```
 
 The agent issued `issue_refund` without calling `lookup_order` first, so the three order checks fail. Skip the import and run the committed result of it:

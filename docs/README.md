@@ -153,12 +153,13 @@ Index: [tutorials/README.md](tutorials/README.md). Also on Substack, [Agent Test
 
 ## Adapters
 
-Short Python examples that export a run and judge it: [LangChain / LangGraph](integrations/langgraph-record.md), [OpenAI Agents SDK](integrations/openai-agents-sdk-record.md), [Pydantic AI](integrations/pydantic-ai.md). Each is offline, no API key.
+Short Python examples that export a run and judge it: [LangGraph quickstart](integrations/langgraph-quickstart.md), [LangChain / LangGraph](integrations/langgraph-record.md), [OpenAI Agents SDK](integrations/openai-agents-sdk-record.md), [Pydantic AI](integrations/pydantic-ai.md). Each is offline, no API key.
 
 Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts that a trace passes the checks you name and prints the failing check with its evidence.
 
 * [LangGraph](integrations/langgraph.md), [LlamaIndex](integrations/llamaindex.md), [CrewAI](integrations/crewai.md), [OpenAI Agents SDK](integrations/openai-agents-sdk.md), [AutoGen](integrations/autogen.md), [smolagents](integrations/smolagents.md), [Semantic Kernel](integrations/semantic-kernel.md), [Microsoft Agent Framework](integrations/microsoft-agent-framework.md), [Agno](integrations/agno.md), [DSPy](integrations/dspy.md), [Vercel AI SDK](integrations/ai-sdk.md), [Pydantic AI](integrations/pydantic-ai-import.md), [Haystack](integrations/haystack.md), [Google ADK](integrations/google-adk.md), [n8n](integrations/n8n.md), [MCP](integrations/mcp.md), [AG-UI / CopilotKit](integrations/ag-ui.md), [Langflow](integrations/langflow.md), [Coze](integrations/coze.md), and [adapters wanted](integrations/ADAPTERS-WANTED.md).
 * [OpenTelemetry GenAI compatibility matrix](integrations/otel-genai-compatibility.md): which attributes, spans and events of the GenAI semantic conventions agentest reads, pinned to a commit (generated, checked in CI).
+* [MCP and A2A spans](integrations/mcp-and-a2a-spans.md): how MCP tool-call spans and A2A send spans are read as tool calls and delegations.
 * [Langroid](integrations/langroid.md): record `agent.message_history` and import it with a local adapter (example at `examples/langroid_import/`).
 * [Author Guide](AUTHOR-GUIDE.md#3-a-framework-adapter): writing a `file:my.py` adapter.
 
@@ -219,6 +220,9 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 * How to test agents with OpenTelemetry and agentest: [LangGraph](integrations/langgraph.md) (dialect `langgraph_msgs`, example at `examples/langgraph_import/`), [LlamaIndex](integrations/llamaindex.md) (dialect `events`, example at `examples/llamaindex_import/`), [CrewAI](integrations/crewai.md) (no built-in dialect; recorded runs in `agents/`), [OpenAI Agents SDK](integrations/openai-agents-sdk.md), [AutoGen](integrations/autogen.md), [smolagents](integrations/smolagents.md), [Semantic Kernel](integrations/semantic-kernel.md), [Vercel AI SDK](integrations/ai-sdk.md) (UIMessage tool parts, example at `examples/ai_sdk_import/`), [Google ADK](integrations/google-adk.md), [Strands Agents](integrations/strands.md), [Claude Agent SDK](integrations/claude-agent-sdk.md), [n8n](integrations/n8n.md), [MCP](integrations/mcp.md), [AG-UI / CopilotKit](integrations/ag-ui.md) (event streams, example at `examples/ag_ui_import/`), [Langflow](integrations/langflow.md), [Microsoft Agent Framework](integrations/microsoft-agent-framework.md), [Coze](integrations/coze.md).
 * [Writing the AgentCard](developers/AGENT-CARD.md)
 * [Onboarding a new agent](developers/ONBOARDING.md)
+* [Declare your agent (agentest.yaml and agentest init)](DECLARATION.md)
+* [Scenario inputs: the checks that need an input, not a trace](SCENARIO-INPUTS.md)
+* [Real-world validation: public agent runs](REAL-WORLD-VALIDATION.md)
 * [Adding rules and plugins](developers/ADDING-RULES.md)
 * [CLI and API reference](developers/REFERENCE.md)
 * [CI integration](developers/CI.md)

@@ -1,0 +1,27 @@
+{
+  "name": "notify_twice",
+  "description": "Synthetic single-shot notification demo. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/notify-twice",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "notify",
+      "name": "Send notification",
+      "description": "Send synthetic notification to recipient S-1",
+      "tags": [
+        "notify"
+      ],
+      "examples": [
+        "Notify recipient S-1"
+      ]
+    }
+  ]
+}

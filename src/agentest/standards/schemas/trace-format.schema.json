@@ -207,6 +207,41 @@
    "where": "tool span",
    "introducedBy": "main"
   },
+  "agentest.mcp.server": {
+   "provider": "auto-captured",
+   "requirement": "optional",
+   "type": "string",
+   "where": "tool span",
+   "introducedBy": "main"
+  },
+  "agentest.a2a.delegation": {
+   "provider": "auto-captured",
+   "requirement": "optional",
+   "type": "bool",
+   "where": "agent span",
+   "introducedBy": "main"
+  },
+  "agentest.a2a.agent": {
+   "provider": "auto-captured",
+   "requirement": "optional",
+   "type": "string",
+   "where": "agent span",
+   "introducedBy": "main"
+  },
+  "agentest.a2a.task_id": {
+   "provider": "auto-captured",
+   "requirement": "optional",
+   "type": "string",
+   "where": "agent span",
+   "introducedBy": "main"
+  },
+  "agentest.a2a.context_id": {
+   "provider": "auto-captured",
+   "requirement": "optional",
+   "type": "string",
+   "where": "agent span",
+   "introducedBy": "main"
+  },
   "agentest.source.time_s": {
    "provider": "auto-captured",
    "requirement": "optional",

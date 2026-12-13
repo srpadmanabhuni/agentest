@@ -12,10 +12,10 @@ It is a test-time sink, not a production collector: no auth, no TLS, binds to lo
 
 from __future__ import annotations
 
-import gzip
 import json
 import re
 import threading
+import zlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -24,6 +24,25 @@ from agentest.standards.otlp_proto import DecodeError, decode_traces
 
 MAX_BODY = 64 * 1024 * 1024
 _SAFE = re.compile(r"[^A-Za-z0-9_.-]+")
+
+
+class _TooLarge(Exception):
+    pass
+
+
+def _gunzip(body: bytes, limit: int | None = None) -> bytes:
+    """Decompress a gzip body, stopping once it passes the limit (a small body can inflate to gigabytes)."""
+    limit = MAX_BODY if limit is None else limit
+    out, rest = b"", body
+    while rest:  # a gzip body may hold several members, read one after another (as gzip.decompress does)
+        d = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        out += d.decompress(rest, limit + 1 - len(out))
+        if len(out) > limit or d.unconsumed_tail:
+            raise _TooLarge
+        if not d.eof:
+            raise EOFError("truncated gzip body")
+        rest = d.unused_data
+    return out
 
 
 def _service(doc: dict) -> str:
@@ -57,17 +76,28 @@ def make_server(out: Path, host: str = "127.0.0.1", port: int = 4318, max_reques
             if self.path.split("?")[0] != "/v1/traces":
                 self._reply(404, b"", "text/plain")
                 return
-            n = int(self.headers.get("Content-Length") or 0)
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                n = -1
+            if n < 0:  # a negative length would read until the client closes
+                self._reply(400, b"", "text/plain")
+                return
             if n > MAX_BODY:
                 self._reply(413, b"", "text/plain")
                 return
             body = self.rfile.read(n)
-            if (self.headers.get("Content-Encoding") or "").lower() == "gzip":
-                body = gzip.decompress(body)
             ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
             try:
+                if (self.headers.get("Content-Encoding") or "").lower() == "gzip":
+                    body = _gunzip(body)
                 doc = decode_traces(body) if ctype == "application/x-protobuf" else json.loads(body or b"{}")
-            except (DecodeError, ValueError) as ex:
+                if not isinstance(doc, dict):
+                    raise ValueError("an OTLP export is a JSON object")
+            except _TooLarge:
+                self._reply(413, b"", "text/plain")
+                return
+            except (DecodeError, ValueError, OSError, EOFError, zlib.error) as ex:
                 self._reply(400, json.dumps({"message": str(ex)[:200]}).encode(), "application/json")
                 return
             with lock:

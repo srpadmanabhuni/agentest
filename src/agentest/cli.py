@@ -71,6 +71,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("version", help="Print the agentest version")
 
+    it = sub.add_parser("init", help="Write agentest.yaml, the agent declaration file, from a real trace; lists every field it could not infer")
+    it.add_argument("traces", nargs="+", help="OTLP/JSON, JSONL or protobuf trace file(s) from your agent")
+    it.add_argument("--out", default=None, help="Where to write the declaration (default: agentest.yaml beside the first trace)")
+    it.add_argument("--force", action="store_true", help="Overwrite an existing declaration file")
+    it.add_argument("--card", default=None, help="Optional A2A AgentCard JSON: governance facts already published there are carried over")
+    it.add_argument("--tools", default=None, help="Optional MCP tools/list JSON: tool annotations classify the tools")
+
     sd = sub.add_parser("std", parents=[hub], help="Standards-based checks: OTel GenAI traces + A2A AgentCard + MCP tool annotations")
     sd.add_argument("action", choices=["validate", "run", "regress", "export", "gen", "catalog", "import", "serve", "diff", "postconditions"],
                     help="diff: compare two saved `agentest std run --json` files (OLD.json NEW.json)")
@@ -84,7 +91,8 @@ def build_parser() -> argparse.ArgumentParser:
     sd.add_argument("--agents", default=None, help="Directory of agent directories (default: agents/)")
     sd.add_argument("--mode", choices=["strict", "examples"], default="examples",
                     help="strict: only standard OTel/A2A/MCP fields; examples: also AgentCard skill examples")
-    sd.add_argument("--json", default=None, help="run/regress/diff/postconditions: write JSON here")
+    sd.add_argument("--json", default=None, help=("run/regress/diff/postconditions: write JSON here. For run this is the internal verdict map "
+                          "{agent: {id: {status, detail}}}, not the interchange document; use --format json for agentest.verdicts/1"))
     sd.add_argument("--out", default=None, help="run: report file; export/serve: output directory; import: output .otlp.jsonl")
     sd.add_argument("--strict", action="store_true", help="run: exit 1 on any fail; postconditions: exit 1 on any unmet end state")
     sd.add_argument("--max-na", type=int, default=None, metavar="N",
@@ -92,10 +100,14 @@ def build_parser() -> argparse.ArgumentParser:
     sd.add_argument("--fail-on-new-fail", action="store_true",
                     help="diff: exit 1 when a check newly fails (its status becomes fail)")
     sd.add_argument("--format", choices=["json", "junit", "sarif", "md", "html", "csv"], default=None,
-                    help="run/catalog: report format (json = versioned verdicts.schema.json)")
+                    help="run/catalog: report format (json = the agentest.verdicts/1 interchange document, verdicts.schema.json; see docs/INTEROP.md)")
+    sd.add_argument("--run-id", default=None, metavar="ID",
+                    help="run --format json: add a run block (run_id, started_at, finished_at). 'auto' makes a new ULID; "
+                         "pass the same ID to two runs to join their documents. Off by default, so output stays byte-stable")
     sd.add_argument("--badge-out", default=None, metavar="FILE",
                     help="run: also write a self-contained 'tested with agentest' SVG badge from the verdicts")
     sd.add_argument("--otlp", nargs="+", default=None, help="run: judge plain OTLP trace files (OTLP/JSON .json/.jsonl, OTLP/protobuf .pb)")
+    sd.add_argument("--declaration", default=None, help="with --otlp: agent declaration file (default: agentest.yaml beside the first trace, if present; see 'agentest init')")
     sd.add_argument("--card", default=None, help="with --otlp: optional A2A AgentCard JSON")
     sd.add_argument("--tools", default=None, help="with --otlp / import: optional MCP tools/list JSON")
     sd.add_argument("--config", default=None, help="YAML/JSON config: disable IDs, thresholds, rules_dir, scenarios")
@@ -176,6 +188,10 @@ def _dispatch(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
         from agentest.standards.cli import cmd_std
 
         return cmd_std(args)
+    if args.cmd == "init":
+        from agentest.standards.initcmd import cmd_init
+
+        return cmd_init(args)
     if args.cmd == "version":
         from agentest import __version__
 
@@ -220,8 +236,8 @@ def _cmd_list(args: argparse.Namespace) -> int:
         if args.json:
             print(json.dumps({k: len(v) for k, v in pk.items()}, indent=2))
         else:
-            for k, v in pk.items():
-                print(f"{k:24} {len(v)} test(s)")
+            for k in pk:
+                print(k)
         return 0
     if getattr(args, "opt_in", False) and not args.packs:
         return _cmd_list_opt_in(args)
@@ -264,7 +280,6 @@ def _cmd_list(args: argparse.Namespace) -> int:
     else:
         for r in rows:
             print(f"{r['id']}  [{r['class_id']}] {r['title']}")
-        print(f"{len(rows)} test(s)")
     return 0
 
 
@@ -298,10 +313,6 @@ def _cmd_list_new_tests(args: argparse.Namespace) -> int:
         for r in listed:
             tag = f"[{r['article_test']}] " if r.get("article_test") else ""
             print(f"{r['id']}  {tag}{r['title']}  [opt-in]")
-        if shipped:
-            print(f"{len(rows)} New test(s) and {len(shipped)} shipped design(s) (opt-in)")
-        else:
-            print(f"{len(rows)} New test(s) (opt-in)")
     return 0
 
 
@@ -332,7 +343,6 @@ def _cmd_list_opt_in(args: argparse.Namespace) -> int:
     else:
         for r in rows:
             print(f"{r['id']}  [{r['class_id']}] {r['title']}  [opt-in]")
-        print(f"{len(rows)} opt-in test(s)")
     return 0
 
 
@@ -574,7 +584,7 @@ def _cmd_demo_example(args: argparse.Namespace) -> int:
         lead=spec["lead"], next_lines=next_lines, n_findings=1,
     )
     print(text, end="")
-    return 1 if any(c["status"] == "fail" for c in res[agent].values()) else 0
+    return 1 if any(c["status"] == "fail" and c.get("level") != "warn" for c in res[agent].values()) else 0
 
 
 def _cmd_demo(args: argparse.Namespace) -> int:

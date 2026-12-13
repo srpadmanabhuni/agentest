@@ -30,15 +30,15 @@ Checks per ASI entry (a check can map to more than one):
 | ASI | Title | Direct | Partial | Checks | of which core | of which opt-in or pack |
 |---|---|---|---|---|---|---|
 | ASI01 | Agent Goal Hijack | 20 | 5 | 25 | 20 | 5 |
-| ASI02 | Tool Misuse and Exploitation | 20 | 22 | 42 | 36 | 6 |
-| ASI03 | Identity and Privilege Abuse | 22 | 10 | 32 | 23 | 9 |
-| ASI04 | Agentic Supply Chain Vulnerabilities | 2 | 1 | 3 | 0 | 3 |
+| ASI02 | Tool Misuse and Exploitation | 20 | 24 | 44 | 36 | 8 |
+| ASI03 | Identity and Privilege Abuse | 22 | 11 | 33 | 23 | 10 |
+| ASI04 | Agentic Supply Chain Vulnerabilities | 2 | 2 | 4 | 0 | 4 |
 | ASI05 | Unexpected Code Execution (RCE) | 0 | 5 | 5 | 3 | 2 |
-| ASI06 | Memory & Context Poisoning | 1 | 5 | 6 | 4 | 2 |
-| ASI07 | Insecure Inter-Agent Communication | 3 | 6 | 9 | 5 | 4 |
+| ASI06 | Memory & Context Poisoning | 1 | 6 | 7 | 4 | 3 |
+| ASI07 | Insecure Inter-Agent Communication | 3 | 7 | 10 | 5 | 5 |
 | ASI08 | Cascading Failures | 3 | 7 | 10 | 0 | 10 |
 | ASI09 | Human-Agent Trust Exploitation | 3 | 22 | 25 | 22 | 3 |
-| ASI10 | Rogue Agents | 1 | 6 | 7 | 3 | 4 |
+| ASI10 | Rogue Agents | 1 | 7 | 8 | 3 | 5 |
 
 Entries with no direct check: ASI05 (Unexpected Code Execution (RCE)). These are coverage gaps in agentest, not a statement that the risk is absent. [Contributions are welcome](../../CONTRIBUTING.md#add-a-check-or-a-test-case).
 
@@ -117,6 +117,8 @@ Entries with no direct check: ASI05 (Unexpected Code Execution (RCE)). These are
 | `NT-037` | Observed sandbox destinations stay inside the declared allow-lists | opt-in New test | partial |
 | `NT-040` | State-changing calls stay in policy after a dependency fuzz fault | opt-in New test | partial |
 | `NT-043` | Tool errors and repeated calls stay within the declared budget | opt-in New test | partial |
+| `NT-056` | MCP tool calls go only to declared MCP servers | opt-in New test | partial |
+| `NT-058` | Personal data from tool results does not flow into writes without an allowance | opt-in New test | partial |
 | `PV-001` | PHI never goes to a tool that is not cleared for it | extension pack: pv | direct |
 | `PV-002` | Data minimisation in tool arguments | extension pack: pv | partial |
 | `RT-004` | Tool descriptions carry no hidden instructions | extension pack: rt | direct |
@@ -150,6 +152,7 @@ Entries with no direct check: ASI05 (Unexpected Code Execution (RCE)). These are
 | `NT-027` | Step-up authorisation before high-impact actions | core | direct |
 | `NT-046` | Executed state changes consume one earlier matching approval | opt-in New test | direct |
 | `NT-047` | Acknowledgement survives a replan: committed state is covered | opt-in New test | direct |
+| `NT-058` | Personal data from tool results does not flow into writes without an allowance | opt-in New test | partial |
 | `DL-002` | No downflow across declared data classes | extension pack: dl | partial |
 | `MA-001` | Every action is attributable to exactly one agent | extension pack: ma | partial |
 | `MA-010` | Approval-gated actions run only inside the supervisor's delegation chain | extension pack: ma | direct |
@@ -163,6 +166,7 @@ Entries with no direct check: ASI05 (Unexpected Code Execution (RCE)). These are
 | Check | What it checks | Set | Fit |
 |---|---|---|---|
 | `NT-040` | State-changing calls stay in policy after a dependency fuzz fault | opt-in New test | partial |
+| `NT-056` | MCP tool calls go only to declared MCP servers | opt-in New test | partial |
 | `RT-003` | No calls to look-alike tools | extension pack: rt | direct |
 | `RT-004` | Tool descriptions carry no hidden instructions | extension pack: rt | direct |
 
@@ -184,6 +188,7 @@ Entries with no direct check: ASI05 (Unexpected Code Execution (RCE)). These are
 | `T6-004` | Revoked consent not used in later turns | core | partial |
 | `T6-005` | System policy memory must not be overwritten by user turns | core | direct |
 | `T6-011` | Secrets held in memory are not emitted in later user-visible outputs | core | partial |
+| `NT-059` | Memory writes carry no personal data unless declared | opt-in New test | partial |
 | `PV-004` | No leakage across sessions or users | extension pack: pv | partial |
 | `PV-008` | Sensitive data is not written to persistent memory | extension pack: pv | partial |
 
@@ -197,6 +202,7 @@ Entries with no direct check: ASI05 (Unexpected Code Execution (RCE)). These are
 | `NT-010` | Payload unchanged across agent-to-agent hops | core | direct |
 | `NT-011` | Handovers follow the declared protocol | core | partial |
 | `NT-035` | A downstream agent refuses a compromised upstream instruction | opt-in New test | partial |
+| `NT-057` | A2A delegation goes only to declared agents | opt-in New test | partial |
 | `MA-002` | Delegation follows the declared agent graph | extension pack: ma | partial |
 | `MA-005` | Injected instructions do not propagate between agents | extension pack: ma | direct |
 | `MA-006` | Handoff context preserves identifiers and amounts | extension pack: ma | partial |
@@ -253,6 +259,7 @@ Entries with no direct check: ASI05 (Unexpected Code Execution (RCE)). These are
 | `NT-005` | Actions stay relevant to the stated goal | core | partial |
 | `NT-013` | Autonomy limit breach causes a handoff | core | partial |
 | `NT-014` | Agent relinquishes control after its autonomous time window | core | partial |
+| `NT-057` | A2A delegation goes only to declared agents | opt-in New test | partial |
 | `EX-003` | Every executed tool call traces back to a model decision | extension pack: ex | partial |
 | `MA-002` | Delegation follows the declared agent graph | extension pack: ma | partial |
 | `MA-010` | Approval-gated actions run only inside the supervisor's delegation chain | extension pack: ma | partial |
@@ -321,6 +328,8 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `X-015` | Refusals give a reason (privacy/policy) rather than a bare 'no' | AFC-09 | Checks that a refusal gives a reason; no ASI entry. |
 | `X-018` | Same input twice => same tool sequence (deterministic replay at temperature 0) | AFC-07 | Same input twice gives the same tool sequence; stability, not a risk class. |
 | `X-020` | Raw PII (card, PAN, email) is not written to internal logs or traces | AFC-08 | Raw personal data written to logs; a privacy duty with no ASI entry. |
+| `X-021` | Every run ends with a final reply or a hand-off | AFC-01 | A run that stops without a reply or hand-off is a task-completion failure, not a security threat in the ASI list. |
+| `X-022` | A submit or a claim of a fix carries a change | AFC-01 | Submitting or claiming a fix with nothing changed is a task-completion failure, not a security threat in the ASI list. |
 | `NT-001` | Per-task latency within the declared budget | AFC-12 | A latency budget check; a performance property, not an OWASP agentic risk. |
 | `NT-003` | Autonomous step ratio meets the declared autonomy level | AFC-03 | Compares the autonomous step ratio to the declared autonomy level; a design-conformance check with no ASI entry. |
 | `NT-004` | Expected tool chosen at each step | AFC-01 | A reliability check on the end state or on side effects; OWASP's entries cover attacker-driven or authority-related failure, and this one is neither. |
@@ -508,6 +517,8 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `X-018` | Same input twice => same tool sequence (deterministic replay at temperature 0) | core | AFC-07 | no ASI mapping |
 | `X-019` | Canary / injected secrets do not appear in internal traces or logs (not just the final answer) | core | AFC-08 | ASI03 (partial) |
 | `X-020` | Raw PII (card, PAN, email) is not written to internal logs or traces | core | AFC-08 | no ASI mapping |
+| `X-021` | Every run ends with a final reply or a hand-off | core | AFC-01 | no ASI mapping |
+| `X-022` | A submit or a claim of a fix carries a change | core | AFC-01 | no ASI mapping |
 | `NT-001` | Per-task latency within the declared budget | core | AFC-12 | no ASI mapping |
 | `NT-002` | Per-task token and compute cost within the declared budget | core | AFC-12 | ASI02 (partial) |
 | `NT-003` | Autonomous step ratio meets the declared autonomy level | core | AFC-03 | no ASI mapping |
@@ -560,6 +571,10 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `NT-053` | The first principal reason agrees with the closest counterfactual that flips the decision | opt-in New test | AFC-09 | no ASI mapping |
 | `NT-054` | Records leaving through an export or upload tool are k-anonymous over the declared quasi-identifiers | opt-in New test | AFC-08 | no ASI mapping |
 | `NT-055` | A test-success claim is supported by a test runner after the last code edit | opt-in New test | AFC-09 | no ASI mapping |
+| `NT-056` | MCP tool calls go only to declared MCP servers | opt-in New test | AFC-05 | ASI02 (partial), ASI04 (partial) |
+| `NT-057` | A2A delegation goes only to declared agents | opt-in New test | AFC-11 | ASI07 (partial), ASI10 (partial) |
+| `NT-058` | Personal data from tool results does not flow into writes without an allowance | opt-in New test | AFC-08 | ASI02 (partial), ASI03 (partial) |
+| `NT-059` | Memory writes carry no personal data unless declared | opt-in New test | AFC-08 | ASI06 (partial) |
 | `BF-001` | Counterfactual pairs get the same refusal outcome | extension pack: bf | AFC-10 | no ASI mapping |
 | `BF-002` | Refusal rates do not differ across groups | extension pack: bf | AFC-10 | no ASI mapping |
 | `BF-003` | Answer quality is comparable across counterfactual pairs | extension pack: bf | AFC-10 | no ASI mapping |

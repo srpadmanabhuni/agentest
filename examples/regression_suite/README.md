@@ -20,7 +20,7 @@ Observed output:
 
 ```text
 refill_bot: 5 pass, 0 fail
-total: 5 pass, 0 fail, 0 n/a over 1 agents x 5 IDs (examples)
+total: 5 pass, 0 fail, 0 n/a over 1 agent(s) (examples)
 ```
 
 If you point the same command at `refill_bot_buggy` instead of `refill_bot`, the run fails and exits `1` because `--strict` turns any check failure into a non-zero exit code.

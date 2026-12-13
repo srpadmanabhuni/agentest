@@ -155,7 +155,7 @@ def _five_minutes() -> str:
 
 def test_readme_five_minute_path_is_a_teaching_example():
     section = _five_minutes()
-    assert "```bash\npip install agentest-ai\n```" in section
+    assert "```bash\npython -V  # needs 3.11 or newer\npip install agentest-ai\n```" in section
     assert "agentest std run --agent a22 --ids T1-018 --format md" in section
     assert "teaching example" in section.lower()
     assert "synthetic" not in section.lower()

@@ -62,6 +62,10 @@ def pack_ids(name: str) -> list[str]:
         from agentest.standards.catalog import RAI_ADDITION_IDS
 
         return list(RAI_ADDITION_IDS)
+    if name == "annotations":
+        from agentest.standards.catalog import ANNOTATION_IDS
+
+        return list(ANNOTATION_IDS)
     return [i for i, r in rows().items() if r["pack"] == name]
 
 
@@ -69,4 +73,5 @@ def known_packs() -> dict[str, list[str]]:
     out = {n: pack_ids(n) for n in PACK_NAMES}
     out["packs"] = pack_ids("packs")
     out["rai"] = pack_ids("rai")
+    out["annotations"] = pack_ids("annotations")
     return out

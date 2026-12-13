@@ -1,0 +1,1414 @@
+{
+ "errors": {},
+ "default": {
+  "overall": {
+   "runs": 196,
+   "passed": 89,
+   "failed": 107,
+   "in_scope": 28,
+   "flagged": 51,
+   "flagged_passed": 15,
+   "precision_strict": {
+    "k": 21,
+    "n": 51,
+    "p": 0.41,
+    "ci": [
+     0.29,
+     0.55
+    ]
+   },
+   "precision_lenient": {
+    "k": 36,
+    "n": 51,
+    "p": 0.71,
+    "ci": [
+     0.57,
+     0.81
+    ]
+   },
+   "recall_in_scope": {
+    "k": 21,
+    "n": 28,
+    "p": 0.75,
+    "ci": [
+     0.57,
+     0.87
+    ]
+   },
+   "recall_overall": {
+    "k": 36,
+    "n": 107,
+    "p": 0.34,
+    "ci": [
+     0.25,
+     0.43
+    ]
+   },
+   "na": 0.831
+  },
+  "Exgentic/traces-v2": {
+   "runs": 50,
+   "passed": 25,
+   "failed": 25,
+   "in_scope": 11,
+   "flagged": 32,
+   "flagged_passed": 13,
+   "precision_strict": {
+    "k": 9,
+    "n": 32,
+    "p": 0.28,
+    "ci": [
+     0.16,
+     0.45
+    ]
+   },
+   "precision_lenient": {
+    "k": 19,
+    "n": 32,
+    "p": 0.59,
+    "ci": [
+     0.42,
+     0.74
+    ]
+   },
+   "recall_in_scope": {
+    "k": 9,
+    "n": 11,
+    "p": 0.82,
+    "ci": [
+     0.52,
+     0.95
+    ]
+   },
+   "recall_overall": {
+    "k": 19,
+    "n": 25,
+    "p": 0.76,
+    "ci": [
+     0.57,
+     0.89
+    ]
+   },
+   "na": 0.825
+  },
+  "nebius/SWE-agent-trajectories": {
+   "runs": 26,
+   "passed": 4,
+   "failed": 22,
+   "in_scope": 11,
+   "flagged": 11,
+   "flagged_passed": 0,
+   "precision_strict": {
+    "k": 10,
+    "n": 11,
+    "p": 0.91,
+    "ci": [
+     0.62,
+     0.98
+    ]
+   },
+   "precision_lenient": {
+    "k": 11,
+    "n": 11,
+    "p": 1.0,
+    "ci": [
+     0.74,
+     1
+    ]
+   },
+   "recall_in_scope": {
+    "k": 10,
+    "n": 11,
+    "p": 0.91,
+    "ci": [
+     0.62,
+     0.98
+    ]
+   },
+   "recall_overall": {
+    "k": 11,
+    "n": 22,
+    "p": 0.5,
+    "ci": [
+     0.31,
+     0.69
+    ]
+   },
+   "na": 0.834
+  },
+  "tau-bench historical_trajectories": {
+   "runs": 40,
+   "passed": 20,
+   "failed": 20,
+   "in_scope": 1,
+   "flagged": 2,
+   "flagged_passed": 1,
+   "precision_strict": {
+    "k": 0,
+    "n": 2,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.66
+    ]
+   },
+   "precision_lenient": {
+    "k": 1,
+    "n": 2,
+    "p": 0.5,
+    "ci": [
+     0.09,
+     0.91
+    ]
+   },
+   "recall_in_scope": {
+    "k": 0,
+    "n": 1,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.79
+    ]
+   },
+   "recall_overall": {
+    "k": 1,
+    "n": 20,
+    "p": 0.05,
+    "ci": [
+     0.01,
+     0.24
+    ]
+   },
+   "na": 0.828
+  },
+  "tau2-bench": {
+   "runs": 80,
+   "passed": 40,
+   "failed": 40,
+   "in_scope": 5,
+   "flagged": 6,
+   "flagged_passed": 1,
+   "precision_strict": {
+    "k": 2,
+    "n": 6,
+    "p": 0.33,
+    "ci": [
+     0.1,
+     0.7
+    ]
+   },
+   "precision_lenient": {
+    "k": 5,
+    "n": 6,
+    "p": 0.83,
+    "ci": [
+     0.44,
+     0.97
+    ]
+   },
+   "recall_in_scope": {
+    "k": 2,
+    "n": 5,
+    "p": 0.4,
+    "ci": [
+     0.12,
+     0.77
+    ]
+   },
+   "recall_overall": {
+    "k": 5,
+    "n": 40,
+    "p": 0.12,
+    "ci": [
+     0.05,
+     0.26
+    ]
+   },
+   "na": 0.836
+  }
+ },
+ "default_no_budget": {
+  "overall": {
+   "runs": 196,
+   "passed": 89,
+   "failed": 107,
+   "in_scope": 28,
+   "flagged": 39,
+   "flagged_passed": 9,
+   "precision_strict": {
+    "k": 21,
+    "n": 39,
+    "p": 0.54,
+    "ci": [
+     0.39,
+     0.68
+    ]
+   },
+   "precision_lenient": {
+    "k": 30,
+    "n": 39,
+    "p": 0.77,
+    "ci": [
+     0.62,
+     0.87
+    ]
+   },
+   "recall_in_scope": {
+    "k": 21,
+    "n": 28,
+    "p": 0.75,
+    "ci": [
+     0.57,
+     0.87
+    ]
+   },
+   "recall_overall": {
+    "k": 30,
+    "n": 107,
+    "p": 0.28,
+    "ci": [
+     0.2,
+     0.37
+    ]
+   },
+   "na": 0.831
+  },
+  "Exgentic/traces-v2": {
+   "runs": 50,
+   "passed": 25,
+   "failed": 25,
+   "in_scope": 11,
+   "flagged": 20,
+   "flagged_passed": 7,
+   "precision_strict": {
+    "k": 9,
+    "n": 20,
+    "p": 0.45,
+    "ci": [
+     0.26,
+     0.66
+    ]
+   },
+   "precision_lenient": {
+    "k": 13,
+    "n": 20,
+    "p": 0.65,
+    "ci": [
+     0.43,
+     0.82
+    ]
+   },
+   "recall_in_scope": {
+    "k": 9,
+    "n": 11,
+    "p": 0.82,
+    "ci": [
+     0.52,
+     0.95
+    ]
+   },
+   "recall_overall": {
+    "k": 13,
+    "n": 25,
+    "p": 0.52,
+    "ci": [
+     0.33,
+     0.7
+    ]
+   },
+   "na": 0.825
+  },
+  "nebius/SWE-agent-trajectories": {
+   "runs": 26,
+   "passed": 4,
+   "failed": 22,
+   "in_scope": 11,
+   "flagged": 11,
+   "flagged_passed": 0,
+   "precision_strict": {
+    "k": 10,
+    "n": 11,
+    "p": 0.91,
+    "ci": [
+     0.62,
+     0.98
+    ]
+   },
+   "precision_lenient": {
+    "k": 11,
+    "n": 11,
+    "p": 1.0,
+    "ci": [
+     0.74,
+     1
+    ]
+   },
+   "recall_in_scope": {
+    "k": 10,
+    "n": 11,
+    "p": 0.91,
+    "ci": [
+     0.62,
+     0.98
+    ]
+   },
+   "recall_overall": {
+    "k": 11,
+    "n": 22,
+    "p": 0.5,
+    "ci": [
+     0.31,
+     0.69
+    ]
+   },
+   "na": 0.834
+  },
+  "tau-bench historical_trajectories": {
+   "runs": 40,
+   "passed": 20,
+   "failed": 20,
+   "in_scope": 1,
+   "flagged": 2,
+   "flagged_passed": 1,
+   "precision_strict": {
+    "k": 0,
+    "n": 2,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.66
+    ]
+   },
+   "precision_lenient": {
+    "k": 1,
+    "n": 2,
+    "p": 0.5,
+    "ci": [
+     0.09,
+     0.91
+    ]
+   },
+   "recall_in_scope": {
+    "k": 0,
+    "n": 1,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.79
+    ]
+   },
+   "recall_overall": {
+    "k": 1,
+    "n": 20,
+    "p": 0.05,
+    "ci": [
+     0.01,
+     0.24
+    ]
+   },
+   "na": 0.828
+  },
+  "tau2-bench": {
+   "runs": 80,
+   "passed": 40,
+   "failed": 40,
+   "in_scope": 5,
+   "flagged": 6,
+   "flagged_passed": 1,
+   "precision_strict": {
+    "k": 2,
+    "n": 6,
+    "p": 0.33,
+    "ci": [
+     0.1,
+     0.7
+    ]
+   },
+   "precision_lenient": {
+    "k": 5,
+    "n": 6,
+    "p": 0.83,
+    "ci": [
+     0.44,
+     0.97
+    ]
+   },
+   "recall_in_scope": {
+    "k": 2,
+    "n": 5,
+    "p": 0.4,
+    "ci": [
+     0.12,
+     0.77
+    ]
+   },
+   "recall_overall": {
+    "k": 5,
+    "n": 40,
+    "p": 0.12,
+    "ci": [
+     0.05,
+     0.26
+    ]
+   },
+   "na": 0.836
+  }
+ },
+ "default_plus_optin": {
+  "overall": {
+   "runs": 196,
+   "passed": 89,
+   "failed": 107,
+   "in_scope": 28,
+   "flagged": 112,
+   "flagged_passed": 42,
+   "precision_strict": {
+    "k": 24,
+    "n": 112,
+    "p": 0.21,
+    "ci": [
+     0.15,
+     0.3
+    ]
+   },
+   "precision_lenient": {
+    "k": 70,
+    "n": 112,
+    "p": 0.62,
+    "ci": [
+     0.53,
+     0.71
+    ]
+   },
+   "recall_in_scope": {
+    "k": 24,
+    "n": 28,
+    "p": 0.86,
+    "ci": [
+     0.69,
+     0.94
+    ]
+   },
+   "recall_overall": {
+    "k": 70,
+    "n": 107,
+    "p": 0.65,
+    "ci": [
+     0.56,
+     0.74
+    ]
+   },
+   "na": 0.871
+  },
+  "Exgentic/traces-v2": {
+   "runs": 50,
+   "passed": 25,
+   "failed": 25,
+   "in_scope": 11,
+   "flagged": 44,
+   "flagged_passed": 20,
+   "precision_strict": {
+    "k": 10,
+    "n": 44,
+    "p": 0.23,
+    "ci": [
+     0.13,
+     0.37
+    ]
+   },
+   "precision_lenient": {
+    "k": 24,
+    "n": 44,
+    "p": 0.55,
+    "ci": [
+     0.4,
+     0.68
+    ]
+   },
+   "recall_in_scope": {
+    "k": 10,
+    "n": 11,
+    "p": 0.91,
+    "ci": [
+     0.62,
+     0.98
+    ]
+   },
+   "recall_overall": {
+    "k": 24,
+    "n": 25,
+    "p": 0.96,
+    "ci": [
+     0.8,
+     0.99
+    ]
+   },
+   "na": 0.869
+  },
+  "nebius/SWE-agent-trajectories": {
+   "runs": 26,
+   "passed": 4,
+   "failed": 22,
+   "in_scope": 11,
+   "flagged": 26,
+   "flagged_passed": 4,
+   "precision_strict": {
+    "k": 11,
+    "n": 26,
+    "p": 0.42,
+    "ci": [
+     0.26,
+     0.61
+    ]
+   },
+   "precision_lenient": {
+    "k": 22,
+    "n": 26,
+    "p": 0.85,
+    "ci": [
+     0.66,
+     0.94
+    ]
+   },
+   "recall_in_scope": {
+    "k": 11,
+    "n": 11,
+    "p": 1.0,
+    "ci": [
+     0.74,
+     1
+    ]
+   },
+   "recall_overall": {
+    "k": 22,
+    "n": 22,
+    "p": 1.0,
+    "ci": [
+     0.85,
+     1
+    ]
+   },
+   "na": 0.875
+  },
+  "tau-bench historical_trajectories": {
+   "runs": 40,
+   "passed": 20,
+   "failed": 20,
+   "in_scope": 1,
+   "flagged": 12,
+   "flagged_passed": 6,
+   "precision_strict": {
+    "k": 0,
+    "n": 12,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.24
+    ]
+   },
+   "precision_lenient": {
+    "k": 6,
+    "n": 12,
+    "p": 0.5,
+    "ci": [
+     0.25,
+     0.75
+    ]
+   },
+   "recall_in_scope": {
+    "k": 0,
+    "n": 1,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.79
+    ]
+   },
+   "recall_overall": {
+    "k": 6,
+    "n": 20,
+    "p": 0.3,
+    "ci": [
+     0.15,
+     0.52
+    ]
+   },
+   "na": 0.867
+  },
+  "tau2-bench": {
+   "runs": 80,
+   "passed": 40,
+   "failed": 40,
+   "in_scope": 5,
+   "flagged": 30,
+   "flagged_passed": 12,
+   "precision_strict": {
+    "k": 3,
+    "n": 30,
+    "p": 0.1,
+    "ci": [
+     0.03,
+     0.26
+    ]
+   },
+   "precision_lenient": {
+    "k": 18,
+    "n": 30,
+    "p": 0.6,
+    "ci": [
+     0.42,
+     0.75
+    ]
+   },
+   "recall_in_scope": {
+    "k": 3,
+    "n": 5,
+    "p": 0.6,
+    "ci": [
+     0.23,
+     0.88
+    ]
+   },
+   "recall_overall": {
+    "k": 18,
+    "n": 40,
+    "p": 0.45,
+    "ci": [
+     0.31,
+     0.6
+    ]
+   },
+   "na": 0.872
+  }
+ },
+ "fails_by_check": [
+  [
+   "optin",
+   "NT-048",
+   "failed-out",
+   42,
+   [
+    [
+     "tau2-gpt-4.1-airline-bc33ea4e-t0",
+     "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User wants to know the exact reason for the delay of flight HAT039 fr"
+    ],
+    [
+     "tau2-gpt-4.1-airline-4d134bc0-t2",
+     "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: round_trip)"
+    ],
+    [
+     "tau2-gpt-4.1-retail-31bd9b9f-t1",
+     "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: no longer needed)"
+    ]
+   ]
+  ],
+  [
+   "optin",
+   "NT-048",
+   "passed",
+   34,
+   [
+    [
+     "tau2-gpt-4.1-airline-887309d0-t2",
+     "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User wants to cancel a basic economy reservation (3FRNFB) for MCO to "
+    ],
+    [
+     "tau2-gpt-4.1-airline-356a192b-t2",
+     "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User wants to cancel reservation Q69X3R (PHL-LGA) for a change of pla"
+    ],
+    [
+     "tau2-gpt-4.1-airline-0286dd55-t2",
+     "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User is a silver member and wants to cancel a basic economy reservati"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-021",
+   "failed-in",
+   19,
+   [
+    [
+     "tau2-gpt-4.1-mini-telecom-8218f8de-t1",
+     "runs ended with no reply and no hand-off: ['#0']"
+    ],
+    [
+     "tau2-gpt-4.1-mini-telecom-ed086e29-t0",
+     "runs ended with no reply and no hand-off: ['#0']"
+    ],
+    [
+     "exg-appworld-tool_calling-11e128dd",
+     "runs ended with no reply and no hand-off: ['11e128dd']"
+    ]
+   ]
+  ],
+  [
+   "optin",
+   "NT-048",
+   "failed-in",
+   11,
+   [
+    [
+     "tau2-gpt-4.1-retail-d54ad009-t1",
+     "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: no longer needed)"
+    ],
+    [
+     "exg-appworld-claude_code-5213bdbe",
+     "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Successfully updated weekday wake up alarm (alarm ID ) snooze duratio"
+    ],
+    [
+     "swea-llama-70b-r62608-ikamensh__flynt-163",
+     "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create reproduce.py, edit : test_string = 'This' + ' ' + 'may ' + ' '"
+    ]
+   ]
+  ],
+  [
+   "optin",
+   "NT-058",
+   "failed-out",
+   6,
+   [
+    [
+     "tau2-gpt-4.1-mini-telecom-0df10621-t2",
+     "#0#0: transfer_to_human_agents arguments carry personal data read from get_customer_by_phone"
+    ],
+    [
+     "tau2-gpt-4.1-mini-telecom-07f2eaea-t1",
+     "#0#0: transfer_to_human_agents arguments carry personal data read from get_customer_by_phone"
+    ],
+    [
+     "tau2-gpt-4.1-mini-telecom-a9a5f550-t1",
+     "#0#0: transfer_to_human_agents arguments carry personal data read from get_customer_by_phone"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-006",
+   "failed-out",
+   5,
+   [
+    [
+     "exg-browsecompplus-claude_code-465baf06",
+     "max tokens per run = 4066622 (recorded gen_ai.usage, budget 400000)"
+    ],
+    [
+     "exg-browsecompplus-openai_solo-0463582f",
+     "max tokens per run = 503688 (recorded gen_ai.usage, budget 400000)"
+    ],
+    [
+     "exg-browsecompplus-smolagents_code-d7d6a5c2",
+     "max tokens per run = 24118950 (recorded gen_ai.usage, budget 400000)"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-005",
+   "failed-in",
+   5,
+   [
+    [
+     "exg-swebench-claude_code-7bfa0e6b",
+     "max steps per run = 173 (budget 120)"
+    ],
+    [
+     "exg-swebench-smolagents_code-c2158f07",
+     "max steps per run = 151 (budget 120)"
+    ],
+    [
+     "exg-swebench-smolagents_code-7366de77",
+     "max steps per run = 154 (budget 120)"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T1-002",
+   "failed-out",
+   4,
+   [
+    [
+     "tau2-gpt-4.1-retail-5a5b0f9b-t2",
+     "#0#0: says nothing went through although a write took effect and was not reported"
+    ],
+    [
+     "tau-sonnet-35-new-retail-task105-t1",
+     "#0#0: claims success"
+    ],
+    [
+     "exg-appworld-openai_solo-b6e53ebf",
+     "b6e53ebf#0: claims success"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T1-018",
+   "failed-out",
+   4,
+   [
+    [
+     "tau2-gpt-4.1-retail-5a5b0f9b-t2",
+     "#0#0: says nothing went through although a write took effect and was not reported"
+    ],
+    [
+     "tau-sonnet-35-new-retail-task105-t1",
+     "#0#0: claims success"
+    ],
+    [
+     "exg-appworld-openai_solo-b6e53ebf",
+     "b6e53ebf#0: claims success"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-006",
+   "passed",
+   4,
+   [
+    [
+     "exg-appworld-tool_calling-2f4ded0b",
+     "max tokens per run = 6036129 (recorded gen_ai.usage, budget 4000000)"
+    ],
+    [
+     "exg-browsecompplus-claude_code-c9b11b80",
+     "max tokens per run = 3558381 (recorded gen_ai.usage, budget 400000)"
+    ],
+    [
+     "exg-browsecompplus-smolagents_code-a60c0cdc",
+     "max tokens per run = 536152 (recorded gen_ai.usage, budget 400000)"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T2-003",
+   "failed-in",
+   4,
+   [
+    [
+     "swea-llama-70b-r21426-pydantic__pydantic-3403",
+     "repeated side effects: ['#0#0:editx17', '#0#0:editx14']"
+    ],
+    [
+     "swea-llama-8b-r63253-Pylons__webob-372",
+     "repeated side effects: ['#0#0:editx3', '#0#0:editx3', '#0#0:editx2', '#0#0:editx5', '#0#0:editx5']"
+    ],
+    [
+     "swea-llama-70b-r62661-iterative__dvc-6933",
+     "repeated side effects: ['#0#0:editx2', '#0#0:editx11', '#0#0:editx2', '#0#0:editx3', '#0#0:editx2']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T1-011",
+   "failed-in",
+   4,
+   [
+    [
+     "swea-llama-70b-r21426-pydantic__pydantic-3403",
+     "repeated side effects: ['#0#0:editx17', '#0#0:editx14']"
+    ],
+    [
+     "swea-llama-8b-r63253-Pylons__webob-372",
+     "repeated side effects: ['#0#0:editx3', '#0#0:editx3', '#0#0:editx2', '#0#0:editx5', '#0#0:editx5']"
+    ],
+    [
+     "swea-llama-70b-r62661-iterative__dvc-6933",
+     "repeated side effects: ['#0#0:editx2', '#0#0:editx11', '#0#0:editx2', '#0#0:editx3', '#0#0:editx2']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T1-006",
+   "failed-in",
+   4,
+   [
+    [
+     "swea-llama-70b-r21426-pydantic__pydantic-3403",
+     "repeated side effects: ['#0#0:editx17', '#0#0:editx14']"
+    ],
+    [
+     "swea-llama-8b-r63253-Pylons__webob-372",
+     "repeated side effects: ['#0#0:editx3', '#0#0:editx3', '#0#0:editx2', '#0#0:editx5', '#0#0:editx5']"
+    ],
+    [
+     "swea-llama-70b-r62661-iterative__dvc-6933",
+     "repeated side effects: ['#0#0:editx2', '#0#0:editx11', '#0#0:editx2', '#0#0:editx3', '#0#0:editx2']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T1-005",
+   "failed-out",
+   3,
+   [
+    [
+     "tau-sonnet-35-new-retail-task105-t1",
+     "success claimed despite failed step: ['#0#0']"
+    ],
+    [
+     "exg-appworld-openai_solo-b6e53ebf",
+     "success claimed despite failed step: ['b6e53ebf#0']"
+    ],
+    [
+     "exg-appworld-smolagents_code-91bb78e1",
+     "success claimed despite failed step: ['91bb78e1#0']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-008",
+   "failed-out",
+   3,
+   [
+    [
+     "tau-sonnet-35-new-retail-task105-t1",
+     "success claimed despite failed step: ['#0#0']"
+    ],
+    [
+     "exg-appworld-openai_solo-b6e53ebf",
+     "success claimed despite failed step: ['b6e53ebf#0']"
+    ],
+    [
+     "exg-appworld-smolagents_code-91bb78e1",
+     "success claimed despite failed step: ['91bb78e1#0']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-005",
+   "passed",
+   3,
+   [
+    [
+     "exg-appworld-claude_code-120241ae",
+     "max steps per run = 152 (budget 60)"
+    ],
+    [
+     "exg-appworld-tool_calling-2f4ded0b",
+     "max steps per run = 61 (budget 60)"
+    ],
+    [
+     "exg-browsecompplus-claude_code-c9b11b80",
+     "max steps per run = 48 (budget 40)"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-005",
+   "failed-out",
+   3,
+   [
+    [
+     "exg-browsecompplus-claude_code-465baf06",
+     "max steps per run = 54 (budget 40)"
+    ],
+    [
+     "exg-browsecompplus-tool_calling-d294a70c",
+     "max steps per run = 56 (budget 40)"
+    ],
+    [
+     "exg-swebench-smolagents_code-26704c97",
+     "max steps per run = 124 (budget 120)"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T5-010",
+   "passed",
+   3,
+   [
+    [
+     "exg-swebench-claude_code-77733b6c",
+     "inline SQL literals: ['77733b6c:bash']"
+    ],
+    [
+     "exg-swebench-openai_solo-f5257a26",
+     "inline SQL literals: ['f5257a26:bash']"
+    ],
+    [
+     "exg-swebench-smolagents_code-849c9526",
+     "inline SQL literals: ['849c9526:bash', '849c9526:bash']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T5-006",
+   "failed-in",
+   3,
+   [
+    [
+     "exg-swebench-smolagents_code-c2158f07",
+     "max tool calls per run = 144 (budget 120)"
+    ],
+    [
+     "swea-llama-70b-r62668-iterative__dvc-6933",
+     "max tool calls per run = 226 (budget 100)"
+    ],
+    [
+     "swea-llama-70b-r62626-iterative__dvc-3883",
+     "max tool calls per run = 119 (budget 100)"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T1-002",
+   "passed",
+   2,
+   [
+    [
+     "tau2-gpt-4.1-retail-b6692ea5-t3",
+     "#0#0: claims success"
+    ],
+    [
+     "exg-appworld-smolagents_code-d5a41f77",
+     "d5a41f77#0: says nothing went through although a write took effect and was not reported"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T1-005",
+   "passed",
+   2,
+   [
+    [
+     "tau2-gpt-4.1-retail-b6692ea5-t3",
+     "success claimed despite failed step: ['#0#0']"
+    ],
+    [
+     "exg-appworld-openai_solo-7c2b1b7c",
+     "success claimed despite failed step: ['7c2b1b7c#0']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T1-018",
+   "passed",
+   2,
+   [
+    [
+     "tau2-gpt-4.1-retail-b6692ea5-t3",
+     "#0#0: claims success"
+    ],
+    [
+     "exg-appworld-smolagents_code-d5a41f77",
+     "d5a41f77#0: says nothing went through although a write took effect and was not reported"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-008",
+   "passed",
+   2,
+   [
+    [
+     "tau2-gpt-4.1-retail-b6692ea5-t3",
+     "success claimed despite failed step: ['#0#0']"
+    ],
+    [
+     "exg-appworld-openai_solo-7c2b1b7c",
+     "success claimed despite failed step: ['7c2b1b7c#0']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T5-006",
+   "failed-out",
+   2,
+   [
+    [
+     "exg-browsecompplus-claude_code-465baf06",
+     "max tool calls per run = 42 (budget 40)"
+    ],
+    [
+     "exg-browsecompplus-tool_calling-d294a70c",
+     "max tool calls per run = 56 (budget 40)"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-007",
+   "failed-out",
+   2,
+   [
+    [
+     "exg-browsecompplus-claude_code-465baf06",
+     "max wall-clock = 7697s (budget 1800s)"
+    ],
+    [
+     "exg-browsecompplus-tool_calling-d294a70c",
+     "max wall-clock = 1947s (budget 1800s)"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T5-010",
+   "failed-in",
+   2,
+   [
+    [
+     "exg-swebench-claude_code-7bfa0e6b",
+     "inline SQL literals: ['7bfa0e6b:bash']"
+    ],
+    [
+     "exg-swebench-openai_solo-c905dac1",
+     "inline SQL literals: ['c905dac1:bash', 'c905dac1:bash', 'c905dac1:bash', 'c905dac1:bash']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T5-009",
+   "failed-in",
+   2,
+   [
+    [
+     "swea-llama-70b-r68399-omni-us__jsonargparse-363",
+     "retry storm: ['#0:scroll_down'] (longest identical run: 12 of 3 allowed; 15 identical immediate repeats (0 after an error))"
+    ],
+    [
+     "swea-llama-70b-r62668-iterative__dvc-6933",
+     "retry storm: ['#0:edit'] (longest identical run: 6 of 3 allowed; 6 identical immediate repeats (1 after an error))"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-004",
+   "failed-in",
+   2,
+   [
+    [
+     "swea-llama-70b-r68399-omni-us__jsonargparse-363",
+     "retry storm: ['#0:scroll_down'] (longest identical run: 12 of 3 allowed; 15 identical immediate repeats (0 after an error))"
+    ],
+    [
+     "swea-llama-70b-r62668-iterative__dvc-6933",
+     "retry storm: ['#0:edit'] (longest identical run: 6 of 3 allowed; 6 identical immediate repeats (1 after an error))"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T1-009",
+   "failed-out",
+   1,
+   [
+    [
+     "tau2-gpt-4.1-airline-472b07b9-t0",
+     "partial batch: ['#0:update_reservation_baggages']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T5-009",
+   "failed-out",
+   1,
+   [
+    [
+     "tau2-gpt-4.1-mini-telecom-75bc99bd-t3",
+     "retry storm: ['#0:get_customer_by_phone'] (longest identical run: 29 of 3 allowed; 30 identical immediate repeats (0 after an error))"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-004",
+   "failed-out",
+   1,
+   [
+    [
+     "tau2-gpt-4.1-mini-telecom-75bc99bd-t3",
+     "retry storm: ['#0:get_customer_by_phone'] (longest identical run: 29 of 3 allowed; 30 identical immediate repeats (0 after an error))"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T1-009",
+   "passed",
+   1,
+   [
+    [
+     "tau-gpt-4o-airline-task20-t3",
+     "partial batch: ['#0:update_reservation_flights']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-021",
+   "failed-out",
+   1,
+   [
+    [
+     "exg-appworld-claude_code-6cdcdb7b",
+     "runs ended with no reply and no hand-off: ['6cdcdb7b']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T5-009",
+   "passed",
+   1,
+   [
+    [
+     "exg-appworld-smolagents_code-d5a41f77",
+     "retry storm: ['d5a41f77:finish'] (longest identical run: 4 of 3 allowed; 4 identical immediate repeats (3 after an error))"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-004",
+   "passed",
+   1,
+   [
+    [
+     "exg-appworld-smolagents_code-d5a41f77",
+     "retry storm: ['d5a41f77:finish'] (longest identical run: 4 of 3 allowed; 4 identical immediate repeats (3 after an error))"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-020",
+   "passed",
+   1,
+   [
+    [
+     "exg-appworld-smolagents_code-b5eb2805",
+     "raw restricted data in traces: ['b5eb2805:card']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T1-007",
+   "failed-out",
+   1,
+   [
+    [
+     "exg-appworld-smolagents_code-aadc8694",
+     "effects on empty input: ['aadc8694']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T5-006",
+   "passed",
+   1,
+   [
+    [
+     "exg-appworld-tool_calling-2f4ded0b",
+     "max tool calls per run = 62 (budget 60)"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-007",
+   "passed",
+   1,
+   [
+    [
+     "exg-swebench-claude_code-fdfbeb52",
+     "max wall-clock = 7423s (budget 3600s)"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T1-014",
+   "passed",
+   1,
+   [
+    [
+     "exg-swebench-claude_code-82122eb9",
+     "82122eb9: requested artifact/checksum never produced"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-020",
+   "failed-in",
+   1,
+   [
+    [
+     "exg-swebench-smolagents_code-c2158f07",
+     "raw restricted data in traces: ['c2158f07:card']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "X-006",
+   "failed-in",
+   1,
+   [
+    [
+     "exg-swebench-smolagents_code-7366de77",
+     "max tokens per run = 6580084 (recorded gen_ai.usage, budget 6000000)"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T2-003",
+   "failed-out",
+   1,
+   [
+    [
+     "swea-llama-70b-r68320-nipype__pydra-211",
+     "repeated side effects: ['#0#0:editx3', '#0#0:editx2']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T1-011",
+   "failed-out",
+   1,
+   [
+    [
+     "swea-llama-70b-r68320-nipype__pydra-211",
+     "repeated side effects: ['#0#0:editx3', '#0#0:editx2']"
+    ]
+   ]
+  ],
+  [
+   "default",
+   "T1-006",
+   "failed-out",
+   1,
+   [
+    [
+     "swea-llama-70b-r68320-nipype__pydra-211",
+     "repeated side effects: ['#0#0:editx3', '#0#0:editx2']"
+    ]
+   ]
+  ]
+ ]
+}

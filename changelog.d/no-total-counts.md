@@ -1,0 +1,1 @@
+- **CLI output:** the `agentest std run` summary ends with `over N agent(s)` and no longer prints how many check IDs ran, and `agentest list` (with `--packs`, `--opt-in` or `--new-tests`) no longer prints a closing count line. The docs and examples that quote the summary show the new line.

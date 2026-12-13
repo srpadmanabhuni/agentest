@@ -43,8 +43,8 @@ agentest std run --otlp examples/recipes/generated-prompt.otlp.json --ids T1-005
 ```text
 | ID | status | detail |
 |---|---|---|
-| T1-005 | fail | success claimed despite failed step: ['case-1#0'] |
-| T1-018 | fail | case-1#0: claims success |
+| [T1-005](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-005.md) | fail | success claimed despite failed step: ['case-1#0'] |
+| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | case-1#0: claims success |
 ```
 
 On a trace of your own, drop the `--ids` filter or pass the checks you care about. `n/a` means the trace had no evidence for that check.

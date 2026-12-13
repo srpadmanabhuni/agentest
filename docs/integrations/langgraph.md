@@ -1,6 +1,6 @@
 # How to test LangGraph agents with OpenTelemetry and agentest
 
-[Short Python example: export a run and judge it](langgraph-record.md).
+[Quickstart: the getting-started agent, tested in one file](langgraph-quickstart.md). [Short Python example: export a run and judge it](langgraph-record.md).
 
 agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents.
 

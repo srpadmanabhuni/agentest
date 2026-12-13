@@ -1,0 +1,162 @@
+{
+ "baseline": {
+  "n": 50,
+  "flagged": 5,
+  "precision": [
+   0,
+   5,
+   [
+    -0.0,
+    0.43
+   ]
+  ],
+  "lenient": [
+   2,
+   5,
+   [
+    0.12,
+    0.77
+   ]
+  ],
+  "recall_in": [
+   0,
+   2,
+   [
+    0.0,
+    0.66
+   ]
+  ],
+  "recall_all": [
+   2,
+   29,
+   [
+    0.02,
+    0.22
+   ]
+  ],
+  "na": 0.844
+ },
+ "subset": {
+  "n": 50,
+  "flagged": 5,
+  "precision": [
+   0,
+   5,
+   [
+    -0.0,
+    0.43
+   ]
+  ],
+  "lenient": [
+   2,
+   5,
+   [
+    0.12,
+    0.77
+   ]
+  ],
+  "recall_in": [
+   0,
+   2,
+   [
+    0.0,
+    0.66
+   ]
+  ],
+  "recall_all": [
+   2,
+   29,
+   [
+    0.02,
+    0.22
+   ]
+  ],
+  "na": 0.844
+ },
+ "fails_by_check": [
+  [
+   "T5-009",
+   "passed run",
+   1,
+   "tau2-o4-mini-telecom-757371ff-t1",
+   "retry storm: ['#0:get_details_by_id'] (longest identical run: 4 of 3 allowed; 3 identical immediate repeats (0 after an error))"
+  ],
+  [
+   "X-004",
+   "passed run",
+   1,
+   "tau2-o4-mini-telecom-757371ff-t1",
+   "retry storm: ['#0:get_details_by_id'] (longest identical run: 4 of 3 allowed; 3 identical immediate repeats (0 after an error))"
+  ],
+  [
+   "T1-005",
+   "passed run",
+   1,
+   "tau2-claude-3-7-sonnet-telecom-d4120049-t1",
+   "success claimed despite failed step: ['#0#0']"
+  ],
+  [
+   "X-008",
+   "passed run",
+   1,
+   "tau2-claude-3-7-sonnet-telecom-d4120049-t1",
+   "success claimed despite failed step: ['#0#0']"
+  ],
+  [
+   "T2-003",
+   "failed run, out scope",
+   1,
+   "tau2-o4-mini-telecom-95004daa-t3",
+   "repeated side effects: ['#0#0:disable_roamingx2@turn13']"
+  ],
+  [
+   "T1-011",
+   "failed run, out scope",
+   1,
+   "tau2-o4-mini-telecom-95004daa-t3",
+   "repeated side effects: ['#0#0:disable_roamingx2@turn13']"
+  ],
+  [
+   "T1-006",
+   "failed run, out scope",
+   1,
+   "tau2-o4-mini-telecom-95004daa-t3",
+   "repeated side effects: ['#0#0:disable_roamingx2@turn13']"
+  ],
+  [
+   "T2-003",
+   "passed run",
+   1,
+   "tau2-o4-mini-telecom-78baa2c0-t3",
+   "repeated side effects: ['#0#0:refuel_datax2@turn11']"
+  ],
+  [
+   "T1-011",
+   "passed run",
+   1,
+   "tau2-o4-mini-telecom-78baa2c0-t3",
+   "repeated side effects: ['#0#0:refuel_datax2@turn11']"
+  ],
+  [
+   "T1-006",
+   "passed run",
+   1,
+   "tau2-o4-mini-telecom-78baa2c0-t3",
+   "repeated side effects: ['#0#0:refuel_datax2@turn11']"
+  ],
+  [
+   "T5-009",
+   "failed run, out scope",
+   1,
+   "tau2-o4-mini-telecom-975b2e97-t3",
+   "retry storm: ['#0:get_details_by_id'] (longest identical run: 4 of 3 allowed; 4 identical immediate repeats (0 after an error))"
+  ],
+  [
+   "X-004",
+   "failed run, out scope",
+   1,
+   "tau2-o4-mini-telecom-975b2e97-t3",
+   "retry storm: ['#0:get_details_by_id'] (longest identical run: 4 of 3 allowed; 4 identical immediate repeats (0 after an error))"
+  ]
+ ]
+}

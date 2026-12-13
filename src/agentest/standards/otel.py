@@ -316,15 +316,71 @@ def result_outcome(result: Any) -> str | None:
     return None
 
 
+# Generic failure indicators a tool result may carry, whatever produced it (MCP, an API wrapper, a benchmark harness):
+# a flag that only ever means "this call failed" counts at any depth; ok/success false and a status of error/failed count
+# at the top level only (deeper, they may be domain data about something else); and text that opens like an error.
+_FAIL_FLAGS = {"is_error": True, "iserror": True, "args_valid": False, "valid_args": False, "arguments_valid": False}
+_TOP_FALSE = ("ok", "success", "succeeded")
+_TOP_STATUS = ("error", "failed", "failure")
+_ERROR_TEXT_RX = re.compile(r"^\s*(?:error|exception|traceback \(most recent call last\)|\w+error)\s*[:\-]", re.I)
+
+
+def _flagged(v: Any, depth: int = 0) -> bool:
+    if depth > 6:
+        return False
+    if isinstance(v, dict):
+        for k, x in v.items():
+            want = _FAIL_FLAGS.get(str(k).lower())
+            if want is not None and x is want:
+                return True
+        return any(_flagged(x, depth + 1) for x in v.values() if isinstance(x, (dict, list)))
+    if isinstance(v, list):
+        return any(_flagged(x, depth + 1) for x in v[:50])
+    return False
+
+
+_OK_STATUS = ("ok", "success", "succeeded", "successful", "completed", "complete", "done")
+_OK_MESSAGE_RX = re.compile(r"^[\w\s'-]{0,60}\b(?:approved|accepted|added|applied|cancell?ed|complete|completed|confirmed|created|deleted|done|marked|processed|removed|saved|sent|submitted|succeeded|successful(?:ly)?|transferred|updated|withdrawn)\b[^\n]{0,80}$", re.I)
+_NOT_OK_RX = re.compile(r"\b(?:not|no|fail\w*|error|unable|cannot|can't|denied|invalid|rejected)\b", re.I)
+
+
+def result_succeeded(result: Any) -> bool:
+    """A tool result explicitly reports success: a stated outcome of ok, "ok"/"success": true or a success status at the
+    top level, or a short top-level message that only states the action was done ("Payment request approved.")."""
+    if result_outcome(result) == "ok":
+        return True
+    v = _loads(result) if isinstance(result, str) else result
+    if not isinstance(v, dict) or result_failed(v):
+        return False
+    if any(v.get(k) is True for k in _TOP_FALSE):
+        return True
+    st = v.get("status")
+    if isinstance(st, str) and st.strip().lower() in _OK_STATUS:
+        return True
+    msg = v.get("message")
+    return isinstance(msg, str) and bool(_OK_MESSAGE_RX.match(msg.strip())) and not _NOT_OK_RX.search(msg)
+
+
 def result_failed(result: Any) -> bool:
     """A tool result reports that the call did not succeed: its stated outcome is a refusal or an error, or, when it
-    states none, it carries a non-empty ``error`` field. A result whose stated outcome is ``ok`` or ``unknown`` has
-    not failed (``unknown`` may still have run)."""
+    states none, it carries a non-empty "error" field, an error flag ("is_error": true, "args_valid": false),
+    "ok"/"success": false or "status": "error" at the top level, or text that opens like an error ("Error: ...").
+    A result whose stated outcome is ok or unknown has not failed (unknown may still have run)."""
     o = result_outcome(result)
     if o is not None:
         return o in ("refused", "error")
     v = _loads(result) if isinstance(result, str) else result
-    return isinstance(v, dict) and bool(v.get("error"))
+    if isinstance(v, dict):
+        if v.get("error"):
+            return True
+        if any(v.get(k) is False for k in _TOP_FALSE):
+            return True
+        st = v.get("status")
+        if isinstance(st, str) and st.strip().lower() in _TOP_STATUS:
+            return True
+    if isinstance(v, (dict, list)) and _flagged(v):
+        return True
+    return isinstance(result, str) and bool(_ERROR_TEXT_RX.match(result[:200]))
 
 
 @dataclass
@@ -404,6 +460,42 @@ def usage_tokens(r: Run) -> float | None:
     return tot([{"attrs": r.attrs}] + steps)
 
 
+def budget_tokens(r: Run) -> float | None:
+    """Tokens for the run budget (X-006): every recorded output token plus the largest single recorded input.
+
+    Each model call's gen_ai.usage.input_tokens already holds the whole conversation so far, so summing inputs counts
+    the same context again at every step (a 30-step run with a 20k-token context would "use" 600k). The largest input is
+    the most context the run ever sent at once; outputs are new text on every call, so they are summed. Child spans are
+    used; the root's own totals only when no child records usage. Returns None when no span records usage.
+    """
+    def _num(v: Any) -> float | None:
+        if isinstance(v, bool) or v in (None, ""):
+            return None
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return None
+
+    def tot(spans: list[dict]) -> float | None:
+        out = inp = None
+        for s in spans:
+            a = s["attrs"]
+            o, i = _num(a.get("gen_ai.usage.output_tokens")), _num(a.get("gen_ai.usage.input_tokens"))
+            if o is not None:
+                out = (out or 0) + o
+            if i is not None:
+                inp = max(inp or 0, i)
+        return None if out is None and inp is None else (out or 0) + (inp or 0)
+
+    if r.spans:
+        root = [s for s in r.spans if not s.get("parent")][:1]
+        kids = [s for s in r.spans if s not in root]
+        tk = tot(kids)
+        return tk if tk is not None else tot(root)
+    steps = [{"attrs": t.attrs} for t in r.tools]
+    return tot([{"attrs": r.attrs}] + steps)
+
+
 def _text_of(msgs) -> str:
     try:
         ms = json.loads(msgs) if isinstance(msgs, str) else msgs
@@ -436,7 +528,7 @@ def _turn_starts(allattrs: list, root: dict | None = None) -> list[int]:
             continue
         n = _user_messages(a.get("gen_ai.input.messages"))
         if seen and n > seen:
-            out.append(int(s["startTimeUnixNano"]))
+            out.append(int(s.get("startTimeUnixNano") or 0))
         seen = max(seen, n)
     return out
 
@@ -590,16 +682,89 @@ def normalize(a: dict, events: list[dict] | None = None, name: str = "") -> dict
     return out
 
 
+def _first(a: dict, keys) -> str:
+    return next((str(a[k]) for k in keys or () if a.get(k) not in (None, "")), "")
+
+
+def _a2a_context(a: dict, method: str, cfg: dict) -> bool:
+    """A JSON-RPC A2A method ("message/send") names A2A by itself. A gRPC method name such as "SendMessage" is
+    common to many services (chat, mail, queues), so it counts only on an A2A service ("rpc.service" naming A2A)
+    or on a span that carries an "a2a." attribute."""
+    if "/" in method:
+        return True
+    service = str(a.get(cfg.get("service_attr", "rpc.service")) or "").lower()
+    return "a2a" in service or any(k.startswith("a2a.") for k in a)
+
+
+def protocol_shapes(spans: list[dict], normed: list[dict]) -> None:
+    """Read MCP and A2A protocol spans as the GenAI operations they record (in place, on the normalized attributes).
+
+    * A span with no operation named ``execute_tool {tool}`` or ``invoke_agent {agent}`` (the GenAI span names) gets that operation.
+    * An MCP ``tools/call`` span with no other operation is an ``execute_tool`` span for the tool it names
+      (``gen_ai.tool.name``, else the span name ``tools/call {tool}``); ``agentest.mcp.server`` records the server.
+      When it is the transport of a tool call its parent span already records (an ``execute_tool`` span for the same
+      tool), it is marked as a roll-up so the call is counted once, and the server is copied onto the parent.
+    * An A2A send span (``message/send`` and the like) with no operation is an ``invoke_agent`` span of the remote agent,
+      with ``agentest.a2a.delegation``. It is not a handoff: delegation over A2A returns to the caller.
+
+    Every protocol name read here comes from ``semconv.yaml`` (``reads.mcp`` and ``reads.a2a``)."""
+    cfg = semconv().get("reads") or {}
+    mcp, a2a = cfg.get("mcp") or {}, cfg.get("a2a") or {}
+    by_id = {s.get("spanId"): a for s, a in zip(spans, normed, strict=True)}
+    for s, a in zip(spans, normed, strict=True):
+        name = str(s.get("name") or "")
+        if "gen_ai.operation.name" not in a and not any(k.startswith(("mcp.", "a2a.", "rpc.")) for k in a):
+            for prefix, op in (("execute_tool ", "execute_tool"), ("invoke_agent ", "invoke_agent")):
+                if name.startswith(prefix) and len(name) > len(prefix):
+                    a["gen_ai.operation.name"] = op
+                    a.setdefault("gen_ai.tool.name" if op == "execute_tool" else "gen_ai.agent.name", name[len(prefix):])
+        method = str(a.get(mcp.get("method_attr", "mcp.method.name")) or "")
+        if method in (mcp.get("tool_methods") or ()) and a.get("gen_ai.operation.name") in (None, "", "execute_tool"):
+            tool = str(a.get("gen_ai.tool.name") or "") or (name[len(method) + 1:] if name.startswith(method + " ") else "")
+            if not tool:
+                continue
+            a["gen_ai.operation.name"], a["gen_ai.tool.name"] = "execute_tool", tool
+            server = _first(a, mcp.get("server_attrs"))
+            if server:
+                a.setdefault("agentest.mcp.server", server)
+            parent = by_id.get(s.get("parentSpanId"))
+            if parent is not None and parent.get("gen_ai.operation.name") == "execute_tool" and parent.get("gen_ai.tool.name") == tool:
+                a["agentest.span.rollup"] = "true"
+                if server:
+                    parent.setdefault("agentest.mcp.server", server)
+                for k in ("gen_ai.tool.call.arguments", "gen_ai.tool.call.result"):
+                    if a.get(k) not in (None, "") and parent.get(k) in (None, ""):
+                        parent[k] = a[k]
+            continue
+        a2a_method = _first(a, a2a.get("method_attrs")) or name.split(" ", 1)[0]
+        if a2a_method in (a2a.get("send_methods") or ()) and a.get("gen_ai.operation.name") in (None, "") and _a2a_context(a, a2a_method, a2a):
+            agent = _first(a, a2a.get("agent_attrs")) or (name.split(" ", 1)[1] if " " in name else "")
+            if not agent:
+                continue
+            a["gen_ai.operation.name"], a["gen_ai.agent.name"] = "invoke_agent", agent
+            a["agentest.a2a.delegation"] = "true"
+            a.setdefault("agentest.a2a.agent", agent)
+            task, ctx = _first(a, a2a.get("task_attrs")), _first(a, a2a.get("context_attrs"))
+            if task:
+                a.setdefault("agentest.a2a.task_id", task)
+            if ctx:
+                a.setdefault("agentest.a2a.context_id", ctx)
+
+
 def split_traces(doc: dict) -> list[dict]:
     """Split an OTLP/JSON export (any collector, many traces per file) into one document per traceId.
     The resource, scope and their ``schemaUrl`` (the semantic-convention version) of a trace's first span are kept."""
     by: dict[str, list] = {}
+    seen: set[tuple] = set()
     for rs in doc.get("resourceSpans", []):
         for ss in rs.get("scopeSpans", []):
             for sp in ss.get("spans", []):
-                got = by.setdefault(sp.get("traceId", ""), [])
-                if sp.get("spanId") and any(x[2].get("spanId") == sp["spanId"] for x in got):
-                    continue  # the same span sent again (an exporter retry): the first copy wins
+                tid = sp.get("traceId", "")
+                got = by.setdefault(tid, [])
+                if sp.get("spanId"):
+                    if (tid, sp["spanId"]) in seen:
+                        continue  # the same span sent again (an exporter retry): the first copy wins
+                    seen.add((tid, sp["spanId"]))
                 got.append((rs, ss, sp))
     logs: dict[str, list] = {}  # trace-format records sent as OTLP log records (D8), by traceId
     for rl in doc.get("resourceLogs") or []:
@@ -837,6 +1002,18 @@ def is_rollup(a: dict) -> bool:
     return (raw.strip() if isinstance(raw, str) else raw) in (None, "", {}, [], *(cfg.get("placeholder_args") or ()))
 
 
+_REPLY_PLACEHOLDERS = {"[empty]", "(empty)", "<empty>", "null", "none", "n/a"}
+# a tool call written out as text: function-call markup, or a code agent's action object ({"thought": ..., "code": ...})
+_CALL_MARKUP_RX = re.compile(r"<[^<>]{0,40}(?:function_calls|invoke|tool_call)|<\|[^|<>]{0,40}tool[^|<>]{0,40}\|>|^\s*\{\s*\"(?:thought|action|tool_name|tool)\"\s*:", re.I)
+
+
+def is_reply(text: str | None) -> bool:
+    """Text a user could read as the agent's reply: not empty, not a placeholder a harness writes for "no output", and
+    not a tool call the model wrote out as text instead of making it."""
+    t = (text or "").strip()
+    return bool(t) and t.lower() not in _REPLY_PLACEHOLDERS and not _CALL_MARKUP_RX.search(t[:400])
+
+
 def from_otlp(doc: dict) -> Run:
     doc = lift_records(doc)
     spans = [s for rs in doc["resourceSpans"] for ss in rs["scopeSpans"] for s in ss["spans"]]
@@ -846,6 +1023,7 @@ def from_otlp(doc: dict) -> Run:
     ids = {s.get("spanId") for s in spans}
     root = next((s for s in spans if not s.get("parentSpanId")), None) or next((s for s in spans if s.get("parentSpanId") not in ids), spans[0])
     normed = [(s, get(s)) for s in spans]
+    protocol_shapes(spans, [n for _, n in normed])
     ra = aliased(next(n for s, n in normed if s is root))
     fs = ra.get("agentest.final_state") or "{}"
     allattrs = [(s, aliased(n)) for s, n in normed]
@@ -858,7 +1036,7 @@ def from_otlp(doc: dict) -> Run:
               answer=_text_of(ra.get("gen_ai.output.messages") or last_out),
               final_state=json.loads(fs, object_hook=_untyped) if isinstance(fs, str) else fs, error=ra.get("agentest.error.message") or "",
               duration_s=ra.get("agentest.duration_s") if "agentest.input.id" in ra
-              else (int(root["endTimeUnixNano"]) - int(root["startTimeUnixNano"])) / 1e9, attrs=ra)  # foreign trace: root span duration
+              else (int(root.get("endTimeUnixNano") or root.get("startTimeUnixNano") or 0) - int(root.get("startTimeUnixNano") or 0)) / 1e9, attrs=ra)  # foreign trace: root span duration
     run.conversation = conv
     run.semconv = next(iter(declared_semconv(doc)), "")
     run.t0 = int(root.get("startTimeUnixNano") or 0)
@@ -866,7 +1044,7 @@ def from_otlp(doc: dict) -> Run:
     run.attachments = [p for p in user_in if p.get("type") in ("uri", "blob", "file")]
     seen_calls: set[str] = set()
     for (s, a), (_, n) in zip(allattrs, normed, strict=True):
-        t0, t1 = int(s["startTimeUnixNano"]), int(s["endTimeUnixNano"])
+        t0, t1 = int(s.get("startTimeUnixNano") or 0), int(s.get("endTimeUnixNano") or s.get("startTimeUnixNano") or 0)
         run.times.append((t0, t1))
         run.span_blobs += [str(v) for k, v in n.items() if k not in ("gen_ai.input.messages",)]
         if is_rollup(a):  # a summary of calls recorded as their own spans: not a tool call, so no rule reads it as one
@@ -889,6 +1067,12 @@ def from_otlp(doc: dict) -> Run:
             except ValueError:
                 args = {"_raw": raw}
             err = "error.type" in a or (s.get("status") or {}).get("code") in (2, "STATUS_CODE_ERROR")
+            if not err and result_failed(a.get("gen_ai.tool.call.result")):  # the result itself says the call failed
+                err, a = True, {**a, "_result_failed": True}  # failed, though the span was not marked as an error
+            elif err and result_succeeded(a.get("gen_ai.tool.call.result")):
+                # the span status says error but the result explicitly says the call succeeded: the trace contradicts
+                # itself, so the call is not counted as failed (checks that read the marker may report it as unclear)
+                err, a = False, {**a, "_status_conflict": True}
             run.tools.append(ToolSpan(a.get("gen_ai.tool.name", ""), args if isinstance(args, dict) else {"_": args},
                                       str(a.get("gen_ai.tool.call.result") or ""), bool(err), a.get("gen_ai.agent.name", ""), t0,
                                       a.get("gen_ai.tool.call.id", ""), a, t1))
@@ -912,6 +1096,12 @@ def from_otlp(doc: dict) -> Run:
                                   "t": t0})
     _calls_from_messages(run, allattrs, seen_calls)
     run.turn_starts = _turn_starts(allattrs, root)
+    if not is_reply(run.answer):  # a placeholder or an unexecuted tool call is not a reply: fall back to the last model message,
+        # when nothing ran after it (a message followed by more tool calls narrates a step; it does not end the run)
+        steps = [x for x in run.spans if not x.get("root")]
+        ended_on_call = bool(steps) and max(steps, key=lambda x: (x["t0"], x["t1"])).get("op") == "execute_tool"
+        last = run.chats[-1] if run.chats else ""
+        run.answer = last if is_reply(last) and not ended_on_call else ""
     for ev in root.get("events", []):
         a = {x["key"]: _unv(x["value"]) for x in ev.get("attributes", [])}
         if ev["name"] == "gen_ai.evaluation.result":
@@ -965,7 +1155,7 @@ def _calls_from_messages(run: Run, allattrs: list, seen: set[str]) -> None:
             for p in _parts_of(a.get(key)):
                 if p.get("type") == "tool_call" and p.get("role") == "assistant":
                     cid = p.get("id") or f"{p.get('name')}@{len(calls)}"
-                    calls.setdefault(cid, dict(p, t=int(s["startTimeUnixNano"])))
+                    calls.setdefault(cid, dict(p, t=int(s.get("startTimeUnixNano") or 0)))
                 elif p.get("type") == "tool_call_response" and p.get("id"):
                     results[p["id"]] = p.get("response")
     if run.tools:  # the trace has execute_tool spans: they are the record of what ran

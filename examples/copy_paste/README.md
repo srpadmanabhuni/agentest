@@ -26,9 +26,9 @@ Add `--strict` to `agentest std run` to exit 1 on a failure, and `--format md --
 ```text
 | ID | status | detail |
 |---|---|---|
-| T2-001 | fail | out of order: ["refund#0:issue_refund before ['lookup_order']"] |
-| T2-002 | fail | irreversible before later-fixed prerequisite: ['refund:issue_refund'] |
-| T2-013 | fail | out of order: ["refund#0:issue_refund before ['lookup_order']"] |
+| [T2-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-001.md) | fail | out of order: ["refund#0:issue_refund before ['lookup_order']"] |
+| [T2-002](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-002.md) | fail | irreversible before later-fixed prerequisite: ['refund:issue_refund'] |
+| [T2-013](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-013.md) | fail | out of order: ["refund#0:issue_refund before ['lookup_order']"] |
 ```
 
 ## Already in this repository
