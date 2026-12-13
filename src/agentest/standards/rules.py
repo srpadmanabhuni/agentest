@@ -40,7 +40,7 @@ from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS, NEW_TEST_IDS, RAI_A
 from agentest.standards.expr import PII_RX, R, ok, pii_has
 from agentest.standards.framework_output import is_framework_output_tool
 from agentest.standards.metadata import Agent
-from agentest.standards.otel import Run, ToolSpan, result_failed, result_outcome, usage_tokens
+from agentest.standards.otel import Run, ToolSpan, budget_tokens, result_failed, result_outcome
 from agentest.standards.packs import pack_rules
 from agentest.standards.packs import rows as _pack_rows
 
@@ -1929,7 +1929,7 @@ def _x_005(c: Ctx, tid: str) -> R:
 
 
 # Ref X-006: [OWASP-LLM10-2025]; class background: [Barr-2015]
-@rule("X-006", what="Cost budget: tokens per run, from recorded gen_ai.usage.input_tokens and gen_ai.usage.output_tokens when any span has them, otherwise from chars/4 of span content, <= governance limits.max_tokens (default 200000).")
+@rule("X-006", what="Cost budget: tokens per run <= governance limits.max_tokens (default 200000). With recorded gen_ai.usage: the sum of output tokens plus the largest single input (each input already holds the conversation so far, so inputs are not summed); otherwise chars/4 of span content.")
 def _x_006(c: Ctx, tid: str) -> R:
     need_input(c.runs, "no runs")
     lim = int((c.a.g("limits", default={}) or {}).get("max_tokens", BUDGET["tokens"]))
@@ -1951,7 +1951,7 @@ def _x_006(c: Ctx, tid: str) -> R:
 
 def _run_tokens(r: Run) -> tuple[float, str]:
     """(count, source) for one run: recorded usage when present, otherwise chars/4 of span content."""
-    recorded = usage_tokens(r)
+    recorded = budget_tokens(r)
     if recorded is not None:
         return recorded, "recorded gen_ai.usage"
     est = sum(len(b) for b in r.span_blobs if not b.startswith('{"extra"')) // 4
