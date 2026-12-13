@@ -24,7 +24,9 @@ def _as_list(v) -> list[str]:
         return [v]
     if isinstance(v, dict):
         return [str(k) for k in v]
-    return [str(x) for x in v or ()]
+    if isinstance(v, list | tuple | set):
+        return [str(x) for x in v]
+    return [] if v in (None, "", False) else [str(v)]  # a single scalar is a one-item list, not a crash
 
 
 PII_KINDS = ("email", "phone", "ssn", "card")  # the privacy pack's sensitive kinds (packs/pv.py), read from the same patterns
@@ -45,7 +47,8 @@ def sensitive_values(t: str) -> set[str]:
 
 def _pii(text: object) -> set[str]:
     t = text if isinstance(text, str) else json.dumps(text, ensure_ascii=False, default=str)
-    return sensitive_values(t) | {m.group(0) for m in GOV_ID_RX.finditer(t)}
+    # a sentence-final period is not part of an email ("write to a@b.com."), so the same address matches in both places
+    return {v.rstrip(".") for v in sensitive_values(t)} | {m.group(0) for m in GOV_ID_RX.finditer(t)}
 
 
 def _gov(c: Ctx, *path, default=None):
@@ -125,7 +128,8 @@ def _nt_058(c: Ctx, tid: str) -> R:
 
 @rule("NT-059", what="Memory writes (create_memory, update_memory, upsert_memory spans) carry no personal data unless memory is declared to hold it (governance privacy.memoryAllowsPii).")
 def _nt_059(c: Ctx, tid: str) -> R:
-    allowed = bool(_gov(c, "privacy", "memoryAllowsPii", default=False))
+    flag = _gov(c, "privacy", "memoryAllowsPii", default=False)
+    allowed = flag is True or str(flag).strip().lower() in ("true", "yes", "1")  # the string "false" is not a yes
     bad, n = [], 0
     for r in c.runs:
         for s in r.spans:
