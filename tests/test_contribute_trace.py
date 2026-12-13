@@ -666,3 +666,13 @@ def test_prerequisite_success_has_a_pass_and_a_fail():
     detail = res["prereq_failed_then_dependent"]["T2-001"]["detail"]
     assert "lookup_record before ['verify_identity']" in detail
     assert "prereq_failed_then_dependent" in detail
+
+
+def test_claim_source_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T6-009"]))
+
+    assert res["claim_source_ok"]["T6-009"]["status"] == "pass"
+    assert "citations on" in res["claim_source_ok"]["T6-009"]["detail"]
+
+    assert res["claim_source_bad"]["T6-009"]["status"] == "fail"
+    assert "no citation" in res["claim_source_bad"]["T6-009"]["detail"]
