@@ -39,7 +39,7 @@ Paper = "https://arxiv.org/abs/2612.11767"
 "Evals for agentic AI" = "https://srpadmanabhuni.github.io/agentest/evals-for-agentic-ai.html"
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0", "ruff>=0.8", "pyyaml>=6", "jsonschema>=4", "mcp>=1.2"]  # test-only: validates our JSON outputs
+dev = ["pytest>=9.2.0", "ruff>=0.8", "pyyaml>=6", "jsonschema>=4", "mcp>=1.2"]  # test-only: validates our JSON outputs
 model = []  # kept for compatibility; pyyaml is now a core dependency
 otlp = ["opentelemetry-proto>=1.27"]  # optional: decode OTLP/protobuf with the official runtime (AGENTEST_OTLP_PROTOBUF=official)
 mcp = ["mcp>=1.2"]  # optional: run agentest as an MCP server for coding agents (agentest mcp)
