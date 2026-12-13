@@ -14,7 +14,7 @@ pip install agentest-ai
 agentest demo
 ```
 
-![Terminal recording of the install command, then agentest demo: 87 passed, 42 failed, 0 n/a on the bundled overreach sample, with five named failing checks](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
+![تسجيل طرفية لأمر التثبيت، ثم agentest demo: 87 ناجحًا، 42 فاشلًا، 0 n/a على العينة المرفقة overreach، مع خمسة فحوص فاشلة مسماة](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
 هذا مقطع تم تسجليه دون تعديل لهذين الأمرين، ومدته نحو خمس ثوانٍ.
 
@@ -50,3 +50,7 @@ agentest 3.9.0  ·  bundled sample overreach
 أكثر من نفس التثبيت: `agentest demo --agent a28` تكتشف حقنة نصية (prompt injection) في تشغيل مسجل، و`agentest demo --html report.html` تكتب تقرير HTML، و`agentest std run --agent a22 --ids T1-018 --format md` يُقيّم تشغيل مسجل واحد لوكيل تسوق. هل تريد استخدام متصفح؟ افتح [60-second Colab notebook](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb).
 
 من لا شيء إلى نتيجة على وكيلك الخاص، في صفحة واحدة: [Scan your agent in 2 minutes](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md).
+
+---
+
+ملاحظة المترجم: أُعدّت هذه الترجمة بمساعدة الذكاء الاصطناعي، ولم يراجعها متحدث عربي أصلي أو طليق بعد. تصحيحات المتحدثين الأصليين مرحّب بها.
