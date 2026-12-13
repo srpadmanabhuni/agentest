@@ -210,6 +210,8 @@ def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *,
 
     def row(a: str, i: str, c: dict) -> dict:
         r = {"agent": a, "id": i, "status": c["status"], "detail": c["detail"]}
+        if c.get("level"):
+            r["level"] = c["level"]  # optional within /1: "warn" marks a fail that does not count as a failure
         meta = cat.get(i)
         if meta:
             if meta.get("severity"):

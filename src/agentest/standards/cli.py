@@ -296,7 +296,7 @@ _STARTED_AT: str | None = None
 def _run_exit_code(args, res) -> int:
     """Exit 1 with --strict when a check fails, and with --max-na N when more than N checks are n/a (opt-in coverage gate)."""
     cells = [c for row in res.values() for c in row.values()]
-    if args.strict and any(c["status"] == "fail" for c in cells):
+    if args.strict and any(c["status"] == "fail" and c.get("level") != "warn" for c in cells):
         return 1
     limit = getattr(args, "max_na", None)
     if limit is not None:

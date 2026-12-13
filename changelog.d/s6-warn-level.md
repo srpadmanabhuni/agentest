@@ -1,0 +1,1 @@
+- **Behaviour change (warning tier):** fails of the budget checks (X-005, X-006, X-007, T5-006) without a declared limit, and of opt-in checks, now carry the optional field level: warn in agentest.verdicts/1 and do not set a failing exit code. Status values are unchanged. Declare the limit, or list IDs under errors: in --config, to make them errors. See docs/WARNINGS.md.

@@ -72,6 +72,10 @@
             "type": "string",
             "description": "catalogue severity of the check, lower case (e.g. critical, high, medium, low)"
           },
+          "level": {
+            "enum": ["warn"],
+            "description": "optional; warn marks a fail that does not count as a failure (budget checks without a declared limit, opt-in checks). See docs/WARNINGS.md"
+          },
           "category": {
             "type": "string",
             "description": "catalogue class of the check, e.g. T1"
