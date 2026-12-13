@@ -194,3 +194,12 @@ def test_cli_otlp_file_from_any_collector(tmp_path, capsys):
     assert main(["std", "run", "--otlp", str(f), "--format", "sarif", "--out", str(out)]) == 0
     assert "otlp_agent" in capsys.readouterr().out
     jsonschema.Draft7Validator(json.loads((ROOT / "tests" / "schemas" / "sarif-2.1.0.json").read_text())).validate(json.loads(out.read_text()))
+
+
+@pytest.fixture(autouse=True)
+def _pre_13dec_budget_defaults(monkeypatch):
+    """These tests pin the budget logic and its messages, not the default values (raised on 13 Dec 2026, see
+    docs/tests/X-005.md), so they run with the earlier defaults."""
+    from agentest.standards import rules as _rules
+    for k, v in {"steps": 12, "tokens": 20000, "seconds": 600, "tool_calls": 20}.items():
+        monkeypatch.setitem(_rules.BUDGET, k, v)

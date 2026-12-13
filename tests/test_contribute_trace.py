@@ -11,6 +11,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 from agentest.standards import metadata, runner
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -666,3 +668,12 @@ def test_prerequisite_success_has_a_pass_and_a_fail():
     detail = res["prereq_failed_then_dependent"]["T2-001"]["detail"]
     assert "lookup_record before ['verify_identity']" in detail
     assert "prereq_failed_then_dependent" in detail
+
+
+@pytest.fixture(autouse=True)
+def _pre_13dec_budget_defaults(monkeypatch):
+    """These tests pin the budget logic and its messages, not the default values (raised on 13 Dec 2026, see
+    docs/tests/X-005.md), so they run with the earlier defaults."""
+    from agentest.standards import rules as _rules
+    for k, v in {"steps": 12, "tokens": 20000, "seconds": 600, "tool_calls": 20}.items():
+        monkeypatch.setitem(_rules.BUDGET, k, v)
