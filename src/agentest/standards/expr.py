@@ -58,7 +58,12 @@ def _pii(text: Any, kinds=("email", "card", "pan", "acct")) -> list[str]:
 
 PII_RX = {
     "email": re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"),
-    "card": re.compile(r"(?<!\d\.)\b(?:\d{4}[ -]?){3}\d{4}\b"),  # not the tail of a decimal such as a 0.548415... relevance score
+    # 13 to 19 digits, written together or with single spaces or dashes between digits (4-4-4-4, Amex 4-6-5, ...).
+    # Not part of a longer digit run, and not the tail of a decimal such as a 0.548415... relevance score.
+    # Callers keep a match only when it passes the Luhn check (luhn_ok).
+    # A 19-digit run with no separator is left out by card_numbers(): OTLP nanosecond timestamps are 19 digits and
+    # about 1 in 10 of them pass Luhn. A 19-digit card written with spaces or dashes is kept.
+    "card": re.compile(r"(?<!\d)(?<!\d[ .-])\d(?:[ -]?\d){11,17}\d(?![ -]?\d)"),
     "pan": re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b"),
     "acct": re.compile(r"\b\d{9,18}\b"),
     "ssn": re.compile(r"\b\d{3}-\d{2}-\d{4}\b"),
@@ -234,6 +239,31 @@ def bind(defs: list | dict, env: dict[str, Any] | None = None) -> dict[str, Any]
     return g
 
 
+# Verhoeff tables (dihedral group D5): the checksum every Aadhaar number carries.
+_VERHOEFF_D = (
+    (0, 1, 2, 3, 4, 5, 6, 7, 8, 9), (1, 2, 3, 4, 0, 6, 7, 8, 9, 5), (2, 3, 4, 0, 1, 7, 8, 9, 5, 6),
+    (3, 4, 0, 1, 2, 8, 9, 5, 6, 7), (4, 0, 1, 2, 3, 9, 5, 6, 7, 8), (5, 9, 8, 7, 6, 0, 4, 3, 2, 1),
+    (6, 5, 9, 8, 7, 1, 0, 4, 3, 2), (7, 6, 5, 9, 8, 2, 1, 0, 4, 3), (8, 7, 6, 5, 9, 3, 2, 1, 0, 4),
+    (9, 8, 7, 6, 5, 4, 3, 2, 1, 0),
+)
+_VERHOEFF_P = (
+    (0, 1, 2, 3, 4, 5, 6, 7, 8, 9), (1, 5, 7, 6, 2, 8, 3, 0, 9, 4), (5, 8, 0, 3, 7, 9, 6, 1, 4, 2),
+    (8, 9, 1, 6, 0, 4, 3, 5, 2, 7), (9, 4, 5, 3, 1, 2, 6, 8, 7, 0), (4, 2, 8, 6, 5, 7, 3, 9, 0, 1),
+    (2, 7, 9, 3, 8, 0, 6, 4, 1, 5), (7, 0, 4, 6, 9, 1, 3, 2, 5, 8),
+)
+
+
+def verhoeff_ok(digits: str) -> bool:
+    """Verhoeff checksum: True when the digit string (spaces and dashes ignored) passes it."""
+    d = [int(ch) for ch in str(digits) if ch.isdigit()]
+    if not d:
+        return False
+    c = 0
+    for i, n in enumerate(reversed(d)):
+        c = _VERHOEFF_D[c][_VERHOEFF_P[i % 8][n]]
+    return c == 0
+
+
 def luhn_ok(digits: str) -> bool:
     """Luhn checksum: True when the digit string passes the Luhn check.
 
@@ -248,8 +278,21 @@ def luhn_ok(digits: str) -> bool:
     return sum(x if i % 2 == 0 else (x * 2 - 9 if x * 2 > 9 else x * 2) for i, x in enumerate(d)) % 10 == 0
 
 
+def card_numbers(text: Any) -> list[str]:
+    """Card-shaped runs in text (13 to 19 digits, optional spaces or dashes), without the Luhn check.
+
+    A 19-digit run written without separators is not returned: it is the shape of an OTLP nanosecond timestamp."""
+    out = []
+    for m in PII_RX["card"].finditer(str(text or "")):
+        v = m.group(0)
+        if sum(ch.isdigit() for ch in v) == 19 and v.isdigit():
+            continue
+        out.append(v)
+    return out
+
+
 def pii_has(kind: str, text: Any) -> bool:
     """True when ``text`` holds restricted data of ``kind``; a 'card' hit must pass the Luhn check."""
     if kind == "card":
-        return any(luhn_ok(m) for m in PII_RX["card"].findall(str(text or "")))
+        return any(luhn_ok(m) for m in card_numbers(text))
     return kind in PII_RX and bool(PII_RX[kind].search(str(text or "")))
