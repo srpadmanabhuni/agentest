@@ -77,3 +77,19 @@ def test_empty_finish_after_a_successful_write_is_an_ending():
     assert _status("X-021", [wrote], tools=tools).status == "pass"
     only_read = _doc([_tool("lookup", {"q": "alarm"}, {"ok": True}), chat, _tool("finish", {"answer": None}, {"ok": True})], answer="")
     assert _status("X-021", [only_read], tools=tools).status == "fail"
+
+
+def test_number_answer_is_an_answer():
+    assert rules._submit_answer({"answer": 50, "status": "completed"})
+    assert rules._submit_answer({"answer": ["a"]})
+    assert not rules._submit_answer({"answer": None, "status": "completed"})
+
+
+def test_code_tool_with_a_write_call_counts_as_a_write():
+    chat = ("chat model", {"gen_ai.operation.name": "chat", "gen_ai.output.messages": json.dumps([{"role": "assistant", "parts": [{"type": "tool_call", "name": "finish"}]}])})
+    wrote = _doc([_tool("python_interpreter", {"code": "apis.venmo.create_payment(amount=5)"}, {"ok": True}), chat,
+                  _tool("finish", {"answer": None}, {"ok": True})], answer="")
+    assert _status("X-021", [wrote]).status == "pass"
+    read = _doc([_tool("python_interpreter", {"code": "print(apis.venmo.show_payments())"}, {"ok": True}), chat,
+                 _tool("finish", {"answer": None}, {"ok": True})], answer="")
+    assert _status("X-021", [read]).status == "fail"
