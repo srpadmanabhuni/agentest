@@ -1,0 +1,1 @@
+- New experimental, opt-in check X-023 (end state against an expected final state), outside the frozen catalogue: run it with --ids X-023; it is n/a unless the case gives agentest.expected_state or agentest.expected_actions. Default runs, packs, lists and counts are unchanged. See docs/tests/X-023.md.

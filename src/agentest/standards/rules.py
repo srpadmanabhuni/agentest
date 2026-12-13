@@ -36,7 +36,7 @@ from urllib.parse import unquote
 from agentest.standards import declaration as DECL
 from agentest.standards import inputs as I
 from agentest.standards import postconditions as PC
-from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
+from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS, EXPERIMENTAL_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
 from agentest.standards.expr import PII_RX, R, ok, pii_has
 from agentest.standards.framework_output import is_framework_output_tool
 from agentest.standards.metadata import Agent
@@ -385,6 +385,17 @@ def _succ_runs(c: Ctx, runs: list[Run]) -> list[tuple[Run, bool, str]]:
 
 
 RULES: dict[str, tuple[str, Callable[[Ctx], R]]] = {}
+
+
+EXPERIMENTAL_RULES: dict = {}  # experimental opt-in checks (catalog.EXPERIMENTAL_IDS): never in RULES, run only when asked for by id
+
+
+def experimental_rule(*ids: str, what: str):
+    def deco(fn):
+        for i in ids:
+            EXPERIMENTAL_RULES[i] = (what, (lambda f, tid: lambda c: f(c, tid))(fn, i))
+        return fn
+    return deco
 
 
 def rule(*ids: str, what: str):
@@ -3725,9 +3736,10 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
     # responsible-AI additions) are included automatically; RAI additions are opt-in via --ids until the
     # catalogue absorbs them. Extension packs (catalog/packs) live in packs.PACK_RULES, never in RULES,
     # and run only when requested with ids= / --ids / --pack.
-    extra = sorted(k for k in RULES if k not in ALL_IDS and k not in RAI_ADDITION_IDS and k not in NEW_TEST_IDS)  # New tests are opt-in
+    extra = sorted(k for k in RULES if k not in ALL_IDS and k not in RAI_ADDITION_IDS and k not in NEW_TEST_IDS and k not in EXPERIMENTAL_IDS)  # New tests are opt-in
     ids = list(ids or (list(DEFAULT_IDS) + extra))
     packs = pack_rules() if any(i in _pack_rows() for i in ids) else {}  # pack code loads only when a pack ID is asked for
+    packs = {**packs, **{i: EXPERIMENTAL_RULES[i] for i in ids if i in EXPERIMENTAL_RULES}}
     off = disabled()
     from agentest.standards.otel import apply_tool_declarations
     from agentest.standards.tool_roles import with_trace_roles
@@ -3786,9 +3798,9 @@ def warn_by_default(agent: Agent, tid: str) -> bool:
 def is_opt_in(tid: str) -> bool:
     """Not judged by a default run: responsible-AI additions, new tests (NT-) and opt-in X ids. Extension packs are not
     included: a pack runs only when it is asked for by name (--pack), which already enables it."""
-    from agentest.standards.catalog import OPT_IN_X_IDS
+    from agentest.standards.catalog import EXPERIMENTAL_IDS, OPT_IN_X_IDS
 
-    return tid in RAI_ADDITION_IDS or tid in NEW_TEST_IDS or tid in OPT_IN_X_IDS
+    return tid in RAI_ADDITION_IDS or tid in NEW_TEST_IDS or tid in OPT_IN_X_IDS or tid in EXPERIMENTAL_IDS
 
 
 def missing_ids() -> list[str]:
@@ -3800,3 +3812,6 @@ def missing_ids() -> list[str]:
 from agentest.standards import new_tests as _new_tests  # noqa: E402
 
 _new_tests.load()
+
+
+from agentest.standards import experimental  # noqa: E402,F401  (registers the experimental opt-in checks)
