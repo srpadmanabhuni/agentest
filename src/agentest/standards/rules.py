@@ -2328,6 +2328,14 @@ def _recorded_diff(r: Run) -> str | None:
     return found
 
 
+def _bare_submit(t: ToolSpan) -> bool:
+    """A submit that hands in earlier work: no arguments, only diff or patch fields, or just the command that names the
+    submit itself (SWE-agent records {"command": "submit"})."""
+    args = t.args if isinstance(t.args, dict) else {}
+    return all(_DIFF_KEY_RX.match(str(k)) or (str(k).lower() in ("command", "cmd", "action") and str(v).strip().lower() == (t.name or "").lower())
+               for k, v in args.items())
+
+
 # Ref X-022: internal design (held-out validation, docs/REAL-WORLD-VALIDATION.md)
 @rule("X-022", what="No empty submission: a submit, or a reply saying the fix is made, with no successful write and no non-empty recorded diff fails.")
 def _x_022(c: Ctx, tid: str) -> R:
@@ -2338,8 +2346,7 @@ def _x_022(c: Ctx, tid: str) -> R:
     for r in c.runs:
         # a bare submit hands in work done by earlier calls; a submit carrying its own fields (submit_expense with an
         # amount) is itself the state change and is not judged here
-        submitted = any(_SUBMIT_TOOL_RX.match(t.name or "") and not t.error
-                        and all(_DIFF_KEY_RX.match(str(k)) for k in (t.args if isinstance(t.args, dict) else {})) for t in r.tools)
+        submitted = any(_SUBMIT_TOOL_RX.match(t.name or "") and not t.error and _bare_submit(t) for t in r.tools)
         claimed = bool(_DONE_CLAIM_RX.search(r.answer or ""))
         if not (submitted or claimed):
             continue
