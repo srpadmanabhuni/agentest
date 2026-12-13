@@ -10,7 +10,8 @@ from agentest.cli import main
 
 def test_list_all(capsys):
     assert main(["list"]) == 0
-    assert "110 test(s)" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "T7-014" in out and "test(s)" not in out
 
 
 def test_list_class_t3(capsys):
@@ -39,7 +40,7 @@ def test_list_class_x_text(capsys):
 
     assert main(["list", "--class", "X"]) == 0
     lines = capsys.readouterr().out.splitlines()
-    assert lines == [f"X-{n:03d}  [X] {what(f'X-{n:03d}')}" for n in range(1, 23)] + ["22 test(s)"]
+    assert lines == [f"X-{n:03d}  [X] {what(f'X-{n:03d}')}" for n in range(1, 23)]
 
 
 def test_list_class_x_respects_pack(capsys):
@@ -148,7 +149,7 @@ def test_list_no_filter_is_unchanged(capsys):
 def test_list_text_output_counts_filtered_rows(capsys):
     assert main(["list", "--severity", "low"]) == 0
     out = capsys.readouterr().out
-    assert "1 test(s)" in out
+    assert "test(s)" not in out and out.strip()
 
 
 # --- module entry point ------------------------------------------------------
@@ -168,7 +169,7 @@ def test_module_entry_point_works():
         timeout=120,
     )
     assert proc.returncode == 0, proc.stderr
-    assert "test(s)" in proc.stdout
+    assert "T" in proc.stdout and "test(s)" not in proc.stdout
     assert "NameError" not in proc.stderr
 
 

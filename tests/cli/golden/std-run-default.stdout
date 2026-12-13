@@ -111,4 +111,4 @@ policy: 129 pass, 0 fail
 reflective: 129 pass, 0 fail
 scripted: 129 pass, 0 fail
 supervisor: 129 pass, 0 fail
-total: 4875 pass, 672 fail, 9030 n/a over 113 agents x 129 IDs (examples)
+total: 4875 pass, 672 fail, 9030 n/a over 113 agent(s) (examples)

@@ -26,7 +26,7 @@ def test_list_and_version(capsys):
     assert main(["list", "--packs"]) == 0
     assert "security" in capsys.readouterr().out
     assert main(["list", "--pack", "extensions"]) == 0
-    assert "21 test(s)" in capsys.readouterr().out
+    assert "X-" in capsys.readouterr().out
     assert main(["list", "--pack", "nope"]) == 2
     assert main(["version"]) == 0
 

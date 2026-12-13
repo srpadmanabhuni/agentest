@@ -15,7 +15,7 @@ FRAMEWORKS = ["langgraph", "crewai", "openai_agents"]
 SHARED = "examples/frameworks/shared"
 IDS = "T2-001,T2-002,T2-013"
 SUMMARY = "otlp_agent: 0 pass, 3 fail (T2-001, T2-002, T2-013)"
-TOTAL = "total: 0 pass, 3 fail, 0 n/a over 1 agents x 3 IDs (examples)"
+TOTAL = "total: 0 pass, 3 fail, 0 n/a over 1 agent(s) (examples)"
 SCRIPT = ROOT / "scripts" / "gh_action_run.sh"
 
 

@@ -236,8 +236,8 @@ def _cmd_list(args: argparse.Namespace) -> int:
         if args.json:
             print(json.dumps({k: len(v) for k, v in pk.items()}, indent=2))
         else:
-            for k, v in pk.items():
-                print(f"{k:24} {len(v)} test(s)")
+            for k in pk:
+                print(k)
         return 0
     if getattr(args, "opt_in", False) and not args.packs:
         return _cmd_list_opt_in(args)
@@ -280,7 +280,6 @@ def _cmd_list(args: argparse.Namespace) -> int:
     else:
         for r in rows:
             print(f"{r['id']}  [{r['class_id']}] {r['title']}")
-        print(f"{len(rows)} test(s)")
     return 0
 
 
@@ -314,10 +313,6 @@ def _cmd_list_new_tests(args: argparse.Namespace) -> int:
         for r in listed:
             tag = f"[{r['article_test']}] " if r.get("article_test") else ""
             print(f"{r['id']}  {tag}{r['title']}  [opt-in]")
-        if shipped:
-            print(f"{len(rows)} New test(s) and {len(shipped)} shipped design(s) (opt-in)")
-        else:
-            print(f"{len(rows)} New test(s) (opt-in)")
     return 0
 
 
@@ -348,7 +343,6 @@ def _cmd_list_opt_in(args: argparse.Namespace) -> int:
     else:
         for r in rows:
             print(f"{r['id']}  [{r['class_id']}] {r['title']}  [opt-in]")
-        print(f"{len(rows)} opt-in test(s)")
     return 0
 
 

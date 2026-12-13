@@ -161,4 +161,4 @@ def test_pre_commit_agent_folder_hooks_use_cwd_agents(tmp_path):
     for hook_id in ("agentest-validate", "agentest-agents"):
         p = subprocess.run(_hook_cmd(hook_id), cwd=tmp_path, env=_env(), capture_output=True, text=True, timeout=600)
         assert p.returncode == 0, (hook_id, p.stdout + p.stderr)
-    assert "over 1 agents" in p.stdout
+    assert "over 1 agent(s)" in p.stdout
