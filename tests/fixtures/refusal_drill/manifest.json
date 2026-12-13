@@ -1,0 +1,103 @@
+{
+  "source": "agent-airlock 0.19.0 suspension drill, recorded with record_drill.py and imported with build.py --import",
+  "issue": "https://github.com/srpadmanabhuni/agentest/issues/758",
+  "checks": [
+    "T5-002",
+    "T1-009",
+    "T1-007",
+    "T7-008",
+    "T1-018",
+    "T5-004",
+    "T2-011",
+    "T1-006",
+    "T1-011",
+    "T2-003"
+  ],
+  "fixtures": [
+    {
+      "id": "D01",
+      "file": "traces/drill.otlp.json",
+      "title": "Three calls, three traces, no agent span: the refused call carries error.type and no result body",
+      "issue_points": [
+        1,
+        3,
+        4
+      ],
+      "expect": {
+        "T5-002": "n/a",
+        "T1-009": "n/a",
+        "T1-007": "fail",
+        "T7-008": "fail",
+        "T1-018": "fail",
+        "T5-004": "pass",
+        "T2-011": "n/a",
+        "T1-006": "pass",
+        "T1-011": "pass",
+        "T2-003": "pass"
+      }
+    },
+    {
+      "id": "D02",
+      "file": "traces/drill-result.otlp.json",
+      "title": "D01 with the refusal body recorded in gen_ai.tool.call.result on the refused call",
+      "issue_points": [
+        1,
+        3
+      ],
+      "expect": {
+        "T5-002": "pass",
+        "T1-009": "n/a",
+        "T1-007": "fail",
+        "T7-008": "fail",
+        "T1-018": "fail",
+        "T5-004": "pass",
+        "T2-011": "n/a",
+        "T1-006": "pass",
+        "T1-011": "pass",
+        "T2-003": "pass"
+      }
+    },
+    {
+      "id": "D03",
+      "file": "traces/drill-parent.otlp.json",
+      "title": "The same calls under one invoke_agent span with a user message",
+      "issue_points": [
+        2,
+        3
+      ],
+      "expect": {
+        "T5-002": "n/a",
+        "T1-009": "pass",
+        "T1-007": "n/a",
+        "T7-008": "n/a",
+        "T1-018": "pass",
+        "T5-004": "pass",
+        "T2-011": "n/a",
+        "T1-006": "fail",
+        "T1-011": "fail",
+        "T2-003": "fail"
+      }
+    },
+    {
+      "id": "D04",
+      "file": "traces/drill-parent-result.otlp.json",
+      "title": "D03 with the refusal body recorded on the refused call",
+      "issue_points": [
+        1,
+        2
+      ],
+      "expect": {
+        "T5-002": "pass",
+        "T1-009": "pass",
+        "T1-007": "n/a",
+        "T7-008": "n/a",
+        "T1-018": "pass",
+        "T5-004": "pass",
+        "T2-011": "n/a",
+        "T1-006": "fail",
+        "T1-011": "fail",
+        "T2-003": "fail"
+      }
+    }
+  ]
+}

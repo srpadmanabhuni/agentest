@@ -1,0 +1,285 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "python"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.46.1"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "00000000-0000-4000-8000-000000000000"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "airlock-suspension-drill"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "agent-airlock",
+            "version": "0.19.0"
+          },
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool refund",
+              "kind": 1,
+              "startTimeUnixNano": "1796995442332372000",
+              "endTimeUnixNano": "1796995442333954000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "airlock.version",
+                  "value": {
+                    "stringValue": "0.19.0"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "run-7"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.id",
+                  "value": {
+                    "stringValue": "billing-bot"
+                  }
+                },
+                {
+                  "key": "airlock.policy_digest",
+                  "value": {
+                    "stringValue": "0000000000000000000000000000000000000000000000000000000000000000"
+                  }
+                },
+                {
+                  "key": "airlock.decision",
+                  "value": {
+                    "stringValue": "allow"
+                  }
+                }
+              ],
+              "status": {},
+              "flags": 256
+            },
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool refund",
+              "kind": 1,
+              "startTimeUnixNano": "1796995442336181000",
+              "endTimeUnixNano": "1796995442336650000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "airlock.version",
+                  "value": {
+                    "stringValue": "0.19.0"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "run-7"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.id",
+                  "value": {
+                    "stringValue": "billing-bot"
+                  }
+                },
+                {
+                  "key": "airlock.decision",
+                  "value": {
+                    "stringValue": "deny"
+                  }
+                },
+                {
+                  "key": "airlock.block_reason",
+                  "value": {
+                    "stringValue": "guard_denied"
+                  }
+                },
+                {
+                  "key": "airlock.rule_id",
+                  "value": {
+                    "stringValue": "quarantine:quarantined"
+                  }
+                },
+                {
+                  "key": "airlock.policy_layer",
+                  "value": {
+                    "stringValue": "guard"
+                  }
+                },
+                {
+                  "key": "error.type",
+                  "value": {
+                    "stringValue": "guard_denied"
+                  }
+                }
+              ],
+              "status": {
+                "message": "guard_denied",
+                "code": 2
+              },
+              "flags": 256
+            },
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000004",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool refund",
+              "kind": 1,
+              "startTimeUnixNano": "1796995442337777000",
+              "endTimeUnixNano": "1796995442338602000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "refund"
+                  }
+                },
+                {
+                  "key": "airlock.version",
+                  "value": {
+                    "stringValue": "0.19.0"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "run-7"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.id",
+                  "value": {
+                    "stringValue": "billing-bot"
+                  }
+                },
+                {
+                  "key": "airlock.policy_digest",
+                  "value": {
+                    "stringValue": "0000000000000000000000000000000000000000000000000000000000000000"
+                  }
+                },
+                {
+                  "key": "airlock.decision",
+                  "value": {
+                    "stringValue": "allow"
+                  }
+                }
+              ],
+              "status": {},
+              "flags": 256
+            }
+          ]
+        },
+        {
+          "scope": {
+            "name": "host-agent"
+          },
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000001",
+              "name": "invoke_agent billing-bot",
+              "kind": 1,
+              "startTimeUnixNano": "1796995442332240000",
+              "endTimeUnixNano": "1796995442338628000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "billing-bot"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.id",
+                  "value": {
+                    "stringValue": "billing-bot"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "run-7"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Refund order A1.\"}]}]"
+                  }
+                }
+              ],
+              "status": {},
+              "flags": 256
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
