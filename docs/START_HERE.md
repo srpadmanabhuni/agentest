@@ -201,6 +201,7 @@ No traces yet? Pick the smallest route:
 - Copy the [standard-library trace writer](../examples/otel_plain/emit_trace.py) (about 50 lines, no agentest import) and adapt it to log your agent's calls.
 - [Import a native log](walkthroughs/05-bring-your-own-log.md) from your framework.
 - Using LangGraph? See the [LangGraph guide](integrations/langgraph.md).
+- Not ready to install? Use the [free trace audit](TRACE-AUDIT.md): paste a trace into a GitHub issue and get a report back.
 
 Add your agent's A2A card and MCP tools list (`--card` and `--tools`) and more checks can judge it. To gate CI, the sample that ships with the clone is:
 

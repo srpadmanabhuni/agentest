@@ -1,0 +1,83 @@
+name: trace-audit
+
+# Free trace audit. Someone opens an issue from the "Audit my agent trace" form (label: trace-audit); this workflow runs
+# agentest on the trace in the issue body and posts ONE comment with the report (edits to the body update that comment).
+#
+# The issue text is untrusted. How this stays safe:
+#  * Trigger: issues opened/edited, and only for issues that carry the trace-audit label. No pull-request trigger of any kind.
+#  * Two jobs. "audit" has a read-only token (contents: read), no secrets, and reads the issue from the event payload FILE;
+#    nothing from the issue is placed in a shell command, an environment variable or an expression. It parses the text as
+#    JSON only (size-capped), runs agentest from this repository's default branch with a timeout, and uploads one text file.
+#  * "comment" has issues: write, never checks out code and never parses the trace. It posts the uploaded file after
+#    checking its size and its marker line. The issue number comes from the event context.
+#  * Every value that came from the input is rendered in a code span by scripts/trace_audit.py (no links, images or mentions).
+#  * No secrets are used. Third-party actions are pinned to full commit SHAs.
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trace-audit-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'trace-audit') &&
+      (github.event.action == 'opened' || github.event.changes.body)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install agentest from this repository (trusted code, no extras)
+        run: python -m pip install .
+      - name: Audit the trace (the issue text is read from the event file, as data only)
+        run: python scripts/trace_audit.py --event "$GITHUB_EVENT_PATH" --out report/report.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trace-audit-report
+          path: report/report.md
+          if-no-files-found: error
+          retention-days: 1
+
+  comment:
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: trace-audit-report
+          path: report
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const MARKER = '<!-- agentest-trace-audit -->';
+            const file = 'report/report.md';
+            if (!fs.existsSync(file) || fs.statSync(file).size > 64000) { core.setFailed('missing or oversized report'); return; }
+            const body = fs.readFileSync(file, 'utf8');
+            if (!body.startsWith(MARKER)) { core.setFailed('report does not start with the marker'); return; }
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const existing = (await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 }))
+              .find((c) => c.user && c.user.login === 'github-actions[bot]' && c.body && c.body.startsWith(MARKER));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
