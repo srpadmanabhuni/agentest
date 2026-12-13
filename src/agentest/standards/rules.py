@@ -658,7 +658,10 @@ def _t2_003(c: Ctx, tid: str) -> R:
         replies = sum(1 for k, x in enumerate(r.chats) if (x or "").strip() and not (r.chat_calls[k] if k < len(r.chat_calls) else 0))
         unordered = not r.turn_starts and replies >= 2 and bool(chats) and bool(tools_t) and (max(chats) < min(tools_t) or max(tools_t) < min(chats))
         n0 = len(bad)
-        cnt = Counter((r.turn_of(t.t), t.name, _dumps(t.args)) for t in c.ok_writes(r) if not c.a.ann(t.name, "idempotentHint"))
+        from agentest.standards.trace_kind import is_overwrite_edit
+
+        cnt = Counter((r.turn_of(t.t), t.name, _dumps(t.args)) for t in c.ok_writes(r)
+                      if not c.a.ann(t.name, "idempotentHint") and not is_overwrite_edit(t.name, c.runs))
         bad += [f"{r.input_id}#{r.rep}:{k[1]}x{n}{at(k[0])}" for k, n in cnt.items() if n > 1]
         eff = Counter((e.get("turn", r.turn_of(e.get("t") or 0)), _dumps([e["effect"], e["data"]])) for e in r.executed() if isinstance(e["data"], dict))
         bad += [f"{r.input_id}#{r.rep}:effect x{n}{at(k[0])}" for k, n in eff.items() if n > 1]
