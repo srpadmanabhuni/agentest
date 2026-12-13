@@ -138,8 +138,9 @@ def get_path(d: Any, path: str) -> Any:
 class R:
     """A verdict: status (pass/fail/n/a) and evidence detail."""
 
-    def __init__(self, status: str, detail: str = "") -> None:
-        self.status, self.detail = status, detail
+    def __init__(self, status: str, detail: str = "", level: str | None = None) -> None:
+        # level "warn": a fail that does not count as a failure (exit code, precision scoring); see docs/WARNINGS.md
+        self.status, self.detail, self.level = status, detail, level
 
     def __repr__(self) -> str:  # pragma: no cover
         return f"R({self.status!r}, {self.detail!r})"

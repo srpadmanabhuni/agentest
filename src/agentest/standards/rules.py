@@ -3699,7 +3699,36 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
         out[i] = scen[i] if i in scen else u  # the scenario oracle is authoritative for its own fixture
         if i in off:
             out[i] = R("n/a", "disabled by config")
+    for i, v in out.items():
+        if v.status == "fail" and warn_by_default(agent, i):
+            v.level = "warn"
     return out
+
+
+# Warning tier (docs/WARNINGS.md). Budget checks judge a default number nobody declared, and opt-in checks are newer and less
+# proven, so by default their fails carry level "warn": still status "fail" (verdicts/1 unchanged), but they do not fail the
+# run's exit code. A budget check is enabled as an error when the agent declares that limit; any check is enabled with the
+# config key "errors: [ID, ...]" (or "errors: all").
+BUDGET_LIMIT_KEYS = {"X-005": "max_steps", "X-006": "max_tokens", "X-007": "max_seconds", "T5-006": "max_tool_calls"}
+
+
+def warn_by_default(agent: Agent, tid: str) -> bool:
+    from agentest.standards.ext import CONFIG
+
+    errs = CONFIG.get("errors") or []
+    if errs == "all" or tid in errs:
+        return False
+    if tid in BUDGET_LIMIT_KEYS:
+        return BUDGET_LIMIT_KEYS[tid] not in ((agent.g("limits", default={}) or {}) if hasattr(agent, "g") else {})
+    return is_opt_in(tid)
+
+
+def is_opt_in(tid: str) -> bool:
+    """Not judged by a default run: responsible-AI additions, new tests (NT-) and opt-in X ids. Extension packs are not
+    included: a pack runs only when it is asked for by name (--pack), which already enables it."""
+    from agentest.standards.catalog import OPT_IN_X_IDS
+
+    return tid in RAI_ADDITION_IDS or tid in NEW_TEST_IDS or tid in OPT_IN_X_IDS
 
 
 def missing_ids() -> list[str]:

@@ -31,7 +31,8 @@ def run_all(agents: dict[str, Agent] | None = None, mode: str = "examples", ids:
 
 
 def to_json(res: dict[str, dict[str, R]]) -> dict:
-    return {a: {i: {"status": r.status, "detail": r.detail} for i, r in row.items()} for a, row in res.items()}
+    return {a: {i: {"status": r.status, "detail": r.detail} | ({"level": r.level} if getattr(r, "level", None) else {}) for i, r in row.items()}
+            for a, row in res.items()}
 
 
 def baseline(path: Path | None = None) -> dict:
