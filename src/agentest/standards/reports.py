@@ -157,8 +157,11 @@ def _counts(cells) -> dict:
 def verdicts_summary(res: dict) -> dict:
     """Counts by status, overall and per agent, for the optional summary member of agentest.verdicts/1."""
     rows = [c["status"] for row in res.values() for c in row.values()]
+    from agentest.standards.trace_kind import na_rates
+
     return {"total": len(rows), "checks": len({i for row in res.values() for i in row}), "by_status": _counts(rows),
-            "by_agent": {a: _counts(c["status"] for c in row.values()) for a, row in res.items()}}
+            "by_agent": {a: _counts(c["status"] for c in row.values()) for a, row in res.items()},
+            "na_rate": {a: na_rates(row) for a, row in res.items()}}
 
 
 def selection_block(*, ids: str | None = None, pack: str | None = None, agent: str | None = None, config: bool = False,
@@ -212,6 +215,8 @@ def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *,
         r = {"agent": a, "id": i, "status": c["status"], "detail": c["detail"]}
         if c.get("level"):
             r["level"] = c["level"]  # optional within /1: "warn" marks a fail that does not count as a failure
+        if c.get("applies") is False:
+            r["applies"] = False  # optional within /1: the check does not fit this trace kind or test input
         meta = cat.get(i)
         if meta:
             if meta.get("severity"):

@@ -3712,6 +3712,7 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
             u = (RULES.get(i) or packs[i])[1](c) if (i in RULES or i in packs) else R("n/a", "no rule")
         except NA as e:
             u = R("n/a", f"no standard signal: {e} ({NA_CAUSE[e.kind]})")
+            u.na_kind = e.kind
             fld = DECL.needs_field(agent, i) if agent.declaration is not None else None
             if fld:  # a declaration file is in use and still lacks the fact this check reads
                 u = R("n/a", f"needs declaration: {fld} ({DECL.FIELDS[fld]})")
@@ -3722,6 +3723,12 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
     for i, v in out.items():
         if v.status == "fail" and warn_by_default(agent, i):
             v.level = "warn"
+    from agentest.standards.trace_kind import applies, trace_kind
+
+    kind = trace_kind(runs)
+    for i, v in out.items():
+        if v.status == "n/a" and not applies(i, kind, v.status, getattr(v, "na_kind", None)):
+            v.applies = False
     return out
 
 

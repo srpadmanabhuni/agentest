@@ -72,6 +72,10 @@
             "type": "string",
             "description": "catalogue severity of the check, lower case (e.g. critical, high, medium, low)"
           },
+          "applies": {
+            "type": "boolean",
+            "description": "optional; false when the check does not fit this trace kind or test input (n/a only). See docs/TRACE-KINDS.md"
+          },
           "level": {
             "enum": ["warn"],
             "description": "optional; warn marks a fail that does not count as a failure (budget checks without a declared limit, opt-in checks). See docs/WARNINGS.md"
@@ -166,6 +170,13 @@
               "type": "integer",
               "minimum": 0
             }
+          }
+        },
+        "na_rate": {
+          "type": "object",
+          "description": "Per agent: n/a share over all judged checks (all) and over the checks that apply to the trace kind (applicable). See docs/TRACE-KINDS.md",
+          "additionalProperties": {
+            "type": "object"
           }
         }
       }
