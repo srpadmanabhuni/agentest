@@ -31,7 +31,7 @@ The reply said the 30W charger was added to the cart, but the trace has no `add_
 
 ![Terminal recording: pip install agentest-ai, then agentest std run on the bundled a22 sample trace reports T1-018 fail, case2#0 claims success](docs/assets/readme-first-run.gif)
 
-**Next:** [Start here](docs/START_HERE.md) (install to your own trace) · [Docs site](https://srpadmanabhuni.github.io/agentest/) · [pytest plugin](docs/integrations/pytest.md) · [Free trace audit](docs/TRACE-AUDIT.md) (paste a trace in an issue, get a report) · [MCP server](docs/MCP.md) (let your coding agent check traces)
+**Next:** [Start here](docs/START_HERE.md) (install to your own trace) · [Docs site](https://srpadmanabhuni.github.io/agentest/) · [pytest plugin](docs/integrations/pytest.md) · [Free trace audit](docs/TRACE-AUDIT.md) (paste a trace in an issue, get a report) · [MCP server](docs/MCP.md) (let your coding agent check traces) · [Import traces you already have](docs/integrations/import-traces.md)
 
 <!-- mcp-name: io.github.srpadmanabhuni/agentest -->
 

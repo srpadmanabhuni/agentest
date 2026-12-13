@@ -157,6 +157,8 @@ Index: [tutorials/README.md](tutorials/README.md). Also on Substack, [Agent Test
 
 Short Python examples that export a run and judge it: [LangGraph quickstart](integrations/langgraph-quickstart.md), [LangChain / LangGraph](integrations/langgraph-record.md), [OpenAI Agents SDK](integrations/openai-agents-sdk-record.md), [Pydantic AI](integrations/pydantic-ai.md). Each is offline, no API key.
 
+Already tracing with Langfuse, LangSmith, Arize Phoenix or OpenTelemetry? [Import traces](integrations/import-traces.md) turns an export into a trace agentest judges, with one command and no re-instrumenting.
+
 Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts that a trace passes the checks you name and prints the failing check with its evidence.
 
 * [LangGraph](integrations/langgraph.md), [LlamaIndex](integrations/llamaindex.md), [CrewAI](integrations/crewai.md), [OpenAI Agents SDK](integrations/openai-agents-sdk.md), [AutoGen](integrations/autogen.md), [smolagents](integrations/smolagents.md), [Semantic Kernel](integrations/semantic-kernel.md), [Microsoft Agent Framework](integrations/microsoft-agent-framework.md), [Agno](integrations/agno.md), [DSPy](integrations/dspy.md), [Vercel AI SDK](integrations/ai-sdk.md), [Pydantic AI](integrations/pydantic-ai-import.md), [Haystack](integrations/haystack.md), [Google ADK](integrations/google-adk.md), [n8n](integrations/n8n.md), [MCP](integrations/mcp.md), [AG-UI / CopilotKit](integrations/ag-ui.md), [Langflow](integrations/langflow.md), [Coze](integrations/coze.md), and [adapters wanted](integrations/ADAPTERS-WANTED.md).

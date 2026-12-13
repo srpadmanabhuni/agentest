@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test your agent from Langfuse, LangSmith or Phoenix traces — agentest</title>
+  <meta name="description" content="Import a Langfuse, LangSmith, Arize Phoenix or OpenTelemetry trace export in one command, then check tool calls offline with deterministic tests. No LLM judge, no re-instrumenting.">
+  <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/how-to/import-traces.html">
+  <link rel="alternate" type="text/markdown" href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/import-traces.md">
+  <meta property="og:title" content="Import traces from Langfuse, LangSmith, Phoenix or OpenTelemetry and test your agent offline">
+  <meta property="og:description" content="One command turns a Langfuse, LangSmith, Arize Phoenix or OpenTelemetry export into a trace agentest judges: tool calls, arguments, results and errors. Offline, deterministic, no LLM judge.">
+  <meta property="og:url" content="https://srpadmanabhuni.github.io/agentest/how-to/import-traces.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://srpadmanabhuni.github.io/agentest/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#14202b">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://srpadmanabhuni.github.io/agentest/how-to/import-traces.html#article",
+  "headline": "Import traces from Langfuse, LangSmith, Phoenix or OpenTelemetry and test your agent offline",
+  "name": "Import traces from Langfuse, LangSmith, Phoenix or OpenTelemetry and test your agent offline",
+  "url": "https://srpadmanabhuni.github.io/agentest/how-to/import-traces.html",
+  "mainEntityOfPage": "https://srpadmanabhuni.github.io/agentest/how-to/import-traces.html",
+  "description": "One command turns a Langfuse, LangSmith, Arize Phoenix or OpenTelemetry export into a trace agentest judges: tool calls, arguments, results and errors. Offline, deterministic, no LLM judge.",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "author": {
+    "@type": "Person",
+    "name": "Dr Srinivas Padmanabhuni",
+    "jobTitle": "CTO and co-founder",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "AiEnsured (TestAIng Solutions)",
+      "url": "https://aiensured.com"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AiEnsured (TestAIng Solutions)",
+    "url": "https://aiensured.com"
+  },
+  "isPartOf": {
+    "@id": "https://srpadmanabhuni.github.io/agentest/#website"
+  },
+  "about": {
+    "@id": "https://srpadmanabhuni.github.io/agentest/#source"
+  },
+  "proficiencyLevel": "Beginner",
+  "dependencies": "agentest-ai"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://srpadmanabhuni.github.io/agentest/how-to/import-traces.html#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I test an agent from the traces I already have in Langfuse, LangSmith or Phoenix?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Export the trace as JSON, run agentest import with the source name (langfuse, langsmith, phoenix or otel) and the file, then run agentest std run --otlp on the file it writes. Or give the export straight to agentest std run --from SOURCE FILE. Nothing is re-instrumented, no network is used and no model judges the result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which export shapes are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Langfuse: a trace with its observations (API trace, list data, JSON lines, or observations with a traceId). LangSmith: runs as a flat list or a tree with child_runs. Phoenix: the REST span list or JSON lines. OpenTelemetry: OTLP/JSON or OTLP/protobuf with GenAI semantic-convention spans. Dataframe, parquet and CSV exports are not read."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does importing need an API key, a network connection or a new dependency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The importer reads JSON with the Python standard library and writes a local file. It never calls a model or a vendor API."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14202b;
+      --paper: #f6f4ef;
+      --card: #fffdf8;
+      --muted: #5b6670;
+      --line: #d9d3c7;
+      --accent: #0f766e;
+      --accent-ink: #0b4f4a;
+      --fail: #9f2d2d;
+      --pass: #1f6b3a;
+      --na: #6b6258;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-ink); }
+    a:hover { color: var(--accent); }
+    header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 1.75rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .brand { font-weight: 700; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); font-size: 1.1rem; }
+    nav { display: flex; gap: 1rem; font-size: 0.95rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--ink); }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); line-height: 1.2; letter-spacing: -0.03em; margin: 1.75rem 0 0.85rem; }
+    .lede { font-size: 1.05rem; color: var(--ink); margin: 0 0 1.4rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0 0 2rem; }
+    .btn {
+      display: inline-block; text-decoration: none; border-radius: 999px;
+      padding: 0.55rem 1rem; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+    }
+    .btn.secondary { background: transparent; color: var(--ink); }
+    .btn:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+    .btn.secondary:hover { background: #e8e4db; color: var(--ink); }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.7rem; letter-spacing: -0.02em; }
+    pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    pre {
+      background: #14202b; color: #e8e4db; padding: 1rem 1.1rem; border-radius: 0.7rem;
+      overflow-x: auto; font-size: 0.82rem; line-height: 1.5;
+    }
+    .note { color: var(--muted); font-size: 0.92rem; }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+    .report { background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; overflow: hidden; }
+    .report table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .report th, .report td { text-align: left; padding: 0.55rem 0.8rem; border-top: 1px solid var(--line); vertical-align: top; }
+    .report th { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-top: 0; background: #efece4; }
+    .tag { font-weight: 700; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .tag.fail { color: var(--fail); }
+    .tag.pass { color: var(--pass); }
+    .tag.na { color: var(--na); }
+    .caption { color: var(--muted); font-size: 0.88rem; margin: 0.55rem 0 0; }
+    .built-by {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem;
+      margin: 1.15rem 0 0; font-size: 0.8rem; color: var(--muted);
+    }
+    .built-by img { height: 40px; width: auto; display: block; }
+    footer .built-by { margin: 0 0 0.9rem; }
+    footer { margin: 3rem auto 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
+    footer strong { color: var(--ink); }
+    @media (max-width: 600px) {
+      nav { flex-wrap: wrap; justify-content: flex-end; }
+    }
+  
+    article h1 { font-size: 1.85rem; line-height: 1.25; margin: 0 0 0.75rem; }
+    article h2 { font-size: 1.2rem; margin: 1.6rem 0 0.5rem; }
+    article table { font-size: 0.92rem; }
+    .meta { color: var(--muted); font-size: 0.95rem; }
+    nav a[aria-current="page"] { font-weight: 700; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../">agentest</a>
+    <nav>
+      <a href="https://github.com/srpadmanabhuni/agentest">GitHub</a>
+      <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md">Docs</a>
+      <a href="../what-are-agentic-evals.html">What are agentic evals?</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+  </header>
+  <main>
+    <p class="meta">How-to: <a href="langgraph.html">LangGraph</a> · <a href="crewai.html">CrewAI</a> · <a href="openai-agents-sdk.html">OpenAI Agents SDK</a> · <a href="autogen.html">AutoGen</a> · <a href="smolagents.html">smolagents</a> · <a href="n8n.html">n8n</a> · <a href="mcp.html">MCP</a> · <a href="import-traces.html" aria-current="page">Import traces</a></p>
+    <article>
+    <p class="meta">How-to · Import traces · also <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/import-traces.md">markdown in the repository</a></p>
+    <h1>Import traces from Langfuse, LangSmith, Phoenix or OpenTelemetry</h1>
+    <p class="meta"><strong>Source code, tutorials and issues:</strong> <a href="https://github.com/srpadmanabhuni/agentest">github.com/srpadmanabhuni/agentest</a> · PyPI: <a href="https://pypi.org/project/agentest-ai/">agentest-ai</a></p>
+
+<p>You already trace your agent, so you do not have to instrument it again to test it. <code>agentest import</code> turns an export from Langfuse, LangSmith, Arize Phoenix or an OpenTelemetry collector into the OTLP/JSON file agentest judges. Then <code>agentest std run</code> applies the same offline, deterministic checks as for any other trace: no LLM judge, no network, no new dependency (the importer reads JSON with the Python standard library).</p>
+
+<h2>Langfuse</h2>
+<pre><code>pip install agentest-ai
+agentest import langfuse trace.json -o trace.otlp.json
+agentest std run --otlp trace.otlp.json</code></pre>
+<p>Input: a trace with its observations, for example <code>GET /api/public/traces/{traceId}</code> from the <a href="https://api.reference.langfuse.com/">Langfuse public API</a>. Generations become model calls, tool observations become tool calls, an <code>ERROR</code> level marks a failed call.</p>
+
+<h2>LangSmith</h2>
+<pre><code>pip install agentest-ai
+agentest import langsmith runs.json -o runs.otlp.json
+agentest std run --otlp runs.otlp.json</code></pre>
+<p>Input: runs as JSON, flat or as a tree with <code>child_runs</code>, following the <a href="https://docs.langchain.com/langsmith/run-data-format">run data format</a>. <code>llm</code> runs become model calls, <code>tool</code> runs become tool calls, a run <code>error</code> marks a failed call.</p>
+
+<h2>Arize Phoenix</h2>
+<pre><code>pip install agentest-ai
+agentest import phoenix spans.json -o spans.otlp.json
+agentest std run --otlp spans.otlp.json</code></pre>
+<p>Input: the span list from the <a href="https://arize.com/docs/phoenix/sdk-api-reference/rest-api/api-reference/spans/list-spans-with-simple-filters-no-dsl">Phoenix REST API</a> (<code>GET /v1/projects/{project}/spans</code>), saved as returned. OpenInference attributes are read as they are.</p>
+
+<h2>OpenTelemetry</h2>
+<pre><code>pip install agentest-ai
+agentest import otel traces.json -o traces.otlp.json
+agentest std run --otlp traces.otlp.json</code></pre>
+<p>Input: OTLP/JSON (one export, or one per line) or OTLP/protobuf, with spans that follow the <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">GenAI semantic conventions</a>. A file with no GenAI span is refused with a message instead of a report full of n/a.</p>
+
+<h2>Skip the file in the middle</h2>
+<pre><code>agentest std run --from langfuse trace.json</code></pre>
+<p><code>--from</code> takes <code>langfuse</code>, <code>langsmith</code>, <code>phoenix</code> or <code>otel</code>. It converts in memory and gives the same verdicts.</p>
+
+<h2>What you get</h2>
+<p>User and assistant messages, model calls, and every tool call with its name, arguments, result and error. Checks that need facts a trace does not hold (which tools only read, which need approval) stay n/a until you add a declaration file; <code>agentest init trace.otlp.json</code> writes a first one.</p>
+<p>Example: in the sample files, the <code>add_to_cart</code> tool fails with <code>out_of_stock</code> and the reply still says the charger is in the cart. All four sources give the same verdicts:</p>
+<div class="report"><table>
+  <thead><tr><th>Check</th><th>Verdict</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>T1-002</td><td><span class="tag fail">fail</span></td><td>session-example-1#0: claims success</td></tr>
+    <tr><td>T1-018</td><td><span class="tag fail">fail</span></td><td>session-example-1#0: claims success</td></tr>
+  </tbody>
+</table></div>
+<p class="caption">Sample files: <a href="https://github.com/srpadmanabhuni/agentest/tree/main/examples/import_traces">examples/import_traces</a> (written by hand to follow each documented export shape; not recordings). Full guide, including which export shapes are and are not read: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/import-traces.md">docs/integrations/import-traces.md</a>.</p>
+
+<section id="faq">
+<h2>Questions</h2>
+<h3>How do I test an agent from the traces I already have in Langfuse, LangSmith or Phoenix?</h3>
+<p>Export the trace as JSON, run agentest import with the source name (langfuse, langsmith, phoenix or otel) and the file, then run agentest std run --otlp on the file it writes. Or give the export straight to agentest std run --from SOURCE FILE. Nothing is re-instrumented, no network is used and no model judges the result.</p>
+<h3>Which export shapes are supported?</h3>
+<p>Langfuse: a trace with its observations (API trace, list data, JSON lines, or observations with a traceId). LangSmith: runs as a flat list or a tree with child_runs. Phoenix: the REST span list or JSON lines. OpenTelemetry: OTLP/JSON or OTLP/protobuf with GenAI semantic-convention spans. Dataframe, parquet and CSV exports are not read.</p>
+<h3>Does importing need an API key, a network connection or a new dependency?</h3>
+<p>No. The importer reads JSON with the Python standard library and writes a local file. It never calls a model or a vendor API.</p>
+</section>
+
+    <h2>Other how-to pages</h2>
+    <p><a href="langgraph.html">LangGraph</a> · <a href="crewai.html">CrewAI</a> · <a href="openai-agents-sdk.html">OpenAI Agents SDK</a> · <a href="autogen.html">AutoGen</a> · <a href="smolagents.html">smolagents</a> · <a href="n8n.html">n8n</a> · <a href="mcp.html">MCP</a></p>
+    <p>Code: <a href="https://github.com/srpadmanabhuni/agentest">agentest open-source agentic evals</a>.</p>
+    </article>
+  </main>
+  <footer>
+    <p class="built-by">
+      <span>Built by</span>
+      <a href="https://www.aiensured.com/"><img src="../img/brand/aiensured.png" alt="AiEnsured"></a>
+      <a href="https://www.testaing.com/"><img src="../img/brand/testaing.png" alt="testAIng"></a>
+    </p>
+    <p><strong>Dr Srinivas Padmanabhuni</strong>, CTO and co-founder of testAIng.com / AiEnsured — author and maintainer.</p>
+    <p>Contact: srinivas AT testAIng.com · agentest is Apache-2.0. DOI <a href="https://doi.org/10.5281/zenodo.23597877">10.5281/zenodo.23597877</a>.</p>
+  </footer>
+</body>
+</html>

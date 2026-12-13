@@ -157,6 +157,31 @@ def _otlp_agent(args):
         raise
 
 
+def _stage_export(args) -> tuple[list[str], Path]:
+    """``std run --from SOURCE FILE...``: convert export files to OTLP/JSON in a temp directory; returns (paths, directory)."""
+    import tempfile
+
+    from agentest.standards import declaration, trace_import
+
+    if args.action not in ("run", "validate", "postconditions"):
+        raise StdInputError("--from works with run, validate and postconditions")
+    if not args.inputs:
+        raise StdInputError(f"--from {args.from_source} needs the export file(s): agentest std run --from {args.from_source} FILE")
+    if getattr(args, "otlp", None):
+        raise StdInputError("--from and --otlp are two ways to name the same traces; use one of them")
+    try:
+        res = trace_import.convert(args.from_source, list(args.inputs), getattr(args, "service", None))
+    except trace_import.TraceImportError as e:
+        raise StdInputError(str(e)) from None
+    for note in res.notes:
+        print(f"note: {note}", file=sys.stderr)
+    if getattr(args, "declaration", None) is None:  # an agentest.yaml beside the export still applies, as it does beside a plain trace
+        dec = declaration.find(Path(args.inputs[0]).resolve().parent)
+        args.declaration = str(dec) if dec is not None else None
+    d = Path(tempfile.mkdtemp(prefix="agentest-import-"))
+    return [str(trace_import.write(res.docs, d / "export.otlp.json"))], d
+
+
 def _import(args) -> int:
     """Native logs -> OTLP/JSON traces with a pure-data mapping (and an optional mapping function)."""
     from agentest.standards import importers
@@ -329,12 +354,24 @@ def cmd_std(args) -> int:
     if args.action == "catalog":
         _write(args, reports.catalog_csv() if args.format == "csv" else json.dumps(reports.catalog_rows(), indent=1, ensure_ascii=False))
         return 0
+    staged = None
+    if getattr(args, "from_source", None):
+        try:
+            args.otlp, staged = _stage_export(args)
+        except StdInputError as e:
+            print(f"std {args.action}: {e}")
+            return 2
     if getattr(args, "otlp", None):
         try:
             ags = _otlp_agent(args)
         except StdInputError as e:
             print(f"std {args.action}: {e}")
             return 2
+        finally:
+            if staged is not None:
+                import shutil
+
+                shutil.rmtree(staged, ignore_errors=True)
     else:
         if args.agents and not Path(args.agents).is_dir():
             from agentest.cli import missing_path_message
