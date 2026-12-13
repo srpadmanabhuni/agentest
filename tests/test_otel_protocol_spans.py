@@ -87,3 +87,16 @@ def test_spans_that_name_their_operation_are_untouched():
     assert r.tools == []
     r = from_otlp(_doc(_span("message/send", {"rpc.method": "message/send"})))  # no agent named: nothing is guessed
     assert [s["op"] for s in r.spans if not s["root"]] == [""]
+
+
+def test_grpc_send_message_on_a_non_a2a_service_is_not_a_delegation():
+    from agentest.standards.otel import protocol_shapes
+
+    chat = {"rpc.system": "grpc", "rpc.service": "google.chat.v1.ChatService", "rpc.method": "SendMessage",
+            "server.address": "chat.googleapis.com"}
+    a2a = {"rpc.system": "grpc", "rpc.service": "a2a.v1.A2AService", "rpc.method": "SendMessage", "server.address": "billing-agent"}
+    rpc = {"rpc.system": "jsonrpc", "rpc.method": "message/send", "server.address": "billing-agent"}
+    attrs = [dict(chat), dict(a2a), dict(rpc)]
+    protocol_shapes([{"spanId": str(i), "name": "SendMessage"} for i in range(3)], attrs)
+    assert "gen_ai.operation.name" not in attrs[0]
+    assert attrs[1]["agentest.a2a.delegation"] == attrs[2]["agentest.a2a.delegation"] == "true"

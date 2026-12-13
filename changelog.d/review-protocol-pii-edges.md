@@ -1,0 +1,1 @@
+- **NT-056 to NT-059 and the A2A reader:** a gRPC `SendMessage` call counts as an A2A delegation only on an A2A service (or with an `a2a.*` attribute); a single value where a list is declared no longer stops the run; a sentence-final period is not read as part of an email; `memoryAllowsPii: "false"` means no.

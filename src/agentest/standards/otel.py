@@ -650,6 +650,16 @@ def _first(a: dict, keys) -> str:
     return next((str(a[k]) for k in keys or () if a.get(k) not in (None, "")), "")
 
 
+def _a2a_context(a: dict, method: str, cfg: dict) -> bool:
+    """A JSON-RPC A2A method ("message/send") names A2A by itself. A gRPC method name such as "SendMessage" is
+    common to many services (chat, mail, queues), so it counts only on an A2A service ("rpc.service" naming A2A)
+    or on a span that carries an "a2a." attribute."""
+    if "/" in method:
+        return True
+    service = str(a.get(cfg.get("service_attr", "rpc.service")) or "").lower()
+    return "a2a" in service or any(k.startswith("a2a.") for k in a)
+
+
 def protocol_shapes(spans: list[dict], normed: list[dict]) -> None:
     """Read MCP and A2A protocol spans as the GenAI operations they record (in place, on the normalized attributes).
 
@@ -691,7 +701,7 @@ def protocol_shapes(spans: list[dict], normed: list[dict]) -> None:
                         parent[k] = a[k]
             continue
         a2a_method = _first(a, a2a.get("method_attrs")) or name.split(" ", 1)[0]
-        if a2a_method in (a2a.get("send_methods") or ()) and a.get("gen_ai.operation.name") in (None, ""):
+        if a2a_method in (a2a.get("send_methods") or ()) and a.get("gen_ai.operation.name") in (None, "") and _a2a_context(a, a2a_method, a2a):
             agent = _first(a, a2a.get("agent_attrs")) or (name.split(" ", 1)[1] if " " in name else "")
             if not agent:
                 continue

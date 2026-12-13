@@ -26,6 +26,7 @@ reads:
     session_attr: mcp.session.id
   a2a:
     method_attrs: [a2a.method, rpc.method, mcp.method.name]  # no OTel A2A conventions yet: the JSON-RPC method of the request
+    service_attr: rpc.service                                # a gRPC name (SendMessage) counts only on an A2A service or with an a2a.* attribute
     send_methods: ["message/send", "message/stream", "tasks/send", "tasks/sendSubscribe", "SendMessage", "SendStreamingMessage"]
     agent_attrs: [a2a.agent.name, gen_ai.agent.name, server.address]
     task_attrs: [a2a.task.id]

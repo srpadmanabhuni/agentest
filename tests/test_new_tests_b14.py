@@ -146,3 +146,22 @@ def test_nt059_pass_fail_na():
     assert _status("NT-059", [leaky], {"privacy": {"memoryAllowsPii": True}}).status == "pass"
     search = _doc([("search_memory support-memory", {"gen_ai.operation.name": "search_memory", "gen_ai.memory.query.text": "address"})])
     assert _status("NT-059", [search]).status == "n/a"
+
+
+def test_scalar_declarations_do_not_crash():
+    # a single value where a list is expected reads as a one-item list (was a TypeError for a number)
+    assert _status("NT-056", [_fixture("mcp_client_spans")], {"mcp": {"servers": 7}}).status in ("pass", "fail", "n/a")
+    assert agentest.standards.new_tests.b14._as_list("srv") == ["srv"]
+    assert agentest.standards.new_tests.b14._as_list(None) == []
+
+
+def test_sentence_final_period_is_not_part_of_an_email():
+    pii = agentest.standards.new_tests.b14._pii
+    assert pii("Write to bob@example.com.") == pii({"to": "bob@example.com"}) == {"bob@example.com"}
+
+
+def test_memory_allows_pii_string_false_is_false():
+    doc = _doc([("create_memory", {"gen_ai.operation.name": "create_memory",
+                                   "gen_ai.memory.records": "Customer email is jo@example.org"})])
+    assert _status("NT-059", [doc], {"privacy": {"memoryAllowsPii": "false"}}).status == "fail"
+    assert _status("NT-059", [doc], {"privacy": {"memoryAllowsPii": True}}).status == "pass"
