@@ -1,0 +1,1 @@
+- **Fix (X-021):** a finish or submit whose answer is a number, true/false, or a non-empty list or object carries an answer ({"answer": 50} is an ending). For the empty-finish rule (#826), a code tool (python, execute_code) whose code calls a function with a write verb counts as a write.

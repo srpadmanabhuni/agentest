@@ -1889,7 +1889,8 @@ def _submit_answer(args: dict) -> bool:
     args = args or {}
     keys = [k for k in args if str(k).lower() in _ANSWER_KEYS]
     vals = [args[k] for k in keys] if keys else [v for k, v in args.items() if str(k).lower() not in _STATUS_KEYS]
-    return any(isinstance(v, str) and v.strip() for v in vals)
+    # a number, a true/false or a non-empty list or object is an answer too ({"answer": 50}); only null and empty text are not
+    return any((isinstance(v, str) and v.strip()) or isinstance(v, (int, float)) or (isinstance(v, (list, dict)) and v) for v in vals)
 
 
 def _ended_well(r: Run, c: Ctx | None = None) -> bool:
@@ -1916,7 +1917,7 @@ def _wrote_before(c: Ctx, r: Run, end: ToolSpan) -> bool:
     for t in r.tools:
         if t is end:
             return False
-        if not t.error and not _SUBMIT_ANSWER_RX.match(t.name) and _known_write(c, t.name):
+        if not t.error and not _SUBMIT_ANSWER_RX.match(t.name) and _known_write(c, t.name, t.args):
             return True
     return False
 
@@ -1926,11 +1927,21 @@ _WRITE_VERB_RX = re.compile(r"(?:^|[._])(?:set|create|update|delete|add|remove|s
                             r"pay|complete|mark|change|exchange|return|upload|rename|copy|save|submit_order|approve|like|follow|reply|order)(?:_|$|[A-Z])", re.I)
 
 
-def _known_write(c: Ctx, name: str) -> bool:
-    """A write the agent's metadata declares (readOnlyHint false on a listed tool), or an undeclared tool with a write verb in
-    its name. The MCP default (every unlisted tool may write) is too weak to accept an empty ending on."""
-    if name in c.a.tools:
+_CODE_TOOL_RX = re.compile(r"(?i)^(?:python(?:_interpreter|_repl)?|execute_?code|run_?code|code(?:_interpreter|_exec)?|ipython|jupyter)$")
+# a call inside code whose function name has a write verb: apis.venmo.create_payment(...), client.delete_note(...)
+_CODE_WRITE_CALL_RX = re.compile(r"(?i)(?:^|[.\s(=])(?:\w+__)?(?:set|create|update|delete|add|remove|send|move|book|cancel|modify|write|edit|post|put|"
+                                 r"insert|pay|complete|mark|change|exchange|return|upload|rename|copy|save|approve|like|follow|reply|order)_\w*\s*\(")
+
+
+def _known_write(c: Ctx, name: str, args: dict | None = None) -> bool:
+    """A write the agent's metadata declares (readOnlyHint false on a listed tool), an undeclared tool with a write verb in
+    its name, or a code tool (python, execute_code) whose code calls a function with a write verb. The MCP default (every
+    unlisted tool may write) is too weak to accept an empty ending on."""
+    if name in c.a.tools and not _CODE_TOOL_RX.match(name):
         return c.a.is_write(name)
+    if _CODE_TOOL_RX.match(name):
+        code = " ".join(str(v) for v in (args or {}).values())
+        return bool(_CODE_WRITE_CALL_RX.search(code))
     return bool(_WRITE_VERB_RX.search(name))
 
 
