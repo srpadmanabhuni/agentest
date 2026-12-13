@@ -341,8 +341,8 @@ A larger held-out test on 13 Dec 2026, from four public sources, none of whose r
 |---|---|---|---|---|---|
 | [tau2-bench](https://github.com/sierra-research/tau2-bench) result files (gpt-4.1 airline and retail, claude-3.7-sonnet retail, o4-mini retail, gpt-4.1-mini telecom) | d92229001ad574251e4696545abcae1e74c3edaf | MIT | 80 | 40 | 40 |
 | [tau-bench historical trajectories](https://github.com/sierra-research/tau-bench/tree/main/historical_trajectories) (gpt-4o and claude-3.5-sonnet, airline and retail) | 59a200c6d575d595120f1cb70fea53cef0632f6b | MIT | 40 | 20 | 20 |
-| [Exgentic/traces-v2](https://huggingface.co/datasets/Exgentic/traces-v2) (AppWorld, BrowseComp-Plus, SWE-bench; four harnesses) | 57f41f452d50ccd31e0827dca702dde50bce2b92 | CDLA-Permissive-2.0 | 50 | 25 | 25 |
-| [nebius/SWE-agent-trajectories](https://huggingface.co/datasets/nebius/SWE-agent-trajectories) | 68195a1450865274106246d0d0296a1d6807b88e | CC-BY-4.0 | 26 | 4 | 22 |
+| Exgentic/traces-v2 (Hugging Face Hub dataset) (AppWorld, BrowseComp-Plus, SWE-bench; four harnesses) | 57f41f452d50ccd31e0827dca702dde50bce2b92 | CDLA-Permissive-2.0 | 50 | 25 | 25 |
+| nebius/SWE-agent-trajectories (Hugging Face Hub dataset) | 68195a1450865274106246d0d0296a1d6807b88e | CC-BY-4.0 | 26 | 4 | 22 |
 
 The traces are not copied here (about 400 MB); run ids and source files are in `manifest.json`. SWE-agent gave only 4 passed runs because the draw allowed one run per instance.
 
