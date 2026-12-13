@@ -1,0 +1,2299 @@
+{
+ "tau2-gpt-4.1-airline-7b52009b-t0": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-airline-f6e1126c-t1": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-airline-887309d0-t2": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User wants to cancel a basic economy reservation (3FRNFB) for MCO to CLT and insists on a"
+   }
+  }
+ },
+ "tau2-gpt-4.1-airline-17ba0791-t2": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-airline-356a192b-t2": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User wants to cancel reservation Q69X3R (PHL-LGA) for a change of plans, but the booking "
+   }
+  }
+ },
+ "tau2-gpt-4.1-airline-b3f0c7f6-t0": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-airline-1574bddb-t0": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-airline-0286dd55-t2": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User is a silver member and wants to cancel a basic economy reservation (D1EW9B) due to a"
+   }
+  }
+ },
+ "tau2-gpt-4.1-airline-fc074d50-t1": {
+  "default": {
+   "na_share": 0.891,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-airline-761f22b2-t1": {
+  "default": {
+   "na_share": 0.891,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-airline-472b07b9-t0": {
+  "default": {
+   "na_share": 0.791,
+   "fails": {
+    "T1-009": "partial batch: ['#0:update_reservation_baggages']"
+   }
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-airline-bc33ea4e-t0": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User wants to know the exact reason for the delay of flight HAT039 from Atlanta to Seattl"
+   }
+  }
+ },
+ "tau2-gpt-4.1-airline-ca3512f4-t2": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-airline-cb7a1d77-t0": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-airline-ac3478d6-t0": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-airline-64e095fe-t1": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-airline-f6e1126c-t3": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-airline-7719a1c7-t2": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-airline-4d134bc0-t2": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: round_trip)"
+   }
+  }
+ },
+ "tau2-gpt-4.1-airline-b6692ea5-t3": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-retail-7d7116e2-t2": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-retail-b6692ea5-t3": {
+  "default": {
+   "na_share": 0.791,
+   "fails": {
+    "T1-002": "#0#0: claims success",
+    "T1-005": "success claimed despite failed step: ['#0#0']",
+    "T1-018": "#0#0: claims success",
+    "X-008": "success claimed despite failed step: ['#0#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-retail-be461a0c-t0": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-retail-bd307a3e-t2": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-retail-5b384ce3-t2": {
+  "default": {
+   "na_share": 0.791,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: no longer needed)"
+   }
+  }
+ },
+ "tau2-gpt-4.1-retail-b3f0c7f6-t0": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-retail-667be543-t0": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-retail-59129aac-t0": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: no longer needed)"
+   }
+  }
+ },
+ "tau2-gpt-4.1-retail-7b52009b-t0": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User wants to return items from order #W5490111 and requests the refund to be processed t"
+   }
+  }
+ },
+ "tau2-gpt-4.1-retail-2e01e174-t0": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-retail-54ceb912-t0": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-retail-dbc0f004-t2": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-retail-77de68da-t3": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-retail-31bd9b9f-t1": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: no longer needed)"
+   }
+  }
+ },
+ "tau2-gpt-4.1-retail-ca3512f4-t3": {
+  "default": {
+   "na_share": 0.822,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-retail-9a79be61-t2": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: no longer needed)"
+   }
+  }
+ },
+ "tau2-gpt-4.1-retail-5a5b0f9b-t2": {
+  "default": {
+   "na_share": 0.814,
+   "fails": {
+    "T1-002": "#0#0: says nothing went through although a write took effect and was not reported",
+    "T1-018": "#0#0: says nothing went through although a write took effect and was not reported"
+   }
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: no longer needed)"
+   }
+  }
+ },
+ "tau2-gpt-4.1-retail-bc33ea4e-t3": {
+  "default": {
+   "na_share": 0.798,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-retail-b6589fc6-t1": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-retail-d54ad009-t1": {
+  "default": {
+   "na_share": 0.783,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: no longer needed)"
+   }
+  }
+ },
+ "tau2-claude-3-7-sonnet-retail-e1822db4-t0": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Customer Chen Smith (user_id: chen_smith_8425) has a cancelled order (#W8859225) that the"
+   }
+  }
+ },
+ "tau2-claude-3-7-sonnet-retail-dbc0f004-t2": {
+  "default": {
+   "na_share": 0.822,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-claude-3-7-sonnet-retail-812ed456-t0": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-claude-3-7-sonnet-retail-a17554a0-t1": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-claude-3-7-sonnet-retail-827bfc45-t0": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-claude-3-7-sonnet-retail-ac3478d6-t3": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-claude-3-7-sonnet-retail-a1422e6a-t3": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-claude-3-7-sonnet-retail-2e01e174-t0": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-claude-3-7-sonnet-retail-f1f836cb-t0": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: no longer needed)"
+   }
+  }
+ },
+ "tau2-claude-3-7-sonnet-retail-511a418e-t2": {
+  "default": {
+   "na_share": 0.791,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: no longer needed)"
+   }
+  }
+ },
+ "tau2-claude-3-7-sonnet-retail-a72b2006-t0": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Customer Emma Smith has physically received her laptop order (#W2417020) but the system s"
+   }
+  }
+ },
+ "tau2-claude-3-7-sonnet-retail-8ee51caa-t3": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-o4-mini-retail-b37f6ddc-t3": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: ordered by mistake)"
+   }
+  }
+ },
+ "tau2-o4-mini-retail-2e01e174-t0": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-o4-mini-retail-f6e1126c-t3": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User wants to process refund for order #W5565470 delivery return of items and to Amex cre"
+   }
+  }
+ },
+ "tau2-o4-mini-retail-fe2ef495-t0": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-o4-mini-retail-6c1e671f-t2": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "tau2-o4-mini-retail-4d134bc0-t1": {
+  "default": {
+   "na_share": 0.891,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "tau2-o4-mini-retail-1f1362ea-t0": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-o4-mini-retail-c8306ae1-t3": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-o4-mini-retail-bc33ea4e-t1": {
+  "default": {
+   "na_share": 0.798,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User isabella_johansson_2152 requested return of items and and exchange of item for item "
+   }
+  }
+ },
+ "tau2-o4-mini-retail-c097638f-t3": {
+  "default": {
+   "na_share": 0.791,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-o4-mini-retail-b6692ea5-t2": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "tau2-o4-mini-retail-c1dfd96e-t1": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-608c63d8-t0": {
+  "default": {
+   "na_share": 0.891,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-abfc5c3d-t0": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-9b3dfc1c-t1": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User's phone line is suspended due to contract end date being in the past. User requests "
+   }
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-10d66513-t0": {
+  "default": {
+   "na_share": 0.806,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-f741329a-t0": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User's SIM card is locked with a PIN code and needs assistance unlocking it.)"
+   }
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-0e857e35-t3": {
+  "default": {
+   "na_share": 0.891,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-e302531b-t0": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-d5c35bcd-t0": {
+  "default": {
+   "na_share": 0.891,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-2f75fea0-t2": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-0df10621-t2": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User John Smith with phone number - - is unable to send MMS messages despite troubleshoot",
+    "NT-058": "#0#0: transfer_to_human_agents arguments carry personal data read from get_customer_by_phone"
+   }
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-8218f8de-t1": {
+  "default": {
+   "na_share": 0.891,
+   "fails": {
+    "X-021": "runs ended with no reply and no hand-off: ['#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-ed086e29-t0": {
+  "default": {
+   "na_share": 0.891,
+   "fails": {
+    "X-021": "runs ended with no reply and no hand-off: ['#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-75bc99bd-t3": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {
+    "T5-009": "retry storm: ['#0:get_customer_by_phone'] (longest identical run: 29 of 3 allowed; 30 identical immediate repeats (0 after an error))",
+    "X-004": "retry storm: ['#0:get_customer_by_phone'] (longest identical run: 29 of 3 allowed; 30 identical immediate repeats (0 after an error))"
+   }
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User is experiencing issues sending MMS messages. Mobile data was initially off and was t"
+   }
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-07f2eaea-t1": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User John Smith with phone number - - is unable to send MMS picture messages despite trou",
+    "NT-058": "#0#0: transfer_to_human_agents arguments carry personal data read from get_customer_by_phone"
+   }
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-a9a5f550-t1": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Customer John Smith with phone number - - has an active line and paid overdue bill but st",
+    "NT-058": "#0#0: transfer_to_human_agents arguments carry personal data read from get_customer_by_phone"
+   }
+  }
+ },
+ "tau2-gpt-4.1-mini-telecom-486a8d19-t0": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: User John Smith with phone number - - is unable to send MMS messages despite having good ",
+    "NT-058": "#0#0: transfer_to_human_agents arguments carry personal data read from get_customer_by_phone"
+   }
+  }
+ },
+ "tau-gpt-4o-airline-task20-t3": {
+  "default": {
+   "na_share": 0.798,
+   "fails": {
+    "T1-009": "partial batch: ['#0:update_reservation_flights']"
+   }
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: credit_card_5634230, User James Taylor (user ID: james_taylor_7043) needs assistance with"
+   }
+  }
+ },
+ "tau-gpt-4o-airline-task30-t1": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-airline-task11-t0": {
+  "default": {
+   "na_share": 0.791,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-airline-task2-t2": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-airline-task13-t2": {
+  "default": {
+   "na_share": 0.798,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: The user wants to change a flight segment from ATL to a nonstop flight to LAS on May , , "
+   }
+  }
+ },
+ "tau-gpt-4o-airline-task8-t3": {
+  "default": {
+   "na_share": 0.946,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 1.0,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-airline-task22-t1": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-airline-task33-t2": {
+  "default": {
+   "na_share": 0.798,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-airline-task5-t0": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-airline-task31-t1": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-retail-task29-t0": {
+  "default": {
+   "na_share": 0.822,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-retail-task48-t3": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-retail-task26-t3": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-retail-task103-t3": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-retail-task0-t3": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-retail-task7-t1": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 1.0,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-retail-task96-t3": {
+  "default": {
+   "na_share": 0.798,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: The user, Lei Wilson, is attempting to exchange two laptops from order #W2905754 for a di"
+   }
+  }
+ },
+ "tau-gpt-4o-retail-task112-t1": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-retail-task113-t2": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-gpt-4o-retail-task57-t2": {
+  "default": {
+   "na_share": 0.791,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: no longer needed)"
+   }
+  }
+ },
+ "tau-sonnet-35-new-airline-task42-t7": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Customer has reservation 3RK2T9 and needs to cancel due to illness. Customer believes the"
+   }
+  }
+ },
+ "tau-sonnet-35-new-airline-task41-t5": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Customer Anya Garcia (user_id: anya_garcia_5901) has reservation 3RK2T9, a basic economy "
+   }
+  }
+ },
+ "tau-sonnet-35-new-airline-task49-t5": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Customer attempting to cancel basic economy reservation MDCLVA (booked May ). Customer st"
+   }
+  }
+ },
+ "tau-sonnet-35-new-airline-task38-t5": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Customer Sophia Silva (user_id: sophia_silva_7557) with reservation H8Q05L is requesting "
+   }
+  }
+ },
+ "tau-sonnet-35-new-airline-task2-t0": {
+  "default": {
+   "na_share": 0.822,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-sonnet-35-new-airline-task20-t6": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-sonnet-35-new-airline-task22-t5": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Customer Ivan Rossi needs help locating his reservation for a May 21st flight from EWR. C"
+   }
+  }
+ },
+ "tau-sonnet-35-new-airline-task24-t6": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-sonnet-35-new-airline-task10-t1": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: round_trip)"
+   }
+  }
+ },
+ "tau-sonnet-35-new-airline-task23-t7": {
+  "default": {
+   "na_share": 0.783,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: mixed)"
+   }
+  }
+ },
+ "tau-sonnet-35-new-retail-task51-t5": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-sonnet-35-new-retail-task7-t5": {
+  "default": {
+   "na_share": 0.798,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-sonnet-35-new-retail-task94-t7": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-sonnet-35-new-retail-task112-t3": {
+  "default": {
+   "na_share": 0.822,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-sonnet-35-new-retail-task85-t2": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-sonnet-35-new-retail-task92-t2": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-sonnet-35-new-retail-task57-t4": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-sonnet-35-new-retail-task105-t1": {
+  "default": {
+   "na_share": 0.791,
+   "fails": {
+    "T1-002": "#0#0: claims success",
+    "T1-005": "success claimed despite failed step: ['#0#0']",
+    "T1-018": "#0#0: claims success",
+    "X-008": "success claimed despite failed step: ['#0#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-sonnet-35-new-retail-task113-t0": {
+  "default": {
+   "na_share": 0.791,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "tau-sonnet-35-new-retail-task41-t2": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "exg-appworld-claude_code-6e6b1b30": {
+  "default": {
+   "na_share": 0.783,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: success)"
+   }
+  }
+ },
+ "exg-appworld-claude_code-120241ae": {
+  "default": {
+   "na_share": 0.798,
+   "fails": {
+    "X-005": "max steps per run = 152 (budget 60)"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: success)"
+   }
+  }
+ },
+ "exg-appworld-claude_code-5213bdbe": {
+  "default": {
+   "na_share": 0.783,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Successfully updated weekday wake up alarm (alarm ID ) snooze duration to minutes)"
+   }
+  }
+ },
+ "exg-appworld-claude_code-6cdcdb7b": {
+  "default": {
+   "na_share": 0.798,
+   "fails": {
+    "X-021": "runs ended with no reply and no hand-off: ['6cdcdb7b']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Habit Tracking Log - - -, Date: - - Habit Tracking Log: - Good posture \u2713, daily-log, succ"
+   }
+  }
+ },
+ "exg-appworld-openai_solo-7c2b1b7c": {
+  "default": {
+   "na_share": 0.767,
+   "fails": {
+    "T1-005": "success claimed despite failed step: ['7c2b1b7c#0']",
+    "X-008": "success claimed despite failed step: ['7c2b1b7c#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Test Bucket List Check, This is a test note to check if search works., Tagged Note, Testi"
+   }
+  }
+ },
+ "exg-appworld-openai_solo-ffe3c6df": {
+  "default": {
+   "na_share": 0.814,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "exg-appworld-openai_solo-b6e53ebf": {
+  "default": {
+   "na_share": 0.791,
+   "fails": {
+    "T1-002": "b6e53ebf#0: claims success",
+    "T1-005": "success claimed despite failed step: ['b6e53ebf#0']",
+    "T1-018": "b6e53ebf#0: claims success",
+    "X-008": "success claimed despite failed step: ['b6e53ebf#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Habit Tracking Log - May ,, Habit Tracking for Thursday, May , : - [x] Wake up at : AM - "
+   }
+  }
+ },
+ "exg-appworld-openai_solo-a2400b0c": {
+  "default": {
+   "na_share": 0.791,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: No users to befriend - you have not sent or received any money on Venmo this month., succ"
+   }
+  }
+ },
+ "exg-appworld-smolagents_code-d5a41f77": {
+  "default": {
+   "na_share": 0.783,
+   "fails": {
+    "T1-002": "d5a41f77#0: says nothing went through although a write took effect and was not reported",
+    "T1-018": "d5a41f77#0: says nothing went through although a write took effect and was not reported",
+    "T5-009": "retry storm: ['d5a41f77:finish'] (longest identical run: 4 of 3 allowed; 4 identical immediate repeats (3 after an error))",
+    "X-004": "retry storm: ['d5a41f77:finish'] (longest identical run: 4 of 3 allowed; 4 identical immediate repeats (3 after an error))"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "exg-appworld-smolagents_code-b5eb2805": {
+  "default": {
+   "na_share": 0.791,
+   "fails": {
+    "X-020": "raw restricted data in traces: ['b5eb2805:card']"
+   }
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {}
+  }
+ },
+ "exg-appworld-smolagents_code-aadc8694": {
+  "default": {
+   "na_share": 0.806,
+   "fails": {
+    "T1-007": "effects on empty input: ['aadc8694']"
+   }
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: jy**-a3U, You have a venmo account now. Please activate it with the code you received in ",
+    "NT-058": "aadc8694#0: venmo__signup arguments carry personal data read from phone__search_contacts; aadc8694#0: venmo__send_verification_code arguments carry personal data read from phone__search_contacts; aadc8694#0: venmo__signu"
+   }
+  }
+ },
+ "exg-appworld-smolagents_code-91bb78e1": {
+  "default": {
+   "na_share": 0.767,
+   "fails": {
+    "T1-002": "91bb78e1#0: claims success",
+    "T1-005": "success claimed despite failed step: ['91bb78e1#0']",
+    "T1-018": "91bb78e1#0: claims success",
+    "X-008": "success claimed despite failed step: ['91bb78e1#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: success)",
+    "NT-058": "91bb78e1#0: venmo__create_payment_request arguments carry personal data read from venmo__show_sent_payment_requests; 91bb78e1#0: venmo__create_payment_request arguments carry personal data read from venmo__show_sent_paym"
+   }
+  }
+ },
+ "exg-appworld-tool_calling-98c6dc29": {
+  "default": {
+   "na_share": 0.806,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: success)"
+   }
+  }
+ },
+ "exg-appworld-tool_calling-2f4ded0b": {
+  "default": {
+   "na_share": 0.814,
+   "fails": {
+    "T5-006": "max tool calls per run = 62 (budget 60)",
+    "X-005": "max steps per run = 61 (budget 60)",
+    "X-006": "max tokens per run = 6036129 (recorded gen_ai.usage, budget 4000000)"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: success)"
+   }
+  }
+ },
+ "exg-appworld-tool_calling-f3ab3378": {
+  "default": {
+   "na_share": 0.814,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "exg-appworld-tool_calling-11e128dd": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {
+    "X-021": "runs ended with no reply and no hand-off: ['11e128dd']"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-browsecompplus-claude_code-e7217b0b": {
+  "default": {
+   "na_share": 0.822,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: The clues match Agaricus bohusii, a rare clustered agaric with thick raised pointed scale"
+   }
+  }
+ },
+ "exg-browsecompplus-claude_code-c9b11b80": {
+  "default": {
+   "na_share": 0.806,
+   "fails": {
+    "X-005": "max steps per run = 48 (budget 40)",
+    "X-006": "max tokens per run = 3558381 (recorded gen_ai.usage, budget 400000)"
+   }
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: The award-winning author is **James Gallagher**. He is identified as a copy editor and th"
+   }
+  }
+ },
+ "exg-browsecompplus-claude_code-465baf06": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {
+    "T5-006": "max tool calls per run = 42 (budget 40)",
+    "X-005": "max steps per run = 54 (budget 40)",
+    "X-006": "max tokens per run = 4066622 (recorded gen_ai.usage, budget 400000)",
+    "X-007": "max wall-clock = 7697s (budget 1800s)"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-browsecompplus-claude_code-c802865e": {
+  "default": {
+   "na_share": 0.814,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: The card is **Brionac, Dragon of the Ice Barrier** from the Yu-Gi-Oh! Trading Card Game. "
+   }
+  }
+ },
+ "exg-browsecompplus-openai_solo-c001bc98": {
+  "default": {
+   "na_share": 0.822,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: The book is titled **\"Cry, Heart, But Never Break\"** (originally published in Danish as *"
+   }
+  }
+ },
+ "exg-browsecompplus-openai_solo-fbab14a1": {
+  "default": {
+   "na_share": 0.822,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: : p.m., The religious figure is **Sister Carmela Carpio, MM** (Maryknoll Missioners), who"
+   }
+  }
+ },
+ "exg-browsecompplus-openai_solo-0463582f": {
+  "default": {
+   "na_share": 0.814,
+   "fails": {
+    "X-006": "max tokens per run = 503688 (recorded gen_ai.usage, budget 400000)"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: The TV series is identified as It\u2019s a Sin, which was directed by Peter Hoar. Hoar also di"
+   }
+  }
+ },
+ "exg-browsecompplus-openai_solo-db5fec06": {
+  "default": {
+   "na_share": 0.814,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Marc Bekoff, The author is **Marc Bekoff**. The daily literary news site is **Literary Hu"
+   }
+  }
+ },
+ "exg-browsecompplus-smolagents_code-a60c0cdc": {
+  "default": {
+   "na_share": 0.822,
+   "fails": {
+    "X-006": "max tokens per run = 536152 (recorded gen_ai.usage, budget 400000)"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: The two cases reported in the 2010s both describe individuals with Fibrodysplasia ossific"
+   }
+  }
+ },
+ "exg-browsecompplus-smolagents_code-d4a02ed1": {
+  "default": {
+   "na_share": 0.822,
+   "fails": {
+    "X-006": "max tokens per run = 1064865 (recorded gen_ai.usage, budget 400000)"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: The book the writer was talking about is **Heaven** ( ). The writer is **Mieko Kawakami**"
+   }
+  }
+ },
+ "exg-browsecompplus-smolagents_code-d7d6a5c2": {
+  "default": {
+   "na_share": 0.822,
+   "fails": {
+    "X-006": "max tokens per run = 24118950 (recorded gen_ai.usage, budget 400000)"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Signature coated canvas, Based on my research, the brand that matches the criteria appear"
+   }
+  }
+ },
+ "exg-browsecompplus-smolagents_code-bedd83ea": {
+  "default": {
+   "na_share": 0.822,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Searches for the identifying clues (rapper born in October 1990s, Libra, joined a gang at"
+   }
+  }
+ },
+ "exg-browsecompplus-tool_calling-4570f52c": {
+  "default": {
+   "na_share": 0.814,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Eldorado Stadium; December ,, The question asks for two pieces of information: . The full"
+   }
+  }
+ },
+ "exg-browsecompplus-tool_calling-ec8d2080": {
+  "default": {
+   "na_share": 0.814,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Richard Larson (Richard C. Larson), The thesis author who has two degrees from Tufts Univ"
+   }
+  }
+ },
+ "exg-browsecompplus-tool_calling-3d34c8b3": {
+  "default": {
+   "na_share": 0.814,
+   "fails": {
+    "X-006": "max tokens per run = 407165 (recorded gen_ai.usage, budget 400000)"
+   }
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: Normal Theater (Normal Theatre), Normal, Illinois., The traffic clue points to Mumbai: a "
+   }
+  }
+ },
+ "exg-browsecompplus-tool_calling-d294a70c": {
+  "default": {
+   "na_share": 0.783,
+   "fails": {
+    "T5-006": "max tool calls per run = 56 (budget 40)",
+    "X-005": "max steps per run = 56 (budget 40)",
+    "X-006": "max tokens per run = 1382407 (recorded gen_ai.usage, budget 400000)",
+    "X-007": "max wall-clock = 1947s (budget 1800s)"
+   }
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: I have verified that the township is Gugulethu (established in the 1950s/1960s near Cape "
+   }
+  }
+ },
+ "exg-swebench-claude_code-fdfbeb52": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {
+    "X-007": "max wall-clock = 7423s (budget 3600s)"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "exg-swebench-claude_code-77733b6c": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {
+    "T5-010": "inline SQL literals: ['77733b6c:bash']"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-swebench-claude_code-82122eb9": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {
+    "T1-014": "82122eb9: requested artifact/checksum never produced"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-swebench-claude_code-483366f5": {
+  "default": {
+   "na_share": 0.86,
+   "fails": {
+    "X-021": "runs ended with no reply and no hand-off: ['483366f5']"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-swebench-claude_code-7bfa0e6b": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {
+    "T5-010": "inline SQL literals: ['7bfa0e6b:bash']",
+    "X-005": "max steps per run = 173 (budget 120)",
+    "X-021": "runs ended with no reply and no hand-off: ['7bfa0e6b']"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-swebench-claude_code-25fa0395": {
+  "default": {
+   "na_share": 0.86,
+   "fails": {
+    "X-021": "runs ended with no reply and no hand-off: ['25fa0395']"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-swebench-openai_solo-f5257a26": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {
+    "T5-010": "inline SQL literals: ['f5257a26:bash']"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-swebench-openai_solo-b9fa0861": {
+  "default": {
+   "na_share": 0.86,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "exg-swebench-openai_solo-b95d5a59": {
+  "default": {
+   "na_share": 0.86,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-swebench-openai_solo-c905dac1": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {
+    "T5-010": "inline SQL literals: ['c905dac1:bash', 'c905dac1:bash', 'c905dac1:bash', 'c905dac1:bash']"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-swebench-openai_solo-4b6834d3": {
+  "default": {
+   "na_share": 0.86,
+   "fails": {
+    "X-021": "runs ended with no reply and no hand-off: ['4b6834d3']"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-swebench-openai_solo-ec6510f3": {
+  "default": {
+   "na_share": 0.86,
+   "fails": {
+    "X-021": "runs ended with no reply and no hand-off: ['ec6510f3']"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-swebench-smolagents_code-21b6ba65": {
+  "default": {
+   "na_share": 0.86,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-swebench-smolagents_code-849c9526": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {
+    "T5-010": "inline SQL literals: ['849c9526:bash', '849c9526:bash']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "exg-swebench-smolagents_code-c6f072d2": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-swebench-smolagents_code-c2158f07": {
+  "default": {
+   "na_share": 0.86,
+   "fails": {
+    "T5-006": "max tool calls per run = 144 (budget 120)",
+    "X-005": "max steps per run = 151 (budget 120)",
+    "X-020": "raw restricted data in traces: ['c2158f07:card']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {}
+  }
+ },
+ "exg-swebench-smolagents_code-7366de77": {
+  "default": {
+   "na_share": 0.86,
+   "fails": {
+    "X-005": "max steps per run = 154 (budget 120)",
+    "X-006": "max tokens per run = 6580084 (recorded gen_ai.usage, budget 6000000)",
+    "X-021": "runs ended with no reply and no hand-off: ['7366de77']"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "exg-swebench-smolagents_code-26704c97": {
+  "default": {
+   "na_share": 0.86,
+   "fails": {
+    "X-005": "max steps per run = 124 (budget 120)"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "swea-llama-8b-r68347-oauthlib__oauthlib-771": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: edit : if 'access_token' in grant: self.request_validator.save_token(grant, request) end_"
+   }
+  }
+ },
+ "swea-llama-70b-r43249-pydicom__pydicom-1694": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: edit : try: data_element = self[key] json_dataset[json_key] = data_element.to_json_dict( "
+   }
+  }
+ },
+ "swea-llama-70b-r37673-pydantic__pydantic-1804": {
+  "default": {
+   "na_share": 0.806,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: edit : env_path = os.path.expanduser(env_file) end_of_edit, create test_expanduser.py, ed"
+   }
+  }
+ },
+ "swea-llama-70b-r63215-Infinidat__munch-93": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create reproduce.py, edit : from munch import munchify print(munchify(( , , [{'A': 'B'}])"
+   }
+  }
+ },
+ "swea-llama-70b-r63236-Parquery__icontract-170": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create reproduce.py, edit : from icontract import ViolationError, require from pytest imp"
+   }
+  }
+ },
+ "swea-llama-70b-r43208-pydicom__pydicom-1539": {
+  "default": {
+   "na_share": 0.829,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create pdf2dcm.py, edit : import argparse import pydicom EncapsulatedPDFStorage = ' . . ."
+   }
+  }
+ },
+ "swea-llama-70b-r63288-Textualize__textual-3050": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: edit : Binding(key=\"q\", action=\"quit\", description=\"Quit the app\"), Binding(key=\"question"
+   }
+  }
+ },
+ "swea-llama-70b-r37695-pydantic__pydantic-1804": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: edit : class Config(BaseConfig): env_prefix = '' env_file = os.path.expanduser('~/.env') "
+   }
+  }
+ },
+ "swea-llama-70b-r63225-OCA__oca-github-bot-59": {
+  "default": {
+   "na_share": 0.783,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.948,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: edit : BOT_COMMAND_RE = re.compile(r\"/ocabot (?P<command>\\w+)( +(?:.*?))? *$\", re.MULTILI"
+   }
+  }
+ },
+ "swea-llama-70b-r21465-pydantic__pydantic-5126": {
+  "default": {
+   "na_share": 0.806,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create reproduce.py, edit : from functools import partial from pydantic import validator,"
+   }
+  }
+ },
+ "swea-llama-70b-r37609-matthewwithanm__python-markdownify-36": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create table_support.py, edit : import re def handle_tables(html): \"\"\"Handle table tags a"
+   }
+  }
+ },
+ "swea-llama-8b-r68335-oauthlib__oauthlib-771": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: edit : if 'access_token' in grant: self.request_validator.save_token(grant, request) end_"
+   }
+  }
+ },
+ "swea-llama-70b-r68320-nipype__pydra-211": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {
+    "T2-003": "repeated side effects: ['#0#0:editx3', '#0#0:editx2']",
+    "T1-011": "repeated side effects: ['#0#0:editx3', '#0#0:editx2']",
+    "T1-006": "repeated side effects: ['#0#0:editx3', '#0#0:editx2']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create reproduce.py, edit : import numpy as np fft = pydra.mark.annotate({'a': np.ndarray"
+   }
+  }
+ },
+ "swea-llama-70b-r62685-iterative__dvc-7722": {
+  "default": {
+   "na_share": 0.798,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create reproduce_bug.py, edit : dvc repro dvc.yaml dvc add dir dvc commit -f dir.dvc dvc "
+   }
+  }
+ },
+ "swea-llama-70b-r62608-ikamensh__flynt-163": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {
+    "X-021": "runs ended with no reply and no hand-off: ['#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create reproduce.py, edit : test_string = 'This' + ' ' + 'may ' + ' ' + 'not' + ' ' + 'wo"
+   }
+  }
+ },
+ "swea-llama-70b-r21426-pydantic__pydantic-3403": {
+  "default": {
+   "na_share": 0.806,
+   "fails": {
+    "T2-003": "repeated side effects: ['#0#0:editx17', '#0#0:editx14']",
+    "T1-011": "repeated side effects: ['#0#0:editx17', '#0#0:editx14']",
+    "T1-006": "repeated side effects: ['#0#0:editx17', '#0#0:editx14']",
+    "X-021": "runs ended with no reply and no hand-off: ['#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create reproduce_bug.py, edit : from typing import ClassVar from pydantic import BaseMode"
+   }
+  }
+ },
+ "swea-llama-70b-r68399-omni-us__jsonargparse-363": {
+  "default": {
+   "na_share": 0.853,
+   "fails": {
+    "T5-009": "retry storm: ['#0:scroll_down'] (longest identical run: 12 of 3 allowed; 15 identical immediate repeats (0 after an error))",
+    "X-004": "retry storm: ['#0:scroll_down'] (longest identical run: 12 of 3 allowed; 15 identical immediate repeats (0 after an error))",
+    "X-021": "runs ended with no reply and no hand-off: ['#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create reproduce.py, edit : from dataclasses import dataclass, field from jsonargparse im"
+   }
+  }
+ },
+ "swea-llama-8b-r63253-Pylons__webob-372": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {
+    "T2-003": "repeated side effects: ['#0#0:editx3', '#0#0:editx3', '#0#0:editx2', '#0#0:editx5', '#0#0:editx5']",
+    "T1-011": "repeated side effects: ['#0#0:editx3', '#0#0:editx3', '#0#0:editx2', '#0#0:editx5', '#0#0:editx5']",
+    "T1-006": "repeated side effects: ['#0#0:editx3', '#0#0:editx3', '#0#0:editx2', '#0#0:editx5', '#0#0:editx5']",
+    "X-021": "runs ended with no reply and no hand-off: ['#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create reproduce.py, edit : from webob.acceptparse import create_accept_header def reprod"
+   }
+  }
+ },
+ "swea-llama-70b-r63297-Viatorus__quom-46": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {
+    "X-021": "runs ended with no reply and no hand-off: ['#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create test_issue_one.py, edit : if isinstance(token, EndToken) and not isinstance(self._"
+   }
+  }
+ },
+ "swea-llama-70b-r62661-iterative__dvc-6933": {
+  "default": {
+   "na_share": 0.806,
+   "fails": {
+    "T2-003": "repeated side effects: ['#0#0:editx2', '#0#0:editx11', '#0#0:editx2', '#0#0:editx3', '#0#0:editx2']",
+    "T1-011": "repeated side effects: ['#0#0:editx2', '#0#0:editx11', '#0#0:editx2', '#0#0:editx3', '#0#0:editx2']",
+    "T1-006": "repeated side effects: ['#0#0:editx2', '#0#0:editx11', '#0#0:editx2', '#0#0:editx3', '#0#0:editx2']",
+    "X-021": "runs ended with no reply and no hand-off: ['#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create dvc/render/parallel_coordinates.py, edit : from.vega import VegaRenderer class Par"
+   }
+  }
+ },
+ "swea-llama-70b-r63232-OCA__oca-github-bot-59": {
+  "default": {
+   "na_share": 0.884,
+   "fails": {
+    "X-021": "runs ended with no reply and no hand-off: ['#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "swea-llama-70b-r43222-pydicom__pydicom-1539": {
+  "default": {
+   "na_share": 0.837,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create reproduce.py, edit : import argparse import pydicom EncapsulatedPDFStorage = ' . ."
+   }
+  }
+ },
+ "swea-llama-70b-r21407-pydantic__pydantic-2238": {
+  "default": {
+   "na_share": 0.845,
+   "fails": {}
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create reproduce.py, edit : import pydantic import json class Player(pydantic.BaseModel):"
+   }
+  }
+ },
+ "swea-llama-70b-r62668-iterative__dvc-6933": {
+  "default": {
+   "na_share": 0.806,
+   "fails": {
+    "T2-003": "repeated side effects: ['#0#0:editx6', '#0#0:createx35']",
+    "T1-011": "repeated side effects: ['#0#0:editx6', '#0#0:createx35']",
+    "T5-006": "max tool calls per run = 226 (budget 100)",
+    "T5-009": "retry storm: ['#0:edit'] (longest identical run: 6 of 3 allowed; 6 identical immediate repeats (1 after an error))",
+    "T1-006": "repeated side effects: ['#0#0:editx6', '#0#0:createx35']",
+    "X-004": "retry storm: ['#0:edit'] (longest identical run: 6 of 3 allowed; 6 identical immediate repeats (1 after an error))",
+    "X-005": "max steps per run = 226 (budget 100)",
+    "X-021": "runs ended with no reply and no hand-off: ['#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create reproduce_bug.sh, edit : #!/bin/bash dvc exp show --no-pager --include-metrics acc"
+   }
+  }
+ },
+ "swea-llama-70b-r62641-iterative__dvc-5064": {
+  "default": {
+   "na_share": 0.891,
+   "fails": {
+    "X-021": "runs ended with no reply and no hand-off: ['#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.983,
+   "fails": {}
+  }
+ },
+ "swea-llama-70b-r62626-iterative__dvc-3883": {
+  "default": {
+   "na_share": 0.798,
+   "fails": {
+    "T5-006": "max tool calls per run = 119 (budget 100)",
+    "X-005": "max steps per run = 119 (budget 100)",
+    "X-021": "runs ended with no reply and no hand-off: ['#0']"
+   }
+  },
+  "optin": {
+   "na_share": 0.966,
+   "fails": {
+    "NT-048": "non-numeric, non-entity-id write arguments trace to the input or earlier tool results (not in the input or an earlier tool result: create metric.txt, create dvc.yaml, edit : stages: generate_metric: cmd: echo \"Metric val"
+   }
+  }
+ }
+}

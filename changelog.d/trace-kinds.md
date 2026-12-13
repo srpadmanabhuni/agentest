@@ -1,0 +1,1 @@
+- **New (checks by trace kind):** each run is classified as coding, browsing, tool or chat from its tool names; n/a results for checks that do not fit that kind, or that need a test input the run did not include, carry applies: false, and the verdicts summary reports n/a both ways (na_rate.all and na_rate.applicable). Statuses are unchanged. See docs/TRACE-KINDS.md.

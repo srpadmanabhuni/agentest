@@ -1,0 +1,1 @@
+- **Fix (X-022):** the opt-in empty-submission check can be selected with std run --ids X-022, as its catalogue note says; before, the --ids check rejected it as an unknown ID.
