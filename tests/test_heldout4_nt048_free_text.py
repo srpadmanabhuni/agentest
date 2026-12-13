@@ -1,10 +1,10 @@
 """NT-048 exempts free-text fields such as reason and summary (held-out validation 4). Invented values."""
 from __future__ import annotations
-import agentest.standards.new_tests.b8  # noqa: F401
 
 import json
 from pathlib import Path
 
+import agentest.standards.new_tests.b8  # noqa: F401
 from agentest.standards import importers, rules
 from agentest.standards.metadata import Agent
 from agentest.standards.otel import from_otlp
