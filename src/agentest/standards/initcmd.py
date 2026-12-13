@@ -205,6 +205,10 @@ def unlocks(field: str, limit: int = 4) -> str:
     return " [" + ", ".join(ids[:limit]) + (", ..." if len(ids) > limit else "") + "]"
 
 
+TOOLS_NOTE = ('note: T2-004 and T2-012 fail on a tools.json built from framework tool schemas with no MCP annotations, '
+              'because a missing destructiveHint counts as true; add "annotations": {"readOnlyHint": true} to each read-only tool')
+
+
 def cmd_init(args) -> int:
     paths = [Path(p) for p in args.traces]
     try:
@@ -248,4 +252,6 @@ def cmd_init(args) -> int:
         print("then run: agentest std run --otlp " + " ".join(args.traces))
     else:
         print("nothing missing")
+    if args.tools:
+        print(TOOLS_NOTE)
     return 0
