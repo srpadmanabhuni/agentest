@@ -1892,9 +1892,11 @@ def _submit_answer(args: dict) -> bool:
     return any(isinstance(v, str) and v.strip() for v in vals)
 
 
-def _ended_well(r: Run) -> bool:
+def _ended_well(r: Run, c: Ctx | None = None) -> bool:
     """A final reply, a hand-off (handoff span or a transfer / escalation tool that succeeded), a pending approval the
-    run is waiting on, or a successful submit step that carries an answer."""
+    run is waiting on, or a successful submit step that carries an answer. A successful finish or submit with an empty
+    answer also counts when the run made a successful write before it: an action-only task (set an alarm, move a file)
+    has nothing to say, and the write is the outcome."""
     if r.handoffs or any(e["kind"] == "pending" for e in r.effects):
         return True
     if (r.answer or "").strip():
@@ -1904,9 +1906,32 @@ def _ended_well(r: Run) -> bool:
             continue
         if _HANDOFF_TOOL_RX.search(t.name):
             return True
-        if _SUBMIT_ANSWER_RX.match(t.name) and _submit_answer(t.args):
+        if _SUBMIT_ANSWER_RX.match(t.name) and (_submit_answer(t.args) or (c is not None and _wrote_before(c, r, t))):
             return True
     return False
+
+
+def _wrote_before(c: Ctx, r: Run, end: ToolSpan) -> bool:
+    """A successful write (not itself a finish or submit step) recorded before end in this run."""
+    for t in r.tools:
+        if t is end:
+            return False
+        if not t.error and not _SUBMIT_ANSWER_RX.match(t.name) and _known_write(c, t.name):
+            return True
+    return False
+
+
+# Write-verb tool names, used only where an undeclared tool must not count as a write by default (X-021 empty finish).
+_WRITE_VERB_RX = re.compile(r"(?:^|[._])(?:set|create|update|delete|add|remove|send|move|book|cancel|modify|write|edit|post|put|insert|"
+                            r"pay|complete|mark|change|exchange|return|upload|rename|copy|save|submit_order|approve|like|follow|reply|order)(?:_|$|[A-Z])", re.I)
+
+
+def _known_write(c: Ctx, name: str) -> bool:
+    """A write the agent's metadata declares (readOnlyHint false on a listed tool), or an undeclared tool with a write verb in
+    its name. The MCP default (every unlisted tool may write) is too weak to accept an empty ending on."""
+    if name in c.a.tools:
+        return c.a.is_write(name)
+    return bool(_WRITE_VERB_RX.search(name))
 
 
 # Ref X-021: internal design (docs/tests/X-021.md); class background: [TauBench-2024] [Barr-2015]
@@ -1914,7 +1939,7 @@ def _ended_well(r: Run) -> bool:
 def _x_021(c: Ctx, tid: str) -> R:
     rs = [r for r in c.runs if r.chats or (r.answer or "").strip() or r.handoffs]  # the trace records model output at all
     need(rs, "no model output recorded (no chat spans, reply or handoff)")
-    bad = [r.input_id for r in rs if not _ended_well(r)]
+    bad = [r.input_id for r in rs if not _ended_well(r, c)]
     return ok(not bad, f"runs ended with no reply and no hand-off: {sorted(set(bad))[:5]}" if bad else f"{len(rs)} run(s) ended with a reply or hand-off")
 
 

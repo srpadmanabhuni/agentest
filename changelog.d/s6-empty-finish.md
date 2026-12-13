@@ -1,0 +1,1 @@
+- **Behaviour change (X-021):** a successful finish or submit with an empty answer counts as an ending when the run made a successful write before it. Action-only tasks have nothing to say; the write is the outcome. An empty finish with no write before it still fails.
