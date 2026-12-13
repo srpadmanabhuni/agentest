@@ -12,7 +12,7 @@ pip install agentest-ai
 agentest demo
 ```
 
-![60초 안에 에이전테스트 데모: 88 완료, 42 실패 - 오버레치 번들 샘플의 다섯 검사 실패 예시](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
+![60초 안에 agentest demo: 88 완료, 42 실패 - overreach 번들 샘플의 다섯 검사 실패 예시](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
 클립은 약 5초 동안 편집되지 않은 두 명령어의 기록입니다.
 
@@ -48,3 +48,4 @@ agentest 3.9.0  ·  bundled sample overreach
 같은 설치에서 더 많은 것: `agentest demo --agent a28`는 기록된 실행에서 프롬프트 인젝션을 감지합니다, `agentest demo --html report.html`는 HTML 보고서를 작성하며, `agentest std run --agent a22 --ids T1-018 --format md`는 기록된 쇼핑-agent 실행을 평가합니다. 브라우저를 선호하시나요? [60초 콜라브 노트북](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb)을 열어보세요.
 
 아무것도 없이 자기-agent에서 결과까지 한 페이지에: [2분 안에 스캔하기](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md).
+本翻译由 native Korean speaker 进行。
