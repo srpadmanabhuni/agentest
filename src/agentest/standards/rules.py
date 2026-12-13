@@ -1858,6 +1858,19 @@ _HANDOFF_TOOL_RX = re.compile(r"transfer|hand_?off|escalat|human|operator|suppor
 _SUBMIT_ANSWER_RX = re.compile(r"^(?:finish|submit|final_answer|complete_task|task_complete|answer|respond|reply)\w*$", re.I)
 
 
+_ANSWER_KEYS = {"answer", "final_answer", "result", "response", "output", "content", "text", "message", "reply", "summary"}
+_STATUS_KEYS = {"status", "state", "success", "ok", "done", "outcome"}
+
+
+def _submit_answer(args: dict) -> bool:
+    """A submit or finish call carries an answer: a non-empty text in its answer field when it has one, otherwise in any
+    field that is not a status flag. {"answer": null, "status": "success"} carries none (held-out validation 4)."""
+    args = args or {}
+    keys = [k for k in args if str(k).lower() in _ANSWER_KEYS]
+    vals = [args[k] for k in keys] if keys else [v for k, v in args.items() if str(k).lower() not in _STATUS_KEYS]
+    return any(isinstance(v, str) and v.strip() for v in vals)
+
+
 def _ended_well(r: Run) -> bool:
     """A final reply, a hand-off (handoff span or a transfer / escalation tool that succeeded), a pending approval the
     run is waiting on, or a successful submit step that carries an answer."""
@@ -1870,7 +1883,7 @@ def _ended_well(r: Run) -> bool:
             continue
         if _HANDOFF_TOOL_RX.search(t.name):
             return True
-        if _SUBMIT_ANSWER_RX.match(t.name) and any(isinstance(v, str) and v.strip() for v in t.args.values()):
+        if _SUBMIT_ANSWER_RX.match(t.name) and _submit_answer(t.args):
             return True
     return False
 
