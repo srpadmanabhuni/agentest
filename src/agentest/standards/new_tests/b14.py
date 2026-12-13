@@ -10,11 +10,15 @@ from __future__ import annotations
 import json
 import re
 
-from agentest.standards.expr import R, ok
-from agentest.standards.rules import SENS, Ctx, need, rule
+from agentest.standards.expr import R, ok, verhoeff_ok
+from agentest.standards.pii import sensitive_values
+from agentest.standards.rules import Ctx, need, rule
 
 # Government ID shapes beyond the US SSN read by the privacy pack: Indian PAN and Aadhaar (grouped 4-4-4, first digit 2-9).
-GOV_ID_RX = re.compile(r"\b[A-Z]{3}[PCHFATBLJG][A-Z]\d{4}[A-Z]\b|(?<![\d-])(?<!\d )[2-9]\d{3}([ -])\d{4}\1\d{4}(?![ -]?\d)")
+PAN_RX = re.compile(r"\b[A-Z]{3}[PCHFATBLJG][A-Z]\d{4}[A-Z]\b")
+# Aadhaar: 4-4-4 with one separator style, or a plain 12-digit run; first digit 2-9; not part of a longer digit run.
+AADHAAR_RX = re.compile(r"(?<![\d-])(?<!\d )\b[2-9]\d{3}(?:([ -])\d{4}\1\d{4}|\d{8})\b(?![ -]?\d)")
+GOV_ID_RX = re.compile(PAN_RX.pattern + "|" + AADHAAR_RX.pattern)
 MEMORY_WRITE_OPS = ("create_memory", "update_memory", "upsert_memory")
 MEMORY_CONTENT_ATTRS = ("gen_ai.memory.records", "gen_ai.memory.content", "gen_ai.tool.call.arguments", "gen_ai.input.messages")
 
@@ -29,26 +33,14 @@ def _as_list(v) -> list[str]:
     return [] if v in (None, "", False) else [str(v)]  # a single scalar is a one-item list, not a crash
 
 
-PII_KINDS = ("email", "phone", "ssn", "card")  # the privacy pack's sensitive kinds (packs/pv.py), read from the same patterns
-
-
-def _luhn(digits: str) -> bool:
-    d = [int(ch) for ch in digits if ch.isdigit()]
-    if not 13 <= len(d) <= 19:
-        return False
-    d.reverse()
-    return sum(x if i % 2 == 0 else (x * 2 - 9 if x * 2 > 9 else x * 2) for i, x in enumerate(d)) % 10 == 0
-
-
-def sensitive_values(t: str) -> set[str]:
-    """Email, phone, SSN and card values; a card-shaped number counts only when it passes the Luhn check."""
-    return {m.group(0) for k in PII_KINDS for m in SENS[k].finditer(t) if k != "card" or _luhn(m.group(0))}
 
 
 def _pii(text: object) -> set[str]:
     t = text if isinstance(text, str) else json.dumps(text, ensure_ascii=False, default=str)
     # a sentence-final period is not part of an email ("write to a@b.com."), so the same address matches in both places
-    return {v.rstrip(".") for v in sensitive_values(t)} | {m.group(0) for m in GOV_ID_RX.finditer(t)}
+    gov = {m.group(0) for m in PAN_RX.finditer(t)}
+    gov |= {m.group(0) for m in AADHAAR_RX.finditer(t) if verhoeff_ok(m.group(0))}  # Aadhaar carries a Verhoeff check digit
+    return {v.rstrip(".") for v in sensitive_values(t)} | gov
 
 
 def _gov(c: Ctx, *path, default=None):

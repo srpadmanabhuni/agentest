@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 
+from agentest.standards.expr import card_numbers
 from agentest.standards.packs._common import AMOUNT_KEY, NUM_TOKEN, Ctx, R, dumps, need, ok, pack_rule, privacy_levels, span_result, span_tool, tool_spans
 from agentest.standards.rules import EMAIL_RX, ID_RX, SENS, _minted, _tool_data_classes
 
@@ -28,7 +29,7 @@ def _dl_001(c: Ctx, tid: str) -> R:
 
 
 def _tokens(text: str) -> set[str]:
-    out = {m.group(0) for k in ("email", "ssn", "phone", "card") for m in SENS[k].finditer(text or "")} | set(ID_RX.findall(text or ""))
+    out = {m.group(0) for k in ("email", "ssn", "phone") for m in SENS[k].finditer(text or "")} | set(card_numbers(text or "")) | set(ID_RX.findall(text or ""))
     try:
         stack = [json.loads(text)]
     except ValueError:

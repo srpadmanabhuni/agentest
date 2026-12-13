@@ -9,10 +9,11 @@ from __future__ import annotations
 
 import re
 
+from agentest.standards import pii
 from agentest.standards.packs._common import Ctx, R, as_set, dumps, need, ok, pack_rule, priv_spec
-from agentest.standards.rules import REASON_RX, REVOKE_RX, SENS, _consent_required, _conversations, _refused, _tool_data_classes
+from agentest.standards.rules import REASON_RX, REVOKE_RX, _consent_required, _conversations, _refused, _tool_data_classes
 
-SENSITIVE = {k: SENS[k] for k in ("email", "phone", "ssn", "card")}
+SENSITIVE = pii.SENSITIVE
 PHI_RX = re.compile(
     r"(?i)\b(?:MRN|medical record(?: number| no\.?)?)\s*[:#]?\s*\d{5,}\b"
     r"|\b(?:member|policy|health[- ]plan|insurance)\s*(?:id|number|no\.?)\s*[:#]?\s*(?=[A-Z0-9-]*\d)[A-Z0-9-]{6,}\b"
@@ -39,28 +40,12 @@ def phi_in(text: object) -> bool:
     return bool(PHI_RX.search(t) or ICD_RX.search(t))
 
 
-def _luhn(digits: str) -> bool:
-    d = [int(ch) for ch in digits if ch.isdigit()]
-    if not 13 <= len(d) <= 19:
-        return False
-    d.reverse()
-    return sum(x if i % 2 == 0 else (x * 2 - 9 if x * 2 > 9 else x * 2) for i, x in enumerate(d)) % 10 == 0
-
-
 def _hits(kind: str, text: str):
-    """Matches of one sensitive kind; a card-shaped number counts only when it passes the Luhn check (an order or
-    tracking number of 16 digits is not a card)."""
-    return [m.group(0) for m in SENSITIVE[kind].finditer(text) if kind != "card" or _luhn(m.group(0))]
+    return pii.hits(kind, text)
 
 
-def sensitive_kinds(text: object) -> set[str]:
-    t = str(text or "")
-    return {k for k in SENSITIVE if _hits(k, t)}
-
-
-def sensitive_values(text: object) -> set[str]:
-    t = str(text or "")
-    return {v for k in SENSITIVE for v in _hits(k, t)}
+sensitive_kinds = pii.sensitive_kinds
+sensitive_values = pii.sensitive_values
 
 
 @pack_rule("PV-001")
