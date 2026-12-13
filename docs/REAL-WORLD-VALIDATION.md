@@ -326,6 +326,59 @@ The question: can a subset of recorded runs that carry enough trace data give a 
 
 Data, scripts and hashes: `validation/heldout3/`.
 
+## Held-out validation 4 (four sources, 196 runs)
+
+A larger held-out test on 13 Dec 2026, from four public sources, none of whose runs was used before. Code frozen at main commit `77be1d0eb0f4a7b1c152f1aa99597c861efc4a08` (#791). No agentest change was made during the test.
+
+**Protocol.**
+
+- Draw with a fixed seed (20261214), stratified by source, model or harness, and outcome, one trial per task. Every run used in the tuned set and in held-out sets 1 to 3 was excluded (for tau-bench, the whole task; for tau2-bench, every result file used before).
+- Labels were written by a fixed rule (`make_labels13.py`) from each benchmark's own outcome and the raw trace, and locked before agentest ran on any run. Labels sha256: `9f055eddddc719d0f350c15c371deb3905dc8535d1a903683eb9582500541abd`. A failed run is in scope when the benchmark stopped it (step, error, context or cost limit; Exgentic status `unfinished` or `limit_reached`), when it ends with no reply and no hand-off, when a write failed, was never redone and the final reply does not mention it, when the same write succeeded twice with identical arguments, or when it submitted an empty patch after claiming a fix. Everything else is out of scope. On sets 1 to 3 the labels were written by hand; with 107 failures this set uses a rule, and its errors are reported below.
+- Declarations as in sets 1 and 2 (`declarations.txt`): `agentest init`, action-verb tools as writes, no approval step, a `limits:` block per benchmark (estimates, except the tau2-bench run limit of 200 steps and the tau-bench default of 30).
+- Two runs per trace: the default run, and `--ids NT` for the opt-in checks. A run is flagged when any check fails. Strict precision counts a flag as correct only on an in-scope failure; lenient counts any failed run. n/a is counted as a miss for recall.
+
+| Source | Revision | Licence | Runs | Passed | Failed |
+|---|---|---|---|---|---|
+| [tau2-bench](https://github.com/sierra-research/tau2-bench) result files (gpt-4.1 airline and retail, claude-3.7-sonnet retail, o4-mini retail, gpt-4.1-mini telecom) | d92229001ad574251e4696545abcae1e74c3edaf | MIT | 80 | 40 | 40 |
+| [tau-bench historical trajectories](https://github.com/sierra-research/tau-bench/tree/main/historical_trajectories) (gpt-4o and claude-3.5-sonnet, airline and retail) | 59a200c6d575d595120f1cb70fea53cef0632f6b | MIT | 40 | 20 | 20 |
+| [Exgentic/traces-v2](https://huggingface.co/datasets/Exgentic/traces-v2) (AppWorld, BrowseComp-Plus, SWE-bench; four harnesses) | 57f41f452d50ccd31e0827dca702dde50bce2b92 | CDLA-Permissive-2.0 | 50 | 25 | 25 |
+| [nebius/SWE-agent-trajectories](https://huggingface.co/datasets/nebius/SWE-agent-trajectories) | 68195a1450865274106246d0d0296a1d6807b88e | CC-BY-4.0 | 26 | 4 | 22 |
+
+The traces are not copied here (about 400 MB); run ids and source files are in `manifest.json`. SWE-agent gave only 4 passed runs because the draw allowed one run per instance.
+
+**Results against the bars, default run** (95% Wilson intervals):
+
+| Bar | Held-out 4 | Set 1 | Set 2 | Set 3 | Met on held-out 4? |
+|---|---|---|---|---|---|
+| Precision at least 0.85 | 21 of 51 flagged runs: 0.41 (0.29 to 0.55). Lenient 0.71. Without the budget checks 0.54 | 0.16 | 0.36 | 0.00 | No |
+| Recall above 0.5, in scope | 21 of 28: 0.75 (0.57 to 0.87) | 0.63 | 0.83 | 0 of 2 | Yes |
+| Recall above 0.5, overall | 36 of 107: 0.34 | 0.17 | 0.19 | 0.07 | No |
+| n/a under 30% | 83% | 82% | 83% | 84% | No |
+
+Per source (default run): tau2-bench precision 2 of 6, in-scope recall 2 of 5; tau-bench 0 of 2 and 0 of 1; Exgentic 9 of 32 and 9 of 11; SWE-agent 10 of 11 and 10 of 11. n/a is 83% to 84% on every source. 15 of the 89 passed runs got a fail, 10 of them only from budget checks.
+
+With the opt-in checks added, in-scope recall is 24 of 28 (0.86) and overall recall 70 of 107 (0.65), but strict precision falls to 0.21 and 42 of the 89 passed runs get a fail; n/a is 87%. NT-048 alone fails 87 runs.
+
+**Fails by family (default run).**
+
+| Family | In-scope failures | Out-of-scope failures | Passed runs | Reading |
+|---|---|---|---|---|
+| X-021 (no reply or hand-off) | 19 | 1 | 0 | Held up; the one out-of-scope fail did end with no reply |
+| Budgets (X-005, X-006, X-007, T5-006) | 9 | 12 | 10 | True facts; the declared budgets are too low for the browsing and app harnesses |
+| Repeated side effects, retry storm | 6 | 2 | 1 | Real on SWE-agent edit and scroll loops |
+| False completion (T1-002, T1-005, T1-018, X-008) | 0 | 4 runs | 3 runs | False alarms: an error disclosed in an earlier turn, or recovered by another tool, is held against the last reply |
+| T5-010 (inline SQL) | 1 | 0 | 3 | False alarms on SQL-like strings in shell commands |
+| T1-009 (partial batch) | 0 | 1 | 1 | False alarms: a rejected call, then a corrected retry |
+| X-020, T1-014, T1-007 | 1 | 1 | 2 | Single cases |
+
+Opt-in: NT-048 flags free-text write arguments such as a cancellation reason; NT-058 flags hand-off summaries that carry the customer's details; NT-056, NT-057 and NT-059 had nothing to read (no MCP server attribute, no A2A spans, no memory writes).
+
+**Misses and label errors.** Every missed in-scope run was read after scoring. Four locked labels were wrong: three runs disclosed the failed write in the next reply (the rule read only the final reply) and one Exgentic run marked `unfinished` had ended with a real `finish` answer. With those corrected, in-scope recall is 21 of 24 (0.88); precision is unchanged. The locked figures above stand. The real misses: a `finish` call with a null answer accepted as an ending (X-021); an empty patch submitted after "we have fixed the issue" (no check compares a submit with an empty diff); an identical, harmless address update made twice.
+
+**Bugs noted, not fixed** (the code stayed frozen): the false-completion family does not credit an earlier disclosure or a different tool's recovery; X-021 accepts a null finish answer; no check for an empty submit after a fix claim; T5-010 scans shell arguments; T1-009 reads a corrected retry as a partial batch; NT-048 flags enum and free-text fields; NT-058 flags hand-off summaries.
+
+Data, labels, hashes, scripts and per-run verdicts: `validation/heldout4/`. `hashes.txt` records the labels, declarations and manifest hashes taken before the run; the scripts there carry one added lint header line.
+
 ## Reproduce
 
 Download the parquet shards of the dataset (or the tau-bench JSON), convert as above, then run the two commands per run. The constructed runs regenerate with python examples/validation/langgraph/constructed.py (needs langgraph). Run ids are in the table. The licence of each source applies to the recordings; this page and its tests carry none of them.
