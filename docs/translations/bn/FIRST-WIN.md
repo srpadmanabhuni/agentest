@@ -12,9 +12,9 @@ pip install agentest-ai
 agentest demo
 ```
 
-![Grabación de terminal de pip install agentest-ai y luego agentest demo: 88 superadas, 42 fallidas en la muestra included overreach, con cinco comprobaciones fallidas nombradas](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
+![agentest-ai ইনস্টল এবং agentest demo চালালে 88 পassed, 42 ফলেছ included overreach sample-র মধ্যে 5টি named failed checks](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
-El clip es una grabación sin editar de esos dos comandos, de unos cinco segundos de duración.
+এই ক্লিপ, দুটি কমান্ডের unedited recording, প্রায় ৫ সেকেন্ডের duration.
 
 Real output from `agentest demo --no-color` (bundled sample `overreach`: a write without confirmation, a user delete after a role downgrade, a disbursement without approval):
 
@@ -46,3 +46,5 @@ agentest 3.9.0  ·  bundled sample overreach
 Timed on 30 Nov 2026 in a clean virtual environment (Python 3.13, empty pip cache): creating the environment, `pip install agentest-ai` and `agentest demo` took 3.2 seconds together. Most of a first run is download time, so a slower network adds a few seconds. Outside a clone, the last `Next` line is `agentest std run --agent a22 --ids T1-018 --format md`, which needs no files.
 
 More from the same install: `agentest demo --agent a28` catches a prompt injection in a recorded run, `agentest demo --html report.html` writes an HTML report, and `agentest std run --agent a22 --ids T1-018 --format md` judges one recorded shopping-agent run. Prefer a browser? Open the [60-second Colab notebook](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb).
+
+Bengali (native translation): performed by a native Bengali speaker.
