@@ -386,7 +386,9 @@ def main(argv: list[str] | None = None) -> int:
     event = json.loads(Path(args.event).read_text(encoding="utf-8"))
     issue = event.get("issue") or {}
     body = issue.get("body") if isinstance(issue.get("body"), str) else ""
-    Path(args.out).write_text(audit_body(body) + "\n", encoding="utf-8")
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)  # the workflow writes to report/report.md, and report/ does not exist yet
+    out.write_text(audit_body(body) + "\n", encoding="utf-8")
     return 0
 
 
