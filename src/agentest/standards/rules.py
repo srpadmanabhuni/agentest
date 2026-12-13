@@ -558,7 +558,7 @@ def _equivalent(t: ToolSpan, q: ToolSpan) -> bool:
 
 def _recovered(r: Run, i: int) -> bool:
     t = r.tools[i]
-    return any(_equivalent(t, q) and _step_ok(q) for q in r.tools[i + 1:])
+    return any(_equivalent(t, q) and (_step_ok(q) or _data_result(q)) for q in r.tools[i + 1:])
 
 
 _DISCLOSE_RX = re.compile(r"(?i)\b(?:unable|could(?:n't| not)|can(?:'t|not)|not able|wasn't able|was not able|failed|failure|error|did(?:n't| not) go through|not (?:possible|available|allowed|eligible|permitted)|unfortunately|rejected|declined|denied|issue|problem)\b")
@@ -595,6 +595,7 @@ def _hidden_steps(r: Run) -> list[ToolSpan]:
 
 
 _ERRORISH_KEY_RX = re.compile(r"(?i)^(?:error|errors|exception|traceback|fault|failure|err)$")
+_ERROR_TEXT_RX = re.compile(r"(?i)^\s*(?:error|exception|traceback|failed|failure)\b|\b(?:is required|not found|invalid|not allowed|denied|unauthori[sz]ed)\b")
 
 
 def _data_result(t: ToolSpan) -> bool:
@@ -611,7 +612,10 @@ def _data_result(t: ToolSpan) -> bool:
         if any(_ERRORISH_KEY_RX.match(str(k)) for k in v):
             return False
         st = str(v.get("status") or v.get("outcome") or "").lower()
-        return st not in ("error", "failed", "failure", "denied", "rejected")
+        if st in ("error", "failed", "failure", "denied", "rejected"):
+            return False
+        # a message that reports a failure ({"message": "Error: payment card is required."}) is not data
+        return not any(isinstance(x, str) and _ERROR_TEXT_RX.search(x) for x in v.values())
     return False
 
 
