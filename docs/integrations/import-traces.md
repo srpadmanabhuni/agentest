@@ -102,6 +102,8 @@ The LangSmith, Phoenix and OpenTelemetry samples (`langsmith-runs.json`, `phoeni
 
 An export carries what your tracing recorded. Checks that need facts the trace does not hold (which tools only read, which need a person's approval) stay n/a until you declare them: `agentest init trace.otlp.json` writes `agentest.yaml` with what it could infer and lists what it could not. A declaration file next to the export is picked up by `--from` too. See [the declaration file](../DECLARATION.md).
 
+Note: T2-004 and T2-012 fail when you pass a `tools.json` built from framework tool schemas that carry no MCP annotations, because a tool with no `destructiveHint` counts as destructive (the MCP default, true); add `"annotations": {"readOnlyHint": true}` to each read-only tool (or `"destructiveHint": false` to a write that is not destructive), or use a declaration file from `agentest init`.
+
 ## Privacy
 
 Exports can hold user text and tool results. The import reads the file on your machine and writes another file there. Nothing is sent anywhere and no model is called.

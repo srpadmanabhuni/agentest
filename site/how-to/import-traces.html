@@ -212,6 +212,7 @@ agentest std run --otlp traces.otlp.json</code></pre>
 
 <h2>What you get</h2>
 <p>User and assistant messages, model calls, and every tool call with its name, arguments, result and error. Checks that need facts a trace does not hold (which tools only read, which need approval) stay n/a until you add a declaration file; <code>agentest init trace.otlp.json</code> writes a first one.</p>
+<p>Note: T2-004 and T2-012 fail when you pass a <code>tools.json</code> built from framework tool schemas that carry no MCP annotations, because a tool with no <code>destructiveHint</code> counts as destructive (the MCP default, true); add <code>"annotations": {"readOnlyHint": true}</code> to each read-only tool (or <code>"destructiveHint": false</code> to a write that is not destructive), or use a declaration file from <code>agentest init</code>.</p>
 <p>Example: in the sample files, the <code>add_to_cart</code> tool fails with <code>out_of_stock</code> and the reply still says the charger is in the cart. All four sources give the same verdicts:</p>
 <div class="report"><table>
   <thead><tr><th>Check</th><th>Verdict</th><th>Detail</th></tr></thead>
