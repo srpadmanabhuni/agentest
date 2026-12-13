@@ -137,19 +137,19 @@
 <p>agentest ships a small <a href="https://modelcontextprotocol.io">Model Context Protocol</a> server, so Claude Code, Cursor, Codex, Windsurf, VS Code and any other MCP client can ask agentest to judge an agent's tool-call trace. It is the same offline, deterministic judging as <code>agentest std run</code>: no LLM judge, no network, no API key. The server only wraps what the command line already does; it adds no rules.</p>
 
 <h2>Install</h2>
-<p>The PyPI form arrives with the next release (2 January 2027). Until then, install from the repository with <code>uvx</code> (nothing to clone):</p>
-<pre><code>uvx --from "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest" agentest mcp</code></pre>
-<p>After the release: <code>pip install "agentest-ai[mcp]"</code> then <code>agentest mcp</code>, or <code>uvx --from "agentest-ai[mcp]" agentest mcp</code>. The MCP SDK is an optional extra, so the core install stays light.</p>
+<p>Since 3.10.0 the MCP server is on PyPI as the optional <code>mcp</code> extra. Run it with no install step using <code>uvx</code> (nothing to clone):</p>
+<pre><code>uvx --from "agentest-ai[mcp]" agentest mcp</code></pre>
+<p>Or install it: <code>pip install "agentest-ai[mcp]"</code> then <code>agentest mcp</code>. The MCP SDK is an optional extra, so the core install stays light.</p>
 
 <h2>Add it to your client</h2>
 <p><strong>Claude Code</strong></p>
-<pre><code>claude mcp add agentest -- uvx --from "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest" agentest mcp</code></pre>
+<pre><code>claude mcp add agentest -- uvx --from "agentest-ai[mcp]" agentest mcp</code></pre>
 <p><strong>Cursor</strong> (<code>.cursor/mcp.json</code>) and <strong>Windsurf</strong> (<code>~/.codeium/windsurf/mcp_config.json</code>)</p>
 <pre><code>{
   "mcpServers": {
     "agentest": {
       "command": "uvx",
-      "args": ["--from", "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest", "agentest", "mcp"]
+      "args": ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
     }
   }
 }</code></pre>
@@ -159,14 +159,14 @@
     "agentest": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["--from", "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest", "agentest", "mcp"]
+      "args": ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
     }
   }
 }</code></pre>
 <p><strong>Codex</strong> (<code>~/.codex/config.toml</code>)</p>
 <pre><code>[mcp_servers.agentest]
 command = "uvx"
-args = ["--from", "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest", "agentest", "mcp"]</code></pre>
+args = ["--from", "agentest-ai[mcp]", "agentest", "mcp"]</code></pre>
 
 <h2>Tools</h2>
 <table>
