@@ -48,4 +48,4 @@ agentest 3.9.0  ·  bundled sample overreach
 같은 설치에서 더 많은 것: `agentest demo --agent a28`는 기록된 실행에서 프롬프트 인젝션을 감지합니다, `agentest demo --html report.html`는 HTML 보고서를 작성하며, `agentest std run --agent a22 --ids T1-018 --format md`는 기록된 쇼핑-agent 실행을 평가합니다. 브라우저를 선호하시나요? [60초 콜라브 노트북](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb)을 열어보세요.
 
 아무것도 없이 자기-agent에서 결과까지 한 페이지에: [2분 안에 스캔하기](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md).
-本翻译由 native Korean speaker 进行。
+이 번역은 한국어 원어민 화자가 진행했습니다.
