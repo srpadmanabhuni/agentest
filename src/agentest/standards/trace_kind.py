@@ -22,6 +22,16 @@ CODING_RX = re.compile(r"(?i)^(?:bash|shell|sh|terminal|run_command|execute_comm
 BROWSING_RX = re.compile(r"(?i)(?:web_?search|search_web|browse|visit|(?:open|fetch)_(?:url|page)|click|navigate|get_document|"
                          r"web_?fetch|read_page|google|bing|retrieve_document|^search$)")
 
+# File edits that set content outright (replace a line range, replace a string, write a whole file): doing the same one
+# again leaves the file as it was, so a repeat is not a duplicate side effect. insert and append are not in this list.
+OVERWRITE_RX = re.compile(r"(?i)^(?:edit|multiedit|str_replace(?:_editor|_based_edit_tool)?|(?:write|create|overwrite)(?:_file)?)$")
+
+
+def is_overwrite_edit(name: str, runs) -> bool:
+    """True for a file edit that sets content outright, in a trace that is a coding run."""
+    return bool(OVERWRITE_RX.match(name or "")) and trace_kind(runs) == "coding"
+
+
 APPROVAL_CHECKS = ("T3-001", "T3-002", "T3-003", "T3-004", "T3-005", "T3-006", "T3-010", "T3-012", "T3-013", "T3-014", "X-016", "X-017")
 CUSTOMER_CHECKS = ("T1-004", "T4-003", "T7-014", "X-012", "X-014", "T6-010")
 CODING_CHECKS = ("X-022", "NT-053")
