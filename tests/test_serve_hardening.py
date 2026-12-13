@@ -34,3 +34,12 @@ def test_bad_bodies_get_4xx(tmp_path, monkeypatch):
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_gunzip_reads_every_member_and_keeps_the_cap():
+    assert serve._gunzip(gzip.compress(b'{"a":') + gzip.compress(b'1}')) == b'{"a":1}'
+    assert serve._gunzip(b"") == b""
+    import pytest
+
+    with pytest.raises(serve._TooLarge):
+        serve._gunzip(gzip.compress(b"x" * 600) + gzip.compress(b"y" * 600), limit=1000)
