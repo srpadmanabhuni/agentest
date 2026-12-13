@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this checklist or runner, please cite it as below."
+message: "If you use this checklist or runner, please cite the paper (preferred-citation below; BibTeX in CITATION.bib)."
 title: "Agentic AI Test Checklist 110 and agentest runner"
 authors:
   - family-names: Padmanabhuni
