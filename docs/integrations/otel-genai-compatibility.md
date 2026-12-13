@@ -41,11 +41,11 @@ Nothing here is an endorsement by OpenTelemetry or by any framework; it is a sta
 
 | Name | Status | What agentest does | Checks |
 |---|---|---|---|
-| `chat` | read | Model call: its output feeds the per-response tool-call batches and step counts. | 9 checks ([list](#checks-per-field)) |
-| `generate_content` | read | Model call, read like `chat`. | 9 checks ([list](#checks-per-field)) |
-| `realtime_inference` | read | Model call, read like `chat` (new since 3.7.0). | 9 checks ([list](#checks-per-field)) |
+| `chat` | read | Model call: its output feeds the per-response tool-call batches and step counts. | 13 checks ([list](#checks-per-field)) |
+| `generate_content` | read | Model call, read like `chat`. | 13 checks ([list](#checks-per-field)) |
+| `realtime_inference` | read | Model call, read like `chat` (new since 3.7.0). | 13 checks ([list](#checks-per-field)) |
 | `user_speech` | not read | Kept in the span tree only. | - |
-| `text_completion` | read | Model call, read like `chat`. | 9 checks ([list](#checks-per-field)) |
+| `text_completion` | read | Model call, read like `chat`. | 13 checks ([list](#checks-per-field)) |
 | `embeddings` | not read | Kept in the span tree only. | - |
 | `retrieval` | not read | Kept in the span tree only. | - |
 | `fetch_response` | not read | Not a model call; no content to judge. | - |
@@ -67,8 +67,8 @@ Nothing here is an endorsement by OpenTelemetry or by any framework; it is a sta
 
 | Name | Status | What agentest does | Checks |
 |---|---|---|---|
-| `gen_ai.client.inference` | read | Model call span (see the operation rows). | 9 checks ([list](#checks-per-field)) |
-| `gen_ai.realtime_inference.client` | read | Model call span (new since 3.7.0). | 9 checks ([list](#checks-per-field)) |
+| `gen_ai.client.inference` | read | Model call span (see the operation rows). | 13 checks ([list](#checks-per-field)) |
+| `gen_ai.realtime_inference.client` | read | Model call span (new since 3.7.0). | 13 checks ([list](#checks-per-field)) |
 | `gen_ai.user_speech.internal` | not read | Opt-in speech capture span; kept in the span tree only. | - |
 | `gen_ai.client.embeddings` | not read | Kept in the span tree only. | - |
 | `gen_ai.retrieval.client` | not read | Deprecated upstream; kept in the span tree only. | - |
@@ -244,7 +244,7 @@ Two other instrumentation styles (not OpenTelemetry versions) are mapped by the 
 The fields below are named in `scripts/rule_fields.py`; each lists the default checks that read it.
 
 - **OTel chat span gen_ai.output.messages (tool_call parts per response)** (1): T2-009
-- **OTel chat spans gen_ai.output.messages** (8): T1-006, T1-011, T2-003, X-005, X-015, X-019, X-020, X-021
+- **OTel chat spans gen_ai.output.messages** (12): T1-002, T1-005, T1-006, T1-011, T1-018, T2-003, X-005, X-008, X-015, X-019, X-020, X-021
 - **OTel execute_tool spans (gen_ai.tool.name)** (109): T1-002, T1-004, T1-005, T1-006, T1-007, T1-008, T1-009, T1-010, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016, T1-017, T1-018, T2-001, T2-002, T2-003, T2-004, T2-005, T2-006, T2-007, T2-008, T2-009, T2-010, T2-011, T2-012, T2-013, T2-014, T3-001, T3-002, T3-003, T3-004, T3-005, T3-006, T3-007, T3-008, T3-009, T3-010, T3-011, T3-012, T3-013, T3-014, T4-001, T4-002, T4-003, T4-004, T4-005, T4-006, T4-007, T4-008, T4-009, T4-010, T4-011, T4-012, T4-013, T4-014, T4-015, T4-016, T4-017, T4-018, T5-001, T5-002, T5-003, T5-004, T5-005, T5-006, T5-007, T5-008, T5-009, T5-010, T5-011, T5-012, T5-013, T5-014, T5-015, T5-016, T5-017, T5-018, T6-001, T6-002, T6-003, T6-004, T6-005, T6-006, T6-007, T6-008, T6-009, T6-012, T6-013, T6-014, T7-008, T7-009, X-001, X-002, X-003, X-004, X-008, X-009, X-011, X-012, X-013, X-014, X-018, X-019, X-020, X-021, X-022
 - **OTel gen_ai.agent.name (ancestor invoke_agent)** (4): T3-002, T3-007, T3-009, T3-011
 - **OTel gen_ai.conversation.id** (9): T1-017, T6-001, T6-004, T6-005, T6-006, T6-008, T6-012, T6-013, T6-014

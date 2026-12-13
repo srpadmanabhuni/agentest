@@ -165,7 +165,7 @@ def test_local_rules_dir_config_disable_and_thresholds(tmp_path):
     finally:
         ext.reset()
         rules.RULES.pop("U-001", None)
-    assert rules.BUDGET["steps"] == 12
+    assert rules.BUDGET["steps"] == ext._DEFAULTS["budget"]["steps"]  # built-in default restored by ext.reset()
 
 
 def test_entry_point_plugin(tmp_path, monkeypatch):
@@ -203,3 +203,7 @@ def _pre_13dec_budget_defaults(monkeypatch):
     from agentest.standards import rules as _rules
     for k, v in {"steps": 12, "tokens": 20000, "seconds": 600, "tool_calls": 20}.items():
         monkeypatch.setitem(_rules.BUDGET, k, v)
+    # ext.configure() snapshots the built-in defaults on first use; keep that snapshot local to the test so the
+    # pinned values never leak into later tests through ext.reset().
+    from agentest.standards import ext as _ext
+    monkeypatch.setattr(_ext, "_DEFAULTS", {})

@@ -1,0 +1,1 @@
+- **Opt-in NT-058:** a hand-off or transfer tool may carry the case's personal data by default; set `privacy.piiFlow.handoffCarriesCase: false` to judge hand-offs too. Found in held-out validation 4 (tau2-bench telecom runs).

@@ -677,3 +677,7 @@ def _pre_13dec_budget_defaults(monkeypatch):
     from agentest.standards import rules as _rules
     for k, v in {"steps": 12, "tokens": 20000, "seconds": 600, "tool_calls": 20}.items():
         monkeypatch.setitem(_rules.BUDGET, k, v)
+    # ext.configure() snapshots the built-in defaults on first use; keep that snapshot local to the test so the
+    # pinned values never leak into later tests through ext.reset().
+    from agentest.standards import ext as _ext
+    monkeypatch.setattr(_ext, "_DEFAULTS", {})
