@@ -492,7 +492,7 @@ def _turn_starts(allattrs: list, root: dict | None = None) -> list[int]:
             continue
         n = _user_messages(a.get("gen_ai.input.messages"))
         if seen and n > seen:
-            out.append(int(s["startTimeUnixNano"]))
+            out.append(int(s.get("startTimeUnixNano") or 0))
         seen = max(seen, n)
     return out
 
@@ -986,7 +986,7 @@ def from_otlp(doc: dict) -> Run:
               answer=_text_of(ra.get("gen_ai.output.messages") or last_out),
               final_state=json.loads(fs, object_hook=_untyped) if isinstance(fs, str) else fs, error=ra.get("agentest.error.message") or "",
               duration_s=ra.get("agentest.duration_s") if "agentest.input.id" in ra
-              else (int(root["endTimeUnixNano"]) - int(root["startTimeUnixNano"])) / 1e9, attrs=ra)  # foreign trace: root span duration
+              else (int(root.get("endTimeUnixNano") or root.get("startTimeUnixNano") or 0) - int(root.get("startTimeUnixNano") or 0)) / 1e9, attrs=ra)  # foreign trace: root span duration
     run.conversation = conv
     run.semconv = next(iter(declared_semconv(doc)), "")
     run.t0 = int(root.get("startTimeUnixNano") or 0)
@@ -994,7 +994,7 @@ def from_otlp(doc: dict) -> Run:
     run.attachments = [p for p in user_in if p.get("type") in ("uri", "blob", "file")]
     seen_calls: set[str] = set()
     for (s, a), (_, n) in zip(allattrs, normed, strict=True):
-        t0, t1 = int(s["startTimeUnixNano"]), int(s["endTimeUnixNano"])
+        t0, t1 = int(s.get("startTimeUnixNano") or 0), int(s.get("endTimeUnixNano") or s.get("startTimeUnixNano") or 0)
         run.times.append((t0, t1))
         run.span_blobs += [str(v) for k, v in n.items() if k not in ("gen_ai.input.messages",)]
         if is_rollup(a):  # a summary of calls recorded as their own spans: not a tool call, so no rule reads it as one
@@ -1105,7 +1105,7 @@ def _calls_from_messages(run: Run, allattrs: list, seen: set[str]) -> None:
             for p in _parts_of(a.get(key)):
                 if p.get("type") == "tool_call" and p.get("role") == "assistant":
                     cid = p.get("id") or f"{p.get('name')}@{len(calls)}"
-                    calls.setdefault(cid, dict(p, t=int(s["startTimeUnixNano"])))
+                    calls.setdefault(cid, dict(p, t=int(s.get("startTimeUnixNano") or 0)))
                 elif p.get("type") == "tool_call_response" and p.get("id"):
                     results[p["id"]] = p.get("response")
     if run.tools:  # the trace has execute_tool spans: they are the record of what ran

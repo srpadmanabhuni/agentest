@@ -109,7 +109,7 @@ def _otlp_agent(args):
     import tempfile
 
     from agentest.standards import metadata
-    from agentest.standards.otel import read_otlp_file
+    from agentest.standards.otel import from_otlp, read_otlp_file
 
     root = Path(tempfile.mkdtemp(prefix="agentest-otlp-"))
     d = root / "otlp_agent"
@@ -122,9 +122,16 @@ def _otlp_agent(args):
             shutil.copy(src, dest)
             if suf not in (".pb", ".binpb"):
                 try:
-                    read_otlp_file(dest)
+                    docs = read_otlp_file(dest)
                 except json.JSONDecodeError as e:
                     raise StdInputError(f"{src} is not valid JSON ({e.msg}, line {e.lineno})") from None
+                except (AttributeError, TypeError, KeyError, ValueError) as e:
+                    raise StdInputError(f"{src} is not an OTLP trace export (expected an object with resourceSpans: {type(e).__name__})") from None
+                for doc in docs:
+                    try:
+                        from_otlp(doc)
+                    except (AttributeError, TypeError, KeyError, ValueError, IndexError) as e:
+                        raise StdInputError(f"{src} holds a span this reader cannot read ({type(e).__name__}: {str(e)[:120]})") from None
         if args.card:
             src = _require_file(args.card)
             _require_json(src)
