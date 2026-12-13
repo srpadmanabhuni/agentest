@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>agentest — pytest for AI Agents (offline, deterministic)</title>
-  <meta name="description" content="pytest for AI Agents: agentest runs a default set of deterministic tests against AI agent traces. No LLM judge, no API costs, CI/CD ready. Offline, open source. Install the agentest-ai package from PyPI.">
+  <title>Test AI agent tool calls offline: pytest for AI agents — agentest</title>
+  <meta name="description" content="Offline agent testing for tool-using LLM agents: deterministic checks on recorded agent traces and tool calls, with pytest and CI support. No LLM judge, no API key. pip install agentest-ai.">
   <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/">
   <meta property="og:title" content="agentest — pytest for AI Agents">
   <meta property="og:description" content="pytest for AI Agents: a default set of deterministic tests against AI agent traces. No LLM judge, no API costs, CI/CD ready. Install the agentest-ai package from PyPI.">
@@ -346,6 +346,7 @@ agentest demo --html report.html</code></pre>
     <h2>How to test agents with OpenTelemetry and agentest</h2>
     <p class="note">Indexable how-to pages for each supported path. Only the adapters and examples that exist in the repository are described.</p>
     <ul>
+      <li><a href="trace-audit.html">Free agent trace audit: paste a trace, get a report</a> (an issue form and an Action; nothing to install)</li>
       <li><a href="how-to/langgraph.html">How to test LangGraph agents with OpenTelemetry and agentest</a></li>
       <li><a href="how-to/crewai.html">How to test CrewAI agents with OpenTelemetry and agentest</a> (no built-in CrewAI dialect yet; export traces or use the <code>steps</code> dialect)</li>
       <li><a href="how-to/openai-agents-sdk.html">How to test OpenAI Agents SDK agents with OpenTelemetry and agentest</a></li>

@@ -1,0 +1,1 @@
+- **Fix (T1-002, T1-005, T1-018, X-008):** a step marked failed whose own result is well-formed data (a JSON list, or an object with no error or failed-status field) is not counted as a failed step. Some harnesses mark every later call of a tool as an error after one validation error.

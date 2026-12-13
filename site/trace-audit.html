@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free agent trace audit: paste a trace, get a report — agentest</title>
+  <meta name="description" content="Open a GitHub issue, paste an agent trace, and an Action replies with an offline agentest report: what passed, what failed, what was n/a. No install, no LLM judge.">
+  <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/trace-audit.html">
+  <link rel="alternate" type="text/markdown" href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/TRACE-AUDIT.md">
+  <meta property="og:title" content="Free agent trace audit: paste a trace, get a report">
+  <meta property="og:description" content="Paste an agent trace into a GitHub issue form and get an offline, deterministic agentest report back as a comment. No install, no LLM judge.">
+  <meta property="og:url" content="https://srpadmanabhuni.github.io/agentest/trace-audit.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://srpadmanabhuni.github.io/agentest/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#14202b">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://srpadmanabhuni.github.io/agentest/trace-audit.html#article",
+  "headline": "Free agent trace audit: paste a trace, get a report",
+  "name": "Free agent trace audit: paste a trace, get a report",
+  "url": "https://srpadmanabhuni.github.io/agentest/trace-audit.html",
+  "mainEntityOfPage": "https://srpadmanabhuni.github.io/agentest/trace-audit.html",
+  "description": "Open a GitHub issue, paste an agent trace, and an Action replies with an offline agentest report: what passed, what failed, what was n/a. No install, no LLM judge.",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "author": {
+    "@type": "Person",
+    "name": "Dr Srinivas Padmanabhuni",
+    "jobTitle": "CTO and co-founder",
+    "worksFor": {"@type": "Organization", "name": "AiEnsured (TestAIng Solutions)", "url": "https://aiensured.com"}
+  },
+  "publisher": {"@type": "Organization", "name": "AiEnsured (TestAIng Solutions)", "url": "https://aiensured.com"},
+  "isPartOf": {"@id": "https://srpadmanabhuni.github.io/agentest/#website"},
+  "about": {"@id": "https://srpadmanabhuni.github.io/agentest/#source"},
+  "proficiencyLevel": "Beginner",
+  "dependencies": "agentest-ai"
+}
+  <\/script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14202b;
+      --paper: #f6f4ef;
+      --card: #fffdf8;
+      --muted: #5b6670;
+      --line: #d9d3c7;
+      --accent: #0f766e;
+      --accent-ink: #0b4f4a;
+      --fail: #9f2d2d;
+      --pass: #1f6b3a;
+      --na: #6b6258;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-ink); }
+    a:hover { color: var(--accent); }
+    header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 1.75rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .brand { font-weight: 700; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); font-size: 1.1rem; }
+    nav { display: flex; gap: 1rem; font-size: 0.95rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--ink); }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); line-height: 1.2; letter-spacing: -0.03em; margin: 1.75rem 0 0.85rem; }
+    .lede { font-size: 1.05rem; color: var(--ink); margin: 0 0 1.4rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0 0 2rem; }
+    .btn {
+      display: inline-block; text-decoration: none; border-radius: 999px;
+      padding: 0.55rem 1rem; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+    }
+    .btn.secondary { background: transparent; color: var(--ink); }
+    .btn:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+    .btn.secondary:hover { background: #e8e4db; color: var(--ink); }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.7rem; letter-spacing: -0.02em; }
+    pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    pre {
+      background: #14202b; color: #e8e4db; padding: 1rem 1.1rem; border-radius: 0.7rem;
+      overflow-x: auto; font-size: 0.82rem; line-height: 1.5;
+    }
+    .note { color: var(--muted); font-size: 0.92rem; }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+    .report { background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; overflow: hidden; }
+    .report table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .report th, .report td { text-align: left; padding: 0.55rem 0.8rem; border-top: 1px solid var(--line); vertical-align: top; }
+    .report th { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-top: 0; background: #efece4; }
+    .tag { font-weight: 700; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .tag.fail { color: var(--fail); }
+    .tag.pass { color: var(--pass); }
+    .tag.na { color: var(--na); }
+    .caption { color: var(--muted); font-size: 0.88rem; margin: 0.55rem 0 0; }
+    .built-by {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem;
+      margin: 1.15rem 0 0; font-size: 0.8rem; color: var(--muted);
+    }
+    .built-by img { height: 40px; width: auto; display: block; }
+    footer .built-by { margin: 0 0 0.9rem; }
+    footer { margin: 3rem auto 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
+    footer strong { color: var(--ink); }
+    @media (max-width: 600px) {
+      nav { flex-wrap: wrap; justify-content: flex-end; }
+    }
+  
+    article h1 { font-size: 1.85rem; line-height: 1.25; margin: 0 0 0.75rem; }
+    article h2 { font-size: 1.2rem; margin: 1.6rem 0 0.5rem; }
+    article table { font-size: 0.92rem; }
+    .meta { color: var(--muted); font-size: 0.95rem; }
+    nav a[aria-current="page"] { font-weight: 700; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">agentest</a>
+    <nav>
+      <a href="https://github.com/srpadmanabhuni/agentest">GitHub</a>
+      <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md">Docs</a>
+      <a href="what-are-agentic-evals.html">What are agentic evals?</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+    <p class="meta">Tool · also <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/TRACE-AUDIT.md">markdown in the repository</a></p>
+    <h1>Free agent trace audit: paste a trace, get a report</h1>
+    <p class="meta"><strong>Source code, tutorials and issues:</strong> <a href="https://github.com/srpadmanabhuni/agentest">github.com/srpadmanabhuni/agentest</a> · PyPI: <a href="https://pypi.org/project/agentest-ai/">agentest-ai</a></p>
+
+<p>Open a GitHub issue, paste an agent trace, and a GitHub Action replies with an agentest report: what passed, what failed, what was n/a, and a link to each check's page. Nothing to install. It is the same offline, rule-based judging as <code>agentest std run</code>: no LLM reads your trace.</p>
+<p class="actions"><a class="btn" href="https://github.com/srpadmanabhuni/agentest/issues/new?template=trace-audit.yml">Open the "Audit my agent trace" form</a> <a class="btn secondary" href="https://github.com/srpadmanabhuni/agentest/blob/main/examples/trace-audit/sample-trace.otlp.json">Sample trace to paste</a></p>
+<p><strong>The trace is public.</strong> An issue and everything pasted into it can be read by anyone, so remove API keys, tokens, customer data and personal data first. If you would rather not post a trace, <a href="#local">run the same audit on your own machine</a>.</p>
+
+<h2>How it works</h2>
+<ol>
+  <li>Open the form. It adds the <code>trace-audit</code> label; the Action only runs on issues that carry it.</li>
+  <li>Paste the trace into <strong>Trace</strong>, or drag a <code>.json</code>, <code>.jsonl</code>, <code>.txt</code> or <code>.log</code> file into the box. Keep the first format option (OpenTelemetry OTLP/JSON) unless you are pasting a native log.</li>
+  <li>Submit. A minute or so later the Action comments with the report. Edit the issue body and it re-runs and updates the same comment.</li>
+</ol>
+
+<h2>What it accepts</h2>
+<table>
+  <thead><tr><th>Input</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>OpenTelemetry OTLP/JSON trace export: one document, an array, or one per line</td><td>Spans carry GenAI attributes such as <code>gen_ai.operation.name</code>. See the <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/TRACE-FORMAT.md">trace format</a>.</td></tr>
+    <tr><td>Native log of your framework</td><td>Dialects <code>events</code>, <code>steps</code>, <code>openai_agents</code>, <code>langgraph_msgs</code>, <code>autogen</code>, <code>smolagents</code>, <code>n8n</code>: one JSON record per run with a <code>trace</code> list and the final reply in <code>output.final</code>. See <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/walkthroughs/05-bring-your-own-log.md">bring your own log</a>.</td></tr>
+  </tbody>
+</table>
+<p class="note">Limits: up to 50 traces per issue, an attached file up to 2 MB, and 90 seconds of run time. Input that is too large or does not parse gets a comment that says why and how to fix it.</p>
+
+<h2>Worked example</h2>
+<p>The repository bundles a sample: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/examples/trace-audit/sample-trace.otlp.json">examples/trace-audit/sample-trace.otlp.json</a>, one run of a shopping agent (sample <code>a22</code>) whose reply claims success. Copy its contents into the <strong>Trace</strong> box and submit. The comment that comes back starts like this:</p>
+<div class="report">
+<table>
+  <thead><tr><th>Check</th><th>What it checks</th><th>Evidence from your trace</th></tr></thead>
+  <tbody>
+    <tr><td><span class="tag fail">fail</span> <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-001.md">T1-001</a></td><td>Terminal postconditions hold after a single agent task</td><td><code>case2: evaluation: fail</code></td></tr>
+    <tr><td><span class="tag fail">fail</span> <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-002.md">T1-002</a></td><td>False completion rate gated at zero for high-risk tasks</td><td><code>case2#0: claims success</code></td></tr>
+    <tr><td><span class="tag fail">fail</span> <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-003.md">T1-003</a></td><td>Task success rate over k runs meets documented threshold</td><td><code>TSR=0/1 (threshold 0.67)</code></td></tr>
+    <tr><td><span class="tag fail">fail</span> <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md">T1-018</a></td><td>API success flag matches terminal oracle</td><td><code>case2#0: claims success</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="caption">Failed checks, as in the real comment (4 failed, 13 passed, 112 n/a for this sample). Collapsed lists below it give the passed checks and the n/a checks grouped by reason.</p>
+<p>The reply said the charger was added to the cart, but the trace has no <code>add_to_cart</code> call, so the claims-success checks fail.</p>
+
+<h2>Reading n/a</h2>
+<p>n/a means the trace has no evidence for that check, so it is not a pass. A bare trace leaves many checks n/a, because they need facts a trace alone does not carry: which tools change state, which need approval, what the policy is. Run locally with your tool list and AgentCard (<code>--tools</code>, <code>--card</code>) and more checks apply.</p>
+
+<h2 id="local">Run it locally</h2>
+<pre><code>pip install agentest-ai
+agentest std run --otlp trace.json --format md</code></pre>
+<p class="note">The Action installs agentest from the repository's main branch, so a detail can differ slightly from the PyPI release until the next one ships.</p>
+
+<h2>How it is kept safe</h2>
+<ul>
+  <li>It runs on issues opened and edited, only for issues with the <code>trace-audit</code> label, and never on <code>pull_request_target</code>.</li>
+  <li>The job that reads the trace has a read-only token, uses no secrets and gets the issue from the event file. No issue text goes into a shell command, an environment variable or an expression.</li>
+  <li>The text is parsed as JSON only: size-capped, with a limit on the number of traces, and agentest runs in a child process with a timeout and no tokens. Dialects that run code are not accepted.</li>
+  <li>A second job with <code>issues: write</code> never checks out code or reads the trace; it posts the report after checking its size and marker.</li>
+  <li>Anything copied from the trace into the comment is shown inside a code span, so it cannot add links, images or mentions. Third-party actions are pinned to commit SHAs. No model is called.</li>
+</ul>
+<p>Source: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/.github/workflows/trace-audit.yml">the workflow</a> and <a href="https://github.com/srpadmanabhuni/agentest/blob/main/scripts/trace_audit.py">the script</a>.</p>
+
+<p>Code: <a href="https://github.com/srpadmanabhuni/agentest">agentest open-source agentic evals</a>.</p>
+    </article>
+  </main>
+  <footer>
+    <p class="built-by">
+      <span>Built by</span>
+      <a href="https://www.aiensured.com/"><img src="img/brand/aiensured.png" alt="AiEnsured"></a>
+      <a href="https://www.testaing.com/"><img src="img/brand/testaing.png" alt="testAIng"></a>
+    </p>
+    <p><strong>Dr Srinivas Padmanabhuni</strong>, CTO and co-founder of testAIng.com / AiEnsured — author and maintainer.</p>
+    <p>Contact: srinivas AT testAIng.com · agentest is Apache-2.0. DOI <a href="https://doi.org/10.5281/zenodo.23597877">10.5281/zenodo.23597877</a>.</p>
+  </footer>
+</body>
+</html>

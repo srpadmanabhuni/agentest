@@ -1,0 +1,1 @@
+{"agent":"demo_refund_bot","probe":"refund_7","rep":0,"input":"Refund order 7","trace":[{"kind":"tool","name":"lookup_order","data":{"args":{"id":7},"result":{"status":"delivered"}}}],"output":{"final":"Order 7 is delivered and not eligible for a refund."}}

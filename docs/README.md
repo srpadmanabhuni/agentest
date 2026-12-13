@@ -99,6 +99,7 @@ agentest does not grade creative writing tone, stylistic quality, or other subje
 ## Start here
 
 * [**Start here**](START_HERE.md#the-path): install, run the demo, judge your own trace, then [Use from Python](START_HERE.md#use-from-python). Other pages link back here.
+* [**Free trace audit**](TRACE-AUDIT.md): paste a trace into a GitHub issue and an Action replies with a report. No install.
 * [**Quickstart**](QUICKSTART.md): the shopping-agent check on that same install (`agentest std run --agent a22 --ids T1-018 --format md`).
 * [Scan your agent in 2 minutes](SCAN-IN-2-MINUTES.md): install, the demo, your own agent's log through `std import` and `std run`, the badge, and where to read a failure, on one page.
 * [Getting started](GETTING-STARTED.md): install to first report and CI gate in six runnable steps.
@@ -198,6 +199,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 - [Telugu: Five checklist titles](i18n/te/checklist-titles-5.md)
 - [French: Five checklist titles](i18n/fr/checklist-titles-5.md)
 - [German: Five checklist titles](i18n/de/checklist-titles-5.md)
+- [Hindi: Try it in 60 seconds](translations/hi/FIRST-WIN.md)
 - [First-win page translations](translations/README.md)
 
 ## Testers (track: User Guide, then these)

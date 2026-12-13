@@ -34,7 +34,7 @@ SRC_TOP = {"__init__.py", "__main__.py", "cli.py", "paths.py", "refs.py", "stand
            "demo_data"}  # data only, no code: recordings for `agentest demo refill` (standard agent files; tests/test_demo_refill.py)
 # the only YAML files allowed anywhere in the repository: CI, the test-owned data tables and one catalogue pin.
 # Agents are described by standard JSON (AgentCard, MCP tools/list) and OTel traces, never YAML.
-YAML_ALLOWED = {".github/workflows/ci.yml", "docs/history/t1_001-v1.1-pin.yaml", "src/agentest/standards/scenarios.yaml",
+YAML_ALLOWED = {".github/workflows/ci.yml", ".github/workflows/trace-audit.yml", "docs/history/t1_001-v1.1-pin.yaml", "src/agentest/standards/scenarios.yaml",
                 "src/agentest/standards/semconv.yaml", "src/agentest/standards/standards_map.yaml",
                 # check -> OWASP Agentic Top 10 mapping and failure categories (data table, not an agent profile)
                 "taxonomy/asi-mapping.yaml",

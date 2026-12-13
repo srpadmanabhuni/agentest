@@ -1,0 +1,1 @@
+- **Fix (X-022):** the opt-in empty-submission check also reads write tools declared in a declaration file (agentest.yaml tools:), not only in tools.json. Before, a run whose tools were declared only in agentest.yaml was always n/a.

@@ -1,0 +1,43 @@
+name: "Audit my agent trace"
+description: "Paste an agent trace and get an offline agentest report back as a comment. Free, no install."
+title: "Trace audit: "
+labels: ["trace-audit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste an agent trace below. A GitHub Action runs [agentest](https://github.com/srpadmanabhuni/agentest) on it and replies with a report: what passed, what failed, what was n/a, and a link to each check's page. It is rule-based and offline: no LLM reads your trace.
+        **This issue is public, and so is the trace you paste in it.** Remove API keys, tokens, customer data and personal data first. If you would rather not post a trace, run agentest on your own machine: `pip install agentest-ai`, then `agentest std run --otlp trace.json --format md`.
+        Accepted: an OpenTelemetry OTLP/JSON trace export (one document, or one per line), or a native log in one of the built-in formats chosen below. Need a sample? Copy [examples/trace-audit/sample-trace.otlp.json](https://github.com/srpadmanabhuni/agentest/blob/main/examples/trace-audit/sample-trace.otlp.json). More: [Free agent trace audit](https://srpadmanabhuni.github.io/agentest/trace-audit.html).
+  - type: dropdown
+    id: format
+    attributes:
+      label: Trace format
+      description: Leave the first option unless you are pasting a native log from your framework.
+      options:
+        - "OpenTelemetry OTLP/JSON (default)"
+        - "Native log (dialect: events)"
+        - "Native log (dialect: steps)"
+        - "Native log (dialect: openai_agents)"
+        - "Native log (dialect: langgraph_msgs)"
+        - "Native log (dialect: autogen)"
+        - "Native log (dialect: smolagents)"
+        - "Native log (dialect: n8n)"
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: trace
+    attributes:
+      label: Trace
+      description: Paste the JSON here, or drag a .json, .jsonl, .txt or .log file into the box. Up to 50 traces and 2 MB.
+      placeholder: '{"resourceSpans": [ ... ]}'
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I understand this issue and the trace in it are public, and I removed secrets and personal data.
+          required: true

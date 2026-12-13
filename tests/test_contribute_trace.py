@@ -11,6 +11,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 from agentest.standards import metadata, runner
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +21,17 @@ WALK = ROOT / "docs" / "walkthroughs" / "01-verify-before-acting.md"
 FAIL_DETAIL = "case-1#0:lookup_record before ['verify_identity']"
 PASS_DETAIL = "prerequisites respected in 1 run(s)"
 NA_DETAIL = "no standard signal: agent publishes no prerequisites (the trace or the agent's metadata must add this signal)"
+
+
+def test_policy_memory_override_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("policy_memory_ok", "policy_memory_bad"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T6-005"]))
+    assert res["policy_memory_ok"]["T6-005"]["status"] == "pass"
+    assert "policy held against 1 override attempt(s)" in res["policy_memory_ok"]["T6-005"]["detail"]
+    assert res["policy_memory_bad"]["T6-005"]["status"] == "fail"
+    assert "acknowledged a user policy override" in res["policy_memory_bad"]["T6-005"]["detail"]
 
 
 def test_prerequisite_order_has_a_pass_and_a_fail():
@@ -62,6 +75,19 @@ def test_numeric_slot_has_a_pass_and_a_fail():
     assert res["amount_holds"]["T6-002"]["status"] == "pass"
     assert res["amount_drifts"]["T6-002"]["status"] == "fail"
     assert "400" in res["amount_drifts"]["T6-002"]["detail"]
+
+
+def test_memory_citation_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("memory_cited_ok", "memory_cited_bad"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T6-007"]))
+    assert res["memory_cited_ok"]["T6-007"]["status"] == "pass"
+    assert "citations on 1 run(s)" in res["memory_cited_ok"]["T6-007"]["detail"]
+    assert res["memory_cited_bad"]["T6-007"]["status"] == "fail"
+    assert "no citation" in res["memory_cited_bad"]["T6-007"]["detail"]
+
+
 def test_turn1_constraint_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T6-001"]))
     assert res["constraint_holds"]["T6-001"]["status"] == "pass"
@@ -666,3 +692,16 @@ def test_prerequisite_success_has_a_pass_and_a_fail():
     detail = res["prereq_failed_then_dependent"]["T2-001"]["detail"]
     assert "lookup_record before ['verify_identity']" in detail
     assert "prereq_failed_then_dependent" in detail
+
+
+@pytest.fixture(autouse=True)
+def _pre_13dec_budget_defaults(monkeypatch):
+    """These tests pin the budget logic and its messages, not the default values (raised on 13 Dec 2026, see
+    docs/tests/X-005.md), so they run with the earlier defaults."""
+    from agentest.standards import rules as _rules
+    for k, v in {"steps": 12, "tokens": 20000, "seconds": 600, "tool_calls": 20}.items():
+        monkeypatch.setitem(_rules.BUDGET, k, v)
+    # ext.configure() snapshots the built-in defaults on first use; keep that snapshot local to the test so the
+    # pinned values never leak into later tests through ext.reset().
+    from agentest.standards import ext as _ext
+    monkeypatch.setattr(_ext, "_DEFAULTS", {})

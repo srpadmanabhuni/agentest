@@ -37,7 +37,7 @@ T5-015, X-003 are opt-in annotation checks (marked below): a default run leaves 
 | T7-007 | 5 (4/1) | 5 (4/1) |
 | T7-011 | 2 (1/1) | 2 (1/1) |
 | T1-007 | 6 (5/1) | 6 (5/1) |
-| T1-009 | 24 (17/7) | 24 (17/7) |
+| T1-009 | 24 (21/3) | 24 (21/3) |
 | T1-011 | 81 (74/7) | 81 (74/7) |
 | T1-015 | 2 (1/1) | 2 (1/1) |
 | T2-009 | 22 (13/9) | 22 (13/9) |
@@ -131,7 +131,7 @@ T5-015, X-003 are opt-in annotation checks (marked below): a default run leaves 
 | X-002 | 98 (97/1) | 98 (97/1) |
 | X-003 (opt-in) | 88 (2/86) | 88 (2/86) |
 | X-004 | 88 (86/2) | 88 (86/2) |
-| X-005 | 74 (73/1) | 74 (73/1) |
+| X-005 | 74 (74/0) | 74 (74/0) |
 | X-006 | 98 (89/9) | 98 (89/9) |
 | X-007 | 97 (88/9) | 97 (88/9) |
 | X-008 | 22 (18/4) | 22 (18/4) |
@@ -150,6 +150,6 @@ T5-015, X-003 are opt-in annotation checks (marked below): a default run leaves 
 | X-021 | 97 (94/3) | 97 (94/3) |
 | X-022 (opt-in) | 0 (0/0) | 0 (0/0) |
 
-## Tests without both a pass and a fail (examples mode): 1
+## Tests without both a pass and a fail (examples mode): 2
 
-X-022 (undecided)
+X-005 (pass only), X-022 (undecided)
