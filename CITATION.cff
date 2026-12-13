@@ -6,7 +6,7 @@ authors:
     given-names: Srinivas
     affiliation: "AiEnsured (testAIng.com)"
 type: software
-version: 3.9.0
+version: 3.10.0
 date-released: 2026-12-06
 abstract: "agentest is an open-source, offline, deterministic test runner for AI agents. It runs a default set of core checks, with more available as opt-in, on an agent's OpenTelemetry GenAI traces, A2A AgentCard and MCP tools list, with no LLM judge. Maintained by Dr Srinivas Padmanabhuni, CTO and Co-founder, AiEnsured (testAIng.com). Contact: srinivas AT testAIng.com"
 license: Apache-2.0

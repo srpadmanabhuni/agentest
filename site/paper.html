@@ -146,7 +146,7 @@
     <pre><code>pip install agentest-ai
 agentest std run --json run1.json
 agentest std run --json run2.json &amp;&amp; cmp run1.json run2.json &amp;&amp; echo "identical"</code></pre>
-    <p><code>cmp</code> prints nothing and the shell prints <code>identical</code> when the two JSON reports are byte-for-byte the same. Each run judges the agents bundled in the package, offline. Checked on agentest-ai 3.9.0.</p>
+    <p><code>cmp</code> prints nothing and the shell prints <code>identical</code> when the two JSON reports are byte-for-byte the same. Each run judges the agents bundled in the package, offline. Checked on agentest-ai 3.10.0.</p>
     <p>To see a caught failure instead, run the README quickstart: <code>agentest std run --agent a22 --ids T1-018 --format md</code>. The reply claims a charger was added to the cart, but the trace has no <code>add_to_cart</code> call, so T1-018 reports <code>fail</code>.</p>
 
     <h2>Try it on your own agent</h2>
