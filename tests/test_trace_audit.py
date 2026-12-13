@@ -288,7 +288,7 @@ def test_huge_reports_are_shortened_to_fit_a_comment():
 def test_main_reads_the_event_file_and_writes_the_comment(tmp_path):
     ev = tmp_path / "event.json"
     ev.write_text(json.dumps({"issue": {"body": body(SAMPLE)}}), encoding="utf-8")
-    out = tmp_path / "report.md"
+    out = tmp_path / "report" / "report.md"  # the folder does not exist yet, as in the workflow
     assert ta.main(["--event", str(ev), "--out", str(out)]) == 0
     assert out.read_text(encoding="utf-8").startswith(ta.MARKER)
 

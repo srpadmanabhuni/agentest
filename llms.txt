@@ -25,6 +25,7 @@ A single concatenated text bundle (README, install steps, CLI reference, and eve
 - [Evals for agentic AI: questions developers ask](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/guides/EVALS-FOR-AGENTIC-AI.md): short answers on testing AI agents in Python, with pytest, in CI and from OpenTelemetry traces
 - [What are agentic evals?](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/what-are-agentic-evals.md): short definition and how agentest runs them
 - [Free agent trace audit (raw markdown)](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/TRACE-AUDIT.md): open a GitHub issue, paste a trace, get an offline agentest report back as a comment; no install
+- [agentest MCP server (raw markdown)](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/MCP.md): run agentest from Claude Code, Cursor, Codex, Windsurf or VS Code to judge agent traces offline; config snippets and the four tools
 - [Start here](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/START_HERE.md): install, run the demo, then judge your own trace
 - [README](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/README.md): what it is, install, quickstart, catalogue
 - [Full text bundle (llms-full.txt)](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/llms-full.txt): README, install, CLI reference, and all core test IDs with failure conditions
@@ -131,6 +132,7 @@ agentest does not grade creative writing tone, stylistic quality, or other subje
 - [Reading results](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/testers/READING-RESULTS.md) and [per-test guide](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/testers/PER-TEST-GUIDE.md)
 - [False positives and heuristics](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/testers/FALSE-POSITIVES.md)
 - [CI integration](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/developers/CI.md) and [troubleshooting](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/developers/TROUBLESHOOTING.md)
+- [Import traces from Langfuse, LangSmith, Phoenix or OpenTelemetry](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/import-traces.md): `agentest import SOURCE FILE`, then `agentest std run --otlp`
 - [LangGraph](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/langgraph.md), [CrewAI](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/crewai.md), [OpenAI Agents SDK](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/openai-agents-sdk.md), [AutoGen](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/autogen.md), [smolagents](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/smolagents.md), [n8n](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/n8n.md), [MCP](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/mcp.md)
 
 ## Standards (coverage, not compliance)

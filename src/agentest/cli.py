@@ -1,4 +1,4 @@
-"""``agentest`` command line: ``list``, ``run``, ``report``, ``version`` / ``--version``, ``std`` and ``demo``.
+"""``agentest`` command line: ``list``, ``run``, ``report``, ``version`` / ``--version``, ``import``, ``std`` and ``demo``.
 
 No network calls by default: ``run --agent mock`` is fully in-process; only an http(s) ``--agent`` you give is contacted.
 ``--hub-catalogue`` (or AGENTEST_HUB_CATALOGUE=1) opts in to the pinned, sha256-checked, cached catalogue from the Hub."""
@@ -18,6 +18,24 @@ from pathlib import Path
 _DEMO_EXAMPLES = {
     "refill": {"buggy": "refill_bot_buggy", "fixed": "refill_bot", "lead": "T1-018"},
 }
+
+
+class _FromAction(argparse.Action):
+    """--from SOURCE [FILE ...]: files after the source join the positional inputs.
+
+    Older argparse (3.11, 3.12) drops a positional that follows an option once the
+    positional list before it matched empty, so 'std run --from langfuse FILE' takes
+    FILE here (kept in from_files and merged with the positional inputs) to behave the same on every supported Python.
+    """
+
+    SOURCES = ("langfuse", "langsmith", "phoenix", "otel")
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        if values[0] not in self.SOURCES:
+            parser.error(f"argument --from: invalid choice: {values[0]!r} (choose from {', '.join(self.SOURCES)})")
+        namespace.from_source = values[0]
+        if values[1:]:
+            namespace.from_files = list(values[1:])
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -78,6 +96,12 @@ def build_parser() -> argparse.ArgumentParser:
     it.add_argument("--card", default=None, help="Optional A2A AgentCard JSON: governance facts already published there are carried over")
     it.add_argument("--tools", default=None, help="Optional MCP tools/list JSON: tool annotations classify the tools")
 
+    im = sub.add_parser("import", help="Convert a trace export from Langfuse, LangSmith, Arize Phoenix or OpenTelemetry into OTLP/JSON that 'agentest std run --otlp' judges")
+    im.add_argument("source", choices=["langfuse", "langsmith", "phoenix", "otel"], help="Where the export came from")
+    im.add_argument("files", nargs="+", metavar="file", help="Export file(s): JSON or JSON lines (OTLP/protobuf .pb for otel)")
+    im.add_argument("-o", "--out", default=None, help="Where to write the OTLP/JSON file (default: <first file name>.otlp.json in the current directory)")
+    im.add_argument("--service", default=None, help="Agent / service name written to the traces (default: the trace or root run name)")
+
     sd = sub.add_parser("std", parents=[hub], help="Standards-based checks: OTel GenAI traces + A2A AgentCard + MCP tool annotations")
     sd.add_argument("action", choices=["validate", "run", "regress", "export", "gen", "catalog", "import", "serve", "diff", "postconditions"],
                     help="diff: compare two saved `agentest std run --json` files (OLD.json NEW.json)")
@@ -107,6 +131,8 @@ def build_parser() -> argparse.ArgumentParser:
     sd.add_argument("--badge-out", default=None, metavar="FILE",
                     help="run: also write a self-contained 'tested with agentest' SVG badge from the verdicts")
     sd.add_argument("--otlp", nargs="+", default=None, help="run: judge plain OTLP trace files (OTLP/JSON .json/.jsonl, OTLP/protobuf .pb)")
+    sd.add_argument("--from", dest="from_source", default=None, nargs="+", metavar=("SOURCE", "FILE"), action=_FromAction,
+                    help="run/validate: the trace files given as arguments are exports from this source; they are converted in memory first (same as 'agentest import' then --otlp)")
     sd.add_argument("--declaration", default=None, help="with --otlp: agent declaration file (default: agentest.yaml beside the first trace, if present; see 'agentest init')")
     sd.add_argument("--card", default=None, help="with --otlp: optional A2A AgentCard JSON")
     sd.add_argument("--tools", default=None, help="with --otlp / import: optional MCP tools/list JSON")
@@ -138,6 +164,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="Also write an HTML report (default path: agentest-demo-report.html)",
     )
     dm.add_argument("--no-color", action="store_true", help="Disable ANSI colours")
+
+    sub.add_parser(
+        "mcp", help='Run agentest as an MCP server on stdio, so coding agents can check traces offline (needs: pip install "agentest-ai[mcp]")')
 
     return parser
 
@@ -188,6 +217,14 @@ def _dispatch(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
         from agentest.standards.cli import cmd_std
 
         return cmd_std(args)
+    if args.cmd == "mcp":
+        from agentest.mcp_server import main as mcp_main
+
+        return mcp_main()
+    if args.cmd == "import":
+        from agentest.standards.trace_import import cmd_import
+
+        return cmd_import(args)
     if args.cmd == "init":
         from agentest.standards.initcmd import cmd_init
 

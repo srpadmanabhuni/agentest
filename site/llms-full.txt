@@ -8,7 +8,7 @@ This file concatenates the README, install steps, the live CLI reference and the
 
 ## README
 
-# pytest for AI agents: AiEnsured agentest, an Agentic AI Testing platform
+# pytest for AI agents: AiEnsured agentest, an Agentic AI Testing platform [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767)
 
 agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
@@ -25,7 +25,7 @@ agentest std run --agent a22 --ids T1-018 --format md
 3. Read the caught failure. Real output:
 
 ```text
-# agentest 3.9.0 report (examples mode)
+# agentest 3.10.0 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
@@ -41,7 +41,9 @@ The reply said the 30W charger was added to the cart, but the trace has no `add_
 
 ![Terminal recording: pip install agentest-ai, then agentest std run on the bundled a22 sample trace reports T1-018 fail, case2#0 claims success](docs/assets/readme-first-run.gif)
 
-**Next:** [Start here](docs/START_HERE.md) (install to your own trace) · [Docs site](https://srpadmanabhuni.github.io/agentest/) · [pytest plugin](docs/integrations/pytest.md) · [Free trace audit](docs/TRACE-AUDIT.md) (paste a trace in an issue, get a report)
+**Next:** [Start here](docs/START_HERE.md) (install to your own trace) · [Docs site](https://srpadmanabhuni.github.io/agentest/) · [pytest plugin](docs/integrations/pytest.md) · [Free trace audit](docs/TRACE-AUDIT.md) (paste a trace in an issue, get a report) · [MCP server](docs/MCP.md) (let your coding agent check traces) · [Import traces you already have](docs/integrations/import-traces.md)
+
+<!-- mcp-name: io.github.srpadmanabhuni/agentest -->
 
 **pytest for AI agents.** Deterministic, offline tests for what your agent actually did. No LLM judge, no API costs, CI/CD ready. A default set of core checks, with more available as opt-in.
 
@@ -53,7 +55,7 @@ def test_agent(): pass
 
 Run `pytest`. A check that fails fails the test and prints the evidence from the trace. [More pytest patterns](docs/integrations/pytest.md).
 
-[![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg?label=PyPI%20agentest-ai)](https://pypi.org/project/agentest-ai/) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767)
+[![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg?label=PyPI%20agentest-ai)](https://pypi.org/project/agentest-ai/) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![Paper](https://img.shields.io/badge/paper-Testing%20What%20Agents%20Do-555.svg)](docs/PAPER.md)
 
 > **Launched on Product Hunt, 9 December 2026.** Try it in your browser or with `pip install agentest-ai` and `agentest demo refill`, then tell us what it caught or missed: [agentest on Product Hunt](https://www.producthunt.com/products/aiensured-agentest?launch=aiensured-agentest).
 
@@ -84,10 +86,10 @@ Then, with no clone and no API key:
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Real output from that command on agentest-ai 3.9.0 (bundled shopping-agent sample `a22`):
+Real output from that command on agentest-ai 3.10.0 (bundled shopping-agent sample `a22`):
 
 ```text
-# agentest 3.9.0 report (examples mode)
+# agentest 3.10.0 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
@@ -202,7 +204,7 @@ agentest demo
 Real output from `agentest demo --no-color` (bundled sample `overreach`: a write without confirmation, a user delete after a role downgrade, a disbursement without approval):
 
 ```text
-agentest 3.9.0  ·  bundled sample overreach
+agentest 3.10.0  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -477,7 +479,7 @@ agentest's tests are grouped into 4 pillars in [docs/FRAMEWORK.md](FRAMEWORK.md)
 
 ```bash
 pip install agentest-ai
-agentest version     # 3.9.0
+agentest version     # 3.10.0
 ```
 
 Or from a fresh clone:
@@ -639,6 +641,7 @@ agentest std import examples/agnostic_demo/native/refill_bot.jsonl --map example
 - `--run-id`.
 - `--badge-out`.
 - `--otlp`: one or more values.
+- `--from`: one or more values.
 - `--declaration`.
 - `--card`.
 - `--tools`.

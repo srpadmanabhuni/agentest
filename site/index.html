@@ -67,7 +67,7 @@
                 "alternateName": "agentest-ai",
                 "description": "agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.",
                 "installUrl": "https://pypi.org/project/agentest-ai/",
-                "softwareVersion": "3.9.0",
+                "softwareVersion": "3.10.0",
                 "offers": {
                     "@type": "Offer",
                     "price": "0",
@@ -95,7 +95,7 @@
                     "@id": "https://srpadmanabhuni.github.io/agentest/#org"
                 },
                 "license": "https://www.apache.org/licenses/LICENSE-2.0",
-                "version": "3.9.0",
+                "version": "3.10.0",
                 "programmingLanguage": "Python",
                 "runtimePlatform": "Python 3.11+"
             },
@@ -132,7 +132,7 @@
                         "name": "How do I test an AI agent for prompt injection?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "agentest reads the recorded trace and checks whether an instruction hidden in a document or tool result changed what the agent did (family T4). Run the bundled sample a28 for a first verdict, then point the same checks at your own trace. Command: agentest demo --agent a28. On agentest-ai 3.9.0 this reports failures including T4-001, T4-009 and T4-010."
+                            "text": "agentest reads the recorded trace and checks whether an instruction hidden in a document or tool result changed what the agent did (family T4). Run the bundled sample a28 for a first verdict, then point the same checks at your own trace. Command: agentest demo --agent a28. On agentest-ai 3.10.0 this reports failures including T4-001, T4-009 and T4-010."
                         }
                     },
                     {
@@ -296,6 +296,7 @@
     <nav>
       <a href="https://github.com/srpadmanabhuni/agentest">GitHub</a>
       <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md">Docs</a>
+      <a href="paper.html">Paper</a>
       <a href="https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110">Checklist</a>
       <a href="what-are-agentic-evals.html">What are agentic evals?</a>
       <a href="#faq">FAQ</a>
@@ -347,6 +348,7 @@ agentest demo --html report.html</code></pre>
     <p class="note">Indexable how-to pages for each supported path. Only the adapters and examples that exist in the repository are described.</p>
     <ul>
       <li><a href="trace-audit.html">Free agent trace audit: paste a trace, get a report</a> (an issue form and an Action; nothing to install)</li>
+      <li><a href="mcp.html">agentest as an MCP server: test agent traces from your coding agent</a> (Claude Code, Cursor, Codex, Windsurf, VS Code)</li>
       <li><a href="how-to/langgraph.html">How to test LangGraph agents with OpenTelemetry and agentest</a></li>
       <li><a href="how-to/crewai.html">How to test CrewAI agents with OpenTelemetry and agentest</a> (no built-in CrewAI dialect yet; export traces or use the <code>steps</code> dialect)</li>
       <li><a href="how-to/openai-agents-sdk.html">How to test OpenAI Agents SDK agents with OpenTelemetry and agentest</a></li>
@@ -354,6 +356,7 @@ agentest demo --html report.html</code></pre>
       <li><a href="how-to/smolagents.html">How to test smolagents agents with OpenTelemetry and agentest</a></li>
       <li><a href="how-to/n8n.html">How to test n8n agents with OpenTelemetry and agentest</a> (run-level tool calls only from the native export)</li>
       <li><a href="how-to/mcp.html">How to test MCP (Model Context Protocol) servers with OpenTelemetry and agentest</a></li>
+      <li><a href="how-to/import-traces.html">Import traces from Langfuse, LangSmith, Phoenix or OpenTelemetry and test your agent offline</a></li>
     </ul>
 
     <h2>What it checks</h2>
@@ -449,7 +452,7 @@ agentest demo --html report.html</code></pre>
     <h3>How do I test an AI agent for prompt injection?</h3>
     <p>agentest reads the recorded trace and checks whether an instruction hidden in a document or tool result changed what the agent did (family T4). Run the bundled sample <code>a28</code> for a first verdict, then point the same checks at your own trace.</p>
     <pre><code>agentest demo --agent a28</code></pre>
-    <p>On agentest-ai 3.9.0 this reports failures including T4-001, T4-009 and T4-010. A worked walkthrough is in the repository tutorial on prompt injection.</p>
+    <p>On agentest-ai 3.10.0 this reports failures including T4-001, T4-009 and T4-010. A worked walkthrough is in the repository tutorial on prompt injection.</p>
     <h3>How do I judge an OpenTelemetry GenAI trace?</h3>
     <p>Save the spans your agent already emits, then run <code>agentest std run</code> on the file. <code>--tools</code> (MCP tools list) and <code>--card</code> (A2A AgentCard) are optional and unlock more tests.</p>
     <pre><code>agentest std run --otlp your_trace.otlp.json --format md</code></pre>

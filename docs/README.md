@@ -100,6 +100,7 @@ agentest does not grade creative writing tone, stylistic quality, or other subje
 
 * [**Start here**](START_HERE.md#the-path): install, run the demo, judge your own trace, then [Use from Python](START_HERE.md#use-from-python). Other pages link back here.
 * [**Free trace audit**](TRACE-AUDIT.md): paste a trace into a GitHub issue and an Action replies with a report. No install.
+* [**MCP server**](MCP.md): let Claude Code, Cursor, Codex or Windsurf check agent traces with agentest. Config snippets and tools.
 * [**Quickstart**](QUICKSTART.md): the shopping-agent check on that same install (`agentest std run --agent a22 --ids T1-018 --format md`).
 * [Scan your agent in 2 minutes](SCAN-IN-2-MINUTES.md): install, the demo, your own agent's log through `std import` and `std run`, the badge, and where to read a failure, on one page.
 * [Getting started](GETTING-STARTED.md): install to first report and CI gate in six runnable steps.
@@ -156,6 +157,8 @@ Index: [tutorials/README.md](tutorials/README.md). Also on Substack, [Agent Test
 
 Short Python examples that export a run and judge it: [LangGraph quickstart](integrations/langgraph-quickstart.md), [LangChain / LangGraph](integrations/langgraph-record.md), [OpenAI Agents SDK](integrations/openai-agents-sdk-record.md), [Pydantic AI](integrations/pydantic-ai.md). Each is offline, no API key.
 
+Already tracing with Langfuse, LangSmith, Arize Phoenix or OpenTelemetry? [Import traces](integrations/import-traces.md) turns an export into a trace agentest judges, with one command and no re-instrumenting.
+
 Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts that a trace passes the checks you name and prints the failing check with its evidence.
 
 * [LangGraph](integrations/langgraph.md), [LlamaIndex](integrations/llamaindex.md), [CrewAI](integrations/crewai.md), [OpenAI Agents SDK](integrations/openai-agents-sdk.md), [AutoGen](integrations/autogen.md), [smolagents](integrations/smolagents.md), [Semantic Kernel](integrations/semantic-kernel.md), [Microsoft Agent Framework](integrations/microsoft-agent-framework.md), [Agno](integrations/agno.md), [DSPy](integrations/dspy.md), [Vercel AI SDK](integrations/ai-sdk.md), [Pydantic AI](integrations/pydantic-ai-import.md), [Haystack](integrations/haystack.md), [Google ADK](integrations/google-adk.md), [n8n](integrations/n8n.md), [MCP](integrations/mcp.md), [AG-UI / CopilotKit](integrations/ag-ui.md), [Langflow](integrations/langflow.md), [Coze](integrations/coze.md), and [adapters wanted](integrations/ADAPTERS-WANTED.md).
@@ -184,7 +187,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 * [Roadmap](ROADMAP.md), pinned as [issue #272](https://github.com/srpadmanabhuni/agentest/issues/272). Suggestions: [Discussion #80](https://github.com/srpadmanabhuni/agentest/discussions/80).
 * [Agent failure report](AGENT-FAILURE-REPORT.md): four reference agents that failed specific checks on recorded runs, with the one command to rerun each, and what agentest does not catch.
 * [Notebook quickstart](../examples/colab_quickstart.ipynb): the bundled good and buggy agents, free CPU, no login and no model. `python examples/colab_quickstart.py` from a clone.
-* [Release highlights](RELEASE-HIGHLIGHTS.md), [Selected references](READING-LIST.md), [About and citation](ABOUT.md).
+* [Release highlights](RELEASE-HIGHLIGHTS.md), [Selected references](READING-LIST.md), [About and citation](ABOUT.md), [Paper: Testing What Agents Do (arXiv)](PAPER.md).
 * [Contributing tools](contributing/EVAL.md): `make eval` shows what your change does to the verdicts on the public example agents; [CI verdict diff](contributing/CI-VERDICT-DIFF.md); [label 10 traces](contributing/LABELLING.md).
 * [Agent-independence audit](standards/AGENT-INDEPENDENCE-AUDIT.md): evidence that no check depends on a particular agent.
 
