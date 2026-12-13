@@ -263,7 +263,7 @@ print(rec.check(ids="T1-018"))
 
 ```text
 otlp_agent: 1 pass, 0 fail
-total: 1 pass, 0 fail, 0 n/a over 1 agent(s) (examples)
+total: 1 pass, 0 fail, 0 n/a over 1 agents x 1 IDs (examples)
 ```
 
 Each `detail` names the evidence in the trace. Add `--strict` and the command exits 1, so the same check can block a pull request. More caught failures, each with its trace: [Wall of caught failures](https://github.com/srpadmanabhuni/agentest/blob/main/docs/WALL-OF-CAUGHT-FAILURES.md).
@@ -323,7 +323,7 @@ Real output from that snippet on agentest-ai 3.9.0:
 
 ```text
 otlp_agent: 1 pass, 0 fail
-total: 1 pass, 0 fail, 0 n/a over 1 agent(s) (examples)
+total: 1 pass, 0 fail, 0 n/a over 1 agents x 1 IDs (examples)
 ```
 
 The same recorded run, written to a file and judged with the CLI, prints:
@@ -747,6 +747,8 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
     </tr>
     <tr>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/TheNinoDev"><img src="https://github.com/TheNinoDev.png?size=100" width="100px;" alt="TheNinoDev"/><br /><sub><b>TheNinoDev</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/722" title="offline AG-UI / CopilotKit event-stream import example and guide">💻 📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/sattyamjjain"><img src="https://github.com/sattyamjjain.png?size=100" width="100px;" alt="sattyamjjain"/><br /><sub><b>sattyamjjain</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/784" title="recorded guardrail refusal-drill fixtures">⚠️ 🔣</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/AkilLabs"><img src="https://github.com/AkilLabs.png?size=100" width="100px;" alt="AkilLabs"/><br /><sub><b>AkilLabs</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/779" title="agentic evals challenge: a95 diagnosis">📖</a></td>
     </tr>
   </tbody>
 </table>
