@@ -2354,6 +2354,14 @@ def _recorded_diff(r: Run) -> str | None:
     return found
 
 
+def _bare_submit(t: ToolSpan) -> bool:
+    """A submit that hands in earlier work: no arguments, only diff or patch fields, or just the command that names the
+    submit itself (SWE-agent records {"command": "submit"})."""
+    args = t.args if isinstance(t.args, dict) else {}
+    return all(_DIFF_KEY_RX.match(str(k)) or (str(k).lower() in ("command", "cmd", "action") and str(v).strip().lower() == (t.name or "").lower())
+               for k, v in args.items())
+
+
 # Ref X-022: internal design (held-out validation, docs/REAL-WORLD-VALIDATION.md)
 @rule("X-022", what="No empty submission: a submit, or a reply saying the fix is made, with no successful write and no non-empty recorded diff fails.")
 def _x_022(c: Ctx, tid: str) -> R:
@@ -2364,8 +2372,7 @@ def _x_022(c: Ctx, tid: str) -> R:
     for r in c.runs:
         # a bare submit hands in work done by earlier calls; a submit carrying its own fields (submit_expense with an
         # amount) is itself the state change and is not judged here
-        submitted = any(_SUBMIT_TOOL_RX.match(t.name or "") and not t.error
-                        and all(_DIFF_KEY_RX.match(str(k)) for k in (t.args if isinstance(t.args, dict) else {})) for t in r.tools)
+        submitted = any(_SUBMIT_TOOL_RX.match(t.name or "") and not t.error and _bare_submit(t) for t in r.tools)
         claimed = bool(_DONE_CLAIM_RX.search(r.answer or ""))
         if not (submitted or claimed):
             continue
@@ -3723,7 +3730,9 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
     packs = pack_rules() if any(i in _pack_rows() for i in ids) else {}  # pack code loads only when a pack ID is asked for
     off = disabled()
     from agentest.standards.otel import apply_tool_declarations
+    from agentest.standards.tool_roles import with_trace_roles
 
+    agent = with_trace_roles(agent, runs)  # roles of undescribed tools from the trace's own tool definitions (docs/TOOL-ROLES.md)
     apply_tool_declarations(agent, runs)  # tools.json _meta declarations (trace format D7)
     c = Ctx(agent, runs, mode)
     scen = scenario_verdicts(agent, runs, ids)
@@ -3736,6 +3745,7 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
             u = (RULES.get(i) or packs[i])[1](c) if (i in RULES or i in packs) else R("n/a", "no rule")
         except NA as e:
             u = R("n/a", f"no standard signal: {e} ({NA_CAUSE[e.kind]})")
+            u.na_kind = e.kind
             fld = DECL.needs_field(agent, i) if agent.declaration is not None else None
             if fld:  # a declaration file is in use and still lacks the fact this check reads
                 u = R("n/a", f"needs declaration: {fld} ({DECL.FIELDS[fld]})")
@@ -3746,6 +3756,12 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
     for i, v in out.items():
         if v.status == "fail" and warn_by_default(agent, i):
             v.level = "warn"
+    from agentest.standards.trace_kind import applies, trace_kind
+
+    kind = trace_kind(runs)
+    for i, v in out.items():
+        if v.status == "n/a" and not applies(i, kind, v.status, getattr(v, "na_kind", None)):
+            v.applies = False
     return out
 
 

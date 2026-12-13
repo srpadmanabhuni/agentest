@@ -141,6 +141,8 @@ class R:
     def __init__(self, status: str, detail: str = "", level: str | None = None) -> None:
         # level "warn": a fail that does not count as a failure (exit code, precision scoring); see docs/WARNINGS.md
         self.status, self.detail, self.level = status, detail, level
+        self.applies: bool | None = None  # False: the check does not fit this trace kind or test input (docs/TRACE-KINDS.md)
+        self.na_kind: str | None = None  # the cause of an n/a: signal or input
 
     def __repr__(self) -> str:  # pragma: no cover
         return f"R({self.status!r}, {self.detail!r})"
