@@ -1,0 +1,1 @@
+- **Fix (X-022):** a submit recorded as {"command": "submit"} (SWE-agent) counts as a bare submit that hands in earlier work, so the opt-in empty-submission check judges it instead of reporting n/a.

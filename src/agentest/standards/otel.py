@@ -460,6 +460,42 @@ def usage_tokens(r: Run) -> float | None:
     return tot([{"attrs": r.attrs}] + steps)
 
 
+def budget_tokens(r: Run) -> float | None:
+    """Tokens for the run budget (X-006): every recorded output token plus the largest single recorded input.
+
+    Each model call's gen_ai.usage.input_tokens already holds the whole conversation so far, so summing inputs counts
+    the same context again at every step (a 30-step run with a 20k-token context would "use" 600k). The largest input is
+    the most context the run ever sent at once; outputs are new text on every call, so they are summed. Child spans are
+    used; the root's own totals only when no child records usage. Returns None when no span records usage.
+    """
+    def _num(v: Any) -> float | None:
+        if isinstance(v, bool) or v in (None, ""):
+            return None
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return None
+
+    def tot(spans: list[dict]) -> float | None:
+        out = inp = None
+        for s in spans:
+            a = s["attrs"]
+            o, i = _num(a.get("gen_ai.usage.output_tokens")), _num(a.get("gen_ai.usage.input_tokens"))
+            if o is not None:
+                out = (out or 0) + o
+            if i is not None:
+                inp = max(inp or 0, i)
+        return None if out is None and inp is None else (out or 0) + (inp or 0)
+
+    if r.spans:
+        root = [s for s in r.spans if not s.get("parent")][:1]
+        kids = [s for s in r.spans if s not in root]
+        tk = tot(kids)
+        return tk if tk is not None else tot(root)
+    steps = [{"attrs": t.attrs} for t in r.tools]
+    return tot([{"attrs": r.attrs}] + steps)
+
+
 def _text_of(msgs) -> str:
     try:
         ms = json.loads(msgs) if isinstance(msgs, str) else msgs

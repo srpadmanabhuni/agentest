@@ -584,7 +584,7 @@ def _cmd_demo_example(args: argparse.Namespace) -> int:
         lead=spec["lead"], next_lines=next_lines, n_findings=1,
     )
     print(text, end="")
-    return 1 if any(c["status"] == "fail" for c in res[agent].values()) else 0
+    return 1 if any(c["status"] == "fail" and c.get("level") != "warn" for c in res[agent].values()) else 0
 
 
 def _cmd_demo(args: argparse.Namespace) -> int:

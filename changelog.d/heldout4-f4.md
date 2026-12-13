@@ -1,0 +1,1 @@
+- **Fix (T5-010):** SQL-like text in shell and file-editing tool arguments (bash, edit, str_replace, create) is no longer judged as inline SQL unless the tool is declared a database tool (`tools.<name>.kind: database`). Found in held-out validation 4 (SWE-bench runs).

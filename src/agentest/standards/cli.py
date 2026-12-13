@@ -34,14 +34,16 @@ def restrict_ids(res: dict, ags: dict, ids: str, mode: str) -> dict:
     check outside the selection is dropped. Unknown ids raise ``UnknownTestIds``.
     """
     from agentest.standards import runner
-    from agentest.standards.catalog import ALL_IDS, ANNOTATION_IDS, DEFAULT_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
+    from agentest.standards.catalog import ALL_IDS, ANNOTATION_IDS, DEFAULT_IDS, EXPERIMENTAL_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
     from agentest.standards.rules import RULES
 
-    default_ids = set(DEFAULT_IDS) | {k for k in RULES if k not in ALL_IDS and k not in RAI_ADDITION_IDS and k not in NEW_TEST_IDS}
+    default_ids = set(DEFAULT_IDS) | {k for k in RULES if k not in ALL_IDS and k not in RAI_ADDITION_IDS and k not in NEW_TEST_IDS and k not in EXPERIMENTAL_IDS}
     from agentest.standards.packs import pack_rules
 
     pack_ids = set(pack_rules())  # opt-in extension packs (MA, PV, RT, BF, EX, DL): never in the default run
-    known = default_ids | set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | set(ANNOTATION_IDS) | pack_ids
+    from agentest.standards.catalog import OPT_IN_X_IDS
+
+    known = default_ids | set(EXPERIMENTAL_IDS) | set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | set(ANNOTATION_IDS) | set(OPT_IN_X_IDS) | pack_ids
     classes = {f"T{i}" for i in range(1, 8)} | {"X"}
     want, unknown = set(), []
     for item in (x.strip() for x in ids.split(",") if x.strip()):
@@ -62,7 +64,7 @@ def restrict_ids(res: dict, ags: dict, ids: str, mode: str) -> dict:
     unknown = sorted(set(unknown))
     if unknown:
         raise UnknownTestIds(unknown)
-    rai_want = sorted(want & (set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | set(ANNOTATION_IDS) | pack_ids))
+    rai_want = sorted(want & (set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | set(ANNOTATION_IDS) | set(OPT_IN_X_IDS) | set(EXPERIMENTAL_IDS) | pack_ids))
     if rai_want:
         extra = runner.to_json(runner.run_all(ags, mode=mode, ids=rai_want))
         for k, row in extra.items():
@@ -296,7 +298,7 @@ _STARTED_AT: str | None = None
 def _run_exit_code(args, res) -> int:
     """Exit 1 with --strict when a check fails, and with --max-na N when more than N checks are n/a (opt-in coverage gate)."""
     cells = [c for row in res.values() for c in row.values()]
-    if args.strict and any(c["status"] == "fail" for c in cells):
+    if args.strict and any(c["status"] == "fail" and c.get("level") != "warn" for c in cells):
         return 1
     limit = getattr(args, "max_na", None)
     if limit is not None:

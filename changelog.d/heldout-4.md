@@ -1,0 +1,1 @@
+- **Validation:** held-out validation 4: 196 public runs from four sources (tau2-bench, tau-bench, Exgentic traces-v2, SWE-agent trajectories), labels locked and hashed before scoring; results, misses and label errors in docs/REAL-WORLD-VALIDATION.md.

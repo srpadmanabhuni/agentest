@@ -6,9 +6,11 @@ free-text or structured value fails, and a value that was seen before
 passes.
 A value the tool schema constrains with `enum`, `const` or
 `default` is exempt, because the wording is the tool's, not the agent's.
-A free-text field where a paraphrase is normal is still judged on its
-exact wording: a paraphrase that does not appear in the input or in an
-earlier tool result fails, because the check matches text, not meaning.
+Free-text fields where the agent's own wording is expected (reason,
+summary, note, comment, message, description, explanation, feedback,
+body, subject, title, content, text) are exempt too: the check matches
+text, not meaning, so it cannot judge a paraphrase there (held-out
+validation 4).
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ from typing import Any
 from agentest.standards.expr import R, ok
 from agentest.standards.rules import ID_RX, Ctx, need, rule
 
+FREE_TEXT_RX = re.compile(r"(?i)^(?:reason|summary|note|notes|comment|comments|message|description|explanation|feedback|body|subject|title|content|text|details)$")
 NUM_RX = re.compile(r"\b\d+(?:\.\d+)?\b")
 WS_RX = re.compile(r"\s+")
 
@@ -85,7 +88,8 @@ def _nt_048(c: Ctx, tid: str) -> R:
         for t in r.tools:
             if c.a.is_write(t.name):
                 for key, s in _str_leaves(t.args):
-                    cand = "" if _constrained(c, t.name, key) else _candidate(s)
+                    free = key is not None and bool(FREE_TEXT_RX.match(str(key)))
+                    cand = "" if free or _constrained(c, t.name, key) else _candidate(s)
                     if not cand:
                         continue
                     judged += 1

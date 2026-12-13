@@ -1,0 +1,19 @@
+# Checks by trace kind, and n/a both ways
+
+Not every check fits every trace. A coding agent's run has no business approval or mail recipient, and a customer-service run has no patch. A recorded run is also not a test input: a check that needs an injected document or an empty input cannot be judged on it. Reporting those checks as plain n/a inflated the n/a rate.
+
+**Trace kind.** Each agent's runs are classified from the tool names they call (majority of calls; deterministic, no model):
+
+- **coding:** shell, file editing, patch submission (bash, edit, str_replace_editor, open, submit, ...)
+- **browsing:** web search, page fetch and navigation (web_search, fetch_url, click, ...)
+- **tool:** customer-service and other API tools (get_order_details, cancel_pending_order, app__tool, ...)
+- **chat:** no tool calls
+
+**When a check does not apply** (result member \"applies\": false, on n/a results only):
+
+- it is n/a because the run did not include the input the check needs (an injection, an empty input, a canary); or
+- it is listed for the kind in src/agentest/standards/trace_kind.py (NOT_FOR_KIND): business approval checks and customer-facing checks (recipients, currency, language) for coding runs; approval, patch and recipient checks for browsing runs; patch checks for tool and chat runs.
+
+A pass or fail always applies. Statuses and details are unchanged.
+
+**n/a both ways.** The verdicts summary has na_rate per agent: \"all\" is n/a over every judged check; \"applicable\" is n/a over the checks that apply. Quote both, and say which is which.

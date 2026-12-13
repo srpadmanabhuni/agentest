@@ -1,0 +1,1 @@
+- T2-003 (and T1-006, T1-011): in a coding run, repeating a file edit that sets content outright (edit, replace, write) is no longer a duplicate side effect. Inserts and appends still count.
