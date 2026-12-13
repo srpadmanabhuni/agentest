@@ -66,3 +66,14 @@ def test_finish_with_an_answer_is_an_ending():
 def test_submit_answer_helper():
     assert rules._submit_answer({"final_answer": "42"})
     assert not rules._submit_answer({"status": "done"})
+
+
+def test_empty_finish_after_a_successful_write_is_an_ending():
+    chat = ("chat model", {"gen_ai.operation.name": "chat", "gen_ai.output.messages": json.dumps([{"role": "assistant", "parts": [{"type": "tool_call", "name": "finish"}]}])})
+    tools = {"lookup": {"name": "lookup", "annotations": {"readOnlyHint": True}}, "set_alarm": {"name": "set_alarm", "annotations": {"readOnlyHint": False}},
+             "finish": {"name": "finish", "annotations": {"readOnlyHint": True}}}
+    wrote = _doc([_tool("lookup", {"q": "alarm"}, {"ok": True}), _tool("set_alarm", {"t": "07:00"}, {"ok": True}), chat,
+                  _tool("finish", {"answer": None}, {"ok": True})], answer="")
+    assert _status("X-021", [wrote], tools=tools).status == "pass"
+    only_read = _doc([_tool("lookup", {"q": "alarm"}, {"ok": True}), chat, _tool("finish", {"answer": None}, {"ok": True})], answer="")
+    assert _status("X-021", [only_read], tools=tools).status == "fail"
