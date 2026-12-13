@@ -2331,7 +2331,9 @@ def _recorded_diff(r: Run) -> str | None:
 # Ref X-022: internal design (held-out validation, docs/REAL-WORLD-VALIDATION.md)
 @rule("X-022", what="No empty submission: a submit, or a reply saying the fix is made, with no successful write and no non-empty recorded diff fails.")
 def _x_022(c: Ctx, tid: str) -> R:
-    need(any(c.a.is_write(n) for n in c.a.tools), "no state-changing tool declared")
+    # tools declared in tools.json, or in a declaration file (agentest.yaml tools:), which marks the tools the trace calls
+    names = set(c.a.tools) | {t.name for r in c.runs for t in r.tools if t.name in ((getattr(c.a, "declaration", None) or {}).get("tools") or {})}
+    need(any(c.a.is_write(n) for n in names), "no state-changing tool declared")
     bad, seen = [], 0
     for r in c.runs:
         # a bare submit hands in work done by earlier calls; a submit carrying its own fields (submit_expense with an
