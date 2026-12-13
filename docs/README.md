@@ -194,6 +194,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 - [Japanese: Five checklist titles](i18n/ja/checklist-titles-5.md)
 - [Spanish: Five checklist titles](i18n/es/checklist-titles-5.md)
 - [Tamil: Five checklist titles](i18n/ta/checklist-titles-5.md)
+- [Bengali: Five checklist titles](i18n/bn/checklist-titles-5.md)
 - [First-win translations](translations/README.md)
 - [Telugu: Five checklist titles](i18n/te/checklist-titles-5.md)
 - [French: Five checklist titles](i18n/fr/checklist-titles-5.md)
