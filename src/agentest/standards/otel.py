@@ -709,12 +709,16 @@ def split_traces(doc: dict) -> list[dict]:
     """Split an OTLP/JSON export (any collector, many traces per file) into one document per traceId.
     The resource, scope and their ``schemaUrl`` (the semantic-convention version) of a trace's first span are kept."""
     by: dict[str, list] = {}
+    seen: set[tuple] = set()
     for rs in doc.get("resourceSpans", []):
         for ss in rs.get("scopeSpans", []):
             for sp in ss.get("spans", []):
-                got = by.setdefault(sp.get("traceId", ""), [])
-                if sp.get("spanId") and any(x[2].get("spanId") == sp["spanId"] for x in got):
-                    continue  # the same span sent again (an exporter retry): the first copy wins
+                tid = sp.get("traceId", "")
+                got = by.setdefault(tid, [])
+                if sp.get("spanId"):
+                    if (tid, sp["spanId"]) in seen:
+                        continue  # the same span sent again (an exporter retry): the first copy wins
+                    seen.add((tid, sp["spanId"]))
                 got.append((rs, ss, sp))
     logs: dict[str, list] = {}  # trace-format records sent as OTLP log records (D8), by traceId
     for rl in doc.get("resourceLogs") or []:
