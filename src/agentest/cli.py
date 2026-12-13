@@ -20,6 +20,24 @@ _DEMO_EXAMPLES = {
 }
 
 
+class _FromAction(argparse.Action):
+    """--from SOURCE [FILE ...]: files after the source join the positional inputs.
+
+    Older argparse (3.11, 3.12) drops a positional that follows an option once the
+    positional list before it matched empty, so 'std run --from langfuse FILE' takes
+    FILE here (kept in from_files and merged with the positional inputs) to behave the same on every supported Python.
+    """
+
+    SOURCES = ("langfuse", "langsmith", "phoenix", "otel")
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        if values[0] not in self.SOURCES:
+            parser.error(f"argument --from: invalid choice: {values[0]!r} (choose from {', '.join(self.SOURCES)})")
+        namespace.from_source = values[0]
+        if values[1:]:
+            namespace.from_files = list(values[1:])
+
+
 def build_parser() -> argparse.ArgumentParser:
     from agentest import __version__
 
@@ -113,7 +131,7 @@ def build_parser() -> argparse.ArgumentParser:
     sd.add_argument("--badge-out", default=None, metavar="FILE",
                     help="run: also write a self-contained 'tested with agentest' SVG badge from the verdicts")
     sd.add_argument("--otlp", nargs="+", default=None, help="run: judge plain OTLP trace files (OTLP/JSON .json/.jsonl, OTLP/protobuf .pb)")
-    sd.add_argument("--from", dest="from_source", default=None, choices=["langfuse", "langsmith", "phoenix", "otel"],
+    sd.add_argument("--from", dest="from_source", default=None, nargs="+", metavar=("SOURCE", "FILE"), action=_FromAction,
                     help="run/validate: the trace files given as arguments are exports from this source; they are converted in memory first (same as 'agentest import' then --otlp)")
     sd.add_argument("--declaration", default=None, help="with --otlp: agent declaration file (default: agentest.yaml beside the first trace, if present; see 'agentest init')")
     sd.add_argument("--card", default=None, help="with --otlp: optional A2A AgentCard JSON")

@@ -165,6 +165,7 @@ def _stage_export(args) -> tuple[list[str], Path]:
 
     if args.action not in ("run", "validate", "postconditions"):
         raise StdInputError("--from works with run, validate and postconditions")
+    args.inputs = list(args.inputs or []) + list(getattr(args, "from_files", None) or [])
     if not args.inputs:
         raise StdInputError(f"--from {args.from_source} needs the export file(s): agentest std run --from {args.from_source} FILE")
     if getattr(args, "otlp", None):

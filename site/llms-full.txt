@@ -641,7 +641,7 @@ agentest std import examples/agnostic_demo/native/refill_bot.jsonl --map example
 - `--run-id`.
 - `--badge-out`.
 - `--otlp`: one or more values.
-- `--from`: choices langfuse, langsmith, phoenix, otel.
+- `--from`: one or more values.
 - `--declaration`.
 - `--card`.
 - `--tools`.
