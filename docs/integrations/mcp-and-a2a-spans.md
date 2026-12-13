@@ -20,7 +20,7 @@ The MCP server is recorded on the tool call as `agentest.mcp.server`, from `mcp.
 
 ## A2A (JSON-RPC send methods)
 
-OpenTelemetry has no A2A conventions yet. A span whose JSON-RPC method (`a2a.method` or `rpc.method`, or the first word of the span name) is `message/send`, `message/stream`, `tasks/send`, `tasks/sendSubscribe`, `SendMessage` or `SendStreamingMessage` is read as an `invoke_agent` span of the remote agent. The agent comes from `a2a.agent.name`, `gen_ai.agent.name` or `server.address`. With no agent named, nothing is guessed.
+OpenTelemetry has no A2A conventions yet. A span whose JSON-RPC method (`a2a.method` or `rpc.method`, or the first word of the span name) is `message/send`, `message/stream`, `tasks/send`, `tasks/sendSubscribe`, `SendMessage` or `SendStreamingMessage` is read as an `invoke_agent` span of the remote agent. The agent comes from `a2a.agent.name`, `gen_ai.agent.name` or `server.address`. With no agent named, nothing is guessed. The gRPC names `SendMessage` and `SendStreamingMessage` are shared by many services that are not agents (chat, mail, queues), so they count only on an A2A service (`rpc.service` naming A2A, such as `a2a.v1.A2AService`) or on a span that carries an `a2a.*` attribute.
 
 The span gets `agentest.a2a.delegation = true`, `agentest.a2a.agent`, and, when present, `agentest.a2a.task_id` (from `a2a.task.id`) and `agentest.a2a.context_id` (from `a2a.context.id`). An A2A send is a delegation that returns to the caller, so it is not recorded as a handoff. The multi-agent pack reads it through span nesting.
 

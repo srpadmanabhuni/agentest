@@ -33,12 +33,15 @@ class _TooLarge(Exception):
 def _gunzip(body: bytes, limit: int | None = None) -> bytes:
     """Decompress a gzip body, stopping once it passes the limit (a small body can inflate to gigabytes)."""
     limit = MAX_BODY if limit is None else limit
-    d = zlib.decompressobj(16 + zlib.MAX_WBITS)
-    out = d.decompress(body, limit + 1)
-    if len(out) > limit or d.unconsumed_tail:
-        raise _TooLarge
-    if not d.eof:
-        raise EOFError("truncated gzip body")
+    out, rest = b"", body
+    while rest:  # a gzip body may hold several members, read one after another (as gzip.decompress does)
+        d = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        out += d.decompress(rest, limit + 1 - len(out))
+        if len(out) > limit or d.unconsumed_tail:
+            raise _TooLarge
+        if not d.eof:
+            raise EOFError("truncated gzip body")
+        rest = d.unused_data
     return out
 
 

@@ -1,0 +1,1 @@
+- **OTLP receiver:** a gzip body with several members is read in full, under the same size cap. The MCP and A2A page lists when a gRPC `SendMessage` span counts as an A2A delegation.
