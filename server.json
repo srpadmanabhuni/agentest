@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.srpadmanabhuni/agentest",
+  "title": "agentest",
+  "description": "Judge agent tool-call traces offline with deterministic checks: no LLM judge, no network, no API key.",
+  "websiteUrl": "https://srpadmanabhuni.github.io/agentest/mcp.html",
+  "repository": {
+    "url": "https://github.com/srpadmanabhuni/agentest",
+    "source": "github"
+  },
+  "version": "3.9.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "agentest-ai",
+      "version": "3.9.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

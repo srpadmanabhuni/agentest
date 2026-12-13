@@ -34,7 +34,9 @@ def _imports(f: Path) -> set[str]:
 
 # the one optional import: the official OTLP protobuf runtime (extra ``otlp``), lazily, only in the codec module, and
 # only when asked for (AGENTEST_OTLP_PROTOBUF=official). It is the OpenTelemetry project's own package, not a vendor's.
-OPTIONAL = {"src/agentest/standards/otlp_proto.py": {"google", "opentelemetry"}}
+OPTIONAL = {"src/agentest/standards/otlp_proto.py": {"google", "opentelemetry"},
+            # the optional MCP server (extra mcp): the Model Context Protocol project's own SDK, imported lazily, only by agentest mcp
+            "src/agentest/mcp_server.py": {"mcp"}}
 # the pytest plugin imports pytest at module level because only pytest ever loads it (the ``pytest11`` entry point);
 # nothing else in the package imports it, and test_pytest_plugin checks that ``import agentest`` leaves pytest unimported.
 PLUGIN = {"src/agentest/pytest_plugin.py": {"pytest"}}
@@ -70,7 +72,7 @@ def test_runtime_imports_are_stdlib_pyyaml_or_agentest_only():
 def test_optional_extras_are_opentelemetry_project_packages_only():
     opt = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["optional-dependencies"]
     names = {re.split(r"[<>=\[ ]", d)[0].lower() for k, v in opt.items() if k != "dev" for d in v}
-    assert names <= {"opentelemetry-proto", "opentelemetry-sdk", "opentelemetry-exporter-otlp-proto-http"}, names
+    assert names <= {"opentelemetry-proto", "opentelemetry-sdk", "opentelemetry-exporter-otlp-proto-http", "mcp"}, names  # mcp: the MCP project's own SDK (agentest mcp)
 
 
 def test_dependencies_minimal_unpinned_permissive():

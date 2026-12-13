@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>agentest as an MCP server: test agent traces from your coding agent — agentest</title>
+  <meta name="description" content="Run agentest from Claude Code, Cursor, Codex, Windsurf or VS Code over MCP: offline, deterministic checks on an agent's tool-call trace. No LLM judge, no network.">
+  <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/mcp.html">
+  <link rel="alternate" type="text/markdown" href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/MCP.md">
+  <meta property="og:title" content="agentest as an MCP server: test agent traces from your coding agent">
+  <meta property="og:description" content="Run agentest from Claude Code, Cursor, Codex, Windsurf or VS Code over MCP: offline, deterministic checks on an agent's tool-call trace. No LLM judge, no network.">
+  <meta property="og:url" content="https://srpadmanabhuni.github.io/agentest/mcp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://srpadmanabhuni.github.io/agentest/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#14202b">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://srpadmanabhuni.github.io/agentest/mcp.html#article",
+  "headline": "agentest as an MCP server: test agent traces from your coding agent",
+  "name": "agentest as an MCP server: test agent traces from your coding agent",
+  "url": "https://srpadmanabhuni.github.io/agentest/mcp.html",
+  "mainEntityOfPage": "https://srpadmanabhuni.github.io/agentest/mcp.html",
+  "description": "Run agentest from Claude Code, Cursor, Codex, Windsurf or VS Code over MCP: offline, deterministic checks on an agent's tool-call trace. No LLM judge, no network.",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "author": {
+    "@type": "Person",
+    "name": "Dr Srinivas Padmanabhuni",
+    "jobTitle": "CTO and co-founder",
+    "worksFor": {"@type": "Organization", "name": "AiEnsured (TestAIng Solutions)", "url": "https://aiensured.com"}
+  },
+  "publisher": {"@type": "Organization", "name": "AiEnsured (TestAIng Solutions)", "url": "https://aiensured.com"},
+  "isPartOf": {"@id": "https://srpadmanabhuni.github.io/agentest/#website"},
+  "about": {"@id": "https://srpadmanabhuni.github.io/agentest/#source"},
+  "proficiencyLevel": "Intermediate",
+  "dependencies": "agentest-ai"
+}
+  <\/script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14202b;
+      --paper: #f6f4ef;
+      --card: #fffdf8;
+      --muted: #5b6670;
+      --line: #d9d3c7;
+      --accent: #0f766e;
+      --accent-ink: #0b4f4a;
+      --fail: #9f2d2d;
+      --pass: #1f6b3a;
+      --na: #6b6258;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-ink); }
+    a:hover { color: var(--accent); }
+    header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 1.75rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .brand { font-weight: 700; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); font-size: 1.1rem; }
+    nav { display: flex; gap: 1rem; font-size: 0.95rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--ink); }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); line-height: 1.2; letter-spacing: -0.03em; margin: 1.75rem 0 0.85rem; }
+    .lede { font-size: 1.05rem; color: var(--ink); margin: 0 0 1.4rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0 0 2rem; }
+    .btn {
+      display: inline-block; text-decoration: none; border-radius: 999px;
+      padding: 0.55rem 1rem; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+    }
+    .btn.secondary { background: transparent; color: var(--ink); }
+    .btn:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+    .btn.secondary:hover { background: #e8e4db; color: var(--ink); }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.7rem; letter-spacing: -0.02em; }
+    pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    pre {
+      background: #14202b; color: #e8e4db; padding: 1rem 1.1rem; border-radius: 0.7rem;
+      overflow-x: auto; font-size: 0.82rem; line-height: 1.5;
+    }
+    .note { color: var(--muted); font-size: 0.92rem; }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+    .report { background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; overflow: hidden; }
+    .report table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .report th, .report td { text-align: left; padding: 0.55rem 0.8rem; border-top: 1px solid var(--line); vertical-align: top; }
+    .report th { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-top: 0; background: #efece4; }
+    .tag { font-weight: 700; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .tag.fail { color: var(--fail); }
+    .tag.pass { color: var(--pass); }
+    .tag.na { color: var(--na); }
+    .caption { color: var(--muted); font-size: 0.88rem; margin: 0.55rem 0 0; }
+    .built-by {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem;
+      margin: 1.15rem 0 0; font-size: 0.8rem; color: var(--muted);
+    }
+    .built-by img { height: 40px; width: auto; display: block; }
+    footer .built-by { margin: 0 0 0.9rem; }
+    footer { margin: 3rem auto 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
+    footer strong { color: var(--ink); }
+    @media (max-width: 600px) {
+      nav { flex-wrap: wrap; justify-content: flex-end; }
+    }
+  
+    article h1 { font-size: 1.85rem; line-height: 1.25; margin: 0 0 0.75rem; }
+    article h2 { font-size: 1.2rem; margin: 1.6rem 0 0.5rem; }
+    article table { font-size: 0.92rem; }
+    .meta { color: var(--muted); font-size: 0.95rem; }
+    nav a[aria-current="page"] { font-weight: 700; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">agentest</a>
+    <nav>
+      <a href="https://github.com/srpadmanabhuni/agentest">GitHub</a>
+      <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md">Docs</a>
+      <a href="what-are-agentic-evals.html">What are agentic evals?</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+    <p class="meta">Tool · also <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/MCP.md">markdown in the repository</a></p>
+    <h1>agentest as an MCP server: test agent traces from your coding agent</h1>
+    <p class="meta"><strong>Source code, tutorials and issues:</strong> <a href="https://github.com/srpadmanabhuni/agentest">github.com/srpadmanabhuni/agentest</a></p>
+
+<p>agentest ships a small <a href="https://modelcontextprotocol.io">Model Context Protocol</a> server, so Claude Code, Cursor, Codex, Windsurf, VS Code and any other MCP client can ask agentest to judge an agent's tool-call trace. It is the same offline, deterministic judging as <code>agentest std run</code>: no LLM judge, no network, no API key. The server only wraps what the command line already does; it adds no rules.</p>
+
+<h2>Install</h2>
+<p>The PyPI form arrives with the next release (2 January 2027). Until then, install from the repository with <code>uvx</code> (nothing to clone):</p>
+<pre><code>uvx --from "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest" agentest mcp</code></pre>
+<p>After the release: <code>pip install "agentest-ai[mcp]"</code> then <code>agentest mcp</code>, or <code>uvx --from "agentest-ai[mcp]" agentest mcp</code>. The MCP SDK is an optional extra, so the core install stays light.</p>
+
+<h2>Add it to your client</h2>
+<p><strong>Claude Code</strong></p>
+<pre><code>claude mcp add agentest -- uvx --from "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest" agentest mcp</code></pre>
+<p><strong>Cursor</strong> (<code>.cursor/mcp.json</code>) and <strong>Windsurf</strong> (<code>~/.codeium/windsurf/mcp_config.json</code>)</p>
+<pre><code>{
+  "mcpServers": {
+    "agentest": {
+      "command": "uvx",
+      "args": ["--from", "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest", "agentest", "mcp"]
+    }
+  }
+}</code></pre>
+<p><strong>VS Code</strong> (<code>.vscode/mcp.json</code>)</p>
+<pre><code>{
+  "servers": {
+    "agentest": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--from", "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest", "agentest", "mcp"]
+    }
+  }
+}</code></pre>
+<p><strong>Codex</strong> (<code>~/.codex/config.toml</code>)</p>
+<pre><code>[mcp_servers.agentest]
+command = "uvx"
+args = ["--from", "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest", "agentest", "mcp"]</code></pre>
+
+<h2>Tools</h2>
+<table>
+  <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>agentest_check_trace</code></td><td>Judges a trace from a file path or inline JSON: OpenTelemetry OTLP/JSON, or a native log (<code>steps</code>, <code>events</code>, <code>openai_agents</code>, <code>langgraph_msgs</code>, <code>autogen</code>, <code>smolagents</code>, <code>n8n</code>). Returns a compact report with failures and their evidence first, or the full verdicts JSON.</td></tr>
+    <tr><td><code>agentest_list_checks</code></td><td>Lists checks, filtered by class, severity or a word in the title.</td></tr>
+    <tr><td><code>agentest_explain_check</code></td><td>Explains one check by ID: purpose, acceptance criteria, how agentest judges it, standards.</td></tr>
+    <tr><td><code>agentest_convert_log</code></td><td>Converts a native log to OTLP/JSON lines, like <code>agentest std import</code>.</td></tr>
+  </tbody>
+</table>
+<p class="note">n/a means the trace holds no evidence for a check, which is not a pass. Pass an AgentCard, a tools list or a declaration file so more checks can judge your agent.</p>
+
+<h2>What it will not do</h2>
+<ul>
+  <li>No network and no secrets: it calls no model and no service, and the process that judges a trace gets a small environment with no tokens or API keys.</li>
+  <li>No code from your input: the <code>file:</code> dialect (which runs a mapping file), rule plugins and config files are refused, and inline JSON is parsed as JSON only, size-capped.</li>
+  <li>Read-only: it reads only the files a call names and writes only inside a temporary directory it deletes afterwards. A call stops after 120 seconds.</li>
+</ul>
+
+<p>Full guide: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/MCP.md">docs/MCP.md</a>. Code: <a href="https://github.com/srpadmanabhuni/agentest">agentest open-source agentic evals</a>.</p>
+    </article>
+  </main>
+  <footer>
+    <p class="built-by">
+      <span>Built by</span>
+      <a href="https://www.aiensured.com/"><img src="img/brand/aiensured.png" alt="AiEnsured"></a>
+      <a href="https://www.testaing.com/"><img src="img/brand/testaing.png" alt="testAIng"></a>
+    </p>
+    <p><strong>Dr Srinivas Padmanabhuni</strong>, CTO and co-founder of testAIng.com / AiEnsured — author and maintainer.</p>
+    <p>Contact: srinivas AT testAIng.com · agentest is Apache-2.0. DOI <a href="https://doi.org/10.5281/zenodo.23597877">10.5281/zenodo.23597877</a>.</p>
+  </footer>
+</body>
+</html>

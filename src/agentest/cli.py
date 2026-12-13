@@ -139,6 +139,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     dm.add_argument("--no-color", action="store_true", help="Disable ANSI colours")
 
+    sub.add_parser(
+        "mcp", help='Run agentest as an MCP server on stdio, so coding agents can check traces offline (needs: pip install "agentest-ai[mcp]")')
+
     return parser
 
 
@@ -188,6 +191,10 @@ def _dispatch(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
         from agentest.standards.cli import cmd_std
 
         return cmd_std(args)
+    if args.cmd == "mcp":
+        from agentest.mcp_server import main as mcp_main
+
+        return mcp_main()
     if args.cmd == "init":
         from agentest.standards.initcmd import cmd_init
 

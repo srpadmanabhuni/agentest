@@ -31,7 +31,9 @@ The reply said the 30W charger was added to the cart, but the trace has no `add_
 
 ![Terminal recording: pip install agentest-ai, then agentest std run on the bundled a22 sample trace reports T1-018 fail, case2#0 claims success](docs/assets/readme-first-run.gif)
 
-**Next:** [Start here](docs/START_HERE.md) (install to your own trace) · [Docs site](https://srpadmanabhuni.github.io/agentest/) · [pytest plugin](docs/integrations/pytest.md) · [Free trace audit](docs/TRACE-AUDIT.md) (paste a trace in an issue, get a report)
+**Next:** [Start here](docs/START_HERE.md) (install to your own trace) · [Docs site](https://srpadmanabhuni.github.io/agentest/) · [pytest plugin](docs/integrations/pytest.md) · [Free trace audit](docs/TRACE-AUDIT.md) (paste a trace in an issue, get a report) · [MCP server](docs/MCP.md) (let your coding agent check traces)
+
+<!-- mcp-name: io.github.srpadmanabhuni/agentest -->
 
 **pytest for AI agents.** Deterministic, offline tests for what your agent actually did. No LLM judge, no API costs, CI/CD ready. A default set of core checks, with more available as opt-in.
 
