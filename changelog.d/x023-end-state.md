@@ -1,1 +1,1 @@
-- **New (X-023, opt-in):** the end state matches the expected final state when the case gives one (agentest.expected_state, agentest.expected_actions as root-span attributes); n/a otherwise. Select with --ids X-023; default verdicts are unchanged. See docs/tests/X-023.md.
+- New experimental, opt-in check X-023 (end state against an expected final state), outside the frozen catalogue: run it with --ids X-023; it is n/a unless the case gives agentest.expected_state or agentest.expected_actions. Default runs, packs, lists and counts are unchanged. See docs/tests/X-023.md.

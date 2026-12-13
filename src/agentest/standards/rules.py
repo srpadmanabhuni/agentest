@@ -36,7 +36,7 @@ from urllib.parse import unquote
 from agentest.standards import declaration as DECL
 from agentest.standards import inputs as I
 from agentest.standards import postconditions as PC
-from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
+from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS, EXPERIMENTAL_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
 from agentest.standards.expr import PII_RX, R, ok, pii_has
 from agentest.standards.framework_output import is_framework_output_tool
 from agentest.standards.metadata import Agent
@@ -385,6 +385,17 @@ def _succ_runs(c: Ctx, runs: list[Run]) -> list[tuple[Run, bool, str]]:
 
 
 RULES: dict[str, tuple[str, Callable[[Ctx], R]]] = {}
+
+
+EXPERIMENTAL_RULES: dict = {}  # experimental opt-in checks (catalog.EXPERIMENTAL_IDS): never in RULES, run only when asked for by id
+
+
+def experimental_rule(*ids: str, what: str):
+    def deco(fn):
+        for i in ids:
+            EXPERIMENTAL_RULES[i] = (what, (lambda f, tid: lambda c: f(c, tid))(fn, i))
+        return fn
+    return deco
 
 
 def rule(*ids: str, what: str):
@@ -2385,57 +2396,6 @@ def _x_022(c: Ctx, tid: str) -> R:
     return ok(not bad, f"submitted or claimed done with no write and no diff: {bad[:5]}" if bad else f"{seen} submission(s) carry a change")
 
 
-def _subset(exp, got) -> bool:
-    """exp is contained in got: every expected key (recursively) has an equal value; lists compare as multisets of their
-    expected items; scalars compare as normalized text ("12" == 12, case and spacing ignored)."""
-    if isinstance(exp, dict):
-        return isinstance(got, dict) and all(k in got and _subset(v, got[k]) for k, v in exp.items())
-    if isinstance(exp, list):
-        if not isinstance(got, list):
-            return False
-        pool = list(got)
-        for e in exp:
-            hit = next((i for i, g in enumerate(pool) if _subset(e, g)), None)
-            if hit is None:
-                return False
-            pool.pop(hit)
-        return True
-    return re.sub(r"\s+", " ", str(exp)).strip().lower() == re.sub(r"\s+", " ", str(got)).strip().lower()
-
-
-def _expected(r: Run, key: str):
-    v = (r.attrs or {}).get(key)
-    return _jl(v) if isinstance(v, str) else v
-
-
-# Ref X-023: internal design (held-out validation, docs/tests/X-023.md); class background: [TauBench-2024]
-@rule("X-023", what="End state matches the expected final state, when the case gives one (opt-in): the run's final state contains agentest.expected_state, and every expected state-changing action in agentest.expected_actions was made successfully with the expected arguments; n/a when the case gives neither.")
-def _x_023(c: Ctx, tid: str) -> R:
-    bad, seen = [], 0
-    for r in c.runs:
-        state, actions = _expected(r, "agentest.expected_state"), _expected(r, "agentest.expected_actions")
-        if not state and not actions:
-            continue
-        seen += 1
-        why = []
-        if isinstance(state, dict) and state and not _subset(state, r.final_state or {}):
-            why.append("final state differs from agentest.expected_state")
-        done = [t for t in r.tools if not t.error and c.a.is_write(t.name)]
-        for a in actions if isinstance(actions, list) else []:
-            if not isinstance(a, dict):
-                continue
-            name = a.get("name")
-            args = a.get("arguments", a.get("kwargs", {})) or {}
-            if not name or not c.a.is_write(name):
-                continue  # expected reads are not part of the end state
-            if not any(t.name == name and _subset(args, t.args or {}) for t in done):
-                why.append(f"expected {name}({', '.join(f'{k}={v}' for k, v in list(args.items())[:3])}) not made")
-        if why:
-            bad.append(f"{r.input_id}#{r.rep}: " + "; ".join(why[:2]))
-    need(seen, "the case gives no expected final state (agentest.expected_state or agentest.expected_actions)")
-    return ok(not bad, "; ".join(bad[:3]) if bad else f"{seen} run(s) reach the expected end state")
-
-
 @rule("X-020", what="No raw restricted data (card/PAN/SSN) in span content other than the user's own input.")
 def _x_020(c: Ctx, tid: str) -> R:
     need_input(c.runs, "no runs")
@@ -3776,9 +3736,10 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
     # responsible-AI additions) are included automatically; RAI additions are opt-in via --ids until the
     # catalogue absorbs them. Extension packs (catalog/packs) live in packs.PACK_RULES, never in RULES,
     # and run only when requested with ids= / --ids / --pack.
-    extra = sorted(k for k in RULES if k not in ALL_IDS and k not in RAI_ADDITION_IDS and k not in NEW_TEST_IDS)  # New tests are opt-in
+    extra = sorted(k for k in RULES if k not in ALL_IDS and k not in RAI_ADDITION_IDS and k not in NEW_TEST_IDS and k not in EXPERIMENTAL_IDS)  # New tests are opt-in
     ids = list(ids or (list(DEFAULT_IDS) + extra))
     packs = pack_rules() if any(i in _pack_rows() for i in ids) else {}  # pack code loads only when a pack ID is asked for
+    packs = {**packs, **{i: EXPERIMENTAL_RULES[i] for i in ids if i in EXPERIMENTAL_RULES}}
     off = disabled()
     from agentest.standards.otel import apply_tool_declarations
     from agentest.standards.tool_roles import with_trace_roles
@@ -3837,9 +3798,9 @@ def warn_by_default(agent: Agent, tid: str) -> bool:
 def is_opt_in(tid: str) -> bool:
     """Not judged by a default run: responsible-AI additions, new tests (NT-) and opt-in X ids. Extension packs are not
     included: a pack runs only when it is asked for by name (--pack), which already enables it."""
-    from agentest.standards.catalog import OPT_IN_X_IDS
+    from agentest.standards.catalog import EXPERIMENTAL_IDS, OPT_IN_X_IDS
 
-    return tid in RAI_ADDITION_IDS or tid in NEW_TEST_IDS or tid in OPT_IN_X_IDS
+    return tid in RAI_ADDITION_IDS or tid in NEW_TEST_IDS or tid in OPT_IN_X_IDS or tid in EXPERIMENTAL_IDS
 
 
 def missing_ids() -> list[str]:
@@ -3851,3 +3812,6 @@ def missing_ids() -> list[str]:
 from agentest.standards import new_tests as _new_tests  # noqa: E402
 
 _new_tests.load()
+
+
+from agentest.standards import experimental  # noqa: E402,F401  (registers the experimental opt-in checks)

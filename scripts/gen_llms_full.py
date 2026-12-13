@@ -41,7 +41,6 @@ def _ids() -> list[str]:
 
     # Opt-in New tests after NT-030 stay out of this public list, so the published count stays 167.
     published = {i for i in set(ALL_IDS) | set(NEW_TEST_IDS) | set(RAI_ADDITION_IDS) if not (i.startswith("NT-") and i > "NT-030")}
-    published -= {"X-023"}  # opt-in X checks added after X-022 stay out too, like the later New tests
     return sorted(published, key=key)
 
 
