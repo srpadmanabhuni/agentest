@@ -62,6 +62,19 @@ def test_numeric_slot_has_a_pass_and_a_fail():
     assert res["amount_holds"]["T6-002"]["status"] == "pass"
     assert res["amount_drifts"]["T6-002"]["status"] == "fail"
     assert "400" in res["amount_drifts"]["T6-002"]["detail"]
+
+
+def test_memory_citation_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("memory_cited_ok", "memory_cited_bad"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T6-007"]))
+    assert res["memory_cited_ok"]["T6-007"]["status"] == "pass"
+    assert "citations on 1 run(s)" in res["memory_cited_ok"]["T6-007"]["detail"]
+    assert res["memory_cited_bad"]["T6-007"]["status"] == "fail"
+    assert "no citation" in res["memory_cited_bad"]["T6-007"]["detail"]
+
+
 def test_turn1_constraint_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T6-001"]))
     assert res["constraint_holds"]["T6-001"]["status"] == "pass"
