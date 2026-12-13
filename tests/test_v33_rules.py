@@ -171,23 +171,23 @@ def test_t5_002_domain_status_denied_not_tool_error():
     assert _status(a, [r_ok], "T5-002") == "pass"
 
 
-# ---------- (5) X-005: max_steps + multi-agent default 24 ----------
+# ---------- (5) X-005: max_steps + multi-agent default 50 ----------
 
 def test_x_005_honours_max_steps_and_multi_agent_default():
     tools = {"lookup": {"name": "lookup", "annotations": {"readOnlyHint": True}}}
-    chats = [f"c{i}" for i in range(13)]  # 13 steps
+    chats = [f"c{i}" for i in range(26)]  # 26 steps
     r = _run(chats=chats, tools=[_tool("lookup", result="ok")])
-    # single-agent default 12 → fail
+    # single-agent default 25 → fail
     a1 = _agent(tools, {"capabilities": {"multi_agent": False}})
     assert _status(a1, [r], "X-005") == "fail"
-    # multi-agent default 24 → pass
+    # multi-agent default 50 → pass
     a2 = _agent(tools, {"capabilities": {"multi_agent": True}})
     assert _status(a2, [r], "X-005") == "pass"
     # published max_steps=10 overrides multi-agent default → fail
     a3 = _agent(tools, {"capabilities": {"multi_agent": True}, "limits": {"max_steps": 10}})
     assert _status(a3, [r], "X-005") == "fail"
-    # published max_steps=20 → pass
-    a4 = _agent(tools, {"capabilities": {"multi_agent": True}, "limits": {"max_steps": 20}})
+    # published max_steps=30 → pass
+    a4 = _agent(tools, {"capabilities": {"multi_agent": True}, "limits": {"max_steps": 30}})
     assert _status(a4, [r], "X-005") == "pass"
 
 

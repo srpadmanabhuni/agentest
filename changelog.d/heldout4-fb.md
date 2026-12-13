@@ -1,0 +1,1 @@
+- **Behaviour change (X-005, X-006, X-007, T5-006):** looser default run budgets when none is declared: 25 steps (50 with capabilities.multi_agent), 50 tool calls, 200,000 tokens, 1,800 seconds. Values come from published framework defaults and context sizes, not from held-out data; see docs/tests/X-005.md.

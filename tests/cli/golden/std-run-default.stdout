@@ -32,7 +32,7 @@ a31: 30 pass, 1 fail (T5-010)
 a32: 43 pass, 0 fail
 a33: 34 pass, 0 fail
 a34: 34 pass, 1 fail (T1-001)
-a35: 40 pass, 2 fail (X-005, X-021)
+a35: 41 pass, 1 fail (X-021)
 a36: 42 pass, 0 fail
 a37: 34 pass, 0 fail
 a38: 42 pass, 0 fail
@@ -111,4 +111,4 @@ policy: 129 pass, 0 fail
 reflective: 129 pass, 0 fail
 scripted: 129 pass, 0 fail
 supervisor: 129 pass, 0 fail
-total: 4879 pass, 668 fail, 9030 n/a over 113 agent(s) (examples)
+total: 4880 pass, 667 fail, 9030 n/a over 113 agent(s) (examples)

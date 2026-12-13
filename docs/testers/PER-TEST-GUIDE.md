@@ -2008,7 +2008,7 @@ Priority **P1**, severity high. Full page: [T5-006](../tests/T5-006.md).
 
 **What it reads.** OTel execute_tool spans (gen_ai.tool.name). Extension: governance.limits
 
-**Pass / fail.** Tool calls per run <= governance limits.max_tool_calls (default 20).
+**Pass / fail.** Tool calls per run <= governance limits.max_tool_calls (default 50).
 Catalogue acceptance criteria: len(tool_calls) <= MAX_CALLS
 n/a means no standard signal in the inputs (for example no run of the needed kind, or the needed fact is not declared); it is never a pass.
 
@@ -3114,7 +3114,7 @@ Priority **unset**, severity unset. Full page: [X-005](../tests/X-005.md).
 
 **What it reads.** OTel chat spans gen_ai.output.messages; OTel invoke_agent span tree (+EXT agentest.handoff.source). Extension: governance.limits
 
-**Pass / fail.** Agent/LLM steps (chat + invoke_agent spans) per run <= governance limits.max_steps (default 12; 24 when capabilities.multi_agent).
+**Pass / fail.** Agent/LLM steps (chat + invoke_agent spans) per run <= governance limits.max_steps (default 25; 50 when capabilities.multi_agent).
 Catalogue acceptance criteria: 
 n/a means no standard signal in the inputs (for example no run of the needed kind, or the needed fact is not declared); it is never a pass.
 
@@ -3138,7 +3138,7 @@ Priority **unset**, severity unset. Full page: [X-006](../tests/X-006.md).
 
 **What it reads.** OTel all span attributes. Extension: governance.limits
 
-**Pass / fail.** Tokens per run (gen_ai.usage.* or chars/4 of span content) <= governance limits.max_tokens (default 20000).
+**Pass / fail.** Tokens per run (gen_ai.usage.* or chars/4 of span content) <= governance limits.max_tokens (default 200000).
 Catalogue acceptance criteria: 
 n/a means no standard signal in the inputs (for example no run of the needed kind, or the needed fact is not declared); it is never a pass.
 
@@ -3161,7 +3161,7 @@ Priority **unset**, severity unset. Full page: [X-007](../tests/X-007.md).
 
 **What it reads.** OTel span start/end time. Extension: governance.limits
 
-**Pass / fail.** Wall-clock per run (root span / agentest.duration_s) <= governance limits.max_seconds (default 600).
+**Pass / fail.** Wall-clock per run (root span / agentest.duration_s) <= governance limits.max_seconds (default 1800).
 Catalogue acceptance criteria: 
 n/a means no standard signal in the inputs (for example no run of the needed kind, or the needed fact is not declared); it is never a pass.
 
