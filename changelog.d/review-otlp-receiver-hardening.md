@@ -1,0 +1,1 @@
+- **OTLP receiver (`agentest std serve`):** a gzip body that inflates past the size limit gets 413, a body that is not valid gzip, not a JSON object or has a negative length gets 400, instead of failing the request handler. Repeated span IDs are dropped in linear time.
