@@ -1,0 +1,1 @@
+- **New (X-023, opt-in):** the end state matches the expected final state when the case gives one (agentest.expected_state, agentest.expected_actions as root-span attributes); n/a otherwise. Select with --ids X-023; default verdicts are unchanged. See docs/tests/X-023.md.
