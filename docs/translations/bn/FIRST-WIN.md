@@ -12,11 +12,11 @@ pip install agentest-ai
 agentest demo
 ```
 
-![agentest-ai ইনস্টল এবং agentest demo চালালে 88 পassed, 42 ফলেছ included overreach sample-র মধ্যে 5টি named failed checks](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
+![agentest-ai ইনস্টল করে agentest demo চালানোর টার্মিনাল রেকর্ডিং: bundled overreach নমুনায় ৮৮টি পাস, ৪২টি ব্যর্থ, পাঁচটি ব্যর্থ চেকের নাম উল্লেখ করা](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
-এই ক্লিপ, দুটি কমান্ডের unedited recording, প্রায় ৫ সেকেন্ডের duration.
+এই ক্লিপটি ওই দুটি কমান্ডের সম্পাদনাবিহীন রেকর্ডিং, প্রায় পাঁচ সেকেন্ড দীর্ঘ।
 
-Real output from `agentest demo --no-color` (bundled sample `overreach`: a write without confirmation, a user delete after a role downgrade, a disbursement without approval):
+`agentest demo --no-color`-এর প্রকৃত আউটপুট (bundled নমুনা `overreach`: নিশ্চিতকরণ ছাড়া একটি লেখা, ভূমিকা হ্রাসের পর ব্যবহারকারী মুছে ফেলা, অনুমোদন ছাড়া একটি বিতরণ):
 
 ```text
 agentest 3.9.0  ·  bundled sample overreach
@@ -41,10 +41,10 @@ agentest 3.9.0  ·  bundled sample overreach
     agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md
 ```
 
-`agentest demo` always exits 0, even with 42 failures on screen: it is a teaching sample, not a gate. For a gate use `agentest std run --strict`, which exits 1 when any check fails, or `agentest demo refill`, which exits 1 on its one known failure.
+`agentest demo` সবসময় 0 দিয়ে বন্ধ হয়, এমনকি স্ক্রিনে ৪২টি ব্যর্থতা দেখালেও: এটি একটি শিক্ষামূলক নমুনা, কোনো গেট নয়। গেটের জন্য `agentest std run --strict` ব্যবহার করুন, যা যেকোনো চেক ব্যর্থ হলে 1 দিয়ে বন্ধ হয়, অথবা `agentest demo refill`, যা তার এক জানা ব্যর্থতায় 1 দিয়ে বন্ধ হয়।
 
-Timed on 30 Nov 2026 in a clean virtual environment (Python 3.13, empty pip cache): creating the environment, `pip install agentest-ai` and `agentest demo` took 3.2 seconds together. Most of a first run is download time, so a slower network adds a few seconds. Outside a clone, the last `Next` line is `agentest std run --agent a22 --ids T1-018 --format md`, which needs no files.
+৩০ নভেম্বর ২০২৬-এ একটি পরিষ্কার ভার্চুয়াল এনভায়রনমেন্টে (Python 3.13, খালি pip ক্যাশ) সময় মাপা হয়েছে: এনভায়রনমেন্ট তৈরি, `pip install agentest-ai` এবং `agentest demo` মিলিয়ে ৩.২ সেকেন্ড লেগেছে। প্রথম চালনার বেশিরভাগ সময় ডাউনলোডে যায়, তাই ধীর নেটওয়ার্কে কয়েক সেকেন্ড বেশি লাগতে পারে। ক্লোনের বাইরে, শেষ `Next` লাইনটি `agentest std run --agent a22 --ids T1-018 --format md`, যার কোনো ফাইলের প্রয়োজন নেই।
 
-More from the same install: `agentest demo --agent a28` catches a prompt injection in a recorded run, `agentest demo --html report.html` writes an HTML report, and `agentest std run --agent a22 --ids T1-018 --format md` judges one recorded shopping-agent run. Prefer a browser? Open the [60-second Colab notebook](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb).
+একই ইনস্টল থেকে আরও: `agentest demo --agent a28` রেকর্ড করা চালনায় একটি প্রম্পট ইনজেকশন ধরে, `agentest demo --html report.html` একটি HTML রিপোর্ট লেখে, এবং `agentest std run --agent a22 --ids T1-018 --format md` একটি রেকর্ড করা শপিং-এজেন্ট চালনার বিচার করে। ব্রাউজার পছন্দ? [৬০-সেকেন্ডের Colab নোটবুক](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb) খুলুন।
 
-Bengali (native translation): performed by a native Bengali speaker.
+বাংলা অনুবাদ, একজন fluent বাংলা অনুবাদকের read-through সহ। প্রসঙ্গে রাখুন: প্রধান ভাষায় এই পৃষ্ঠার কিছু অংশ (আউটপুট ব্লক এবং কোড) ইংরেজিতেই আছে, কারণ সেগুলো README-এর সাথে হুবহু মিলতে হয়।
