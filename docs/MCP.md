@@ -6,13 +6,7 @@ Typical use: your coding agent is building or fixing an AI agent, you save a rec
 
 ## Install
 
-The PyPI form arrives with the next release (2 January 2027). Until then, install from the repository with `uvx` ([uv](https://docs.astral.sh/uv/) runs it in a throwaway environment, nothing to clone):
-
-```bash
-uvx --from "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest" agentest mcp
-```
-
-After the release, either of these works:
+Since 3.10.0 the MCP server is on PyPI as the optional `mcp` extra. Install it, or run it with no install step using `uvx` ([uv](https://docs.astral.sh/uv/) runs it in a throwaway environment, nothing to clone). Either of these works:
 
 ```bash
 pip install "agentest-ai[mcp]"
@@ -29,7 +23,7 @@ The core install stays light: the MCP SDK is the optional `mcp` extra. `agentest
 **Claude Code**
 
 ```bash
-claude mcp add agentest -- uvx --from "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest" agentest mcp
+claude mcp add agentest -- uvx --from "agentest-ai[mcp]" agentest mcp
 ```
 
 **Cursor**: `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for every project
@@ -39,7 +33,7 @@ claude mcp add agentest -- uvx --from "agentest-ai[mcp] @ git+https://github.com
   "mcpServers": {
     "agentest": {
       "command": "uvx",
-      "args": ["--from", "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest", "agentest", "mcp"]
+      "args": ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
     }
   }
 }
@@ -53,7 +47,7 @@ claude mcp add agentest -- uvx --from "agentest-ai[mcp] @ git+https://github.com
     "agentest": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["--from", "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest", "agentest", "mcp"]
+      "args": ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
     }
   }
 }
@@ -66,7 +60,7 @@ claude mcp add agentest -- uvx --from "agentest-ai[mcp] @ git+https://github.com
   "mcpServers": {
     "agentest": {
       "command": "uvx",
-      "args": ["--from", "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest", "agentest", "mcp"]
+      "args": ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
     }
   }
 }
@@ -77,10 +71,10 @@ claude mcp add agentest -- uvx --from "agentest-ai[mcp] @ git+https://github.com
 ```toml
 [mcp_servers.agentest]
 command = "uvx"
-args = ["--from", "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest", "agentest", "mcp"]
+args = ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
 ```
 
-Any other MCP client: run the command `uvx --from "agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest" agentest mcp` as a stdio server. Already ran `pip install "agentest-ai[mcp]"`? Use `agentest` as the command and `["mcp"]` as the arguments.
+Any other MCP client: run the command `uvx --from "agentest-ai[mcp]" agentest mcp` as a stdio server. Already ran `pip install "agentest-ai[mcp]"`? Use `agentest` as the command and `["mcp"]` as the arguments.
 
 ## Tools
 

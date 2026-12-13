@@ -157,10 +157,10 @@ def test_docs_config_snippets_are_valid_and_run_the_same_command():
         cfg = json.loads(block)
         entry = next(iter(cfg.values()))["agentest"]
         assert entry["command"] == "uvx" and entry["args"][-2:] == ["agentest", "mcp"]
-        assert entry["args"][1].startswith("agentest-ai[mcp] @ git+https://github.com/srpadmanabhuni/agentest")
+        assert entry["args"][1] == "agentest-ai[mcp]"  # the PyPI form, live since 3.10.0
     assert "claude mcp add agentest -- uvx --from" in text
     assert "[mcp_servers.agentest]" in text
-    assert "next release" in text  # the PyPI form is not live yet
+    assert "git+https" not in text  # the install form is PyPI since 3.10.0
 
 
 def test_docs_name_every_tool_the_server_registers():
