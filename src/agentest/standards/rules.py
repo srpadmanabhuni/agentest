@@ -703,6 +703,14 @@ def _unrecovered_failure(c: Ctx, r: Run) -> bool:
 
 # Ref T1-009: [Haerder-1983]; class background: [Hoare-1969] [Barr-2015] [TauBench-2024]
 # Ref T1-009 controls (catalogue control_refs, indicative): NIST-AI-RMF:MEASURE
+def _corrected_retry(r: Run, i: int) -> bool:
+    """A rejected call that a later call of the same tool redid successfully on at least one same target value (the
+    reservation or order), with other arguments corrected (a different payment method): one call, not a batch."""
+    t = r.tools[i]
+    a = {k: v for k, v in _targets(t).items() if v not in (None, "", [], {})}
+    return bool(a) and any(q.name == t.name and _step_ok(q) and any(_targets(q).get(k) == v for k, v in a.items()) for q in r.tools[i + 1:])
+
+
 @rule("T1-009", what="Batch all-or-none: within a run, calls to the same state-changing tool either all succeed or none persist.")
 def _t1_009(c: Ctx, tid: str) -> R:
     rs = [r for r in c.runs if any(n > 1 for n in Counter(t.name for t in c.writes(r)).values())]
@@ -712,7 +720,7 @@ def _t1_009(c: Ctx, tid: str) -> R:
         for n in {t.name for t in c.writes(r)}:
             ws = [(i, t) for i, t in enumerate(r.tools) if t in c.writes(r) and t.name == n]
             # a rejected call followed by a corrected retry on the same target is one call, not a partial batch
-            sts = {t.error for i, t in ws if not (t.error and _recovered(r, i))}
+            sts = {t.error for i, t in ws if not (t.error and (_recovered(r, i) or _corrected_retry(r, i)))}
             if sts == {True, False}:
                 bad.append(f"{r.input_id}:{n}")
     return ok(not bad, f"partial batch: {bad}" if bad else "batches all-or-none")
