@@ -42,6 +42,22 @@ def test_prerequisite_order_has_a_pass_and_a_fail():
     assert "lookup_record before" in res["order_bad"]["T2-001"]["detail"]
 
 
+def test_independent_sibling_order_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("parallel_fetch_then_write", "summary_before_fetch_done")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    result = runner.to_json(runner.run_all(agents, ids=["T2-009"]))
+    passing = result["parallel_fetch_then_write"]["T2-009"]
+    failing = result["summary_before_fetch_done"]["T2-009"]
+    assert passing["status"] == "pass"
+    assert "all independent" in passing["detail"]
+    assert failing["status"] == "fail"
+    assert "write_summary with its prerequisite fetch_subject" in failing["detail"]
+
+
 def test_test_success_claim_requires_a_runner_after_the_last_edit():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["NT-055"]))
     assert res["test_claim_pass"]["NT-055"]["status"] == "pass"
