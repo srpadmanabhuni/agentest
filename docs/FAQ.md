@@ -93,10 +93,10 @@ For CrewAI there is no built-in CrewAI import dialect yet. Export OpenTelemetry 
 Sample `a15`, a LangGraph plan-and-execute travel planner, ships inside the package, so this needs no clone, no LangGraph install and no model:
 
 ```bash
-agentest std run --agent a15 --ids T1-009,T1-018 --format md
+agentest std run --agent a15 --ids T1-001,T1-003 --format md
 ```
 
-On agentest-ai 3.8.0, `T1-009` and `T1-018` fail: the reply says the trip is infeasible while a flight hold is already pending. For your own runs, emit OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import a recorded LangGraph / LangChain message list with `agentest std import` and the built-in `langgraph_msgs` dialect. Guide: [LangGraph](integrations/langgraph.md). Walkthrough article: [Your LangGraph planner said the trip was infeasible. A flight hold was already in.](https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda) (Medium).
+On agentest-ai 3.10.0, `T1-001` fails (`case0: evaluation: fail`) and `T1-003` fails (`TSR=2/3 (threshold 1.00)`): the reply says the trip is infeasible while a flight hold already went through, and 2 of the 3 recorded cases meet their success conditions. For your own runs, emit OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import a recorded LangGraph / LangChain message list with `agentest std import` and the built-in `langgraph_msgs` dialect. Guide: [LangGraph](integrations/langgraph.md). Walkthrough article: [Your LangGraph planner said the trip was infeasible. A flight hold was already in.](https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda) (Medium).
 
 ### How do I test a CrewAI crew?
 
@@ -300,8 +300,8 @@ A LangGraph example is in `examples/langgraph_import/` (`python examples/langgra
 AutoGen (`autogen`), LangGraph message lists (`langgraph_msgs`) and OpenAI Agents SDK run items (`openai_agents`);
 `examples/langgraph_import/` shows one end to end. There is no CrewAI dialect yet: export its tool calls to JSON and
 use a mapping file or a `file:my.py` adapter. Worked pages that judge real recorded runs: [CrewAI](integrations/crewai.md) and
-[OpenAI Agents SDK](integrations/openai-agents-sdk.md). Runnable live-export examples for each framework are open
-"good first issues" (#1–#4); contributions are welcome.
+[OpenAI Agents SDK](integrations/openai-agents-sdk.md). Runnable live-export examples for each framework were opened as
+good first issues (#1–#4); #2 is still open. Contributions are welcome.
 
 **Are there Python converters for LangGraph state or the OpenAI Agents SDK?** Not on `main` yet. Richer converters
 (LangGraph state and checkpoint history, OpenAI Agents SDK `new_items`) and an `agentest std lint` command are in

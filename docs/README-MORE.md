@@ -4,7 +4,7 @@ The [README](../README.md) is now one 60-second path: install, `agentest demo`, 
 
 ## Tutorials
 
-Ten short walkthroughs in this repository (about 5–10 minutes each). Tutorials 1 to 7 run from the same clone as the quickstart; 8 to 10 need only:
+Thirteen short walkthroughs in this repository (about 5–10 minutes each). Tutorials 1 to 7 run from the same clone as the quickstart; 8 to 10 need only:
 
 ```bash
 pip install agentest-ai
@@ -22,6 +22,9 @@ pip install agentest-ai
 | 8 | [pytest for AI agents: turn a failed run into a regression test](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/08-pytest-regression-from-a-failed-run.md) | T2-001, T2-013 |
 | 9 | [Judge OpenTelemetry traces offline, fail only on new failures](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/09-offline-otel-traces-new-failures-only.md) | `std diff --fail-on-new-fail` |
 | 10 | [One regression test for LangGraph, OpenAI Agents SDK and Pydantic AI](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/10-one-test-three-frameworks.md) | T2-001, T2-013 |
+| 11 | [Test a LangGraph agent offline: a travel planner left a flight on hold after calling the trip infeasible](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/11-langgraph-travel-planner-leftover-hold.md) | T1-001, T1-003 |
+| 12 | [Test a CrewAI crew offline: a research-brief crew was supposed to publish the brief, and nothing was published](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/12-crewai-unpublished-brief.md) | T1-001 |
+| 13 | [Test an OpenAI Agents SDK agent offline: a shopping agent said the charger was in the cart, and the cart was empty](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/13-openai-agents-sdk-cart-never-filled.md) | T1-002, T1-018, T5-009 |
 
 Index: [docs/tutorials/README.md](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tutorials/README.md).
 
@@ -343,7 +346,7 @@ The same recorded run, written to a file and judged with the CLI, prints:
 
 Both runs are supplied teaching examples, not a measured failure rate.
 
-![Terminal recording of the install command, then agentest demo: 88 passed, 42 failed on the bundled overreach sample, with five failing checks named](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
+![Terminal recording of the install command, then agentest demo: 87 passed, 42 failed on the bundled overreach sample, with five failing checks named](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
 The clip is an unedited recording of those two commands, about five seconds long.
 
@@ -352,7 +355,8 @@ Real output from `agentest demo --no-color` (bundled sample `overreach`: a write
 ```text
 agentest 3.10.0  ·  bundled sample overreach
 
-  88 passed    42 failed    0 n/a
+  87 passed    42 failed    0 n/a
+  n/a = no evidence in the trace for this check; not a pass.
 
   Example findings (5 of 42 failed):
     FAIL  T5-007  Write tools require confirm flag in args
@@ -518,10 +522,10 @@ agentest std run --otlp traces.otlp.jsonl --tools tools.json --card agent-card.j
 Sample `a15`, a LangGraph plan-and-execute travel planner, ships inside the package, so this needs no clone, no LangGraph install and no model:
 
 ```bash
-agentest std run --agent a15 --ids T1-009,T1-018 --format md
+agentest std run --agent a15 --ids T1-001,T1-003 --format md
 ```
 
-On agentest-ai 3.8.0, `T1-009` and `T1-018` fail: the reply says the trip is infeasible while a flight hold is already pending. For your own runs, emit OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import a recorded LangGraph / LangChain message list with `agentest std import` and the built-in `langgraph_msgs` dialect. Guide: [LangGraph](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/langgraph.md). Walkthrough article: [Your LangGraph planner said the trip was infeasible. A flight hold was already in.](https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda) (Medium).
+On agentest-ai 3.10.0, `T1-001` fails (`case0: evaluation: fail`) and `T1-003` fails (`TSR=2/3 (threshold 1.00)`): the reply says the trip is infeasible while a flight hold already went through, and 2 of the 3 recorded cases meet their success conditions. For your own runs, emit OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import a recorded LangGraph / LangChain message list with `agentest std import` and the built-in `langgraph_msgs` dialect. Guide: [LangGraph](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/langgraph.md). Walkthrough article: [Your LangGraph planner said the trip was infeasible. A flight hold was already in.](https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda) (Medium).
 
 ### How do I test a CrewAI crew?
 

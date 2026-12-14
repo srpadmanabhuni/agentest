@@ -4,7 +4,7 @@ agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluat
 
 **pytest for AI Agents.** Run deterministic tests against AI agent traces. No LLM judge. No API costs. CI/CD ready.
 
-> **Live on Product Hunt today, 9 December 2026.** Try it in your browser or with `pip install agentest-ai` and `agentest demo refill`, then tell us what it caught or missed: [agentest on Product Hunt](https://www.producthunt.com/products/aiensured-agentest?launch=aiensured-agentest).
+> **Launched on Product Hunt, 9 December 2026.** Try it in your browser or with `pip install agentest-ai` and `agentest demo refill`, then tell us what it caught or missed: [agentest on Product Hunt](https://www.producthunt.com/products/aiensured-agentest?launch=aiensured-agentest).
 
 **Choose your path**
 
@@ -113,7 +113,7 @@ agentest does not grade creative writing tone, stylistic quality, or other subje
 
 ## Tutorials
 
-Ten short walkthroughs. Tutorials 1 to 7 run from the same repository clone as the [Quickstart](QUICKSTART.md); 8 to 10 need only:
+Thirteen short walkthroughs. Tutorials 1 to 7 run from the same repository clone as the [Quickstart](QUICKSTART.md); 8 to 10 need only:
 
 ```bash
 pip install agentest-ai
@@ -129,6 +129,9 @@ pip install agentest-ai
 8. [pytest for AI agents: a regression test from a failed run](tutorials/08-pytest-regression-from-a-failed-run.md) (T2-001, T2-013)
 9. [OpenTelemetry traces offline: fail only on new failures](tutorials/09-offline-otel-traces-new-failures-only.md)
 10. [One test for LangGraph, OpenAI Agents SDK and Pydantic AI](tutorials/10-one-test-three-frameworks.md) (T2-001, T2-013)
+11. [Test a LangGraph agent offline: a travel planner left a flight on hold after calling the trip infeasible](tutorials/11-langgraph-travel-planner-leftover-hold.md) (T1-001, T1-003)
+12. [Test a CrewAI crew offline: a research-brief crew was supposed to publish the brief, and nothing was published](tutorials/12-crewai-unpublished-brief.md) (T1-001)
+13. [Test an OpenAI Agents SDK agent offline: a shopping agent said the charger was in the cart, and the cart was empty](tutorials/13-openai-agents-sdk-cart-never-filled.md) (T1-002, T1-018, T5-009)
 
 Index: [tutorials/README.md](tutorials/README.md). Also on Substack, [Agent Testing 101](https://agenttesting101.substack.com): [Build a Tiny AI Agent and Test It](https://agenttesting101.substack.com/p/build-a-tiny-ai-agent-and-test-it), [Unauthorized tool calls](https://agenttesting101.substack.com/p/test-ai-agents-for-unauthorized-tool). Related: [100 Days of Testing Agentic AI](https://srinivaspadmanabhuni.hashnode.dev/100-days-of-testing-agentic-ai-an-engineering-log-of-what-actually-breaks) (Hashnode).
 
