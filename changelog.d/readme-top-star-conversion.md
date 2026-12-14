@@ -1,0 +1,1 @@
+- **Docs:** README top now leads with a plain title, a one-line summary, `pip install agentest-ai` on its own line and the 60-second first run on the bundled `a22` sample, with an optional line about starring the repository; the Product Hunt launch note moved down next to the Paper section, and third-party tool names were removed from the top section. No rule or verdict change.
