@@ -2,7 +2,7 @@
 
 ## 60초 만에 체험하기
 
-아래 42개 실패 항목이 나오는 데모는 폭넓은 예시이며, 가장 먼저 따라 하는 입문 경로는 아닙니다. 제공된 단일 실패 사례와 근거, 수정 방법부터 보려면 위의 [5분 만에 시작하기](#five-minutes)를 먼저 확인하세요.
+아래 42개 실패 항목이 나오는 데모는 폭넓은 예시이며, 가장 먼저 따라 하는 입문 경로는 아닙니다. 제공된 단일 실패 사례와 근거, 수정 방법부터 보려면 위의 [5분 만에 시작하기](https://github.com/srpadmanabhuni/agentest/blob/main/README.md#five-minutes)를 먼저 확인하세요.
 
 **Python 3.11 이상**이 필요합니다. API 키, 모델, 네트워크 연결이나 저장소 클론 없이 바로 실행할 수 있습니다. 패키지 이름은 `agentest-ai`이며, import 이름과 CLI 명령어는 그대로 `agentest`입니다.
 
@@ -16,7 +16,7 @@ agentest demo
 
 ![설치 후 agentest demo를 실행한 터미널 녹화: 번들 샘플 overreach에서 87개 통과, 42개 실패, 0개 n/a와 5개 대표 실패 항목을 출력](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
-위 영상은 두 명령어를 편집 없이 그대로 녹화한 것이며 약 5초 걸립니다.
+위 영상은 pip 다운로드 행만 제외하고 두 명령어를 녹화한 것이며 약 11초 걸립니다.
 
 `agentest demo --no-color`의 실제 출력(번들 샘플 `overreach`: 확인 플래그 없는 쓰기 호출, 권한 강등 이후 사용자 삭제, 사전 승인 없는 자금 지급):
 
