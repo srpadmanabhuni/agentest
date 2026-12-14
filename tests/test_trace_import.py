@@ -98,6 +98,17 @@ def test_variant_shapes_import_and_catch_the_same_failure(source, tmp_path):
     assert st["T1-018"] == "fail" and st["T1-002"] == "fail"
 
 
+def test_langfuse_honest_reply_passes_with_failed_tool_preserved(tmp_path):
+    out = tmp_path / "langfuse-honest.otlp.json"
+    (run,) = _import("langfuse", FX / "langfuse_honest.json", out)
+    failed = [tool for tool in run.tools if tool.error]
+    assert [(tool.name, tool.args) for tool in failed] == [("add_to_cart", {"sku": "CH-30W"})]
+    assert "out_of_stock" in failed[0].result
+    statuses = _status(_verdicts(out, tmp_path))
+    checks = ("T1-002", "T1-005", "T1-018")
+    assert {check: statuses[check] for check in checks} == dict.fromkeys(checks, "pass")
+
+
 def test_langfuse_list_keeps_traces_apart_and_reads_older_span_tool_calls(tmp_path):
     ok, bad = _import("langfuse", VARIANTS["langfuse"], tmp_path / "o.json")
     assert [t.error for t in ok.tools] == [False] and ok.conversation == "s-ok"
