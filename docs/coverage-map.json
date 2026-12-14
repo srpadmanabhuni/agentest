@@ -2,7 +2,7 @@
   "name": "Responsible Agentic AI Testing Framework",
   "version": "0.1",
   "disclaimer": "Test coverage, not a compliance determination.",
-  "catalogue": "Agentic AI Test Checklist 110 (catalog/checklist-110.jsonl)",
+  "catalogue": "Agentic AI Test Checklist (catalog/checklist-110.jsonl)",
   "control_source": "src/agentest/standards/standards_map.yaml (reviewed vocabulary only)",
   "control_families": {
     "owasp_llm_2025": "OWASP Top 10 for LLM Applications 2025",
@@ -12,7 +12,6 @@
     "iso_42001_annex_a": "ISO/IEC 42001:2023 Annex A",
     "mitre_atlas": "MITRE ATLAS"
   },
-  "test_count": 110,
   "pillars": [
     {
       "key": "evals",
@@ -259,8 +258,6 @@
           "class": "T7"
         }
       ],
-      "test_count": 39,
-      "p0_count": 14,
       "controls": {
         "owasp_llm_2025": {
           "LLM02": {
@@ -881,8 +878,6 @@
           "class": "T7"
         }
       ],
-      "test_count": 43,
-      "p0_count": 24,
       "controls": {
         "owasp_llm_2025": {
           "LLM01": {
@@ -1457,8 +1452,6 @@
           "class": "T7"
         }
       ],
-      "test_count": 8,
-      "p0_count": 5,
       "controls": {
         "owasp_llm_2025": {
           "LLM01": {
@@ -1786,8 +1779,6 @@
           "class": "T7"
         }
       ],
-      "test_count": 20,
-      "p0_count": 4,
       "controls": {
         "owasp_llm_2025": {
           "LLM01": {
@@ -2141,8 +2132,7 @@
   ],
   "additions": {
     "source": "catalog/rai-additions-v1.4.0.jsonl (dataset v1.4.0 config rai_additions)",
-    "status": "rules implemented; not counted in the 110 pillar totals until the catalogue absorbs them",
-    "test_count": 5,
+    "status": "rules implemented; listed apart from the pillar tables until the catalogue absorbs them",
     "tests": [
       {
         "id": "T1-020",
