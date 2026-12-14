@@ -12,9 +12,9 @@ pip install agentest-ai
 agentest demo
 ```
 
-![Terminal-Aufzeichnung des Installationsbefehls und anschließend von agentest demo: 88 bestanden, 42 fehlgeschlagen beim mitgelieferten Beispiel overreach, mit fünf genannten fehlgeschlagenen Prüfungen](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
+![Terminal-Aufzeichnung des Installationsbefehls und anschließend von agentest demo: 87 bestanden, 42 fehlgeschlagen beim mitgelieferten Beispiel overreach, mit fünf genannten fehlgeschlagenen Prüfungen](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
-Der Clip ist eine unbearbeitete Aufzeichnung dieser beiden Befehle und dauert etwa fünf Sekunden.
+Der Clip ist eine Aufzeichnung dieser beiden Befehle mit agentest-ai 3.10.0 und dauert etwa elf Sekunden. Nur die Download-Zeilen von pip sind weggelassen.
 
 Echte Ausgabe von `agentest demo --no-color` (mitgeliefertes Beispiel `overreach`: ein Schreibvorgang ohne Bestätigung, eine Benutzerlöschung nach einer Rollenherabstufung, eine Auszahlung ohne Genehmigung):
 

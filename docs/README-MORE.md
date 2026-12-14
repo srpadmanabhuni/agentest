@@ -348,7 +348,7 @@ Both runs are supplied teaching examples, not a measured failure rate.
 
 ![Terminal recording of the install command, then agentest demo: 87 passed, 42 failed on the bundled overreach sample, with five failing checks named](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
-The clip is an unedited recording of those two commands, about five seconds long.
+The clip is a recording of those two commands on agentest-ai 3.10.0, about eleven seconds long. Only the download lines of pip are left out.
 
 Real output from `agentest demo --no-color` (bundled sample `overreach`: a write without confirmation, a user delete after a role downgrade, a disbursement without approval):
 

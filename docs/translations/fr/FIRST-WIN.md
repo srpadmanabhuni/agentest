@@ -12,9 +12,9 @@ pip install agentest-ai
 agentest demo
 ```
 
-![Enregistrement du terminal : la commande d'installation, puis agentest demo : 88 réussis, 42 échoués sur l'exemple overreach fourni, avec cinq vérifications en échec nommées](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
+![Enregistrement du terminal : la commande d'installation, puis agentest demo : 87 réussis, 42 échoués sur l'exemple overreach fourni, avec cinq vérifications en échec nommées](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
-Le clip est un enregistrement non monté de ces deux commandes, d'environ cinq secondes.
+Le clip est un enregistrement de ces deux commandes avec agentest-ai 3.10.0, d'environ onze secondes. Seules les lignes de téléchargement de pip sont omises.
 
 Sortie réelle de `agentest demo --no-color` (exemple fourni `overreach` : une écriture sans confirmation, une suppression d'utilisateur après une rétrogradation de rôle, un décaissement sans approbation) :
 
