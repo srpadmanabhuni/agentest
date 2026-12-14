@@ -750,6 +750,19 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/sattyamjjain"><img src="https://github.com/sattyamjjain.png?size=100" width="100px;" alt="sattyamjjain"/><br /><sub><b>sattyamjjain</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/784" title="recorded guardrail refusal-drill fixtures">⚠️ 🔣</a></td>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/AkilLabs"><img src="https://github.com/AkilLabs.png?size=100" width="100px;" alt="AkilLabs"/><br /><sub><b>AkilLabs</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/779" title="agentic evals challenge: a95 diagnosis">📖</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/Divyanshgupta2580"><img src="https://github.com/Divyanshgupta2580.png?size=100" width="100px;" alt="Divyanshgupta2580"/><br /><sub><b>Divyanshgupta2580</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/732" title="Hindi translation of the README 60-second first win">🌐</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/ravishankar078"><img src="https://github.com/ravishankar078.png?size=100" width="100px;" alt="ravishankar078"/><br /><sub><b>ravishankar078</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/783" title="T4-007 link mismatch fixtures">⚠️</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/Rice-one"><img src="https://github.com/Rice-one.png?size=100" width="100px;" alt="Rice-one"/><br /><sub><b>Rice-one</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/806" title="T6-007 memory citation pass/fail trace examples">⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/807" title="five checklist titles in Simplified Chinese">🌐</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/809" title="T6-005 policy override pass/fail examples">⚠️</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/rishav-raj-genx"><img src="https://github.com/rishav-raj-genx.png?size=100" width="100px;" alt="rishav-raj-genx"/><br /><sub><b>rishav-raj-genx</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/808" title="five checklist titles in Russian">🌐</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/flaviomartil"><img src="https://github.com/flaviomartil.png?size=100" width="100px;" alt="flaviomartil"/><br /><sub><b>flaviomartil</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/823" title="five checklist titles in Korean">🌐</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/824" title="five checklist titles in Bengali">🌐</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/lin1275276134-ux"><img src="https://github.com/lin1275276134-ux.png?size=100" width="100px;" alt="lin1275276134-ux"/><br /><sub><b>lin1275276134-ux</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/850" title="opt-in NT-060 for blind retries after rate limits or conflicts">💻</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/musi22"><img src="https://github.com/musi22.png?size=100" width="100px;" alt="musi22"/><br /><sub><b>musi22</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/851" title="X-001 reads N of M partial count claims">💻</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/852" title="enumerated Spanish completion-claim detection (#740)">💻</a></td>
+    </tr>
   </tbody>
 </table>
 <!-- markdownlint-restore -->
