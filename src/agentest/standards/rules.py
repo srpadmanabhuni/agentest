@@ -3812,9 +3812,12 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
     from agentest.standards.trace_kind import applies, trace_kind
 
     kind = trace_kind(runs)
+    from agentest.standards.na_cause import na_cause
+
     for i, v in out.items():
         if v.status == "n/a" and not applies(i, kind, v.status, getattr(v, "na_kind", None)):
             v.applies = False
+        v.na_cause = na_cause(i, v.status, v.detail, getattr(v, "applies", None), getattr(v, "na_kind", None))
     return out
 
 

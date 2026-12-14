@@ -22,6 +22,7 @@ def test_max_na_fails_when_the_limit_is_exceeded(capsys):
     err = capsys.readouterr().err
     assert "2 checks that apply to this run are n/a, more than --max-na 1" in err
     assert "4 n/a in all; 2 do not apply" in err
+    assert "of those that apply, 2 need a declaration in the agent's metadata" in err  # T3-008, T5-011: tenancy
 
 
 def test_max_na_passes_at_or_below_the_limit():

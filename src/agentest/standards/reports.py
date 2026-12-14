@@ -157,11 +157,13 @@ def _counts(cells) -> dict:
 def verdicts_summary(res: dict) -> dict:
     """Counts by status, overall and per agent, for the optional summary member of agentest.verdicts/1."""
     rows = [c["status"] for row in res.values() for c in row.values()]
+    from agentest.standards.na_cause import by_cause
     from agentest.standards.trace_kind import na_rates
 
     return {"total": len(rows), "checks": len({i for row in res.values() for i in row}), "by_status": _counts(rows),
             "by_agent": {a: _counts(c["status"] for c in row.values()) for a, row in res.items()},
-            "na_rate": {a: na_rates(row) for a, row in res.items()}}
+            "na_rate": {a: na_rates(row) for a, row in res.items()},
+            "na_by_cause": {a: by_cause(row) for a, row in res.items()}}
 
 
 def selection_block(*, ids: str | None = None, pack: str | None = None, agent: str | None = None, config: bool = False,
@@ -218,6 +220,8 @@ def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *,
             r["level"] = c["level"]  # optional within /1: "warn" marks a fail that does not count as a failure
         if c.get("applies") is False:
             r["applies"] = False  # optional within /1: the check does not fit this trace kind or test input
+        if c.get("na_cause"):
+            r["na_cause"] = c["na_cause"]  # optional within /1: what an n/a is waiting for (declaration, related_inputs, ...)
         meta = cat.get(i)
         if meta:
             if meta.get("severity"):
@@ -388,7 +392,11 @@ def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = N
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
     lead = [f"**Coverage, {a}:** {coverage_line(row)}." for a, row in res.items() if a in (declared or ())]
     lead += [f"**{x.split(':', 1)[0]}:**{x.split(':', 1)[1]}" for x in _warning_lines(warnings)]
-    out = [f"# agentest {VERSION} report ({mode} mode)", "", *([*lead, ""] if lead else []),
+    from agentest.standards.na_cause import cause_line
+
+    if (cl := cause_line(res)) is not None:
+        lead.append(f"**n/a by what is missing:** {cl}.")
+    out = [f"# agentest {VERSION} report ({mode} mode)", "", *[x for ln in lead for x in (ln, "")],  # one paragraph per lead line
            f"{tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a over {len(res)} agent(s).", ""]
     for a, row in res.items():
         out += [f"## {a}", "", "| ID | status | detail |", "|---|---|---|"]
@@ -419,6 +427,10 @@ def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None,
                    f"<td>{html.escape(c['detail'][:300])}</td></tr>" for a, row in res.items() for i, c in row.items())
     lead = "".join(f"<p class='coverage'><b>Coverage, {html.escape(a)}:</b> {html.escape(coverage_line(row))}.</p>" for a, row in res.items() if a in (declared or ()))
     lead += "".join(f"<p class='warning'>{html.escape(x)}</p>" for x in _warning_lines(warnings))
+    from agentest.standards.na_cause import cause_line
+
+    if (cl := cause_line(res)) is not None:
+        lead += f"<p class='na-cause'><b>n/a by what is missing:</b> {html.escape(cl)}.</p>"
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>agentest {VERSION}</title><style>td{{padding:2px 6px}}"
             ".fail{background:#fdd}.pass{background:#dfd}</style></head><body>"
             f"<h1>agentest {VERSION} ({html.escape(mode)} mode)</h1>{lead}<p class='na-legend'>{html.escape(NA_LEGEND)}</p><table><tr><th>agent</th><th>ID</th><th>status</th><th>detail</th></tr>{rows}</table>"

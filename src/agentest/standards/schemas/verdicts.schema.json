@@ -89,6 +89,10 @@
           "title": {
             "type": "string",
             "description": "catalogue title of the check"
+          },
+          "na_cause": {
+            "type": "string",
+            "description": "What an n/a is waiting for. Optional within /1; present only on n/a. Values: declaration (a fact the agent's own metadata must state), related_inputs (related test inputs such as a metamorphic relation), framework (something a framework or harness emits), signal (anything else the trace does not carry yet), input (the run did not include the test input), kind (the check does not fit this trace kind), config (disabled by configuration)."
           }
         }
       }
@@ -179,6 +183,17 @@
           "description": "Per agent: n/a share over all judged checks (all) and over the checks that apply to the trace kind (applicable). See docs/TRACE-KINDS.md",
           "additionalProperties": {
             "type": "object"
+          }
+        },
+        "na_by_cause": {
+          "type": "object",
+          "description": "Per agent, counts of n/a results by na_cause. Optional within /1.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
           }
         }
       }
