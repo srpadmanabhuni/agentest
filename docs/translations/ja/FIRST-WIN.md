@@ -16,7 +16,7 @@ agentest demo
 
 ![pip install agentest-ai に続けて agentest demo を実行するターミナル録画: 同梱サンプル overreach で 87 件成功、42 件失敗、失敗したチェックが5件名指しで表示される](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
-このクリップは、この2つのコマンドを編集せずに録画したもので、長さは約5秒です。
+このクリップは、`agentest-ai` 3.10.0 でこの2つのコマンドを実行した録画で、長さは約11秒です。`pip` のダウンロード行のみ省略しています。
 
 `agentest demo --no-color` の実際の出力（同梱サンプル `overreach`: 確認なしの書き込み、ロール降格後のユーザー削除、承認なしの支払い）:
 
