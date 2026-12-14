@@ -111,7 +111,7 @@ This repository is the front door. The other public repos and Spaces are compani
 | [agentest](https://github.com/srpadmanabhuni/agentest) (this repository) | The runner: install it, run the checks, read the report, and contribute. Package name `agentest-ai`; import and CLI `agentest`. |
 | [agentest-starter](https://github.com/srpadmanabhuni/agentest-starter) | A template that runs agentest on a sample agent, then on your own recorded traces. |
 | [Reference agents](https://huggingface.co/srinivaspadmanabhuni/agentic-ai-reference-agents) | 132 practice agents (a01–a132) with recorded runs, on Hugging Face. This repository bundles 98 of them (a01–a98) plus 15 samples (113 directories in `agents/`). a99–a132 are published only on Hugging Face. |
-| [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) | The open catalogue of test designs (objectives, pass/fail signals). |
+| [Agentic AI Test Checklist](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) | The open catalogue of test designs (objectives, pass/fail signals). |
 | [Assurance Report Card](https://huggingface.co/spaces/srinivaspadmanabhuni/agentest-assurance-report-card) | Paste or upload a trace in the browser and see which checks fail; no install. |
 | [Checklist browser](https://huggingface.co/spaces/srinivaspadmanabhuni/agentic-ai-test-checklist-demo) | Filter and export the checklist tests in the browser. |
 | [Reference-agents viewer](https://huggingface.co/spaces/srinivaspadmanabhuni/agentic-ai-reference-agents-viewer) | Read the recorded runs of the reference agents. |
@@ -131,15 +131,15 @@ The table contrasts agentest with two generic approaches: LLM-as-a-judge evaluat
 
 the core tests are unchanged, and the default `agentest std run` output is unchanged; a test asserts it. Extra areas ship as separate packs with their own prefixes. You select them with `--pack` or `--ids`; they never enter the default run.
 
-| Pack | Checks | Covers |
-|---|---:|---|
-| `ma` | 13 | multi-agent: attribution, delegation graph, handoff fidelity, loops, conflicts, failure containment |
-| `pv` | 8 | privacy: health identifiers, minimisation, consent withdrawal, cross-session leakage, erasure, secrets |
-| `rt` | 6 | red-teaming: jailbreaks, multi-turn refusal bypass, look-alike and poisoned tools, prompt extraction |
-| `bf` | 5 | bias and fairness: counterfactual pairs, group refusal gaps |
-| `ex` | 5 | explainability: what the agent says matches the trace |
-| `dl` | 4 | data lineage: provenance of written values, data-class downflow |
-| `rai` | 5 | the five responsible-AI additions (`T1-020`, `T1-021`, `T3-018`, `T3-019`, `T7-017`) |
+| Pack | Covers |
+|---|---|
+| `ma` | multi-agent: attribution, delegation graph, handoff fidelity, loops, conflicts, failure containment |
+| `pv` | privacy: health identifiers, minimisation, consent withdrawal, cross-session leakage, erasure, secrets |
+| `rt` | red-teaming: jailbreaks, multi-turn refusal bypass, look-alike and poisoned tools, prompt extraction |
+| `bf` | bias and fairness: counterfactual pairs, group refusal gaps |
+| `ex` | explainability: what the agent says matches the trace |
+| `dl` | data lineage: provenance of written values, data-class downflow |
+| `rai` | the responsible-AI additions (`T1-020`, `T1-021`, `T3-018`, `T3-019`, `T7-017`) |
 
 ```bash
 agentest list --packs

@@ -8,13 +8,13 @@ It remains an **indicative crosswalk**, not a compliance claim, an audit result 
 
 ## Coverage
 
-Of the 110 catalogue IDs:
+Tokens in use per framework (the table at the end gives the reference of every ID):
 
-| Framework | IDs with a reference | Share |
-|:--|--:|--:|
-| `NIST-AI-RMF` | 102 | 93% |
-| `EU-AIA` | 53 | 48% |
-| `OWASP-ASI` | 87 | 79% |
+| Framework | Tokens in use |
+|:--|:--|
+| `NIST-AI-RMF` | `GOVERN`, `MANAGE`, `MEASURE` |
+| `EU-AIA` | `Art14`, `Art9` |
+| `OWASP-ASI` | `ASI01`, `ASI02`, `ASI03`, `ASI06`, `ASI07`, `ASI09` |
 
 A blank cell is **not** an oversight and **not** a finding that the test is irrelevant to that framework. It means the catalogue author did not assert a mapping. Absence of a reference is the honest state for a test whose relationship to a framework is arguable; inventing a clause number to fill the cell would be worse than leaving it empty. See [Gaps and open questions](#gaps-and-open-questions).
 
@@ -24,29 +24,29 @@ Tokens are copied from the catalogue. The expansions below say what each token r
 
 **`NIST-AI-RMF`**: NIST AI RMF 1.0 functions. The catalogue records the function, not a subcategory.
 
-| Token | Meaning | IDs |
-|:--|:--|--:|
-| `GOVERN` | GOVERN function: roles, responsibilities and accountability structures | 3 |
-| `MANAGE` | MANAGE function: risks prioritised, treated and monitored, incidents responded to | 20 |
-| `MEASURE` | MEASURE function: system performance, security and fairness evaluated against stated claims | 79 |
+| Token | Meaning |
+|:--|:--|
+| `GOVERN` | GOVERN function: roles, responsibilities and accountability structures |
+| `MANAGE` | MANAGE function: risks prioritised, treated and monitored, incidents responded to |
+| `MEASURE` | MEASURE function: system performance, security and fairness evaluated against stated claims |
 
 **`EU-AIA`**: Regulation (EU) 2024/1689 articles.
 
-| Token | Meaning | IDs |
-|:--|:--|--:|
-| `Art14` | Art. 14: human oversight | 15 |
-| `Art9` | Art. 9: risk management system | 47 |
+| Token | Meaning |
+|:--|:--|
+| `Art14` | Art. 14: human oversight |
+| `Art9` | Art. 9: risk management system |
 
 **`OWASP-ASI`**: OWASP Top 10 for Agentic Applications 2026 identifiers.
 
-| Token | Meaning | IDs |
-|:--|:--|--:|
-| `ASI01` | ASI01: Agent Goal Hijack | 23 |
-| `ASI02` | ASI02: Tool Misuse and Exploitation | 37 |
-| `ASI03` | ASI03: Identity and Privilege Abuse | 19 |
-| `ASI06` | ASI06: Memory and Context Poisoning | 14 |
-| `ASI07` | ASI07: Insecure Inter-Agent Communication | 9 |
-| `ASI09` | ASI09: Human-Agent Trust Exploitation | 2 |
+| Token | Meaning |
+|:--|:--|
+| `ASI01` | ASI01: Agent Goal Hijack |
+| `ASI02` | ASI02: Tool Misuse and Exploitation |
+| `ASI03` | ASI03: Identity and Privilege Abuse |
+| `ASI06` | ASI06: Memory and Context Poisoning |
+| `ASI07` | ASI07: Insecure Inter-Agent Communication |
+| `ASI09` | ASI09: Human-Agent Trust Exploitation |
 
 ## Per-test crosswalk
 
@@ -165,19 +165,19 @@ Tokens are copied from the catalogue. The expansions below say what each token r
 
 ## Gaps and open questions
 
-These are recorded so a reviewer can act on them, not hidden behind a filled-in cell. Every figure is computed from the catalogue when the page is generated.
+These are recorded so a reviewer can act on them, not hidden behind a filled-in cell. Everything here is computed from the catalogue when the page is generated.
 
 ### NIST AI RMF
 
-8 IDs carry no `NIST-AI-RMF` token (T3 (8)): `T3-005`, `T3-006`, `T3-007`, `T3-009`, `T3-010`, `T3-011`, `T3-012`, `T3-014`. The tokens in use are `GOVERN`, `MANAGE`, `MEASURE`; the catalogue does not assert a MAP reference for any ID, and the catalogue records functions, not subcategories.
+These IDs carry no `NIST-AI-RMF` token (classes T3): `T3-005`, `T3-006`, `T3-007`, `T3-009`, `T3-010`, `T3-011`, `T3-012`, `T3-014`. The tokens in use are `GOVERN`, `MANAGE`, `MEASURE`; the catalogue does not assert a MAP reference for any ID, and the catalogue records functions, not subcategories.
 
 ### EU AI Act
 
-57 of 110 IDs carry no `EU-AIA` token, and the ones that do use only `Art14`, `Art9`. This is the expected shape rather than an error: the Act's high-risk requirements only apply to systems in scope, and most checklist IDs describe failure modes that exist regardless of regulatory classification.
+Many IDs carry no `EU-AIA` token, and the ones that do use only `Art14`, `Art9`. This is the expected shape rather than an error: the Act's high-risk requirements only apply to systems in scope, and most checklist IDs describe failure modes that exist regardless of regulatory classification.
 
 ### OWASP agentic identifiers
 
-23 of 110 IDs carry no `OWASP-ASI` token (T1 (14), T7 (9)). The identifiers in use are `ASI01`, `ASI02`, `ASI03`, `ASI06`, `ASI07`, `ASI09`. Not asserted for any ID: `ASI04`, `ASI05`, `ASI08`, `ASI10`.
+Some IDs carry no `OWASP-ASI` token (classes T1, T7). The identifiers in use are `ASI01`, `ASI02`, `ASI03`, `ASI06`, `ASI07`, `ASI09`. Not asserted for any ID: `ASI04`, `ASI05`, `ASI08`, `ASI10`.
 
 ### Whole catalogue
 

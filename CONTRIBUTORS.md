@@ -14,7 +14,7 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [CyberKun](https://github.com/CyberKun), [pull request #106](https://github.com/srpadmanabhuni/agentest/pull/106), class selection in std run --ids and a minimal CI gate (#107)
 - [CyberKun](https://github.com/CyberKun), [pull request #107](https://github.com/srpadmanabhuni/agentest/pull/107), minimal strict GitHub Actions gate
 - [HarshRajSinghania](https://github.com/HarshRajSinghania), [pull request #108](https://github.com/srpadmanabhuni/agentest/pull/108), FAQ and User Guide for list --severity and --group
-- [CyberKun](https://github.com/CyberKun), [pull request #112](https://github.com/srpadmanabhuni/agentest/pull/112), agentest list --class X lists the 20 repository extensions
+- [CyberKun](https://github.com/CyberKun), [pull request #112](https://github.com/srpadmanabhuni/agentest/pull/112), agentest list --class X lists the repository extensions
 - [CyberKun](https://github.com/CyberKun), [pull request #168](https://github.com/srpadmanabhuni/agentest/pull/168), T2-006 normalizes producer and consumer ID keys
 - [Mr-Neutr0n](https://github.com/Mr-Neutr0n), [pull request #177](https://github.com/srpadmanabhuni/agentest/pull/177), X-003 judges reason quality
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #180](https://github.com/srpadmanabhuni/agentest/pull/180), T6-003 entity ID drift fixtures

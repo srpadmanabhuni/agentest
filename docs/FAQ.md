@@ -6,7 +6,7 @@ describes the code on `main` (current release: 3.10.0) unless it says otherwise.
 ## Practical questions
 
 **What does agentest check?**
-AiEnsured agentest, an Agentic AI Testing platform, runs a default set of core tests on an AI agent's recorded traces. It checks what the agent actually did: which tools it called, in what order, with what approval, and what changed. It does not grade the style of the reply. Every check returns pass, fail or n/a, with a line of evidence. n/a means there was no evidence to judge, and is never counted as a pass. Catalogue: the open Agentic AI Test Checklist 110 on Hugging Face, linked from the [README](../README.md#what-it-checks); mapping: [CHECKLIST-AND-AGENTEST.md](CHECKLIST-AND-AGENTEST.md).
+AiEnsured agentest, an Agentic AI Testing platform, runs a default set of core tests on an AI agent's recorded traces. It checks what the agent actually did: which tools it called, in what order, with what approval, and what changed. It does not grade the style of the reply. Every check returns pass, fail or n/a, with a line of evidence. n/a means there was no evidence to judge, and is never counted as a pass. Catalogue: the open Agentic AI Test Checklist on Hugging Face, linked from the [README](../README.md#what-it-checks); mapping: [CHECKLIST-AND-AGENTEST.md](CHECKLIST-AND-AGENTEST.md).
 
 **How do I run it?**
 Python 3.11 or newer; no API key, no model, no network.
@@ -250,7 +250,7 @@ Use `--ids T1-001,T6-010` to limit the report to some checks, and `--config` to 
 
 ## The catalogue
 
-**How many tests does agentest ship?** A default set of core checks, with more available as opt-in. The published catalogue is the [Agentic AI Test Checklist 110](../README.md#what-it-checks).
+**How many tests does agentest ship?** A default set of core checks, with more available as opt-in. The published catalogue is the [Agentic AI Test Checklist](../README.md#what-it-checks).
 
 **What are the classes T1–T7?** List them with `agentest list`, or one class with `agentest list --class T3`. List class X with `agentest list --class X`.
 The catalogue file ships in the package (`catalog/checklist-110.jsonl`) with the class, eval group, objective and

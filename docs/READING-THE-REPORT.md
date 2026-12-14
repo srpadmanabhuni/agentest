@@ -20,7 +20,7 @@ a14: 11 pass, 2 fail (T1-001, T1-003)
 total: 11 pass, 2 fail, 115 n/a over 1 agent(s) (examples)
 ```
 
-Every agent in a default run is judged against the same IDs, so one agent's report has one verdict per ID in that run (the footer on agentest 3.5.0 prints `x 130 IDs`). `a14` is the sample used throughout
+Every agent in a default run is judged against the same IDs, so one agent's report has one verdict per ID in that run (the footer prints `x N IDs`, where N is the number of IDs in that run). `a14` is the sample used throughout
 this page; substitute `--agent a62` or another bundled folder, or your own agent with
 `--otlp`/`--card`/`--tools`.
 
@@ -121,7 +121,7 @@ version you can key tooling on. The JSON schema file lives at
 | `fail` | `<testcase>` with a `<failure>` child |
 | `n/a` | `<testcase>` with a `<skipped>` child |
 
-The suite totals agree with the summary: for `a14`, `tests="130" failures="2" skipped="117"`.
+The suite totals agree with the summary: `tests` is the number of verdicts in the run, `failures` is the fail count (2 for `a14`) and `skipped` is the n/a count.
 Use `--strict` to make `run` exit with status 1 when any verdict is `fail`:
 
 ```bash

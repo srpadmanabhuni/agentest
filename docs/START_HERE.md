@@ -103,7 +103,7 @@ The rest of this page explains what an agent test is and how to read a longer sa
 - **Open standards in, open formats out.** It reads OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists. It writes JUnit, SARIF, JSON, HTML, Markdown and CSV, and `--strict` exits 1 on any `fail`, so it drops into CI ([standards map](standards/STANDARDS-MAP.md), [CI guide](developers/CI.md)).
 - **Mapped to recognised controls, honestly.** Checks point to OWASP, NIST AI RMF and ISO/IEC 42001 controls they give evidence for. That is coverage, not certification ([standards map](standards/STANDARDS-MAP.md)).
 - **Honest about gaps.** A check with no evidence says `n/a`, never a silent pass, and known limits are listed ([Reading the report](READING-THE-REPORT.md), [How it works](HOW-IT-WORKS.md)).
-- **Paired with an open checklist.** The test designs are published as the [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) dataset on Hugging Face (CC BY 4.0).
+- **Paired with an open checklist.** The test designs are published as the [Agentic AI Test Checklist](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) dataset on Hugging Face (CC BY 4.0).
 
 ## What is an AI agent test?
 
@@ -176,7 +176,7 @@ total: 54 pass, 0 fail, 75 n/a over 1 agent(s) (examples)
 
 Two things to know:
 
-- **`n/a` is not `pass`.** 75 checks said `n/a` here: that agent's trace had nothing for them to judge. Read [Reading the report](READING-THE-REPORT.md) for how to treat it.
+- **`n/a` is not `pass`.** Some checks said `n/a` here: that agent's trace had nothing for them to judge. Read [Reading the report](READING-THE-REPORT.md) for how to treat it.
 - **Failures do not stop the command by default.** The exit code is 0 unless you add `--strict`, which exits 1 on any `fail`. That is the flag to use in CI.
 
 Want to see the refund example from above fail? From a checkout of this repository, step 3 of [the path](#the-path) pointed at that file:
