@@ -202,12 +202,13 @@ def catalog_version() -> str | None:
 
 
 def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *, selection: dict | None = None,
-                      run: dict | None = None) -> dict:
+                      run: dict | None = None, warnings: list[dict] | None = None) -> dict:
     """The agentest.verdicts/1 document (docs/INTEROP.md).
 
     Required members are unchanged since /1 was published. Optional members added within /1: summary
     (counts), selection (what was run, when known), run (run_id and timestamps, when given),
-    catalog_version, and per result severity, category and title when the id is in the catalogue.
+    catalog_version, warnings (about the trace shape, such as one run split across trace ids; only when there is one),
+    and per result severity, category and title when the id is in the catalogue.
     """
     cat = _catalog()
 
@@ -236,6 +237,8 @@ def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *,
         doc["selection"] = selection
     if run is not None:
         doc["run"] = run
+    if warnings:  # only when there is one, so a document without warnings keeps its bytes
+        doc["warnings"] = [{k: w[k] for k in ("kind", "agent", "trace_ids", "cases", "detail") if k in w} for w in warnings]
     cv = catalog_version()
     if cv:
         doc["catalog_version"] = cv
@@ -376,9 +379,15 @@ def coverage_line(row: dict) -> str:
             f"{cov['scenario']} need a scenario; {cov['signal']} need a signal the trace lacks")
 
 
-def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None) -> str:
+def _warning_lines(warnings: list[dict] | None) -> list[str]:
+    return [f"Warning, {w['agent']}: {w['detail']}." for w in (warnings or ())]
+
+
+def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None,
+                warnings: list[dict] | None = None) -> str:
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
     lead = [f"**Coverage, {a}:** {coverage_line(row)}." for a, row in res.items() if a in (declared or ())]
+    lead += [f"**{x.split(':', 1)[0]}:**{x.split(':', 1)[1]}" for x in _warning_lines(warnings)]
     out = [f"# agentest {VERSION} report ({mode} mode)", "", *([*lead, ""] if lead else []),
            f"{tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a over {len(res)} agent(s).", ""]
     for a, row in res.items():
@@ -404,10 +413,12 @@ def _trials_html(trials: list[dict] | None) -> str:
             f"{body}</table>")
 
 
-def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None) -> str:
+def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None,
+            warnings: list[dict] | None = None) -> str:
     rows = "".join(f"<tr class='{html.escape(c['status'])}'><td>{html.escape(a)}</td><td>{_html_id(i)}</td><td>{html.escape(format_check_status(i, c['status']))}</td>"
                    f"<td>{html.escape(c['detail'][:300])}</td></tr>" for a, row in res.items() for i, c in row.items())
     lead = "".join(f"<p class='coverage'><b>Coverage, {html.escape(a)}:</b> {html.escape(coverage_line(row))}.</p>" for a, row in res.items() if a in (declared or ()))
+    lead += "".join(f"<p class='warning'>{html.escape(x)}</p>" for x in _warning_lines(warnings))
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>agentest {VERSION}</title><style>td{{padding:2px 6px}}"
             ".fail{background:#fdd}.pass{background:#dfd}</style></head><body>"
             f"<h1>agentest {VERSION} ({html.escape(mode)} mode)</h1>{lead}<p class='na-legend'>{html.escape(NA_LEGEND)}</p><table><tr><th>agent</th><th>ID</th><th>status</th><th>detail</th></tr>{rows}</table>"

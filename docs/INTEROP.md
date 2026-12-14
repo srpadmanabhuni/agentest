@@ -71,6 +71,7 @@ Readers must ignore members they do not know. The schema allows extra members at
 | `selection` | what was run: `applied` (true when `--ids`, `--pack` or `--agent` narrowed the run), the `ids`, `pack` and `agent` values, and `inputs` (whether a config, card, tools file or declaration was in force) |
 | `run` | only with `--run-id`: `run_id` (`--run-id auto` makes a ULID, new for every invocation; pass the same ID to two runs, for example a strict and an examples run, to join their documents) and `started_at` / `finished_at` (ISO-8601, UTC) |
 | `catalog_version` | the catalogue revision the checks were built from |
+| `warnings` | warnings about the trace shape, present only when there is one. `kind: trace_fragments` means one run's spans arrive under more than one trace id, so the run is judged as partial cases; the entry names the `trace_ids`, the `cases` and why. Verdicts are unchanged |
 | `results[].severity`, `.category`, `.title` | the check's catalogue severity (lower case), class and title, so a gate can block on a failed `critical` check without a second file |
 
 A document without these members (for example one written by an older version) is still a conforming /1 document.

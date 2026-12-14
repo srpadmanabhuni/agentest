@@ -77,7 +77,9 @@
             "description": "optional; false when the check does not fit this trace kind or test input (n/a only). See docs/TRACE-KINDS.md"
           },
           "level": {
-            "enum": ["warn"],
+            "enum": [
+              "warn"
+            ],
             "description": "optional; warn marks a fail that does not count as a failure (budget checks without a declared limit, opt-in checks). See docs/WARNINGS.md"
           },
           "category": {
@@ -238,6 +240,42 @@
     "catalog_version": {
       "type": "string",
       "description": "catalogue revision the checks were built from (catalog/VERSION)"
+    },
+    "warnings": {
+      "type": "array",
+      "description": "Warnings about the trace shape, not verdicts. Optional; present only when there is one. kind trace_fragments: one run's spans arrive under more than one trace id, so the run is judged as partial cases (docs/developers/INSTRUMENTING.md). Verdicts are unchanged.",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "agent",
+          "detail"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "agent": {
+            "type": "string"
+          },
+          "trace_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }
