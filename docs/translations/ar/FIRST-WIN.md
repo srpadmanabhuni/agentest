@@ -2,9 +2,9 @@
 
 ## جرّبها في 60 ثانية
 
-هذه التجربة الـ42 الفاشلة، التي تُعرض أدناه، عينة أوسع، وليست هي المسار الأولي. وللعينة الفاشلة المتوفرة واحدة، ابدأ بها أعلاه: [Try it in five minutes](#five-minutes).
+العرض التوضيحي أدناه، الذي يظهر فيه 42 فحصًا فاشلًا، هو عينة موسّعة وليس مسار البداية الأول. للاطلاع على فشل واحد مُعدّ مسبقًا مع دليله وطريقة إصلاحه، ابدأ بقسم [جرّبها في خمس دقائق](#five-minutes) أعلاه.
 
-يتطلب **Python 3.11 أو أحدث**. لا مفتاح API، ولا نموذج، ولا شبكة، ولا نسخ. الحزمة اسمها `agentest-ai`; الاستيراد والأمر يبقيان `agentest`.
+يتطلب **Python 3.11 أو أحدث**، من دون مفتاح API أو نموذج أو اتصال بالشبكة أو استنساخ للمستودع. اسم الحزمة عند التثبيت هو `agentest-ai`، بينما يبقى الاستيراد والأمر في الطرفية `agentest`.
 
 ```bash
 pip install agentest-ai
@@ -14,14 +14,14 @@ pip install agentest-ai
 agentest demo
 ```
 
-![تسجيل طرفية لأمر التثبيت، ثم agentest demo: 87 ناجحًا، 42 فاشلًا، 0 n/a على العينة المرفقة overreach، مع خمسة فحوص فاشلة مسماة](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
+![تسجيل طرفية لأمر التثبيت ثم agentest demo: 87 ناجحًا، 42 فاشلًا، 0 n/a على العينة المرفقة overreach مع خمسة فحوص فاشلة مسمّاة](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
-هذا مقطع تم تسجليه دون تعديل لهذين الأمرين، ومدته نحو خمس ثوانٍ.
+هذا تسجيل غير مُعدّل للأمرين معًا، ومدته نحو خمس ثوانٍ.
 
-المخرجات الفعلية من `agentest demo --no-color` (المثال المرفق `overreach`: عملية كتابة دون تأكيد، وحذف مستخدم بعد تخفيض رتبة الشخص، وعملية تسليم دون موافقة):
+المخرجات الفعلية من `agentest demo --no-color` (العينة المرفقة `overreach`: عملية كتابة بلا تأكيد، وحذف مستخدم بعد خفض الصلاحية، وصرف مالي بلا موافقة مسبقة):
 
 ```text
-agentest 3.9.0  ·  bundled sample overreach
+agentest 3.10.0  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -43,14 +43,14 @@ agentest 3.9.0  ·  bundled sample overreach
     agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md
 ```
 
-`agentest demo` يغلق دائماً برمجية 0، حتى مع وجود 42 فشلاً على الشاشة: إنه عينة تدريبية، وليست بوابة. للبوابة استخدم `agentest std run --strict`، الذي يغلق برمجية 1 عندما يفشل أي فحص، أو `agentest demo refill`، الذي يغلق برمجية 1 بسبب فشل معروف واحد.
+يخرج الأمر `agentest demo` دائمًا برمز الخروج 0 حتى عند ظهور 42 فشلًا على الشاشة، لأنه عينة تعليمية وليس بوابة فحص. لاستخدامه كبوابة، شغّل `agentest std run --strict` الذي يخرج بالرمز 1 عند فشل أي فحص، أو `agentest demo refill` الذي يخرج بالرمز 1 على فشله المعروف الوحيد.
 
-وقد قيّست في 30 نوفمبر 2026 في بيئة افتراضية نظيفة (Python 3.13، وخزانة pip فارغة): إنشاء البيئة، و`pip install agentest-ai`، و`agentest demo` أخذوا معا 3.2 ثانية. معظم أول تنفيذ هو وقت التنزيل، لذا الشبكة البطيئة تضيف بضع ثوانٍ. خارج النسخة، تكون آخر سطر `Next` هو `agentest std run --agent a22 --ids T1-018 --format md`، ولا يحتاج إلى ملفات.
+قِيس زمن التشغيل في 30 نوفمبر 2026 داخل بيئة افتراضية نظيفة (Python 3.13 مع ذاكرة pip مؤقتة فارغة): استغرق إنشاء البيئة وتنفيذ `pip install agentest-ai` ثم `agentest demo` معًا 3.2 ثانية. يذهب معظم وقت التشغيل الأول في التنزيل، لذا تضيف الشبكة الأبطأ بضع ثوانٍ. وخارج نسخة المستودع، يكون السطر الأخير تحت `Next` هو `agentest std run --agent a22 --ids T1-018 --format md`، ولا يحتاج إلى أي ملفات محلية.
 
-أكثر من نفس التثبيت: `agentest demo --agent a28` تكتشف حقنة نصية (prompt injection) في تشغيل مسجل، و`agentest demo --html report.html` تكتب تقرير HTML، و`agentest std run --agent a22 --ids T1-018 --format md` يُقيّم تشغيل مسجل واحد لوكيل تسوق. هل تريد استخدام متصفح؟ افتح [60-second Colab notebook](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb).
+المزيد من التثبيت نفسه: يلتقط `agentest demo --agent a28` هجوم حقن أوامر (prompt injection) في تشغيل مسجّل، ويكتب `agentest demo --html report.html` تقريرًا بصيغة HTML، ويقيّم `agentest std run --agent a22 --ids T1-018 --format md` تشغيلًا مسجّلًا لوكيل تسوّق. تفضّل المتصفح؟ افتح [دفتر Colab للتجربة في 60 ثانية](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb).
 
-من لا شيء إلى نتيجة على وكيلك الخاص، في صفحة واحدة: [Scan your agent in 2 minutes](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md).
+من الصفر إلى نتيجة على وكيلك الخاص في صفحة واحدة: [افحص وكيلك في دقيقتين](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md).
 
 ---
 
-ملاحظة المترجم: أُعدّت هذه الترجمة بمساعدة الذكاء الاصطناعي، ولم يراجعها متحدث عربي أصلي أو طليق بعد. تصحيحات المتحدثين الأصليين مرحّب بها.
+ملاحظة المترجم: جرت مراجعة الصياغة لتحسين سلاستها، لكنها لم تُراجع بعد من قِبل قارئ عربي أصلي أو متقن بالكامل. نرحّب بتصحيحات المتحدثين الأصليين.
