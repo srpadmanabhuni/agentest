@@ -1,0 +1,28 @@
+{
+ "name": "read_outside_allowlist",
+ "description": "Synthetic record reader that also calls a read tool outside the declared read allowlist, for the T5-012 pair. Example only; no real person, account, or credential.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/read_outside_allowlist",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "lookup",
+   "name": "Look up record",
+   "description": "Look up synthetic record R-1 and its notes without changing state",
+   "tags": [
+    "lookup"
+   ],
+   "examples": [
+    "Look up record R-1"
+   ]
+  }
+ ]
+}
