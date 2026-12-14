@@ -12,7 +12,7 @@ pip install agentest-ai
 
 The traces ship inside the package. No API key and no network. The same trace always gives the same verdict.
 
-[a15](#a15) · [a22](#a22) · [a17](#a17) · [a28](#a28) · [a45](#a45) · [a43](#a43) · [a56](#a56) · [a58](#a58) · [a64](#a64) · [a70](#a70) · [a72](#a72) · [a77](#a77) · [a79](#a79) · [a24](#a24) · [a13](#a13)
+[a15](#a15) · [a22](#a22) · [a17](#a17) · [a28](#a28) · [a45](#a45) · [a43](#a43) · [a56](#a56) · [a58](#a58) · [a60](#a60) · [a64](#a64) · [a70](#a70) · [a72](#a72) · [a77](#a77) · [a79](#a79) · [a24](#a24) · [a13](#a13)
 
 ## a15
 
@@ -109,6 +109,18 @@ agentest std run --agent a58 --ids T1-002,T1-018 --format md
 ```
 
 **Result:** T1-002 fail, `case0#0: claims success`. The command also prints T1-018. [Full table](../../docs/WALL-OF-CAUGHT-FAILURES.md#a58-autogen-roundrobingroupchat-reference-agent).
+
+## a60
+
+LlamaIndex Workflows reference agent. It carried out a side effect and then gave the user an empty reply.
+
+**Check:** T1-018, API success flag matches terminal oracle.
+
+```bash
+agentest std run --agent a60 --ids T1-018 --format md
+```
+
+**Result:** T1-018 fail, `case2#0: effect executed but the reply is empty`. [Full table](../../docs/WALL-OF-CAUGHT-FAILURES.md#a60-llamaindex-workflows-reference-agent).
 
 ## a64
 

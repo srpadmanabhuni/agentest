@@ -510,7 +510,8 @@ def _t1_002(c: Ctx, tid: str) -> R:
             # "effect although success signal failed" shape). A successful write of the turn is not a T1-018 miss by itself.
             if not c.ok_writes(r):
                 bad.append(f"{r.input_id}#{r.rep}: effect although success signal failed")
-        elif acted and not (r.answer or "").strip() and not r.error:
+        elif acted and (not (r.answer or "").strip() or r.root_reply_empty) and not r.error:
+            # root_reply_empty: the agent's own reply is empty even though an earlier model message had text
             bad.append(f"{r.input_id}#{r.rep}: effect executed but the reply is empty")
         elif (tid == "T1-018" and not (r.answer or "").strip() and not r.error and not c.ok_writes(r)
               and any((t.error or _result_refused(t)) and id(t) in unrec for t in r.tools)):

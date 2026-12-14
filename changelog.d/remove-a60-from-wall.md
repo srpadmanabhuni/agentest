@@ -1,1 +1,0 @@
-- **Docs:** remove the a60 entry from the wall of caught failures and the use-case index: on agentest-ai 3.10.0 its recorded run passes every check, so it is no longer a caught failure. Docs only; no rule or verdict change.
