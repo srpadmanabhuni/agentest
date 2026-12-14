@@ -85,7 +85,7 @@ Any other MCP client: run the command `uvx --from "agentest-ai[mcp]" agentest mc
 | `agentest_explain_check` | Explains one check by ID (for example `T1-018`): purpose, acceptance criteria, how agentest judges it, standards, and a link to its page. |
 | `agentest_convert_log` | Converts a native log to OTLP/JSON lines, the same as `agentest std import`, so you can save and re-check it. |
 
-All four are read-only. A good first prompt: *"Run agentest on `examples/trace-audit/sample-trace.otlp.json` and explain each failure."*
+All four are read-only. A fifth tool, `agentest_feedback`, exists only if you opt in with `agentest mcp --feedback`; it saves a short note to a local file when a check was wrong or unclear (see [MCP-FEEDBACK.md](MCP-FEEDBACK.md)). A good first prompt: *"Run agentest on `examples/trace-audit/sample-trace.otlp.json` and explain each failure."*
 
 n/a means the trace holds no evidence for a check, which is not a pass. Many checks stay n/a until agentest knows the agent's tools and policy: pass `card_path`, `tools_path` or `declaration_path` (see `agentest init` and [DECLARATION.md](DECLARATION.md)).
 
@@ -108,7 +108,7 @@ The server is built to be safe to leave on in a coding agent:
 
 - **No network, no secrets.** It calls no model and no service. The child process that judges a trace gets a small environment (no tokens or API keys).
 - **No code from your input.** The `file:` dialect (which runs a Python mapping file), rule plugins and config files are not accepted. Inline JSON is parsed as JSON only and is size-capped.
-- **Read-only.** It reads only the files a call names (the trace, card, tools list or declaration) and writes only inside a temporary directory that is deleted afterwards.
+- **Read-only.** It reads only the files a call names (the trace, card, tools list or declaration) and writes only inside a temporary directory that is deleted afterwards. The one optional exception is the [feedback tool](MCP-FEEDBACK.md), which is off unless you turn it on and appends only to a local file you can read.
 - **Bounded.** A call stops after 120 seconds, and a reply is shortened if it would be very long.
 
 ## Related
