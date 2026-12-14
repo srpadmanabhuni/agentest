@@ -1,0 +1,1 @@
+- **Reports:** each n/a result in `agentest.verdicts/1` can carry `na_cause` (declaration, related_inputs, framework, signal, input, kind, or config), naming what the check is waiting for. The run summary and the Markdown/HTML reports print the counts for the ones that apply, and the summary member adds `na_by_cause`. Additive and backward compatible; no rule or verdict change.

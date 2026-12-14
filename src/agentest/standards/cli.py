@@ -321,6 +321,15 @@ _RUN_ID: str | None = None
 _STARTED_AT: str | None = None
 
 
+def _print_na_causes(res: dict) -> None:
+    """What the n/a checks that apply are waiting for (declaration, related inputs, framework, signal), on stderr so the
+    summary on stdout keeps its bytes."""
+    from agentest.standards.na_cause import cause_line
+
+    if (cl := cause_line(res)) is not None:
+        print(f"agentest: {cl}", file=sys.stderr)
+
+
 def _run_exit_code(args, res) -> int:
     """Exit 1 with --strict when a check fails, and with --max-na N when more than N checks that apply to the run are n/a
     (opt-in coverage gate). An n/a marked ``applies: false`` (the check does not fit this trace kind, or needs a test input
@@ -478,9 +487,11 @@ def cmd_std(args) -> int:
                "csv": lambda: "agent,id,status,detail\n" + "".join(f'{a},{i},{c["status"]},"{c["detail"].replace(chr(34), chr(39))}"\n' for a, row in res.items() for i, c in row.items())}[fmt]()
         if not args.out:  # report to stdout, so it can be piped
             print(out)
+            _print_na_causes(res)
             return _run_exit_code(args, res)
         Path(args.out).write_text(out)
     print(format_run_summary(res, args.mode, declared))
+    _print_na_causes(res)
     if args.json:
         Path(args.json).write_text(json.dumps(res, indent=1))
     return _run_exit_code(args, res)

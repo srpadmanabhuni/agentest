@@ -75,4 +75,5 @@ def test_default_std_run_output_matches_main_snapshot(capsys):
     assert main(["std", "run"]) == 0
     captured = capsys.readouterr()
     assert captured.out == (GOLDEN / "std-run-default.stdout").read_text(encoding="utf-8")
-    assert captured.err == ""
+    # stderr carries only the n/a-by-cause line (what the n/a checks that apply are waiting for)
+    assert [ln for ln in captured.err.splitlines() if not ln.startswith("agentest: n/a that apply: ")] == []
