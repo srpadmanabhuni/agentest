@@ -1,6 +1,7 @@
 """Reports stamp the same version as ``agentest --version`` and the installed package."""
 
 import os
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -23,7 +24,10 @@ def _attr(span: dict, key: str) -> str:
 
 def test_report_header_matches_agentest_dash_version():
     """The markdown report header shows the same version as ``agentest --version``."""
+    # next to the interpreter in a venv; in Scripts/ on a Windows setup-python install, which is on PATH
     script = Path(sys.executable).with_name("agentest.exe" if os.name == "nt" else "agentest")
+    if not script.exists() and shutil.which("agentest"):
+        script = Path(shutil.which("agentest"))
     proc = subprocess.run([str(script), "--version"], cwd=ROOT, capture_output=True, text=True)
     assert proc.returncode == 0, proc.stderr
     cli = proc.stdout.strip()
