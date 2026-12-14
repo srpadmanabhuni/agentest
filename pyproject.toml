@@ -48,6 +48,7 @@ conformance = ["opentelemetry-proto>=1.27", "opentelemetry-sdk>=1.27", "opentele
 [project.scripts]
 agentest = "agentest.cli:main"
 atc = "agentest.cli:main"
+agentest-ai = "agentest.cli:main"  # the PyPI name, so the MCP registry entry (uvx --from "agentest-ai[mcp]" agentest-ai mcp) can start it
 
 [project.entry-points.pytest11]
 agentest = "agentest.pytest_plugin"
