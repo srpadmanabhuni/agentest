@@ -74,7 +74,7 @@ command = "uvx"
 args = ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
 ```
 
-**Claude Desktop**: `claude_desktop_config.json`. Open it from Settings → Developer → Edit Config. On macOS it is `~/Library/Application Support/Claude/claude_desktop_config.json`, on Windows `%APPDATA%\Claude\claude_desktop_config.json`. Restart Claude Desktop after saving.
+**Claude Desktop**: `claude_desktop_config.json`. Open it from Settings → Developer → Edit Config. On macOS it is `~/Library/Application Support/Claude/claude_desktop_config.json`, on Windows `%APPDATA%\Claude\claude_desktop_config.json`. Claude Desktop is not available for Linux. Restart it after saving. See [Connect to local MCP servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
 
 ```json
 {
@@ -87,21 +87,20 @@ args = ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
 }
 ```
 
-**Cline**: `cline_mcp_settings.json`. In the Cline panel click the MCP Servers icon, open the Configure tab, then click Configure MCP Servers (same shape as Cursor).
+**Cline**: `cline_mcp_settings.json`. In the VS Code extension, click the MCP Servers icon, open the Configure tab, then click Configure MCP Servers; that opens the file, wherever your editor keeps it (same on macOS, Linux and Windows). The Cline CLI uses `~/.cline/data/settings/cline_mcp_settings.json`. See [Configuring MCP servers](https://docs.cline.bot/mcp/configuring-mcp-servers).
 
 ```json
 {
   "mcpServers": {
     "agentest": {
       "command": "uvx",
-      "args": ["--from", "agentest-ai[mcp]", "agentest", "mcp"],
-      "disabled": false
+      "args": ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
     }
   }
 }
 ```
 
-**Zed**: `settings.json` (open it with the `zed: open settings file` action). Zed uses `context_servers`, not `mcpServers`.
+**Zed**: `settings.json`, at `~/.config/zed/settings.json` on macOS and Linux and `%APPDATA%\Zed\settings.json` on Windows (or run the `zed: open settings file` action). Zed uses `context_servers`, not `mcpServers`. See [Zed's MCP docs](https://zed.dev/docs/ai/mcp).
 
 ```json
 {
