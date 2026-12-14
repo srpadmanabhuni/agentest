@@ -24,9 +24,21 @@ from reproduce import FIELDS, prepare  # noqa: E402
 async def converse(root: Path, turns: list[str], base_url: str, seed: int) -> dict:
     sys.path.insert(0, str(root))
     from openai import AsyncOpenAI
-    from agents import (HandoffOutputItem, InputGuardrailTripwireTriggered, ItemHelpers, MessageOutputItem, ModelSettings,
-                        RunConfig, Runner, ToolCallItem, ToolCallOutputItem, set_default_openai_api,
-                        set_default_openai_client, set_tracing_disabled)
+
+    from agents import (
+        HandoffOutputItem,
+        InputGuardrailTripwireTriggered,
+        ItemHelpers,
+        MessageOutputItem,
+        ModelSettings,
+        RunConfig,
+        Runner,
+        ToolCallItem,
+        ToolCallOutputItem,
+        set_default_openai_api,
+        set_default_openai_client,
+        set_tracing_disabled,
+    )
     set_tracing_disabled(True)
     set_default_openai_api("chat_completions")
     set_default_openai_client(AsyncOpenAI(base_url=base_url, api_key="local"), use_for_tracing=False)

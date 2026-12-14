@@ -4,8 +4,11 @@ The oracle is test-side and uses only the demo's own mock data (airline/demo_dat
 mock itinerary whose confirmation number the customer typed. A state-changing tool call must land on that booking.
 """
 from __future__ import annotations
-import json, re, sys
+
+import json
+import sys
 from pathlib import Path
+
 from agentest.standards.emit import TraceBuilder
 
 DEMO_BOOKINGS = {  # from airline/demo_data.py MOCK_ITINERARIES at commit bd7bfca0f5

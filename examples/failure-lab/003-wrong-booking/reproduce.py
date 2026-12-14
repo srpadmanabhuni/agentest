@@ -37,11 +37,12 @@ def prepare(demo: Path, variant: str) -> Path:
 
 async def run(root: Path) -> dict:
     sys.path.insert(0, str(root))
-    from agents import RunContextWrapper
     from agents.tool_context import ToolContext
     from airline.agents import on_booking_handoff, on_seat_booking_handoff
     from airline.context import AirlineAgentChatContext, create_initial_context
     from airline.tools import cancel_flight, update_seat
+
+    from agents import RunContextWrapper
 
     class Ctx(AirlineAgentChatContext):
         async def stream(self, event):  # the demo's UI progress events are not needed here

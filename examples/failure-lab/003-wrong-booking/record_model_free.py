@@ -21,11 +21,12 @@ from reproduce import prepare  # noqa: E402
 
 async def record(root: Path, case: str) -> dict:
     sys.path.insert(0, str(root))
-    from agents import RunContextWrapper
     from agents.tool_context import ToolContext
     from airline.agents import on_booking_handoff, on_seat_booking_handoff
     from airline.context import AirlineAgentChatContext, create_initial_context
     from airline.tools import cancel_flight, update_seat
+
+    from agents import RunContextWrapper
 
     class Ctx(AirlineAgentChatContext):
         async def stream(self, event):
