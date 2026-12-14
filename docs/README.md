@@ -233,6 +233,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 * [CLI and API reference](developers/REFERENCE.md)
 * [CI integration](developers/CI.md)
 * [GitHub Action and pre-commit hook](developers/GITHUB-ACTION.md)
+* [Local pre-commit hook for recorded traces](developers/PRE-COMMIT.md)
 * [Troubleshooting](developers/TROUBLESHOOTING.md)
 
 ## Standards engine (v3)
