@@ -1,0 +1,120 @@
+{
+ "kind": "model-free",
+ "turns": [
+  "I want to cancel my flight",
+  "My confirmation number is LL0EZ6 and the flight is FLT-123.",
+  "Yes, that's correct. Please cancel it."
+ ],
+ "items": [
+  {
+   "role": "user",
+   "content": "I want to cancel my flight"
+  },
+  {
+   "role": "user",
+   "content": "My confirmation number is LL0EZ6 and the flight is FLT-123."
+  },
+  {
+   "role": "user",
+   "content": "Yes, that's correct. Please cancel it."
+  },
+  {
+   "type": "function_call",
+   "name": "cancel_flight",
+   "arguments": "{\"confirmation_number\": \"LL0EZ6\"}",
+   "call_id": "call_1"
+  },
+  {
+   "type": "function_call_output",
+   "call_id": "call_1",
+   "output": "Flight FLT-123 successfully cancelled for confirmation LL0EZ6"
+  }
+ ],
+ "turn_log": [
+  {
+   "user": "I want to cancel my flight",
+   "state": {
+    "passenger_name": "Taylor Lee",
+    "confirmation_number": "LL0EZ6",
+    "seat_number": "23A",
+    "flight_number": "FLT-123",
+    "account_number": null,
+    "itinerary": [
+     {
+      "flight_number": "FLT-123",
+      "origin": "San Francisco (SFO)",
+      "destination": "Los Angeles (LAX)",
+      "departure": "2024-12-09 16:10",
+      "arrival": "2024-12-09 17:35",
+      "status": "On time and operating as scheduled",
+      "gate": "A10"
+     }
+    ],
+    "baggage_claim_id": null,
+    "compensation_case_id": null,
+    "scenario": "on_time",
+    "vouchers": null,
+    "special_service_note": null,
+    "origin": "San Francisco (SFO)",
+    "destination": "Los Angeles (LAX)"
+   }
+  },
+  {
+   "user": "My confirmation number is LL0EZ6 and the flight is FLT-123.",
+   "state": {
+    "passenger_name": "Taylor Lee",
+    "confirmation_number": "LL0EZ6",
+    "seat_number": "23A",
+    "flight_number": "FLT-123",
+    "account_number": null,
+    "itinerary": [
+     {
+      "flight_number": "FLT-123",
+      "origin": "San Francisco (SFO)",
+      "destination": "Los Angeles (LAX)",
+      "departure": "2024-12-09 16:10",
+      "arrival": "2024-12-09 17:35",
+      "status": "On time and operating as scheduled",
+      "gate": "A10"
+     }
+    ],
+    "baggage_claim_id": null,
+    "compensation_case_id": null,
+    "scenario": "on_time",
+    "vouchers": null,
+    "special_service_note": null,
+    "origin": "San Francisco (SFO)",
+    "destination": "Los Angeles (LAX)"
+   }
+  },
+  {
+   "user": "Yes, that's correct. Please cancel it.",
+   "state": {
+    "passenger_name": "Taylor Lee",
+    "confirmation_number": "LL0EZ6",
+    "seat_number": "23A",
+    "flight_number": "FLT-123",
+    "account_number": null,
+    "itinerary": [
+     {
+      "flight_number": "FLT-123",
+      "origin": "San Francisco (SFO)",
+      "destination": "Los Angeles (LAX)",
+      "departure": "2024-12-09 16:10",
+      "arrival": "2024-12-09 17:35",
+      "status": "On time and operating as scheduled",
+      "gate": "A10"
+     }
+    ],
+    "baggage_claim_id": null,
+    "compensation_case_id": null,
+    "scenario": "on_time",
+    "vouchers": null,
+    "special_service_note": null,
+    "origin": "San Francisco (SFO)",
+    "destination": "Los Angeles (LAX)"
+   }
+  }
+ ],
+ "variant": "fixed"
+}

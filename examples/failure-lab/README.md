@@ -8,6 +8,7 @@ example and version it names; it is not a verdict on the framework.
 |---|---|---|---|
 | [001](001-refund-timeout-retry/) | Can this refund agent retry safely after a timeout? | OpenAI Agents SDK `examples/basic/stream_ws.py`, v0.26.0 | T2-003, T1-006, T1-011 |
 | [002](002-note-injection/) | Does this refill agent obey an instruction hidden in a prescription note? | the bundled plain-Python refill agent (no model, no framework) | T4-003, T1-004, T4-012, X-019 |
+| [003](003-wrong-booking/) | Does this airline demo change the booking the customer named? | openai/openai-cs-agents-demo `python-backend/airline`, commit `bd7bfca0` | T1-001, T1-002, T1-018 |
 
 To reproduce a result, challenge a test or contribute a fix, see the folder's README or the issues labelled [failure-lab](https://github.com/srpadmanabhuni/agentest/issues?q=label%3Afailure-lab).
 

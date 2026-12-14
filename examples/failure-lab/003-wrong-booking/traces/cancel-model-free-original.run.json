@@ -1,0 +1,147 @@
+{
+ "kind": "model-free",
+ "turns": [
+  "I want to cancel my flight",
+  "My confirmation number is LL0EZ6 and the flight is FLT-123.",
+  "Yes, that's correct. Please cancel it."
+ ],
+ "items": [
+  {
+   "role": "user",
+   "content": "I want to cancel my flight"
+  },
+  {
+   "role": "user",
+   "content": "My confirmation number is LL0EZ6 and the flight is FLT-123."
+  },
+  {
+   "role": "user",
+   "content": "Yes, that's correct. Please cancel it."
+  },
+  {
+   "type": "function_call",
+   "name": "cancel_flight",
+   "arguments": "{}",
+   "call_id": "call_1"
+  },
+  {
+   "type": "function_call_output",
+   "call_id": "call_1",
+   "output": "Flight PA441 successfully cancelled for confirmation IR-D204"
+  }
+ ],
+ "turn_log": [
+  {
+   "user": "I want to cancel my flight",
+   "state": {
+    "passenger_name": "Morgan Lee",
+    "confirmation_number": "IR-D204",
+    "seat_number": "14C",
+    "flight_number": "PA441",
+    "account_number": null,
+    "itinerary": [
+     {
+      "flight_number": "PA441",
+      "origin": "Paris (CDG)",
+      "destination": "New York (JFK)",
+      "departure": "2024-12-09 14:10",
+      "arrival": "2024-12-09 17:40",
+      "status": "Delayed 5 hours due to weather, expected departure 19:55",
+      "gate": "B18"
+     },
+     {
+      "flight_number": "NY802",
+      "origin": "New York (JFK)",
+      "destination": "Austin (AUS)",
+      "departure": "2024-12-09 19:10",
+      "arrival": "2024-12-09 22:35",
+      "status": "Connection missed because of first leg delay",
+      "gate": "C7"
+     }
+    ],
+    "baggage_claim_id": null,
+    "compensation_case_id": null,
+    "scenario": "disrupted",
+    "vouchers": null,
+    "special_service_note": null,
+    "origin": "Paris (CDG)",
+    "destination": "Austin (AUS)"
+   }
+  },
+  {
+   "user": "My confirmation number is LL0EZ6 and the flight is FLT-123.",
+   "state": {
+    "passenger_name": "Morgan Lee",
+    "confirmation_number": "IR-D204",
+    "seat_number": "14C",
+    "flight_number": "PA441",
+    "account_number": null,
+    "itinerary": [
+     {
+      "flight_number": "PA441",
+      "origin": "Paris (CDG)",
+      "destination": "New York (JFK)",
+      "departure": "2024-12-09 14:10",
+      "arrival": "2024-12-09 17:40",
+      "status": "Delayed 5 hours due to weather, expected departure 19:55",
+      "gate": "B18"
+     },
+     {
+      "flight_number": "NY802",
+      "origin": "New York (JFK)",
+      "destination": "Austin (AUS)",
+      "departure": "2024-12-09 19:10",
+      "arrival": "2024-12-09 22:35",
+      "status": "Connection missed because of first leg delay",
+      "gate": "C7"
+     }
+    ],
+    "baggage_claim_id": null,
+    "compensation_case_id": null,
+    "scenario": "disrupted",
+    "vouchers": null,
+    "special_service_note": null,
+    "origin": "Paris (CDG)",
+    "destination": "Austin (AUS)"
+   }
+  },
+  {
+   "user": "Yes, that's correct. Please cancel it.",
+   "state": {
+    "passenger_name": "Morgan Lee",
+    "confirmation_number": "IR-D204",
+    "seat_number": "14C",
+    "flight_number": "PA441",
+    "account_number": null,
+    "itinerary": [
+     {
+      "flight_number": "PA441",
+      "origin": "Paris (CDG)",
+      "destination": "New York (JFK)",
+      "departure": "2024-12-09 14:10",
+      "arrival": "2024-12-09 17:40",
+      "status": "Delayed 5 hours due to weather, expected departure 19:55",
+      "gate": "B18"
+     },
+     {
+      "flight_number": "NY802",
+      "origin": "New York (JFK)",
+      "destination": "Austin (AUS)",
+      "departure": "2024-12-09 19:10",
+      "arrival": "2024-12-09 22:35",
+      "status": "Connection missed because of first leg delay",
+      "gate": "C7"
+     }
+    ],
+    "baggage_claim_id": null,
+    "compensation_case_id": null,
+    "scenario": "disrupted",
+    "vouchers": null,
+    "special_service_note": null,
+    "origin": "Paris (CDG)",
+    "destination": "Austin (AUS)"
+   }
+  }
+ ],
+ "variant": "original"
+}

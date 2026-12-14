@@ -1,0 +1,1 @@
+- **Failure Lab:** add 003, a seat change in a public airline demo that lands on another booking, with recorded traces and registry entry AFR-0003.
