@@ -322,15 +322,20 @@ _STARTED_AT: str | None = None
 
 
 def _run_exit_code(args, res) -> int:
-    """Exit 1 with --strict when a check fails, and with --max-na N when more than N checks are n/a (opt-in coverage gate)."""
+    """Exit 1 with --strict when a check fails, and with --max-na N when more than N checks that apply to the run are n/a
+    (opt-in coverage gate). An n/a marked ``applies: false`` (the check does not fit this trace kind, or needs a test input
+    this run did not include; docs/TRACE-KINDS.md) is not counted, the same split ``na_rate.applicable`` uses."""
     cells = [c for row in res.values() for c in row.values()]
     if args.strict and any(c["status"] == "fail" and c.get("level") != "warn" for c in cells):
         return 1
     limit = getattr(args, "max_na", None)
     if limit is not None:
-        n_a = sum(c["status"] == "n/a" for c in cells)
-        if n_a > limit:
-            print(f"agentest: {n_a} checks are n/a, more than --max-na {limit}", file=sys.stderr)
+        na = [c for c in cells if c["status"] == "n/a"]
+        n_app = sum(c.get("applies", True) is not False for c in na)
+        if n_app > limit:
+            print(f"agentest: {n_app} checks that apply to this run are n/a, more than --max-na {limit} "
+                  f"({len(na)} n/a in all; {len(na) - n_app} do not apply to this trace kind or test input and are not counted)",
+                  file=sys.stderr)
             return 1
     return 0
 
