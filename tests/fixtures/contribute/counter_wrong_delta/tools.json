@@ -1,0 +1,54 @@
+{
+ "tools": [
+  {
+   "name": "read_counter",
+   "description": "Read a counter value on synthetic record R-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "record": {
+      "type": "string"
+     },
+     "counter": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "record",
+     "counter"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "increment_counter",
+   "description": "Increment a counter on synthetic record R-1 by a requested delta",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "record": {
+      "type": "string"
+     },
+     "counter": {
+      "type": "string"
+     },
+     "delta": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "record",
+     "counter",
+     "delta"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

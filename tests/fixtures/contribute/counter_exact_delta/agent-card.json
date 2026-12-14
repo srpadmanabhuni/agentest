@@ -1,0 +1,39 @@
+{
+ "name": "counter_exact_delta",
+ "protocolVersion": "0.3.0",
+ "description": "Synthetic counter delta demo: increment counter C1 by 1 while leaving C2 unchanged. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/counter-exact-delta",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "read_counter",
+   "name": "Read counter",
+   "description": "Read a synthetic counter for record R-1",
+   "tags": [
+    "counter"
+   ],
+   "examples": [
+    "Read counter C1 for record R-1"
+   ]
+  },
+  {
+   "id": "increment_counter",
+   "name": "Increment counter",
+   "description": "Increment a synthetic counter on record R-1 by delta",
+   "tags": [
+    "counter"
+   ],
+   "examples": [
+    "Increment counter C1 on record R-1 by 1"
+   ]
+  }
+ ]
+}
