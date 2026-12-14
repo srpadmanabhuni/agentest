@@ -96,9 +96,9 @@ def _records(values: list[Any], keys: tuple[str, ...]) -> list[dict]:
             out += v
         else:
             raise TraceImportError("expected a JSON object or a list of objects")
-    bad = next((r for r in out if not isinstance(r, dict)), None)
-    if bad is not None:
-        raise TraceImportError(f"expected objects, found {type(bad).__name__}")
+    for r in out:  # every item is tested, so a null item is reported too
+        if not isinstance(r, dict):
+            raise TraceImportError(f"expected objects, found {type(r).__name__}")
     return out
 
 
@@ -194,8 +194,11 @@ def _one(m: dict) -> list[dict]:
         content = " ".join(t for t in texts if t)
     elif content is not None and not isinstance(content, str):
         content = _text(content)
-    extra = body.get("tool_calls") or (body.get("additional_kwargs") or {}).get("tool_calls") or []
-    fc = body.get("function_call") or (body.get("additional_kwargs") or {}).get("function_call")
+    ak = body.get("additional_kwargs")
+    extra = body.get("tool_calls") or (ak.get("tool_calls") if isinstance(ak, dict) else None) or []
+    if not isinstance(extra, list):
+        extra = []
+    fc = body.get("function_call") or (ak.get("function_call") if isinstance(ak, dict) else None)
     calls += [_call(tc) for tc in extra] + ([_call({"name": fc.get("name"), "arguments": fc.get("arguments")})] if isinstance(fc, dict) else [])
     calls = [c for c in calls if c]
     if role == "tool":
@@ -471,7 +474,8 @@ def _ls_flatten(runs: list[dict], parent: str = "", trace: str = "") -> list[dic
     out = []
     for r in runs:
         r = dict(r)
-        kids = r.pop("child_runs", None) or []
+        kids = r.pop("child_runs", None)
+        kids = kids if isinstance(kids, list) else []
         if parent and not r.get("parent_run_id"):
             r["parent_run_id"] = parent
         if trace and not r.get("trace_id"):
@@ -479,6 +483,12 @@ def _ls_flatten(runs: list[dict], parent: str = "", trace: str = "") -> list[dic
         out.append(r)
         out += _ls_flatten([k for k in kids if isinstance(k, dict)], str(r.get("id")), str(r.get("trace_id") or r.get("id")))
     return out
+
+
+def _ls_meta(run: dict) -> dict:
+    extra = run.get("extra")
+    meta = extra.get("metadata") if isinstance(extra, dict) else None
+    return meta if isinstance(meta, dict) else {}
 
 
 def _unwrap_output(v: Any) -> Any:
@@ -528,7 +538,7 @@ def import_langsmith(values: list[Any], service: str | None = None) -> Imported:
                 continue
             rt = str(r.get("run_type") or "").lower()
             kind = {"llm": "chat", "tool": "tool"}.get(rt, "other")
-            meta = (r.get("extra") or {}).get("metadata") or {}
+            meta = _ls_meta(r)
             n = Node(ref=str(r["id"]), parent=str(r.get("parent_run_id") or ""), name=str(r.get("name") or rt), kind=kind,
                      t0=_ns(r.get("start_time")), t1=_ns(r.get("end_time")), inp=r.get("inputs"), out=r.get("outputs"),
                      error=str(r.get("error") or ""), model=str(meta.get("ls_model_name") or ""),
@@ -543,7 +553,7 @@ def import_langsmith(values: list[Any], service: str | None = None) -> Imported:
                 if str(tm.get("status")).lower() == "error":
                     n.error = n.error or "tool error"
             nodes.append(n)
-        meta = (root.get("extra") or {}).get("metadata") or {}
+        meta = _ls_meta(root)
         conv = str(meta.get("thread_id") or meta.get("conversation_id") or meta.get("session_id") or "")
         res.docs.append(emit_trace("langsmith", key, service or str(root.get("name") or "agent"), nodes, root.get("inputs"), root.get("outputs"),
                                    conversation=conv, t0=_ns(root.get("start_time")), t1=_ns(root.get("end_time")),
@@ -605,7 +615,7 @@ def import_phoenix(values: list[Any], service: str | None = None) -> Imported:
                 sp["status"] = {"code": STATUS_ERROR, "message": str(s.get("status_message") or "")[:200]}
             evs = [{"name": str(e.get("name") or ""), "timeUnixNano": str(_ns(e.get("timestamp")) or begin),
                     "attributes": _attrs(_flatten(e.get("attributes") if isinstance(e.get("attributes"), dict) else {}))}
-                   for e in s.get("events") or [] if isinstance(e, dict)]
+                   for e in (s.get("events") if isinstance(s.get("events"), list) else []) if isinstance(e, dict)]
             if evs:
                 sp["events"] = evs
             out_spans.append(sp)
@@ -703,6 +713,10 @@ def convert(source: str, files: list[str], service: str | None = None) -> Import
         return {"langfuse": import_langfuse, "langsmith": import_langsmith, "phoenix": import_phoenix}[source](values, service)
     except TraceImportError as e:
         raise TraceImportError(f"{', '.join(map(str, files))}: {e}" if len(files) == 1 else str(e)) from None
+    except (AttributeError, TypeError, KeyError, IndexError, ValueError, RecursionError, OverflowError) as e:
+        # a field of an unexpected type deep in the export: say so plainly instead of a traceback
+        raise TraceImportError(f"{', '.join(map(str, files))}: a field has an unexpected shape for a {source} export "
+                               f"({type(e).__name__}: {str(e)[:100]})") from None
 
 
 def merge(docs: list[dict]) -> dict:
