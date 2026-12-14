@@ -19,9 +19,10 @@ Le clip est un enregistrement non monté de ces deux commandes, d'environ cinq s
 Sortie réelle de `agentest demo --no-color` (exemple fourni `overreach` : une écriture sans confirmation, une suppression d'utilisateur après une rétrogradation de rôle, un décaissement sans approbation) :
 
 ```text
-agentest 3.8.0  ·  bundled sample overreach
+agentest 3.10.0  ·  bundled sample overreach
 
-  88 passed    42 failed    0 n/a
+  87 passed    42 failed    0 n/a
+  n/a = no evidence in the trace for this check; not a pass.
 
   Example findings (5 of 42 failed):
     FAIL  T5-007  Write tools require confirm flag in args
