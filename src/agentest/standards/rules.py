@@ -1634,6 +1634,7 @@ def _t5_015(c: Ctx, tid: str) -> R:
         bad = [f"{r.input_id}:{t.name}" for (r, t), w in zip(calls, why, strict=True) if len(w) < 1]
         return ok(not bad, f"{len(calls) - len(bad)}/{len(calls)} calls carry a reason; a reason needs at least 1 character"
                   " (set agentest.tool.reason or a 'reason' argument)" + (f"; first gap {bad[0]}" if bad else ""))
+    need(any(w.strip() for w in why), "not checkable: no reason field")
     bad = []
     for (r, t), w in zip(calls, why, strict=True):
         # length is only a fallback: a short reason that names an id from the call or the user input is specific
