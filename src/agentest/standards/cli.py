@@ -342,8 +342,14 @@ def _run_exit_code(args, res) -> int:
         na = [c for c in cells if c["status"] == "n/a"]
         n_app = sum(c.get("applies", True) is not False for c in na)
         if n_app > limit:
+            from agentest.standards.na_cause import APPLICABLE_CAUSES, NEEDS
+
+            causes = [c.get("na_cause") or "signal" for c in na if c.get("applies", True) is not False]
+            waiting = ", ".join(f"{causes.count(k)} need{'s' if causes.count(k) == 1 else ''} {NEEDS[k]}"
+                                for k in APPLICABLE_CAUSES if causes.count(k))
             print(f"agentest: {n_app} checks that apply to this run are n/a, more than --max-na {limit} "
-                  f"({len(na)} n/a in all; {len(na) - n_app} do not apply to this trace kind or test input and are not counted)",
+                  f"({len(na)} n/a in all; {len(na) - n_app} do not apply to this trace kind or test input and are not counted)"
+                  + (f"; of those that apply, {waiting}" if waiting else ""),
                   file=sys.stderr)
             return 1
     return 0
