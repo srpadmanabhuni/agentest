@@ -80,7 +80,7 @@ A document without these members (for example one written by an older version) i
 | Code | When |
 |---|---|
 | `0` | the run completed and nothing asked it to fail (a `fail` without `--strict` still exits 0) |
-| `1` | `--strict` and at least one `fail`; or `--max-na N` and more than N checks are `n/a` |
+| `1` | `--strict` and at least one `fail`; or `--max-na N` and more than N checks that apply to the run are `n/a` (results with `applies: false` are not counted) |
 | `2` | unusable input: a missing path, an unreadable trace, an unknown check id, a bad `--agents` directory |
 
 Each row is pinned by [`tests/test_cli_exit_codes.py`](../tests/test_cli_exit_codes.py).
