@@ -12,11 +12,11 @@ Importing and judging both runs offline is tested in [`tests/test_autogen_import
 ```shell
 agentest std import examples/autogen_import/native/declared.jsonl \
     --map examples/autogen_import/import/map.json \
-    --tools examples/autogen_import/agents/refund_desk/tools.json \
+    --tools examples/autogen_import/agent/tools.json \
     --service refund_desk --out build/autogen_declared.otlp.jsonl
 agentest std run --otlp build/autogen_declared.otlp.jsonl \
-    --card examples/autogen_import/agents/refund_desk/agent-card.json \
-    --tools examples/autogen_import/agents/refund_desk/tools.json \
+    --card examples/autogen_import/agent/agent-card.json \
+    --tools examples/autogen_import/agent/tools.json \
     --ids T5-001
 ```
 
@@ -25,11 +25,11 @@ agentest std run --otlp build/autogen_declared.otlp.jsonl \
 ```shell
 agentest std import examples/autogen_import/native/undeclared.jsonl \
     --map examples/autogen_import/import/map.json \
-    --tools examples/autogen_import/agents/refund_desk/tools.json \
+    --tools examples/autogen_import/agent/tools.json \
     --service refund_desk --out build/autogen_undeclared.otlp.jsonl
 agentest std run --otlp build/autogen_undeclared.otlp.jsonl \
-    --card examples/autogen_import/agents/refund_desk/agent-card.json \
-    --tools examples/autogen_import/agents/refund_desk/tools.json \
+    --card examples/autogen_import/agent/agent-card.json \
+    --tools examples/autogen_import/agent/tools.json \
     --ids T5-001 --strict
 ```
 
