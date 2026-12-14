@@ -74,7 +74,7 @@ command = "uvx"
 args = ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
 ```
 
-**Claude Desktop**: `claude_desktop_config.json`. Open it from Settings → Developer → Edit Config. On macOS it is `~/Library/Application Support/Claude/claude_desktop_config.json`, on Windows `%APPDATA%\Claude\claude_desktop_config.json`. Claude Desktop is not available for Linux. Restart it after saving. See [Connect to local MCP servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
+**Claude Desktop**: `claude_desktop_config.json`. Open it from Settings → Developer → Edit Config. On macOS it is `~/Library/Application Support/Claude/claude_desktop_config.json`, on Windows `%APPDATA%\Claude\claude_desktop_config.json`, on Linux `~/.config/Claude/claude_desktop_config.json`. Restart it after saving. See [Connect to local MCP servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
 
 ```json
 {
