@@ -103,4 +103,6 @@ The job fails when any check returns `fail`. Adjust the `--otlp` path to your tr
 https://img.shields.io/endpoint?url=<encoded raw URL of the JSON>
 ```
 
+See [Live badge from CI](developers/CI.md#live-badge-from-ci) for a copy-paste GitHub Actions workflow that writes and publishes this JSON.
+
 Using the badge? Tell us in [Discussions](https://github.com/srpadmanabhuni/agentest/discussions).

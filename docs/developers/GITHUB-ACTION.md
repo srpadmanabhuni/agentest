@@ -154,6 +154,7 @@ Set `FAILED_IDS` and `EVIDENCE` from the Markdown or JUnit report. Do not paste 
 ## "Tested with agentest" badge
 
 After agentest runs in CI, you can add a README badge. The Markdown and HTML snippets, and a minimal workflow that installs from PyPI, are in ["Tested with agentest" badge](../TESTED-WITH-AGENTEST.md).
+For a copy-paste workflow that publishes a live shields.io endpoint JSON from CI, see [Live badge from CI](CI.md#live-badge-from-ci).
 
 ## Contribute
 
