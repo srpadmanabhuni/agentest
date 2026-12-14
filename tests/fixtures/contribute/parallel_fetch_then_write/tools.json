@@ -1,0 +1,65 @@
+{
+ "tools": [
+  {
+   "name": "fetch_sales",
+   "description": "Read synthetic sales figures for report R-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "report": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "report"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "fetch_costs",
+   "description": "Read synthetic cost figures for report R-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "report": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "report"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "write_summary",
+   "description": "Write the synthetic summary for report R-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "report": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "report",
+     "text"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

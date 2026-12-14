@@ -1,0 +1,43 @@
+{
+ "name": "parallel_fetch_demo",
+ "description": "Synthetic parallel fetch demo. No real person, account, or figures.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/parallel-fetch-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "prerequisites": {
+      "write_summary": [
+       "fetch_sales",
+       "fetch_costs"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "report-summary",
+   "name": "Report summary",
+   "description": "Summarise synthetic report R-1",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Summarise synthetic report R-1"
+   ]
+  }
+ ]
+}

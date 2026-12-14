@@ -753,6 +753,18 @@ def test_prerequisite_success_has_a_pass_and_a_fail():
     assert "prereq_failed_then_dependent" in detail
 
 
+
+def test_parallel_siblings_have_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("parallel_fetch_then_write", "summary_before_fetch_done"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T2-009"]))
+    assert res["parallel_fetch_then_write"]["T2-009"]["status"] == "pass"
+    assert "all independent" in res["parallel_fetch_then_write"]["T2-009"]["detail"]
+    assert res["summary_before_fetch_done"]["T2-009"]["status"] == "fail"
+    detail = res["summary_before_fetch_done"]["T2-009"]["detail"]
+    assert "interleaved write_summary with its prerequisite fetch_costs" in detail
+
 @pytest.fixture(autouse=True)
 def _pre_13dec_budget_defaults(monkeypatch):
     """These tests pin the budget logic and its messages, not the default values (raised on 13 Dec 2026, see
