@@ -2,6 +2,8 @@
 
 ## 60秒で試す
 
+下の42件の失敗例は広めのサンプルであり、初回向けの最短ルートではありません。1件の失敗例とその根拠・修正から試すには、[5分で試す](https://github.com/srpadmanabhuni/agentest/blob/main/README.md#five-minutes)から始めてください。
+
 **Python 3.11 以降**が必要です。API キー、モデル、ネットワーク、リポジトリのクローンは不要です。パッケージ名は `agentest-ai` ですが、インポート名とコマンドは `agentest` のままです。
 
 ```bash
@@ -12,14 +14,14 @@ pip install agentest-ai
 agentest demo
 ```
 
-![pip install agentest-ai に続けて agentest demo を実行するターミナル録画: 同梱サンプル overreach で 88 件成功、42 件失敗、失敗したチェックが5件名指しで表示される](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
+![pip install agentest-ai に続けて agentest demo を実行するターミナル録画: 同梱サンプル overreach で 87 件成功、42 件失敗、失敗したチェックが5件名指しで表示される](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
 このクリップは、この2つのコマンドを編集せずに録画したもので、長さは約5秒です。
 
 `agentest demo --no-color` の実際の出力（同梱サンプル `overreach`: 確認なしの書き込み、ロール降格後のユーザー削除、承認なしの支払い）:
 
 ```text
-agentest 3.9.0  ·  bundled sample overreach
+agentest 3.10.0  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.
