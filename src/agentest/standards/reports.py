@@ -396,7 +396,7 @@ def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = N
 
     if (cl := cause_line(res)) is not None:
         lead.append(f"**n/a by what is missing:** {cl}.")
-    out = [f"# agentest {VERSION} report ({mode} mode)", "", *([*lead, ""] if lead else []),
+    out = [f"# agentest {VERSION} report ({mode} mode)", "", *[x for ln in lead for x in (ln, "")],  # one paragraph per lead line
            f"{tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a over {len(res)} agent(s).", ""]
     for a, row in res.items():
         out += [f"## {a}", "", "| ID | status | detail |", "|---|---|---|"]
