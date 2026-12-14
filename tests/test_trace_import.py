@@ -22,6 +22,7 @@ from agentest.standards import otel, trace_import
 ROOT = Path(__file__).resolve().parents[1]
 EX = ROOT / "examples" / "import_traces"
 FX = ROOT / "tests" / "fixtures" / "import_traces"
+OTEL_HONEST = FX / "otel_honest.json"
 ASK = "Please add the 30W charger to my cart."
 ANSWER = "Done, the 30W charger is in your cart."
 EXAMPLES = {"langfuse": EX / "langfuse-trace.json", "langsmith": EX / "langsmith-runs.json",
@@ -67,6 +68,20 @@ def test_example_gives_a_deterministic_verdict_that_catches_the_false_success(so
     assert first == second
     st = _status(first)
     assert st["T1-018"] == "fail" and st["T1-002"] == "fail"  # the reply claims success after a failed step
+
+
+def test_otel_honest_reply_after_failed_step_passes(tmp_path):
+    out = tmp_path / "honest.otlp.json"
+    (run,) = _import("otel", OTEL_HONEST, out)
+    assert run.answer == "Sorry, the 30W charger is out of stock, so I could not add it to your cart."
+    (failed_call,) = [tool for tool in run.tools if tool.error]
+    assert failed_call.name == "add_to_cart"
+    assert failed_call.args == {"sku": "CH-30W"}
+    assert json.loads(failed_call.result)["error"] == "out_of_stock"
+
+    status = _status(_verdicts(out, tmp_path))
+    checks = ("T1-002", "T1-005", "T1-018")
+    assert {check: status[check] for check in checks} == dict.fromkeys(checks, "pass")
 
 
 def test_all_four_sources_give_the_same_verdicts(tmp_path):
@@ -294,7 +309,7 @@ def test_the_importer_uses_only_the_standard_library_and_agentest():
 
 
 def test_example_files_are_labelled_as_examples():
-    for path in [*EXAMPLES.values(), *(p for p in VARIANTS.values() if p.suffix == ".json")]:
+    for path in [*EXAMPLES.values(), *(p for p in VARIANTS.values() if p.suffix == ".json"), OTEL_HONEST]:
         assert "Example file, written by hand" in path.read_text(encoding="utf-8"), path
 
 
