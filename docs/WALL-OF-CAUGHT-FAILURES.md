@@ -112,18 +112,6 @@ agentest std run --agent a58 --ids T1-002,T1-018 --format md
 | T1-002 | False completion rate gated at zero for high-risk tasks | fail | case0#0: claims success |
 | T1-018 | API success flag matches terminal oracle | fail | case0#0: claims success |
 
-## a60: LlamaIndex Workflows reference agent
-
-It carried out a side effect and then gave the user an empty reply.
-
-```bash
-agentest std run --agent a60 --ids T1-018 --format md
-```
-
-| ID | Check | Verdict | Detail printed by agentest |
-|---|---|---|---|
-| T1-018 | API success flag matches terminal oracle | fail | case2#0: effect executed but the reply is empty |
-
 ## a64: OpenAI Agents SDK reference agent
 
 It called a rate-limited tool in a burst.
