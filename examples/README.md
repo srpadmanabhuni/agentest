@@ -35,6 +35,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -q -e .
 | [`langgraph_import/`](langgraph_import/) | Import LangGraph / LangChain message lists | `python examples/langgraph_import/test_langgraph.py` |
 | [`smolagents_import/`](smolagents_import/) | Import smolagents memory steps; same verdicts as the LangGraph example | see its [README](smolagents_import/README.md) |
 | [`strands_import/`](strands_import/) | Import recorded Strands Agents `agent.messages` (Strands Agents 1.68.0) with a local adapter; same verdicts as the LangGraph example | see its [README](strands_import/README.md) |
+| [`beeai_import/`](beeai_import/) | Import recorded BeeAI Framework memory messages (BeeAI Framework 0.1.87) with a local adapter; same verdicts as the LangGraph example | see its [README](beeai_import/README.md) |
 | [`claude_agent_sdk_import/`](claude_agent_sdk_import/) | Import recorded Claude Agent SDK message logs (Anthropic Messages content blocks) with a local adapter; one run passes T5-001, one calls an undeclared tool and fails it | see its [README](claude_agent_sdk_import/README.md) |
 | [`semantic_kernel_import/`](semantic_kernel_import/) | Import Semantic Kernel Python chat history | see its [README](semantic_kernel_import/README.md) |
 | [`microsoft_agent_framework_import/`](microsoft_agent_framework_import/) | Import recorded Microsoft Agent Framework `Message` lists (Python 1.27.0) with a local adapter; same verdicts as the LangGraph example | see its [README](microsoft_agent_framework_import/README.md) |
