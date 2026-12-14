@@ -4,6 +4,8 @@ If you check your agent's traces with agentest, you can add this badge to your R
 
 [![tested with agentest](https://img.shields.io/badge/tested%20with-agentest-2ea44f)](https://github.com/srpadmanabhuni/agentest)
 
+Want a badge written from your own run with one command? See [Add a "tested with agentest" badge](BADGE.md).
+
 ## Copy the snippet
 
 Markdown:

@@ -182,6 +182,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 * [Wall of caught failures](WALL-OF-CAUGHT-FAILURES.md): real failures agentest flagged in recorded runs of the bundled reference agents, each with a one-command repro from PyPI.
 * [Use cases](../examples/use_cases/README.md): one recorded failure per case, with the check, the command and the printed result. Full tables stay on the wall.
 * [Agentic evals challenge](../challenge/README.md): 20 example traces to diagnose, with a [leaderboard](../challenge/LEADERBOARD.md) for contributor week (23 to 30 November 2026).
+* [Add a "tested with agentest" badge](BADGE.md): `agentest scan` judges your traces and writes a badge for your README.
 * ["Tested with agentest" badge](TESTED-WITH-AGENTEST.md): a badge and a snippet you can copy into your README.
 * [Adopters](ADOPTERS.md): how to share a run in [Show and tell](https://github.com/srpadmanabhuni/agentest/discussions/categories/show-and-tell) ([Discussion #265](https://github.com/srpadmanabhuni/agentest/discussions/265)).
 * [Roadmap](ROADMAP.md), pinned as [issue #272](https://github.com/srpadmanabhuni/agentest/issues/272). Suggestions: [Discussion #80](https://github.com/srpadmanabhuni/agentest/discussions/80).
