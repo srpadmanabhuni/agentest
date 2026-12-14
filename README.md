@@ -2,7 +2,7 @@
 
 agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
-**Test what your agent did, not what it said.** agentest reads the recorded trace of a tool-using agent and checks it against 165 tests: unearned success claims, unauthorized tool calls, prompt injection and personal-data leaks. Offline, deterministic, no LLM judge. Open source, by AiEnsured agentest, an Agentic AI Testing platform.
+**Test what your agent did, not what it said.** agentest is an open-source (Apache-2.0) pytest plugin that checks what AI agents actually did, from their recorded traces, offline and deterministically, with no LLM as a judge. It runs rule-based tests on the trace of a tool-using agent: unearned success claims, unauthorized tool calls, prompt injection and personal-data leaks. Open source, agentest, built by [AiEnsured](https://www.aiensured.com/). Home page: [aiensured.com/agentic-ai](https://www.aiensured.com/agentic-ai/).
 
 ```bash
 pip install agentest-ai
@@ -33,9 +33,9 @@ The reply said the 30W charger was added to the cart, but the trace has no `add_
 
 ![Terminal recording: pip install agentest-ai, then agentest std run on the bundled a22 sample trace reports T1-018 fail, case2#0 claims success](docs/assets/readme-first-run.gif)
 
-If agentest catches something for you, a star helps other developers find it.
+If agentest catches (or misses) something on your traces, tell us in [Show and tell](https://github.com/srpadmanabhuni/agentest/discussions/265).
 
-**Next:** [Start here](docs/START_HERE.md) (install to your own trace) · [Docs site](https://srpadmanabhuni.github.io/agentest/) · [pytest plugin](docs/integrations/pytest.md) · [Free trace audit](docs/TRACE-AUDIT.md) (paste a trace in an issue, get a report) · [MCP server](docs/MCP.md) (let your coding agent check traces) · [Import traces you already have](docs/integrations/import-traces.md)
+**Next:** [Start here](docs/START_HERE.md) (install to your own trace) · [Home page](https://www.aiensured.com/agentic-ai/) · [Docs site](https://srpadmanabhuni.github.io/agentest/) · [pytest plugin](docs/integrations/pytest.md) · [Free trace audit](docs/TRACE-AUDIT.md) (paste a trace in an issue, get a report) · [MCP server](docs/MCP.md) (let your coding agent check traces) · [Import traces you already have](docs/integrations/import-traces.md)
 
 **On your own agent:**
 
@@ -301,6 +301,43 @@ agentest runs deterministic checks on recorded traces. It judges only what the t
 - The bundled reference-agent traces come from a small local model (Qwen2.5-7B-Instruct) with one to three runs per input.
 
 Use it when you care about what the agent did: the tools it called, their order, the state it left behind, and whether a success claim is backed by the trace. More limits: [How it works](https://github.com/srpadmanabhuni/agentest/blob/main/docs/HOW-IT-WORKS.md).
+
+## FAQ
+
+### How do I test an AI agent without an LLM as a judge?
+Record the agent's run as an OpenTelemetry GenAI trace and let agentest check the trace against fixed rules. No model is called at evaluation time, so the same trace always gives the same verdict, and each check returns `pass`, `fail` or `n/a` with a detail line naming the evidence. Try it with `pip install agentest-ai` and `agentest std run --otlp your-trace.otlp.json --format md`.
+
+### How do I test tool calls, MCP servers and A2A agents in CI?
+Run agentest over the traces your agent already records. It reads tool-call spans, MCP tool lists and A2A AgentCards, exits non-zero when a check fails, and can write JUnit, SARIF, JSON, HTML or Markdown reports. The [GitHub Action](https://github.com/srpadmanabhuni/agentest/blob/main/docs/developers/GITHUB-ACTION.md) wraps this for pull requests, and the [MCP guide](https://github.com/srpadmanabhuni/agentest/blob/main/docs/MCP.md) shows how to let a coding agent run the checks too.
+
+### How is agentest different from DeepEval, Ragas, promptfoo and Inspect AI?
+Those tools mostly score model outputs, often with an LLM judge, or run the agent against a dataset. agentest does not run your agent: it checks a recorded trace for what the agent did (tools called, arguments, order, end state, and whether a success claim is backed by the trace). Many teams use both kinds of tool; see the [comparison pages](https://srpadmanabhuni.github.io/agentest/compare/) for a sourced, side-by-side look, including where each tool is the better fit.
+
+### Does agentest need API keys or a network connection?
+No. It runs locally with no API key and no model, and the package has one runtime dependency (PyYAML). Importing an export from Langfuse, LangSmith or Phoenix also happens on your machine, and nothing is sent anywhere.
+
+### Which agent frameworks does it work with?
+Any framework that records OpenTelemetry GenAI spans, or whose traces you can export and import. There are guides for [LangGraph](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/langgraph.md), [OpenAI Agents SDK](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/openai-agents-sdk.md), [CrewAI](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/crewai.md), [AutoGen](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/autogen.md), [smolagents](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/smolagents.md), [LlamaIndex](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/llamaindex.md), [Pydantic AI](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/pydantic-ai.md), [Google ADK](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/google-adk.md) and more, and `agentest import` converts [Langfuse, LangSmith, Phoenix and OpenTelemetry exports](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/import-traces.md).
+
+### How do I use agentest with pytest?
+Install `agentest-ai`; pytest loads the plugin by itself. Mark a test with the trace and the checks that must pass, for example `@pytest.mark.agentest(trace="run.otlp.json", checks=["T1-005", "T1-018"])`, and a failing check fails the test and prints its evidence. More patterns are in the [pytest guide](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/pytest.md).
+
+### How do I add a check of my own?
+A check is a Python function registered with `@rule(ID, what=...)` that reads the normalised run (tool calls, approvals, answer, final state) and returns a verdict; when the trace lacks the evidence it returns `n/a`, never a silent pass. The [Author Guide](https://github.com/srpadmanabhuni/agentest/blob/main/docs/AUTHOR-GUIDE.md) has worked examples, and [CONTRIBUTING](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTING.md) explains the pull-request path.
+
+### What does agentest not do?
+It does not judge tone, style or reasoning quality, it does not run or probe a live agent, and a passing run is not certification. See [When not to use agentest](#when-not-to-use-agentest) above.
+
+## Compared with
+
+| Tool | What it is | Comparison |
+|---|---|---|
+| Promptfoo | Open-source CLI and library for evaluating and red-teaming LLM apps | [agentest vs Promptfoo](https://srpadmanabhuni.github.io/agentest/compare/promptfoo.html) |
+| DeepEval | Open-source LLM evaluation framework that plugs into pytest | [agentest vs DeepEval](https://srpadmanabhuni.github.io/agentest/compare/deepeval.html) |
+| Ragas | Library of LLM-driven and non-LLM metrics for LLM applications | [agentest vs Ragas](https://srpadmanabhuni.github.io/agentest/compare/ragas.html) |
+| Giskard | Open-source LLM testing library, plus a separate enterprise Hub | [agentest vs Giskard](https://srpadmanabhuni.github.io/agentest/compare/giskard.html) |
+| LangSmith | Hosted platform for tracing, datasets and evaluation | [agentest vs LangSmith](https://srpadmanabhuni.github.io/agentest/compare/langsmith.html) |
+| Inspect AI | Evaluation framework for running agents against datasets and scoring results | [agentest, DeepEval, Inspect AI](https://srpadmanabhuni.github.io/agentest/agentest-deepeval-inspect-ai.html) |
 
 ## Contribute
 
