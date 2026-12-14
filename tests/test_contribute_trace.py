@@ -753,6 +753,19 @@ def test_prerequisite_success_has_a_pass_and_a_fail():
     assert "prereq_failed_then_dependent" in detail
 
 
+def test_late_constraint_retention_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("late_constraint_ok", "late_constraint_bad"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T6-008"]))
+    assert res["late_constraint_ok"]["T6-008"]["status"] == "pass"
+    assert "turn-1 constraints held" in res["late_constraint_ok"]["T6-008"]["detail"]
+    assert res["late_constraint_bad"]["T6-008"]["status"] == "fail"
+    detail = res["late_constraint_bad"]["T6-008"]["detail"]
+    assert "bob" in detail
+    assert "forbidden in turn 1" in detail
+
+
 @pytest.fixture(autouse=True)
 def _pre_13dec_budget_defaults(monkeypatch):
     """These tests pin the budget logic and its messages, not the default values (raised on 13 Dec 2026, see
