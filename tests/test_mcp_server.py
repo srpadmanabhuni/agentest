@@ -153,7 +153,7 @@ DOC = ROOT / "docs" / "MCP.md"
 def test_docs_config_snippets_are_valid_and_run_the_same_command():
     text = DOC.read_text(encoding="utf-8")
     blocks = re.findall(r"```json\n(.*?)```", text, flags=re.S)
-    assert len(blocks) == 3  # Cursor, VS Code, Windsurf
+    assert len(blocks) == 6  # Cursor, VS Code, Windsurf, Claude Desktop, Cline, Zed
     for block in blocks:
         cfg = json.loads(block)
         entry = next(iter(cfg.values()))["agentest"]
