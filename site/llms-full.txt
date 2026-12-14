@@ -652,6 +652,7 @@ agentest std import examples/agnostic_demo/native/refill_bot.jsonl --map example
 - `--format`: choices json, junit, sarif, md, html, csv.
 - `--run-id`.
 - `--badge-out`.
+- `--card-out`.
 - `--otlp`: one or more values.
 - `--from`: one or more values.
 - `--declaration`.

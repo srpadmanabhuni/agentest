@@ -131,6 +131,8 @@ def build_parser() -> argparse.ArgumentParser:
                          "pass the same ID to two runs to join their documents. Off by default, so output stays byte-stable")
     sd.add_argument("--badge-out", default=None, metavar="FILE",
                     help="run: also write a self-contained 'tested with agentest' SVG badge from the verdicts")
+    sd.add_argument("--card-out", default=None, metavar="FILE",
+                    help="run: also write an SVG result card with counts and up to three failure details")
     sd.add_argument("--otlp", nargs="+", default=None, help="run: judge plain OTLP trace files (OTLP/JSON .json/.jsonl, OTLP/protobuf .pb)")
     sd.add_argument("--from", dest="from_source", default=None, nargs="+", metavar=("SOURCE", "FILE"), action=_FromAction,
                     help="run/validate: the trace files given as arguments are exports from this source; they are converted in memory first (same as 'agentest import' then --otlp)")
