@@ -392,6 +392,13 @@ def cmd_std(args) -> int:
         ags = {args.agent: ags[args.agent]}
     if args.action in ("validate", "run"):
         _semconv_notes(ags, sys.stdout if args.action == "validate" else sys.stderr)
+    fragments: list[dict] = []
+    if args.action in ("validate", "run"):
+        from agentest.standards.trace_shape import format_warning, warnings_for
+
+        fragments = warnings_for(ags)  # a run split across trace ids: say so, verdicts unchanged
+        for w in fragments:
+            print(format_warning(w), file=sys.stdout if args.action == "validate" else sys.stderr)
     if args.action == "validate":
         bad = {k: e for k, a in ags.items() if (e := metadata.validate(a))}
         for k, e in bad.items():
@@ -463,9 +470,11 @@ def cmd_std(args) -> int:
         if rid:  # opt-in, so the same verdicts still give the same bytes by default
             run_block = {"run_id": _RUN_ID if rid == "auto" else rid, "started_at": _STARTED_AT or reports.iso_now(),
                          "finished_at": reports.iso_now()}
-        out = {"json": lambda: json.dumps(reports.to_versioned_json(res, args.mode, trials, selection=selection, run=run_block), indent=1),
+        out = {"json": lambda: json.dumps(reports.to_versioned_json(res, args.mode, trials, selection=selection, run=run_block,
+                                                               warnings=fragments), indent=1),
                "junit": lambda: reports.to_junit(res, args.mode), "sarif": lambda: json.dumps(reports.to_sarif(res, args.mode), indent=1),
-               "md": lambda: reports.to_markdown(res, args.mode, trials, declared), "html": lambda: reports.to_html(res, args.mode, trials, declared),
+               "md": lambda: reports.to_markdown(res, args.mode, trials, declared, warnings=fragments),
+               "html": lambda: reports.to_html(res, args.mode, trials, declared, warnings=fragments),
                "csv": lambda: "agent,id,status,detail\n" + "".join(f'{a},{i},{c["status"]},"{c["detail"].replace(chr(34), chr(39))}"\n' for a, row in res.items() for i, c in row.items())}[fmt]()
         if not args.out:  # report to stdout, so it can be piped
             print(out)

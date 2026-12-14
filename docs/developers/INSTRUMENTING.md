@@ -15,6 +15,8 @@ agentest needs OTLP/JSON traces that follow the OTel GenAI semantic conventions
 
 One trace per run. The root span is `invoke_agent`; each tool call is a child `execute_tool` span.
 
+A run whose spans arrive under more than one trace id is judged as several partial runs, and the ordering and approval checks then fire on the fragments. `agentest std run` warns when it sees that shape (a parent span in another trace, overlapping traces whose roots carry the same `agentest.input.id` and rep, or the same `gen_ai.conversation.id`, or a trace whose root is a tool call), on stderr, in the Markdown and HTML reports, and as `warnings` in `--format json` ([INTEROP.md](../INTEROP.md)). The verdicts do not change; fix the trace so one run writes one trace id.
+
 | Span | Required attributes | Recommended |
 |---|---|---|
 | root `invoke_agent <name>` | `gen_ai.operation.name=invoke_agent`, `gen_ai.agent.name` | `gen_ai.input.messages`, `gen_ai.output.messages`, `gen_ai.conversation.id` (input id) |
