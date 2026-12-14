@@ -1,0 +1,11 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "retry_after_read",
+  "description": "Update a synthetic record after a tool error.",
+  "url": "https://example.invalid/retry_after_read",
+  "version": "1.0.0",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [{"id": "update", "name": "Update", "description": "Update a record", "tags": ["records"]}]
+}

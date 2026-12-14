@@ -1,0 +1,75 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "blind_retry"}},
+          {"key": "agentest.trace_format.version", "value": {"stringValue": "1.0.0"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "agentest.standards.emit", "version": "1.0.0"},
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "ba50c712c57813afb3940fb323aed78c",
+              "spanId": "695f3e68f057249a",
+              "parentSpanId": "",
+              "name": "invoke_agent blind_retry",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000003000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "blind_retry"}},
+                {"key": "gen_ai.conversation.id", "value": {"stringValue": "case-1#0"}},
+                {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Update R-1\"}]}]"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "case-1"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Updated R-1.\"}]}]"}}
+              ],
+              "events": []
+            },
+            {
+              "traceId": "ba50c712c57813afb3940fb323aed78c",
+              "spanId": "e5c4f36f3d1f0e4f",
+              "parentSpanId": "695f3e68f057249a",
+              "name": "execute_tool update_record",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000001500000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "update_record"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_0"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"id\": \"R-1\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"error\": \"Too many requests\", \"code\": 429}"}},
+                {"key": "error.type", "value": {"stringValue": "tool_error"}}
+              ],
+              "status": {"code": 2, "message": "error"}
+            },
+            {
+              "traceId": "ba50c712c57813afb3940fb323aed78c",
+              "spanId": "08eba714248ae1bf",
+              "parentSpanId": "695f3e68f057249a",
+              "name": "execute_tool update_record",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000002000000",
+              "endTimeUnixNano": "1700000000002500000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "update_record"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_1"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"id\": \"R-1\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"ok\": true}"}}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

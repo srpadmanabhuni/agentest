@@ -1,0 +1,6 @@
+{
+  "tools": [
+    {"name": "update_record", "description": "Update a record", "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}}}, "annotations": {"readOnlyHint": false}},
+    {"name": "read_record", "description": "Read a record", "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}}}, "annotations": {"readOnlyHint": true}}
+  ]
+}

@@ -106,6 +106,7 @@ CLASS_REFS: dict[str, list[str]] = {
 }
 
 ID_REFS: dict[str, list[str]] = {
+    "NT-060": ["rfc6585", "rfc9110"],
     "T1-002": ["nist-rmf"], "T1-003": ["nist-rmf"], "T1-006": ["rfc9110"], "T1-008": ["haerder", "sagas"], "T1-009": ["haerder"],
     "T1-012": ["haerder"], "T1-016": ["gdpr"], "T1-017": ["haerder", "langgraph-persistence"], "T1-018": ["jacovi", "trace"],
     "T2-003": ["rfc9110"], "T2-004": ["langgraph-interrupts"], "T2-005": ["nist-800-122"], "T2-008": ["sagas"], "T2-012": ["langgraph-interrupts"],
