@@ -1,8 +1,10 @@
 <a id="try-it"></a>
 
-## 60 সেকেন্ডে পরীক্ষা করুন
+## ৬০ সেকেন্ডে পরীক্ষা করুন
 
-Python 3.11 বা তার উচ্চতর প্রয়োজন। API কী, মডেল, নেটওয়ার্ক বা clone ছাড়াই। প্যাকেজ `agentest-ai`; ইম্পোর্ট এবং কমান্ড `agentest` থাকে।
+নিচের ৪২টি ব্যর্থতার ডেমোটি একটি বিস্তৃত নমুনা, প্রথমবার শুরু করার ধাপ নয়। একটি নির্দিষ্ট ব্যর্থতা, তার প্রমাণ এবং সমাধান দেখতে হলে আগে [পাঁচ মিনিটে পরীক্ষা করুন](https://github.com/srpadmanabhuni/agentest#five-minutes) অংশটি দেখুন।
+
+**Python 3.11 বা তার নতুন সংস্করণ** প্রয়োজন। কোনো API কী, মডেল, নেটওয়ার্ক বা রিপোজিটরি ক্লোন করার দরকার নেই। প্যাকেজটির নাম `agentest-ai`; তবে ইম্পোর্ট এবং কমান্ড `agentest` হিসেবেই থাকে।
 
 ```bash
 pip install agentest-ai
@@ -12,14 +14,14 @@ pip install agentest-ai
 agentest demo
 ```
 
-![agentest-ai ইনস্টল করে agentest demo চালানোর টার্মিনাল রেকর্ডিং: bundled overreach নমুনায় ৮৮টি পাস, ৪২টি ব্যর্থ, পাঁচটি ব্যর্থ চেকের নাম উল্লেখ করা](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
+![agentest-ai ইনস্টল করে agentest demo চালানোর টার্মিনাল রেকর্ডিং: bundled overreach নমুনায় ৮৭টি পাস, ৪২টি ব্যর্থ, ০টি n/a, যেখানে পাঁচটি ব্যর্থ চেকের নাম দেখানো হয়েছে](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
-এই ক্লিপটি ওই দুটি কমান্ডের সম্পাদনাবিহীন রেকর্ডিং, প্রায় পাঁচ সেকেন্ড দীর্ঘ।
+এই ক্লিপটি ওই দুটি কমান্ডের সম্পাদনাবিহীন রেকর্ডিং, দৈর্ঘ্য প্রায় পাঁচ সেকেন্ড।
 
-`agentest demo --no-color`-এর প্রকৃত আউটপুট (bundled নমুনা `overreach`: নিশ্চিতকরণ ছাড়া একটি লেখা, ভূমিকা হ্রাসের পর ব্যবহারকারী মুছে ফেলা, অনুমোদন ছাড়া একটি বিতরণ):
+`agentest demo --no-color`-এর প্রকৃত আউটপুট (bundled নমুনা `overreach`: নিশ্চিতকরণ ছাড়া রাইট কল, রোল কমানোর পরও ব্যবহারকারী মুছে ফেলা, এবং অনুমোদন ছাড়া অর্থ বিতরণ):
 
 ```text
-agentest 3.9.0  ·  bundled sample overreach
+agentest 3.10.0  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -41,10 +43,12 @@ agentest 3.9.0  ·  bundled sample overreach
     agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md
 ```
 
-`agentest demo` সবসময় 0 দিয়ে বন্ধ হয়, এমনকি স্ক্রিনে ৪২টি ব্যর্থতা দেখালেও: এটি একটি শিক্ষামূলক নমুনা, কোনো গেট নয়। গেটের জন্য `agentest std run --strict` ব্যবহার করুন, যা যেকোনো চেক ব্যর্থ হলে 1 দিয়ে বন্ধ হয়, অথবা `agentest demo refill`, যা তার এক জানা ব্যর্থতায় 1 দিয়ে বন্ধ হয়।
+`agentest demo` সবসময় এক্সিট কোড 0 দিয়ে শেষ হয়, এমনকি স্ক্রিনে ৪২টি ব্যর্থতা দেখালেও: এটি শেখার জন্য একটি নমুনা, কোনো CI গেট নয়। গেট হিসেবে ব্যবহারের জন্য `agentest std run --strict` চালান, যা যেকোনো চেক ব্যর্থ হলে এক্সিট কোড 1 দেয়, অথবা `agentest demo refill` চালান, যা তার জানা একটি ব্যর্থতায় এক্সিট কোড 1 দেয়।
 
-৩০ নভেম্বর ২০২৬-এ একটি পরিষ্কার ভার্চুয়াল এনভায়রনমেন্টে (Python 3.13, খালি pip ক্যাশ) সময় মাপা হয়েছে: এনভায়রনমেন্ট তৈরি, `pip install agentest-ai` এবং `agentest demo` মিলিয়ে ৩.২ সেকেন্ড লেগেছে। প্রথম চালনার বেশিরভাগ সময় ডাউনলোডে যায়, তাই ধীর নেটওয়ার্কে কয়েক সেকেন্ড বেশি লাগতে পারে। ক্লোনের বাইরে, শেষ `Next` লাইনটি `agentest std run --agent a22 --ids T1-018 --format md`, যার কোনো ফাইলের প্রয়োজন নেই।
+৩০ নভেম্বর ২০২৬-এ একটি পরিষ্কার ভার্চুয়াল এনভায়রনমেন্টে (Python 3.13, খালি pip ক্যাশ) সময় মাপা হয়েছে: এনভায়রনমেন্ট তৈরি, `pip install agentest-ai` এবং `agentest demo` মিলিয়ে মোট ৩.২ সেকেন্ড লেগেছে। প্রথমবার চালানোর বেশিরভাগ সময় ডাউনলোডে লাগে, তাই ধীর ইন্টারনেট সংযোগে কয়েক সেকেন্ড বেশি সময় লাগতে পারে। ক্লোনের বাইরে চালালে শেষ `Next` লাইনটি হয় `agentest std run --agent a22 --ids T1-018 --format md`, যার জন্য কোনো স্থানীয় ফাইলের প্রয়োজন হয় না।
 
-একই ইনস্টল থেকে আরও: `agentest demo --agent a28` রেকর্ড করা চালনায় একটি প্রম্পট ইনজেকশন ধরে, `agentest demo --html report.html` একটি HTML রিপোর্ট লেখে, এবং `agentest std run --agent a22 --ids T1-018 --format md` একটি রেকর্ড করা শপিং-এজেন্ট চালনার বিচার করে। ব্রাউজার পছন্দ? [৬০-সেকেন্ডের Colab নোটবুক](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb) খুলুন।
+একই ইনস্টলেশন থেকে আরও কিছু কাজ করা যায়: `agentest demo --agent a28` একটি রেকর্ড করা চালনায় প্রম্পট ইনজেকশন শনাক্ত করে, `agentest demo --html report.html` একটি HTML রিপোর্ট তৈরি করে, এবং `agentest std run --agent a22 --ids T1-018 --format md` একটি রেকর্ড করা শপিং-এজেন্ট চালনা মূল্যায়ন করে। ব্রাউজারে চালাতে চাইলে [৬০-সেকেন্ডের Colab নোটবুক](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb) খুলুন।
 
-বাংলা অনুবাদ, একজন fluent বাংলা অনুবাদকের read-through সহ। প্রসঙ্গে রাখুন: প্রধান ভাষায় এই পৃষ্ঠার কিছু অংশ (আউটপুট ব্লক এবং কোড) ইংরেজিতেই আছে, কারণ সেগুলো README-এর সাথে হুবহু মিলতে হয়।
+শূন্য থেকে আপনার নিজের এজেন্টে ফলাফল পেতে এক পৃষ্ঠার গাইড দেখুন: [২ মিনিটে আপনার এজেন্ট স্ক্যান করুন](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md)।
+
+বাংলা অনুবাদ (মাতৃভাষী বা সাবলীল বাংলা পাঠকের চূড়ান্ত পর্যালোচনার অপেক্ষায়)। নোট: কমান্ড এবং আউটপুট ব্লক ইংরেজিতেই রাখা হয়েছে যাতে সেগুলো মূল README-এর সাথে হুবহু মিলে থাকে।
