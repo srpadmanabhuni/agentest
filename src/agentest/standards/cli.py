@@ -444,6 +444,8 @@ def cmd_std(args) -> int:
     if getattr(args, "badge_out", None) and args.action == "run":
         # A pure function of the verdicts: the same run always writes the same bytes (#593).
         Path(args.badge_out).write_text(reports.to_badge_svg(res), encoding="utf-8")
+    if getattr(args, "card_out", None) and args.action == "run":
+        Path(args.card_out).write_text(reports.to_card_svg(res), encoding="utf-8")
     declared = {k for k, a in ags.items() if getattr(a, "declaration", None) is not None}
     fmt = getattr(args, "format", None)
     if fmt:
