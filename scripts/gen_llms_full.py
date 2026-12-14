@@ -26,6 +26,23 @@ README = ROOT / "README.md"
 INSTALL = ROOT / "docs" / "INSTALL-AND-QUICKSTART.md"
 
 
+def _readme_for_bundle() -> str:
+    """The README without its FAQ and comparison sections.
+
+    Those sections name other tools by design; the bundle stays about agentest,
+    and the tool-by-tool pages are listed in llms.txt instead.
+    """
+    text = README.read_text(encoding="utf-8").rstrip()
+    out: list[str] = []
+    skip = False
+    for line in text.split("\n"):
+        if line.startswith("## "):
+            skip = line.strip() in ("## FAQ", "## Compared with")
+        if not skip:
+            out.append(line)
+    return "\n".join(out)
+
+
 def _ids() -> list[str]:
     from agentest.standards.catalog import ALL_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
 
@@ -162,7 +179,7 @@ def build() -> str:
     lines.append("")
     lines.append("## README")
     lines.append("")
-    lines.append(README.read_text(encoding="utf-8").rstrip())
+    lines.append(_readme_for_bundle())
     lines.append("")
     lines.append("## Install")
     lines.append("")

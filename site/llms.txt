@@ -11,7 +11,7 @@ pip install agentest-ai
 To pin a release:
 
 ```
-pip install "agentest-ai==3.8.0"
+pip install "agentest-ai==3.10.0"
 ```
 
 Typical use, from a clone: `agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md` (swap in your own trace file), and in CI `agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --format junit --out agentest.xml --strict`.
@@ -28,6 +28,9 @@ A single concatenated text bundle (README, install steps, CLI reference, and eve
 - [Full text bundle (llms-full.txt)](https://srpadmanabhuni.github.io/agentest/llms-full.txt): README, install, CLI reference, and all core test IDs with failure conditions
 - [README (raw markdown)](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/README.md): what it is, install, quickstart, catalogue
 - [FAQ (raw markdown)](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/FAQ.md)
+- [agentest compared with Promptfoo, DeepEval, Ragas, Giskard and LangSmith](https://srpadmanabhuni.github.io/agentest/compare/): sourced, side-by-side pages on what each tool checks and where each is the better fit; per tool: [Promptfoo](https://srpadmanabhuni.github.io/agentest/compare/promptfoo.html), [DeepEval](https://srpadmanabhuni.github.io/agentest/compare/deepeval.html), [Ragas](https://srpadmanabhuni.github.io/agentest/compare/ragas.html), [Giskard](https://srpadmanabhuni.github.io/agentest/compare/giskard.html), [LangSmith](https://srpadmanabhuni.github.io/agentest/compare/langsmith.html)
+- [agentest, DeepEval, Inspect AI: what each one actually checks](https://srpadmanabhuni.github.io/agentest/agentest-deepeval-inspect-ai.html): three-way comparison with sources
+- [agentest home page (AiEnsured)](https://www.aiensured.com/agentic-ai/): the product home page; code at https://github.com/srpadmanabhuni/agentest
 - [How agentest compares (raw markdown)](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/HOW-AGENTEST-COMPARES.md)
 - [User guide (raw markdown)](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/USER-GUIDE.md)
 - [Getting started (raw markdown)](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/GETTING-STARTED.md)
