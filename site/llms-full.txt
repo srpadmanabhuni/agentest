@@ -240,6 +240,8 @@ More from the same install: `agentest demo --agent a28` catches a prompt injecti
 
 From nothing to a result on your own agent, on one page: [Scan your agent in 2 minutes](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md).
 
+Show that your project checks its agent traces: `agentest scan traces.otlp.jsonl` judges them and writes a badge for your README, with a snippet that links back here (in the next patch release; the fixed badge works today). See [Add a "tested with agentest" badge](https://github.com/srpadmanabhuni/agentest/blob/main/docs/BADGE.md).
+
 <a id="use-from-python"></a>
 
 ## Judge your own agent
