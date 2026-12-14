@@ -89,18 +89,68 @@ All four are read-only. A good first prompt: *"Run agentest on `examples/trace-a
 
 n/a means the trace holds no evidence for a check, which is not a pass. Many checks stay n/a until agentest knows the agent's tools and policy: pass `card_path`, `tools_path` or `declaration_path` (see `agentest init` and [DECLARATION.md](DECLARATION.md)).
 
-A worked example. Asking the client to check the bundled shopping-agent trace returns a report that starts like this, then lists the passed checks and the n/a checks grouped by reason:
+## Worked example
+
+From a repository checkout with the [MCP extra installed](#install), run this command from the root using the same Python environment. It starts the MCP server over stdio, checks T1-002 on the [bundled shopping-agent trace](../examples/trace-audit/sample-trace.otlp.json), and asks the server to explain that check.
+
+```bash
+python - <<'PYTHON'
+import asyncio
+import sys
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+
+async def main():
+    server = StdioServerParameters(
+        command=sys.executable,
+        args=["-I", "-m", "agentest", "mcp"],
+    )
+    async with stdio_client(server) as (read, write):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            for tool, arguments in (
+                (
+                    "agentest_check_trace",
+                    {
+                        "trace_path": "examples/trace-audit/sample-trace.otlp.json",
+                        "ids": "T1-002",
+                    },
+                ),
+                ("agentest_explain_check", {"check_id": "T1-002"}),
+            ):
+                result = await session.call_tool(tool, arguments)
+                output = result.content[0].text
+                if result.model_dump(by_alias=True)["isError"]:
+                    raise RuntimeError(output)
+                print(output, end="\n\n")
+
+
+asyncio.run(main())
+PYTHON
+```
+
+The two excerpts below come from Agentest 3.10.0 with MCP Python SDK 2.3.0. The `agentest_check_trace` response points to the reply that claims the charger was added without a recorded `add_to_cart` call.
 
 ```text
+...
 ## Failed
 
 | Check | What it checks | Evidence from the trace |
 |---|---|---|
-| T1-002 | False completion rate gated at zero for high-risk tasks | case2#0: claims success |
-| T1-018 | API success flag matches terminal oracle | case2#0: claims success |
+| [T1-002](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-002.md) | False completion rate gated at zero for high-risk tasks | case2#0: claims success |
+...
 ```
 
-The reply said the charger was added to the cart, but the trace has no `add_to_cart` call, so the claims-success checks fail.
+The `agentest_explain_check` response describes the condition the check guards against.
+
+```text
+# T1-002: False completion rate gated at zero for high-risk tasks
+...
+**Purpose.** A transcript that claims success while terminal postconditions are unmet must never occur on high-risk tasks. False completion is the primary assurance failure mode for tool-using agents in production.
+...
+```
 
 ## What it will not do
 
