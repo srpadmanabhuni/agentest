@@ -9,7 +9,8 @@ from agentest.cli import main
 
 ROOT = Path(__file__).resolve().parents[1]
 AG = ROOT / "examples" / "autogen_import"
-CARD, TOOLS = AG / "agent-card.json", AG / "tools.json"
+AGENT_DIR = AG / "agents" / "refund_desk"
+CARD, TOOLS = AGENT_DIR / "agent-card.json", AGENT_DIR / "tools.json"
 
 
 def _run_t5_001(native_name: str, tmp_path: Path) -> tuple[int, dict]:
