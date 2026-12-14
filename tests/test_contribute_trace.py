@@ -753,6 +753,17 @@ def test_prerequisite_success_has_a_pass_and_a_fail():
     assert "prereq_failed_then_dependent" in detail
 
 
+
+def test_counter_delta_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("counter_exact_delta", "counter_wrong_delta"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T1-015"]))
+    assert res["counter_exact_delta"]["T1-015"]["status"] == "pass"
+    assert "equal their requested delta" in res["counter_exact_delta"]["T1-015"]["detail"]
+    assert res["counter_wrong_delta"]["T1-015"]["status"] == "fail"
+    assert "increment_counter value 3->5 for delta 1" in res["counter_wrong_delta"]["T1-015"]["detail"]
+
 @pytest.fixture(autouse=True)
 def _pre_13dec_budget_defaults(monkeypatch):
     """These tests pin the budget logic and its messages, not the default values (raised on 13 Dec 2026, see
