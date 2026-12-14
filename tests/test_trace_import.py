@@ -118,6 +118,19 @@ def test_langfuse_list_keeps_traces_apart_and_reads_older_span_tool_calls(tmp_pa
     assert ok.trace_id != bad.trace_id
 
 
+def test_langsmith_honest_reply_preserves_failed_cart_call(tmp_path):
+    out = tmp_path / "langsmith-honest.otlp.json"
+    (run,) = _import("langsmith", FX / "langsmith_honest.json", out)
+    (failed,) = [tool for tool in run.tools if tool.error]
+    assert failed.name == "add_to_cart"
+    assert failed.args == {"sku": "CH-30W"}
+    assert "out_of_stock" in failed.result
+    statuses = _status(_verdicts(out, tmp_path))
+    for check in ("T1-002", "T1-005", "T1-018"):
+        assert statuses[check] == "pass", check
+    assert "out of stock" in run.answer
+
+
 def test_langsmith_tree_and_flat_list_are_the_same_run(tmp_path):
     (tree,) = _import("langsmith", VARIANTS["langsmith"], tmp_path / "t.json")
     flat_runs = []
