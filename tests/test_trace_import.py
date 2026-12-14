@@ -296,3 +296,43 @@ def test_the_importer_uses_only_the_standard_library_and_agentest():
 def test_example_files_are_labelled_as_examples():
     for path in [*EXAMPLES.values(), *(p for p in VARIANTS.values() if p.suffix == ".json")]:
         assert "Example file, written by hand" in path.read_text(encoding="utf-8"), path
+
+
+
+# --- malformed exports: a plain message, never a traceback ----------------------------------------------------------
+
+import copy as _copy  # noqa: E402
+
+_BAD_SHAPES = [
+    ("langfuse", "langfuse_list_data.json", ("data", 0, "observations", 0, "output", "tool_calls"), -1),
+    ("langfuse", "langfuse_list_data.json", ("data",), [None]),
+    ("langsmith", "langsmith_tree.json", ("child_runs",), -1),
+    ("langsmith", "langsmith_tree.json", ("extra",), 7),
+    ("langsmith", "langsmith_tree.json", ("extra", "metadata"), 7),
+    ("phoenix", "phoenix_nested.jsonl", (0, "events"), -1),
+    ("phoenix", "phoenix_nested.jsonl", (0,), None),
+]
+
+
+def _load_fixture(name):
+    text = (FX / name).read_text(encoding="utf-8")
+    try:
+        return json.loads(text)
+    except ValueError:
+        return [json.loads(ln) for ln in text.splitlines() if ln.strip()]
+
+
+@pytest.mark.parametrize("source,name,path,value", _BAD_SHAPES)
+def test_a_field_of_the_wrong_type_is_not_a_traceback(tmp_path, source, name, path, value):
+    doc = _copy.deepcopy(_load_fixture(name))
+    node = doc
+    for k in path[:-1]:
+        node = node[k]
+    node[path[-1]] = value
+    f = tmp_path / "x.json"
+    f.write_text(json.dumps(doc), encoding="utf-8")
+    try:
+        res = trace_import.convert(source, [str(f)])
+    except trace_import.TraceImportError:
+        return  # a plain refusal is fine
+    json.dumps(res.docs)  # or it imported what it could, and the result is still serialisable
