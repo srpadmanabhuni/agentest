@@ -1,0 +1,1 @@
+- **Docs:** add tutorial `docs/tutorials/12-crewai-unpublished-brief.md`: run agentest on the bundled CrewAI research-brief crew `a65`, read why T1-001 fails when the brief was never published, and judge your own crew trace. Docs only; no rule or verdict change.
