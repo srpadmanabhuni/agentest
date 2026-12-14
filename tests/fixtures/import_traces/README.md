@@ -8,3 +8,4 @@ Example files, written by hand to follow each vendor's documented export shape (
 - `langsmith_tree.json`: a run tree (`child_runs`), OpenAI-style messages, and a tool failure that is only marked on the ToolMessage status.
 - `phoenix_nested.jsonl`: one span per line, attributes nested instead of flat.
 - `otel_lines.jsonl`: one OTLP/JSON export per line, one span each.
+- `otel_honest.json` records an honest final reply after a failed `add_to_cart` call.
