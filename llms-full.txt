@@ -43,6 +43,12 @@ The reply said the 30W charger was added to the cart, but the trace has no `add_
 
 **Next:** [Start here](docs/START_HERE.md) (install to your own trace) · [Docs site](https://srpadmanabhuni.github.io/agentest/) · [pytest plugin](docs/integrations/pytest.md) · [Free trace audit](docs/TRACE-AUDIT.md) (paste a trace in an issue, get a report) · [MCP server](docs/MCP.md) (let your coding agent check traces) · [Import traces you already have](docs/integrations/import-traces.md)
 
+**On your own agent:**
+
+- **Already export traces?** Convert an export from your tracing tool (Langfuse, LangSmith, OpenTelemetry and more), then check it: `agentest import <source> FILE -o out.otlp.json`. The [import how-to](docs/integrations/import-traces.md) lists every source.
+- **Use Claude Code?** `claude mcp add agentest -- uvx --from "agentest-ai[mcp]" agentest mcp` lets your coding agent check traces ([MCP server](docs/MCP.md)).
+- **Want to help?** Pick a [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue) or read [CONTRIBUTING](CONTRIBUTING.md); most take 1 to 3 hours.
+
 <!-- mcp-name: io.github.srpadmanabhuni/agentest -->
 
 **pytest for AI agents.** Deterministic, offline tests for what your agent actually did. No LLM judge, no API costs, CI/CD ready. A default set of core checks, with more available as opt-in.
