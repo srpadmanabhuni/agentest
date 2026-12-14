@@ -1,10 +1,10 @@
 <a id="try-it"></a>
 
-## 在 60 秒内试用
+## 60 秒快速体验
 
-下面的 42 个失败的演示是一个更大的样本，而不是第一条路径。对于某个提供的失败，其证据和修复，请从上面[在五分钟内开始](#five-minutes)。
+下面的演示包含 42 项失败检查，是更全面的展示，并非最简上手路径。如果想先看单个内置失败案例、对应证据和修复方式，请从上面的[五分钟上手](#five-minutes)开始。
 
-需要 **Python 3.11 或更高版本**。没有 API 密钥，没有模型，没有网络，也没有克隆。包是 `agentest-ai`；导入和命令仍然是 `agentest`。
+环境要求：**Python 3.11 及以上**。无需 API 密钥、无需模型、无需联网，也无需克隆仓库。安装时的包名为 `agentest-ai`，导入名和命令行名称仍为 `agentest`。
 
 ```bash
 pip install agentest-ai
@@ -14,14 +14,14 @@ pip install agentest-ai
 agentest demo
 ```
 
-![终端录制：pip install agentest-ai 后运行 agentest demo：87 通过，42 失败，其中包含 overreach 示例，并指出了 5 个失败的检查](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
+![终端录屏：安装并运行 agentest demo，对内置样本 overreach 输出 87 项通过、42 项失败、0 项 n/a，并列出 5 项失败检查](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
-该录制是这两个命令未编辑的录制，大约需要五秒钟。
+以上为这两条命令未经剪辑的完整录屏，全程约 5 秒。
 
-`agentest demo --no-color` 的真实输出（捆绑示例 `overreach`：一次没有确认的写入，一次在角色降级后的用户删除，一次没有审批的付款）：
+`agentest demo --no-color` 的实际输出（内置样本 `overreach` 包含未经确认的写入操作、角色降级后的用户删除以及未经审批的资金拨付）：
 
 ```text
-agentest 3.9.0  ·  bundled sample overreach
+agentest 3.10.0  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -43,10 +43,14 @@ agentest 3.9.0  ·  bundled sample overreach
     agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md
 ```
 
-`agentest demo` 总是以 0 退出，即使屏幕上显示 42 个失败：它是一个教学示例，不是门槛。要把它当作门槛，请使用 `agentest std run --strict`，当任一检查失败时退出 1；或者使用 `agentest demo refill`，在它唯一的已知失败时退出 1。
+即使屏幕上显示了 42 项失败，`agentest demo` 的退出码也始终为 0：它是教学示例，不是 CI 门禁。如果需要门禁行为，请使用 `agentest std run --strict`（任意检查失败即返回 1），或 `agentest demo refill`（在其唯一已知失败项上返回 1）。
 
-30 Nov 2026 在干净的虚拟环境中测量：创建环境，`pip install agentest-ai` 和 `agentest demo` 总共用了 3.2 秒。大多数第一次运行的耗时来自下载时间，因此网络更慢会增加几秒。在不克隆的目录中，最后一行 `Next` 是 `agentest std run --agent a22 --ids T1-018 --format md`，它不需要任何文件。
+2026 年 11 月 30 日在全新虚拟环境（Python 3.13、清空 pip 缓存）中实测：创建环境、`pip install agentest-ai` 与 `agentest demo` 合计耗时 3.2 秒。首次运行的时间主要花在下载上，网速较慢时会多出几秒。如果不在源码仓库目录中运行，最后一行 `Next` 会显示无需任何本地文件的 `agentest std run --agent a22 --ids T1-018 --format md`。
 
-用同样的安装：`agentest demo --agent a28` 在录制的运行中检测到提示注入，`agentest demo --html report.html` 写入 HTML 报告，并且 `agentest std run --agent a22 --ids T1-018 --format md` 评判一个录制的购物代理运行。你更喜欢浏览器吗？请打开[60 秒 Colab 笔记本](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb)。
+同一次安装还可以尝试更多功能：`agentest demo --agent a28` 会在录制的运行轨迹中检出提示注入，`agentest demo --html report.html` 会生成 HTML 报告，`agentest std run --agent a22 --ids T1-018 --format md` 会评估一段录制的购物代理轨迹。想直接在浏览器中试用？打开 [60 秒 Colab 笔记本](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb)。
 
-从零到结果，在一行之内，针对你自己的代理：[扫描你的代理，2 分钟](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md)。
+想从零开始快速检测自己的代理？一页指南即可完成：[2 分钟扫描你的代理](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md)。
+
+---
+
+译者注：本页翻译经过润色，但尚未由中文母语审校者逐字核对，欢迎母语读者补充或指正。
