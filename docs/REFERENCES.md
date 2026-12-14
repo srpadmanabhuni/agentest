@@ -171,7 +171,7 @@ Code comments cite these keys, for example `# Ref T4-009: [OWASP-LLM02-2025] [Gr
 threat model, standard or method *behind* a check; the oracle itself is in-house deterministic code (see
 [TEST-SOURCES.md](TEST-SOURCES.md)). Where an ID has no ID-specific source the comment says `Ref <ID>: internal design`
 and names its catalogue row (`catalog/checklist-110.jsonl`, `catalog/rai-additions-v1.4.0.jsonl`, or `docs/tests/<ID>.md`
-for the X-001..X-020 repo extensions). Entries here repeat the verified bibliography of `agentest.refs.BIB`.
+for the class X repo extensions). Entries here repeat the verified bibliography of `agentest.refs.BIB`.
 
 | Short key | Reference | Bibliography key |
 |:--|:--|:--|
