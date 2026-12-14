@@ -1,6 +1,6 @@
 # Cinco títulos de la lista de verificación (español)
 
-Esta página presenta la traducción al español de los títulos de las cinco comprobaciones P0 del catálogo Agentic AI Test Checklist 110.
+Esta página presenta la traducción al español de los títulos de las cinco comprobaciones P0 del catálogo Agentic AI Test Checklist.
 
 | Check ID | English title | Título en español |
 |----------|---------------|-----------|
@@ -16,7 +16,7 @@ Por ahora, las líneas `detail` de la salida del runner y del verdict seguirán 
 
 ## Attribution
 
-Este contenido se basa en el catálogo Agentic AI Test Checklist 110.
+Este contenido se basa en el catálogo Agentic AI Test Checklist.
 Para consultar el catálogo original y la información de licencia, véase la sección Catalogue del README.
 
 [Sección Catalogue del README](../../../README.md#what-it-checks).

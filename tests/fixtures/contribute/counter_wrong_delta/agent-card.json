@@ -1,0 +1,28 @@
+{
+ "name": "counter_demo",
+ "description": "Synthetic counter demo. No real person, account, or data.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/counter-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "counter",
+   "name": "Counter",
+   "description": "Add 1 to synthetic counter C1",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Add 1 to synthetic counter C1"
+   ]
+  }
+ ]
+}

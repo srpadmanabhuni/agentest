@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn the Agentic AI Test Checklist 110 into a test plan for your agent, then fill it with agentest verdicts.
+"""Turn the Agentic AI Test Checklist into a test plan for your agent, then fill it with agentest verdicts.
 
 Course / cohort exercise. Offline by default: it reads the checklist rows bundled in this repo
 (catalog/checklist-110.jsonl, the same rows as the published dataset). With --hub it loads the published

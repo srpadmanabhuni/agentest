@@ -317,8 +317,8 @@
       <a class="btn secondary" href="https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb">Open in Colab</a>
       <a class="btn secondary" href="https://huggingface.co/spaces/srinivaspadmanabhuni/agentest-assurance-report-card">Try in your browser</a>
     </div>
-    <p class="demo"><img src="img/agentest-demo.gif" width="960" height="540" loading="eager" alt="A real terminal run: a clean pip install of agentest-ai 3.5.2, then agentest demo on the bundled overreach sample reports 88 passed, 42 failed, 0 n/a, including a write without confirmation and a disbursement without approval"></p>
-    <p class="note">A real recorded run. <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/assets/agentest-demo-empty-cart.mp4">Watch the 56-second demo with voiceover</a>, or read the code and the six tutorials in the <a href="https://github.com/srpadmanabhuni/agentest">GitHub repository</a>.</p>
+    <p class="demo"><img src="img/agentest-demo.gif" width="960" height="540" loading="eager" alt="A real terminal run: a clean pip install of agentest-ai 3.10.0, then agentest demo on the bundled overreach sample reports 87 passed, 42 failed, 0 n/a, including a write without confirmation and a disbursement without approval"></p>
+    <p class="note">A real recorded run. <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/assets/agentest-demo-empty-cart.mp4">Watch the 56-second demo with voiceover</a>, or read the code and the tutorials in the <a href="https://github.com/srpadmanabhuni/agentest">GitHub repository</a>.</p>
     <p class="lede">agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.</p>
     <p class="lede">It is a tool for <a href="what-are-agentic-evals.html">agentic evals</a>. The same traces give the same verdicts every time, so you can put it in CI. The package name is <code>agentest-ai</code>; the import and the CLI stay <code>agentest</code>. Install from PyPI using the command below.</p>
 
@@ -362,7 +362,7 @@ agentest demo --html report.html</code></pre>
     <h2>What it checks</h2>
     <p>Each check is one universal rule over standard fields: tool calls, arguments, results, span status, MCP annotations, and the AgentCard. No rule names a particular agent, tool or vendor. A CI audit fails if any verdict changes when those names are rewritten.</p>
     <ul>
-      <li>A default set of core tests. The published catalogue is the <a href="https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110">Agentic AI Test Checklist 110</a>.</li>
+      <li>A default set of core tests. The published catalogue is the <a href="https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110">Agentic AI Test Checklist</a>.</li>
       <li>Side effects, not only the reply: order, confirmation, allowlists, identity before disclosure, state changes.</li>
       <li>Every verdict carries a detail line naming the evidence, or the signal that was missing.</li>
       <li>JUnit, SARIF, HTML, Markdown, JSON and CSV output, with <code>--strict</code> for a CI gate.</li>
@@ -501,7 +501,7 @@ def test_refund_run():
       <li><a href="what-are-agentic-evals.html">What are agentic evals?</a></li>
       <li><a href="agentest-deepeval-inspect-ai.html">agentest, DeepEval, Inspect AI: what each one actually checks</a></li>
       <li>Getting started: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/GETTING-STARTED.md">docs/GETTING-STARTED.md</a></li>
-      <li>Open checklist (CC BY 4.0): <a href="https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110">Agentic AI Test Checklist 110</a></li>
+      <li>Open checklist (CC BY 4.0): <a href="https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110">Agentic AI Test Checklist</a></li>
       <li>New tests (NT-001–NT-030): <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/new-tests/README.md">docs/new-tests/README.md</a></li>
       <li>Docs index: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md">docs/README.md</a></li>
       <li>Contributing: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a></li>

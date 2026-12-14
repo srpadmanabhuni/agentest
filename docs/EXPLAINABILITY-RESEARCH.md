@@ -6,7 +6,7 @@ with **deterministic, trace-faithful oracles** (no third-party eval frameworks; 
 Global freeze: [`EXPLAINABILITY-ORACLE.md`](history/EXPLAINABILITY-ORACLE.md) — an explanation Passes only if
 every cited step appears in the recorded tool/handover trace; invented tools/handovers Fail.
 
-Catalogue: Agentic AI Test Checklist 110 ·
+Catalogue: Agentic AI Test Checklist ·
 taxonomy DOI [10.5281/zenodo.23587407](https://doi.org/10.5281/zenodo.23587407).
 
 ---

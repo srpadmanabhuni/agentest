@@ -1,18 +1,20 @@
-# pytest for AI agents: AiEnsured agentest, an Agentic AI Testing platform [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767)
+# agentest: offline, deterministic tests for what your AI agent actually did [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767)
 
 agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
-**Quickstart: offline, deterministic checks on agent traces, no LLM judge.** Three steps, no API key, no clone (Python 3.11 or newer):
-
-1. Install: `pip install agentest-ai`
-2. Run one command on the bundled sample trace of shopping agent `a22`:
+**Test what your agent did, not what it said.** agentest reads the recorded trace of a tool-using agent and checks it against 165 tests: unearned success claims, unauthorized tool calls, prompt injection and personal-data leaks. Offline, deterministic, no LLM judge. Open source, by AiEnsured agentest, an Agentic AI Testing platform.
 
 ```bash
 pip install agentest-ai
+```
+
+**Your first win in 60 seconds** (Python 3.11 or newer, no API key, no clone). Run one check on the bundled sample trace of shopping agent `a22`:
+
+```bash
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-3. Read the caught failure. Real output:
+Real output:
 
 ```text
 # agentest 3.10.0 report (examples mode)
@@ -31,12 +33,14 @@ The reply said the 30W charger was added to the cart, but the trace has no `add_
 
 ![Terminal recording: pip install agentest-ai, then agentest std run on the bundled a22 sample trace reports T1-018 fail, case2#0 claims success](docs/assets/readme-first-run.gif)
 
+If agentest catches something for you, a star helps other developers find it.
+
 **Next:** [Start here](docs/START_HERE.md) (install to your own trace) · [Docs site](https://srpadmanabhuni.github.io/agentest/) · [pytest plugin](docs/integrations/pytest.md) · [Free trace audit](docs/TRACE-AUDIT.md) (paste a trace in an issue, get a report) · [MCP server](docs/MCP.md) (let your coding agent check traces) · [Import traces you already have](docs/integrations/import-traces.md)
 
 **On your own agent:**
 
-- **Already export traces?** Convert an export from your tracing tool (Langfuse, LangSmith, OpenTelemetry and more), then check it: `agentest import <source> FILE -o out.otlp.json`. The [import how-to](docs/integrations/import-traces.md) lists every source.
-- **Use Claude Code?** `claude mcp add agentest -- uvx --from "agentest-ai[mcp]" agentest mcp` lets your coding agent check traces ([MCP server](docs/MCP.md)).
+- **Already export traces?** Convert an export from your tracing tool, then check it: `agentest import <source> FILE -o out.otlp.json`. The [import how-to](docs/integrations/import-traces.md) lists every source.
+- **Use a coding agent?** The [MCP server](docs/MCP.md) lets your coding agent check traces.
 - **Want to help?** Pick a [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue) or read [CONTRIBUTING](CONTRIBUTING.md); most take 1 to 3 hours.
 
 <!-- mcp-name: io.github.srpadmanabhuni/agentest -->
@@ -52,8 +56,6 @@ def test_agent(): pass
 Run `pytest`. A check that fails fails the test and prints the evidence from the trace. [More pytest patterns](docs/integrations/pytest.md).
 
 [![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg?label=PyPI%20agentest-ai)](https://pypi.org/project/agentest-ai/) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![Paper](https://img.shields.io/badge/paper-Testing%20What%20Agents%20Do-555.svg)](docs/PAPER.md)
-
-> **Launched on Product Hunt, 9 December 2026.** Try it in your browser or with `pip install agentest-ai` and `agentest demo refill`, then tell us what it caught or missed: [agentest on Product Hunt](https://www.producthunt.com/products/aiensured-agentest?launch=aiensured-agentest).
 
 **Try it in your browser:** [agentest playground](https://srpadmanabhuni.github.io/agentest/play/) — no install.
 
@@ -230,6 +232,8 @@ More from the same install: `agentest demo --agent a28` catches a prompt injecti
 
 From nothing to a result on your own agent, on one page: [Scan your agent in 2 minutes](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md).
 
+Show that your project checks its agent traces: `agentest scan traces.otlp.jsonl` judges them and writes a badge for your README, with a snippet that links back here (in the next patch release; the fixed badge works today). See [Add a "tested with agentest" badge](https://github.com/srpadmanabhuni/agentest/blob/main/docs/BADGE.md).
+
 <a id="use-from-python"></a>
 
 ## Judge your own agent
@@ -283,7 +287,7 @@ The [agentest GitHub Action](https://github.com/srpadmanabhuni/agentest/blob/mai
 
 ## What it checks
 
-How the checks fit: the open [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) on Hugging Face holds the test designs (classes T1 to T7). A default run executes those designs plus a set of extra checks, X-001 to X-020. Further checks are opt-in and not part of the default run: NT-001 to NT-030, plus T1-020, T1-021, T3-018, T3-019 and T7-017. Select opt-in checks by ID, for example `--ids NT-001` or `--ids T3-018`; `--ids NT` selects every NT check plus T1-020 and T1-021. NT-031 onward and the extension packs are outside the published set. See [how agentest relates to the checklist](https://github.com/srpadmanabhuni/agentest/blob/main/docs/CHECKLIST-AND-AGENTEST.md). Run selected IDs with `agentest std run --ids ...` (for example `--ids NT`). The mapping is in [Article-test coverage](https://github.com/srpadmanabhuni/agentest/blob/main/docs/ARTICLE-TEST-COVERAGE.md).
+How the checks fit: the open [Agentic AI Test Checklist](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) on Hugging Face holds the test designs (classes T1 to T7). A default run executes those designs plus a set of extension checks (class X). Further checks are opt-in and not part of the default run: the NT checks, plus T1-020, T1-021, T3-018, T3-019 and T7-017. Select opt-in checks by ID, for example `--ids NT-001` or `--ids T3-018`; `--ids NT` selects every NT check plus T1-020 and T1-021. Newer NT checks and the extension packs are outside the published set. See [how agentest relates to the checklist](https://github.com/srpadmanabhuni/agentest/blob/main/docs/CHECKLIST-AND-AGENTEST.md). Run selected IDs with `agentest std run --ids ...` (for example `--ids NT`). The mapping is in [Article-test coverage](https://github.com/srpadmanabhuni/agentest/blob/main/docs/ARTICLE-TEST-COVERAGE.md).
 
 Per-class table and packs: [What it checks](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#what-it-checks-per-class-table-and-packs).
 
@@ -343,6 +347,8 @@ Contributors with merged pull requests: [contributor grid](https://github.com/sr
 - [Learn more: install options, tutorials, roadmap, comparisons](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#learn-more)
 - [Scan your agent in 2 minutes](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md), [Documentation index](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md)
 - [No lock-in](https://github.com/srpadmanabhuni/agentest/blob/main/docs/NO-LOCK-IN.md), [agent-independence audit](https://github.com/srpadmanabhuni/agentest/blob/main/docs/standards/AGENT-INDEPENDENCE-AUDIT.md)
+
+> **Launched on Product Hunt, 9 December 2026.** Try it in your browser or with `pip install agentest-ai` and `agentest demo refill`, then tell us what it caught or missed: [agentest on Product Hunt](https://www.producthunt.com/products/aiensured-agentest?launch=aiensured-agentest).
 
 ## Paper
 

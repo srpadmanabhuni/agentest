@@ -1,6 +1,6 @@
 # 5つのチェックリストタイトル（日本語）
 
-このページは、Agentic AI Test Checklist 110 カタログの5つのP0チェックのタイトルの日本語訳です。
+このページは、Agentic AI Test Checklist カタログの5つのP0チェックのタイトルの日本語訳です。
 
 | Check ID | English title | 日本語タイトル |
 |----------|---------------|-----------|
@@ -16,7 +16,7 @@
 
 ## Attribution
 
-この内容は、Agentic AI Test Checklist 110 カタログに基づいています。
+この内容は、Agentic AI Test Checklist カタログに基づいています。
 元のカタログとライセンス情報については、README の Catalogue セクションをご覧ください。
 
 [README Catalogue セクション](../../../README.md#what-it-checks).

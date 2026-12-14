@@ -1,0 +1,1 @@
+- **Docs:** re-record the demo clip, its asciicast, the demo SVG and the docs-site GIF on agentest-ai 3.10.0, so they show current output; the docs site redeploys with the new GIF. Docs and assets only.

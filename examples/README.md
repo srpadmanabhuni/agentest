@@ -48,6 +48,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -q -e .
 | [`llamaindex_import/`](llamaindex_import/) | Import LlamaIndex Workflow `ToolCallResult` events | see its [README](llamaindex_import/README.md) |
 | [`langroid_import/`](langroid_import/) | Import recorded Langroid `agent.message_history` (Langroid 0.70.7) with a local adapter; same verdicts as the LangGraph example | see its [README](langroid_import/README.md) |
 | [`crewai_import/`](crewai_import/) | Import CrewAI task outputs with a small `file:` adapter; one run passes T5-001, one fails it on an undeclared tool | see its [README](crewai_import/README.md) |
+| [`crewai_live/`](crewai_live/) | Emit OTel GenAI spans from a live CrewAI crew through its event bus; runs offline with scripted model steps, and CI replays recorded runs (approved refund passes, skipped approval fails T2-004) | see its [README](crewai_live/README.md) |
 | [`openai_agents_import/`](openai_agents_import/) | Import recorded OpenAI Agents SDK run items; one run passes T2-001, one fails it on a refund without the order lookup | see its [README](openai_agents_import/README.md) |
 | [`haystack_import/`](haystack_import/) | Import recorded Haystack message lists (Haystack 3.5.0) with a local adapter; same verdicts as the LangGraph example | see its [README](haystack_import/README.md) |
 | [`mcp_proxy_import/`](mcp_proxy_import/) | Import an offline MCP proxy log, including a rejected `tools/call` and a retry | see its [README](mcp_proxy_import/README.md) |

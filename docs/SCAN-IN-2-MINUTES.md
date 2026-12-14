@@ -76,7 +76,7 @@ The README has the table of frameworks, their built-in `--dialect` names (`langg
 
 ## 5. Add the badge
 
-Show that your project checks its agent traces: [Tested with agentest badge](TESTED-WITH-AGENTEST.md).
+One command judges your traces and writes a badge for your README: [Add a "tested with agentest" badge](BADGE.md) (`agentest scan traces.otlp.jsonl`). More badge options: [Tested with agentest badge](TESTED-WITH-AGENTEST.md).
 
 ## 6. Got a failure?
 

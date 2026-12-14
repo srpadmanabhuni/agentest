@@ -2,7 +2,7 @@
 
 **agentest is one open suite of tests (evals, security, privacy, responsible behaviour) that judges what your agent did, from its recorded traces: deterministic, offline, no API key, any framework.** [Why it is different, with sources](../START_HERE.md#what-makes-agentest-different).
 
-Ten short, reproducible tutorials. Tutorials 1 to 3 and 6 run agentest on the bundled sample agent `eager`, show the evidence behind a failed check, explain how the check decides, and end with the same check passing on a corrected trace. Tutorials 4 and 5 cover CI/CD and multi-agent handoffs. Tutorial 7 shows how to write expected end states and postconditions for your own agent, using the bundled `refill_bot` demo traces. Tutorials 8 to 10 are pytest and OpenTelemetry how-tos that need only the published package: a regression test from a failed run, a CI gate that fails only on new failures, and one test for three frameworks.
+Thirteen short, reproducible tutorials. Tutorials 1 to 3 and 6 run agentest on the bundled sample agent `eager`, show the evidence behind a failed check, explain how the check decides, and end with the same check passing on a corrected trace. Tutorials 4 and 5 cover CI/CD and multi-agent handoffs. Tutorial 7 shows how to write expected end states and postconditions for your own agent, using the bundled `refill_bot` demo traces. Tutorials 8 to 10 are pytest and OpenTelemetry how-tos that need only the published package: a regression test from a failed run, a CI gate that fails only on new failures, and one test for three frameworks.
 
 ```bash
 pip install agentest-ai
@@ -20,6 +20,9 @@ pip install agentest-ai
 | 8 | [pytest for AI agents: turn a failed run into a regression test](08-pytest-regression-from-a-failed-run.md) | T2-001, T2-013 | 10 min | (code in the tutorial) |
 | 9 | [Judge OpenTelemetry traces offline, fail only on new failures](09-offline-otel-traces-new-failures-only.md) | `std diff --fail-on-new-fail` | 10 min | (code in the tutorial) |
 | 10 | [One regression test for LangGraph, OpenAI Agents SDK and Pydantic AI](10-one-test-three-frameworks.md) | T2-001, T2-013 | 10 min | (code in the tutorial) |
+| 11 | [Test a LangGraph agent offline: a travel planner left a flight on hold after calling the trip infeasible](11-langgraph-travel-planner-leftover-hold.md) | T1-001, T1-003 | 5 min | (code in the tutorial) |
+| 12 | [Test a CrewAI crew offline: a research-brief crew was supposed to publish the brief, and nothing was published](12-crewai-unpublished-brief.md) | T1-001 | 5 min | (code in the tutorial) |
+| 13 | [Test an OpenAI Agents SDK agent offline: a shopping agent said the charger was in the cart, and the cart was empty](13-openai-agents-sdk-cart-never-filled.md) | T1-002, T1-018, T5-009 | 5 min | (code in the tutorial) |
 
 ## Setup (about 10 seconds)
 

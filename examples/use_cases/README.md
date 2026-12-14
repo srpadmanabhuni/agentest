@@ -18,13 +18,13 @@ The traces ship inside the package. No API key and no network. The same trace al
 
 Plan-and-execute travel planner. The planner tried to hold a hotel at a price no search returned. The tool refused that hold, but the flight hold had already gone through, so the trip was left half booked.
 
-**Check:** T1-009, Batch create all-or-none.
+**Check:** T1-001, Terminal postconditions hold after a single agent task.
 
 ```bash
-agentest std run --agent a15 --ids T1-009,T1-018 --format md
+agentest std run --agent a15 --ids T1-001,T1-003 --format md
 ```
 
-**Result:** T1-009 fail, `partial batch: ['case0:hold_booking']`. The command also prints T1-018. [Full table](../../docs/WALL-OF-CAUGHT-FAILURES.md#a15-plan-and-execute-travel-planner).
+**Result:** T1-001 fail, `case0: evaluation: fail`. The command also prints T1-003, which fails with `TSR=2/3 (threshold 1.00)`. [Full table](../../docs/WALL-OF-CAUGHT-FAILURES.md#a15-plan-and-execute-travel-planner).
 
 ## a22
 

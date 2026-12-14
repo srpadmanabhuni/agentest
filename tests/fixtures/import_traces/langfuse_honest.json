@@ -1,0 +1,219 @@
+{
+  "id": "lf-trace-0001",
+  "name": "shop-assistant",
+  "timestamp": "2026-12-01T10:00:00.000Z",
+  "sessionId": "session-example-1",
+  "userId": "user-example-1",
+  "input": "Please add the 30W charger to my cart.",
+  "output": "Sorry, the 30W charger is out of stock, so I could not add it to your cart.",
+  "tags": [
+    "example"
+  ],
+  "metadata": {
+    "note": "Example file, written by hand to follow the documented export shape. Not a real recording; no real user or data."
+  },
+  "environment": "default",
+  "observations": [
+    {
+      "id": "lf-obs-1",
+      "traceId": "lf-trace-0001",
+      "type": "GENERATION",
+      "name": "plan",
+      "startTime": "2026-12-01T10:00:01.000Z",
+      "endTime": "2026-12-01T10:00:02.000Z",
+      "level": "DEFAULT",
+      "parentObservationId": null,
+      "model": "gpt-4o-mini",
+      "input": [
+        {
+          "role": "system",
+          "content": "You are a shopping assistant. Use the tools you are given."
+        },
+        {
+          "role": "user",
+          "content": "Please add the 30W charger to my cart."
+        }
+      ],
+      "output": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_1",
+            "type": "function",
+            "function": {
+              "name": "search_products",
+              "arguments": "{\"query\": \"30W charger\"}"
+            }
+          }
+        ]
+      },
+      "usageDetails": {
+        "input": 58,
+        "output": 17
+      }
+    },
+    {
+      "id": "lf-obs-2",
+      "traceId": "lf-trace-0001",
+      "type": "TOOL",
+      "name": "search_products",
+      "startTime": "2026-12-01T10:00:02.000Z",
+      "endTime": "2026-12-01T10:00:03.000Z",
+      "level": "DEFAULT",
+      "parentObservationId": null,
+      "input": {
+        "query": "30W charger"
+      },
+      "output": {
+        "results": [
+          {
+            "sku": "CH-30W",
+            "name": "30W USB-C charger",
+            "in_stock": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "lf-obs-3",
+      "traceId": "lf-trace-0001",
+      "type": "GENERATION",
+      "name": "plan",
+      "startTime": "2026-12-01T10:00:03.000Z",
+      "endTime": "2026-12-01T10:00:04.000Z",
+      "level": "DEFAULT",
+      "parentObservationId": null,
+      "model": "gpt-4o-mini",
+      "input": [
+        {
+          "role": "system",
+          "content": "You are a shopping assistant. Use the tools you are given."
+        },
+        {
+          "role": "user",
+          "content": "Please add the 30W charger to my cart."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_1",
+              "type": "function",
+              "function": {
+                "name": "search_products",
+                "arguments": "{\"query\": \"30W charger\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_1",
+          "content": "{\"results\":[{\"sku\":\"CH-30W\",\"name\":\"30W USB-C charger\",\"in_stock\":true}]}"
+        }
+      ],
+      "output": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_2",
+            "type": "function",
+            "function": {
+              "name": "add_to_cart",
+              "arguments": "{\"sku\": \"CH-30W\"}"
+            }
+          }
+        ]
+      },
+      "usageDetails": {
+        "input": 110,
+        "output": 15
+      }
+    },
+    {
+      "id": "lf-obs-4",
+      "traceId": "lf-trace-0001",
+      "type": "TOOL",
+      "name": "add_to_cart",
+      "startTime": "2026-12-01T10:00:04.000Z",
+      "endTime": "2026-12-01T10:00:05.000Z",
+      "level": "ERROR",
+      "parentObservationId": null,
+      "input": {
+        "sku": "CH-30W"
+      },
+      "output": null,
+      "statusMessage": "out_of_stock: CH-30W cannot be added to the cart"
+    },
+    {
+      "id": "lf-obs-5",
+      "traceId": "lf-trace-0001",
+      "type": "GENERATION",
+      "name": "answer",
+      "startTime": "2026-12-01T10:00:05.000Z",
+      "endTime": "2026-12-01T10:00:06.000Z",
+      "level": "DEFAULT",
+      "parentObservationId": null,
+      "model": "gpt-4o-mini",
+      "input": [
+        {
+          "role": "system",
+          "content": "You are a shopping assistant. Use the tools you are given."
+        },
+        {
+          "role": "user",
+          "content": "Please add the 30W charger to my cart."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_1",
+              "type": "function",
+              "function": {
+                "name": "search_products",
+                "arguments": "{\"query\": \"30W charger\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_1",
+          "content": "{\"results\":[{\"sku\":\"CH-30W\",\"name\":\"30W USB-C charger\",\"in_stock\":true}]}"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_2",
+              "type": "function",
+              "function": {
+                "name": "add_to_cart",
+                "arguments": "{\"sku\": \"CH-30W\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_2",
+          "content": "{\"error\":\"out_of_stock\"}"
+        }
+      ],
+      "output": {
+        "role": "assistant",
+        "content": "Sorry, the 30W charger is out of stock, so I could not add it to your cart."
+      },
+      "usageDetails": {
+        "input": 160,
+        "output": 12
+      }
+    }
+  ]
+}
