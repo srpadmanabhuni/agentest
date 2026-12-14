@@ -74,6 +74,47 @@ command = "uvx"
 args = ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
 ```
 
+**Claude Desktop**: `claude_desktop_config.json`. Open it from Settings → Developer → Edit Config. On macOS it is `~/Library/Application Support/Claude/claude_desktop_config.json`, on Windows `%APPDATA%\Claude\claude_desktop_config.json`. Restart Claude Desktop after saving.
+
+```json
+{
+  "mcpServers": {
+    "agentest": {
+      "command": "uvx",
+      "args": ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
+    }
+  }
+}
+```
+
+**Cline**: `cline_mcp_settings.json`. In the Cline panel click the MCP Servers icon, open the Configure tab, then click Configure MCP Servers (same shape as Cursor).
+
+```json
+{
+  "mcpServers": {
+    "agentest": {
+      "command": "uvx",
+      "args": ["--from", "agentest-ai[mcp]", "agentest", "mcp"],
+      "disabled": false
+    }
+  }
+}
+```
+
+**Zed**: `settings.json` (open it with the `zed: open settings file` action). Zed uses `context_servers`, not `mcpServers`.
+
+```json
+{
+  "context_servers": {
+    "agentest": {
+      "command": "uvx",
+      "args": ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
+    }
+  }
+}
+```
+
+
 Any other MCP client: run the command `uvx --from "agentest-ai[mcp]" agentest mcp` as a stdio server. Already ran `pip install "agentest-ai[mcp]"`? Use `agentest` as the command and `["mcp"]` as the arguments.
 
 ## Tools
