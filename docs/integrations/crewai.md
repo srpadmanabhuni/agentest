@@ -8,7 +8,13 @@ Walkthrough article: [Your CrewAI crew was supposed to publish the brief. Nothin
 
 agentest scores **recorded traces**, not your crew code. Your crew never imports agentest. This page shows the whole loop on a real recorded CrewAI run that ships in this repository, then how to do the same with your own crew.
 
-There is no built-in CrewAI import dialect yet, so for your own crew you export OpenTelemetry GenAI spans, write a small adapter, or attach the live-crew bridge (all below).
+For a saved crew result, the built-in `crewai` dialect reads `CrewOutput.tasks_output`: each task's tool calls from its structured `steps`, or from the ReAct text (`Action:` / `Action Input:` / `Observation:`) in the task `messages`, plus the task outputs. The result of a tool whose name says it asks for approval (`request_approval`) is read as the approval decision. Otherwise, for your own crew you export OpenTelemetry GenAI spans, write a small adapter, or attach the live-crew bridge (all below).
+
+```bash
+agentest std import crew_output.json --dialect crewai --service my_crew --out build/my_crew.otlp.jsonl
+```
+
+Recorded examples: `tests/fixtures/framework_exports/`.
 
 ## 1. Try it on a real CrewAI run (about 10 seconds)
 

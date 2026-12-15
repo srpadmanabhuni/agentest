@@ -1,0 +1,27 @@
+{
+ "tools": [
+  {
+   "name": "increment_counter",
+   "description": "Add a delta to synthetic counter C1 or C2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "counter": {
+      "type": "string"
+     },
+     "delta": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "counter",
+     "delta"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

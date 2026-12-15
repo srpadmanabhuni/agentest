@@ -1,6 +1,6 @@
 # 체크리스트 제목 5개 (한국어)
 
-이 페이지는 Agentic AI Test Checklist 110 카탈로그에 있는 다섯 개의 P0 검사 제목을 한국어로 번역한 것입니다.
+이 페이지는 Agentic AI Test Checklist 카탈로그에 있는 다섯 개의 P0 검사 제목을 한국어로 번역한 것입니다.
 
 | Check ID | English title | 한국어 제목 |
 |----------|---------------|-----------|
@@ -16,7 +16,7 @@
 
 ## Attribution
 
-이 내용은 Agentic AI Test Checklist 110 카탈로그를 기반으로 합니다.
+이 내용은 Agentic AI Test Checklist 카탈로그를 기반으로 합니다.
 원본 카탈로그와 라이선스 정보는 README의 Catalogue 섹션을 참고하세요.
 
 [README Catalogue 섹션](../../../README.md#what-it-checks).

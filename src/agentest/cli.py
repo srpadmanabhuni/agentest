@@ -131,6 +131,8 @@ def build_parser() -> argparse.ArgumentParser:
                          "pass the same ID to two runs to join their documents. Off by default, so output stays byte-stable")
     sd.add_argument("--badge-out", default=None, metavar="FILE",
                     help="run: also write a self-contained 'tested with agentest' SVG badge from the verdicts")
+    sd.add_argument("--card-out", default=None, metavar="FILE",
+                    help="run: also write an SVG result card with counts and up to three failure details")
     sd.add_argument("--otlp", nargs="+", default=None, help="run: judge plain OTLP trace files (OTLP/JSON .json/.jsonl, OTLP/protobuf .pb)")
     sd.add_argument("--from", dest="from_source", default=None, nargs="+", metavar=("SOURCE", "FILE"), action=_FromAction,
                     help="run/validate: the trace files given as arguments are exports from this source; they are converted in memory first (same as 'agentest import' then --otlp)")
@@ -141,13 +143,30 @@ def build_parser() -> argparse.ArgumentParser:
     sd.add_argument("--rules-dir", default=None, help="import extra @rule plugins from this directory")
     sd.add_argument("--emit-otlp", default=None, help="run: also write the verdicts as OTLP/JSON (gen_ai.evaluation.result events)")
     sd.add_argument("--shields-out", default=None, help="run: also write a shields.io endpoint badge JSON (counts only)")
-    sd.add_argument("--dialect", default=None, help="import: native log dialect (steps, events, openai_agents, langgraph_msgs, autogen, smolagents, n8n, file:my.py)")
+    sd.add_argument("--dialect", default=None, help="import: native log dialect (steps, events, openai_agents, adk, langgraph_msgs, autogen, smolagents, n8n, file:my.py)")
     sd.add_argument("--map", default=None, help="import: mapping file (JSON): dialect, framework, observations, labels")
     sd.add_argument("--service", default=None, help="import: service / agent name written to the traces")
     sd.add_argument("--trace-format", action="store_true", help="import: also write the run-level trace format 1.0.0 attributes to the resource")
     sd.add_argument("--host", default="127.0.0.1", help="serve: bind address")
     sd.add_argument("--port", type=int, default=4318, help="serve: port (OTLP/HTTP default 4318)")
     sd.add_argument("--max-requests", type=int, default=0, help="serve: stop after N export requests (0 = run until interrupted)")
+
+    sc = sub.add_parser(
+        "scan", parents=[hub],
+        help="Judge your own trace files, print the result and write a 'tested with agentest' badge for your README (offline)",
+    )
+    sc.add_argument("files", nargs="+", metavar="trace", help="Trace file(s): OTLP/JSON .json/.jsonl or OTLP/protobuf .pb (or exports from --from)")
+    sc.add_argument("--from", dest="from_source", default=None, choices=_FromAction.SOURCES, metavar="SOURCE",
+                    help="the files are exports from this source (langfuse, langsmith, phoenix, otel); they are converted in memory first")
+    sc.add_argument("--badge-out", default="agentest-badge.svg", metavar="FILE", help="where to write the SVG badge (default: agentest-badge.svg)")
+    sc.add_argument("--card", default=None, help="optional A2A AgentCard JSON")
+    sc.add_argument("--tools", default=None, help="optional MCP tools/list JSON")
+    sc.add_argument("--declaration", default=None, help="agent declaration file (default: agentest.yaml beside the first trace, if present)")
+    sc.add_argument("--ids", default=None, help="limit the run to test IDs or classes (comma-separated, e.g. T5,T6-002)")
+    sc.add_argument("--pack", default=None, help="only the checks of these packs (comma-separated; see 'agentest list --packs')")
+    sc.add_argument("--config", default=None, help="YAML/JSON config: disable IDs, thresholds, rules_dir, scenarios")
+    sc.add_argument("--max-na", type=int, default=None, metavar="N", help="exit 1 when more than N checks that apply to the run are n/a")
+    sc.add_argument("--strict", action="store_true", help="exit 1 on any fail (the badge is written either way)")
 
     dm = sub.add_parser(
         "demo",
@@ -218,6 +237,10 @@ def _dispatch(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
         from agentest.standards.cli import cmd_std
 
         return cmd_std(args)
+    if args.cmd == "scan":
+        from agentest.standards.scan import cmd_scan
+
+        return cmd_scan(args)
     if args.cmd == "mcp":
         from agentest.mcp_server import main as mcp_main
 

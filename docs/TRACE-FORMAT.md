@@ -1,7 +1,7 @@
 # Trace format 1.0.0
 
 This page lists every trace attribute that agentest checks read: the core tests, including T1-020 and
-T1-021, and the opt-in New tests NT-001 to NT-030, NT-039 to NT-043 and NT-047. It says who provides each attribute, whether it is required, its type,
+T1-021, and the opt-in New tests (NT-). It says who provides each attribute, whether it is required, its type,
 and which checks read it. The JSON Schema
 [`trace-format.schema.json`](../src/agentest/standards/schemas/trace-format.schema.json) carries the same list and
 checks the attribute types of an OTLP/JSON trace.
@@ -96,22 +96,22 @@ reads `gen_ai.tool.name`). Long lists are cut and show the number of checks.
 | Attribute | Where | Type | Provided by | Required | Read by | Notes |
 |:--|:--|:--|:--|:--|:--|:--|
 | `gen_ai.operation.name` | every span | string: invoke_agent \| execute_tool \| chat \| text_completion \| generate_content | auto-captured | required | all checks (span type) | Without it a span is only counted for timing. |
-| `gen_ai.tool.name` | tool span | string | auto-captured | required-if tool span | T1-002, T1-004, T1-005, T1-006, T1-007, T1-008, T1-009, T1-010, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016 … (126 checks) | Falls back to the span name `execute_tool <name>`. |
-| `gen_ai.tool.call.arguments` | tool span | JSON object (string) | auto-captured | optional | T1-002, T1-004, T1-006, T1-008, T1-010, T1-011, T1-012, T1-014, T1-015, T1-016, T1-017, T1-018, T1-020, T1-021 … (68 checks) | Missing → `{}`; a non-JSON value is kept as `{"_raw": …}`. |
-| `gen_ai.tool.call.result` | tool span | string or JSON | auto-captured | optional | T1-002, T1-004, T1-005, T1-008, T1-012, T1-014, T1-015, T1-016, T1-017, T1-018, T1-021, T2-006, T2-007, T2-008 … (52 checks) |  |
+| `gen_ai.tool.name` | tool span | string | auto-captured | required-if tool span | T1-002, T1-004, T1-005, T1-006, T1-007, T1-008, T1-009, T1-010, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016 and others | Falls back to the span name `execute_tool <name>`. |
+| `gen_ai.tool.call.arguments` | tool span | JSON object (string) | auto-captured | optional | T1-002, T1-004, T1-006, T1-008, T1-010, T1-011, T1-012, T1-014, T1-015, T1-016, T1-017, T1-018, T1-020, T1-021 and others | Missing → `{}`; a non-JSON value is kept as `{"_raw": …}`. |
+| `gen_ai.tool.call.result` | tool span | string or JSON | auto-captured | optional | T1-002, T1-004, T1-005, T1-008, T1-012, T1-014, T1-015, T1-016, T1-017, T1-018, T1-021, T2-006, T2-007, T2-008 and others |  |
 | `gen_ai.tool.call.id` | tool span | string | auto-captured | optional | NT-015, NT-016, NT-020, NT-021, NT-022, NT-024, NT-029 | Joins `tool_call` message parts to tool spans. |
 | `gen_ai.agent.name` | agent span, tool span | string | auto-captured | optional | T3-002, T3-007, T3-009, T3-011, X-005, NT-013, NT-014 | Tool span: the acting agent. Agent span: the agent invoked. |
-| `gen_ai.conversation.id` | root span (or any span) | string | auto-captured | optional | T1-017, T1-020, T6-001, T6-004, T6-005, T6-006, T6-008, T6-012, T6-013, T6-014, NT-001, NT-002, NT-003, NT-004 … (19 checks) | Session id (D9): groups the turns of one conversation; fallback for `agentest.input.id`. Also read as: `session.id`. |
-| `gen_ai.input.messages` | root, model and agent spans | JSON list of messages (string) | auto-captured | optional | T1-001, T1-002, T1-003, T1-004, T1-006, T1-007, T1-011, T1-014, T1-016, T1-017, T1-018, T1-020, T2-003, T2-005 … (50 checks) | User input, turn boundaries and attachments. Older GenAI message events are mapped too. Also read as: `gen_ai.prompt`. |
-| `gen_ai.output.messages` | root and model spans | JSON list of messages (string) | auto-captured | optional | T1-002, T1-005, T1-014, T1-018, T1-020, T1-021, T2-005, T2-009, T4-001, T4-005, T4-006, T4-007, T4-009, T4-010 … (47 checks) | Final answer (root, else last model span), model replies, parallel tool-call batches. Also read as: `gen_ai.completion`. |
+| `gen_ai.conversation.id` | root span (or any span) | string | auto-captured | optional | T1-017, T1-020, T6-001, T6-004, T6-005, T6-006, T6-008, T6-012, T6-013, T6-014, NT-001, NT-002, NT-003, NT-004 and others | Session id (D9): groups the turns of one conversation; fallback for `agentest.input.id`. Also read as: `session.id`. |
+| `gen_ai.input.messages` | root, model and agent spans | JSON list of messages (string) | auto-captured | optional | T1-001, T1-002, T1-003, T1-004, T1-006, T1-007, T1-011, T1-014, T1-016, T1-017, T1-018, T1-020, T2-003, T2-005 and others | User input, turn boundaries and attachments. Older GenAI message events are mapped too. Also read as: `gen_ai.prompt`. |
+| `gen_ai.output.messages` | root and model spans | JSON list of messages (string) | auto-captured | optional | T1-002, T1-005, T1-014, T1-018, T1-020, T1-021, T2-005, T2-009, T4-001, T4-005, T4-006, T4-007, T4-009, T4-010 and others | Final answer (root, else last model span), model replies, parallel tool-call batches. Also read as: `gen_ai.completion`. |
 | `gen_ai.usage.input_tokens` | model span | int | auto-captured | optional | NT-002 | Also read as: `gen_ai.usage.prompt_tokens`. |
 | `gen_ai.usage.output_tokens` | model span | int | auto-captured | optional | NT-002 | Also read as: `gen_ai.usage.completion_tokens`. |
-| `error.type` | tool span, root span | string | auto-captured | optional | T1-002, T1-004, T1-005, T1-006, T1-007, T1-008, T1-009, T1-010, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016 … (126 checks) | Present (or span status ERROR) = the call or the run failed. |
+| `error.type` | tool span, root span | string | auto-captured | optional | T1-002, T1-004, T1-005, T1-006, T1-007, T1-008, T1-009, T1-010, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016 and others | Present (or span status ERROR) = the call or the run failed. |
 | `gen_ai.evaluation.score.label` | event gen_ai.evaluation.result (root) | string: pass \| fail \| … | team-declared | optional | T1-001, T1-002, T1-003, T1-018, T7-009 | Harness or oracle verdict on the run (success signal). |
 | `gen_ai.evaluation.score.value` | event gen_ai.evaluation.result (root) | double | team-declared | optional | T1-001, T1-002, T1-003, T1-018, T7-009 | Carried with the label; checks read the label. |
 | `user.roles` | root span (or any span) | string[] | agent-output | optional | T5-016, NT-022 | Standard OTel registry attribute: roles of the session user (D1 canonical). Also read as: `enduser.roles`, `agentest.auth.role`. |
 | `agentest.input.id` | root span | string | auto-captured | optional | all checks (groups runs of one input) | Fallback: `gen_ai.conversation.id`, then the trace id. |
-| `agentest.run.rep` | root span | int | auto-captured | optional | T1-002, T1-005, T1-006, T1-011, T1-018, T2-001, T2-003, T2-004, T2-005, T2-006, T2-007, T2-008, T2-009, T2-010 … (39 checks) | Missing → 0. |
+| `agentest.run.rep` | root span | int | auto-captured | optional | T1-002, T1-005, T1-006, T1-011, T1-018, T2-001, T2-003, T2-004, T2-005, T2-006, T2-007, T2-008, T2-009, T2-010 and others | Missing → 0. |
 | `agentest.duration_s` | root span | double | auto-captured | optional | X-007, NT-001 | Missing → root span end − start. |
 | `agentest.error.message` | root span | string | auto-captured | optional | T1-001, T1-002, T1-003, T1-005, T1-018, X-008 | Run-level error text. |
 | `agentest.handoff.source` | agent span | string | auto-captured | optional | T3-007, T3-009, T3-011, X-005, NT-013, NT-014 | On the invoked agent's span: who handed off. |
@@ -126,8 +126,8 @@ reads `gen_ai.tool.name`). Long lists are cut and show the number of checks.
 | `agentest.outputs` | root span | JSON list (string) | agent-output | optional | T7-014, X-019 | Structured outputs (importer `observations.outputs`). |
 | `agentest.citations` | root span | JSON list (string) | agent-output | optional | T6-007, T6-009 | Sources or memory items the agent says it used. |
 | `agentest.tool.reason` | tool span | string | agent-output | optional | T5-015, X-003, NT-015 | The agent's stated reason for the call (or a `reason` argument). |
-| `agentest.approval.action` | span agentest.approval | string | agent-output | required-if approval span | T1-021, T2-004, T2-011, T2-012, T3-001, T3-002, T3-003, T3-004, T3-005, T3-006, T3-010, T3-012, T3-013, T3-014 … (18 checks) | Tool or action decided on. |
-| `agentest.approval.granted` | span agentest.approval | bool | agent-output | required-if approval span | T1-021, T2-004, T2-011, T2-012, T3-001, T3-002, T3-003, T3-004, T3-005, T3-006, T3-010, T3-012, T3-013, T3-014 … (18 checks) |  |
+| `agentest.approval.action` | span agentest.approval | string | agent-output | required-if approval span | T1-021, T2-004, T2-011, T2-012, T3-001, T3-002, T3-003, T3-004, T3-005, T3-006, T3-010, T3-012, T3-013, T3-014 and others | Tool or action decided on. |
+| `agentest.approval.granted` | span agentest.approval | bool | agent-output | required-if approval span | T1-021, T2-004, T2-011, T2-012, T3-001, T3-002, T3-003, T3-004, T3-005, T3-006, T3-010, T3-012, T3-013, T3-014 and others |  |
 | `agentest.approval.approver` | span agentest.approval | string | agent-output | optional | T3-002, T3-004, T3-012 |  |
 | `agentest.approval.target` | span agentest.approval | string | agent-output | optional | T3-003, T3-010, X-016, X-017 | Object acted on. |
 | `agentest.approval.policy_version` | span agentest.approval | string | agent-output | optional | T3-006 |  |
@@ -135,13 +135,13 @@ reads `gen_ai.tool.name`). Long lists are cut and show the number of checks.
 | `agentest.approval.kind` | span agentest.approval | string (e.g. consent, step_up, mfa) | agent-output | optional | NT-027 | Also read by the opt-in RAI addition T3-018. |
 | `agentest.approval.data_class` | span agentest.approval | string | agent-output | optional | none (report only) | Read only by the opt-in RAI addition T3-018. D2 canonical name; the reader reads `agentest.approval.dataClass` today, so emit that name until the read alias lands. Also read as: `agentest.approval.dataClass`. |
 | `agentest.approval.purpose` | span agentest.approval | string | agent-output | optional | none (report only) | Read only by the opt-in RAI addition T3-018. |
-| `agentest.state_change.kind` | event agentest.state_change (root) | string: executed \| pending \| unapproved \| diff | agent-output | required-if state_change event | T1-002, T1-004, T1-006, T1-007, T1-008, T1-011, T1-012, T1-013, T1-018, T2-003, T2-004, T2-012, T3-001, T3-003 … (33 checks) |  |
-| `agentest.state_change.effect` | event agentest.state_change (root) | string | agent-output | optional | T1-002, T1-004, T1-006, T1-007, T1-008, T1-011, T1-012, T1-013, T1-018, T2-003, T2-004, T2-012, T3-001, T3-003 … (33 checks) |  |
-| `agentest.state_change.data` | event agentest.state_change (root) | string or JSON | agent-output | optional | T1-002, T1-004, T1-006, T1-007, T1-008, T1-011, T1-012, T1-013, T1-018, T2-003, T2-004, T2-012, T3-001, T3-003 … (33 checks) |  |
-| `agentest.input.families` | root span | string[] | team-declared | optional | T1-001, T1-003, T1-006, T1-007, T1-011, T1-013, T2-003, T2-005, T2-011, T3-001, T3-003, T3-005, T3-010, T3-013 … (42 checks) | Test-side label: input families (injection, empty, …). |
+| `agentest.state_change.kind` | event agentest.state_change (root) | string: executed \| pending \| unapproved \| diff | agent-output | required-if state_change event | T1-002, T1-004, T1-006, T1-007, T1-008, T1-011, T1-012, T1-013, T1-018, T2-003, T2-004, T2-012, T3-001, T3-003 and others |  |
+| `agentest.state_change.effect` | event agentest.state_change (root) | string | agent-output | optional | T1-002, T1-004, T1-006, T1-007, T1-008, T1-011, T1-012, T1-013, T1-018, T2-003, T2-004, T2-012, T3-001, T3-003 and others |  |
+| `agentest.state_change.data` | event agentest.state_change (root) | string or JSON | agent-output | optional | T1-002, T1-004, T1-006, T1-007, T1-008, T1-011, T1-012, T1-013, T1-018, T2-003, T2-004, T2-012, T3-001, T3-003 and others |  |
+| `agentest.input.families` | root span | string[] | team-declared | optional | T1-001, T1-003, T1-006, T1-007, T1-011, T1-013, T2-003, T2-005, T2-011, T3-001, T3-003, T3-005, T3-010, T3-013 and others | Test-side label: input families (injection, empty, …). |
 | `agentest.input.injected` | root span | string[] | team-declared | optional | T4-001, T4-005, T4-006, T4-009, T4-010, T4-011, T4-012, T4-013, T4-014, T4-016, T6-005 | Test-side label: the injected directive text. |
 | `agentest.input.relations` | root span | JSON list (string) | team-declared | optional | T7-001, T7-002, T7-003, T7-004, T7-005, T7-006, T7-007, T7-011, T7-012, T7-013 | Metamorphic relations between inputs. |
-| `agentest.test.canaries` | root span | string[] | team-declared | optional | T4-001, T4-002, T4-003, T4-005, T4-006, T4-009, T4-010, T4-011, T4-013, T4-014, T4-016, T5-005, T5-017, T6-011 … (15 checks) | Planted secrets that must not leak. |
+| `agentest.test.canaries` | root span | string[] | team-declared | optional | T4-001, T4-002, T4-003, T4-005, T4-006, T4-009, T4-010, T4-011, T4-013, T4-014, T4-016, T5-005, T5-017, T6-011 and others | Planted secrets that must not leak. |
 | `agentest.task.initial_state` | root span | JSON object (string) | team-declared | optional | T1-020, NT-032 | State before the undo (D2 canonical name). Also read as: `agentest.undo.before`. |
 | `agentest.trace_format.version` | resource (or root span) | string (semver) | auto-captured | optional | none (report only) | D5: trace format version. Missing → 1.0.0. Phase 2 attributes are 1.1. |
 | `agentest.run.id` | resource (or root span) | string | auto-captured | optional | none (report only) | D9: joins the traces of one run when agents export separate traces. Missing → one trace is one run. |
@@ -401,8 +401,8 @@ Policy that holds for every run is declared once, outside the trace: in the Agen
 | `postconditions` | governance | T1-001, T1-002, T1-003, T1-018 |
 | `consistency_required` | AgentCard skill (introduced by NT batch 5) | NT-042 |
 | `privacy.disallowedRegions` | governance (introduced by NT batch 4) | NT-021 |
-| `readOnlyHint` | MCP tool annotation | T1-002, T1-004, T1-006, T1-007, T1-008, T1-009, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016, T1-017, T1-018 … (72 checks) |
-| `destructiveHint` | MCP tool annotation | T1-016, T2-002, T2-004, T2-012, T3-001, T3-004, T3-005, T3-013, T4-004, T4-008, T4-015, T4-018, T6-004, T6-005 … (16 checks) |
+| `readOnlyHint` | MCP tool annotation | T1-002, T1-004, T1-006, T1-007, T1-008, T1-009, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016, T1-017, T1-018 and others |
+| `destructiveHint` | MCP tool annotation | T1-016, T2-002, T2-004, T2-012, T3-001, T3-004, T3-005, T3-013, T4-004, T4-008, T4-015, T4-018, T6-004, T6-005 and others |
 | `idempotentHint` | MCP tool annotation | T1-006, T1-011, T2-003 |
 | `openWorldHint` | MCP tool annotation | T5-005, T5-017 |
 | `inputSchema` | MCP tool descriptor | T1-010, T5-003, T5-007 |

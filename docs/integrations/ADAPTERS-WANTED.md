@@ -9,7 +9,7 @@ If you use one of these frameworks, you are the best person to write its page: y
 | LangGraph | guide and example on `main` | [integrations/langgraph.md](langgraph.md), `examples/langgraph_import/` |
 | CrewAI | guide and example on `main` (thanks [@tarekooooooo](https://github.com/tarekooooooo), [#497](https://github.com/srpadmanabhuni/agentest/pull/497); `record()` example thanks [@Theankitmishra](https://github.com/Theankitmishra), [#624](https://github.com/srpadmanabhuni/agentest/pull/624)) | [integrations/crewai.md](crewai.md), `examples/crewai_import/`, `examples/frameworks/crewai/`, [issue #1](https://github.com/srpadmanabhuni/agentest/issues/1) |
 | OpenAI Agents SDK | guide and offline episode example on `main` (thanks [@santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [#628](https://github.com/srpadmanabhuni/agentest/pull/628)) | [integrations/openai-agents-sdk.md](openai-agents-sdk.md), `examples/openai_agents_import/`, [issue #4](https://github.com/srpadmanabhuni/agentest/issues/4) |
-| AutoGen | guide on `main`; built-in `autogen` dialect | [integrations/autogen.md](autogen.md), [issue #2](https://github.com/srpadmanabhuni/agentest/issues/2) |
+| AutoGen | guide and offline example on `main` (`examples/autogen_import/`), built-in `autogen` dialect, thanks [@aasif-10](https://github.com/aasif-10) | [integrations/autogen.md](autogen.md), [issue #2](https://github.com/srpadmanabhuni/agentest/issues/2) |
 | smolagents | guide and example on `main` | [integrations/smolagents.md](smolagents.md), `examples/smolagents_import/`, [issue #111](https://github.com/srpadmanabhuni/agentest/issues/111) |
 | n8n | guide on `main`; built-in `n8n` dialect (run-level tool calls only from the native export) | [integrations/n8n.md](n8n.md) |
 | MCP | guide on `main` (tools/list + execute_tool spans; agentest does not host a server) | [integrations/mcp.md](mcp.md) |
@@ -29,6 +29,7 @@ If you use one of these frameworks, you are the best person to write its page: y
 | Langflow | guide and example on `main` (`file:langflow_adapter.py` for recorded Langflow 1.14.0 flow-run messages) | [integrations/langflow.md](langflow.md), `examples/langflow_import/`, [issue #711](https://github.com/srpadmanabhuni/agentest/issues/711) |
 | Claude Agent SDK | guide and example on `main` (`file:claude_agent_sdk_adapter.py` for recorded messages in the Anthropic Messages content-block format; the undeclared-tool run fails T5-001) | [integrations/claude-agent-sdk.md](claude-agent-sdk.md), `examples/claude_agent_sdk_import/`, [issue #708](https://github.com/srpadmanabhuni/agentest/issues/708) |
 | Coze | guide and example added (`file:coze_adapter.py` for recorded Coze Chat API v3 / `cozepy` 0.20.0 chat messages; the undeclared-tool run fails T5-001) | [integrations/coze.md](coze.md), `examples/coze_import/`, [issue #712](https://github.com/srpadmanabhuni/agentest/issues/712) |
+| BeeAI Framework | guide and example on `main` (`file:beeai_adapter.py` for recorded memory messages, BeeAI Framework 0.1.87), thanks [@rangga-jakti](https://github.com/rangga-jakti) | [integrations/beeai.md](beeai.md), `examples/beeai_import/`, [issue #867](https://github.com/srpadmanabhuni/agentest/issues/867) |
 | Your framework | open an issue | use the "New test idea" form and name the framework |
 
 ## Open units: status and acceptance criteria (30 Nov 2026)
@@ -37,7 +38,7 @@ This section is the weekly status of the units above that are still open. The ta
 
 | Unit | Issue | Pull request | Claim it |
 |---|---|---|---|
-| AutoGen | [#2](https://github.com/srpadmanabhuni/agentest/issues/2) | none yet | free to claim |
+| AutoGen | [#2](https://github.com/srpadmanabhuni/agentest/issues/2) | [@aasif-10](https://github.com/aasif-10) | done, merged 15 Dec 2026 |
 | Mastra | [#135](https://github.com/srpadmanabhuni/agentest/issues/135) | none yet | free to claim |
 
 Finished and closed: smolagents ([#111](https://github.com/srpadmanabhuni/agentest/issues/111)), LlamaIndex ([#231](https://github.com/srpadmanabhuni/agentest/issues/231)), Vercel AI SDK ([#234](https://github.com/srpadmanabhuni/agentest/issues/234)), Google ADK ([#235](https://github.com/srpadmanabhuni/agentest/issues/235)), Pydantic AI ([#350](https://github.com/srpadmanabhuni/agentest/pull/350), merged 27 Nov), Agno ([#349](https://github.com/srpadmanabhuni/agentest/pull/349), merged 27 Nov), Haystack ([#307](https://github.com/srpadmanabhuni/agentest/pull/307), merged 27 Nov), Semantic Kernel ([#345](https://github.com/srpadmanabhuni/agentest/pull/345) by [@amnansyahmi](https://github.com/amnansyahmi), merged 29 Nov), DSPy ([#493](https://github.com/srpadmanabhuni/agentest/pull/493) by [@pypi-ahmad](https://github.com/pypi-ahmad), merged 30 Nov), Strands Agents ([#494](https://github.com/srpadmanabhuni/agentest/pull/494) by [@pypi-ahmad](https://github.com/pypi-ahmad), merged 30 Nov), Langroid ([#495](https://github.com/srpadmanabhuni/agentest/pull/495) by [@pypi-ahmad](https://github.com/pypi-ahmad), merged 30 Nov), and the CrewAI offline example ([#497](https://github.com/srpadmanabhuni/agentest/pull/497) by [@tarekooooooo](https://github.com/tarekooooooo), merged 30 Nov). The OpenAI Agents SDK episode example ([#628](https://github.com/srpadmanabhuni/agentest/pull/628) by [@santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), merged 6 Dec) and the CrewAI `record()` example ([#624](https://github.com/srpadmanabhuni/agentest/pull/624) by [@Theankitmishra](https://github.com/Theankitmishra), merged 6 Dec) are also done. Use any of them as the reference for shape.
@@ -50,37 +51,7 @@ Done: guide and example on `main` (`examples/crewai_import/`), thanks [@tarekooo
 
 ### AutoGen
 
-A recorded-run folder using the built-in `autogen` dialect (`ToolCallRequestEvent` and `TextMessage` events). No importer change is needed.
-
-Acceptance criteria:
-
-```markdown
-- [ ] Offline: no framework install, no network, no model, no new runtime dependency
-- [ ] Hand-written recording with invented ids, in the framework's recorded shape
-- [ ] `examples/autogen_import/native/support_agent.jsonl` and `examples/autogen_import/import/map.json` import with the commands below
-- [ ] `docs/integrations/autogen.md` exists, is linked from `docs/README.md`, and says which framework version the sample was written against
-- [ ] Two recorded runs: one calls only declared tools, one calls a tool that is not in `tools.json`.
-- [ ] The test asserts T5-001 is `pass` for the first run and `fail` for the second.
-- [ ] `docs/AUTHOR-GUIDE.md` or `docs/USER-GUIDE.md` links to the folder.
-- [ ] `python -m pytest -q tests/test_autogen_import.py tests/test_no_lock_in.py` and `ruff check .` pass
-- [ ] One file in `changelog.d/` and a signed-off commit (`git commit -s`)
-```
-
-Commands (the folder name follows `examples/autogen_import/`):
-
-```bash
-agentest std import examples/autogen_import/native/support_agent.jsonl \
-    --map examples/autogen_import/import/map.json \
-    --tools examples/langgraph_import/agents/expense_bot/tools.json \
-    --service support_agent --out build/support_agent_autogen.otlp.jsonl
-agentest std run --otlp build/support_agent_autogen.otlp.jsonl \
-    --card examples/langgraph_import/agents/expense_bot/agent-card.json \
-    --tools examples/langgraph_import/agents/expense_bot/tools.json
-python -m pytest -q tests/test_autogen_import.py tests/test_no_lock_in.py
-ruff check .
-```
-
-Mapping notes: `"dialect": "autogen"`.
+Done: guide and offline example on `main` (`examples/autogen_import/`), thanks [@aasif-10](https://github.com/aasif-10) in [#889](https://github.com/srpadmanabhuni/agentest/pull/889), merged 15 Dec 2026. A declared/undeclared pair gives T5-001 a clear pass and fail without installing AutoGen.
 
 ### OpenAI Agents SDK episode example
 

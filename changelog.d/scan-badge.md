@@ -1,0 +1,1 @@
+- **CLI:** new `agentest scan <trace files>`, the same run as `agentest std run --otlp` plus a "tested with agentest" badge: it prints the summary, writes `agentest-badge.svg` (or `--badge-out FILE`) and prints Markdown snippets that link to the repository. Standard library only, no new dependency, no change to any check or verdict. See docs/BADGE.md.

@@ -1,7 +1,7 @@
 # Golden cases v2: one pass and one fail case per assessable core test
 
-`golden/golden-cases-v2.jsonl` holds 76 hand-written use-case golden cases: a designed **pass** case and a designed **fail** case for
-each of 38 core tests (coverage 38/38). `case_id` keeps that designed role (`GC2-<test id>-pass` or `-fail`). `expected_verdict` is the
+`golden/golden-cases-v2.jsonl` holds hand-written use-case golden cases: a designed **pass** case and a designed **fail** case for
+each assessable core test. `case_id` keeps that designed role (`GC2-<test id>-pass` or `-fail`). `expected_verdict` is the
 verdict `agentest std run` currently gives for that case's own test ID, which may be `pass`, `fail` or `n/a`.
 
 Each case is a complete agentest input for one tiny made-up refund desk: an A2A AgentCard with the governance
@@ -14,7 +14,7 @@ ids, amounts and addresses are invented.
 
 `tests/test_golden_v2.py` checks the structure of the data only, and imports nothing from the checks themselves:
 
-- each of the 38 test IDs has exactly one designed `pass` case and one designed `fail` case (`case_id` suffix), and `case_id` values are unique;
+- each test ID covered has exactly one designed `pass` case and one designed `fail` case (`case_id` suffix), and `case_id` values are unique;
 - every case is marked `use_case` with a provenance, and carries an AgentCard, an MCP tool list and OTLP/JSON trace documents; the legacy `synthetic` key is still accepted when reading;
 - every `test_id` is in the vendored catalogue;
 - the CSV twin carries the same records as the JSONL, in the same order;

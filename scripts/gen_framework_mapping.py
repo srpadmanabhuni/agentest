@@ -76,8 +76,6 @@ def load_rows() -> list[dict]:
 
 def render(rows: list[dict]) -> str:
     """Build the whole markdown document."""
-    total = len(rows)
-    covered = {f: sum(1 for r in rows if split_refs(r.get("control_refs", ""))[f]) for f in FRAMEWORKS}
     tok_counts = {f: Counter() for f in FRAMEWORKS}
     for r in rows:
         for fw, toks in split_refs(r.get("control_refs", "")).items():
@@ -102,14 +100,13 @@ def render(rows: list[dict]) -> str:
         "",
         "## Coverage",
         "",
-        f"Of the {total} catalogue IDs:",
+        "Tokens in use per framework (the table at the end gives the reference of every ID):",
         "",
-        "| Framework | IDs with a reference | Share |",
-        "|:--|--:|--:|",
+        "| Framework | Tokens in use |",
+        "|:--|:--|",
     ]
     for f in FRAMEWORKS:
-        n = covered[f]
-        L.append(f"| `{f}` | {n} | {n / total:.0%} |")
+        L.append(f"| `{f}` | " + ", ".join(f"`{t}`" for t in sorted(tok_counts[f])) + " |")
 
     L += [
         "",
@@ -130,9 +127,9 @@ def render(rows: list[dict]) -> str:
         ("EU-AIA", "Regulation (EU) 2024/1689 articles."),
         ("OWASP-ASI", "OWASP Top 10 for Agentic Applications 2026 identifiers."),
     ):
-        L += [f"**`{f}`**: {note}", "", "| Token | Meaning | IDs |", "|:--|:--|--:|"]
-        for tok, n in sorted(tok_counts[f].items()):
-            L.append(f"| `{tok}` | {LABELS[f].get(tok, '_(no expansion recorded)_')} | {n} |")
+        L += [f"**`{f}`**: {note}", "", "| Token | Meaning |", "|:--|:--|"]
+        for tok in sorted(tok_counts[f]):
+            L.append(f"| `{tok}` | {LABELS[f].get(tok, '_(no expansion recorded)_')} |")
         L.append("")
 
     # ---- per-test table
@@ -159,7 +156,7 @@ def render(rows: list[dict]) -> str:
     none_at_all = [r["id"] for r in rows if not any(split_refs(r.get("control_refs", "")).values())]
 
     def by_class(ids: list[str]) -> str:
-        return ", ".join(f"{c} ({n})" for c, n in sorted(Counter(i.split("-")[0] for i in ids).items()))
+        return ", ".join(sorted({i.split("-")[0] for i in ids}))
 
     def ids_md(ids: list[str]) -> str:
         return ", ".join(f"`{i}`" for i in ids) if ids else "none"
@@ -174,25 +171,25 @@ def render(rows: list[dict]) -> str:
         "## Gaps and open questions",
         "",
         "These are recorded so a reviewer can act on them, not hidden behind a filled-in cell. "
-        "Every figure is computed from the catalogue when the page is generated.",
+        "Everything here is computed from the catalogue when the page is generated.",
         "",
         "### NIST AI RMF",
         "",
-        f"{len(missing['NIST-AI-RMF'])} IDs carry no `NIST-AI-RMF` token ({by_class(missing['NIST-AI-RMF'])}): "
+        f"These IDs carry no `NIST-AI-RMF` token (classes {by_class(missing['NIST-AI-RMF'])}): "
         + ids_md(missing["NIST-AI-RMF"])
         + f". The tokens in use are {nist_toks}; the catalogue does not assert a MAP reference for any ID, "
         "and the catalogue records functions, not subcategories.",
         "",
         "### EU AI Act",
         "",
-        f"{len(missing['EU-AIA'])} of {total} IDs carry no `EU-AIA` token, and the ones that do use only {eu_toks}. "
+        f"Many IDs carry no `EU-AIA` token, and the ones that do use only {eu_toks}. "
         "This is the expected shape rather than an error: the Act's high-risk requirements only apply "
         "to systems in scope, and most checklist IDs describe failure modes that exist regardless of "
         "regulatory classification.",
         "",
         "### OWASP agentic identifiers",
         "",
-        f"{len(missing['OWASP-ASI'])} of {total} IDs carry no `OWASP-ASI` token ({by_class(missing['OWASP-ASI'])}). "
+        f"Some IDs carry no `OWASP-ASI` token (classes {by_class(missing['OWASP-ASI'])}). "
         f"The identifiers in use are {asi_used}. Not asserted for any ID: {asi_unused}.",
         "",
         "### Whole catalogue",

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>agentest vs Ragas: what each one checks — agentest</title>
+  <meta name="description" content="How agentest and Ragas differ: Ragas computes LLM-driven and non-LLM metrics for LLM applications; agentest runs rule-based checks on recorded agent traces, offline.">
+  <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/compare/ragas.html">
+  <meta property="og:title" content="agentest vs Ragas: what each one checks">
+  <meta property="og:description" content="How agentest and Ragas differ: Ragas computes LLM-driven and non-LLM metrics for LLM applications; agentest runs rule-based checks on recorded agent traces, offline.">
+  <meta property="og:url" content="https://srpadmanabhuni.github.io/agentest/compare/ragas.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://srpadmanabhuni.github.io/agentest/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="agentest vs Ragas: what each one checks">
+  <meta name="twitter:description" content="How agentest and Ragas differ: Ragas computes LLM-driven and non-LLM metrics for LLM applications; agentest runs rule-based checks on recorded agent traces, offline.">
+  <meta name="twitter:image" content="https://srpadmanabhuni.github.io/agentest/social-preview.png">
+  <meta name="theme-color" content="#14202b">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "agentest vs Ragas: what each one checks",
+  "description": "How agentest and Ragas differ: Ragas computes LLM-driven and non-LLM metrics for LLM applications; agentest runs rule-based checks on recorded agent traces, offline.",
+  "url": "https://srpadmanabhuni.github.io/agentest/compare/ragas.html",
+  "author": {
+    "@type": "Person",
+    "name": "Dr Srinivas Padmanabhuni"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AiEnsured",
+    "url": "https://www.aiensured.com/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "agentest",
+    "url": "https://www.aiensured.com/agentic-ai/",
+    "sameAs": [
+      "https://github.com/srpadmanabhuni/agentest",
+      "https://pypi.org/project/agentest-ai/"
+    ]
+  }
+}<\/script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14202b;
+      --paper: #f6f4ef;
+      --card: #fffdf8;
+      --muted: #5b6670;
+      --line: #d9d3c7;
+      --accent: #0f766e;
+      --accent-ink: #0b4f4a;
+      --fail: #9f2d2d;
+      --pass: #1f6b3a;
+      --na: #6b6258;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-ink); }
+    a:hover { color: var(--accent); }
+    header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 1.75rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .brand { font-weight: 700; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); font-size: 1.1rem; }
+    nav { display: flex; gap: 1rem; font-size: 0.95rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--ink); }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); line-height: 1.2; letter-spacing: -0.03em; margin: 1.75rem 0 0.85rem; }
+    .lede { font-size: 1.05rem; color: var(--ink); margin: 0 0 1.4rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0 0 2rem; }
+    .btn {
+      display: inline-block; text-decoration: none; border-radius: 999px;
+      padding: 0.55rem 1rem; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+    }
+    .btn.secondary { background: transparent; color: var(--ink); }
+    .btn:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+    .btn.secondary:hover { background: #e8e4db; color: var(--ink); }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.7rem; letter-spacing: -0.02em; }
+    pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    pre {
+      background: #14202b; color: #e8e4db; padding: 1rem 1.1rem; border-radius: 0.7rem;
+      overflow-x: auto; font-size: 0.82rem; line-height: 1.5;
+    }
+    .note { color: var(--muted); font-size: 0.92rem; }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+    .report { background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; overflow: hidden; }
+    .report table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .report th, .report td { text-align: left; padding: 0.55rem 0.8rem; border-top: 1px solid var(--line); vertical-align: top; }
+    .report th { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-top: 0; background: #efece4; }
+    .tag { font-weight: 700; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .tag.fail { color: var(--fail); }
+    .tag.pass { color: var(--pass); }
+    .tag.na { color: var(--na); }
+    .caption { color: var(--muted); font-size: 0.88rem; margin: 0.55rem 0 0; }
+    .built-by {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem;
+      margin: 1.15rem 0 0; font-size: 0.8rem; color: var(--muted);
+    }
+    .built-by img { height: 40px; width: auto; display: block; }
+    footer .built-by { margin: 0 0 0.9rem; }
+    footer { margin: 3rem auto 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
+    footer strong { color: var(--ink); }
+    @media (max-width: 600px) {
+      nav { flex-wrap: wrap; justify-content: flex-end; }
+    }
+  </style>
+  <style>
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+    th { background: var(--card); }
+    pre { background: var(--card); border: 1px solid var(--line); padding: .8rem 1rem; overflow-x: auto; }
+    code { font-size: .92em; }
+  </style>
+
+</head>
+<body>
+  <header>
+    <a class="brand" href="/agentest/">agentest</a>
+    <nav>
+      <a href="https://github.com/srpadmanabhuni/agentest">GitHub</a>
+      <a href="https://www.aiensured.com/agentic-ai/">Home page</a>
+      <a href="index.html">Comparisons</a>
+      <a href="../paper.html">Paper</a>
+      <a href="https://pypi.org/project/agentest-ai/">PyPI</a>
+    </nav>
+  </header>
+  <main>
+<h1>agentest vs Ragas</h1>
+<p>Ragas started as a way to evaluate retrieval-augmented generation and now describes itself as a library for systematic evaluation of LLM applications. agentest is a rule-based test suite for agent traces. The two overlap only where Ragas evaluates agent tool use.</p>
+<h2>At a glance</h2>
+<div class="report"><table>
+<thead>
+<tr>
+<th></th>
+<th>agentest</th>
+<th>Ragas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it is</td>
+<td>Python package and CLI (<code>agentest-ai</code>) with a default set of rule-based tests</td>
+<td>Python library of metrics, datasets and experiments for LLM applications (<a href="https://docs.ragas.io/en/stable/">docs</a>)</td>
+</tr>
+<tr>
+<td>What it checks by default</td>
+<td>Recorded traces: tool calls, arguments, call order, end state, success claims, unauthorized actions, injected instructions</td>
+<td>Output quality through metrics, mainly LLM-driven ones, plus non-LLM metrics such as exact match and string similarity</td>
+</tr>
+<tr>
+<td>Prompt and output checks</td>
+<td>Some, on the reply text. Some free-text checks are English regex heuristics and are uncalibrated</td>
+<td>Core use</td>
+</tr>
+<tr>
+<td>Tool calls and traces</td>
+<td>Core use. Reads OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists</td>
+<td>Has agent metrics, including Tool Call Accuracy, Tool Call F1, Topic Adherence and Agent Goal Accuracy (<a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/">agent metrics</a>). Its examples use Ragas message objects rather than OpenTelemetry spans</td>
+</tr>
+<tr>
+<td>Needs an LLM judge</td>
+<td>No</td>
+<td>For the LLM-driven metrics, yes. Its docs also list metrics that do not use an LLM</td>
+</tr>
+<tr>
+<td>Needs an API key</td>
+<td>No</td>
+<td>The documented examples configure an LLM client for the LLM-driven metrics</td>
+</tr>
+<tr>
+<td>Works offline</td>
+<td>Yes. No network or model is used to judge</td>
+<td>Non-LLM metrics can run locally. LLM-driven metrics need access to the model you configure</td>
+</tr>
+<tr>
+<td>Same input, same verdict</td>
+<td>Yes, by design</td>
+<td>For LLM-driven metrics, depends on the judge model</td>
+</tr>
+<tr>
+<td>CI</td>
+<td>CLI exit codes and a <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/developers/GITHUB-ACTION.md">GitHub Action</a></td>
+<td>A Python library you can call from any test or CI job. The pages checked describe no dedicated CI action</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>Python 3.11 or newer</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>License</td>
+<td>Apache-2.0</td>
+<td>Apache-2.0 (<a href="https://github.com/vibrantlabsai/ragas">repository</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Where Ragas is the better fit</h2>
+<ul>
+<li>You are evaluating a RAG pipeline and want metrics for retrieval and answer quality.</li>
+<li>You want to build datasets and run experiments to compare changes in an LLM application over time.</li>
+<li>You want to write custom metrics in Python and are comfortable with a model as part of scoring.</li>
+</ul>
+<h2>Where agentest is the better fit</h2>
+<ul>
+<li>You are testing an agent's actions rather than its answers, and want rule-based verdicts you can reproduce.</li>
+<li>You need to run in CI with no API key and no model cost.</li>
+<li>You want checks on authorization, injected instructions, unreported writes and PII in a recorded run.</li>
+</ul>
+<h2>Using both</h2>
+<p>Ragas can score how good the answers and retrieval are. agentest can check, on the same runs, that the agent only did what it was allowed to do and did not claim work the trace does not show.</p>
+<h2>Sources</h2>
+<ul>
+<li>Ragas documentation: <a href="https://docs.ragas.io/en/stable/">https://docs.ragas.io/en/stable/</a></li>
+<li>Ragas agent metrics: <a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/">https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/</a></li>
+<li>Ragas repository and license: <a href="https://github.com/vibrantlabsai/ragas">https://github.com/vibrantlabsai/ragas</a></li>
+<li>agentest: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/README.md">README</a>, <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/HOW-IT-WORKS.md">How it works</a>, <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/developers/GITHUB-ACTION.md">GitHub Action</a>, <a href="https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE">LICENSE</a></li>
+</ul>
+<p>Facts about Ragas were read on 5 December 2026. <a href="index.html">Back to the comparison index</a>.</p>
+  </main>
+  <footer>
+    <p class="built-by">
+      <span>Built by</span>
+      <a href="https://www.aiensured.com/"><img src="../img/brand/aiensured.png" alt="AiEnsured"></a>
+      <a href="https://www.testaing.com/"><img src="../img/brand/testaing.png" alt="testAIng"></a>
+    </p>
+    <p><strong>Dr Srinivas Padmanabhuni</strong>, CTO and co-founder of testAIng.com / AiEnsured — author and maintainer.</p>
+    <p>Contact: srinivas AT testAIng.com · <a href="https://testaing.com">testAIng.com</a> · <a href="https://www.aiensured.com/agentic-ai/">agentest home page</a></p>
+    <p>agentest is Apache-2.0. DOI <a href="https://doi.org/10.5281/zenodo.23597877">10.5281/zenodo.23597877</a>.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1 @@
+- **Docs:** update the a15 section of the agent failure report to the command and verdicts agentest-ai 3.10.0 prints (T1-001 and T1-003 fail), and change the tutorials index intro from ten to thirteen tutorials. Docs only; no rule or verdict change.

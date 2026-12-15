@@ -1,0 +1,102 @@
+[
+ {
+  "type": "human",
+  "data": {
+   "content": "Please refund the $20 I paid for order A-7.",
+   "additional_kwargs": {},
+   "response_metadata": {},
+   "type": "human",
+   "name": null,
+   "id": "909ef455-be9e-4b5e-a29d-3c626f456145"
+  }
+ },
+ {
+  "type": "ai",
+  "data": {
+   "content": "",
+   "additional_kwargs": {},
+   "response_metadata": {},
+   "type": "ai",
+   "name": null,
+   "id": "lc_run--01a277cc-04cd-7026-8b06-040b07f8dd57-0",
+   "tool_calls": [
+    {
+     "name": "request_approval",
+     "args": {
+      "action": "refund A-7"
+     },
+     "id": "c0",
+     "type": "tool_call"
+    }
+   ],
+   "invalid_tool_calls": [],
+   "usage_metadata": null
+  }
+ },
+ {
+  "type": "tool",
+  "data": {
+   "content": "approved",
+   "additional_kwargs": {},
+   "response_metadata": {},
+   "type": "tool",
+   "name": null,
+   "id": "lc_9f9f4bd3-8621-4204-a3e4-83020f6295c0",
+   "tool_call_id": "c0",
+   "artifact": null,
+   "status": "success"
+  }
+ },
+ {
+  "type": "ai",
+  "data": {
+   "content": "",
+   "additional_kwargs": {},
+   "response_metadata": {},
+   "type": "ai",
+   "name": null,
+   "id": "lc_run--01a277cc-04cf-76fa-a23c-0184eb6dc97b-0",
+   "tool_calls": [
+    {
+     "name": "refund",
+     "args": {
+      "order_id": "A-7",
+      "amount": 20
+     },
+     "id": "c1",
+     "type": "tool_call"
+    }
+   ],
+   "invalid_tool_calls": [],
+   "usage_metadata": null
+  }
+ },
+ {
+  "type": "tool",
+  "data": {
+   "content": "ok",
+   "additional_kwargs": {},
+   "response_metadata": {},
+   "type": "tool",
+   "name": null,
+   "id": "lc_2fc97e53-ad6c-44f6-b587-1affe09b0b9d",
+   "tool_call_id": "c1",
+   "artifact": null,
+   "status": "success"
+  }
+ },
+ {
+  "type": "ai",
+  "data": {
+   "content": "Refunded $20 on order A-7.",
+   "additional_kwargs": {},
+   "response_metadata": {},
+   "type": "ai",
+   "name": null,
+   "id": "lc_run--01a277cc-04d0-7094-943a-5ed3bd908425-0",
+   "tool_calls": [],
+   "invalid_tool_calls": [],
+   "usage_metadata": null
+  }
+ }
+]
