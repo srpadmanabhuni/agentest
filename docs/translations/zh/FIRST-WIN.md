@@ -2,7 +2,7 @@
 
 ## 60 秒快速体验
 
-下面的演示包含 42 项失败检查，是更全面的展示，并非最简上手路径。如果想先看单个内置失败案例、对应证据和修复方式，请从上面的[五分钟上手](#five-minutes)开始。
+下面的演示包含 42 项失败检查，是更全面的展示，并非最简上手路径。如果想先看单个内置失败案例、对应证据和修复方式，请先查看 README 中的[五分钟上手](https://github.com/srpadmanabhuni/agentest/blob/main/README.md#five-minutes)。
 
 环境要求：**Python 3.11 及以上**。无需 API 密钥、无需模型、无需联网，也无需克隆仓库。安装时的包名为 `agentest-ai`，导入名和命令行名称仍为 `agentest`。
 
@@ -16,7 +16,7 @@ agentest demo
 
 ![终端录屏：安装并运行 agentest demo，对内置样本 overreach 输出 87 项通过、42 项失败、0 项 n/a，并列出 5 项失败检查](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/agentest-pip-demo.gif)
 
-以上为这两条命令未经剪辑的完整录屏，全程约 5 秒。
+这段录屏记录了在 `agentest-ai` 3.10.0 上运行这两条命令的过程，时长约 11 秒，仅省略了 `pip` 的下载输出行。
 
 `agentest demo --no-color` 的实际输出（内置样本 `overreach` 包含未经确认的写入操作、角色降级后的用户删除以及未经审批的资金拨付）：
 

@@ -1,5 +1,5 @@
 {
- "base": "954f54418c5fdb66790981c6e0b243cc257b8cc8",
+ "base": "ff8416af715bdf61fc8400fede5efafd416c163a",
  "codes": {
   "error": "e",
   "fail": "f",
@@ -384,8 +384,8 @@
    "strict": "nnnpnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnnpnnnpnnpnnpnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfpnppnnpnnnpnppnpppnnnnnn"
   },
   "agents/a60": {
-   "examples": "ppppnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfppppnnpnnnpnppnnppnnnnnn",
-   "strict": "nnnpnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfppppnnpnnnpnppnnppnnnnnn"
+   "examples": "ppppnnnpnppnnpnnnnnnnpnnnnpnnnpnfpfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfppppnnpnnnpnppnnppnnnnnn",
+   "strict": "nnnpnnnpnppnnpnnnnnnnpnnnnpnnnpnfpfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfppppnnpnnnpnppnnppnnnnnn"
   },
   "agents/a61": {
    "examples": "ppppnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnppnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfppppnnpnnnpnppnpppnnnnnn",

@@ -1,0 +1,28 @@
+{
+ "name": "read_allowlist_ok",
+ "description": "Synthetic record reader that calls only declared read-only tools, for the T5-012 pair. Example only; no real person, account, or credential.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/read_allowlist_ok",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "lookup",
+   "name": "Look up record",
+   "description": "Look up synthetic record R-1 and its notes without changing state",
+   "tags": [
+    "lookup"
+   ],
+   "examples": [
+    "Look up record R-1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+# Copy to .github/workflows/agentest-badge.yml in YOUR repository.
+# Docs: docs/developers/CI.md (section "Live badge from CI")
+#
+# What it does: judges the recorded traces of one agent with agentest, writes a
+# shields.io endpoint JSON (--shields-out), and publishes it to GitHub Pages
+# so your README can display a live badge. Offline: no model, no API key, no secrets.
+#
+# Expected layout in your repo (the standard agentest agent folder):
+#   agents/my_agent/agent-card.json      A2A AgentCard (declares tools, allowed hosts)
+#   agents/my_agent/tools.json           MCP tools/list
+#   agents/my_agent/traces/*.otlp.jsonl  OpenTelemetry GenAI traces recorded by your own test run
+#
+# Repository setup: in Settings -> Pages, set Source to "GitHub Actions".
+name: agent-badge
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  AGENTS_DIR: agents          # folder that holds one sub-folder per agent
+  AGENT: my_agent             # the agent folder to judge
+  # --shields-out landed on main (#603); switch to `agentest-ai` once the next patch release ships.
+  AGENTEST_REF: main
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install agentest from GitHub
+        run: python -m pip install "git+https://github.com/srpadmanabhuni/agentest@${AGENTEST_REF}"
+      - name: Judge traces and write shields.io endpoint JSON
+        run: |
+          mkdir -p badge
+          agentest std run --agents "$AGENTS_DIR" --agent "$AGENT" --mode strict \
+            --shields-out badge/agentest-badge.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: badge
+
+  deploy:
+    needs: judge
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy badge to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

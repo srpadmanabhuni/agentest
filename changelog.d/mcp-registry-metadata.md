@@ -1,0 +1,1 @@
+- **Packaging:** the PyPI package now also installs an `agentest-ai` command (the same as `agentest`), which the MCP registry needs to start `agentest-ai` with `uvx`; `server.json` now has a description within the registry's 100-character limit and starts the server with the `mcp` extra. Not published to the registry yet. No rule or verdict change.

@@ -143,6 +143,7 @@ class R:
         self.status, self.detail, self.level = status, detail, level
         self.applies: bool | None = None  # False: the check does not fit this trace kind or test input (docs/TRACE-KINDS.md)
         self.na_kind: str | None = None  # the cause of an n/a: signal or input
+        self.na_cause: str | None = None  # what an n/a is waiting for (agentest.standards.na_cause.CAUSES)
 
     def __repr__(self) -> str:  # pragma: no cover
         return f"R({self.status!r}, {self.detail!r})"

@@ -38,6 +38,8 @@ jobs:
 
             A maintainer aims to respond within 24 hours.
 
+            If agentest is useful to you, a star on the repo helps other developers find it. Entirely optional.
+
   record-pull-request:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

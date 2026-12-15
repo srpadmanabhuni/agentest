@@ -74,5 +74,7 @@ jobs:
               'Please sign off your commits (`git commit -s`) and do not paste secrets or unredacted traces.',
               '',
               'A maintainer aims to respond within 24 hours.',
+              '',
+              'If agentest is useful to you, a star on the repo helps other developers find it. Entirely optional.',
             ].join('\n');
             await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: prNumber, body });

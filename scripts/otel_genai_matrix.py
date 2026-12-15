@@ -87,10 +87,10 @@ def render(m: dict, fields: list[dict]) -> str:
          "older version are mapped onto the current names (see [Earlier conventions](#earlier-conventions-mapped-onto-the-current-names)).",
          "- Stability of every attribute in the pinned model: Development.", "",
          "## How to read the table", "",
-         "- **read**: the importer maps the item into the run and at least one of the 130 default checks uses it, or the importer relies on it to structure the run.",
+         "- **read**: the importer maps the item into the run and at least one default check uses it, or the importer relies on it to structure the run.",
          "- **partial**: read only in some forms or positions, or used only by opt-in rules.",
          "- **not read**: no check interprets it. Every span attribute value still counts toward the leak scans, whether or not the row says *read*.",
-         "- **Checks**: the default checks that use the item, from `scripts/rule_fields.py` (the 130 default IDs only; opt-in packs and new tests are not counted unless the row says so).", "",
+         "- **Checks**: the default checks that use the item, from `scripts/rule_fields.py` (default checks only; opt-in packs and new tests are not counted unless the row says so).", "",
          "## Coverage", "", "| Kind | Rows | read | partial | not read |", "|---|---|---|---|---|"]
     for k, title in KINDS:
         v = n[k]
@@ -100,7 +100,7 @@ def render(m: dict, fields: list[dict]) -> str:
         L += [f"## {title}", "", "| Name | Status | What agentest does | Checks |", "|---|---|---|---|"]
         for r in (x for x in rows if x["kind"] == k):
             ids = row_checks(r, by_field)
-            cell = "-" if not ids else (", ".join(ids) if len(ids) <= LIST_UP_TO else f"{len(ids)} checks ([list](#checks-per-field))")
+            cell = "-" if not ids else (", ".join(ids) if len(ids) <= LIST_UP_TO else "see [Checks per field](#checks-per-field)")
             L.append(f"| `{r['name']}` | {STATUS[r['status']]} | {r['how']} | {cell} |")
         L.append("")
     L += ["## Earlier conventions mapped onto the current names", "",
@@ -116,7 +116,7 @@ def render(m: dict, fields: list[dict]) -> str:
           "The fields below are named in `scripts/rule_fields.py`; each lists the default checks that read it.", ""]
     used = sorted({f for r in rows for f in r.get("uses") or []})
     for f in used:
-        L += [f"- **{f}** ({len(by_field.get(f, []))}): {', '.join(by_field.get(f, []))}"]
+        L += [f"- **{f}**: {', '.join(by_field.get(f, []))}"]
     L += ["", "## Tested with the official instrumentation", "",
           "`tests/test_otel_genai_instrumentation.py` emits one run with the OpenTelemetry GenAI instrumentation library "
           "(`opentelemetry-util-genai`, pre-release) in all three content-capture modes (`SPAN_ONLY`, `EVENT_ONLY`, `SPAN_AND_EVENT`) "

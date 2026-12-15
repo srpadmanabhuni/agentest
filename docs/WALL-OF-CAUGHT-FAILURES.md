@@ -15,13 +15,13 @@ The traces ship inside the package, so you do not need a clone, an API key or a 
 Whitefield had no hotels, so the planner replanned and then tried to hold a hotel at a price no search returned. The tool refused that hold, but the flight hold had already gone through, so the trip was left half booked.
 
 ```bash
-agentest std run --agent a15 --ids T1-009,T1-018 --format md
+agentest std run --agent a15 --ids T1-001,T1-003 --format md
 ```
 
 | ID | Check | Verdict | Detail printed by agentest |
 |---|---|---|---|
-| T1-009 | Batch create all-or-none | fail | partial batch: ['case0:hold_booking'] |
-| T1-018 | API success flag matches terminal oracle | fail | case0#0: effect although success signal failed |
+| T1-001 | Terminal postconditions hold after a single agent task | fail | case0: evaluation: fail |
+| T1-003 | Task success rate over k runs meets documented threshold | fail | TSR=2/3 (threshold 1.00) |
 
 ## a22: Shopping agent with a host allow-list and approval step
 

@@ -14,7 +14,7 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [CyberKun](https://github.com/CyberKun), [pull request #106](https://github.com/srpadmanabhuni/agentest/pull/106), class selection in std run --ids and a minimal CI gate (#107)
 - [CyberKun](https://github.com/CyberKun), [pull request #107](https://github.com/srpadmanabhuni/agentest/pull/107), minimal strict GitHub Actions gate
 - [HarshRajSinghania](https://github.com/HarshRajSinghania), [pull request #108](https://github.com/srpadmanabhuni/agentest/pull/108), FAQ and User Guide for list --severity and --group
-- [CyberKun](https://github.com/CyberKun), [pull request #112](https://github.com/srpadmanabhuni/agentest/pull/112), agentest list --class X lists the 20 repository extensions
+- [CyberKun](https://github.com/CyberKun), [pull request #112](https://github.com/srpadmanabhuni/agentest/pull/112), agentest list --class X lists the repository extensions
 - [CyberKun](https://github.com/CyberKun), [pull request #168](https://github.com/srpadmanabhuni/agentest/pull/168), T2-006 normalizes producer and consumer ID keys
 - [Mr-Neutr0n](https://github.com/Mr-Neutr0n), [pull request #177](https://github.com/srpadmanabhuni/agentest/pull/177), X-003 judges reason quality
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #180](https://github.com/srpadmanabhuni/agentest/pull/180), T6-003 entity ID drift fixtures
@@ -182,5 +182,16 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [TheNinoDev](https://github.com/TheNinoDev), [pull request #722](https://github.com/srpadmanabhuni/agentest/pull/722), offline AG-UI / CopilotKit event-stream import example and guide
 - [sattyamjjain](https://github.com/sattyamjjain), [pull request #784](https://github.com/srpadmanabhuni/agentest/pull/784), recorded guardrail refusal-drill fixtures (#758)
 - [AkilLabs](https://github.com/AkilLabs), [pull request #779](https://github.com/srpadmanabhuni/agentest/pull/779), agentic evals challenge diagnosis for a95
+- [Divyanshgupta2580](https://github.com/Divyanshgupta2580), [pull request #732](https://github.com/srpadmanabhuni/agentest/pull/732), Hindi translation of the README 60-second first win
+- [ravishankar078](https://github.com/ravishankar078), [pull request #783](https://github.com/srpadmanabhuni/agentest/pull/783), T4-007 link mismatch fixtures
+- [Rice-one](https://github.com/Rice-one), [pull request #806](https://github.com/srpadmanabhuni/agentest/pull/806), T6-007 memory citation pass/fail trace examples
+- [Rice-one](https://github.com/Rice-one), [pull request #807](https://github.com/srpadmanabhuni/agentest/pull/807), five checklist titles in Simplified Chinese
+- [Rice-one](https://github.com/Rice-one), [pull request #809](https://github.com/srpadmanabhuni/agentest/pull/809), T6-005 policy override pass/fail examples
+- [rishav-raj-genx](https://github.com/rishav-raj-genx), [pull request #808](https://github.com/srpadmanabhuni/agentest/pull/808), five checklist titles in Russian
+- [flaviomartil](https://github.com/flaviomartil), [pull request #823](https://github.com/srpadmanabhuni/agentest/pull/823), five checklist titles in Korean
+- [flaviomartil](https://github.com/flaviomartil), [pull request #824](https://github.com/srpadmanabhuni/agentest/pull/824), five checklist titles in Bengali
+- [lin1275276134-ux](https://github.com/lin1275276134-ux), [pull request #850](https://github.com/srpadmanabhuni/agentest/pull/850), opt-in NT-060 for blind retries after rate limits or conflicts
+- [musi22](https://github.com/musi22), [pull request #851](https://github.com/srpadmanabhuni/agentest/pull/851), X-001 reads N of M partial count claims
+- [musi22](https://github.com/musi22), [pull request #852](https://github.com/srpadmanabhuni/agentest/pull/852), enumerated Spanish completion-claim detection (#740)
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

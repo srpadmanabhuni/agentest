@@ -16,4 +16,4 @@ Not every check fits every trace. A coding agent's run has no business approval 
 
 A pass or fail always applies. Statuses and details are unchanged.
 
-**n/a both ways.** The verdicts summary has na_rate per agent: \"all\" is n/a over every judged check; \"applicable\" is n/a over the checks that apply. Quote both, and say which is which.
+**n/a both ways.** The verdicts summary has na_rate per agent: \"all\" is n/a over every judged check; \"applicable\" is n/a over the checks that apply. Quote both, and say which is which. Each n/a also carries `na_cause` (what it is waiting for: a declaration, related inputs, framework support or a signal, or `input` and `kind` for checks that do not apply), and the run summary prints those counts; see [INTEROP.md](INTEROP.md#optional-members-added-within-1).

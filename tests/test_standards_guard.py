@@ -28,13 +28,13 @@ V2_PATHS = ("model", "real", "cases", "samples", "oracles", "golden", "matrix", 
             "agents", "config", "fixtures", "gateway.py", "policy.py")  # never inside src/agentest/standards/ either
 # the only entries allowed at src/agentest/ (everything else of v1/v2 lived there: agents/, cases/, config/, fixtures/,
 # model/, real/, samples/, oracles/, byo.py, env.py, gateway.py, policy.py, runner.py, types.py)
-SRC_TOP = {"__init__.py", "__main__.py", "cli.py", "paths.py", "refs.py", "standards", "__pycache__",
+SRC_TOP = {"__init__.py", "__main__.py", "cli.py", "mcp_server.py", "paths.py", "refs.py", "standards", "__pycache__",
            "local.py", "mock_agent.py",
            "api.py", "pytest_plugin.py",  # v3 local CLI (run/report over OTLP traces), its mock endpoint, the public Python calls, and the pytest plugin
            "demo_data"}  # data only, no code: recordings for `agentest demo refill` (standard agent files; tests/test_demo_refill.py)
 # the only YAML files allowed anywhere in the repository: CI, the test-owned data tables and one catalogue pin.
 # Agents are described by standard JSON (AgentCard, MCP tools/list) and OTel traces, never YAML.
-YAML_ALLOWED = {".github/workflows/ci.yml", "docs/history/t1_001-v1.1-pin.yaml", "src/agentest/standards/scenarios.yaml",
+YAML_ALLOWED = {".github/workflows/ci.yml", ".github/workflows/trace-audit.yml", "docs/history/t1_001-v1.1-pin.yaml", "src/agentest/standards/scenarios.yaml",
                 "src/agentest/standards/semconv.yaml", "src/agentest/standards/standards_map.yaml",
                 # check -> OWASP Agentic Top 10 mapping and failure categories (data table, not an agent profile)
                 "taxonomy/asi-mapping.yaml",
@@ -128,7 +128,7 @@ def test_v2_cli_commands_do_not_return():
     p = build_parser()
     cmds = set(next(a for a in p._actions if a.__class__.__name__ == "_SubParsersAction").choices)
     # v3 `run`/`report` judge standard OTLP traces from a mock or http endpoint (agentest.local); not the v2 runner
-    assert cmds == {"list", "version", "std", "run", "report", "demo", "init"}, cmds
+    assert cmds == {"list", "version", "std", "run", "report", "demo", "init", "mcp", "import", "scan"}, cmds
     assert not set(V2_CLI) & cmds
 
 

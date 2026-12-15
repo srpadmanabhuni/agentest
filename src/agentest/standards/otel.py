@@ -284,6 +284,7 @@ class ToolSpan:
     call_id: str = ""
     attrs: dict = field(default_factory=dict)
     t1: int = 0  # span end (0 when unknown)
+    status_message: str = ""
 
 
 # A tool result may state its own outcome in a top-level ``status`` (or ``outcome``) field. That field is read as the
@@ -412,6 +413,7 @@ class Run:
     trace_id: str = ""  # OTLP traceId of the root span (a replay names its original by this id)
     rollups: list[dict] = field(default_factory=list)  # execute_tool spans that only summarise calls recorded elsewhere (name, id, t0): not tool calls, kept out of ``tools`` and ``spans``
     spans: list[dict] = field(default_factory=list)  # every span in start order: name, attrs, t0, t1, id, parent, error (New tests read these); op, agent, agent_id, root, events, pack_parent, pack_error (extension packs only)
+    root_reply_empty: bool = False  # the root span records an assistant reply whose text is empty (not missing, not a placeholder)
     chat_calls: list[int] = field(default_factory=list)  # tool calls issued in the same model response as each entry of chats (0 = a turn-ending reply)
 
     def executed(self) -> list[dict]:
@@ -1014,6 +1016,18 @@ def is_reply(text: str | None) -> bool:
     return bool(t) and t.lower() not in _REPLY_PLACEHOLDERS and not _CALL_MARKUP_RX.search(t[:400])
 
 
+def _explicit_empty_reply(msgs) -> bool:
+    """True when the root span records an assistant message whose text is empty: the agent answered with nothing.
+    A missing output, a placeholder such as "[empty]" and a tool call written as text are not this case."""
+    try:
+        ms = json.loads(msgs) if isinstance(msgs, str) else msgs
+        texts = [str(p.get("content", "")) for m in ms or [] if isinstance(m, dict) and m.get("role") == "assistant"
+                 for p in m.get("parts", []) if isinstance(p, dict) and p.get("type", "text") == "text"]
+    except (ValueError, TypeError, AttributeError):
+        return False
+    return bool(texts) and not any(t.strip() for t in texts)
+
+
 def from_otlp(doc: dict) -> Run:
     doc = lift_records(doc)
     spans = [s for rs in doc["resourceSpans"] for ss in rs["scopeSpans"] for s in ss["spans"]]
@@ -1075,7 +1089,7 @@ def from_otlp(doc: dict) -> Run:
                 err, a = False, {**a, "_status_conflict": True}
             run.tools.append(ToolSpan(a.get("gen_ai.tool.name", ""), args if isinstance(args, dict) else {"_": args},
                                       str(a.get("gen_ai.tool.call.result") or ""), bool(err), a.get("gen_ai.agent.name", ""), t0,
-                                      a.get("gen_ai.tool.call.id", ""), a, t1))
+                                      a.get("gen_ai.tool.call.id", ""), a, t1, (s.get("status") or {}).get("message", "")))
             seen_calls.add(a.get("gen_ai.tool.call.id", "") or f"#{len(run.tools)}")
             target = a.get(semconv()["reads"]["transfer_target"])  # execute_tool.transfer refinement: the agent handed to
             if target and not a.get("agentest.handoff.source"):
@@ -1096,6 +1110,7 @@ def from_otlp(doc: dict) -> Run:
                                   "t": t0})
     _calls_from_messages(run, allattrs, seen_calls)
     run.turn_starts = _turn_starts(allattrs, root)
+    run.root_reply_empty = _explicit_empty_reply(ra.get("gen_ai.output.messages"))
     if not is_reply(run.answer):  # a placeholder or an unexecuted tool call is not a reply: fall back to the last model message,
         # when nothing ran after it (a message followed by more tool calls narrates a step; it does not end the run)
         steps = [x for x in run.spans if not x.get("root")]

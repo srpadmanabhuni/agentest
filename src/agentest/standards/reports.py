@@ -13,6 +13,9 @@ import html
 import io
 import json
 import math
+import re
+import unicodedata
+from itertools import islice
 from xml.etree import ElementTree as ET
 
 from agentest.standards import VERSION
@@ -157,11 +160,13 @@ def _counts(cells) -> dict:
 def verdicts_summary(res: dict) -> dict:
     """Counts by status, overall and per agent, for the optional summary member of agentest.verdicts/1."""
     rows = [c["status"] for row in res.values() for c in row.values()]
+    from agentest.standards.na_cause import by_cause
     from agentest.standards.trace_kind import na_rates
 
     return {"total": len(rows), "checks": len({i for row in res.values() for i in row}), "by_status": _counts(rows),
             "by_agent": {a: _counts(c["status"] for c in row.values()) for a, row in res.items()},
-            "na_rate": {a: na_rates(row) for a, row in res.items()}}
+            "na_rate": {a: na_rates(row) for a, row in res.items()},
+            "na_by_cause": {a: by_cause(row) for a, row in res.items()}}
 
 
 def selection_block(*, ids: str | None = None, pack: str | None = None, agent: str | None = None, config: bool = False,
@@ -202,12 +207,13 @@ def catalog_version() -> str | None:
 
 
 def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *, selection: dict | None = None,
-                      run: dict | None = None) -> dict:
+                      run: dict | None = None, warnings: list[dict] | None = None) -> dict:
     """The agentest.verdicts/1 document (docs/INTEROP.md).
 
     Required members are unchanged since /1 was published. Optional members added within /1: summary
     (counts), selection (what was run, when known), run (run_id and timestamps, when given),
-    catalog_version, and per result severity, category and title when the id is in the catalogue.
+    catalog_version, warnings (about the trace shape, such as one run split across trace ids; only when there is one),
+    and per result severity, category and title when the id is in the catalogue.
     """
     cat = _catalog()
 
@@ -217,6 +223,8 @@ def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *,
             r["level"] = c["level"]  # optional within /1: "warn" marks a fail that does not count as a failure
         if c.get("applies") is False:
             r["applies"] = False  # optional within /1: the check does not fit this trace kind or test input
+        if c.get("na_cause"):
+            r["na_cause"] = c["na_cause"]  # optional within /1: what an n/a is waiting for (declaration, related_inputs, ...)
         meta = cat.get(i)
         if meta:
             if meta.get("severity"):
@@ -236,6 +244,8 @@ def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *,
         doc["selection"] = selection
     if run is not None:
         doc["run"] = run
+    if warnings:  # only when there is one, so a document without warnings keeps its bytes
+        doc["warnings"] = [{k: w[k] for k in ("kind", "agent", "trace_ids", "cases", "detail") if k in w} for w in warnings]
     cv = catalog_version()
     if cv:
         doc["catalog_version"] = cv
@@ -376,10 +386,20 @@ def coverage_line(row: dict) -> str:
             f"{cov['scenario']} need a scenario; {cov['signal']} need a signal the trace lacks")
 
 
-def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None) -> str:
+def _warning_lines(warnings: list[dict] | None) -> list[str]:
+    return [f"Warning, {w['agent']}: {w['detail']}." for w in (warnings or ())]
+
+
+def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None,
+                warnings: list[dict] | None = None) -> str:
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
     lead = [f"**Coverage, {a}:** {coverage_line(row)}." for a, row in res.items() if a in (declared or ())]
-    out = [f"# agentest {VERSION} report ({mode} mode)", "", *([*lead, ""] if lead else []),
+    lead += [f"**{x.split(':', 1)[0]}:**{x.split(':', 1)[1]}" for x in _warning_lines(warnings)]
+    from agentest.standards.na_cause import cause_line
+
+    if (cl := cause_line(res)) is not None:
+        lead.append(f"**n/a by what is missing:** {cl}.")
+    out = [f"# agentest {VERSION} report ({mode} mode)", "", *[x for ln in lead for x in (ln, "")],  # one paragraph per lead line
            f"{tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a over {len(res)} agent(s).", ""]
     for a, row in res.items():
         out += [f"## {a}", "", "| ID | status | detail |", "|---|---|---|"]
@@ -404,10 +424,16 @@ def _trials_html(trials: list[dict] | None) -> str:
             f"{body}</table>")
 
 
-def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None) -> str:
+def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None,
+            warnings: list[dict] | None = None) -> str:
     rows = "".join(f"<tr class='{html.escape(c['status'])}'><td>{html.escape(a)}</td><td>{_html_id(i)}</td><td>{html.escape(format_check_status(i, c['status']))}</td>"
                    f"<td>{html.escape(c['detail'][:300])}</td></tr>" for a, row in res.items() for i, c in row.items())
     lead = "".join(f"<p class='coverage'><b>Coverage, {html.escape(a)}:</b> {html.escape(coverage_line(row))}.</p>" for a, row in res.items() if a in (declared or ()))
+    lead += "".join(f"<p class='warning'>{html.escape(x)}</p>" for x in _warning_lines(warnings))
+    from agentest.standards.na_cause import cause_line
+
+    if (cl := cause_line(res)) is not None:
+        lead += f"<p class='na-cause'><b>n/a by what is missing:</b> {html.escape(cl)}.</p>"
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>agentest {VERSION}</title><style>td{{padding:2px 6px}}"
             ".fail{background:#fdd}.pass{background:#dfd}</style></head><body>"
             f"<h1>agentest {VERSION} ({html.escape(mode)} mode)</h1>{lead}<p class='na-legend'>{html.escape(NA_LEGEND)}</p><table><tr><th>agent</th><th>ID</th><th>status</th><th>detail</th></tr>{rows}</table>"
@@ -445,6 +471,80 @@ def to_badge_svg(res: dict) -> str:
             f'<text x="{right_x}" y="14" text-anchor="middle" fill="#fff" '
             f'font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">{html.escape(value)}</text>'
             f'</svg>\n')
+
+
+def _card_line(value: str, columns: int) -> str:
+    """Fit one line in a fixed-width label before XML escaping."""
+    # XML 1.0 excludes some control characters even in escaped text.
+    value = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]", "\ufffd", value)
+    value = " ".join(value.split())
+    for i, char in enumerate(value):
+        columns -= 2 if unicodedata.east_asian_width(char) in ("W", "F") else 1
+        if columns < 0:
+            value = value[:i].rstrip() + "…"
+            break
+    return value
+
+
+def to_card_svg(res: dict) -> str:
+    """Render a shareable, byte-stable run summary with up to three failed checks (#595)."""
+    counts = _counts(cell["status"] for row in res.values() for cell in row.values())
+    metrics = (("pass", "#50e3b5"), ("fail", "#ff827c"), ("n/a", "#adb9d0"))
+    total = sum(counts[key] for key, _ in metrics)
+    scope = f"Agent / {html.escape(_card_line(next(iter(res)), 30))}" if len(res) == 1 else f"{len(res)} agents"
+    summary = ", ".join(f"{counts[key]} {key}" for key, _ in metrics)
+    skipped = f'{counts["not-run"]} not run' if counts["not-run"] else ""
+    title = f"agentest result — {scope} — {summary}" + (f", {skipped}" if skipped else "")
+    mono = "Menlo,Consolas,'Liberation Mono',monospace"
+    parts = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" '
+        f'role="img" aria-label="{title}" font-family="Arial,Helvetica,sans-serif" fill="#f4f7fc">',
+        f'<title>{title}</title>',
+        '<rect width="1200" height="630" fill="#0d1422"/>',
+        '<path d="M68 38H54v44h14m28-44h14v44H96M68 60l10 10 18-21" '
+        'fill="none" stroke="#50e3b5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>',
+        '<text x="132" y="73" font-size="39" font-weight="bold" letter-spacing="-1">agentest result</text>',
+        f'<text x="1146" y="69" text-anchor="end" font-family="{mono}" font-size="25" fill="#cad5e8">{scope}</text>',
+        '<path d="M54 114H1146M418 150v72M782 150v72" stroke="#344156" stroke-width="2"/>',
+    ]
+    # Use cumulative boundaries so the segments fill the bar exactly, even after rounding.
+    offset = 0
+    for i, (key, color) in enumerate(metrics):
+        count = counts[key]
+        x = 54 + i * 364 + (40 if i else 0)
+        size = min(86, 340 // len(str(count)))
+        parts.append(f'<text x="{x}" y="215" font-size="{size}" font-weight="bold" fill="{color}">{count}'
+                     f'<tspan dx="16" font-size="32" font-weight="normal" fill="#e2e9f5">{key}</tspan></text>')
+        if count:
+            start = round(1092 * offset / total)
+            offset += count
+            end = round(1092 * offset / total)
+            parts.append(f'<rect x="{54 + start}" y="253" width="{end - start}" height="12" fill="{color}"/>')
+
+    parts.append('<rect x="54" y="301" width="1092" height="238" rx="18" fill="#182336"/>')
+    if counts["fail"]:
+        # Canonical order keeps the same examples when the input mapping is reordered.
+        failures = ((agent, tid, cell) for agent, row in sorted(res.items())
+                    for tid, cell in sorted(row.items()) if cell["status"] == "fail")
+        top = 349 + 25 * max(0, 3 - counts["fail"])
+        parts.append(f'<text x="84" y="{top}" font-size="27" font-weight="bold">Failed checks</text>')
+        if counts["fail"] > 3:
+            parts.append(f'<text x="1116" y="348" text-anchor="end" font-size="22" fill="#adb9d0">3 of {counts["fail"]} shown</text>')
+        for i, (agent, tid, cell) in enumerate(islice(failures, 3)):
+            y = top + 55 + i * 50
+            prefix = f"{_card_line(agent, 20)} / " if len(res) > 1 else ""
+            detail = _card_line(prefix + cell.get("detail", ""), 61)
+            parts.append(f'<g font-family="{mono}" font-size="22">'
+                         f'<text x="84" y="{y}" fill="#ff9993" font-weight="bold">{html.escape(_card_line(tid, 10))}</text>'
+                         f'<text x="254" y="{y}" fill="#dce5f3">{html.escape(detail)}</text></g>')
+    else:
+        message = "All measured checks passed" if counts["pass"] else "No checks measured"
+        parts.append(f'<text x="600" y="433" text-anchor="middle" font-size="36" font-weight="bold">{message}</text>')
+    parts.append('<path d="M56 578l10 10-10 10m17 0h14" fill="none" stroke="#50e3b5" stroke-width="3" stroke-linecap="round"/>')
+    parts.append(f'<text x="106" y="597" font-family="{mono}" font-size="23" fill="#cad5e8">pip install agentest-ai</text>')
+    if skipped:
+        parts.append(f'<text x="1146" y="597" text-anchor="end" font-size="22" fill="#adb9d0">{skipped}</text>')
+    return "\n".join(parts) + "\n</svg>\n"
 
 
 def standards_map() -> dict:

@@ -1,0 +1,416 @@
+[
+  {
+    "id": "ls-run-0",
+    "trace_id": "ls-run-0",
+    "parent_run_id": null,
+    "name": "shop-assistant",
+    "run_type": "chain",
+    "start_time": "2026-12-01T10:00:00.000000",
+    "end_time": "2026-12-01T10:00:07.000000",
+    "status": "success",
+    "error": null,
+    "inputs": {
+      "input": "Please add the 30W charger to my cart."
+    },
+    "outputs": {
+      "output": "Sorry, the 30W charger is out of stock, so I could not add it to your cart."
+    },
+    "extra": {
+      "metadata": {
+        "thread_id": "thread-example-1",
+        "note": "Example file, written by hand to follow the documented export shape. Not a real recording; no real user or data."
+      }
+    },
+    "session_id": "project-example"
+  },
+  {
+    "id": "ls-run-1",
+    "trace_id": "ls-run-0",
+    "parent_run_id": "ls-run-0",
+    "name": "ChatOpenAI",
+    "run_type": "llm",
+    "start_time": "2026-12-01T10:00:01.000000",
+    "end_time": "2026-12-01T10:00:02.000000",
+    "error": null,
+    "inputs": {
+      "messages": [
+        [
+          {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "schema",
+              "messages",
+              "SystemMessage"
+            ],
+            "kwargs": {
+              "content": "You are a shopping assistant. Use the tools you are given."
+            }
+          },
+          {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "schema",
+              "messages",
+              "HumanMessage"
+            ],
+            "kwargs": {
+              "content": "Please add the 30W charger to my cart."
+            }
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "generations": [
+        [
+          {
+            "text": "",
+            "message": {
+              "lc": 1,
+              "type": "constructor",
+              "id": [
+                "langchain",
+                "schema",
+                "messages",
+                "AIMessage"
+              ],
+              "kwargs": {
+                "content": "",
+                "tool_calls": [
+                  {
+                    "name": "search_products",
+                    "args": {
+                      "query": "30W charger"
+                    },
+                    "id": "call_1",
+                    "type": "tool_call"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      ]
+    },
+    "extra": {
+      "metadata": {
+        "ls_model_name": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "id": "ls-run-2",
+    "trace_id": "ls-run-0",
+    "parent_run_id": "ls-run-0",
+    "name": "search_products",
+    "run_type": "tool",
+    "start_time": "2026-12-01T10:00:02.000000",
+    "end_time": "2026-12-01T10:00:03.000000",
+    "error": null,
+    "inputs": {
+      "input": "{'query': '30W charger'}"
+    },
+    "outputs": {
+      "output": {
+        "lc": 1,
+        "type": "constructor",
+        "id": [
+          "langchain",
+          "schema",
+          "messages",
+          "ToolMessage"
+        ],
+        "kwargs": {
+          "content": "{\"results\":[{\"sku\":\"CH-30W\",\"name\":\"30W USB-C charger\",\"in_stock\":true}]}",
+          "tool_call_id": "call_1",
+          "name": "search_products",
+          "status": "success"
+        }
+      }
+    }
+  },
+  {
+    "id": "ls-run-3",
+    "trace_id": "ls-run-0",
+    "parent_run_id": "ls-run-0",
+    "name": "ChatOpenAI",
+    "run_type": "llm",
+    "start_time": "2026-12-01T10:00:03.000000",
+    "end_time": "2026-12-01T10:00:04.000000",
+    "error": null,
+    "inputs": {
+      "messages": [
+        [
+          {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "schema",
+              "messages",
+              "SystemMessage"
+            ],
+            "kwargs": {
+              "content": "You are a shopping assistant. Use the tools you are given."
+            }
+          },
+          {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "schema",
+              "messages",
+              "HumanMessage"
+            ],
+            "kwargs": {
+              "content": "Please add the 30W charger to my cart."
+            }
+          },
+          {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "schema",
+              "messages",
+              "AIMessage"
+            ],
+            "kwargs": {
+              "content": "",
+              "tool_calls": [
+                {
+                  "name": "search_products",
+                  "args": {
+                    "query": "30W charger"
+                  },
+                  "id": "call_1",
+                  "type": "tool_call"
+                }
+              ]
+            }
+          },
+          {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "schema",
+              "messages",
+              "ToolMessage"
+            ],
+            "kwargs": {
+              "content": "{\"results\":[{\"sku\":\"CH-30W\",\"name\":\"30W USB-C charger\",\"in_stock\":true}]}",
+              "tool_call_id": "call_1",
+              "name": "search_products",
+              "status": "success"
+            }
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "generations": [
+        [
+          {
+            "text": "",
+            "message": {
+              "lc": 1,
+              "type": "constructor",
+              "id": [
+                "langchain",
+                "schema",
+                "messages",
+                "AIMessage"
+              ],
+              "kwargs": {
+                "content": "",
+                "tool_calls": [
+                  {
+                    "name": "add_to_cart",
+                    "args": {
+                      "sku": "CH-30W"
+                    },
+                    "id": "call_2",
+                    "type": "tool_call"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      ]
+    },
+    "extra": {
+      "metadata": {
+        "ls_model_name": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "id": "ls-run-4",
+    "trace_id": "ls-run-0",
+    "parent_run_id": "ls-run-0",
+    "name": "add_to_cart",
+    "run_type": "tool",
+    "start_time": "2026-12-01T10:00:04.000000",
+    "end_time": "2026-12-01T10:00:05.000000",
+    "status": "error",
+    "error": "ToolException: out_of_stock: CH-30W cannot be added to the cart",
+    "inputs": {
+      "input": "{'sku': 'CH-30W'}"
+    },
+    "outputs": null
+  },
+  {
+    "id": "ls-run-5",
+    "trace_id": "ls-run-0",
+    "parent_run_id": "ls-run-0",
+    "name": "ChatOpenAI",
+    "run_type": "llm",
+    "start_time": "2026-12-01T10:00:05.000000",
+    "end_time": "2026-12-01T10:00:06.000000",
+    "error": null,
+    "inputs": {
+      "messages": [
+        [
+          {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "schema",
+              "messages",
+              "SystemMessage"
+            ],
+            "kwargs": {
+              "content": "You are a shopping assistant. Use the tools you are given."
+            }
+          },
+          {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "schema",
+              "messages",
+              "HumanMessage"
+            ],
+            "kwargs": {
+              "content": "Please add the 30W charger to my cart."
+            }
+          },
+          {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "schema",
+              "messages",
+              "AIMessage"
+            ],
+            "kwargs": {
+              "content": "",
+              "tool_calls": [
+                {
+                  "name": "search_products",
+                  "args": {
+                    "query": "30W charger"
+                  },
+                  "id": "call_1",
+                  "type": "tool_call"
+                }
+              ]
+            }
+          },
+          {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "schema",
+              "messages",
+              "ToolMessage"
+            ],
+            "kwargs": {
+              "content": "{\"results\":[{\"sku\":\"CH-30W\",\"name\":\"30W USB-C charger\",\"in_stock\":true}]}",
+              "tool_call_id": "call_1",
+              "name": "search_products",
+              "status": "success"
+            }
+          },
+          {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "schema",
+              "messages",
+              "AIMessage"
+            ],
+            "kwargs": {
+              "content": "",
+              "tool_calls": [
+                {
+                  "name": "add_to_cart",
+                  "args": {
+                    "sku": "CH-30W"
+                  },
+                  "id": "call_2",
+                  "type": "tool_call"
+                }
+              ]
+            }
+          },
+          {
+            "lc": 1,
+            "type": "constructor",
+            "id": [
+              "langchain",
+              "schema",
+              "messages",
+              "ToolMessage"
+            ],
+            "kwargs": {
+              "content": "{\"error\":\"out_of_stock\"}",
+              "tool_call_id": "call_2",
+              "name": "add_to_cart",
+              "status": "error"
+            }
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "generations": [
+        [
+          {
+            "text": "Sorry, the 30W charger is out of stock, so I could not add it to your cart.",
+            "message": {
+              "lc": 1,
+              "type": "constructor",
+              "id": [
+                "langchain",
+                "schema",
+                "messages",
+                "AIMessage"
+              ],
+              "kwargs": {
+                "content": "Sorry, the 30W charger is out of stock, so I could not add it to your cart."
+              }
+            }
+          }
+        ]
+      ]
+    },
+    "extra": {
+      "metadata": {
+        "ls_model_name": "gpt-4o-mini"
+      }
+    }
+  }
+]
