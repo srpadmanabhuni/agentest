@@ -50,6 +50,7 @@ If agentest catches (or misses) something on your traces, tell us in [Show and t
 **On your own agent:**
 
 - **Already export traces?** Convert an export from your tracing tool, then check it: `agentest import <source> FILE -o out.otlp.json`. The [import how-to](docs/integrations/import-traces.md) lists every source.
+- **Gate CI in one line:** add `- uses: srpadmanabhuni/agentest-action@v1` to a GitHub Actions job (with `otlp: traces/*.otlp.jsonl`); the job fails when a check fails. [GitHub Action](#run-it-in-ci).
 - **Use a coding agent?** The [MCP server](docs/MCP.md) lets your coding agent check traces.
 - **Want to help?** Pick a [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue) or read [CONTRIBUTING](CONTRIBUTING.md); most take 1 to 3 hours.
 
