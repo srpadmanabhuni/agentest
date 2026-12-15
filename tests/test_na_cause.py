@@ -18,6 +18,7 @@ def test_na_cause_classification():
     assert na_cause("X-018", "n/a", "no standard signal: something else (...)", True, "signal") == "signal"
     assert na_cause("T6-004", "n/a", "no standard signal: (this run did not include the input this check needs)", False, "input") == "input"
     assert na_cause("X-022", "n/a", "no standard signal: no patch", False, "signal") == "kind"
+    assert na_cause("T6-007", "n/a", "no standard signal: agent declares capabilities.retrieval: false (...)", False, "scope") == "scope"
     assert na_cause("T1-001", "n/a", "needs declaration: outcome (...)", True, None) == "declaration"
     assert na_cause("T1-001", "n/a", "disabled by config", True, None) == "config"
     assert na_cause("T1-001", "pass", "ok", True, None) is None
@@ -48,4 +49,4 @@ def test_by_cause_adds_up(tmp_path):
     row = json.loads(path.read_text())["refill_bot"]
     counts = by_cause(row)
     assert sum(counts.values()) == sum(c["status"] == "n/a" for c in row.values())
-    assert counts["input"] + counts["kind"] == sum(c.get("applies") is False for c in row.values())
+    assert counts["input"] + counts["scope"] + counts["kind"] == sum(c.get("applies") is False for c in row.values())

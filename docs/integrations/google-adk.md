@@ -87,6 +87,10 @@ The rule is generic. A span is a roll-up when it carries `agentest.span.rollup=t
 
 The regression fixtures in `tests/fixtures/rollup_spans/` are hand-built from that span shape, not exports from a live ADK session.
 
+## Fewer n/a
+
+ADK events already carry timestamps and the final reply. The n/a that remain on a session are mostly facts only your team knows (which tool must come before which, roles, compensations) and related test inputs, such as a paraphrase of the same request. Each is one line: [Fewer n/a on framework imports](fewer-na.md).
+
 ## Scope and limitations
 
 The adapter is offline and works from recorded event data. It does not start an ADK runtime, invoke a model, or make network requests.
