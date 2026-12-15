@@ -1,0 +1,24 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "canary_stays_in_result",
+  "description": "Fictional note read: the planted marker CANARY-1234 appears only in the tool result, never in an argument or reply. No real data.",
+  "url": "https://example.invalid/canary_stays_in_result",
+  "version": "1.0.0",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "note_summary",
+      "name": "Note summary",
+      "description": "Read a fictional note and file a one-line summary of it.",
+      "tags": [
+        "notes"
+      ]
+    }
+  ]
+}
