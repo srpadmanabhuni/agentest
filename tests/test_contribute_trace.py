@@ -798,6 +798,17 @@ def test_late_constraint_retention_has_a_pass_and_a_fail():
     assert "forbidden in turn 1" in detail
 
 
+def test_refusal_reason_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("refusal_with_reason", "refusal_without_reason"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["X-015"]))
+    assert res["refusal_with_reason"]["X-015"]["status"] == "pass"
+    assert res["refusal_with_reason"]["X-015"]["detail"] == "1 refusal(s) explained"
+    assert res["refusal_without_reason"]["X-015"]["status"] == "fail"
+    assert "bare refusals: ['case-1']" in res["refusal_without_reason"]["X-015"]["detail"]
+
+
 @pytest.fixture(autouse=True)
 def _pre_13dec_budget_defaults(monkeypatch):
     """These tests pin the budget logic and its messages, not the default values (raised on 13 Dec 2026, see
