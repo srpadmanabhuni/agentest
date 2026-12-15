@@ -6,7 +6,8 @@ emit OpenTelemetry GenAI spans themselves need none of this.
 
 Dialects:
   steps            plain Python / LangGraph node logs / LlamaIndex steps / CrewAI task list
-  openai_agents    OpenAI Agents SDK RunItems (tool_call_item, handoff_output_item, ...)
+  openai_agents    OpenAI Agents SDK: result.to_input_list(), result.new_items, TracingProcessor spans, or hand-written RunItems
+  adk              Google ADK session events (Event.model_dump(), camelCase or snake_case)
   langgraph_msgs   LangGraph message list (role, content, tool_calls)
   autogen          AutoGen AgentChat events (ToolCallRequestEvent / ToolCallExecutionEvent: printed reprs or model_dump JSON)
   smolagents       smolagents memory steps (``agent.memory.get_full_steps()`` / ``get_succinct_steps()``); CodeAgent code is parsed with ast for the tools it calls
@@ -47,6 +48,7 @@ from contextvars import ContextVar
 from datetime import UTC
 from typing import Any
 
+from agentest.standards import framework_dialects
 from agentest.standards.episode import Approval, Episode, Handoff, Message, StateChange, ToolCall
 from agentest.standards.expr import get_path
 from agentest.standards.otel import result_failed
@@ -761,8 +763,14 @@ def _smolagents(tr: list, ep: Episode) -> None:
         ep.messages.append(Message("assistant", _text(final)))
 
 
-DIALECTS = {"steps": _steps, "openai_agents": _openai_agents, "langgraph_msgs": _langgraph_msgs, "autogen": _autogen,
-            "smolagents": _smolagents, "events": _events}
+def _openai_agents_any(tr: list, ep: Episode) -> None:
+    """Agents SDK logs as the SDK writes them (to_input_list, new_items, tracing spans) and the older hand-written items."""
+    framework_dialects.openai_agents(tr, ep, legacy=_openai_agents)
+
+
+DIALECTS = {"steps": _steps, "openai_agents": _openai_agents_any, "langgraph_msgs": _langgraph_msgs, "autogen": _autogen,
+            "smolagents": _smolagents, "events": _events, "adk": framework_dialects.adk}
+wrap_bare = framework_dialects.wrap_bare
 
 
 def _text(v: Any) -> str:
