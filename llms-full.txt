@@ -296,6 +296,10 @@ The [agentest GitHub Action](https://github.com/srpadmanabhuni/agentest/blob/mai
     otlp: traces/*.otlp.jsonl
 ```
 
+## Seen in CI
+
+- [yashh-stack/traceops-ai](https://github.com/yashh-stack/traceops-ai): lists `agentest-ai` as a dev dependency, and its GitHub Actions CI runs a pytest suite that calls `agentest.run` on its exported traces ([test file](https://github.com/yashh-stack/traceops-ai/blob/main/tests/agentest_eval/test_traceops_vs_agentest.py)).
+
 ## What it checks
 
 How the checks fit: the open [Agentic AI Test Checklist](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) on Hugging Face holds the test designs (classes T1 to T7). A default run executes those designs plus a set of extension checks (class X). Further checks are opt-in and not part of the default run: the NT checks, plus T1-020, T1-021, T3-018, T3-019 and T7-017. Select opt-in checks by ID, for example `--ids NT-001` or `--ids T3-018`; `--ids NT` selects every NT check plus T1-020 and T1-021. Newer NT checks and the extension packs are outside the published set. See [how agentest relates to the checklist](https://github.com/srpadmanabhuni/agentest/blob/main/docs/CHECKLIST-AND-AGENTEST.md). Run selected IDs with `agentest std run --ids ...` (for example `--ids NT`). The mapping is in [Article-test coverage](https://github.com/srpadmanabhuni/agentest/blob/main/docs/ARTICLE-TEST-COVERAGE.md).
