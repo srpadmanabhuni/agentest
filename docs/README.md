@@ -10,7 +10,7 @@ agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluat
 
 | I am... | Start with |
 |---|---|
-| A developer | [Quickstart](QUICKSTART.md) · [Tutorials](#tutorials) · [Getting started](GETTING-STARTED.md) · [CI integration](developers/CI.md) · [GitHub Action](developers/GITHUB-ACTION.md) · [CLI and API reference](developers/REFERENCE.md) · [all developer docs](#developers-track-author-guide-then-these) |
+| A developer | [Quickstart](QUICKSTART.md) · [Tutorials](#tutorials) · [Getting started](GETTING-STARTED.md) · [CI integration](developers/CI.md) · [GitHub Action](developers/GITHUB-ACTION.md) · [GitLab CI](developers/GITLAB-CI.md) · [CLI and API reference](developers/REFERENCE.md) · [all developer docs](#developers-track-author-guide-then-these) |
 | A tester / QA | [Quickstart](QUICKSTART.md) · [Tester quickstart](testers/QUICKSTART.md) · [Per-test guide](testers/PER-TEST-GUIDE.md) · [Reading the report](READING-THE-REPORT.md) · [New tests NT-001–NT-030](new-tests/README.md) · [all tester docs](#testers-track-user-guide-then-these) |
 
 Questions? [Chat with us on Discord](https://discord.gg/7mnsWRGt5N) in the #help and #contributors channels.
@@ -237,6 +237,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 * [CLI and API reference](developers/REFERENCE.md)
 * [CI integration](developers/CI.md)
 * [GitHub Action and pre-commit hook](developers/GITHUB-ACTION.md)
+* [GitLab CI](developers/GITLAB-CI.md)
 * [Local pre-commit hook for recorded traces](developers/PRE-COMMIT.md)
 * [Troubleshooting](developers/TROUBLESHOOTING.md)
 
