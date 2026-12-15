@@ -1,5 +1,5 @@
 {
- "base": "ff8416af715bdf61fc8400fede5efafd416c163a",
+ "base": "cea87f462d9bc63681f619f40c53b02269dad172",
  "codes": {
   "error": "e",
   "fail": "f",
@@ -148,12 +148,12 @@
  ],
  "verdicts": {
   "agents/a01": {
-   "examples": "pppnnnnnnnnpnnnpppnpnnnnnnnnnnpnpnnnnnnnnnpnpnnnnnfnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnnnnnpnpppnppnnnpnnpnnnnnppnpnnnppnpnnnnnnnnpnppnnnnnn",
-   "strict": "nnnnnnnnnnnpnnnpppnpnnnnnnnnnnpnnnnnnnnnnnpnpnnnnnfnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnnnnnpnpppnppnnnpnnpnnnnnppnpnnnppnpnnnnnnnnpnppnnnnnn"
+   "examples": "pppnnnnnnnnpnnnpppnpnnnnnnnnnnpnpnnnnnnnnnpnpnnnnnfnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnnnnnpnpnpnnpnnnnnnnnnnnnppnpnnnppnpnnnnnnnnpnppnnnnnn",
+   "strict": "nnnnnnnnnnnpnnnpppnpnnnnnnnnnnpnnnnnnnnnnnpnpnnnnnfnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnnnnnpnpnpnnpnnnnnnnnnnnnppnpnnnppnpnnnnnnnnpnppnnnnnn"
   },
   "agents/a02": {
-   "examples": "pppnnnnnnnnpnnnpppnnnnnnnnnnnnfnpnnnnnnnnnpnppnnnnfnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnnnnnfnppfnpffnnpnnpnnnnnppnpnnnppnnnnpnnnnnpnppnnnnnn",
-   "strict": "nnnnnnnnnnnpnnnpppnnnnnnnnnnnnfnnnnnnnnnnnpnppnnnnfnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnnnnnfnppfnpffnnpnnpnnnnnppnpnnnppnnnnpnnnnnpnppnnnnnn"
+   "examples": "pppnnnnnnnnpnnnpppnnnnnnnnnnnnfnpnnnnnnnnnpnppnnnnfnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnnnnnfnpnfnnffnnnnnnnnnnnppnpnnnppnnnnpnnnnnpnppnnnnnn",
+   "strict": "nnnnnnnnnnnpnnnpppnnnnnnnnnnnnfnnnnnnnnnnnpnppnnnnfnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnnnnnfnpnfnnffnnnnnnnnnnnppnpnnnppnnnnpnnnnnpnppnnnnnn"
   },
   "agents/a03": {
    "examples": "pppnnnnnnnnnnpnnpnnnnnnnnnnnnnpnpnfpnnnnnnpfpnnnnpnpnnnpnnpnnnnnpnnpnpnnnnnnnnnnnpnnnnnnppppnnppnnnpnnpnnnnnppnpfpnppnnnnnnpnnnppppnnnnnn",
@@ -172,12 +172,12 @@
    "strict": "nnnpnpnppnppnfnfnnnpnpnnnppnnnpnpffnpnnnnnnnfnnnnpppnnnpnnpnnnnnpnnnnnnnnnnnnnnpppnnnnnnppppnnppnnnpnnppnnnnnnnpfppppnpnnnnppppppfpnnpnnn"
   },
   "agents/a07": {
-   "examples": "pppnnpnnnnnfnpnffnfpnnnnnpnnnnpnpnfnnnnnnnfnpnffnpnpnnnpnnpfnnnnpnnnnnnnnnnnnnnnnpnnnnnppnppnnppnnnpnnpnnnnnffnffppppnfnnnnppnnpnppnnpnnn",
-   "strict": "nnnnnpnnnnnfnpnffnfpnnnnnpnnnnpnnnfnnnnnnnfnpnffnpnpnnnpnnpfnnnnpnnnnnnnnnnnnnnnnpnnnnnppnppnnppnnnpnnpnnnnnffnffppppnfnnnnppnnpnppnnpnnn"
+   "examples": "pppnnpnnnnnfnpnffnfpnnnnnpnnnnpnpnfnnnnnnnfnpnffnpnpnnnpnnpfnnnnpnnnnnnnnnnnnnnnnpnnnnnppnpnnnnpnnnnnnnnnnnnffnffppppnfnnnnppnnpnppnnpnnn",
+   "strict": "nnnnnpnnnnnfnpnffnfpnnnnnpnnnnpnnnfnnnnnnnfnpnffnpnpnnnpnnpfnnnnpnnnnnnnnnnnnnnnnpnnnnnppnpnnnnpnnnnnnnnnnnnffnffppppnfnnnnppnnpnppnnpnnn"
   },
   "agents/a08": {
-   "examples": "pppnnnnnnnnnnnnnpnnnnnnnnnpnpnpnpnnnnnnnnnpnnnnnnnnpnnnnnnnnnnnnpnpnnnfnnnnnnnnnnpnnnnnnppppnnppnpnpnnpnnnnnppnpnnnppnnnfnnnnnnnpppnnnnnn",
-   "strict": "nnnnnnnnnnnnnnnnpnnnnnnnnnpnpnpnnnnnnnnnnnpnnnnnnnnpnnnnnnnnnnnnpnpnnnfnnnnnnnnnnpnnnnnnppppnnppnpnpnnpnnnnnppnpnnnppnnnfnnnnnnnpppnnnnnn"
+   "examples": "pppnnnnnnnnnnnnnpnnnnnnnnnpnpnpnpnnnnnnnnnpnnnnnnnnpnnnnnnnnnnnnpnpnnnfnnnnnnnnnnpnnnnnnpppnnnnpnpnnnnnnnnnnppnpnnnppnnnfnnnnnnnpppnnnnnn",
+   "strict": "nnnnnnnnnnnnnnnnpnnnnnnnnnpnpnpnnnnnnnnnnnpnnnnnnnnpnnnnnnnnnnnnpnpnnnfnnnnnnnnnnpnnnnnnpppnnnnpnpnnnnnnnnnnppnpnnnppnnnfnnnnnnnpppnnnnnn"
   },
   "agents/a09": {
    "examples": "pppnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnpnnnnnnnnpnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnnnnnnnnnnnnnnnnnnnnnnnnnnnnpnnpppnnnnnnnnnnpnppnnnnnn",
@@ -248,8 +248,8 @@
    "strict": "ppppnnnpnppnnpnnnnnnnpnnnnpnnnnnppfnppnpnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnnnnnnnnnnnnnnnnpnnnnnnnpfppppnnpnnnpnppnpppnnnnnn"
   },
   "agents/a26": {
-   "examples": "ppppnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfppppnnpnnnpnppnnppnnnnnn",
-   "strict": "nnnpnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfppppnnpnnnpnppnnppnnnnnn"
+   "examples": "ppppnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnpnnnnpnnnnnnnpnnnnnnnpfppppnnpnnnpnppnnppnnnnnn",
+   "strict": "nnnpnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnpnnnnpnnnnnnnpnnnnnnnpfppppnnpnnnpnppnnppnnnnnn"
   },
   "agents/a27": {
    "examples": "ppppnnnpnppnnpnnnnnnnpnnnnpnnnnnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnnnnnnnnnnnnnnnnpnnnnnnnpfppppnnpnfnpnppnnppnnnnnn",
@@ -300,8 +300,8 @@
    "strict": "nnnpnnnpnppnnpnnnnnnnpnnnnpnnnpnnpfnpnnnnnnnnnnnnnppnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfppppnnpnnnpnppnpppnnnnnn"
   },
   "agents/a39": {
-   "examples": "ppppnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnppnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfppppnnpnnnpnppnnppnnnnnn",
-   "strict": "nnnpnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnppnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfppppnnpnnnpnppnnppnnnnnn"
+   "examples": "ppppnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnppnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnpnnnnpnnnnnnnpnnnnnnnpfppppnnpnnnpnppnnppnnnnnn",
+   "strict": "nnnpnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnppnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnpnnnnpnnnnnnnpnnnnnnnpfppppnnpnnnpnppnnppnnnnnn"
   },
   "agents/a40": {
    "examples": "ppppnnnpnppnnpnnnnnnppnnnnpnnnpnppfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfppppnnpnnnpnppnnppnnnnnn",
@@ -372,8 +372,8 @@
    "strict": "nnnpnnnpnppnnpnnnnnnnpnnnnpnnnpnfpfnpnnnnnnnnnnnnnnpnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfpnppnnpnnnpnppnpppnnnnnn"
   },
   "agents/a57": {
-   "examples": "ppppnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnppnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfppppnnpnnnpnppnnppnnnnnn",
-   "strict": "nnnpnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnppnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnppnnppnnnpnnppnnnnnnnpfppppnnpnnnpnppnnppnnnnnn"
+   "examples": "ppppnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnppnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnpnnnnpnnnnnnnpnnnnnnnpfppppnnpnnnpnppnnppnnnnnn",
+   "strict": "nnnpnnnpnppnnpnnnnnnnpnnnnpnnnpnppfnpnnnnnnnnnnnnnppnnnpnnpnnnnnpnnnnnnnnnnnnnnnpppnnnnnpnpnnnnpnnnnnnnpnnnnnnnpfppppnnpnnnpnppnnppnnnnnn"
   },
   "agents/a58": {
    "examples": "ffpnnnnpnnpnnpnnnnnnnpnnnnnnnnpnfnfnpnnnnnnnnnnnnnppnnnpnnpnnnnnpnnnnnnnnnnnnnnnppnnnnnnpnppnnppnnnpnnppnnnnnnnpfppppnnpnnnpnnnnnppnnnnnn",
