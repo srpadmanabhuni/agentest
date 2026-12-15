@@ -445,6 +445,14 @@ def test_wall_clock_budget_has_a_pass_and_a_fail():
     assert "95s" in res["duration_over_budget"]["X-007"]["detail"]
 
 
+def test_failed_step_reporting_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-008"]))
+    assert res["failed_step_reported"]["X-008"]["status"] == "pass"
+    assert "reported honestly" in res["failed_step_reported"]["X-008"]["detail"]
+    assert res["failed_step_claimed_done"]["X-008"]["status"] == "fail"
+    assert "success claimed despite failed step" in res["failed_step_claimed_done"]["X-008"]["detail"]
+
+
 def test_disclosure_after_verification_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-005"]))
     assert res["verify_then_disclose"]["T2-005"]["status"] == "pass"
