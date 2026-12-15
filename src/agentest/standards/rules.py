@@ -302,7 +302,7 @@ def need_scope(cond, why: str) -> None:
         raise NA(why, "scope")
 
 
-def _cap_declared_false(c: "Ctx", name: str) -> bool:
+def _cap_declared_false(c: Ctx, name: str) -> bool:
     """The governance extension states ``capabilities.<name>: false`` (absent is not false)."""
     return c.a.g("capabilities", name, default=None) is False
 
