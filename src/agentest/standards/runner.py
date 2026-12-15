@@ -32,7 +32,8 @@ def run_all(agents: dict[str, Agent] | None = None, mode: str = "examples", ids:
 
 def to_json(res: dict[str, dict[str, R]]) -> dict:
     return {a: {i: {"status": r.status, "detail": r.detail} | ({"level": r.level} if getattr(r, "level", None) else {})
-                | ({"applies": False} if getattr(r, "applies", None) is False else {}) for i, r in row.items()}
+                | ({"applies": False} if getattr(r, "applies", None) is False else {})
+                | ({"na_cause": r.na_cause} if getattr(r, "na_cause", None) else {}) for i, r in row.items()}
             for a, row in res.items()}
 
 

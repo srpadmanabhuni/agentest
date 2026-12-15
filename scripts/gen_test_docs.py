@@ -8,6 +8,7 @@ Usage: PYTHONPATH=src python scripts/gen_test_docs.py
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import yaml
@@ -23,6 +24,16 @@ SMAP = yaml.safe_load((DATA / "standards_map.yaml").read_text(encoding="utf-8"))
 SCEN = yaml.safe_load((DATA / "scenarios.yaml").read_text(encoding="utf-8"))
 HEUR = {"T6-014", "T7-004", "T7-005", "T7-012", "T4-005", "X-003", "X-009", "X-011", "X-012", "X-013", "X-014", "X-015", "X-016", "X-018"}
 MT = {"T7-001", "T7-002", "T7-003"}
+# Pages written by hand: kept as they are, never overwritten by this generator.
+CURATED = {"X-021", "X-022"}
+
+
+def _extra_sections(old: str, new: str) -> str:
+    """Hand-written '## ' sections of an existing page that the template does not produce; they are carried over."""
+    have = set(re.findall(r"^## .*$", new, re.M))
+    parts = re.split(r"(?m)^(?=## )", old)
+    keep = [x.rstrip() for x in parts[1:] if x.splitlines()[0] not in have]
+    return ("\n\n" + "\n\n".join(keep) + "\n") if keep else ""
 
 
 def _block(expr: str) -> list[str]:
@@ -32,12 +43,12 @@ def _block(expr: str) -> list[str]:
 def render(i: str, cat: dict, res: dict) -> str:
     """Markdown for one test ID."""
     row = cat.get(i, {})
-    kind = "Repo extension (not in the 110-row catalogue)" if i in X_IDS else f"Catalogue ID · class {row.get('class_id')} {row.get('class_name', '')}"
+    kind = "Extension check (not in the catalogue)" if i in X_IDS else f"Catalogue ID · class {row.get('class_id')} {row.get('class_name', '')}"
     L = [f"# {i} — {row.get('title') or what(i)}", "", f"*{kind}*  ", f"Severity: {row.get('severity', 'n/a')} · Priority: {row.get('priority', 'n/a')} · Oracle: {row.get('oracle_type', 'deterministic')}", ""]
     L += ["## Purpose", "", row.get("objective") or what(i), "", "## What the runner checks", "", what(i), ""]
     if row.get("acceptance_criteria"):
         L += ["Catalogue acceptance criteria:", "", "> " + row["acceptance_criteria"], ""]
-    L += ["## Preconditions", "", "- `pip install -e \".[dev]\"`; no network, no API key, no model needed to judge recorded traces.",
+    L += ["## Preconditions", "", "- `pip install agentest-ai`; no network, no API key, no model needed to judge recorded traces.",
           "- Each agent is a folder of standard files only: `agent-card.json` (A2A), `tools.json` (MCP tools/list) and `traces/*.otlp.jsonl` (OTel GenAI). "
           "See the [User Guide](../USER-GUIDE.md).", ""]
     L += ["## How it is judged (v3, standards-based)", "",
@@ -92,7 +103,13 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     idx = ["# Test reference", "", "| ID | what | doc |", "|:--|:--|:--|"]
     for i in ALL_IDS:
-        (OUT / f"{i}.md").write_text(render(i, cat, by.get(i, {})))
+        page = OUT / f"{i}.md"
+        old = page.read_text(encoding="utf-8") if page.exists() else ""
+        if i in CURATED and old:
+            idx.append(f"| {i} | {what(i)[:90]} | [{i}.md]({i}.md) |")
+            continue
+        new = render(i, cat, by.get(i, {}))
+        page.write_text(new.rstrip("\n") + _extra_sections(old, new) + ("" if _extra_sections(old, new) else "\n") if old else new)
         idx.append(f"| {i} | {what(i)[:90]} | [{i}.md]({i}.md) |")
     (OUT / "README.md").write_text("\n".join(idx) + "\n")
     print(f"wrote {len(ALL_IDS)} docs")

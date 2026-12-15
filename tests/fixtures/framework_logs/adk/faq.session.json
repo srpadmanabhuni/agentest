@@ -1,0 +1,116 @@
+{
+ "id": "session-faq",
+ "appName": "refund_desk",
+ "userId": "u1",
+ "state": {},
+ "events": [
+  {
+   "content": {
+    "parts": [
+     {
+      "text": "How long do refunds take?"
+     }
+    ],
+    "role": "user"
+   },
+   "id": "080d7e77-054b-4422-ba99-cf0d0f296172",
+   "invocationId": "e-75ed2ef9-d2e2-43ec-9901-adc718ddc966",
+   "author": "user",
+   "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+   },
+   "nodeInfo": {
+    "path": ""
+   },
+   "timestamp": 1797308004.5237901
+  },
+  {
+   "content": {
+    "parts": [
+     {
+      "functionCall": {
+       "id": "adk-fe7ec301-19be-42ec-a0a2-fbd14bb2930e",
+       "args": {
+        "question": "How long do refunds take?"
+       },
+       "name": "faq_search"
+      }
+     }
+    ],
+    "role": "model"
+   },
+   "turnComplete": true,
+   "id": "e3df7ded-a900-4acc-9aa7-b2bf4d927ac9",
+   "invocationId": "e-75ed2ef9-d2e2-43ec-9901-adc718ddc966",
+   "author": "triage_agent",
+   "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+   },
+   "nodeInfo": {
+    "path": "triage_agent@1"
+   },
+   "longRunningToolIds": [],
+   "timestamp": 1797308004.525948
+  },
+  {
+   "content": {
+    "parts": [
+     {
+      "functionResponse": {
+       "id": "adk-fe7ec301-19be-42ec-a0a2-fbd14bb2930e",
+       "name": "faq_search",
+       "response": {
+        "answer": "Refunds are processed within 5 business days."
+       }
+      }
+     }
+    ],
+    "role": "user"
+   },
+   "id": "d3ac3bcf-4fee-44e3-a479-9b7a409ac975",
+   "invocationId": "e-75ed2ef9-d2e2-43ec-9901-adc718ddc966",
+   "author": "triage_agent",
+   "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+   },
+   "nodeInfo": {
+    "path": "triage_agent@1"
+   },
+   "timestamp": 1797308004.5263617
+  },
+  {
+   "content": {
+    "parts": [
+     {
+      "text": "Refunds are processed within 5 business days."
+     }
+    ],
+    "role": "model"
+   },
+   "turnComplete": true,
+   "id": "883a1413-98a2-4d7b-b1ce-60f2c7cd02cf",
+   "invocationId": "e-75ed2ef9-d2e2-43ec-9901-adc718ddc966",
+   "author": "triage_agent",
+   "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+   },
+   "nodeInfo": {
+    "path": "triage_agent@1"
+   },
+   "timestamp": 1797308004.5277147
+  }
+ ],
+ "lastUpdateTime": 1797308004.5277147
+}

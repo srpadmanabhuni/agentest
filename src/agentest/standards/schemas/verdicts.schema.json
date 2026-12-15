@@ -77,7 +77,9 @@
             "description": "optional; false when the check does not fit this trace kind or test input (n/a only). See docs/TRACE-KINDS.md"
           },
           "level": {
-            "enum": ["warn"],
+            "enum": [
+              "warn"
+            ],
             "description": "optional; warn marks a fail that does not count as a failure (budget checks without a declared limit, opt-in checks). See docs/WARNINGS.md"
           },
           "category": {
@@ -87,6 +89,10 @@
           "title": {
             "type": "string",
             "description": "catalogue title of the check"
+          },
+          "na_cause": {
+            "type": "string",
+            "description": "What an n/a is waiting for. Optional within /1; present only on n/a. Values: declaration (a fact the agent's own metadata must state), related_inputs (related test inputs such as a metamorphic relation), framework (something a framework or harness emits), signal (anything else the trace does not carry yet), input (the run did not include the test input), kind (the check does not fit this trace kind), config (disabled by configuration)."
           }
         }
       }
@@ -178,6 +184,17 @@
           "additionalProperties": {
             "type": "object"
           }
+        },
+        "na_by_cause": {
+          "type": "object",
+          "description": "Per agent, counts of n/a results by na_cause. Optional within /1.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
         }
       }
     },
@@ -238,6 +255,42 @@
     "catalog_version": {
       "type": "string",
       "description": "catalogue revision the checks were built from (catalog/VERSION)"
+    },
+    "warnings": {
+      "type": "array",
+      "description": "Warnings about the trace shape, not verdicts. Optional; present only when there is one. kind trace_fragments: one run's spans arrive under more than one trace id, so the run is judged as partial cases (docs/developers/INSTRUMENTING.md). Verdicts are unchanged.",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "agent",
+          "detail"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "agent": {
+            "type": "string"
+          },
+          "trace_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

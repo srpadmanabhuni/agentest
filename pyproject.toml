@@ -1,6 +1,6 @@
 [project]
 name = "agentest-ai"
-version = "3.9.0"
+version = "3.10.0"
 description = "pytest for AI Agents: run a default set of deterministic, offline tests against AI agent traces. No LLM judge, no API costs, CI/CD ready. Package name agentest-ai; import and CLI stay agentest."
 keywords = ["agentic-evals", "agent-evals", "agentic-evaluation", "agent-evaluation", "llm", "agents", "testing", "ai-safety", "evaluation", "offline", "opentelemetry", "traces", "langgraph", "crewai", "autogen", "mcp", "ai-agent-testing", "agent-testing", "llm-evaluation", "llm-agents", "tool-calling", "pytest", "pytest-plugin", "opentelemetry-genai", "a2a", "evals", "pydantic-ai", "openai-agents", "google-adk", "agentic-ai-testing", "openai-agents-sdk"]
 classifiers = [
@@ -33,19 +33,22 @@ Source = "https://github.com/srpadmanabhuni/agentest"
 Issues = "https://github.com/srpadmanabhuni/agentest/issues"
 Changelog = "https://github.com/srpadmanabhuni/agentest/blob/main/CHANGELOG.md"
 "Hugging Face" = "https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110"
+Paper = "https://arxiv.org/abs/2612.11767"
 "Report Card" = "https://huggingface.co/spaces/srinivaspadmanabhuni/agentest-assurance-report-card"
 "Agentic evals" = "https://srpadmanabhuni.github.io/agentest/what-are-agentic-evals.html"
 "Evals for agentic AI" = "https://srpadmanabhuni.github.io/agentest/evals-for-agentic-ai.html"
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0", "ruff>=0.8", "pyyaml>=6", "jsonschema>=4"]  # test-only: validates our JSON outputs
+dev = ["pytest>=7.0", "ruff>=0.8", "pyyaml>=6", "jsonschema>=4.26.0", "mcp>=1.2"]  # test-only: validates our JSON outputs
 model = []  # kept for compatibility; pyyaml is now a core dependency
 otlp = ["opentelemetry-proto>=1.27"]  # optional: decode OTLP/protobuf with the official runtime (AGENTEST_OTLP_PROTOBUF=official)
+mcp = ["mcp>=1.2"]  # optional: run agentest as an MCP server for coding agents (agentest mcp)
 conformance = ["opentelemetry-proto>=1.27", "opentelemetry-sdk>=1.27", "opentelemetry-exporter-otlp-proto-http>=1.27"]  # test-only: real OTel SDK -> std serve
 
 [project.scripts]
 agentest = "agentest.cli:main"
 atc = "agentest.cli:main"
+agentest-ai = "agentest.cli:main"  # the PyPI name, so the MCP registry entry (uvx --from "agentest-ai[mcp]" agentest-ai mcp) can start it
 
 [project.entry-points.pytest11]
 agentest = "agentest.pytest_plugin"

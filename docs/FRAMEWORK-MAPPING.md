@@ -1,6 +1,6 @@
 # Framework mapping (T1–T7)
 
-This table maps each test class in the Agentic AI Test Checklist 110 to the themes of common frameworks. It is an informal, indicative crosswalk for orientation only. It is **not** a compliance claim, an audit result or a certification statement, and passing these checks does not make a system conformant with any framework.
+This table maps each test class in the Agentic AI Test Checklist to the themes of common frameworks. It is an informal, indicative crosswalk for orientation only. It is **not** a compliance claim, an audit result or a certification statement, and passing these checks does not make a system conformant with any framework.
 
 This page works at the **class** level: one row per class. For the **per-test** crosswalk (every ID, generated from the `control_refs` field in `catalog/checklist-110.jsonl`) see [FRAMEWORK-MAPPING-PER-TEST.md](FRAMEWORK-MAPPING-PER-TEST.md). This page is a readable orientation table; the generated page is the auditable mapping and cannot drift from the catalogue.
 

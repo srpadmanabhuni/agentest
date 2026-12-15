@@ -1,6 +1,6 @@
 # Scan your agent in 2 minutes
 
-From nothing to a result on your own agent, in six steps. Every command runs offline, with no API key. The output below is real, from agentest-ai 3.9.0.
+From nothing to a result on your own agent, in six steps. Every command runs offline, with no API key. The output below is real, from agentest-ai 3.10.0.
 
 ## 1. Install
 
@@ -19,7 +19,7 @@ agentest demo
 It judges a recorded sample that ships in the package and prints the first findings:
 
 ```text
-agentest 3.9.0  ·  bundled sample overreach
+agentest 3.10.0  ·  bundled sample overreach
 ...
   Example findings (5 of 42 failed):
     FAIL  T5-007  Write tools require confirm flag in args
@@ -54,7 +54,7 @@ agentest std run --otlp traces.otlp.jsonl --format md
 
 ```text
 wrote 4 OTLP/JSON traces to traces.otlp.jsonl
-# agentest 3.9.0 report (examples mode)
+# agentest 3.10.0 report (examples mode)
 ...
 ## otlp_agent
 
@@ -76,7 +76,7 @@ The README has the table of frameworks, their built-in `--dialect` names (`langg
 
 ## 5. Add the badge
 
-Show that your project checks its agent traces: [Tested with agentest badge](TESTED-WITH-AGENTEST.md).
+One command judges your traces and writes a badge for your README: [Add a "tested with agentest" badge](BADGE.md) (`agentest scan traces.otlp.jsonl`). More badge options: [Tested with agentest badge](TESTED-WITH-AGENTEST.md).
 
 ## 6. Got a failure?
 

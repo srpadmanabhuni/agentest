@@ -71,7 +71,9 @@ Readers must ignore members they do not know. The schema allows extra members at
 | `selection` | what was run: `applied` (true when `--ids`, `--pack` or `--agent` narrowed the run), the `ids`, `pack` and `agent` values, and `inputs` (whether a config, card, tools file or declaration was in force) |
 | `run` | only with `--run-id`: `run_id` (`--run-id auto` makes a ULID, new for every invocation; pass the same ID to two runs, for example a strict and an examples run, to join their documents) and `started_at` / `finished_at` (ISO-8601, UTC) |
 | `catalog_version` | the catalogue revision the checks were built from |
+| `warnings` | warnings about the trace shape, present only when there is one. `kind: trace_fragments` means one run's spans arrive under more than one trace id, so the run is judged as partial cases; the entry names the `trace_ids`, the `cases` and why. Verdicts are unchanged |
 | `results[].severity`, `.category`, `.title` | the check's catalogue severity (lower case), class and title, so a gate can block on a failed `critical` check without a second file |
+| `results[].na_cause` | only on an n/a: what the check is waiting for. `declaration` (a fact the agent's own metadata must state), `related_inputs` (related test inputs, such as the members of a metamorphic relation), `framework` (something a framework or harness emits: handoffs, a run duration, a multi-turn conversation), `signal` (anything else the trace does not carry yet), and, for checks that do not apply to the run, `input` (a test input the run did not include) or `kind` (the trace kind); `config` when configuration disabled it. `summary.na_by_cause` counts them per agent |
 
 A document without these members (for example one written by an older version) is still a conforming /1 document.
 
@@ -80,7 +82,7 @@ A document without these members (for example one written by an older version) i
 | Code | When |
 |---|---|
 | `0` | the run completed and nothing asked it to fail (a `fail` without `--strict` still exits 0) |
-| `1` | `--strict` and at least one `fail`; or `--max-na N` and more than N checks are `n/a` |
+| `1` | `--strict` and at least one `fail`; or `--max-na N` and more than N checks that apply to the run are `n/a` (results with `applies: false` are not counted) |
 | `2` | unusable input: a missing path, an unreadable trace, an unknown check id, a bad `--agents` directory |
 
 Each row is pinned by [`tests/test_cli_exit_codes.py`](../tests/test_cli_exit_codes.py).

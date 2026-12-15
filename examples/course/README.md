@@ -1,7 +1,7 @@
 # Course exercise: plan, review and run agent tests with the checklist designs
 
 For a class, a cohort or a team onboarding session (about 45 minutes). Learners turn the open
-[Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110)
+[Agentic AI Test Checklist](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110)
 into a test plan for one agent, review it by hand, then fill it with agentest verdicts.
 
 - Notebook: [`agent_testing_course.ipynb`](agent_testing_course.ipynb) ([open in Colab](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/examples/course/agent_testing_course.ipynb))

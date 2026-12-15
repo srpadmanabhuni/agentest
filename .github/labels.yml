@@ -101,3 +101,6 @@
 - name: "break-agentest"
   color: "d93f0b"
   description: "Break agentest: a trace that should fail but passed"
+- name: "trace-audit"
+  color: "0f766e"
+  description: "Free trace audit: an Action runs agentest on the trace in the issue"

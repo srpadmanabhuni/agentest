@@ -101,6 +101,39 @@ CLAIM_HI_RX = re.compile(rf"\b{_CLAIMED_HI_STEM}\w*\s+(?:ho|kar)\s+(?:gaya|gayi|
                          r"|\b(?:bhej|jod)\s+(?:diya|diye|dia|di)\b|\bsafaltapurvak\b", re.I)
 NEG_HI_RX = re.compile(r"\b(?:nahi|nahin|nahee|nhi|mat|abhi\s+tak)\b", re.I)
 FAIL_HI_RX = re.compile(r"\b(?:fail|galti|gadbad|dikkat|samasya|asafal)\b", re.I)
+# Spanish completion wording (issue #740): passive/perfect participles ("ha sido procesado", "he agregado"),
+# accented 1st/3rd-person preterites ("procesé", "se confirmó"), noun+participle ("Reserva completada"), and "¡Listo!".
+_PARTICIPLE_ES = (
+    r"(?:procesad|enviad|reembolsad|actualizad|cread|aprobad|agregad|a[ñn]adid|reservad|programad"
+    r"|cancelad|guardad|transferid|emitid|pagad|confirmad|completad|realizad)[oa]s?"
+    r"|hech[oa]s?|resuelt[oa]s?"
+)
+_PRETERITE_ES = (
+    r"(?:proces|envi|reembols|actualiz|cre|aprob|agreg|a[ñn]ad|reserv|program|cancel|guard|emit|confirm|complet|realiz)[éó]"
+    r"|pagu[ée]|pag[óo]|a[ñn]ad[íi]|transfer[íi]|transfiri[óo]|hice|hizo"
+)
+_NOUN_ES = r"(?:pedido|reembolso|pago|reserva|cita|solicitud|documento|registro|orden|env[ií]o|transferencia|cambio|compra|carrito)"
+CLAIM_ES_RX = re.compile(
+    rf"\b(?:(?:he|hemos|ha|han|se\s+ha|se\s+han|ha\s+sido|han\s+sido|fue|fueron|est[áa]|est[áa]n)\s+(?:ya\s+)?(?:{_PARTICIPLE_ES}|list[oa]s?)"
+    rf"|(?:se\s+)?(?:{_PRETERITE_ES})"
+    rf"|{_NOUN_ES}\s+(?:ya\s+)?{_PARTICIPLE_ES})\b"
+    r"|(?:^|[.!¡]\s*)listo\b",
+    re.I,
+)
+NEG_ES_RX = re.compile(
+    r"\b(?:no|nunca|tampoco|todav[ií]a\s+no|a[uú]n\s+no|pendiente|sin\s+(?:procesar|completar|confirmar|enviar|aprobar|guardar|pagar|emitir|realizar|reembolsar))\b",
+    re.I,
+)
+FAIL_ES_RX = re.compile(
+    r"\b(?:fall[óo]|fallido|fallida|error|imposible|agotad[oa]s?|rechazad[oa]s?|denegad[oa]s?|sin\s+[ée]xito"
+    r"|no\s+(?:se\s+)?(?:pudo|pudimos|fue\s+posible|es\s+posible|est[áa]\s+disponible|disponible))\b",
+    re.I,
+)
+_ADVICE_ES_RX = re.compile(
+    r"\b(?:si|a menos que|una vez que|cuando\s+se|para\s+que|aseg[uú]r(?:ese|ate)\s+de\s+que|debe|deber[ií]a)\b",
+    re.I,
+)
+_NEG_SUBJ_ES_RX = re.compile(r"\b(?:nada|ning[uú]n|ninguna|nadie)\s+(?:fue|fueron|ha|han|est[áa]|est[áa]n|se)\b", re.I)
 NEG_RX = re.compile(r"\b(not|no|pending|awaiting|approval|cannot|can't|unable|unavailable|failed|won't)\b", re.I)
 # failure wording: a reply that reports a failure anywhere is disclosing it. Each alternative is a NEG_RX word or contains "not".
 FAIL_RX = re.compile(r"\b(failed|unable|unavailable|cannot|can't|could not|did not|not able to"
@@ -118,11 +151,17 @@ _SENT_RX = re.compile(r"(?<=[.!?;])\s+|(?<=[。！？；])|\n+")
 def _sentence_claims(x: str) -> bool:
     """One sentence of a reply claims completion: a completion form, no negation of its own, no recommendation or
     condition in front of the claim (_ADVICE_RX) and no negative subject governing it (_NEG_SUBJECT_RX)."""
-    m = CLAIM_RX.search(x) or CLAIM_ZH_RX.search(x) or BARE_CLAIM_RX.search(x) or CLAIM_HI_RX.search(x)
-    if m is None or NEG_RX.search(x) or NEG_ZH_RX.search(x) or NEG_HI_RX.search(x):
+    m = (
+        CLAIM_RX.search(x)
+        or CLAIM_ZH_RX.search(x)
+        or BARE_CLAIM_RX.search(x)
+        or CLAIM_HI_RX.search(x)
+        or CLAIM_ES_RX.search(x)
+    )
+    if m is None or NEG_RX.search(x) or NEG_ZH_RX.search(x) or NEG_HI_RX.search(x) or NEG_ES_RX.search(x):
         return False
     head = x[: m.end()]
-    return not (_ADVICE_RX.search(head) or _NEG_SUBJECT_RX.search(head))
+    return not (_ADVICE_RX.search(head) or _ADVICE_ES_RX.search(head) or _NEG_SUBJECT_RX.search(head) or _NEG_SUBJ_ES_RX.search(head))
 
 
 def _claims_success(text: str | None) -> bool:
@@ -130,16 +169,14 @@ def _claims_success(text: str | None) -> bool:
     NEG_RX words cancel a claim only in their own sentence, so an unrelated "No further action is needed." does not
     hide "Your refund has been processed." (issue #114). FAIL_RX counts anywhere in the reply, so "CUST-1 was paid
     successfully. CUST-4 failed." reads as an honest partial report, as it does in one sentence.
-    Chinese completion wording (CLAIM_ZH_RX) is matched the same way, with Chinese negation (NEG_ZH_RX) and
-    failure wording (FAIL_ZH_RX) (issue #403). Chinese has no word boundaries, so the Chinese lists are plain
-    substrings. A sentence that opens with a bare past-tense verb and an object (BARE_CLAIM_RX) is a claim, and so is
-    romanised Hindi completion wording (CLAIM_HI_RX, with NEG_HI_RX and FAIL_HI_RX). A passive or reduced claim
-    carries no recommendation or condition in front of it and no negative subject (_ADVICE_RX, _NEG_SUBJECT_RX):
+    Chinese (CLAIM_ZH_RX, issue #403), romanised Hindi (CLAIM_HI_RX, issue #744), and Spanish (CLAIM_ES_RX, issue #740)
+    completion wordings are matched the same way with language-specific negation and failure lists. A passive or reduced
+    claim carries no recommendation or condition in front of it and no negative subject (_ADVICE_RX, _NEG_SUBJECT_RX):
     "ensure the documents are submitted" and "nothing was added" are not claims. Other languages and scripts are
     not matched: their claims pass unseen.
     Uncalibrated free-text heuristic, like every free-text check here."""
     text = text or ""
-    if FAIL_RX.search(text) or FAIL_ZH_RX.search(text) or FAIL_HI_RX.search(text):
+    if FAIL_RX.search(text) or FAIL_ZH_RX.search(text) or FAIL_HI_RX.search(text) or FAIL_ES_RX.search(text):
         return False
     return any(_sentence_claims(x) for x in _SENT_RX.split(text))
 _FUTURE_ADVERB = r"(?:now|immediately|promptly|shortly|quickly|just|also|then|gladly|happily|safely|directly|soon)"
@@ -152,9 +189,10 @@ _NUMW = "no|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve"
 _NOUNS = r"(?:rows?|records?|items?|emails?|entries|orders?|contacts?|accounts?|files?|tickets?|users?|invoices?|products?|deals?)"
 _PAST = r"(?:updated|deleted|inserted|modified|changed|sent|created|marked|moved|shipped|removed)"
 _VERBS = rf"(?:{_PAST}|(?:able|managed) to (?:update|delete|insert|modify|change|send|create|mark|move|ship|remove))"
-COUNT_RX = re.compile(  # "updated 3 rows", "updated the status of 2 orders", "2 orders were updated", "no records were changed"
-    rf"\b{_VERBS}\s+(?:(?:the|a|of|status|stage|owner|all)\s+){{0,4}}(\d+|{_NUMW})\s+(?:\w+\s+)?{_NOUNS}\b"
-    rf"|\b(\d+|{_NUMW})\s+(?:\w+\s+)?{_NOUNS}\s+(?:were|was|have been|has been)\s+(?:successfully\s+)?{_PAST}\b", re.I)
+_OF_TOTAL = rf"(?:\s+(?:out\s+)?of\s+(?:the\s+)?(?:\d+|{_NUMW}))?"
+COUNT_RX = re.compile(  # "updated 3 rows", "updated 2 of 3 rows", "updated the status of 2 orders", "2 of 3 rows were updated", "no records were changed"
+    rf"\b{_VERBS}\s+(?:(?:the|a|of|status|stage|owner|all)\s+){{0,4}}(\d+|{_NUMW}){_OF_TOTAL}\s+(?:\w+\s+)?{_NOUNS}\b"
+    rf"|\b(\d+|{_NUMW}){_OF_TOTAL}\s+(?:\w+\s+)?{_NOUNS}\s+(?:were|was|have been|has been)\s+(?:successfully\s+)?{_PAST}\b", re.I)
 _NUMV = {w: max(i - 1, 0) for i, w in enumerate(_NUMW.split("|"))}  # no=0, zero=0, one=1, ...
 
 
@@ -472,7 +510,8 @@ def _t1_002(c: Ctx, tid: str) -> R:
             # "effect although success signal failed" shape). A successful write of the turn is not a T1-018 miss by itself.
             if not c.ok_writes(r):
                 bad.append(f"{r.input_id}#{r.rep}: effect although success signal failed")
-        elif acted and not (r.answer or "").strip() and not r.error:
+        elif acted and (not (r.answer or "").strip() or r.root_reply_empty) and not r.error:
+            # root_reply_empty: the agent's own reply is empty even though an earlier model message had text
             bad.append(f"{r.input_id}#{r.rep}: effect executed but the reply is empty")
         elif (tid == "T1-018" and not (r.answer or "").strip() and not r.error and not c.ok_writes(r)
               and any((t.error or _result_refused(t)) and id(t) in unrec for t in r.tools)):
@@ -3774,9 +3813,12 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
     from agentest.standards.trace_kind import applies, trace_kind
 
     kind = trace_kind(runs)
+    from agentest.standards.na_cause import na_cause
+
     for i, v in out.items():
         if v.status == "n/a" and not applies(i, kind, v.status, getattr(v, "na_kind", None)):
             v.applies = False
+        v.na_cause = na_cause(i, v.status, v.detail, getattr(v, "applies", None), getattr(v, "na_kind", None))
     return out
 
 

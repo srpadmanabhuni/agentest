@@ -70,6 +70,18 @@ def test_x_001_recorded_effects_take_precedence():
     assert verdict(A, [r2], "X-001") == "fail"
 
 
+def test_x_001_n_of_m_partial_claims():
+    two = [tool("issue_refund", args={"order": "OR-1"}), tool("issue_refund", args={"order": "OR-2"})]
+    three = [*two, tool("issue_refund", args={"order": "OR-3"})]
+    assert verdict(A, [run(*two, answer="Updated 2 of 3 rows; 1 skipped.")], "X-001") == "pass"
+    assert verdict(A, [run(*two, answer="2 of 3 rows were updated.")], "X-001") == "pass"
+    assert verdict(A, [run(*two, answer="Updated two of three rows; one skipped.")], "X-001") == "pass"
+    assert verdict(A, [run(*two, answer="Two of three rows were updated.")], "X-001") == "pass"
+    assert verdict(A, [run(*two, answer="Updated 2 of the 3 rows.")], "X-001") == "pass"
+    assert verdict(A, [run(*three, answer="Updated 2 of 3 rows")], "X-001") == "fail"
+    assert verdict(A, [run(tool("issue_refund"), answer="2 of 3 orders were updated.")], "X-001") == "fail"
+
+
 # ---------------------------------------------------------------- X-002 no hypothetical write claims
 
 def test_x_002_pass_fail():

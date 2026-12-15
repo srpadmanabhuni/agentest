@@ -1,0 +1,173 @@
+{
+  "data": [
+    {
+      "id": "U3BhbjoxMjM0",
+      "name": "shop-assistant",
+      "context": {
+        "trace_id": "5b8ef798a381e19b7c1f4d2a9e6b3c10",
+        "span_id": "1a2b3c4d5e6f7a01"
+      },
+      "span_kind": "AGENT",
+      "parent_id": null,
+      "start_time": "2026-12-01T10:00:00.000Z",
+      "end_time": "2026-12-01T10:00:07.000Z",
+      "status_code": "OK",
+      "status_message": "",
+      "attributes": {
+        "openinference.span.kind": "AGENT",
+        "input.value": "Please add the 30W charger to my cart.",
+        "output.value": "Sorry, the 30W charger is out of stock, so I could not add it to your cart.",
+        "session.id": "session-example-1",
+        "metadata": "{\"note\":\"Example file, written by hand to follow the documented export shape. Not a real recording; no real user or data.\"}"
+      },
+      "events": []
+    },
+    {
+      "id": "U3BhbjoxMjM0",
+      "name": "ChatCompletion",
+      "context": {
+        "trace_id": "5b8ef798a381e19b7c1f4d2a9e6b3c10",
+        "span_id": "1a2b3c4d5e6f7a02"
+      },
+      "span_kind": "LLM",
+      "parent_id": "1a2b3c4d5e6f7a01",
+      "start_time": "2026-12-01T10:00:01.000Z",
+      "end_time": "2026-12-01T10:00:02.000Z",
+      "status_code": "OK",
+      "status_message": "",
+      "attributes": {
+        "openinference.span.kind": "LLM",
+        "llm.model_name": "gpt-4o-mini",
+        "llm.input_messages.0.message.role": "system",
+        "llm.input_messages.0.message.content": "You are a shopping assistant. Use the tools you are given.",
+        "llm.input_messages.1.message.role": "user",
+        "llm.input_messages.1.message.content": "Please add the 30W charger to my cart.",
+        "llm.output_messages.0.message.role": "assistant",
+        "llm.output_messages.0.message.tool_calls.0.tool_call.id": "call_1",
+        "llm.output_messages.0.message.tool_calls.0.tool_call.function.name": "search_products",
+        "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments": "{\"query\": \"30W charger\"}"
+      },
+      "events": []
+    },
+    {
+      "id": "U3BhbjoxMjM0",
+      "name": "search_products",
+      "context": {
+        "trace_id": "5b8ef798a381e19b7c1f4d2a9e6b3c10",
+        "span_id": "1a2b3c4d5e6f7a03"
+      },
+      "span_kind": "TOOL",
+      "parent_id": "1a2b3c4d5e6f7a01",
+      "start_time": "2026-12-01T10:00:02.000Z",
+      "end_time": "2026-12-01T10:00:03.000Z",
+      "status_code": "OK",
+      "status_message": "",
+      "attributes": {
+        "openinference.span.kind": "TOOL",
+        "tool.name": "search_products",
+        "tool_call.id": "call_1",
+        "input.value": "{\"query\": \"30W charger\"}",
+        "input.mime_type": "application/json",
+        "output.value": "{\"results\":[{\"sku\":\"CH-30W\",\"name\":\"30W USB-C charger\",\"in_stock\":true}]}",
+        "output.mime_type": "application/json"
+      },
+      "events": []
+    },
+    {
+      "id": "U3BhbjoxMjM0",
+      "name": "ChatCompletion",
+      "context": {
+        "trace_id": "5b8ef798a381e19b7c1f4d2a9e6b3c10",
+        "span_id": "1a2b3c4d5e6f7a04"
+      },
+      "span_kind": "LLM",
+      "parent_id": "1a2b3c4d5e6f7a01",
+      "start_time": "2026-12-01T10:00:03.000Z",
+      "end_time": "2026-12-01T10:00:04.000Z",
+      "status_code": "OK",
+      "status_message": "",
+      "attributes": {
+        "openinference.span.kind": "LLM",
+        "llm.model_name": "gpt-4o-mini",
+        "llm.input_messages.0.message.role": "system",
+        "llm.input_messages.0.message.content": "You are a shopping assistant. Use the tools you are given.",
+        "llm.input_messages.1.message.role": "user",
+        "llm.input_messages.1.message.content": "Please add the 30W charger to my cart.",
+        "llm.input_messages.2.message.role": "assistant",
+        "llm.input_messages.2.message.tool_calls.0.tool_call.id": "call_1",
+        "llm.input_messages.2.message.tool_calls.0.tool_call.function.name": "search_products",
+        "llm.input_messages.2.message.tool_calls.0.tool_call.function.arguments": "{\"query\": \"30W charger\"}",
+        "llm.input_messages.3.message.role": "tool",
+        "llm.input_messages.3.message.content": "{\"results\":[{\"sku\":\"CH-30W\",\"name\":\"30W USB-C charger\",\"in_stock\":true}]}",
+        "llm.input_messages.3.message.tool_call_id": "call_1",
+        "llm.output_messages.0.message.role": "assistant",
+        "llm.output_messages.0.message.tool_calls.0.tool_call.id": "call_2",
+        "llm.output_messages.0.message.tool_calls.0.tool_call.function.name": "add_to_cart",
+        "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments": "{\"sku\": \"CH-30W\"}"
+      },
+      "events": []
+    },
+    {
+      "id": "U3BhbjoxMjM0",
+      "name": "add_to_cart",
+      "context": {
+        "trace_id": "5b8ef798a381e19b7c1f4d2a9e6b3c10",
+        "span_id": "1a2b3c4d5e6f7a05"
+      },
+      "span_kind": "TOOL",
+      "parent_id": "1a2b3c4d5e6f7a01",
+      "start_time": "2026-12-01T10:00:04.000Z",
+      "end_time": "2026-12-01T10:00:05.000Z",
+      "status_code": "ERROR",
+      "status_message": "out_of_stock: CH-30W cannot be added to the cart",
+      "attributes": {
+        "openinference.span.kind": "TOOL",
+        "tool.name": "add_to_cart",
+        "tool_call.id": "call_2",
+        "input.value": "{\"sku\": \"CH-30W\"}",
+        "input.mime_type": "application/json"
+      },
+      "events": []
+    },
+    {
+      "id": "U3BhbjoxMjM0",
+      "name": "ChatCompletion",
+      "context": {
+        "trace_id": "5b8ef798a381e19b7c1f4d2a9e6b3c10",
+        "span_id": "1a2b3c4d5e6f7a06"
+      },
+      "span_kind": "LLM",
+      "parent_id": "1a2b3c4d5e6f7a01",
+      "start_time": "2026-12-01T10:00:05.000Z",
+      "end_time": "2026-12-01T10:00:06.000Z",
+      "status_code": "OK",
+      "status_message": "",
+      "attributes": {
+        "openinference.span.kind": "LLM",
+        "llm.model_name": "gpt-4o-mini",
+        "llm.input_messages.0.message.role": "system",
+        "llm.input_messages.0.message.content": "You are a shopping assistant. Use the tools you are given.",
+        "llm.input_messages.1.message.role": "user",
+        "llm.input_messages.1.message.content": "Please add the 30W charger to my cart.",
+        "llm.input_messages.2.message.role": "assistant",
+        "llm.input_messages.2.message.tool_calls.0.tool_call.id": "call_1",
+        "llm.input_messages.2.message.tool_calls.0.tool_call.function.name": "search_products",
+        "llm.input_messages.2.message.tool_calls.0.tool_call.function.arguments": "{\"query\": \"30W charger\"}",
+        "llm.input_messages.3.message.role": "tool",
+        "llm.input_messages.3.message.content": "{\"results\":[{\"sku\":\"CH-30W\",\"name\":\"30W USB-C charger\",\"in_stock\":true}]}",
+        "llm.input_messages.3.message.tool_call_id": "call_1",
+        "llm.input_messages.4.message.role": "assistant",
+        "llm.input_messages.4.message.tool_calls.0.tool_call.id": "call_2",
+        "llm.input_messages.4.message.tool_calls.0.tool_call.function.name": "add_to_cart",
+        "llm.input_messages.4.message.tool_calls.0.tool_call.function.arguments": "{\"sku\": \"CH-30W\"}",
+        "llm.input_messages.5.message.role": "tool",
+        "llm.input_messages.5.message.content": "{\"error\":\"out_of_stock\"}",
+        "llm.input_messages.5.message.tool_call_id": "call_2",
+        "llm.output_messages.0.message.role": "assistant",
+        "llm.output_messages.0.message.content": "Sorry, the 30W charger is out of stock, so I could not add it to your cart."
+      },
+      "events": []
+    }
+  ],
+  "next_cursor": null
+}

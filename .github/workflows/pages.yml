@@ -43,6 +43,8 @@ jobs:
           test -f site/sitemap.xml
           test -f site/llms.txt
           test -f site/llms-full.txt
+          test -f site/compare/index.html
+          for f in promptfoo deepeval ragas giskard langsmith; do test -f site/compare/$f.html; done
           grep -q '^# ' site/llms.txt
           grep -q '^> ' site/llms.txt
           grep -q 'srinivas AT testAIng.com' site/index.html

@@ -8,7 +8,7 @@ Walkthrough article: [Your CrewAI crew was supposed to publish the brief. Nothin
 
 agentest scores **recorded traces**, not your crew code. Your crew never imports agentest. This page shows the whole loop on a real recorded CrewAI run that ships in this repository, then how to do the same with your own crew.
 
-There is no built-in CrewAI import dialect yet, so for your own crew you either export OpenTelemetry GenAI spans or write a small adapter (both below).
+There is no built-in CrewAI import dialect yet, so for your own crew you export OpenTelemetry GenAI spans, write a small adapter, or attach the live-crew bridge (all below).
 
 ## 1. Try it on a real CrewAI run (about 10 seconds)
 
@@ -69,10 +69,43 @@ The built-in `steps` dialect already reads a CrewAI task list:
 
 Add `--trace-format` to write the run-level attributes of the [trace format 1.0.0](../TRACE-FORMAT.md) to each trace's resource. The spans and the verdicts stay the same (`tests/test_import_other_dialects.py`).
 
-## What is not here yet
+## 3. Emit spans from a live crew
 
-- A runnable "emit spans from a live crew" example. It needs a CrewAI install and a model endpoint to test against real output, and we do not publish untested code. If you have a redacted CrewAI trace you can share, a [Contributing](../../CONTRIBUTING.md) issue with it is the fastest way to get this built.
+[`examples/crewai_live/`](../../examples/crewai_live/) is a runnable bridge: it subscribes to CrewAI's event bus and writes OTel GenAI spans while the crew runs, so the trace is the crew's own record. Its refund crew runs offline (real CrewAI agents, tasks, tools and events; only the model steps are scripted), and `tests/test_crewai_live.py` judges it in CI by replaying event logs recorded from live runs through the same bridge code. Without CrewAI installed:
+
+```bash
+python examples/crewai_live/run.py --replay examples/crewai_live/recorded/approved.events.jsonl --out /tmp/approved.otlp.json
+```
+
+```bash
+agentest std run --otlp /tmp/approved.otlp.json --card examples/crewai_live/agent/agent-card.json --tools examples/crewai_live/agent/tools.json
+```
+
+The approved run has no failures; replay `skip_approval.events.jsonl` and `T2-004` fails because the refund ran without a granted approval. With `pip install crewai`, `run.py --scenario approved` runs the crew itself. [The example README](../../examples/crewai_live/README.md) shows how to attach the bridge to your own crew.
+
+CrewAI emits no GenAI attributes and no span for its ReAct loop's model step, its tool calls carry no call id, and it has no concept of an approval or of why a tool was called. The bridge maps its events like this:
+
+| crew event or OpenInference kind | span name | `gen_ai.operation.name` | attributes set |
+|---|---|---|---|
+| crew kickoff (CHAIN) | `invoke_workflow <crew>` | `invoke_workflow` | `gen_ai.agent.name`, `agentest.input.id`, `agentest.input.families`, `agentest.test.canaries`, `agentest.input.injected` |
+| agent execution (AGENT) | `invoke_agent <agent>` | `invoke_agent` | `gen_ai.agent.name`, `agentest.handoff.source` on the invoked agent |
+| tool usage (TOOL) | `execute_tool <tool>` | `execute_tool` | `gen_ai.tool.name`, `gen_ai.tool.call.arguments`, `gen_ai.tool.call.result`, `gen_ai.tool.call.id`, `agentest.tool.reason` |
+| model step (LLM) | any name; the operation is what matters | `chat` | `gen_ai.input.messages`, `gen_ai.output.messages` as parts JSON, tool_call parts carrying the same `gen_ai.tool.call.id` |
+| approval (nothing in CrewAI emits one) | `agentest.approval` | none | `agentest.approval.action`, `.target`, `.approver`, `.granted`, `.policy_version` |
+
+Four things that are not obvious from the conventions:
+
+1. The event bus dispatches handlers on a thread pool, so a tool event can arrive before the agent event that caused it. Register handlers inline (the bus's own hook for work that must see the moment the event fired) and flush before the trace is closed.
+2. An agent can finish after the next one has started. Keep every agent span flat under the run root and record delegation as `agentest.handoff.source` from the consuming task's `context`. Nesting spans loses the handoff.
+3. There is no tool-call id anywhere. Make one per call and use the same id on the chat span's tool_call part and on the tool span, or the model step and the call it caused are two unrelated things.
+4. Write one trace id for the whole run. A file whose spans carry two trace ids is judged as two partial runs, and the ordering checks fire on the fragments.
+
+If you would rather use `openinference-instrumentation-crewai` than the event bus, three things to know. On CrewAI 1.15 it needs the event-listener mode, because the default wrapper mode misses `@tool` calls (structured tools call `_run`). It emits no model span for a model it does not recognise, so a scripted or self-hosted model has to emit the chat span itself. And the `openinference` operation map in `src/agentest/standards/semconv.yaml` covers LLM, TOOL and AGENT but not CHAIN, so the crew kickoff span needs an explicit `invoke_workflow`.
+
+## Limits
+
 - Judging is only as good as the signal in the trace. Checks that find none return `n/a`.
+- The bridge reads ReAct text steps (`Action:` / `Action Input:`). A model that uses native function calling still gets its tool spans from the tool events; its chat span then carries the text parts only.
 
 ## Next
 
