@@ -40,7 +40,7 @@ pip install agentest-ai
 
 ## Thank you, contributors
 
-- One line per person whose pull request merged since the last release: `@username`, then the pull request links. Copy the list from [RELEASE-NOTES-NEXT-DRAFT.md](RELEASE-NOTES-NEXT-DRAFT.md) when it is current, and check it against [CONTRIBUTORS.md](../CONTRIBUTORS.md).
+- One line per person whose pull request merged since the last release: `@username`, then the pull request links. Copy the list from [RELEASE-NOTES-NEXT-DRAFT.md](RELEASE-NOTES-NEXT-DRAFT.md) when it is current, and check it against [CONTRIBUTORS.md](../CONTRIBUTORS.md). To build a fresh list, split into first-time and returning contributors, run `python scripts/release_thanks.py --since vPREVIOUS` (it only prints Markdown).
 
 ## Other changes
 
