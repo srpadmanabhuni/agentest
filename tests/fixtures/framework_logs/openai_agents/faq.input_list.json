@@ -1,0 +1,32 @@
+[
+ {
+  "content": "How long do refunds take?",
+  "role": "user"
+ },
+ {
+  "arguments": "{\"question\": \"How long do refunds take?\"}",
+  "call_id": "call_1_0",
+  "name": "faq_search",
+  "type": "function_call",
+  "id": "fc_1_0",
+  "status": "completed"
+ },
+ {
+  "call_id": "call_1_0",
+  "output": "Refunds are processed within 5 business days.",
+  "type": "function_call_output"
+ },
+ {
+  "id": "msg_2",
+  "content": [
+   {
+    "annotations": [],
+    "text": "Refunds are processed within 5 business days.",
+    "type": "output_text"
+   }
+  ],
+  "role": "assistant",
+  "status": "completed",
+  "type": "message"
+ }
+]

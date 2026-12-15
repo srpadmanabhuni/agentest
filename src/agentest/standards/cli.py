@@ -213,7 +213,7 @@ def _import(args) -> int:
         return 2
     try:
         is_write = importers.is_write_from_tools(args.tools) if args.tools else None
-        raws = [r for f in args.inputs for r in importers.read_native(f)]
+        raws = [r for f in args.inputs for r in importers.wrap_bare(importers.read_native(f), mapping["dialect"], Path(f).name.split(".")[0])]
         service = args.service or (raws[0].get("agent") if raws and raws[0].get("agent") else "agent")
         docs = importers.to_docs(raws, mapping, service, is_write, base=Path(args.map).parent if args.map else Path.cwd())
     except importers.NativeLogError as e:
