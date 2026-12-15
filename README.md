@@ -407,6 +407,14 @@ Paper: [Testing What Agents Do](https://arxiv.org/abs/2612.11767) (arXiv:2612.11
 }
 ```
 
+## Contributors
+
+Thank you to everyone who has contributed to agentest. Every merged pull request, large or small, makes the checks better for the next person.
+
+<a href="https://github.com/srpadmanabhuni/agentest/graphs/contributors"><img src="https://contrib.rocks/image?repo=srpadmanabhuni/agentest" alt="Contributors to agentest" /></a>
+
+Each contributor is also listed, with their merged pull requests, in [CONTRIBUTORS.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTORS.md) and the [contributor grid](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#contributors). Want to join them? Start with [CONTRIBUTING.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTING.md) or pick a [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue).
+
 ## Author, citation, licence
 
 By Dr Srinivas Padmanabhuni, CTO and Co-founder, AiEnsured (testAIng.com). Contact: srinivas AT testAIng.com. Cite with DOI [10.5281/zenodo.23597877](https://doi.org/10.5281/zenodo.23597877) (all versions) or [`CITATION.cff`](https://github.com/srpadmanabhuni/agentest/blob/main/CITATION.cff); details in [About](https://github.com/srpadmanabhuni/agentest/blob/main/docs/ABOUT.md). Runner: Apache-2.0 ([LICENSE](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE)); checklist data: CC BY 4.0. Catalogue: pinned catalogue **v1.3.1** ([`catalog/VERSION`](https://github.com/srpadmanabhuni/agentest/blob/main/catalog/VERSION)). Selected [references](https://github.com/srpadmanabhuni/agentest/blob/main/docs/READING-LIST.md); [release highlights](https://github.com/srpadmanabhuni/agentest/blob/main/docs/RELEASE-HIGHLIGHTS.md).
