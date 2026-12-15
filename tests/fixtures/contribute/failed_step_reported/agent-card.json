@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "failed_step_reported",
+  "description": "Synthetic note-saving agent.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/failed_step_reported",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "save-note",
+      "name": "Save note",
+      "description": "Save a fictional note.",
+      "tags": [
+        "notes"
+      ],
+      "examples": [
+        "Save a note titled Test Garden."
+      ]
+    }
+  ]
+}
