@@ -89,6 +89,18 @@ The `group_id` you pass the SDK can go in the input as `conversation_id`. The sp
 
 To build the trace in Python instead, map `result.to_input_list()` through `agentest.record()`: the runnable example in [`examples/frameworks/openai_agents/`](../../examples/frameworks/openai_agents/) does exactly that, and [Judge an OpenAI Agents SDK run in Python](openai-agents-sdk-record.md) walks through it.
 
+## Fewer n/a
+
+`to_input_list()` and `new_items` carry no clock, and exported spans carry no reply. Save both in the record so the run-duration check and the answer checks get a verdict:
+
+```python
+record = {"input": request, "trace": result.to_input_list(),   # or new_items, or exported spans
+          "started_at": started, "ended_at": ended,              # ISO 8601 times you take around Runner.run
+          "final_output": str(result.final_output)}
+```
+
+The rest of the n/a that apply are facts about the agent and related test inputs: [Fewer n/a on framework imports](fewer-na.md).
+
 ## What is not here yet
 
 - A runnable "run the SDK live and export" example. It needs the SDK installed and a model endpoint to test against real output, and we do not publish untested code. A redacted trace shared in an issue (see [Contributing](../../CONTRIBUTING.md)) is the fastest way to get one built.
