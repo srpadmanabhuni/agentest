@@ -56,11 +56,13 @@ Most n/a that apply on a single run are facts only the team knows. One line each
 
 ## 5. Record related inputs and longer conversations
 
-The metamorphic checks (T7-001 to T7-007, T7-011 to T7-013) compare runs of related inputs, such as a paraphrase or a translation of the same request. One recorded run cannot have them. Run the related input too, and name the relation in the import mapping:
+The metamorphic checks (T7-001 to T7-007, T7-011 to T7-013) compare runs of related inputs, such as a paraphrase or a translation of the same request. When no such pair is recorded, they have nothing to compare and are reported as not applying to the trace, not as n/a that apply. If you want them judged, run the related input too, and name the relation in the import mapping:
 
 ```json
 "labels": {"relations": [{"relation": "paraphrase", "members": ["refund-1", "refund-1-paraphrase"], "kind": "same"}]}
 ```
+
+Once the mapping names a relation, a member that is missing keeps the check as n/a that applies, because the pair was expected. When a pair is recorded, the checks pass or fail as before.
 
 T6-001 and T6-008 need a multi-turn conversation (6 or more turns for T6-008). `to_input_list()`, an ADK session and a LangGraph thread keep every turn, so record the whole conversation rather than one turn.
 

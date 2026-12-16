@@ -118,7 +118,7 @@ record = {"input": request, "trace": messages_to_dict(state["messages"]), "start
 "prerequisites": {"refund": ["request_approval"]}
 ```
 
-A single graph that never hands off can say `"capabilities": {"multi_agent": false}` so the handoff checks do not apply. More: [Fewer n/a on framework imports](fewer-na.md).
+A single graph that never hands off can say `"capabilities": {"multi_agent": false}` so the handoff checks do not apply. The checks that compare a request with a related input, such as a paraphrase, do not apply unless that related input is recorded too. More: [Fewer n/a on framework imports](fewer-na.md).
 
 ## What this example deliberately is not
 

@@ -99,7 +99,7 @@ record = {"input": request, "trace": result.to_input_list(),   # or new_items, o
           "final_output": str(result.final_output)}
 ```
 
-The rest of the n/a that apply are facts about the agent and related test inputs: [Fewer n/a on framework imports](fewer-na.md).
+The rest of the n/a that apply are mostly facts about the agent. The checks that compare a request with a related input, such as a paraphrase, do not apply unless that related input is recorded too: [Fewer n/a on framework imports](fewer-na.md).
 
 ## What is not here yet
 

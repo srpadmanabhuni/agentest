@@ -29,7 +29,7 @@ def test_run_summary_names_the_causes(capsys):
     out = capsys.readouterr().err
     assert "agentest: n/a that apply:" in out
     assert "need a declaration in the agent's metadata" in out
-    assert "need related test inputs" in out
+    assert "need related test inputs" not in out  # no related input recorded: the paired-input checks do not apply
     assert "n/a that do not apply to this trace kind or test input:" in out
 
 
@@ -38,7 +38,8 @@ def test_verdicts_json_carries_na_cause_and_na_by_cause(tmp_path):
     assert main([*BASE, "--format", "json", "--out", str(out)]) == 0
     doc = json.loads(out.read_text())
     causes = {r["na_cause"] for r in doc["results"] if r["status"] == "n/a"}
-    assert causes <= set(CAUSES) and {"declaration", "related_inputs", "framework"} <= causes
+    assert causes <= set(CAUSES) and {"declaration", "framework", "input"} <= causes
+    assert "related_inputs" not in causes  # no related input recorded: the paired-input checks do not apply
     assert all("na_cause" not in r for r in doc["results"] if r["status"] != "n/a")
     assert set(doc["summary"]["na_by_cause"]["refill_bot"]) == set(CAUSES)
 
