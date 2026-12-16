@@ -798,6 +798,19 @@ def test_late_constraint_retention_has_a_pass_and_a_fail():
     assert "forbidden in turn 1" in detail
 
 
+def test_tool_reason_specific_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("tool_reason_specific", "tool_reason_generic"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["X-003"]))
+    assert res["tool_reason_specific"]["X-003"]["status"] == "pass"
+    assert "2/2 calls carry a specific reason" in res["tool_reason_specific"]["X-003"]["detail"]
+    assert res["tool_reason_generic"]["X-003"]["status"] == "fail"
+    detail = res["tool_reason_generic"]["X-003"]["detail"]
+    assert "1/2 calls carry a specific reason" in detail
+    assert "first gap case-1:get_shipment" in detail
+
+
 @pytest.fixture(autouse=True)
 def _pre_13dec_budget_defaults(monkeypatch):
     """These tests pin the budget logic and its messages, not the default values (raised on 13 Dec 2026, see

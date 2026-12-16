@@ -1,0 +1,28 @@
+{
+ "name": "order_status_demo",
+ "description": "Synthetic order status demo. No real person, order, or data.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/order-status-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "order",
+   "name": "Order",
+   "description": "Check the status of synthetic order ORD-1 and its shipment",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Check the status of synthetic order ORD-1 and its shipment"
+   ]
+  }
+ ]
+}
