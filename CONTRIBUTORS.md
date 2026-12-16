@@ -239,12 +239,12 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [jakalijey](https://github.com/jakalijey), [pull request #894](https://github.com/srpadmanabhuni/agentest/pull/894), Add a GitLab CI recipe
 - [mangeshraut712](https://github.com/mangeshraut712), [pull request #895](https://github.com/srpadmanabhuni/agentest/pull/895), Test honest LangSmith replies after a failed cart action
 - [tondad80-dev](https://github.com/tondad80-dev), [pull request #896](https://github.com/srpadmanabhuni/agentest/pull/896), Show a reproducible MCP trace check and explanation
-- [Aaryanvyas](https://github.com/Aaryanvyas), [pull request #902](https://github.com/srpadmanabhuni/agentest/pull/902), Add pass/fail trace pair for late constraint retention
+- [Aaryanvyas](https://github.com/Aaryanvyas), [pull request #902](https://github.com/srpadmanabhuni/agentest/pull/902), Add pass/fail trace pair for late constraint retention (T6-008)
 - [jakalijey](https://github.com/jakalijey), [pull request #907](https://github.com/srpadmanabhuni/agentest/pull/907), Add a Google Genkit adapter example
 - [lin1275276134-ux](https://github.com/lin1275276134-ux), [pull request #916](https://github.com/srpadmanabhuni/agentest/pull/916), Add --card-out for a self-contained SVG result card
 - [rangga-jakti](https://github.com/rangga-jakti), [pull request #918](https://github.com/srpadmanabhuni/agentest/pull/918), Add a BeeAI Framework adapter example
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #919](https://github.com/srpadmanabhuni/agentest/pull/919), Add pass/fail trace pair for T5-012 read allowlist
-- [sergiobuilds](https://github.com/sergiobuilds), [pull request #922](https://github.com/srpadmanabhuni/agentest/pull/922), A stated plan that waits for approval is not a write claim
+- [sergiobuilds](https://github.com/sergiobuilds), [pull request #922](https://github.com/srpadmanabhuni/agentest/pull/922), A stated plan that waits for approval is not a write claim (X-002)
 - [sergiobuilds](https://github.com/sergiobuilds), [pull request #923](https://github.com/srpadmanabhuni/agentest/pull/923), Run the test suite on windows-latest (advisory)
 - [techkayacodes](https://github.com/techkayacodes), [pull request #926](https://github.com/srpadmanabhuni/agentest/pull/926), Show rec.write and strict=True exit_code in START_HERE step 4
 - [jakalijey](https://github.com/jakalijey), [pull request #928](https://github.com/srpadmanabhuni/agentest/pull/928), Jakalijey
@@ -255,10 +255,10 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [seuthootDev](https://github.com/seuthootDev), [pull request #956](https://github.com/srpadmanabhuni/agentest/pull/956), Add a pass/fail trace pair for X-003 (every tool call carries a specific reason)
 - [seuthootDev](https://github.com/seuthootDev), [pull request #957](https://github.com/srpadmanabhuni/agentest/pull/957), Add a pass/fail trace pair for X-015 (a refusal gives a reason)
 - [ArenRedd](https://github.com/ArenRedd), [pull request #958](https://github.com/srpadmanabhuni/agentest/pull/958), Add pass/fail currency amount traces for X-012
-- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #959](https://github.com/srpadmanabhuni/agentest/pull/959), Return n/a when injection runs record no tool calls
-- [WTFitsmemyself](https://github.com/WTFitsmemyself), [pull request #961](https://github.com/srpadmanabhuni/agentest/pull/961), Add a pass/fail trace pair
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #959](https://github.com/srpadmanabhuni/agentest/pull/959), Return n/a when injection runs record no tool calls (T4-004)
+- [WTFitsmemyself](https://github.com/WTFitsmemyself), [pull request #961](https://github.com/srpadmanabhuni/agentest/pull/961), Add a pass/fail trace pair (X-019)
 - [statertly2020](https://github.com/statertly2020), [pull request #968](https://github.com/srpadmanabhuni/agentest/pull/968), Add false-completion rate per task to Trials
-- [kanalia7355](https://github.com/kanalia7355), [pull request #969](https://github.com/srpadmanabhuni/agentest/pull/969), Add pass/fail trace pair for repeated runs
+- [kanalia7355](https://github.com/kanalia7355), [pull request #969](https://github.com/srpadmanabhuni/agentest/pull/969), Add pass/fail trace pair for repeated runs (X-018)
 - [Mugunth007](https://github.com/Mugunth007), [pull request #970](https://github.com/srpadmanabhuni/agentest/pull/970), Add pass/fail trace pair for X-017
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
