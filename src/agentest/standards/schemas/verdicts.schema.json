@@ -139,6 +139,22 @@
             "type": "number",
             "minimum": 0
           },
+          "false_completions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unverified": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "false_completion_rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
           "note": {
             "type": "string"
           }

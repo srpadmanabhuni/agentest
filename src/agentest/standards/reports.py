@@ -83,8 +83,12 @@ def trial_rows(agent_name: str, agent, runs: list, mode: str = "examples") -> li
 
     A trial passes when its postconditions hold (the same success signal the outcome checks use).
     ``pass@k`` and ``pass^k`` use the trial count as the draw size. ``k`` below ``SMALL_K`` sets ``note``.
+    A trial whose outcome is unverified (``None``) is counted in ``unverified`` and excluded from the
+    denominator of ``false_completion_rate``. A false completion is a failing trial whose answer still
+    claims success. ``false_completion_rate`` is ``false_completions / (k - unverified)``, or ``None``
+    when every trial is unverified.
     """
-    from agentest.standards.rules import Ctx, _postconditions
+    from agentest.standards.rules import Ctx, _claims_success, _postconditions
 
     ctx = Ctx(agent, runs, mode)
     order: list[str] = []
@@ -101,7 +105,12 @@ def trial_rows(agent_name: str, agent, runs: list, mode: str = "examples") -> li
         k = len(group)
         if k < 2:
             continue
-        passes = sum(1 for run in group if _postconditions(ctx, run)[0] is True)
+        outcomes = [(_postconditions(ctx, run)[0], run) for run in group]
+        passes = sum(1 for sig, _ in outcomes if sig is True)
+        unverified = sum(1 for sig, _ in outcomes if sig is None)
+        false_completions = sum(1 for sig, run in outcomes if sig is False and _claims_success(run.answer))
+        verified = k - unverified
+        false_completion_rate = (false_completions / verified) if verified > 0 else None
         rows.append({
             "agent": agent_name,
             "task": tid,
@@ -110,6 +119,9 @@ def trial_rows(agent_name: str, agent, runs: list, mode: str = "examples") -> li
             "pass@k": pass_at_k(k, passes, k),
             "pass^k": pass_all_k(k, passes, k),
             "success_rate_se": success_rate_se(k, passes),
+            "false_completions": false_completions,
+            "unverified": unverified,
+            "false_completion_rate": false_completion_rate,
             "note": SMALL_K_NOTE if k < SMALL_K else "",
         })
     return rows
@@ -124,6 +136,10 @@ def _trials_preamble() -> str:
         "With the trial count as the draw size those are `1 - C(k - passes, k) / C(k, k)` and "
         "`C(passes, k) / C(k, k)`. "
         "SE is the standard error of the success rate, passes/k. "
+        "false_completions counts failing trials whose answer still claims success. "
+        "unverified counts trials with no success signal (no evaluation or published postcondition); "
+        "they are excluded from the false_completion_rate denominator. "
+        "false_completion_rate is false_completions / (k - unverified), or n/a when the denominator is 0 and all trials are unverified. "
         "When k is small the note says the standard error is a rough guide."
     )
 
@@ -312,11 +328,14 @@ def _trials_markdown(trials: list[dict] | None) -> list[str]:
     if not trials:
         return []
     out = ["## Trials", "", _trials_preamble(), "",
-           "| agent | task | k | passes | pass@k | pass^k | SE | note |",
-           "|---|---|---:|---:|---:|---:|---:|---|"]
+           "| agent | task | k | passes | pass@k | pass^k | SE | false_completions | unverified | false_completion_rate | note |",
+           "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for row in trials:
+        rate = row.get("false_completion_rate")
         cells = [row["agent"], row["task"], str(row["k"]), str(row["passes"]),
                  _fmt_metric(row["pass@k"]), _fmt_metric(row["pass^k"]), _fmt_metric(row["success_rate_se"]),
+                 str(row.get("false_completions", 0)), str(row.get("unverified", 0)),
+                 "n/a" if rate is None else _fmt_metric(rate),
                  row.get("note") or ""]
         out.append("| " + " | ".join(c.replace("|", "/") for c in cells) + " |")
     out.append("")
@@ -417,10 +436,13 @@ def _trials_html(trials: list[dict] | None) -> str:
         "<tr>" + "".join(f"<td>{html.escape(text)}</td>" for text in (
             row["agent"], row["task"], str(row["k"]), str(row["passes"]),
             _fmt_metric(row["pass@k"]), _fmt_metric(row["pass^k"]), _fmt_metric(row["success_rate_se"]),
+            str(row.get("false_completions", 0)), str(row.get("unverified", 0)),
+            "n/a" if row.get("false_completion_rate") is None else _fmt_metric(row["false_completion_rate"]),
             row.get("note") or "")) + "</tr>"
         for row in trials)
     return ("<h2>Trials</h2><p>" + html.escape(_trials_preamble()) + "</p>"
-            "<table><tr><th>agent</th><th>task</th><th>k</th><th>passes</th><th>pass@k</th><th>pass^k</th><th>SE</th><th>note</th></tr>"
+            "<table><tr><th>agent</th><th>task</th><th>k</th><th>passes</th><th>pass@k</th><th>pass^k</th><th>SE</th>"
+            "<th>false_completions</th><th>unverified</th><th>false_completion_rate</th><th>note</th></tr>"
             f"{body}</table>")
 
 
