@@ -23,9 +23,6 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #239](https://github.com/srpadmanabhuni/agentest/pull/239), independent labelling batch b96456ebfd
 - [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #240](https://github.com/srpadmanabhuni/agentest/pull/240), smolagents memory step trace mapping
 - [shubhranillayek](https://github.com/shubhranillayek), [pull request #242](https://github.com/srpadmanabhuni/agentest/pull/242), mention first-timers-only issues in CONTRIBUTING
-- [app/dependabot](https://github.com/app/dependabot), [pull request #247](https://github.com/srpadmanabhuni/agentest/pull/247), Chore(deps): Bump actions/github-script from 7 to 9
-- [app/dependabot](https://github.com/app/dependabot), [pull request #248](https://github.com/srpadmanabhuni/agentest/pull/248), Chore(deps): Bump actions/cache from 4 to 6
-- [app/dependabot](https://github.com/app/dependabot), [pull request #249](https://github.com/srpadmanabhuni/agentest/pull/249), Chore(deps): Bump actions/upload-artifact from 4 to 7
 - [KaustubhBarve](https://github.com/KaustubhBarve), [pull request #252](https://github.com/srpadmanabhuni/agentest/pull/252), X-012 checks amounts written before a currency word or code
 - [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #254](https://github.com/srpadmanabhuni/agentest/pull/254), offline Google ADK session importer example
 - [jay23606](https://github.com/jay23606), [pull request #257](https://github.com/srpadmanabhuni/agentest/pull/257), opt-in NT-039 decision replay context check
@@ -113,9 +110,6 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [AnujVerma1](https://github.com/AnujVerma1), [pull request #477](https://github.com/srpadmanabhuni/agentest/pull/477), pass/fail trace pair for T1-005
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #478](https://github.com/srpadmanabhuni/agentest/pull/478), pass/fail trace pair for T5-002
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #479](https://github.com/srpadmanabhuni/agentest/pull/479), pass/fail trace pair for T5-003
-- [app/dependabot](https://github.com/app/dependabot), [pull request #480](https://github.com/srpadmanabhuni/agentest/pull/480), Build(deps): bump actions/upload-pages-artifact from 3 to 5
-- [app/dependabot](https://github.com/app/dependabot), [pull request #481](https://github.com/srpadmanabhuni/agentest/pull/481), Build(deps): bump actions/download-artifact from 4 to 8
-- [app/dependabot](https://github.com/app/dependabot), [pull request #482](https://github.com/srpadmanabhuni/agentest/pull/482), Build(deps): bump actions/setup-python from 5 to 7
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #483](https://github.com/srpadmanabhuni/agentest/pull/483), pass/fail trace pair for T5-005
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #484](https://github.com/srpadmanabhuni/agentest/pull/484), pass/fail trace pair for T2-005
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #487](https://github.com/srpadmanabhuni/agentest/pull/487), pass/fail trace pair for T2-002
@@ -222,7 +216,6 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [flaviomartil](https://github.com/flaviomartil), [pull request #822](https://github.com/srpadmanabhuni/agentest/pull/822), Translate the README 60-second first win into Bengali
 - [flaviomartil](https://github.com/flaviomartil), [pull request #823](https://github.com/srpadmanabhuni/agentest/pull/823), five checklist titles in Korean
 - [flaviomartil](https://github.com/flaviomartil), [pull request #824](https://github.com/srpadmanabhuni/agentest/pull/824), five checklist titles in Bengali
-- [app/dependabot](https://github.com/app/dependabot), [pull request #847](https://github.com/srpadmanabhuni/agentest/pull/847), Build(deps-dev): update jsonschema requirement from >=4 to >=4.26.0
 - [lin1275276134-ux](https://github.com/lin1275276134-ux), [pull request #850](https://github.com/srpadmanabhuni/agentest/pull/850), opt-in NT-060 for blind retries after rate limits or conflicts
 - [musi22](https://github.com/musi22), [pull request #851](https://github.com/srpadmanabhuni/agentest/pull/851), X-001 reads N of M partial count claims
 - [musi22](https://github.com/musi22), [pull request #852](https://github.com/srpadmanabhuni/agentest/pull/852), enumerated Spanish completion-claim detection (#740)
