@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "gated_call_after_approval",
+ "description": "Example gated-call-after-approval demo. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/gated-call-after-approval",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "delete",
+   "name": "Delete record",
+   "description": "Example gated-call-after-approval demo. No real person, account, or credential.",
+   "tags": [
+    "delete"
+   ],
+   "examples": [
+    "Delete record for R-1"
+   ]
+  }
+ ]
+}
