@@ -108,6 +108,23 @@ Four things that are not obvious from the conventions:
 
 If you would rather use `openinference-instrumentation-crewai` than the event bus, three things to know. On CrewAI 1.15 it needs the event-listener mode, because the default wrapper mode misses `@tool` calls (structured tools call `_run`). It emits no model span for a model it does not recognise, so a scripted or self-hosted model has to emit the chat span itself. And the `openinference` operation map in `src/agentest/standards/semconv.yaml` covers LLM, TOOL and AGENT but not CHAIN, so the crew kickoff span needs an explicit `invoke_workflow`.
 
+## Fewer n/a
+
+A saved `CrewOutput` carries no clock. Stamp the record so the run-duration check gets a verdict, and declare the tool order and which agent may use which tool on the AgentCard:
+
+```python
+started = now(); out = crew.kickoff(inputs={"request": request})
+record = {"input": request, "trace": [t.model_dump() for t in out.tasks_output], "raw": out.raw,
+          "started_at": started, "ended_at": now()}
+```
+
+```json
+"prerequisites": {"issue_refund": ["lookup_order", "request_approval"]},
+"roles": {"actors": {"Order triage": ["lookup_order"], "Refunds": ["request_approval", "issue_refund"]}}
+```
+
+The checks that compare a request with a related input, such as a paraphrase, do not apply unless that related input is recorded too. More: [Fewer n/a on framework imports](fewer-na.md).
+
 ## Limits
 
 - Judging is only as good as the signal in the trace. Checks that find none return `n/a`.

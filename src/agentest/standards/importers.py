@@ -1040,6 +1040,13 @@ def adapt(raw: dict, mapping: dict, is_write=None, base=None) -> Episode:
     ep.events = list(tr) if isinstance(tr, list) else [tr]
     if raw.get("elapsed_s") is not None:  # a log that already measured the run wins; otherwise keep a duration the dialect read
         ep.duration_s = raw.get("elapsed_s")
+    elif ep.duration_s is None:
+        # a record wrapper that stamped when the run started and ended (frameworks whose own export has no clock, such as
+        # OpenAI Agents SDK to_input_list / new_items or LangGraph messages_to_dict)
+        start = next((t for t in (_unix_nano(raw.get(k)) for k in START_KEYS) if t), None)
+        end = next((t for t in (_unix_nano(raw.get(k)) for k in END_KEYS) if t), None)
+        if start and end and end >= start:
+            ep.duration_s = round((end - start) / 1e9, 6)
     found = next((_text(get_path(raw, p)) for p in obs.get("final_answer", []) if get_path(raw, p) not in (None, "")), None)
     if found is not None:  # a mapping path wins; otherwise keep a final answer the dialect already read (n8n agent output)
         ep.final_answer = found
@@ -1051,6 +1058,10 @@ def adapt(raw: dict, mapping: dict, is_write=None, base=None) -> Episode:
                 break
     elif dialect == "crewai" and not ep.final_answer and raw.get("raw"):
         ep.final_answer = _text(raw["raw"])
+    if not ep.final_answer and raw.get("final_output") not in (None, ""):
+        # the reply as the framework hands it back (OpenAI Agents SDK RunResult.final_output) saved beside a log that does
+        # not carry it, such as TracingProcessor spans
+        ep.final_answer = _text(raw["final_output"])
     ep.state_changes = _effects(raw, obs.get("executed", []), "executed") + _effects(raw, obs.get("pending", []), "pending") \
         + _effects(raw, obs.get("unapproved", []), "unapproved") + _effects(raw, obs.get("state_diff", []), "diff")
     if any(get_path(raw, p) for p in obs.get("approval_gate", [])):
@@ -1149,6 +1160,7 @@ def labels_attrs(labels: dict | None, input_id: str) -> dict:
 TRACE_FORMAT_VERSION = "1.0.0"
 RUN_ID_KEYS = ("run_id", "execution_id", "executionId", "id")
 START_KEYS = ("start_time_unix_nano", "started_at", "start_time", "startedAt")
+END_KEYS = ("end_time_unix_nano", "ended_at", "end_time", "endedAt", "finished_at", "stoppedAt")
 
 
 def _unix_nano(v: Any) -> int | None:

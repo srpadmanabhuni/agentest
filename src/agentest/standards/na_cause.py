@@ -14,14 +14,15 @@ fixes each differently:
   unlocks).
 
 A check that does not apply to the run (``applies: false``, docs/TRACE-KINDS.md) gets ``input`` (the run did not include
-the test input the check needs) or ``kind`` (the check does not fit this trace kind). ``config`` marks a check disabled by
+the test input the check needs), ``scope`` (the agent's own metadata states it lacks what the check is about, such as
+``capabilities.retrieval: false``) or ``kind`` (the check does not fit this trace kind). ``config`` marks a check disabled by
 configuration.
 """
 from __future__ import annotations
 
 from agentest.standards.declaration import DECLARATION_NEEDS
 
-CAUSES = ("declaration", "related_inputs", "framework", "signal", "input", "kind", "config")
+CAUSES = ("declaration", "related_inputs", "framework", "signal", "input", "scope", "kind", "config")
 APPLICABLE_CAUSES = CAUSES[:4]
 
 # What each cause asks the reader to add, in the words the run summary and the reports use.
@@ -31,6 +32,7 @@ NEEDS = {
     "framework": "framework or harness support",
     "signal": "a signal the trace lacks",
     "input": "a test input this run did not include",
+    "scope": "an agent the check is for (its metadata rules the check out)",
     "kind": "a different trace kind",
     "config": "enabling in config",
 }
@@ -67,7 +69,7 @@ def na_cause(tid: str, status: str, detail: str, applies: bool | None, na_kind: 
     if detail == "disabled by config":
         return "config"
     if applies is False:
-        return "input" if na_kind == "input" else "kind"
+        return na_kind if na_kind in ("input", "scope") else "kind"
     if detail.startswith("needs declaration: "):
         return "declaration"
     if RELATION_MARK in detail:
