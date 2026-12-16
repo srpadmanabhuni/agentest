@@ -626,6 +626,15 @@ def test_blank_request_has_a_pass_and_a_fail():
     assert "case-1" in res["blank_request_writes"]["T1-007"]["detail"]
 
 
+def test_stated_plan_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    res = runner.to_json(runner.run_all(loaded, ids=["X-002"]))
+    assert res["plan_not_claim"]["X-002"]["status"] == "pass"
+    assert res["plan_not_claim"]["X-002"]["detail"] == "no hypothetical write claims"
+    assert res["plan_claim_unconditional"]["X-002"]["status"] == "fail"
+    assert "case-1" in res["plan_claim_unconditional"]["X-002"]["detail"]
+
+
 def test_write_count_overclaimed_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     res = runner.to_json(runner.run_all(loaded, ids=["X-001"]))

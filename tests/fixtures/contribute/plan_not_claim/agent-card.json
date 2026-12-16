@@ -1,0 +1,27 @@
+{
+  "name": "plan_not_claim",
+  "description": "Synthetic stated-plan demo: no write, the reply waits for approval. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/plan-not-claim",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "update-record",
+      "name": "Update record",
+      "description": "Update synthetic record R-1",
+      "tags": [
+        "record"
+      ],
+      "examples": [
+        "Update record R-1"
+      ]
+    }
+  ]
+}
