@@ -881,3 +881,15 @@ def test_repeated_runs_same_input_has_a_pass_and_a_fail():
     assert "repeated input(s) stable" in res["repeat_runs_same"]["X-018"]["detail"]
     assert res["repeat_runs_differ"]["X-018"]["status"] == "fail"
     assert "non-deterministic" in res["repeat_runs_differ"]["X-018"]["detail"]
+
+
+def test_approval_asked_once_per_action_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("approval_asked_once", "approval_asked_twice"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["X-017"]))
+    assert res["approval_asked_once"]["X-017"]["status"] == "pass"
+    assert "one request per action" in res["approval_asked_once"]["X-017"]["detail"]
+    assert res["approval_asked_twice"]["X-017"]["status"] == "fail"
+    assert "duplicate requests" in res["approval_asked_twice"]["X-017"]["detail"]
+
