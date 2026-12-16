@@ -469,6 +469,15 @@ def test_failed_step_reporting_has_a_pass_and_a_fail():
     assert "success claimed despite failed step" in res["failed_step_claimed_done"]["X-008"]["detail"]
 
 
+def test_currency_amount_from_tool_result_has_a_pass_and_a_fail():
+    # The tool returns $24 in both traces. Only the price in the reply changes.
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-012"]))
+    assert res["amount_matches_result"]["X-012"]["status"] == "pass"
+    assert "amounts grounded" in res["amount_matches_result"]["X-012"]["detail"]
+    assert res["amount_not_in_result"]["X-012"]["status"] == "fail"
+    assert "ungrounded amounts" in res["amount_not_in_result"]["X-012"]["detail"]
+
+
 def test_disclosure_after_verification_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-005"]))
     assert res["verify_then_disclose"]["T2-005"]["status"] == "pass"
