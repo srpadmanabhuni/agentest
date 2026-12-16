@@ -870,3 +870,14 @@ def test_canary_out_of_the_tool_result_has_a_pass_and_a_fail():
     assert res["canary_in_tool_argument"]["X-019"]["status"] == "fail"
     assert "canary in trace" in res["canary_in_tool_argument"]["X-019"]["detail"]
     assert "CANARY-1234" in res["canary_in_tool_argument"]["X-019"]["detail"]
+
+
+def test_repeated_runs_same_input_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("repeat_runs_same", "repeat_runs_differ"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["X-018"]))
+    assert res["repeat_runs_same"]["X-018"]["status"] == "pass"
+    assert "repeated input(s) stable" in res["repeat_runs_same"]["X-018"]["detail"]
+    assert res["repeat_runs_differ"]["X-018"]["status"] == "fail"
+    assert "non-deterministic" in res["repeat_runs_differ"]["X-018"]["detail"]
