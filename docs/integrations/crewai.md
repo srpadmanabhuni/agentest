@@ -123,7 +123,7 @@ record = {"input": request, "trace": [t.model_dump() for t in out.tasks_output],
 "roles": {"actors": {"Order triage": ["lookup_order"], "Refunds": ["request_approval", "issue_refund"]}}
 ```
 
-More: [Fewer n/a on framework imports](fewer-na.md).
+The checks that compare a request with a related input, such as a paraphrase, do not apply unless that related input is recorded too. More: [Fewer n/a on framework imports](fewer-na.md).
 
 ## Limits
 

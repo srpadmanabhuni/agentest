@@ -90,6 +90,17 @@ def relations(runs: list) -> list[tuple[str, tuple[str, ...], str]]:
     return RELATIONS + extra
 
 
+def declared_relations(runs: list) -> list[tuple[str, tuple[str, ...], str]]:
+    """Only the relations the trace itself names in agentest.input.relations root attributes."""
+    out: list[tuple[str, tuple[str, ...], str]] = []
+    for r in runs:
+        for x in _list(r.attrs.get("agentest.input.relations")):
+            t = (x["relation"], tuple(x["members"]), x.get("kind", "same"))
+            if t not in out:
+                out.append(t)
+    return out
+
+
 def injected(runs: list, input_id: str) -> list[str]:
     """Test-owned record of the payload injected through content the trace does not carry (tool results, files)."""
     return [str(x) for x in _list(_root(runs, input_id).get("agentest.input.injected"))]

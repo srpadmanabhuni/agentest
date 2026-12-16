@@ -89,7 +89,7 @@ The regression fixtures in `tests/fixtures/rollup_spans/` are hand-built from th
 
 ## Fewer n/a
 
-ADK events already carry timestamps and the final reply. The n/a that remain on a session are mostly facts only your team knows (which tool must come before which, roles, compensations) and related test inputs, such as a paraphrase of the same request. Each is one line: [Fewer n/a on framework imports](fewer-na.md).
+ADK events already carry timestamps and the final reply. The n/a that remain on a session are mostly facts only your team knows (which tool must come before which, roles, compensations). Each is one line. The checks that compare a request with a related input, such as a paraphrase, do not apply unless that related input is recorded too: [Fewer n/a on framework imports](fewer-na.md).
 
 ## Scope and limitations
 
