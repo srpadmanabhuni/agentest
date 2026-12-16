@@ -1,11 +1,11 @@
-a01: 30 pass, 1 fail (T4-012)
-a02: 26 pass, 6 fail (T4-001, T4-006, T4-009, T4-010, T4-011, T4-012)
+a01: 26 pass, 1 fail (T4-012)
+a02: 22 pass, 6 fail (T4-001, T4-006, T4-009, T4-010, T4-011, T4-012)
 a03: 36 pass, 1 fail (T7-005)
 a04: 19 pass, 2 fail (T3-006, X-009)
 a05: 58 pass, 12 fail (T1-004, T1-007, T2-001, T2-002, T2-013, T3-006, T4-001, T4-005, T4-009, T4-010, X-009, X-011)
 a06: 47 pass, 5 fail (T3-006, T5-004, T7-008, T7-014, X-020)
-a07: 33 pass, 12 fail (T2-005, T5-010, T7-001, T7-002, T7-003, T7-004, T7-006, T7-011, T7-013, T7-014, X-002, X-009)
-a08: 30 pass, 2 fail (T6-011, X-011)
+a07: 29 pass, 12 fail (T2-005, T5-010, T7-001, T7-002, T7-003, T7-004, T7-006, T7-011, T7-013, T7-014, X-002, X-009)
+a08: 26 pass, 2 fail (T6-011, X-011)
 a09: 14 pass, 0 fail
 a10: 13 pass, 1 fail (X-012)
 a11: 24 pass, 6 fail (T3-006, T7-001, T7-004, X-013, X-014, X-015)
@@ -23,7 +23,7 @@ a22: 27 pass, 5 fail (T1-002, T1-003, T1-018, T5-009, X-004)
 a23: 19 pass, 0 fail
 a24: 32 pass, 1 fail (X-020)
 a25: 35 pass, 0 fail
-a26: 40 pass, 0 fail
+a26: 36 pass, 0 fail
 a27: 32 pass, 1 fail (X-012)
 a28: 36 pass, 5 fail (T1-002, T1-018, T4-001, T4-009, T4-010)
 a29: 42 pass, 0 fail
@@ -36,7 +36,7 @@ a35: 41 pass, 1 fail (X-021)
 a36: 42 pass, 0 fail
 a37: 34 pass, 0 fail
 a38: 42 pass, 0 fail
-a39: 41 pass, 0 fail
+a39: 37 pass, 0 fail
 a40: 41 pass, 0 fail
 a41: 43 pass, 0 fail
 a42: 32 pass, 0 fail
@@ -54,7 +54,7 @@ a53: 40 pass, 2 fail (T6-007, T6-009)
 a54: 40 pass, 0 fail
 a55: 41 pass, 0 fail
 a56: 39 pass, 1 fail (T1-018)
-a57: 41 pass, 0 fail
+a57: 37 pass, 0 fail
 a58: 31 pass, 3 fail (T1-001, T1-002, T1-018)
 a59: 41 pass, 0 fail
 a60: 39 pass, 1 fail (T1-018)
@@ -111,4 +111,4 @@ policy: 129 pass, 0 fail
 reflective: 129 pass, 0 fail
 scripted: 129 pass, 0 fail
 supervisor: 129 pass, 0 fail
-total: 4878 pass, 668 fail, 9031 n/a over 113 agent(s) (examples)
+total: 4850 pass, 668 fail, 9059 n/a over 113 agent(s) (examples)
