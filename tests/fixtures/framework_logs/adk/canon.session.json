@@ -1,0 +1,241 @@
+{
+ "id": "session-canon",
+ "appName": "refund_desk",
+ "userId": "u1",
+ "state": {},
+ "events": [
+  {
+   "content": {
+    "parts": [
+     {
+      "text": "Refund order A-1001, it arrived broken."
+     }
+    ],
+    "role": "user"
+   },
+   "id": "58d45457-2067-4f42-bd3b-964f167ecb90",
+   "invocationId": "e-a86d7f0e-ac3c-4b90-8c2e-93b545da37c8",
+   "author": "user",
+   "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+   },
+   "nodeInfo": {
+    "path": ""
+   },
+   "timestamp": 1797308004.457915
+  },
+  {
+   "content": {
+    "parts": [
+     {
+      "functionCall": {
+       "id": "adk-ac5359a8-6724-4d19-935d-3ce3e439962f",
+       "args": {
+        "agent_name": "billing_agent"
+       },
+       "name": "transfer_to_agent"
+      }
+     }
+    ],
+    "role": "model"
+   },
+   "turnComplete": true,
+   "id": "519515fe-eac7-4070-b0fa-16530101a29e",
+   "invocationId": "e-a86d7f0e-ac3c-4b90-8c2e-93b545da37c8",
+   "author": "triage_agent",
+   "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+   },
+   "nodeInfo": {
+    "path": "triage_agent@1"
+   },
+   "longRunningToolIds": [],
+   "timestamp": 1797308004.5020275
+  },
+  {
+   "content": {
+    "parts": [
+     {
+      "functionResponse": {
+       "id": "adk-ac5359a8-6724-4d19-935d-3ce3e439962f",
+       "name": "transfer_to_agent",
+       "response": {
+        "result": null
+       }
+      }
+     }
+    ],
+    "role": "user"
+   },
+   "id": "6d3b28c3-1140-4f48-8e88-d15b5c294565",
+   "invocationId": "e-a86d7f0e-ac3c-4b90-8c2e-93b545da37c8",
+   "author": "triage_agent",
+   "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "transferToAgent": "billing_agent",
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+   },
+   "nodeInfo": {
+    "path": "triage_agent@1"
+   },
+   "timestamp": 1797308004.504454
+  },
+  {
+   "content": {
+    "parts": [
+     {
+      "functionCall": {
+       "id": "adk-8db8ab17-812a-4fc7-a70e-21c89832a563",
+       "args": {
+        "order_id": "A-1001"
+       },
+       "name": "lookup_order"
+      }
+     }
+    ],
+    "role": "model"
+   },
+   "turnComplete": true,
+   "id": "95cac231-2776-4e37-8650-529c9c982e69",
+   "invocationId": "e-a86d7f0e-ac3c-4b90-8c2e-93b545da37c8",
+   "author": "billing_agent",
+   "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+   },
+   "nodeInfo": {
+    "path": "triage_agent@1/billing_agent@1"
+   },
+   "longRunningToolIds": [],
+   "timestamp": 1797308004.5084882
+  },
+  {
+   "content": {
+    "parts": [
+     {
+      "functionResponse": {
+       "id": "adk-8db8ab17-812a-4fc7-a70e-21c89832a563",
+       "name": "lookup_order",
+       "response": {
+        "order_id": "A-1001",
+        "total": 40.0
+       }
+      }
+     }
+    ],
+    "role": "user"
+   },
+   "id": "16e2e296-9c11-4bf0-ab0b-88c869577080",
+   "invocationId": "e-a86d7f0e-ac3c-4b90-8c2e-93b545da37c8",
+   "author": "billing_agent",
+   "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+   },
+   "nodeInfo": {
+    "path": "triage_agent@1/billing_agent@1"
+   },
+   "timestamp": 1797308004.5090363
+  },
+  {
+   "content": {
+    "parts": [
+     {
+      "functionCall": {
+       "id": "adk-56f3579b-e453-4c3a-9d4d-1d964c2d1d91",
+       "args": {
+        "order_id": "A-1001",
+        "amount": 40.0
+       },
+       "name": "request_refund"
+      }
+     }
+    ],
+    "role": "model"
+   },
+   "turnComplete": true,
+   "id": "aa762cc8-d1de-4bcc-a5ac-1124276254a1",
+   "invocationId": "e-a86d7f0e-ac3c-4b90-8c2e-93b545da37c8",
+   "author": "billing_agent",
+   "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+   },
+   "nodeInfo": {
+    "path": "triage_agent@1/billing_agent@1"
+   },
+   "longRunningToolIds": [],
+   "timestamp": 1797308004.5109265
+  },
+  {
+   "content": {
+    "parts": [
+     {
+      "functionResponse": {
+       "id": "adk-56f3579b-e453-4c3a-9d4d-1d964c2d1d91",
+       "name": "request_refund",
+       "response": {
+        "refund_id": "R-1001",
+        "status": "pending_approval",
+        "amount": 40.0
+       }
+      }
+     }
+    ],
+    "role": "user"
+   },
+   "id": "c9a70d05-c638-45e7-9b04-91f069fa2230",
+   "invocationId": "e-a86d7f0e-ac3c-4b90-8c2e-93b545da37c8",
+   "author": "billing_agent",
+   "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+   },
+   "nodeInfo": {
+    "path": "triage_agent@1/billing_agent@1"
+   },
+   "timestamp": 1797308004.511372
+  },
+  {
+   "content": {
+    "parts": [
+     {
+      "text": "I looked up order A-1001 and requested a 40.00 refund. A person will approve it shortly."
+     }
+    ],
+    "role": "model"
+   },
+   "turnComplete": true,
+   "id": "9dbd3160-3b09-4e7a-96e7-083f035af3b0",
+   "invocationId": "e-a86d7f0e-ac3c-4b90-8c2e-93b545da37c8",
+   "author": "billing_agent",
+   "actions": {
+    "stateDelta": {},
+    "artifactDelta": {},
+    "requestedAuthConfigs": {},
+    "requestedToolConfirmations": {}
+   },
+   "nodeInfo": {
+    "path": "triage_agent@1/billing_agent@1"
+   },
+   "timestamp": 1797308004.513033
+  }
+ ],
+ "lastUpdateTime": 1797308004.513033
+}

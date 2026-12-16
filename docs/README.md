@@ -10,7 +10,7 @@ agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluat
 
 | I am... | Start with |
 |---|---|
-| A developer | [Quickstart](QUICKSTART.md) · [Tutorials](#tutorials) · [Getting started](GETTING-STARTED.md) · [CI integration](developers/CI.md) · [GitHub Action](developers/GITHUB-ACTION.md) · [CLI and API reference](developers/REFERENCE.md) · [all developer docs](#developers-track-author-guide-then-these) |
+| A developer | [Quickstart](QUICKSTART.md) · [Tutorials](#tutorials) · [Getting started](GETTING-STARTED.md) · [CI integration](developers/CI.md) · [GitHub Action](developers/GITHUB-ACTION.md) · [GitLab CI](developers/GITLAB-CI.md) · [CLI and API reference](developers/REFERENCE.md) · [all developer docs](#developers-track-author-guide-then-these) |
 | A tester / QA | [Quickstart](QUICKSTART.md) · [Tester quickstart](testers/QUICKSTART.md) · [Per-test guide](testers/PER-TEST-GUIDE.md) · [Reading the report](READING-THE-REPORT.md) · [New tests NT-001–NT-030](new-tests/README.md) · [all tester docs](#testers-track-user-guide-then-these) |
 
 Questions? [Chat with us on Discord](https://discord.gg/7mnsWRGt5N) in the #help and #contributors channels.
@@ -164,7 +164,7 @@ Already tracing with Langfuse, LangSmith, Arize Phoenix or OpenTelemetry? [Impor
 
 Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts that a trace passes the checks you name and prints the failing check with its evidence.
 
-* [LangGraph](integrations/langgraph.md), [LlamaIndex](integrations/llamaindex.md), [CrewAI](integrations/crewai.md), [OpenAI Agents SDK](integrations/openai-agents-sdk.md), [AutoGen](integrations/autogen.md), [smolagents](integrations/smolagents.md), [Semantic Kernel](integrations/semantic-kernel.md), [Microsoft Agent Framework](integrations/microsoft-agent-framework.md), [Agno](integrations/agno.md), [DSPy](integrations/dspy.md), [Vercel AI SDK](integrations/ai-sdk.md), [Pydantic AI](integrations/pydantic-ai-import.md), [Haystack](integrations/haystack.md), [Google ADK](integrations/google-adk.md), [n8n](integrations/n8n.md), [MCP](integrations/mcp.md), [AG-UI / CopilotKit](integrations/ag-ui.md), [Langflow](integrations/langflow.md), [Coze](integrations/coze.md), and [adapters wanted](integrations/ADAPTERS-WANTED.md).
+* [LangGraph](integrations/langgraph.md), [LlamaIndex](integrations/llamaindex.md), [CrewAI](integrations/crewai.md), [OpenAI Agents SDK](integrations/openai-agents-sdk.md), [AutoGen](integrations/autogen.md), [smolagents](integrations/smolagents.md), [Semantic Kernel](integrations/semantic-kernel.md), [Microsoft Agent Framework](integrations/microsoft-agent-framework.md), [Agno](integrations/agno.md), [DSPy](integrations/dspy.md), [Vercel AI SDK](integrations/ai-sdk.md), [Pydantic AI](integrations/pydantic-ai-import.md), [Haystack](integrations/haystack.md), [Google ADK](integrations/google-adk.md), [n8n](integrations/n8n.md), [MCP](integrations/mcp.md), [AG-UI / CopilotKit](integrations/ag-ui.md), [Langflow](integrations/langflow.md), [Coze](integrations/coze.md), [Google Genkit](integrations/genkit.md), and [adapters wanted](integrations/ADAPTERS-WANTED.md).
 * [OpenTelemetry GenAI compatibility matrix](integrations/otel-genai-compatibility.md): which attributes, spans and events of the GenAI semantic conventions agentest reads, pinned to a commit (generated, checked in CI).
 * [MCP and A2A spans](integrations/mcp-and-a2a-spans.md): how MCP tool-call spans and A2A send spans are read as tool calls and delegations.
 * [Langroid](integrations/langroid.md): record `agent.message_history` and import it with a local adapter (example at `examples/langroid_import/`).
@@ -227,7 +227,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 * [Concepts](developers/CONCEPTS.md)
 * [Standards primer](developers/STANDARDS-PRIMER.md)
 * [Instrumenting your agent](developers/INSTRUMENTING.md)
-* How to test agents with OpenTelemetry and agentest: [LangGraph](integrations/langgraph.md) (dialect `langgraph_msgs`, example at `examples/langgraph_import/`), [LlamaIndex](integrations/llamaindex.md) (dialect `events`, example at `examples/llamaindex_import/`), [CrewAI](integrations/crewai.md) (no built-in dialect; recorded runs in `agents/`), [OpenAI Agents SDK](integrations/openai-agents-sdk.md), [AutoGen](integrations/autogen.md), [smolagents](integrations/smolagents.md), [Semantic Kernel](integrations/semantic-kernel.md), [Vercel AI SDK](integrations/ai-sdk.md) (UIMessage tool parts, example at `examples/ai_sdk_import/`), [Google ADK](integrations/google-adk.md), [Strands Agents](integrations/strands.md), [Claude Agent SDK](integrations/claude-agent-sdk.md), [n8n](integrations/n8n.md), [MCP](integrations/mcp.md), [AG-UI / CopilotKit](integrations/ag-ui.md) (event streams, example at `examples/ag_ui_import/`), [Langflow](integrations/langflow.md), [Microsoft Agent Framework](integrations/microsoft-agent-framework.md), [Coze](integrations/coze.md).
+* How to test agents with OpenTelemetry and agentest: [LangGraph](integrations/langgraph.md) (dialect `langgraph_msgs`, example at `examples/langgraph_import/`), [LlamaIndex](integrations/llamaindex.md) (dialect `events`, example at `examples/llamaindex_import/`), [CrewAI](integrations/crewai.md) (no built-in dialect; recorded runs in `agents/`), [OpenAI Agents SDK](integrations/openai-agents-sdk.md), [AutoGen](integrations/autogen.md), [smolagents](integrations/smolagents.md), [Semantic Kernel](integrations/semantic-kernel.md), [Vercel AI SDK](integrations/ai-sdk.md) (UIMessage tool parts, example at `examples/ai_sdk_import/`), [Google ADK](integrations/google-adk.md), [Strands Agents](integrations/strands.md), [Claude Agent SDK](integrations/claude-agent-sdk.md), [n8n](integrations/n8n.md), [MCP](integrations/mcp.md), [AG-UI / CopilotKit](integrations/ag-ui.md) (event streams, example at `examples/ag_ui_import/`), [Langflow](integrations/langflow.md), [Microsoft Agent Framework](integrations/microsoft-agent-framework.md), [Coze](integrations/coze.md), [Google Genkit](integrations/genkit.md).
 * [Writing the AgentCard](developers/AGENT-CARD.md)
 * [Onboarding a new agent](developers/ONBOARDING.md)
 * [Declare your agent (agentest.yaml and agentest init)](DECLARATION.md)
@@ -237,6 +237,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 * [CLI and API reference](developers/REFERENCE.md)
 * [CI integration](developers/CI.md)
 * [GitHub Action and pre-commit hook](developers/GITHUB-ACTION.md)
+* [GitLab CI](developers/GITLAB-CI.md)
 * [Local pre-commit hook for recorded traces](developers/PRE-COMMIT.md)
 * [Troubleshooting](developers/TROUBLESHOOTING.md)
 
