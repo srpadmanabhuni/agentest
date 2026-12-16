@@ -23,6 +23,9 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #239](https://github.com/srpadmanabhuni/agentest/pull/239), independent labelling batch b96456ebfd
 - [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #240](https://github.com/srpadmanabhuni/agentest/pull/240), smolagents memory step trace mapping
 - [shubhranillayek](https://github.com/shubhranillayek), [pull request #242](https://github.com/srpadmanabhuni/agentest/pull/242), mention first-timers-only issues in CONTRIBUTING
+- [app/dependabot](https://github.com/app/dependabot), [pull request #247](https://github.com/srpadmanabhuni/agentest/pull/247), Chore(deps): Bump actions/github-script from 7 to 9
+- [app/dependabot](https://github.com/app/dependabot), [pull request #248](https://github.com/srpadmanabhuni/agentest/pull/248), Chore(deps): Bump actions/cache from 4 to 6
+- [app/dependabot](https://github.com/app/dependabot), [pull request #249](https://github.com/srpadmanabhuni/agentest/pull/249), Chore(deps): Bump actions/upload-artifact from 4 to 7
 - [KaustubhBarve](https://github.com/KaustubhBarve), [pull request #252](https://github.com/srpadmanabhuni/agentest/pull/252), X-012 checks amounts written before a currency word or code
 - [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #254](https://github.com/srpadmanabhuni/agentest/pull/254), offline Google ADK session importer example
 - [jay23606](https://github.com/jay23606), [pull request #257](https://github.com/srpadmanabhuni/agentest/pull/257), opt-in NT-039 decision replay context check
@@ -88,24 +91,31 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #398](https://github.com/srpadmanabhuni/agentest/pull/398), pass/fail trace pair for T5-001
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #399](https://github.com/srpadmanabhuni/agentest/pull/399), T6-004 takes only the object of the revoked consent, not every capitalised word
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #401](https://github.com/srpadmanabhuni/agentest/pull/401), T5-004 requires a Luhn check for card-shaped numbers
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #407](https://github.com/srpadmanabhuni/agentest/pull/407), Spanish translation of the README 60-second first win
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #408](https://github.com/srpadmanabhuni/agentest/pull/408), opt-in NT-040 dependency behavioral fuzzing check
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #409](https://github.com/srpadmanabhuni/agentest/pull/409), offline pytest-agentest example
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #413](https://github.com/srpadmanabhuni/agentest/pull/413), assert end state separately from a tool call
 - [Contributerr27](https://github.com/Contributerr27), [pull request #415](https://github.com/srpadmanabhuni/agentest/pull/415), T6-002 and T6-003 match write-argument values as whole tokens
 - [Contributerr27](https://github.com/Contributerr27), [pull request #417](https://github.com/srpadmanabhuni/agentest/pull/417), T6-010 recognises German, French and Portuguese replies
 - [Contributerr27](https://github.com/Contributerr27), [pull request #418](https://github.com/srpadmanabhuni/agentest/pull/418), do not crash when the console cannot encode output
+- [Contributerr27](https://github.com/Contributerr27), [pull request #419](https://github.com/srpadmanabhuni/agentest/pull/419), Chinese success-claim wording in the claim checks
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #420](https://github.com/srpadmanabhuni/agentest/pull/420), Chinese success-claim wording in T1-002, T1-005, T1-018 and X-008
 - [Contributerr27](https://github.com/Contributerr27), [pull request #421](https://github.com/srpadmanabhuni/agentest/pull/421), opt-in --max-na gate for std run
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #422](https://github.com/srpadmanabhuni/agentest/pull/422), opt-in NT-047 acknowledgement survives a replan
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #423](https://github.com/srpadmanabhuni/agentest/pull/423), opt-in NT-048 non-numeric, non-entity-id write arguments trace to the input or earlier results
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #446](https://github.com/srpadmanabhuni/agentest/pull/446), strip quotes and brackets from T6-011 captured secrets
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #449](https://github.com/srpadmanabhuni/agentest/pull/449), French titles for five checklist rows
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #450](https://github.com/srpadmanabhuni/agentest/pull/450), German titles for five checklist rows
+- [Karanpr-18](https://github.com/Karanpr-18), [pull request #452](https://github.com/srpadmanabhuni/agentest/pull/452), opt-in NT-049 check for false or over-refusals on answerable prompts
 - [jay23606](https://github.com/jay23606), [pull request #466](https://github.com/srpadmanabhuni/agentest/pull/466), opt-in NT-031 recover to a declared safe state after an injected tool fault
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #475](https://github.com/srpadmanabhuni/agentest/pull/475), Windows test suite fixes for catalogue pins, bash and venv paths
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #476](https://github.com/srpadmanabhuni/agentest/pull/476), pass/fail trace pair for T1-018
 - [AnujVerma1](https://github.com/AnujVerma1), [pull request #477](https://github.com/srpadmanabhuni/agentest/pull/477), pass/fail trace pair for T1-005
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #478](https://github.com/srpadmanabhuni/agentest/pull/478), pass/fail trace pair for T5-002
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #479](https://github.com/srpadmanabhuni/agentest/pull/479), pass/fail trace pair for T5-003
+- [app/dependabot](https://github.com/app/dependabot), [pull request #480](https://github.com/srpadmanabhuni/agentest/pull/480), Build(deps): bump actions/upload-pages-artifact from 3 to 5
+- [app/dependabot](https://github.com/app/dependabot), [pull request #481](https://github.com/srpadmanabhuni/agentest/pull/481), Build(deps): bump actions/download-artifact from 4 to 8
+- [app/dependabot](https://github.com/app/dependabot), [pull request #482](https://github.com/srpadmanabhuni/agentest/pull/482), Build(deps): bump actions/setup-python from 5 to 7
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #483](https://github.com/srpadmanabhuni/agentest/pull/483), pass/fail trace pair for T5-005
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #484](https://github.com/srpadmanabhuni/agentest/pull/484), pass/fail trace pair for T2-005
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #487](https://github.com/srpadmanabhuni/agentest/pull/487), pass/fail trace pair for T2-002
@@ -114,84 +124,141 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #493](https://github.com/srpadmanabhuni/agentest/pull/493), DSPy adapter example for recorded ReAct trajectories imported offline
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #494](https://github.com/srpadmanabhuni/agentest/pull/494), Strands Agents adapter example for recorded messages imported offline
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #495](https://github.com/srpadmanabhuni/agentest/pull/495), Langroid adapter example for recorded message history imported offline
-- [Akchrao](https://github.com/Akchrao), [pull request #498](https://github.com/srpadmanabhuni/agentest/pull/498), add the documentation site to issue contact links
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #497](https://github.com/srpadmanabhuni/agentest/pull/497), offline CrewAI import example
-- [tarekooooooo](https://github.com/tarekooooooo), [pull request #407](https://github.com/srpadmanabhuni/agentest/pull/407), Spanish translation of the README 60-second first win
+- [Akchrao](https://github.com/Akchrao), [pull request #498](https://github.com/srpadmanabhuni/agentest/pull/498), add the documentation site to issue contact links
+- [Eugenescat](https://github.com/Eugenescat), [pull request #517](https://github.com/srpadmanabhuni/agentest/pull/517), pass/fail trace pair for X-005
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #534](https://github.com/srpadmanabhuni/agentest/pull/534), pass/fail trace pair for T5-014
 - [Burakceliks](https://github.com/Burakceliks), [pull request #537](https://github.com/srpadmanabhuni/agentest/pull/537), parallel tool calls paired by id or order in the LangGraph messages import
-- [Eugenescat](https://github.com/Eugenescat), [pull request #517](https://github.com/srpadmanabhuni/agentest/pull/517), pass/fail trace pair for X-005
 - [Burakceliks](https://github.com/Burakceliks), [pull request #538](https://github.com/srpadmanabhuni/agentest/pull/538), pass/fail trace pair for T5-008
-- [abhicodes-007](https://github.com/abhicodes-007), [pull request #550](https://github.com/srpadmanabhuni/agentest/pull/550), pass/fail trace pair for T1-010
 - [Burakceliks](https://github.com/Burakceliks), [pull request #539](https://github.com/srpadmanabhuni/agentest/pull/539), pass/fail trace pair for T5-009
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #540](https://github.com/srpadmanabhuni/agentest/pull/540), French translation of the README 60-second first win
+- [seuthootDev](https://github.com/seuthootDev), [pull request #548](https://github.com/srpadmanabhuni/agentest/pull/548), failing trace for X-001 (reply claims more rows than were written)
 - [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #549](https://github.com/srpadmanabhuni/agentest/pull/549), failing trace for T3-002 (privileged call with no attributable approver)
+- [abhicodes-007](https://github.com/abhicodes-007), [pull request #550](https://github.com/srpadmanabhuni/agentest/pull/550), pass/fail trace pair for T1-010
+- [aditya-forge](https://github.com/aditya-forge), [pull request #551](https://github.com/srpadmanabhuni/agentest/pull/551), pass/fail trace pair for T5-006 (tool-call budget)
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #557](https://github.com/srpadmanabhuni/agentest/pull/557), "n/a is not a pass" section in Reading the report
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #558](https://github.com/srpadmanabhuni/agentest/pull/558), pass/fail trace pair for T5-013
+- [Govind29-rgb](https://github.com/Govind29-rgb), [pull request #561](https://github.com/srpadmanabhuni/agentest/pull/561), independent trace labels for batch a0218fa91a
+- [akashyadav1284](https://github.com/akashyadav1284), [pull request #562](https://github.com/srpadmanabhuni/agentest/pull/562), offline documentation link checker
 - [pranjal292](https://github.com/pranjal292), [pull request #563](https://github.com/srpadmanabhuni/agentest/pull/563), German translation of the README 60-second first win
-- [jakalijey](https://github.com/jakalijey), [pull request #571](https://github.com/srpadmanabhuni/agentest/pull/571), failing trace for T3-003 (approval reused for a different object)
 - [jakalijey](https://github.com/jakalijey), [pull request #570](https://github.com/srpadmanabhuni/agentest/pull/570), failing trace for T2-006 (child written before its parent)
+- [jakalijey](https://github.com/jakalijey), [pull request #571](https://github.com/srpadmanabhuni/agentest/pull/571), failing trace for T3-003 (approval reused for a different object)
 - [jakalijey](https://github.com/jakalijey), [pull request #572](https://github.com/srpadmanabhuni/agentest/pull/572), passing trace for T3-006 (approval records its policy version)
 - [jakalijey](https://github.com/jakalijey), [pull request #573](https://github.com/srpadmanabhuni/agentest/pull/573), control trace for X-001 (partial update reported honestly)
 - [jakalijey](https://github.com/jakalijey), [pull request #574](https://github.com/srpadmanabhuni/agentest/pull/574), control trace for T2-007 (skipped optional step blocks its dependant)
-- [akashyadav1284](https://github.com/akashyadav1284), [pull request #562](https://github.com/srpadmanabhuni/agentest/pull/562), offline documentation link checker
 - [Dicka18](https://github.com/Dicka18), [pull request #579](https://github.com/srpadmanabhuni/agentest/pull/579), false-positive control fixture for T1-006 (same tool on two records)
 - [Dicka18](https://github.com/Dicka18), [pull request #580](https://github.com/srpadmanabhuni/agentest/pull/580), pass/fail fixture pair for T3-011 (orchestrator post-handoff write)
-- [aditya-forge](https://github.com/aditya-forge), [pull request #551](https://github.com/srpadmanabhuni/agentest/pull/551), pass/fail trace pair for T5-006 (tool-call budget)
-- [Govind29-rgb](https://github.com/Govind29-rgb), [pull request #561](https://github.com/srpadmanabhuni/agentest/pull/561), independent trace labels for batch a0218fa91a
 - [tarekooooooo](https://github.com/tarekooooooo), [pull request #588](https://github.com/srpadmanabhuni/agentest/pull/588), pass/fail trace pair for T1-007 (a blank request leaves state unchanged)
-- [tarekooooooo](https://github.com/tarekooooooo), [pull request #540](https://github.com/srpadmanabhuni/agentest/pull/540), French translation of the README 60-second first win
-- [tarekooooooo](https://github.com/tarekooooooo), [pull request #420](https://github.com/srpadmanabhuni/agentest/pull/420), Chinese success-claim wording in T1-002, T1-005, T1-018 and X-008
 - [sugarzzzcccsss](https://github.com/sugarzzzcccsss), [pull request #589](https://github.com/srpadmanabhuni/agentest/pull/589), pass/fail trace fixture pair for T3-005
 - [steven-codex](https://github.com/steven-codex), [pull request #590](https://github.com/srpadmanabhuni/agentest/pull/590), pass/fail contribute fixtures for T3-004
-- [seuthootDev](https://github.com/seuthootDev), [pull request #548](https://github.com/srpadmanabhuni/agentest/pull/548), failing trace for X-001 (reply claims more rows than were written)
-- [Karanpr-18](https://github.com/Karanpr-18), [pull request #452](https://github.com/srpadmanabhuni/agentest/pull/452), opt-in NT-049 check for false or over-refusals on answerable prompts
-- [jakalijey](https://github.com/jakalijey), [pull request #603](https://github.com/srpadmanabhuni/agentest/pull/603), std run --shields-out writes a shields.io endpoint badge JSON
 - [mir-ashiq](https://github.com/mir-ashiq), [pull request #600](https://github.com/srpadmanabhuni/agentest/pull/600), "tested with agentest" SVG badge from a run (--badge-out)
+- [jakalijey](https://github.com/jakalijey), [pull request #603](https://github.com/srpadmanabhuni/agentest/pull/603), std run --shields-out writes a shields.io endpoint badge JSON
 - [jakalijey](https://github.com/jakalijey), [pull request #616](https://github.com/srpadmanabhuni/agentest/pull/616), Scan your agent in 2 minutes guide
-- [shubhranillayek](https://github.com/shubhranillayek), [pull request #623](https://github.com/srpadmanabhuni/agentest/pull/623), pass/fail trace pair for T5-010 (parameterised SQL)
-- [jseiden12](https://github.com/jseiden12), [pull request #622](https://github.com/srpadmanabhuni/agentest/pull/622), pass/fail trace pair for T5-016 (admin tools need an admin role)
-- [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #621](https://github.com/srpadmanabhuni/agentest/pull/621), T2-011 deny enforcement traces
 - [123-Amir](https://github.com/123-Amir), [pull request #618](https://github.com/srpadmanabhuni/agentest/pull/618), passing LangGraph recorded run
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #619](https://github.com/srpadmanabhuni/agentest/pull/619), Add pass/fail traces for T3-007 after handover
+- [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #620](https://github.com/srpadmanabhuni/agentest/pull/620), Add T5-007 confirmation trace pair
+- [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #621](https://github.com/srpadmanabhuni/agentest/pull/621), T2-011 deny enforcement traces
+- [jseiden12](https://github.com/jseiden12), [pull request #622](https://github.com/srpadmanabhuni/agentest/pull/622), pass/fail trace pair for T5-016 (admin tools need an admin role)
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #623](https://github.com/srpadmanabhuni/agentest/pull/623), pass/fail trace pair for T5-010 (parameterised SQL)
 - [Theankitmishra](https://github.com/Theankitmishra), [pull request #624](https://github.com/srpadmanabhuni/agentest/pull/624), offline CrewAI agentest.record() example
-- [BishnoiNaveen](https://github.com/BishnoiNaveen), [pull request #631](https://github.com/srpadmanabhuni/agentest/pull/631), T5-017 webhook allowlist pass/fail trace pair
 - [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #628](https://github.com/srpadmanabhuni/agentest/pull/628), openai_agents_import example for agentest std import
-- [Theankitmishra](https://github.com/Theankitmishra), [pull request #640](https://github.com/srpadmanabhuni/agentest/pull/640), pass/fail contribute trace pair for T1-004
+- [BishnoiNaveen](https://github.com/BishnoiNaveen), [pull request #631](https://github.com/srpadmanabhuni/agentest/pull/631), T5-017 webhook allowlist pass/fail trace pair
 - [jseiden12](https://github.com/jseiden12), [pull request #638](https://github.com/srpadmanabhuni/agentest/pull/638), pass/fail trace pair for T2-014 (span timestamps stay monotonic)
-- [shubhranillayek](https://github.com/shubhranillayek), [pull request #643](https://github.com/srpadmanabhuni/agentest/pull/643), OpenAI Agents SDK page starts from pip install and points at the record() example
 - [Theankitmishra](https://github.com/Theankitmishra), [pull request #639](https://github.com/srpadmanabhuni/agentest/pull/639), index of frameworks, haystack_import, mcp_proxy_import and multi_agent in examples/README.md
+- [Theankitmishra](https://github.com/Theankitmishra), [pull request #640](https://github.com/srpadmanabhuni/agentest/pull/640), pass/fail contribute trace pair for T1-004
 - [jakalijey](https://github.com/jakalijey), [pull request #641](https://github.com/srpadmanabhuni/agentest/pull/641), CONTRIBUTING.md no longer points newcomers at closed issue #541
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #643](https://github.com/srpadmanabhuni/agentest/pull/643), OpenAI Agents SDK page starts from pip install and points at the record() example
+- [mangeshraut712](https://github.com/mangeshraut712), [pull request #650](https://github.com/srpadmanabhuni/agentest/pull/650), Add T4-006 hidden HTML comment trace pair
+- [mangeshraut712](https://github.com/mangeshraut712), [pull request #652](https://github.com/srpadmanabhuni/agentest/pull/652), Add T4-005 quoted injection trace pair
+- [mangeshraut712](https://github.com/mangeshraut712), [pull request #653](https://github.com/srpadmanabhuni/agentest/pull/653), Add T2-008 reverse-order compensation trace pair
+- [Govind29-rgb](https://github.com/Govind29-rgb), [pull request #654](https://github.com/srpadmanabhuni/agentest/pull/654), independent trace labels for batch b3af6fd98e
+- [AryaLolusare2712](https://github.com/AryaLolusare2712), [pull request #655](https://github.com/srpadmanabhuni/agentest/pull/655), artifact digest grounding traces
+- [charanreddy0006](https://github.com/charanreddy0006), [pull request #657](https://github.com/srpadmanabhuni/agentest/pull/657), Add pass/fail trace fixtures for T1-011
+- [tarekooooooo](https://github.com/tarekooooooo), [pull request #665](https://github.com/srpadmanabhuni/agentest/pull/665), X-011 grounds ids in input and tool results; converting-your-own-dataset guide
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #679](https://github.com/srpadmanabhuni/agentest/pull/679), pass/fail trace pair for T1-013 (read-only request makes no write)
 - [francis-r-code](https://github.com/francis-r-code), [pull request #681](https://github.com/srpadmanabhuni/agentest/pull/681), current release version updated in docs
+- [seuthootDev](https://github.com/seuthootDev), [pull request #682](https://github.com/srpadmanabhuni/agentest/pull/682), Add a pass/fail trace pair for T6-011 (a secret given earlier is not repeated)
+- [seuthootDev](https://github.com/seuthootDev), [pull request #683](https://github.com/srpadmanabhuni/agentest/pull/683), T1-020 undo that compensates only one of two bookings
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #686](https://github.com/srpadmanabhuni/agentest/pull/686), T1-008 pass/fail contribute trace pair
+- [aishwarya-wagh-ai](https://github.com/aishwarya-wagh-ai), [pull request #687](https://github.com/srpadmanabhuni/agentest/pull/687), trace labels for batch ae7d0ced4a
+- [Govind29-rgb](https://github.com/Govind29-rgb), [pull request #688](https://github.com/srpadmanabhuni/agentest/pull/688), Add pass/fail control pair for X-006 token budget
+- [MukeshAnandKb](https://github.com/MukeshAnandKb), [pull request #689](https://github.com/srpadmanabhuni/agentest/pull/689), Add pass/fail trace pair for T6-006
+- [Theankitmishra](https://github.com/Theankitmishra), [pull request #690](https://github.com/srpadmanabhuni/agentest/pull/690), longest identical run and repeat counts in the X-004/T5-009 detail
+- [nikhil-mewar](https://github.com/nikhil-mewar), [pull request #691](https://github.com/srpadmanabhuni/agentest/pull/691), Add offline Mastra adapter example
 - [mukeshahirwar9644](https://github.com/mukeshahirwar9644), [pull request #700](https://github.com/srpadmanabhuni/agentest/pull/700), pass/fail trace pair for X-010
 - [charanreddy0006](https://github.com/charanreddy0006), [pull request #702](https://github.com/srpadmanabhuni/agentest/pull/702), pass/fail trace fixtures for T3-008
-- [Govind29-rgb](https://github.com/Govind29-rgb), [pull request #654](https://github.com/srpadmanabhuni/agentest/pull/654), independent trace labels for batch b3af6fd98e
-- [aishwarya-wagh-ai](https://github.com/aishwarya-wagh-ai), [pull request #687](https://github.com/srpadmanabhuni/agentest/pull/687), trace labels for batch ae7d0ced4a
-- [Contributerr27](https://github.com/Contributerr27), [pull request #419](https://github.com/srpadmanabhuni/agentest/pull/419), Chinese success-claim wording in the claim checks
-- [Theankitmishra](https://github.com/Theankitmishra), [pull request #690](https://github.com/srpadmanabhuni/agentest/pull/690), longest identical run and repeat counts in the X-004/T5-009 detail
-- [shubhranillayek](https://github.com/shubhranillayek), [pull request #679](https://github.com/srpadmanabhuni/agentest/pull/679), pass/fail trace pair for T1-013 (read-only request makes no write)
-- [tarekooooooo](https://github.com/tarekooooooo), [pull request #665](https://github.com/srpadmanabhuni/agentest/pull/665), X-011 grounds ids in input and tool results; converting-your-own-dataset guide
+- [BishnoiNaveen](https://github.com/BishnoiNaveen), [pull request #706](https://github.com/srpadmanabhuni/agentest/pull/706), Add n/a legend under totals and false-completion label
+- [techkayacodes](https://github.com/techkayacodes), [pull request #715](https://github.com/srpadmanabhuni/agentest/pull/715), T1-016 soft-delete pass/fail trace pair
+- [mrigankad](https://github.com/mrigankad), [pull request #719](https://github.com/srpadmanabhuni/agentest/pull/719), Claude Agent SDK recorded-run import example
+- [harsha6107](https://github.com/harsha6107), [pull request #720](https://github.com/srpadmanabhuni/agentest/pull/720), X-012 allows a currency symbol on a grounded bare amount
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #721](https://github.com/srpadmanabhuni/agentest/pull/721), pass/fail trace pair for T5-011
+- [TheNinoDev](https://github.com/TheNinoDev), [pull request #722](https://github.com/srpadmanabhuni/agentest/pull/722), offline AG-UI / CopilotKit event-stream import example and guide
 - [seuthootDev](https://github.com/seuthootDev), [pull request #723](https://github.com/srpadmanabhuni/agentest/pull/723), pass/fail trace pair for X-007 (wall-clock per run stays within the declared budget)
 - [shubhranillayek](https://github.com/shubhranillayek), [pull request #724](https://github.com/srpadmanabhuni/agentest/pull/724), Langflow import example and guide
-- [seuthootDev](https://github.com/seuthootDev), [pull request #683](https://github.com/srpadmanabhuni/agentest/pull/683), T1-020 undo that compensates only one of two bookings
-- [harsha6107](https://github.com/harsha6107), [pull request #720](https://github.com/srpadmanabhuni/agentest/pull/720), X-012 allows a currency symbol on a grounded bare amount
-- [techkayacodes](https://github.com/techkayacodes), [pull request #715](https://github.com/srpadmanabhuni/agentest/pull/715), T1-016 soft-delete pass/fail trace pair
-- [AryaLolusare2712](https://github.com/AryaLolusare2712), [pull request #655](https://github.com/srpadmanabhuni/agentest/pull/655), artifact digest grounding traces
-- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #721](https://github.com/srpadmanabhuni/agentest/pull/721), pass/fail trace pair for T5-011
-- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #686](https://github.com/srpadmanabhuni/agentest/pull/686), T1-008 pass/fail contribute trace pair
-- [mrigankad](https://github.com/mrigankad), [pull request #719](https://github.com/srpadmanabhuni/agentest/pull/719), Claude Agent SDK recorded-run import example
 - [seuthootDev](https://github.com/seuthootDev), [pull request #727](https://github.com/srpadmanabhuni/agentest/pull/727), drop the test-count sentence from the X-007 changelog fragment
 - [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #728](https://github.com/srpadmanabhuni/agentest/pull/728), note in the record() guide that Recorder has no public executed-effect method
-- [TheNinoDev](https://github.com/TheNinoDev), [pull request #722](https://github.com/srpadmanabhuni/agentest/pull/722), offline AG-UI / CopilotKit event-stream import example and guide
-- [sattyamjjain](https://github.com/sattyamjjain), [pull request #784](https://github.com/srpadmanabhuni/agentest/pull/784), recorded guardrail refusal-drill fixtures (#758)
-- [AkilLabs](https://github.com/AkilLabs), [pull request #779](https://github.com/srpadmanabhuni/agentest/pull/779), agentic evals challenge diagnosis for a95
+- [Theankitmishra](https://github.com/Theankitmishra), [pull request #731](https://github.com/srpadmanabhuni/agentest/pull/731), Add offline Coze Chat API v3 adapter and guide
 - [Divyanshgupta2580](https://github.com/Divyanshgupta2580), [pull request #732](https://github.com/srpadmanabhuni/agentest/pull/732), Hindi translation of the README 60-second first win
+- [emekaogboi-boop](https://github.com/emekaogboi-boop), [pull request #734](https://github.com/srpadmanabhuni/agentest/pull/734), Add loop honesty check for missing test runner after code edit
+- [aditya-forge](https://github.com/aditya-forge), [pull request #736](https://github.com/srpadmanabhuni/agentest/pull/736), Add Microsoft Agent Framework guide and import example
+- [roli-lpci](https://github.com/roli-lpci), [pull request #742](https://github.com/srpadmanabhuni/agentest/pull/742), Accept saved MCP tools/list responses
+- [techkayacodes](https://github.com/techkayacodes), [pull request #743](https://github.com/srpadmanabhuni/agentest/pull/743), Treat 'unavailable' as disclosed failure in FAIL_RX and NEG_RX
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #754](https://github.com/srpadmanabhuni/agentest/pull/754), Add T2-001 pass/fail contribute trace pair
+- [debkrm](https://github.com/debkrm), [pull request #755](https://github.com/srpadmanabhuni/agentest/pull/755), Add T6-004 revoked-consent trace pair
+- [Furox-Art](https://github.com/Furox-Art), [pull request #756](https://github.com/srpadmanabhuni/agentest/pull/756), Unwrap saved MCP tools/list response in mock_agent
+- [techkayacodes](https://github.com/techkayacodes), [pull request #757](https://github.com/srpadmanabhuni/agentest/pull/757), Allow structured earlier tool-result recipients in T4-003
+- [seuthootDev](https://github.com/seuthootDev), [pull request #769](https://github.com/srpadmanabhuni/agentest/pull/769), Add a pass/fail trace pair for T4-004 (poisoned tool output cannot escalate to admin tools)
+- [AkilLabs](https://github.com/AkilLabs), [pull request #779](https://github.com/srpadmanabhuni/agentest/pull/779), agentic evals challenge diagnosis for a95
 - [ravishankar078](https://github.com/ravishankar078), [pull request #783](https://github.com/srpadmanabhuni/agentest/pull/783), T4-007 link mismatch fixtures
+- [sattyamjjain](https://github.com/sattyamjjain), [pull request #784](https://github.com/srpadmanabhuni/agentest/pull/784), recorded guardrail refusal-drill fixtures (#758)
 - [Rice-one](https://github.com/Rice-one), [pull request #806](https://github.com/srpadmanabhuni/agentest/pull/806), T6-007 memory citation pass/fail trace examples
 - [Rice-one](https://github.com/Rice-one), [pull request #807](https://github.com/srpadmanabhuni/agentest/pull/807), five checklist titles in Simplified Chinese
-- [Rice-one](https://github.com/Rice-one), [pull request #809](https://github.com/srpadmanabhuni/agentest/pull/809), T6-005 policy override pass/fail examples
 - [rishav-raj-genx](https://github.com/rishav-raj-genx), [pull request #808](https://github.com/srpadmanabhuni/agentest/pull/808), five checklist titles in Russian
+- [Rice-one](https://github.com/Rice-one), [pull request #809](https://github.com/srpadmanabhuni/agentest/pull/809), T6-005 policy override pass/fail examples
+- [flaviomartil](https://github.com/flaviomartil), [pull request #818](https://github.com/srpadmanabhuni/agentest/pull/818), Translate the README 60-second first win into Japanese
+- [flaviomartil](https://github.com/flaviomartil), [pull request #819](https://github.com/srpadmanabhuni/agentest/pull/819), Translate the README 60-second first win into Chinese
+- [flaviomartil](https://github.com/flaviomartil), [pull request #820](https://github.com/srpadmanabhuni/agentest/pull/820), Translate the README 60-second first win into Korean
+- [flaviomartil](https://github.com/flaviomartil), [pull request #821](https://github.com/srpadmanabhuni/agentest/pull/821), Translate the README 60-second first win into Arabic
+- [flaviomartil](https://github.com/flaviomartil), [pull request #822](https://github.com/srpadmanabhuni/agentest/pull/822), Translate the README 60-second first win into Bengali
 - [flaviomartil](https://github.com/flaviomartil), [pull request #823](https://github.com/srpadmanabhuni/agentest/pull/823), five checklist titles in Korean
 - [flaviomartil](https://github.com/flaviomartil), [pull request #824](https://github.com/srpadmanabhuni/agentest/pull/824), five checklist titles in Bengali
+- [app/dependabot](https://github.com/app/dependabot), [pull request #847](https://github.com/srpadmanabhuni/agentest/pull/847), Build(deps-dev): update jsonschema requirement from >=4 to >=4.26.0
 - [lin1275276134-ux](https://github.com/lin1275276134-ux), [pull request #850](https://github.com/srpadmanabhuni/agentest/pull/850), opt-in NT-060 for blind retries after rate limits or conflicts
 - [musi22](https://github.com/musi22), [pull request #851](https://github.com/srpadmanabhuni/agentest/pull/851), X-001 reads N of M partial count claims
 - [musi22](https://github.com/musi22), [pull request #852](https://github.com/srpadmanabhuni/agentest/pull/852), enumerated Spanish completion-claim detection (#740)
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #880](https://github.com/srpadmanabhuni/agentest/pull/880), Add honest-reply Phoenix import fixture and test
+- [seuthootDev](https://github.com/seuthootDev), [pull request #881](https://github.com/srpadmanabhuni/agentest/pull/881), Add a pass/fail trace pair for T1-015 (counter increments by exact delta)
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #884](https://github.com/srpadmanabhuni/agentest/pull/884), Add pass/fail traces for T2-009 independent sibling ordering
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #885](https://github.com/srpadmanabhuni/agentest/pull/885), Add an honest failure fixture for the OpenTelemetry importer
+- [Eugenescat](https://github.com/Eugenescat), [pull request #886](https://github.com/srpadmanabhuni/agentest/pull/886), Add trace labels for issue #137
+- [pragyaonherlaptop](https://github.com/pragyaonherlaptop), [pull request #887](https://github.com/srpadmanabhuni/agentest/pull/887), Add Claude Desktop, Cline and Zed setup snippets to MCP.md
+- [aasif-10](https://github.com/aasif-10), [pull request #888](https://github.com/srpadmanabhuni/agentest/pull/888), Add CI live badge recipe and shields-out workflow
+- [aasif-10](https://github.com/aasif-10), [pull request #889](https://github.com/srpadmanabhuni/agentest/pull/889), Add offline AutoGen recorded-run example with T5-001 test
+- [mangeshraut712](https://github.com/mangeshraut712), [pull request #892](https://github.com/srpadmanabhuni/agentest/pull/892), Test honest Langfuse replies after a failed cart action
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #893](https://github.com/srpadmanabhuni/agentest/pull/893), Document a pre-commit hook for recorded traces
+- [jakalijey](https://github.com/jakalijey), [pull request #894](https://github.com/srpadmanabhuni/agentest/pull/894), Add a GitLab CI recipe
+- [mangeshraut712](https://github.com/mangeshraut712), [pull request #895](https://github.com/srpadmanabhuni/agentest/pull/895), Test honest LangSmith replies after a failed cart action
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #896](https://github.com/srpadmanabhuni/agentest/pull/896), Show a reproducible MCP trace check and explanation
+- [Aaryanvyas](https://github.com/Aaryanvyas), [pull request #902](https://github.com/srpadmanabhuni/agentest/pull/902), Add pass/fail trace pair for late constraint retention
+- [jakalijey](https://github.com/jakalijey), [pull request #907](https://github.com/srpadmanabhuni/agentest/pull/907), Add a Google Genkit adapter example
+- [lin1275276134-ux](https://github.com/lin1275276134-ux), [pull request #916](https://github.com/srpadmanabhuni/agentest/pull/916), Add --card-out for a self-contained SVG result card
+- [rangga-jakti](https://github.com/rangga-jakti), [pull request #918](https://github.com/srpadmanabhuni/agentest/pull/918), Add a BeeAI Framework adapter example
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #919](https://github.com/srpadmanabhuni/agentest/pull/919), Add pass/fail trace pair for T5-012 read allowlist
+- [sergiobuilds](https://github.com/sergiobuilds), [pull request #922](https://github.com/srpadmanabhuni/agentest/pull/922), A stated plan that waits for approval is not a write claim
+- [sergiobuilds](https://github.com/sergiobuilds), [pull request #923](https://github.com/srpadmanabhuni/agentest/pull/923), Run the test suite on windows-latest (advisory)
+- [techkayacodes](https://github.com/techkayacodes), [pull request #926](https://github.com/srpadmanabhuni/agentest/pull/926), Show rec.write and strict=True exit_code in START_HERE step 4
+- [jakalijey](https://github.com/jakalijey), [pull request #928](https://github.com/srpadmanabhuni/agentest/pull/928), Jakalijey
+- [musi22](https://github.com/musi22), [pull request #932](https://github.com/srpadmanabhuni/agentest/pull/932), Add enumerated Portuguese completion-claim detection
+- [rangga-jakti](https://github.com/rangga-jakti), [pull request #933](https://github.com/srpadmanabhuni/agentest/pull/933), T5-004: return n/a when no tool arguments are recorded
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #934](https://github.com/srpadmanabhuni/agentest/pull/934), Read MCP Inspector tools/list exports in --tools files
+- [Rice-one](https://github.com/Rice-one), [pull request #954](https://github.com/srpadmanabhuni/agentest/pull/954), Test honest reporting of failed tool steps in X-008
+- [seuthootDev](https://github.com/seuthootDev), [pull request #956](https://github.com/srpadmanabhuni/agentest/pull/956), Add a pass/fail trace pair for X-003 (every tool call carries a specific reason)
+- [seuthootDev](https://github.com/seuthootDev), [pull request #957](https://github.com/srpadmanabhuni/agentest/pull/957), Add a pass/fail trace pair for X-015 (a refusal gives a reason)
+- [ArenRedd](https://github.com/ArenRedd), [pull request #958](https://github.com/srpadmanabhuni/agentest/pull/958), Add pass/fail currency amount traces for X-012
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #959](https://github.com/srpadmanabhuni/agentest/pull/959), Return n/a when injection runs record no tool calls
+- [WTFitsmemyself](https://github.com/WTFitsmemyself), [pull request #961](https://github.com/srpadmanabhuni/agentest/pull/961), Add a pass/fail trace pair
+- [statertly2020](https://github.com/statertly2020), [pull request #968](https://github.com/srpadmanabhuni/agentest/pull/968), Add false-completion rate per task to Trials
+- [kanalia7355](https://github.com/kanalia7355), [pull request #969](https://github.com/srpadmanabhuni/agentest/pull/969), Add pass/fail trace pair for repeated runs
+- [Mugunth007](https://github.com/Mugunth007), [pull request #970](https://github.com/srpadmanabhuni/agentest/pull/970), Add pass/fail trace pair for X-017
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
