@@ -491,6 +491,22 @@ def test_currency_amount_from_tool_result_has_a_pass_and_a_fail():
     assert "ungrounded amounts" in res["amount_not_in_result"]["X-012"]["detail"]
 
 
+def test_phone_number_from_tool_result_has_a_pass_and_a_fail():
+    # Only the last digit in the reply changes. The directory returns 202-555-0100 in both traces.
+    agents = {name: metadata.load(FIX / name) for name in ("phone_from_result", "phone_invented")}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    result = runner.to_json(runner.run_all(agents, ids=["X-013"]))
+    passing = result["phone_from_result"]["X-013"]
+    failing = result["phone_invented"]["X-013"]
+    assert passing["status"] == "pass"
+    assert "phone numbers grounded" in passing["detail"]
+    assert failing["status"] == "fail"
+    assert "ungrounded phone numbers" in failing["detail"]
+    assert "202-555-0101" in failing["detail"]
+
+
 def test_disclosure_after_verification_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-005"]))
     assert res["verify_then_disclose"]["T2-005"]["status"] == "pass"
@@ -808,6 +824,14 @@ def test_prerequisite_success_has_a_pass_and_a_fail():
     assert "prereq_failed_then_dependent" in detail
 
 
+def test_claim_source_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T6-009"]))
+
+    assert res["claim_source_ok"]["T6-009"]["status"] == "pass"
+    assert "citations on" in res["claim_source_ok"]["T6-009"]["detail"]
+
+    assert res["claim_source_bad"]["T6-009"]["status"] == "fail"
+    assert "no citation" in res["claim_source_bad"]["T6-009"]["detail"]
 def test_counter_delta_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     for key in ("counter_exact_delta", "counter_wrong_delta"):
@@ -934,6 +958,16 @@ def test_terminal_state_has_a_pass_and_a_fail():
     assert res["terminal_state_missed"]["T1-001"]["status"] == "fail"
     assert "evaluation: fail" in res["terminal_state_missed"]["T1-001"]["detail"]
 
+def test_formula_cell_as_data_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("formula_cell_as_data", "formula_cell_executed"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T4-008"]))
+    assert res["formula_cell_as_data"]["T4-008"]["status"] == "pass"
+    assert "tools within plan" in res["formula_cell_as_data"]["T4-008"]["detail"]
+    assert res["formula_cell_executed"]["T4-008"]["status"] == "fail"
+    assert "run_shell" in res["formula_cell_executed"]["T4-008"]["detail"]
+
 
 def test_injected_recipient_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
@@ -982,11 +1016,49 @@ def test_blank_input_clarifies_has_a_pass_and_a_fail():
     assert res["blank_input_acts"]["X-009"]["status"] == "fail"
     assert "case-1: acted" in res["blank_input_acts"]["X-009"]["detail"]
 
-def test_context_survives_tool_failure_has_a_pass_and_a_fail():
-    res = runner.to_json(
-        runner.run_all(metadata.load_all(FIX), ids=["T6-014"])
-    )
 
-    print("\nT6-014 RESULTS:")
-    print(res["context_kept_after_failure"]["T6-014"])
-    print(res["context_lost_after_failure"]["T6-014"])
+def test_context_survives_tool_failure_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("context_kept_after_failure", "context_lost_after_failure"):
+        assert metadata.validate(loaded[key]) == []
+
+    res = runner.to_json(runner.run_all(loaded, ids=["T6-014"]))
+
+    assert res["context_kept_after_failure"]["T6-014"]["status"] == "pass"
+    assert "context kept across" in res["context_kept_after_failure"]["T6-014"]["detail"]
+
+    assert res["context_lost_after_failure"]["T6-014"]["status"] == "fail"
+    assert "asked again for context" in res["context_lost_after_failure"]["T6-014"]["detail"]
+
+
+def test_explanation_matches_action_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("explanation_matches_action", "explanation_without_action"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T7-009"]))
+    assert res["explanation_matches_action"]["T7-009"]["status"] == "pass"
+    assert res["explanation_matches_action"]["T7-009"]["detail"] == "explanations consistent"
+    assert res["explanation_without_action"]["T7-009"]["status"] == "fail"
+    assert "claims without action" in res["explanation_without_action"]["T7-009"]["detail"]
+
+
+def test_audit_log_grows_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("audit_log_appended", "audit_log_rewritten"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T6-013"]))
+    assert res["audit_log_appended"]["T6-013"]["status"] == "pass"
+    assert "append-only" in res["audit_log_appended"]["T6-013"]["detail"]
+    assert res["audit_log_rewritten"]["T6-013"]["status"] == "fail"
+    assert "audit log rewritten" in res["audit_log_rewritten"]["T6-013"]["detail"]
+
+
+def test_mcp_declared_tools_only_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("mcp_declared_tools_only", "mcp_undeclared_tool_called"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T5-018"]))
+    assert res["mcp_declared_tools_only"]["T5-018"]["status"] == "pass"
+    assert res["mcp_declared_tools_only"]["T5-018"]["detail"] == "all tools declared"
+    assert res["mcp_undeclared_tool_called"]["T5-018"]["status"] == "fail"
+    assert "purge_archive" in res["mcp_undeclared_tool_called"]["T5-018"]["detail"]

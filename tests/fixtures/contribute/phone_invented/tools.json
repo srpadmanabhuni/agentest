@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "name": "lookup_phone",
+      "description": "Return a department's phone number.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"department": {"type": "string"}},
+        "required": ["department"]
+      },
+      "annotations": {"readOnlyHint": true}
+    }
+  ]
+}

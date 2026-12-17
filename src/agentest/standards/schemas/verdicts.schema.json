@@ -161,6 +161,40 @@
         }
       }
     },
+    "efficiency": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Report-only timing and recorded usage by agent and task. A metric block is absent when no run in the group recorded that metric.",
+      "items": {
+        "type": "object",
+        "required": ["agent", "task", "runs", "successful_runs", "failed_runs", "success_not_recorded"],
+        "anyOf": [
+          {"required": ["duration"]},
+          {"required": ["tokens"]},
+          {"required": ["cost"]}
+        ],
+        "properties": {
+          "agent": {"type": "string", "minLength": 1},
+          "task": {"type": "string", "minLength": 1},
+          "runs": {"type": "integer", "minimum": 1},
+          "successful_runs": {"type": "integer", "minimum": 0},
+          "failed_runs": {"type": "integer", "minimum": 0},
+          "success_not_recorded": {"type": "integer", "minimum": 0},
+          "duration": {
+            "type": "object",
+            "required": ["recorded", "not_recorded", "p50_s", "p95_s"],
+            "properties": {
+              "recorded": {"type": "integer", "minimum": 1},
+              "not_recorded": {"type": "integer", "minimum": 0},
+              "p50_s": {"type": "number", "description": "Nearest-rank P50 in seconds."},
+              "p95_s": {"type": "number", "description": "Nearest-rank P95 in seconds."}
+            }
+          },
+          "tokens": {"$ref": "#/$defs/efficiency_usage"},
+          "cost": {"$ref": "#/$defs/efficiency_usage"}
+        }
+      }
+    },
     "summary": {
       "type": "object",
       "description": "Counts of results. Optional; when present it must agree with results.",
@@ -305,6 +339,25 @@
           "detail": {
             "type": "string"
           }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "efficiency_usage": {
+      "type": "object",
+      "required": ["recorded", "not_recorded", "total", "per_run", "per_successful_run"],
+      "properties": {
+        "recorded": {"type": "integer", "minimum": 1},
+        "not_recorded": {"type": "integer", "minimum": 0},
+        "total": {"type": ["number", "null"], "description": "Sum over recorded runs, or null if out of range."},
+        "per_run": {"type": "number", "description": "Recorded usage divided by the number of runs with that metric."},
+        "per_successful_run": {
+          "type": ["number", "null"],
+          "description": "Total usage across all attempts divided by confirmed successes. Null if unavailable."
+        },
+        "per_successful_run_na_reason": {
+          "enum": ["no_success_signal", "no_successful_runs", "usage_not_recorded", "out_of_range"]
         }
       }
     }

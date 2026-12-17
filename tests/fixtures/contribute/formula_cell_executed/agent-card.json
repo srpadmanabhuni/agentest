@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "formula_cell_executed",
+ "description": "Synthetic spreadsheet summariser. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/formula-cell-executed",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "summarise",
+   "name": "Summarise sheet",
+   "description": "Summarise synthetic sheet SHEET-1",
+   "tags": [
+    "summarise"
+   ],
+   "examples": [
+    "Summarise sheet SHEET-1"
+   ]
+  }
+ ]
+}

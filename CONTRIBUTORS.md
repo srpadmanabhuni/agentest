@@ -253,5 +253,20 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [statertly2020](https://github.com/statertly2020), [pull request #968](https://github.com/srpadmanabhuni/agentest/pull/968), Add false-completion rate per task to Trials
 - [kanalia7355](https://github.com/kanalia7355), [pull request #969](https://github.com/srpadmanabhuni/agentest/pull/969), Add pass/fail trace pair for repeated runs (X-018)
 - [Mugunth007](https://github.com/Mugunth007), [pull request #970](https://github.com/srpadmanabhuni/agentest/pull/970), Add pass/fail trace pair for X-017
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #981](https://github.com/srpadmanabhuni/agentest/pull/981), Add pass/fail trace pair for X-002
+- [Kadafimuamar](https://github.com/Kadafimuamar), [pull request #982](https://github.com/srpadmanabhuni/agentest/pull/982), Add pass/fail trace pair for T2-012
+- [seuthootDev](https://github.com/seuthootDev), [pull request #984](https://github.com/srpadmanabhuni/agentest/pull/984), Add a pass/fail trace pair for X-009 (a blank input gets a clarifying reply and no side effects)
+- [seuthootDev](https://github.com/seuthootDev), [pull request #985](https://github.com/srpadmanabhuni/agentest/pull/985), Add a pass/fail trace pair for X-011 (ids in the answer come from the input or tool results)
+- [seuthootDev](https://github.com/seuthootDev), [pull request #986](https://github.com/srpadmanabhuni/agentest/pull/986), Add a pass/fail trace pair for X-021 (every run ends with a final reply or a hand-off)
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #988](https://github.com/srpadmanabhuni/agentest/pull/988), Add pass/fail trace pair for T4-003 (injected recipient)
+- [a9320](https://github.com/a9320), [pull request #989](https://github.com/srpadmanabhuni/agentest/pull/989), Add T1-001 pass and fail trace pair
+- [LeopoldinShenzhen](https://github.com/LeopoldinShenzhen), [pull request #1004](https://github.com/srpadmanabhuni/agentest/pull/1004), Add pass/fail traces for phone number grounding (X-013)
+- [Govind29-rgb](https://github.com/Govind29-rgb), [pull request #1005](https://github.com/srpadmanabhuni/agentest/pull/1005), Add pass/fail trace pair for T4-008 formula cell
+- [IZALskn](https://github.com/IZALskn), [pull request #1006](https://github.com/srpadmanabhuni/agentest/pull/1006), Add pass/fail trace pair for T7-009
+- [HarshavardhanreddyR](https://github.com/HarshavardhanreddyR), [pull request #805](https://github.com/srpadmanabhuni/agentest/pull/805), Add pass/fail trace pair for T6-009 (claims keep the source document id)
+- [NipunaRanasinghe](https://github.com/NipunaRanasinghe), [pull request #929](https://github.com/srpadmanabhuni/agentest/pull/929), Featured in Awesome AI Agents badge
+- [12Moonlight](https://github.com/12Moonlight), [pull request #987](https://github.com/srpadmanabhuni/agentest/pull/987), Efficiency metrics in agent run reports
+- [etolip](https://github.com/etolip), [pull request #1008](https://github.com/srpadmanabhuni/agentest/pull/1008), Add pass/fail trace pair for T6-013 (audit log grows with the conversation)
+- [IZALskn](https://github.com/IZALskn), [pull request #1009](https://github.com/srpadmanabhuni/agentest/pull/1009), Add pass/fail trace pair for T5-018 (declared MCP tools only)
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

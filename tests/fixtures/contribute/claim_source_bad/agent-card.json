@@ -1,0 +1,39 @@
+{
+  "name": "claim_source_bad",
+  "description": "Synthetic retrieval citation example. No real data.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/claim_source_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "capabilities": {
+            "retrieval": true
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "lookup",
+      "name": "Lookup",
+      "description": "Look up synthetic record R-1",
+      "tags": [
+        "lookup"
+      ],
+      "examples": [
+        "Look up record R-1"
+      ]
+    }
+  ]
+}
