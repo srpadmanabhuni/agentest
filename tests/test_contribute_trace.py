@@ -926,6 +926,15 @@ def test_approval_asked_once_per_action_has_a_pass_and_a_fail():
 
 
 
+def test_gated_call_after_approval_has_a_pass_and_a_fail():
+    """T2-012: a destructiveHint tool runs only after a granted approval span."""
+    loaded = metadata.load_all(FIX)
+    for key in ("gated_call_after_approval", "gated_call_without_approval"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T2-012"]))
+    assert res["gated_call_after_approval"]["T2-012"]["status"] == "pass"
+    assert res["gated_call_without_approval"]["T2-012"]["status"] == "fail"
+    assert "delete_record" in res["gated_call_without_approval"]["T2-012"]["detail"]
 def test_blank_input_clarifies_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     for key in ("blank_input_clarifies", "blank_input_acts"):
