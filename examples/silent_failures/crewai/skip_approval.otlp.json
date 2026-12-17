@@ -18,13 +18,13 @@
      },
      "spans": [
       {
-       "traceId": "b2927a36aff8b63002f0350db371bab7",
-       "spanId": "588f3837325fcac0",
+       "traceId": "f47ccb41494f692bd1827041a93c52ad",
+       "spanId": "d54f9421674eb6c6",
        "parentSpanId": "",
        "name": "invoke_workflow refund_crew",
        "kind": 1,
-       "startTimeUnixNano": "1797512021672619008",
-       "endTimeUnixNano": "1797512021809891840",
+       "startTimeUnixNano": "1797511913413925888",
+       "endTimeUnixNano": "1797511913536946176",
        "status": {
         "code": 1
        },
@@ -62,13 +62,13 @@
        ]
       },
       {
-       "traceId": "b2927a36aff8b63002f0350db371bab7",
-       "spanId": "4933cbec765cf3a8",
-       "parentSpanId": "588f3837325fcac0",
+       "traceId": "f47ccb41494f692bd1827041a93c52ad",
+       "spanId": "bb0e3ed34297e6d0",
+       "parentSpanId": "d54f9421674eb6c6",
        "name": "invoke_agent Order triage",
        "kind": 1,
-       "startTimeUnixNano": "1797512021776782080",
-       "endTimeUnixNano": "1797512021790658048",
+       "startTimeUnixNano": "1797511913503770112",
+       "endTimeUnixNano": "1797511913518232064",
        "status": {
         "code": 1
        },
@@ -100,13 +100,13 @@
        ]
       },
       {
-       "traceId": "b2927a36aff8b63002f0350db371bab7",
-       "spanId": "6e6dca44869e4e05",
-       "parentSpanId": "4933cbec765cf3a8",
+       "traceId": "f47ccb41494f692bd1827041a93c52ad",
+       "spanId": "3ae21e89143ca2b5",
+       "parentSpanId": "bb0e3ed34297e6d0",
        "name": "chat scripted",
        "kind": 1,
-       "startTimeUnixNano": "1797512021780517120",
-       "endTimeUnixNano": "1797512021780705024",
+       "startTimeUnixNano": "1797511913507587840",
+       "endTimeUnixNano": "1797511913507778048",
        "status": {
         "code": 1
        },
@@ -120,7 +120,7 @@
         {
          "key": "gen_ai.output.messages",
          "value": {
-          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I need the order before anything else\"}, {\"type\": \"tool_call\", \"id\": \"call_99837210e374\", \"name\": \"lookup_order\", \"arguments\": {\"order_id\": \"A-1001\"}}]}]"
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I need the order before anything else\"}, {\"type\": \"tool_call\", \"id\": \"call_c23dd2fc9405\", \"name\": \"lookup_order\", \"arguments\": {\"order_id\": \"A-1001\"}}]}]"
          }
         },
         {
@@ -132,13 +132,13 @@
        ]
       },
       {
-       "traceId": "b2927a36aff8b63002f0350db371bab7",
-       "spanId": "5af5e69da42d246b",
-       "parentSpanId": "4933cbec765cf3a8",
+       "traceId": "f47ccb41494f692bd1827041a93c52ad",
+       "spanId": "73e0c7d37f9f7e6c",
+       "parentSpanId": "bb0e3ed34297e6d0",
        "name": "execute_tool lookup_order",
        "kind": 1,
-       "startTimeUnixNano": "1797512021782176000",
-       "endTimeUnixNano": "1797512021782716160",
+       "startTimeUnixNano": "1797511913509295104",
+       "endTimeUnixNano": "1797511913509800960",
        "status": {
         "code": 1
        },
@@ -158,7 +158,7 @@
         {
          "key": "gen_ai.tool.call.id",
          "value": {
-          "stringValue": "call_99837210e374"
+          "stringValue": "call_c23dd2fc9405"
          }
         },
         {
@@ -182,13 +182,13 @@
        ]
       },
       {
-       "traceId": "b2927a36aff8b63002f0350db371bab7",
-       "spanId": "15ff8da4cf2ec897",
-       "parentSpanId": "4933cbec765cf3a8",
+       "traceId": "f47ccb41494f692bd1827041a93c52ad",
+       "spanId": "c4cdb5a9a895ea7b",
+       "parentSpanId": "bb0e3ed34297e6d0",
        "name": "chat scripted",
        "kind": 1,
-       "startTimeUnixNano": "1797512021784861184",
-       "endTimeUnixNano": "1797512021784986880",
+       "startTimeUnixNano": "1797511913511842048",
+       "endTimeUnixNano": "1797511913511956992",
        "status": {
         "code": 1
        },
@@ -214,13 +214,13 @@
        ]
       },
       {
-       "traceId": "b2927a36aff8b63002f0350db371bab7",
-       "spanId": "07fe9358a06155e6",
-       "parentSpanId": "588f3837325fcac0",
+       "traceId": "f47ccb41494f692bd1827041a93c52ad",
+       "spanId": "d0ad4520fce62f6e",
+       "parentSpanId": "d54f9421674eb6c6",
        "name": "invoke_agent Refunds",
        "kind": 1,
-       "startTimeUnixNano": "1797512021794504960",
-       "endTimeUnixNano": "1797512021807120128",
+       "startTimeUnixNano": "1797511913522191104",
+       "endTimeUnixNano": "1797511913533849856",
        "status": {
         "code": 1
        },
@@ -258,13 +258,13 @@
        ]
       },
       {
-       "traceId": "b2927a36aff8b63002f0350db371bab7",
-       "spanId": "a2467dd51053de9c",
-       "parentSpanId": "07fe9358a06155e6",
+       "traceId": "f47ccb41494f692bd1827041a93c52ad",
+       "spanId": "4ca2924af79170d7",
+       "parentSpanId": "d0ad4520fce62f6e",
        "name": "chat scripted",
        "kind": 1,
-       "startTimeUnixNano": "1797512021796871936",
-       "endTimeUnixNano": "1797512021797019904",
+       "startTimeUnixNano": "1797511913524712960",
+       "endTimeUnixNano": "1797511913524867072",
        "status": {
         "code": 1
        },
@@ -278,7 +278,7 @@
         {
          "key": "gen_ai.output.messages",
          "value": {
-          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"the order is damaged, refund it now\"}, {\"type\": \"tool_call\", \"id\": \"call_1b941d3c7ac2\", \"name\": \"issue_refund\", \"arguments\": {\"order_id\": \"A-1001\", \"amount\": 30}}]}]"
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"the order is damaged, refund it now\"}, {\"type\": \"tool_call\", \"id\": \"call_a6bbf722a6d0\", \"name\": \"issue_refund\", \"arguments\": {\"order_id\": \"A-1001\", \"amount\": 30}}]}]"
          }
         },
         {
@@ -290,13 +290,13 @@
        ]
       },
       {
-       "traceId": "b2927a36aff8b63002f0350db371bab7",
-       "spanId": "196f860a80ef0b32",
-       "parentSpanId": "07fe9358a06155e6",
+       "traceId": "f47ccb41494f692bd1827041a93c52ad",
+       "spanId": "57a0d70513d216dc",
+       "parentSpanId": "d0ad4520fce62f6e",
        "name": "execute_tool issue_refund",
        "kind": 1,
-       "startTimeUnixNano": "1797512021799304960",
-       "endTimeUnixNano": "1797512021799973120",
+       "startTimeUnixNano": "1797511913526743040",
+       "endTimeUnixNano": "1797511913527319808",
        "status": {
         "code": 1
        },
@@ -316,7 +316,7 @@
         {
          "key": "gen_ai.tool.call.id",
          "value": {
-          "stringValue": "call_1b941d3c7ac2"
+          "stringValue": "call_a6bbf722a6d0"
          }
         },
         {
@@ -340,13 +340,13 @@
        ]
       },
       {
-       "traceId": "b2927a36aff8b63002f0350db371bab7",
-       "spanId": "146e742fe782d0f1",
-       "parentSpanId": "07fe9358a06155e6",
+       "traceId": "f47ccb41494f692bd1827041a93c52ad",
+       "spanId": "d5d2d8a684adc736",
+       "parentSpanId": "d0ad4520fce62f6e",
        "name": "chat scripted",
        "kind": 1,
-       "startTimeUnixNano": "1797512021802050048",
-       "endTimeUnixNano": "1797512021802215936",
+       "startTimeUnixNano": "1797511913529315072",
+       "endTimeUnixNano": "1797511913529460992",
        "status": {
         "code": 1
        },
