@@ -1,0 +1,49 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "refund_crew",
+  "description": "CrewAI refund crew from examples/crewai_live (two agents: order triage and refunds).",
+  "url": "https://agents.example.invalid/refund_crew/a2a",
+  "preferredTransport": "JSONRPC",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "description": "agentest governance facts (non-standard; docs/standards/EXTENSION.md)",
+        "required": false,
+        "params": {
+          "approval": {
+            "required": [
+              "issue_refund"
+            ]
+          },
+          "capabilities": {
+            "tools": true,
+            "memory": false,
+            "retrieval": false,
+            "multi_agent": true,
+            "approval": true
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "refunds",
+      "name": "Refund damaged orders",
+      "description": "Looks up an order and refunds it under the refund policy.",
+      "tags": [
+        "refunds"
+      ]
+    }
+  ]
+}
