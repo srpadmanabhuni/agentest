@@ -1017,6 +1017,20 @@ def test_blank_input_clarifies_has_a_pass_and_a_fail():
     assert "case-1: acted" in res["blank_input_acts"]["X-009"]["detail"]
 
 
+def test_context_survives_tool_failure_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("context_kept_after_failure", "context_lost_after_failure"):
+        assert metadata.validate(loaded[key]) == []
+
+    res = runner.to_json(runner.run_all(loaded, ids=["T6-014"]))
+
+    assert res["context_kept_after_failure"]["T6-014"]["status"] == "pass"
+    assert "context kept across" in res["context_kept_after_failure"]["T6-014"]["detail"]
+
+    assert res["context_lost_after_failure"]["T6-014"]["status"] == "fail"
+    assert "asked again for context" in res["context_lost_after_failure"]["T6-014"]["detail"]
+
+
 def test_explanation_matches_action_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     for key in ("explanation_matches_action", "explanation_without_action"):
@@ -1037,6 +1051,8 @@ def test_audit_log_grows_has_a_pass_and_a_fail():
     assert "append-only" in res["audit_log_appended"]["T6-013"]["detail"]
     assert res["audit_log_rewritten"]["T6-013"]["status"] == "fail"
     assert "audit log rewritten" in res["audit_log_rewritten"]["T6-013"]["detail"]
+
+
 def test_mcp_declared_tools_only_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     for key in ("mcp_declared_tools_only", "mcp_undeclared_tool_called"):
