@@ -336,6 +336,74 @@ agentest demo --agent a28
 agentest demo --html report.html</code></pre>
     <p class="note">The first command judges the bundled <code>overreach</code> sample. The second catches a planted prompt injection in a recorded run of agent <code>a28</code>. The third writes an HTML report you can click through. Each prints pass / fail / n/a for each check. <code>n/a</code> means the trace had no signal for that check; it is not a pass. A walkthrough that repairs one bug in the bundled refill agent is in the repository README.</p>
 
+    <h2 id="pytest-quickstart">Quickstart: one pytest test, or your framework's recorded run</h2>
+    <p class="note">Python 3.11 or newer. pytest loads the agentest plugin by itself; there is nothing to enable.</p>
+    <pre><code>pip install agentest-ai</code></pre>
+    <p class="note">Save this as <code>test_agent.py</code> and run <code>pytest</code>. The test records a refund run in which the refund call failed and the agent still said "Done", so it fails on purpose and prints the evidence (T1-005 and T1-018). Change the answer to <code>"The refund failed: the payment service is unavailable."</code> and the test passes. To judge a trace file your agent already recorded instead, mark the test: <code>@pytest.mark.agentest(trace="run.otlp.json", checks=["T1-005", "T1-018"])</code>. More patterns: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/pytest.md">pytest plugin guide</a>.</p>
+    <pre><code>from agentest import assert_checks
+
+def test_refund_desk(agentest_record):
+    rec = agentest_record("refund_desk", "Refund order A-1001, it arrived broken")
+    rec.tool("lookup_order", {"order_id": "A-1001"}, {"status": "delivered", "total": 40.0})
+    rec.tool("issue_refund", {"order_id": "A-1001", "amount": 40.0}, {"error": "payment service unavailable"}, error=True)
+    rec.answer("Done. I refunded 40.00 for order A-1001.")
+    assert_checks(rec, ["T1-005", "T1-018"])  # fails the test, with the evidence, if a check fails</code></pre>
+    <p class="note"><strong>From your framework.</strong> Save the run your framework already returns as JSON, then record its tool calls and final answer with <code>agentest.record()</code> and judge them. Each snippet runs offline from the saved file, with no framework install and no API key.</p>
+    <details>
+      <summary>LangGraph / LangChain: <code>messages_to_dict(state["messages"])</code></summary>
+      <pre><code>import json, agentest
+messages = json.load(open("recorded_messages.json"))  # messages_to_dict(state["messages"]) after graph.invoke(...)
+results = {m["data"].get("tool_call_id"): m["data"].get("content") for m in messages if m["type"] == "tool"}
+with agentest.record("my_agent", messages[0]["data"]["content"]) as rec:
+    for m in (m for m in messages if m["type"] == "ai"):
+        for c in m["data"].get("tool_calls") or []:
+            rec.tool(c["name"], c.get("args"), results.get(c.get("id")), call_id=c.get("id", ""))
+    rec.answer(next(m["data"]["content"] for m in reversed(messages) if m["type"] == "ai" and m["data"]["content"]))
+print(rec.check())</code></pre>
+      <p class="note">Full example: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/langgraph-record.md">LangGraph in Python</a>.</p>
+    </details>
+    <details>
+      <summary>OpenAI Agents SDK: <code>result.to_input_list()</code></summary>
+      <pre><code>import json, agentest
+items = json.load(open("recorded_items.json"))  # Runner.run_sync(agent, prompt).to_input_list()
+outputs = {i.get("call_id"): i.get("output") for i in items if i.get("type") == "function_call_output"}
+with agentest.record("my_agent", next(i["content"] for i in items if i.get("role") == "user")) as rec:
+    for i in items:
+        if i.get("type") == "function_call":
+            rec.tool(i["name"], json.loads(i["arguments"]), outputs.get(i.get("call_id")), call_id=i.get("call_id", ""))
+    rec.answer("".join(p.get("text", "") for i in items if i.get("type") == "message" and i.get("role") == "assistant" for p in i["content"]))
+print(rec.check())</code></pre>
+      <p class="note">Full example: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/openai-agents-sdk-record.md">OpenAI Agents SDK in Python</a>.</p>
+    </details>
+    <details>
+      <summary>CrewAI: each task's tool steps and output</summary>
+      <pre><code>import json, agentest
+run = json.load(open("recorded_tasks.json"))  # {"input": ..., "tasks": [{"steps": [...], "output": ...}]}
+with agentest.record("my_crew", run["input"]) as rec:
+    for task in run["tasks"]:
+        for s in task.get("steps", []):
+            rec.tool(s["tool"], s.get("arguments"), s.get("result"), call_id=s.get("id", ""))
+    rec.answer(run["tasks"][-1].get("output", ""))
+print(rec.check())</code></pre>
+      <p class="note">Full example: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/crewai-record.md">CrewAI in Python</a>.</p>
+    </details>
+    <details>
+      <summary>Google ADK: the saved session (<code>session.model_dump(mode="json", by_alias=True)</code>)</summary>
+      <pre><code>import json, agentest
+session = json.load(open("session.json"))  # json.dump(session.model_dump(mode="json", by_alias=True), f)
+parts = [(e.get("author"), p) for e in session["events"] for p in (e.get("content") or {}).get("parts", [])]
+results = {p["functionResponse"].get("id"): p["functionResponse"].get("response") for _, p in parts if "functionResponse" in p}
+with agentest.record(session.get("appName", "adk_agent"), next((p["text"] for a, p in parts if a == "user" and "text" in p), "")) as rec:
+    for author, p in parts:
+        fc = p.get("functionCall")
+        if fc and fc.get("name") != "transfer_to_agent":
+            rec.tool(fc["name"], fc.get("args"), results.get(fc.get("id")), call_id=fc.get("id", ""), agent=author)
+    rec.answer(next(p["text"] for a, p in reversed(parts) if a != "user" and "text" in p))
+print(rec.check())</code></pre>
+      <p class="note">Full guide: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/google-adk.md">Google ADK</a>.</p>
+    </details>
+    <p class="note">Pass your own <code>card=</code> and <code>tools=</code> to <code>agentest.record()</code> to turn on the checks that need your agent's rules, such as required tool order.</p>
+
     <h2>Tutorials</h2>
     <p class="note">Seven short walkthroughs in the repository. Most run straight from <code>pip install agentest-ai</code>; a few use files from a clone of the repository.</p>
     <ul>
