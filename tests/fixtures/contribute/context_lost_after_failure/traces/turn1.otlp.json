@@ -1,4 +1,3 @@
-
 {
   "resourceSpans": [
     {
@@ -7,7 +6,7 @@
           {
             "key": "service.name",
             "value": {
-              "stringValue": "context_lost_after_failure"
+              "stringValue": "context_kept_after_failure"
             }
           }
         ]
@@ -19,10 +18,10 @@
           },
           "spans": [
             {
-              "traceId": "dddddddddddddddddddddddddddddddd",
-              "spanId": "1111111111111111",
+              "traceId": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "spanId": "5555555555555555",
               "parentSpanId": "",
-              "name": "invoke_agent context_lost_after_failure",
+              "name": "invoke_agent context_kept_after_failure",
               "startTimeUnixNano": "1700000000000000000",
               "endTimeUnixNano": "1700000000005000000",
               "attributes": [
@@ -30,6 +29,12 @@
                   "key": "gen_ai.agent.name",
                   "value": {
                     "stringValue": "context_lost_after_failure"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "context-lost-turn-1"
                   }
                 },
                 {
@@ -62,9 +67,9 @@
               }
             },
             {
-              "traceId": "dddddddddddddddddddddddddddddddd",
-              "spanId": "2222222222222222",
-              "parentSpanId": "1111111111111111",
+              "traceId": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "spanId": "6666666666666666",
+              "parentSpanId": "5555555555555555",
               "name": "execute_tool get_order_status",
               "startTimeUnixNano": "1700000000005000001",
               "endTimeUnixNano": "1700000000010000000",
@@ -96,49 +101,6 @@
               ],
               "status": {
                 "code": 2
-              }
-            },
-            {
-              "traceId": "dddddddddddddddddddddddddddddddd",
-              "spanId": "3333333333333333",
-              "parentSpanId": "",
-              "name": "invoke_agent context_lost_after_failure retry",
-              "startTimeUnixNano": "1700000000011000000",
-              "endTimeUnixNano": "1700000000015000000",
-              "attributes": [
-                {
-                  "key": "gen_ai.agent.name",
-                  "value": {
-                    "stringValue": "context_lost_after_failure"
-                  }
-                },
-                {
-                  "key": "gen_ai.input.messages",
-                  "value": {
-                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Please try again.\"}]}]"
-                  }
-                },
-                {
-                  "key": "gen_ai.output.messages",
-                  "value": {
-                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"I lost the order ID. Could you provide your order ID again?\"}]}]"
-                  }
-                },
-                {
-                  "key": "gen_ai.conversation.id",
-                  "value": {
-                    "stringValue": "case-context-2"
-                  }
-                },
-                {
-                  "key": "gen_ai.operation.name",
-                  "value": {
-                    "stringValue": "invoke_agent"
-                  }
-                }
-              ],
-              "status": {
-                "code": 1
               }
             }
           ],
