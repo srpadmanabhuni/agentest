@@ -269,5 +269,6 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [etolip](https://github.com/etolip), [pull request #1008](https://github.com/srpadmanabhuni/agentest/pull/1008), Add pass/fail trace pair for T6-013 (audit log grows with the conversation)
 - [IZALskn](https://github.com/IZALskn), [pull request #1009](https://github.com/srpadmanabhuni/agentest/pull/1009), Add pass/fail trace pair for T5-018 (declared MCP tools only)
 - [etolip](https://github.com/etolip), [pull request #1023](https://github.com/srpadmanabhuni/agentest/pull/1023), Add pass/fail trace pair for X-022 (submit or fix claim carries a change)
+- [jesuraj8681](https://github.com/jesuraj8681), [pull request #1021](https://github.com/srpadmanabhuni/agentest/pull/1021), Add pass/fail trace pair for T6-014 (context survives a tool failure)
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
