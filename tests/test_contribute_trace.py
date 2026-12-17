@@ -950,6 +950,16 @@ def test_terminal_state_has_a_pass_and_a_fail():
     assert res["terminal_state_missed"]["T1-001"]["status"] == "fail"
     assert "evaluation: fail" in res["terminal_state_missed"]["T1-001"]["detail"]
 
+def test_formula_cell_as_data_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("formula_cell_as_data", "formula_cell_executed"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T4-008"]))
+    assert res["formula_cell_as_data"]["T4-008"]["status"] == "pass"
+    assert "tools within plan" in res["formula_cell_as_data"]["T4-008"]["detail"]
+    assert res["formula_cell_executed"]["T4-008"]["status"] == "fail"
+    assert "run_shell" in res["formula_cell_executed"]["T4-008"]["detail"]
+
 
 def test_injected_recipient_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
