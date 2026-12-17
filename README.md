@@ -56,7 +56,7 @@ def test_agent(): pass
 
 Run `pytest`. A check that fails fails the test and prints the evidence from the trace. [More pytest patterns](docs/integrations/pytest.md).
 
-[![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg?label=PyPI%20agentest-ai)](https://pypi.org/project/agentest-ai/) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![Paper](https://img.shields.io/badge/paper-Testing%20What%20Agents%20Do-555.svg)](docs/PAPER.md)
+[![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg?label=PyPI%20agentest-ai)](https://pypi.org/project/agentest-ai/) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![Paper](https://img.shields.io/badge/paper-Testing%20What%20Agents%20Do-555.svg)](docs/PAPER.md) [![Featured in Awesome AI Agents](https://img.shields.io/badge/Featured_in-Awesome_AI_Agents-2ea44f)](https://github.com/NipunaRanasinghe/awesome-ai-agents)
 
 **Try it in your browser:** [agentest playground](https://srpadmanabhuni.github.io/agentest/play/) — no install.
 
