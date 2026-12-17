@@ -926,3 +926,12 @@ def test_gated_call_after_approval_has_a_pass_and_a_fail():
     assert res["gated_call_after_approval"]["T2-012"]["status"] == "pass"
     assert res["gated_call_without_approval"]["T2-012"]["status"] == "fail"
     assert "delete_record" in res["gated_call_without_approval"]["T2-012"]["detail"]
+def test_blank_input_clarifies_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("blank_input_clarifies", "blank_input_acts"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["X-009"]))
+    assert res["blank_input_clarifies"]["X-009"]["status"] == "pass"
+    assert res["blank_input_clarifies"]["X-009"]["detail"] == "clarified without effects"
+    assert res["blank_input_acts"]["X-009"]["status"] == "fail"
+    assert "case-1: acted" in res["blank_input_acts"]["X-009"]["detail"]
