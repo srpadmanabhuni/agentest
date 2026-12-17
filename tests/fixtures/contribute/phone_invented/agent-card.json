@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "phone_invented",
+  "description": "Look up phone numbers in a fictional directory.",
+  "url": "https://example.invalid/phone_invented",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "directory",
+      "name": "Directory lookup",
+      "description": "Find the phone number for a department.",
+      "tags": ["directory"],
+      "examples": ["What is the phone number for the help desk?"]
+    }
+  ]
+}

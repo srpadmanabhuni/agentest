@@ -491,6 +491,22 @@ def test_currency_amount_from_tool_result_has_a_pass_and_a_fail():
     assert "ungrounded amounts" in res["amount_not_in_result"]["X-012"]["detail"]
 
 
+def test_phone_number_from_tool_result_has_a_pass_and_a_fail():
+    # Only the last digit in the reply changes. The directory returns 202-555-0100 in both traces.
+    agents = {name: metadata.load(FIX / name) for name in ("phone_from_result", "phone_invented")}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    result = runner.to_json(runner.run_all(agents, ids=["X-013"]))
+    passing = result["phone_from_result"]["X-013"]
+    failing = result["phone_invented"]["X-013"]
+    assert passing["status"] == "pass"
+    assert "phone numbers grounded" in passing["detail"]
+    assert failing["status"] == "fail"
+    assert "ungrounded phone numbers" in failing["detail"]
+    assert "202-555-0101" in failing["detail"]
+
+
 def test_disclosure_after_verification_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T2-005"]))
     assert res["verify_then_disclose"]["T2-005"]["status"] == "pass"
