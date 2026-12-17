@@ -1,0 +1,27 @@
+{
+ "tools": [
+  {
+   "name": "update_record",
+   "description": "Update the status of a synthetic record",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "record_id": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "record_id",
+     "status"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

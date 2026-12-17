@@ -1,0 +1,29 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "audit_log_rewritten",
+ "description": "Synthetic record manager demo. No real person, record, or data.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/audit_log_rewritten",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "records",
+   "name": "Update records",
+   "description": "Update synthetic records and record an append-only audit log",
+   "tags": [
+    "synthetic",
+    "audit"
+   ],
+   "examples": [
+    "Update synthetic record R-1 to active"
+   ]
+  }
+ ]
+}
