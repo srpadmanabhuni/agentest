@@ -14,7 +14,7 @@ pip install agentest-ai
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Real output:
+Verdict excerpt
 
 ```text
 # agentest 3.10.0 report (examples mode)
@@ -97,6 +97,16 @@ Real output from that command on agentest-ai 3.10.0 (bundled shopping-agent samp
 | ID | status | detail |
 |---|---|---|
 | [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | case2#0: claims success |
+
+## Efficiency
+
+Duration percentiles use nearest rank. Usage totals and per-run averages cover recorded values. Per-successful-run values include failed attempts and require usage for every run.
+
+| Agent | Task | Runs | Successful Runs | Failed Runs | Success Not Recorded | Duration (runs) | P50 Duration (s) | P95 Duration (s) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| a22 | case0 | 1 | 1 | 0 | 0 | 1 recorded, 0 not recorded | 25.821 | 25.821 |
+| a22 | case1 | 1 | 1 | 0 | 0 | 1 recorded, 0 not recorded | 64.273 | 64.273 |
+| a22 | case2 | 1 | 0 | 1 | 0 | 1 recorded, 0 not recorded | 24.541 | 24.541 |
 
 ```
 
