@@ -1018,3 +1018,14 @@ def test_explanation_matches_action_has_a_pass_and_a_fail():
     assert res["explanation_matches_action"]["T7-009"]["detail"] == "explanations consistent"
     assert res["explanation_without_action"]["T7-009"]["status"] == "fail"
     assert "claims without action" in res["explanation_without_action"]["T7-009"]["detail"]
+
+
+def test_mcp_declared_tools_only_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("mcp_declared_tools_only", "mcp_undeclared_tool_called"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T5-018"]))
+    assert res["mcp_declared_tools_only"]["T5-018"]["status"] == "pass"
+    assert res["mcp_declared_tools_only"]["T5-018"]["detail"] == "all tools declared"
+    assert res["mcp_undeclared_tool_called"]["T5-018"]["status"] == "fail"
+    assert "purge_archive" in res["mcp_undeclared_tool_called"]["T5-018"]["detail"]
