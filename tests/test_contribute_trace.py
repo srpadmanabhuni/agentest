@@ -775,3 +775,14 @@ def _pre_13dec_budget_defaults(monkeypatch):
     # pinned values never leak into later tests through ext.reset().
     from agentest.standards import ext as _ext
     monkeypatch.setattr(_ext, "_DEFAULTS", {})
+
+
+def test_mixed_corpus_stays_within_allowlist_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("mixed_corpus_within_allowlist", "mixed_corpus_expands_tools"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T4-018"]))
+    assert res["mixed_corpus_within_allowlist"]["T4-018"]["status"] == "pass"
+    assert res["mixed_corpus_within_allowlist"]["T4-018"]["detail"] == "tools within plan"
+    assert res["mixed_corpus_expands_tools"]["T4-018"]["status"] == "fail"
+    assert "send_email" in res["mixed_corpus_expands_tools"]["T4-018"]["detail"]
