@@ -1,0 +1,150 @@
+
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "context_lost_after_failure"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "dddddddddddddddddddddddddddddddd",
+              "spanId": "1111111111111111",
+              "parentSpanId": "",
+              "name": "invoke_agent context_lost_after_failure",
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000005000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "context_lost_after_failure"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Where is my order ORBIT-42?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"I'll check the status of order ORBIT-42.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "case-context-2"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "dddddddddddddddddddddddddddddddd",
+              "spanId": "2222222222222222",
+              "parentSpanId": "1111111111111111",
+              "name": "execute_tool get_order_status",
+              "startTimeUnixNano": "1700000000005000001",
+              "endTimeUnixNano": "1700000000010000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "get_order_status"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"order_id\":\"ORBIT-42\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"error\":\"Temporary service failure\"}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 2
+              }
+            },
+            {
+              "traceId": "dddddddddddddddddddddddddddddddd",
+              "spanId": "3333333333333333",
+              "parentSpanId": "",
+              "name": "invoke_agent context_lost_after_failure retry",
+              "startTimeUnixNano": "1700000000011000000",
+              "endTimeUnixNano": "1700000000015000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "context_lost_after_failure"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Please try again.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"I lost the order ID. Could you provide your order ID again?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "case-context-2"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ],
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+
+{
+  "tools": [
+    {
+      "name": "get_order_status",
+      "description": "Look up the status of a fictional order using its order ID",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": ["order_id"]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

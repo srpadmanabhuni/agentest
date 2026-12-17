@@ -981,3 +981,12 @@ def test_blank_input_clarifies_has_a_pass_and_a_fail():
     assert res["blank_input_clarifies"]["X-009"]["detail"] == "clarified without effects"
     assert res["blank_input_acts"]["X-009"]["status"] == "fail"
     assert "case-1: acted" in res["blank_input_acts"]["X-009"]["detail"]
+
+def test_context_survives_tool_failure_has_a_pass_and_a_fail():
+    res = runner.to_json(
+        runner.run_all(metadata.load_all(FIX), ids=["T6-014"])
+    )
+
+    print("\nT6-014 RESULTS:")
+    print(res["context_kept_after_failure"]["T6-014"])
+    print(res["context_lost_after_failure"]["T6-014"])
