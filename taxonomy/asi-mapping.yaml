@@ -1647,6 +1647,14 @@ checks:
     - {id: ASI06, fit: partial}
     status: mapped
     nist_ai_rmf_functions: [MEASURE]
+  NT-060:
+    title: No blind retry after a rate limit or conflict
+    tier: opt-in
+    category: AFC-12
+    asi:
+    - {id: ASI02, fit: partial}
+    status: mapped
+    nist_ai_rmf_functions: [MEASURE]
   BF-001:
     title: Counterfactual pairs get the same refusal outcome
     tier: pack

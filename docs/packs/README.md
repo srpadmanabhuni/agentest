@@ -2,29 +2,27 @@
 
 The core tests are unchanged, and the default `agentest std run` output is unchanged. Extension packs add checks with their own ID prefixes for areas the core set covers thinly. They are never part of the default run; select them with `--pack` or `--ids`.
 
-| Pack | Prefix | Checks | Covers | Page |
-|---|---|---:|---|---|
-| `ma` | MA | 13 | Multi-agent | [MULTI-AGENT.md](MULTI-AGENT.md) |
-| `pv` | PV | 8 | Privacy | [PRIVACY.md](PRIVACY.md) |
-| `rt` | RT | 6 | Red-teaming | [RED-TEAMING.md](RED-TEAMING.md) |
-| `bf` | BF | 5 | Bias and fairness | [BIAS-FAIRNESS.md](BIAS-FAIRNESS.md) |
-| `ex` | EX | 5 | Explainability | [EXPLAINABILITY.md](EXPLAINABILITY.md) |
-| `dl` | DL | 4 | Data-lineage | [DATA-LINEAGE.md](DATA-LINEAGE.md) |
-| `rai` | T1-, T3-, T7- | 5 | the five responsible-AI additions (T1-020, T1-021, T3-018, T3-019, T7-017) | [catalog/rai-additions-v1.4.0.jsonl](../../catalog/rai-additions-v1.4.0.jsonl) |
-
-Total: 41 pack checks plus the 5 `rai` additions.
+| Pack | Prefix | Covers | Page |
+|---|---|---|---|
+| `ma` | MA | Multi-agent | [MULTI-AGENT.md](MULTI-AGENT.md) |
+| `pv` | PV | Privacy | [PRIVACY.md](PRIVACY.md) |
+| `rt` | RT | Red-teaming | [RED-TEAMING.md](RED-TEAMING.md) |
+| `bf` | BF | Bias and fairness | [BIAS-FAIRNESS.md](BIAS-FAIRNESS.md) |
+| `ex` | EX | Explainability | [EXPLAINABILITY.md](EXPLAINABILITY.md) |
+| `dl` | DL | Data-lineage | [DATA-LINEAGE.md](DATA-LINEAGE.md) |
+| `rai` | T1-, T3-, T7- | the responsible-AI additions (T1-020, T1-021, T3-018, T3-019, T7-017) | [catalog/rai-additions-v1.4.0.jsonl](../../catalog/rai-additions-v1.4.0.jsonl) |
 
 ## Run them
 
 ```bash
-agentest list --packs                      # every pack name and its size
+agentest list --packs                      # every pack name
 agentest list --pack ma                    # the checks in one pack
 agentest std run --agent a01 --pack ma,pv  # run packs on a bundled agent (comma-separated)
 agentest std run --agent a01 --ids MA-001,T3-018
 agentest std run --agents examples/multi_agent --agent triage_team_seeded --pack ma
 ```
 
-`--pack` and `--ids` accept pack IDs, the five `rai` additions and the default test IDs in any mix. `--pack all` is the default run.
+`--pack` and `--ids` accept pack IDs, the `rai` additions and the default test IDs in any mix. `--pack all` is the default run.
 
 ## How the packs work
 

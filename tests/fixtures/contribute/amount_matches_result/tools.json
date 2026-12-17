@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "name": "get_price",
+      "description": "Return the price of an item.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"item": {"type": "string"}},
+        "required": ["item"]
+      },
+      "annotations": {"readOnlyHint": true}
+    }
+  ]
+}

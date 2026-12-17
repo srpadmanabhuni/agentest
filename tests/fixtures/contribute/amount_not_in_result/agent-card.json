@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "amount_not_in_result",
+  "description": "Look up prices in a fictional shop.",
+  "url": "https://example.invalid/amount_not_in_result",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "price",
+      "name": "Price lookup",
+      "description": "Look up the price of an item.",
+      "tags": ["price"],
+      "examples": ["How much is the paper kite?"]
+    }
+  ]
+}

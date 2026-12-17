@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>agentest vs LangSmith: what each one checks — agentest</title>
+  <meta name="description" content="How agentest and LangSmith differ: LangSmith is a hosted platform for tracing, datasets and evaluation; agentest is an offline, open-source trace checker with no LLM judge.">
+  <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/compare/langsmith.html">
+  <meta property="og:title" content="agentest vs LangSmith: what each one checks">
+  <meta property="og:description" content="How agentest and LangSmith differ: LangSmith is a hosted platform for tracing, datasets and evaluation; agentest is an offline, open-source trace checker with no LLM judge.">
+  <meta property="og:url" content="https://srpadmanabhuni.github.io/agentest/compare/langsmith.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://srpadmanabhuni.github.io/agentest/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="agentest vs LangSmith: what each one checks">
+  <meta name="twitter:description" content="How agentest and LangSmith differ: LangSmith is a hosted platform for tracing, datasets and evaluation; agentest is an offline, open-source trace checker with no LLM judge.">
+  <meta name="twitter:image" content="https://srpadmanabhuni.github.io/agentest/social-preview.png">
+  <meta name="theme-color" content="#14202b">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "agentest vs LangSmith: what each one checks",
+  "description": "How agentest and LangSmith differ: LangSmith is a hosted platform for tracing, datasets and evaluation; agentest is an offline, open-source trace checker with no LLM judge.",
+  "url": "https://srpadmanabhuni.github.io/agentest/compare/langsmith.html",
+  "author": {
+    "@type": "Person",
+    "name": "Dr Srinivas Padmanabhuni"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AiEnsured",
+    "url": "https://www.aiensured.com/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "agentest",
+    "url": "https://www.aiensured.com/agentic-ai/",
+    "sameAs": [
+      "https://github.com/srpadmanabhuni/agentest",
+      "https://pypi.org/project/agentest-ai/"
+    ]
+  }
+}<\/script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14202b;
+      --paper: #f6f4ef;
+      --card: #fffdf8;
+      --muted: #5b6670;
+      --line: #d9d3c7;
+      --accent: #0f766e;
+      --accent-ink: #0b4f4a;
+      --fail: #9f2d2d;
+      --pass: #1f6b3a;
+      --na: #6b6258;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-ink); }
+    a:hover { color: var(--accent); }
+    header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 1.75rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .brand { font-weight: 700; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); font-size: 1.1rem; }
+    nav { display: flex; gap: 1rem; font-size: 0.95rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--ink); }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); line-height: 1.2; letter-spacing: -0.03em; margin: 1.75rem 0 0.85rem; }
+    .lede { font-size: 1.05rem; color: var(--ink); margin: 0 0 1.4rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0 0 2rem; }
+    .btn {
+      display: inline-block; text-decoration: none; border-radius: 999px;
+      padding: 0.55rem 1rem; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+    }
+    .btn.secondary { background: transparent; color: var(--ink); }
+    .btn:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+    .btn.secondary:hover { background: #e8e4db; color: var(--ink); }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.7rem; letter-spacing: -0.02em; }
+    pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    pre {
+      background: #14202b; color: #e8e4db; padding: 1rem 1.1rem; border-radius: 0.7rem;
+      overflow-x: auto; font-size: 0.82rem; line-height: 1.5;
+    }
+    .note { color: var(--muted); font-size: 0.92rem; }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+    .report { background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; overflow: hidden; }
+    .report table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .report th, .report td { text-align: left; padding: 0.55rem 0.8rem; border-top: 1px solid var(--line); vertical-align: top; }
+    .report th { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-top: 0; background: #efece4; }
+    .tag { font-weight: 700; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .tag.fail { color: var(--fail); }
+    .tag.pass { color: var(--pass); }
+    .tag.na { color: var(--na); }
+    .caption { color: var(--muted); font-size: 0.88rem; margin: 0.55rem 0 0; }
+    .built-by {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem;
+      margin: 1.15rem 0 0; font-size: 0.8rem; color: var(--muted);
+    }
+    .built-by img { height: 40px; width: auto; display: block; }
+    footer .built-by { margin: 0 0 0.9rem; }
+    footer { margin: 3rem auto 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
+    footer strong { color: var(--ink); }
+    @media (max-width: 600px) {
+      nav { flex-wrap: wrap; justify-content: flex-end; }
+    }
+  </style>
+  <style>
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+    th { background: var(--card); }
+    pre { background: var(--card); border: 1px solid var(--line); padding: .8rem 1rem; overflow-x: auto; }
+    code { font-size: .92em; }
+  </style>
+
+</head>
+<body>
+  <header>
+    <a class="brand" href="/agentest/">agentest</a>
+    <nav>
+      <a href="https://github.com/srpadmanabhuni/agentest">GitHub</a>
+      <a href="https://www.aiensured.com/agentic-ai/">Home page</a>
+      <a href="index.html">Comparisons</a>
+      <a href="../paper.html">Paper</a>
+      <a href="https://pypi.org/project/agentest-ai/">PyPI</a>
+    </nav>
+  </header>
+  <main>
+<h1>agentest vs LangSmith</h1>
+<p>LangSmith is a hosted platform from LangChain for tracing, datasets and evaluation. agentest is a local, open-source test suite. They are different kinds of product, so this page compares what each does and how you run it.</p>
+<h2>At a glance</h2>
+<div class="report"><table>
+<thead>
+<tr>
+<th></th>
+<th>agentest</th>
+<th>LangSmith</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it is</td>
+<td>Python package and CLI (<code>agentest-ai</code>) with a default set of rule-based tests</td>
+<td>Platform for observability, evaluation, prompt engineering and deployment. Cloud, hybrid and self-hosted options are documented (<a href="https://docs.langchain.com/langsmith/evaluation">evaluation docs</a>)</td>
+</tr>
+<tr>
+<td>What it checks by default</td>
+<td>Recorded traces: tool calls, arguments, call order, end state, success claims, unauthorized actions, injected instructions</td>
+<td>Whatever evaluators you define over datasets (offline) or live traffic (online)</td>
+</tr>
+<tr>
+<td>Evaluator types</td>
+<td>Fixed rule-based tests with public IDs</td>
+<td>Human review, code rules, LLM-as-judge and pairwise comparison</td>
+</tr>
+<tr>
+<td>Tool calls and traces</td>
+<td>Core use. Reads OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists</td>
+<td>Collects runs (traces with inputs, outputs and intermediate steps). Checks on them are evaluators you write or configure</td>
+</tr>
+<tr>
+<td>Needs an LLM judge</td>
+<td>No</td>
+<td>Optional. LLM-as-judge is one evaluator type</td>
+</tr>
+<tr>
+<td>Needs an API key or account</td>
+<td>No</td>
+<td>Yes for the hosted service: an account and an API key (<a href="https://docs.langchain.com/langsmith/evaluation">evaluation docs</a>)</td>
+</tr>
+<tr>
+<td>Works offline</td>
+<td>Yes. No network or model is used to judge</td>
+<td>The hosted service needs a network. A self-hosted option is documented</td>
+</tr>
+<tr>
+<td>Production monitoring</td>
+<td>No. It judges recorded traces after the fact</td>
+<td>Yes. Online evaluation runs on live traffic, with sampling and alerting</td>
+</tr>
+<tr>
+<td>Same input, same verdict</td>
+<td>Yes, by design</td>
+<td>Depends on the evaluators you choose</td>
+</tr>
+<tr>
+<td>CI</td>
+<td>CLI exit codes and a <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/developers/GITHUB-ACTION.md">GitHub Action</a></td>
+<td>Experiments run from the SDK, so they can be scripted in CI. See the LangSmith docs for current guidance</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>Python 3.11 or newer</td>
+<td>Python and JavaScript SDKs</td>
+</tr>
+<tr>
+<td>License</td>
+<td>Apache-2.0</td>
+<td>The Python SDK is MIT (<a href="https://github.com/langchain-ai/langsmith-python">repository</a>). The platform is a commercial service</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Where LangSmith is the better fit</h2>
+<ul>
+<li>You want one place to see traces, build datasets from real runs and compare experiments across versions.</li>
+<li>You need online evaluation and alerting on production traffic.</li>
+<li>Your team wants human review, annotation and shared workspaces.</li>
+<li>You are already building on LangChain or LangGraph and want first-party tooling.</li>
+</ul>
+<h2>Where agentest is the better fit</h2>
+<ul>
+<li>You need checks that run locally and in CI with no account, no API key and no model cost.</li>
+<li>You want a fixed, public list of rule-based tests with the same verdict on every run.</li>
+<li>You want to check traces from any framework that emits OpenTelemetry GenAI spans, without sending them to a hosted service.</li>
+</ul>
+<h2>Using both</h2>
+<p>LangSmith can hold your traces, datasets and online monitors. If your traces can be exported in OpenTelemetry form, agentest can run over them as a deterministic gate before a release.</p>
+<h2>Sources</h2>
+<ul>
+<li>LangSmith evaluation docs: <a href="https://docs.langchain.com/langsmith/evaluation">https://docs.langchain.com/langsmith/evaluation</a></li>
+<li>LangSmith Python SDK repository and license: <a href="https://github.com/langchain-ai/langsmith-python">https://github.com/langchain-ai/langsmith-python</a></li>
+<li>agentest: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/README.md">README</a>, <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/HOW-IT-WORKS.md">How it works</a>, <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/developers/GITHUB-ACTION.md">GitHub Action</a>, <a href="https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE">LICENSE</a></li>
+</ul>
+<p>Facts about LangSmith were read on 5 December 2026. <a href="index.html">Back to the comparison index</a>.</p>
+  </main>
+  <footer>
+    <p class="built-by">
+      <span>Built by</span>
+      <a href="https://www.aiensured.com/"><img src="../img/brand/aiensured.png" alt="AiEnsured"></a>
+      <a href="https://www.testaing.com/"><img src="../img/brand/testaing.png" alt="testAIng"></a>
+    </p>
+    <p><strong>Dr Srinivas Padmanabhuni</strong>, CTO and co-founder of testAIng.com / AiEnsured — author and maintainer.</p>
+    <p>Contact: srinivas AT testAIng.com · <a href="https://testaing.com">testAIng.com</a> · <a href="https://www.aiensured.com/agentic-ai/">agentest home page</a></p>
+    <p>agentest is Apache-2.0. DOI <a href="https://doi.org/10.5281/zenodo.23597877">10.5281/zenodo.23597877</a>.</p>
+  </footer>
+</body>
+</html>

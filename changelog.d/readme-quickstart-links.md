@@ -1,0 +1,1 @@
+- **Docs:** the README first screen now shows the trace-import command, the Claude Code MCP line and a link to the good first issues.

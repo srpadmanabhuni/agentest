@@ -1,0 +1,1 @@
+- **Fix (T1-009):** a rejected call redone by the same tool on the same target with corrected arguments (another payment method) is no longer read as a partial batch. Found in held-out validation 4 (tau-bench airline run).

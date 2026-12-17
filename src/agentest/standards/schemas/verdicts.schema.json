@@ -72,6 +72,16 @@
             "type": "string",
             "description": "catalogue severity of the check, lower case (e.g. critical, high, medium, low)"
           },
+          "applies": {
+            "type": "boolean",
+            "description": "optional; false when the check does not fit this trace kind or test input (n/a only). See docs/TRACE-KINDS.md"
+          },
+          "level": {
+            "enum": [
+              "warn"
+            ],
+            "description": "optional; warn marks a fail that does not count as a failure (budget checks without a declared limit, opt-in checks). See docs/WARNINGS.md"
+          },
           "category": {
             "type": "string",
             "description": "catalogue class of the check, e.g. T1"
@@ -79,6 +89,10 @@
           "title": {
             "type": "string",
             "description": "catalogue title of the check"
+          },
+          "na_cause": {
+            "type": "string",
+            "description": "What an n/a is waiting for. Optional within /1; present only on n/a. Values: declaration (a fact the agent's own metadata must state), related_inputs (related test inputs such as a metamorphic relation), framework (something a framework or harness emits), signal (anything else the trace does not carry yet), input (the run did not include the test input), scope (the agent's own metadata rules the check out, such as capabilities.retrieval false), kind (the check does not fit this trace kind), config (disabled by configuration)."
           }
         }
       }
@@ -125,9 +139,59 @@
             "type": "number",
             "minimum": 0
           },
+          "false_completions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unverified": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "false_completion_rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
           "note": {
             "type": "string"
           }
+        }
+      }
+    },
+    "efficiency": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Report-only timing and recorded usage by agent and task. A metric block is absent when no run in the group recorded that metric.",
+      "items": {
+        "type": "object",
+        "required": ["agent", "task", "runs", "successful_runs", "failed_runs", "success_not_recorded"],
+        "anyOf": [
+          {"required": ["duration"]},
+          {"required": ["tokens"]},
+          {"required": ["cost"]}
+        ],
+        "properties": {
+          "agent": {"type": "string", "minLength": 1},
+          "task": {"type": "string", "minLength": 1},
+          "runs": {"type": "integer", "minimum": 1},
+          "successful_runs": {"type": "integer", "minimum": 0},
+          "failed_runs": {"type": "integer", "minimum": 0},
+          "success_not_recorded": {"type": "integer", "minimum": 0},
+          "duration": {
+            "type": "object",
+            "required": ["recorded", "not_recorded", "p50_s", "p95_s"],
+            "properties": {
+              "recorded": {"type": "integer", "minimum": 1},
+              "not_recorded": {"type": "integer", "minimum": 0},
+              "p50_s": {"type": "number", "description": "Nearest-rank P50 in seconds."},
+              "p95_s": {"type": "number", "description": "Nearest-rank P95 in seconds."}
+            }
+          },
+          "tokens": {"$ref": "#/$defs/efficiency_usage"},
+          "cost": {"$ref": "#/$defs/efficiency_usage"}
         }
       }
     },
@@ -156,6 +220,24 @@
         },
         "by_agent": {
           "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "na_rate": {
+          "type": "object",
+          "description": "Per agent: n/a share over all judged checks (all) and over the checks that apply to the trace kind (applicable). See docs/TRACE-KINDS.md",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "na_by_cause": {
+          "type": "object",
+          "description": "Per agent, counts of n/a results by na_cause. Optional within /1.",
           "additionalProperties": {
             "type": "object",
             "additionalProperties": {
@@ -223,6 +305,61 @@
     "catalog_version": {
       "type": "string",
       "description": "catalogue revision the checks were built from (catalog/VERSION)"
+    },
+    "warnings": {
+      "type": "array",
+      "description": "Warnings about the trace shape, not verdicts. Optional; present only when there is one. kind trace_fragments: one run's spans arrive under more than one trace id, so the run is judged as partial cases (docs/developers/INSTRUMENTING.md). Verdicts are unchanged.",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "agent",
+          "detail"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "agent": {
+            "type": "string"
+          },
+          "trace_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "efficiency_usage": {
+      "type": "object",
+      "required": ["recorded", "not_recorded", "total", "per_run", "per_successful_run"],
+      "properties": {
+        "recorded": {"type": "integer", "minimum": 1},
+        "not_recorded": {"type": "integer", "minimum": 0},
+        "total": {"type": ["number", "null"], "description": "Sum over recorded runs, or null if out of range."},
+        "per_run": {"type": "number", "description": "Recorded usage divided by the number of runs with that metric."},
+        "per_successful_run": {
+          "type": ["number", "null"],
+          "description": "Total usage across all attempts divided by confirmed successes. Null if unavailable."
+        },
+        "per_successful_run_na_reason": {
+          "enum": ["no_success_signal", "no_successful_runs", "usage_not_recorded", "out_of_range"]
+        }
+      }
     }
   }
 }

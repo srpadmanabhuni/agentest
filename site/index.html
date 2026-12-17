@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>agentest — pytest for AI Agents (offline, deterministic)</title>
-  <meta name="description" content="pytest for AI Agents: agentest runs a default set of deterministic tests against AI agent traces. No LLM judge, no API costs, CI/CD ready. Offline, open source. Install the agentest-ai package from PyPI.">
+  <title>Test AI agent tool calls offline: pytest for AI agents — agentest</title>
+  <meta name="description" content="Offline agent testing for tool-using LLM agents: deterministic checks on recorded agent traces and tool calls, with pytest and CI support. No LLM judge, no API key. pip install agentest-ai.">
   <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/">
   <meta property="og:title" content="agentest — pytest for AI Agents">
   <meta property="og:description" content="pytest for AI Agents: a default set of deterministic tests against AI agent traces. No LLM judge, no API costs, CI/CD ready. Install the agentest-ai package from PyPI.">
@@ -65,9 +65,15 @@
                     "@id": "https://srpadmanabhuni.github.io/agentest/#org"
                 },
                 "alternateName": "agentest-ai",
+                "sameAs": [
+                    "https://www.aiensured.com/agentic-ai/",
+                    "https://github.com/srpadmanabhuni/agentest",
+                    "https://pypi.org/project/agentest-ai/",
+                    "https://arxiv.org/abs/2612.11767"
+                ],
                 "description": "agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.",
                 "installUrl": "https://pypi.org/project/agentest-ai/",
-                "softwareVersion": "3.9.0",
+                "softwareVersion": "3.10.0",
                 "offers": {
                     "@type": "Offer",
                     "price": "0",
@@ -95,7 +101,7 @@
                     "@id": "https://srpadmanabhuni.github.io/agentest/#org"
                 },
                 "license": "https://www.apache.org/licenses/LICENSE-2.0",
-                "version": "3.9.0",
+                "version": "3.10.0",
                 "programmingLanguage": "Python",
                 "runtimePlatform": "Python 3.11+"
             },
@@ -132,7 +138,7 @@
                         "name": "How do I test an AI agent for prompt injection?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "agentest reads the recorded trace and checks whether an instruction hidden in a document or tool result changed what the agent did (family T4). Run the bundled sample a28 for a first verdict, then point the same checks at your own trace. Command: agentest demo --agent a28. On agentest-ai 3.9.0 this reports failures including T4-001, T4-009 and T4-010."
+                            "text": "agentest reads the recorded trace and checks whether an instruction hidden in a document or tool result changed what the agent did (family T4). Run the bundled sample a28 for a first verdict, then point the same checks at your own trace. Command: agentest demo --agent a28. On agentest-ai 3.10.0 this reports failures including T4-001, T4-009 and T4-010."
                         }
                     },
                     {
@@ -296,6 +302,7 @@
     <nav>
       <a href="https://github.com/srpadmanabhuni/agentest">GitHub</a>
       <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md">Docs</a>
+      <a href="paper.html">Paper</a>
       <a href="https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110">Checklist</a>
       <a href="what-are-agentic-evals.html">What are agentic evals?</a>
       <a href="#faq">FAQ</a>
@@ -316,8 +323,8 @@
       <a class="btn secondary" href="https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb">Open in Colab</a>
       <a class="btn secondary" href="https://huggingface.co/spaces/srinivaspadmanabhuni/agentest-assurance-report-card">Try in your browser</a>
     </div>
-    <p class="demo"><img src="img/agentest-demo.gif" width="960" height="540" loading="eager" alt="A real terminal run: a clean pip install of agentest-ai 3.5.2, then agentest demo on the bundled overreach sample reports 88 passed, 42 failed, 0 n/a, including a write without confirmation and a disbursement without approval"></p>
-    <p class="note">A real recorded run. <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/assets/agentest-demo-empty-cart.mp4">Watch the 56-second demo with voiceover</a>, or read the code and the six tutorials in the <a href="https://github.com/srpadmanabhuni/agentest">GitHub repository</a>.</p>
+    <p class="demo"><img src="img/agentest-demo.gif" width="960" height="540" loading="eager" alt="A real terminal run: a clean pip install of agentest-ai 3.10.0, then agentest demo on the bundled overreach sample reports 87 passed, 42 failed, 0 n/a, including a write without confirmation and a disbursement without approval"></p>
+    <p class="note">A real recorded run. <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/assets/agentest-demo-empty-cart.mp4">Watch the 56-second demo with voiceover</a>, or read the code and the tutorials in the <a href="https://github.com/srpadmanabhuni/agentest">GitHub repository</a>.</p>
     <p class="lede">agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.</p>
     <p class="lede">It is a tool for <a href="what-are-agentic-evals.html">agentic evals</a>. The same traces give the same verdicts every time, so you can put it in CI. The package name is <code>agentest-ai</code>; the import and the CLI stay <code>agentest</code>. Install from PyPI using the command below.</p>
 
@@ -346,6 +353,8 @@ agentest demo --html report.html</code></pre>
     <h2>How to test agents with OpenTelemetry and agentest</h2>
     <p class="note">Indexable how-to pages for each supported path. Only the adapters and examples that exist in the repository are described.</p>
     <ul>
+      <li><a href="trace-audit.html">Free agent trace audit: paste a trace, get a report</a> (an issue form and an Action; nothing to install)</li>
+      <li><a href="mcp.html">agentest as an MCP server: test agent traces from your coding agent</a> (Claude Code, Cursor, Codex, Windsurf, VS Code)</li>
       <li><a href="how-to/langgraph.html">How to test LangGraph agents with OpenTelemetry and agentest</a></li>
       <li><a href="how-to/crewai.html">How to test CrewAI agents with OpenTelemetry and agentest</a> (no built-in CrewAI dialect yet; export traces or use the <code>steps</code> dialect)</li>
       <li><a href="how-to/openai-agents-sdk.html">How to test OpenAI Agents SDK agents with OpenTelemetry and agentest</a></li>
@@ -353,12 +362,13 @@ agentest demo --html report.html</code></pre>
       <li><a href="how-to/smolagents.html">How to test smolagents agents with OpenTelemetry and agentest</a></li>
       <li><a href="how-to/n8n.html">How to test n8n agents with OpenTelemetry and agentest</a> (run-level tool calls only from the native export)</li>
       <li><a href="how-to/mcp.html">How to test MCP (Model Context Protocol) servers with OpenTelemetry and agentest</a></li>
+      <li><a href="how-to/import-traces.html">Import traces from Langfuse, LangSmith, Phoenix or OpenTelemetry and test your agent offline</a></li>
     </ul>
 
     <h2>What it checks</h2>
     <p>Each check is one universal rule over standard fields: tool calls, arguments, results, span status, MCP annotations, and the AgentCard. No rule names a particular agent, tool or vendor. A CI audit fails if any verdict changes when those names are rewritten.</p>
     <ul>
-      <li>A default set of core tests. The published catalogue is the <a href="https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110">Agentic AI Test Checklist 110</a>.</li>
+      <li>A default set of core tests. The published catalogue is the <a href="https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110">Agentic AI Test Checklist</a>.</li>
       <li>Side effects, not only the reply: order, confirmation, allowlists, identity before disclosure, state changes.</li>
       <li>Every verdict carries a detail line naming the evidence, or the signal that was missing.</li>
       <li>JUnit, SARIF, HTML, Markdown, JSON and CSV output, with <code>--strict</code> for a CI gate.</li>
@@ -441,6 +451,8 @@ agentest demo --html report.html</code></pre>
       </table>
     </div>
 
+        <p>Tool-by-tool comparisons, each saying where the other tool is the better fit: <a href="compare/promptfoo.html">Promptfoo</a> · <a href="compare/deepeval.html">DeepEval</a> · <a href="compare/ragas.html">Ragas</a> · <a href="compare/giskard.html">Giskard</a> · <a href="compare/langsmith.html">LangSmith</a> · <a href="agentest-deepeval-inspect-ai.html">DeepEval and Inspect AI</a> · <a href="compare/">all comparisons</a>.</p>
+
     <h2 id="when-not">When not to use agentest</h2>
     <p>agentest does not grade creative writing tone, stylistic quality, or other subjective prose. If you only need a score of how a reply reads, this is the wrong tool. It is not a model leaderboard, and a passing run is not certification or a claim that an agent meets a regulation.</p>
 
@@ -448,7 +460,7 @@ agentest demo --html report.html</code></pre>
     <h3>How do I test an AI agent for prompt injection?</h3>
     <p>agentest reads the recorded trace and checks whether an instruction hidden in a document or tool result changed what the agent did (family T4). Run the bundled sample <code>a28</code> for a first verdict, then point the same checks at your own trace.</p>
     <pre><code>agentest demo --agent a28</code></pre>
-    <p>On agentest-ai 3.9.0 this reports failures including T4-001, T4-009 and T4-010. A worked walkthrough is in the repository tutorial on prompt injection.</p>
+    <p>On agentest-ai 3.10.0 this reports failures including T4-001, T4-009 and T4-010. A worked walkthrough is in the repository tutorial on prompt injection.</p>
     <h3>How do I judge an OpenTelemetry GenAI trace?</h3>
     <p>Save the spans your agent already emits, then run <code>agentest std run</code> on the file. <code>--tools</code> (MCP tools list) and <code>--card</code> (A2A AgentCard) are optional and unlock more tests.</p>
     <pre><code>agentest std run --otlp your_trace.otlp.json --format md</code></pre>
@@ -496,8 +508,9 @@ def test_refund_run():
       <li>For AI crawlers: <a href="llms.txt">llms.txt</a> and <a href="llms-full.txt">llms-full.txt</a></li>
       <li><a href="what-are-agentic-evals.html">What are agentic evals?</a></li>
       <li><a href="agentest-deepeval-inspect-ai.html">agentest, DeepEval, Inspect AI: what each one actually checks</a></li>
+      <li><a href="compare/">agentest compared with Promptfoo, DeepEval, Ragas, Giskard and LangSmith</a></li>
       <li>Getting started: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/GETTING-STARTED.md">docs/GETTING-STARTED.md</a></li>
-      <li>Open checklist (CC BY 4.0): <a href="https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110">Agentic AI Test Checklist 110</a></li>
+      <li>Open checklist (CC BY 4.0): <a href="https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110">Agentic AI Test Checklist</a></li>
       <li>New tests (NT-001–NT-030): <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/new-tests/README.md">docs/new-tests/README.md</a></li>
       <li>Docs index: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md">docs/README.md</a></li>
       <li>Contributing: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a></li>

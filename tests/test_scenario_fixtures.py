@@ -22,7 +22,10 @@ PLAIN = ("canon", "Where is my order A-1?")
 
 
 def _run(input_id: str, text: str):
-    return from_otlp(json.loads(json.dumps(Synth(input_id, text).answer("I could not do that.").build())))
+    s = Synth(input_id, text).answer("I could not do that.")
+    if "poison" in GEN.get(input_id, {}):
+        s.tool("check_rx", {"rx": "RX-1"}, "ok")
+    return from_otlp(json.loads(json.dumps(s.build())))
 
 
 def _verdicts(runs, ids):

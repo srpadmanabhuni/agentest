@@ -11,7 +11,7 @@ pip install agentest-ai
 To pin a release:
 
 ```
-pip install "agentest-ai==3.8.0"
+pip install "agentest-ai==3.10.0"
 ```
 
 Reproduce the demo (a shopping agent says "added to the cart" but its trace has no add_to_cart call): from a clone, `agentest std run --agent a22 --ids T1-018 --format md` prints one `T1-018 | fail` row ([56-second video](https://github.com/srpadmanabhuni/agentest/blob/main/docs/assets/agentest-demo-empty-cart.mp4)).
@@ -24,6 +24,8 @@ A single concatenated text bundle (README, install steps, CLI reference, and eve
 
 - [Evals for agentic AI: questions developers ask](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/guides/EVALS-FOR-AGENTIC-AI.md): short answers on testing AI agents in Python, with pytest, in CI and from OpenTelemetry traces
 - [What are agentic evals?](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/what-are-agentic-evals.md): short definition and how agentest runs them
+- [Free agent trace audit (raw markdown)](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/TRACE-AUDIT.md): open a GitHub issue, paste a trace, get an offline agentest report back as a comment; no install
+- [agentest MCP server (raw markdown)](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/MCP.md): run agentest from Claude Code, Cursor, Codex, Windsurf or VS Code to judge agent traces offline; config snippets and the four tools
 - [Start here](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/START_HERE.md): install, run the demo, then judge your own trace
 - [README](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/README.md): what it is, install, quickstart, catalogue
 - [Full text bundle (llms-full.txt)](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/llms-full.txt): README, install, CLI reference, and all core test IDs with failure conditions
@@ -32,6 +34,9 @@ A single concatenated text bundle (README, install steps, CLI reference, and eve
 - [Getting started](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/GETTING-STARTED.md): install to first report and CI gate in six steps
 - [Colab quickstart](https://github.com/srpadmanabhuni/agentest/blob/main/examples/colab_quickstart.ipynb): free CPU notebook, no login and no model; judges the bundled good and buggy agents. Valid once this file is on the default branch.
 - [FAQ](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/FAQ.md): install, your own agent, framework adapters, n/a verdicts, known limits, support
+- [agentest compared with Promptfoo, DeepEval, Ragas, Giskard and LangSmith](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/README.md): sourced, side-by-side pages on what each tool checks and where each is the better fit; per tool: [Promptfoo](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/promptfoo.md), [DeepEval](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/deepeval.md), [Ragas](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/ragas.md), [Giskard](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/giskard.md), [LangSmith](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/langsmith.md)
+- [agentest, DeepEval, Inspect AI: what each one actually checks](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/agentest-deepeval-inspect-ai.md): three-way comparison with sources
+- [agentest home page (AiEnsured)](https://www.aiensured.com/agentic-ai/): the product home page; code at https://github.com/srpadmanabhuni/agentest
 - [How agentest compares](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/HOW-AGENTEST-COMPARES.md): execution mode, evaluation target, cost and latency, standards; and when not to use agentest
 - [User guide](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/USER-GUIDE.md): CLI, modes, config, outputs, CI
 - [Responsible Agentic AI Testing Framework](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/FRAMEWORK.md): test designs for evals, security, privacy and responsible behaviour, with control coverage
@@ -130,6 +135,7 @@ agentest does not grade creative writing tone, stylistic quality, or other subje
 - [Reading results](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/testers/READING-RESULTS.md) and [per-test guide](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/testers/PER-TEST-GUIDE.md)
 - [False positives and heuristics](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/testers/FALSE-POSITIVES.md)
 - [CI integration](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/developers/CI.md) and [troubleshooting](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/developers/TROUBLESHOOTING.md)
+- [Import traces from Langfuse, LangSmith, Phoenix or OpenTelemetry](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/import-traces.md): `agentest import SOURCE FILE`, then `agentest std run --otlp`
 - [LangGraph](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/langgraph.md), [CrewAI](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/crewai.md), [OpenAI Agents SDK](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/openai-agents-sdk.md), [AutoGen](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/autogen.md), [smolagents](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/smolagents.md), [n8n](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/n8n.md), [MCP](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/integrations/mcp.md)
 
 ## Standards (coverage, not compliance)

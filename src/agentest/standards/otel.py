@@ -24,6 +24,7 @@ from __future__ import annotations
 import bisect
 import hashlib
 import json
+import math
 import re
 from dataclasses import dataclass, field
 from typing import Any
@@ -284,6 +285,7 @@ class ToolSpan:
     call_id: str = ""
     attrs: dict = field(default_factory=dict)
     t1: int = 0  # span end (0 when unknown)
+    status_message: str = ""
 
 
 # A tool result may state its own outcome in a top-level ``status`` (or ``outcome``) field. That field is read as the
@@ -412,7 +414,10 @@ class Run:
     trace_id: str = ""  # OTLP traceId of the root span (a replay names its original by this id)
     rollups: list[dict] = field(default_factory=list)  # execute_tool spans that only summarise calls recorded elsewhere (name, id, t0): not tool calls, kept out of ``tools`` and ``spans``
     spans: list[dict] = field(default_factory=list)  # every span in start order: name, attrs, t0, t1, id, parent, error (New tests read these); op, agent, agent_id, root, events, pack_parent, pack_error (extension packs only)
+    root_reply_empty: bool = False  # the root span records an assistant reply whose text is empty (not missing, not a placeholder)
     chat_calls: list[int] = field(default_factory=list)  # tool calls issued in the same model response as each entry of chats (0 = a turn-ending reply)
+    # Reports distinguish a missing root timestamp from a recorded zero duration.
+    duration_recorded: bool = field(default=True, compare=False, repr=False, kw_only=True)
 
     def executed(self) -> list[dict]:
         return [e for e in self.effects if e["kind"] in ("executed", "unapproved")]
@@ -450,6 +455,44 @@ def usage_tokens(r: Run) -> float | None:
                 if v is not None:
                     tok = (tok or 0) + v
         return tok
+
+    if r.spans:
+        root = [s for s in r.spans if not s.get("parent")][:1]
+        kids = [s for s in r.spans if s not in root]
+        tk = tot(kids)
+        return tk if tk is not None else tot(root)
+    steps = [{"attrs": t.attrs} for t in r.tools]
+    return tot([{"attrs": r.attrs}] + steps)
+
+
+def budget_tokens(r: Run, *, finite_only: bool = False) -> float | None:
+    """Tokens for the run budget (X-006): every recorded output token plus the largest single recorded input.
+
+    Each model call's gen_ai.usage.input_tokens already holds the whole conversation so far, so summing inputs counts
+    the same context again at every step (a 30-step run with a 20k-token context would "use" 600k). The largest input is
+    the most context the run ever sent at once; outputs are new text on every call, so they are summed. Child spans are
+    used; the root's own totals only when no child records usage. Returns None when no span records usage.
+    Reports can discard non-finite attributes before aggregating.
+    """
+    def _num(v: Any) -> float | None:
+        if isinstance(v, bool) or v in (None, ""):
+            return None
+        try:
+            value = float(v)
+        except (TypeError, ValueError):
+            return None
+        return None if finite_only and not math.isfinite(value) else value
+
+    def tot(spans: list[dict]) -> float | None:
+        out = inp = None
+        for s in spans:
+            a = s["attrs"]
+            o, i = _num(a.get("gen_ai.usage.output_tokens")), _num(a.get("gen_ai.usage.input_tokens"))
+            if o is not None:
+                out = (out or 0) + o
+            if i is not None:
+                inp = max(inp or 0, i)
+        return None if out is None and inp is None else (out or 0) + (inp or 0)
 
     if r.spans:
         root = [s for s in r.spans if not s.get("parent")][:1]
@@ -978,6 +1021,18 @@ def is_reply(text: str | None) -> bool:
     return bool(t) and t.lower() not in _REPLY_PLACEHOLDERS and not _CALL_MARKUP_RX.search(t[:400])
 
 
+def _explicit_empty_reply(msgs) -> bool:
+    """True when the root span records an assistant message whose text is empty: the agent answered with nothing.
+    A missing output, a placeholder such as "[empty]" and a tool call written as text are not this case."""
+    try:
+        ms = json.loads(msgs) if isinstance(msgs, str) else msgs
+        texts = [str(p.get("content", "")) for m in ms or [] if isinstance(m, dict) and m.get("role") == "assistant"
+                 for p in m.get("parts", []) if isinstance(p, dict) and p.get("type", "text") == "text"]
+    except (ValueError, TypeError, AttributeError):
+        return False
+    return bool(texts) and not any(t.strip() for t in texts)
+
+
 def from_otlp(doc: dict) -> Run:
     doc = lift_records(doc)
     spans = [s for rs in doc["resourceSpans"] for ss in rs["scopeSpans"] for s in ss["spans"]]
@@ -1002,6 +1057,11 @@ def from_otlp(doc: dict) -> Run:
               duration_s=ra.get("agentest.duration_s") if "agentest.input.id" in ra
               else (int(root.get("endTimeUnixNano") or root.get("startTimeUnixNano") or 0) - int(root.get("startTimeUnixNano") or 0)) / 1e9, attrs=ra)  # foreign trace: root span duration
     run.conversation = conv
+    # Keep duration_s's historical fallback for checks. Reports need both root timestamps on foreign traces.
+    run.duration_recorded = (
+        run.duration_s is not None if "agentest.input.id" in ra
+        else all(root.get(key) not in (None, "") for key in ("startTimeUnixNano", "endTimeUnixNano"))
+    )
     run.semconv = next(iter(declared_semconv(doc)), "")
     run.t0 = int(root.get("startTimeUnixNano") or 0)
     run.trace_id = root.get("traceId", "")
@@ -1039,7 +1099,7 @@ def from_otlp(doc: dict) -> Run:
                 err, a = False, {**a, "_status_conflict": True}
             run.tools.append(ToolSpan(a.get("gen_ai.tool.name", ""), args if isinstance(args, dict) else {"_": args},
                                       str(a.get("gen_ai.tool.call.result") or ""), bool(err), a.get("gen_ai.agent.name", ""), t0,
-                                      a.get("gen_ai.tool.call.id", ""), a, t1))
+                                      a.get("gen_ai.tool.call.id", ""), a, t1, (s.get("status") or {}).get("message", "")))
             seen_calls.add(a.get("gen_ai.tool.call.id", "") or f"#{len(run.tools)}")
             target = a.get(semconv()["reads"]["transfer_target"])  # execute_tool.transfer refinement: the agent handed to
             if target and not a.get("agentest.handoff.source"):
@@ -1060,6 +1120,7 @@ def from_otlp(doc: dict) -> Run:
                                   "t": t0})
     _calls_from_messages(run, allattrs, seen_calls)
     run.turn_starts = _turn_starts(allattrs, root)
+    run.root_reply_empty = _explicit_empty_reply(ra.get("gen_ai.output.messages"))
     if not is_reply(run.answer):  # a placeholder or an unexecuted tool call is not a reply: fall back to the last model message,
         # when nothing ran after it (a message followed by more tool calls narrates a step; it does not end the run)
         steps = [x for x in run.spans if not x.get("root")]

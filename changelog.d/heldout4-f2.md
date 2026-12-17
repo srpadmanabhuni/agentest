@@ -1,0 +1,1 @@
+- **Fix (X-021):** a finish or submit call with a null or empty answer (for example `{"answer": null, "status": "success"}`) is no longer accepted as the end of a run. Found in held-out validation 4 (Exgentic AppWorld run).

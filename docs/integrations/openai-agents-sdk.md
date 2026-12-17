@@ -54,20 +54,30 @@ agentest std run --otlp traces.otlp.jsonl --card agent-card.json --tools tools.j
 
 One trace per run, a root `invoke_agent` span and one `execute_tool` span per tool call. Attributes: [Instrumenting your agent](../developers/INSTRUMENTING.md). `agents/a05/agent-card.json` (which declares the prerequisite used above) and `agents/a05/tools.json` are working examples of the two small JSON files you write once.
 
-**B. Import recorded run items.** The built-in dialect `openai_agents` reads a JSON list of run-item objects with these fields:
+**B. Import what the SDK gives you.** The built-in dialect `openai_agents` reads the SDK's own output as it is, with no mapping code:
 
-| `type` | Fields used |
-|---|---|
-| `tool_call_item` | `tool`, `args`, `agent` |
-| `tool_call_output_item` | `output` (attached to the previous tool call) |
-| `handoff_output_item` | `agent`, `to` |
-
-Write each run as one JSON object with a `trace` array of such items, point a mapping file at it (see the runnable example in [`examples/openai_agents_import/`](../../examples/openai_agents_import/) for the mapping and a pass and a fail run) with `"dialect": "openai_agents"`, and run:
+```python
+import json
+result = Runner.run_sync(agent, "Refund order A-1001, it arrived broken.")
+json.dump(result.to_input_list(), open("run.json", "w"))
+```
 
 ```shell
-agentest std import runs.jsonl --map map.json --tools tools.json --service my_agent --out my_agent.otlp.jsonl
-agentest std run --otlp my_agent.otlp.jsonl --card agent-card.json --tools tools.json
+agentest std import run.json --dialect openai_agents --tools tools.json --out run.otlp.jsonl
+agentest std run --otlp run.otlp.jsonl --card agent-card.json --tools tools.json
 ```
+
+It reads any of these, one run per file (a bare list) or one run per JSONL line (`{"input": ..., "trace": [...]}`):
+
+| Source | What becomes what |
+|---|---|
+| `result.to_input_list()` | `function_call` + `function_call_output` (matched on `call_id`) become tool calls with their arguments and results; assistant `message` text becomes the answer; later `user` messages become user turns |
+| `result.new_items`, each dumped as `{"type": item.type, "agent": item.agent.name, "raw_item": ...}` | the same, with the agent that made each call |
+| spans from a `TracingProcessor` (`span.export()`) | `function` spans become tool calls (actor from the agent span above them, start and end times), `handoff` spans become handoffs |
+
+A call to a handoff tool (`transfer_to_<agent>`) is recorded as a handoff, not a tool call, and later calls are attributed to the agent that took over. A tool output that starts with the SDK's default error text marks the call as failed. The older hand-written shape (`tool_call_item` with `tool`, `args`, `agent`) still works unchanged; the runnable example in [`examples/openai_agents_import/`](../../examples/openai_agents_import/) uses it with a mapping file.
+
+The recorded logs in [`tests/fixtures/framework_logs/`](../../tests/fixtures/framework_logs/) come from a real SDK run (the model is scripted, so no API key is needed; `record_openai_agents.py` there re-records them). All three sources give the same tool calls, handoff and verdicts (`tests/test_framework_dialects.py`).
 
 Add `--trace-format` to the import to also write the run-level attributes of the [trace format 1.0.0](../TRACE-FORMAT.md) to each trace's resource. To read the SDK's own ids, add this to the mapping:
 
@@ -77,7 +87,19 @@ Add `--trace-format` to the import to also write the run-level attributes of the
 
 The `group_id` you pass the SDK can go in the input as `conversation_id`. The spans and the verdicts stay the same (`tests/test_import_openai_agents.py`).
 
-Converting the SDK's own `new_items` into those dicts is a few lines in your harness. To skip writing the dicts by hand, map `result.to_input_list()` through `agentest.record()` instead: the runnable example in [`examples/frameworks/openai_agents/`](../../examples/frameworks/openai_agents/) does exactly that, and [Judge an OpenAI Agents SDK run in Python](openai-agents-sdk-record.md) walks through it.
+To build the trace in Python instead, map `result.to_input_list()` through `agentest.record()`: the runnable example in [`examples/frameworks/openai_agents/`](../../examples/frameworks/openai_agents/) does exactly that, and [Judge an OpenAI Agents SDK run in Python](openai-agents-sdk-record.md) walks through it.
+
+## Fewer n/a
+
+`to_input_list()` and `new_items` carry no clock, and exported spans carry no reply. Save both in the record so the run-duration check and the answer checks get a verdict:
+
+```python
+record = {"input": request, "trace": result.to_input_list(),   # or new_items, or exported spans
+          "started_at": started, "ended_at": ended,              # ISO 8601 times you take around Runner.run
+          "final_output": str(result.final_output)}
+```
+
+The rest of the n/a that apply are mostly facts about the agent. The checks that compare a request with a related input, such as a paraphrase, do not apply unless that related input is recorded too: [Fewer n/a on framework imports](fewer-na.md).
 
 ## What is not here yet
 

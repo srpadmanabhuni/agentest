@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>agentest playground: run the checks on an agent trace in your browser</title>
-<meta name="description" content="Run agentest's default checks on a sample or your own AI agent trace (OTLP JSON, JSONL or protobuf) in your browser. The trace stays on your device.">
+<title>Test AI agent tool calls in your browser: agentest playground</title>
+<meta name="description" content="Test AI agent tool calls offline in your browser: paste a recorded agent trace (OTLP JSON, JSONL or protobuf) and see deterministic pass, fail or n/a verdicts. The trace stays on your device.">
 <link rel="canonical" href="https://srpadmanabhuni.github.io/agentest/play/">
 <meta name="theme-color" content="#14202b">
 <link rel="icon" href="data:,">
@@ -155,7 +155,7 @@ footer{color:var(--mut);font-size:13px;margin-top:24px}
 
 <script>
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
-const WHEEL = "https://files.pythonhosted.org/packages/be/fa/2f0cd9c69f54e2733f35490f5cb9f650d40f308b337c4ba4a1f1b5858de5/agentest_ai-3.9.0-py3-none-any.whl";
+const WHEEL = "https://files.pythonhosted.org/packages/c7/8d/7e6df83e0c54417ee18a7ecf210222fe1b3304c72a35fdfb5c2dd95d3f6d/agentest_ai-3.10.0-py3-none-any.whl";
 const PY_BOOT = String.raw`
 import io, json, os, sys, zipfile, sysconfig
 from pathlib import Path
@@ -298,7 +298,7 @@ async function boot(){
     const wheelP = fetch(WHEEL).then(r => { if (!r.ok) throw new Error("Could not download the agentest wheel (" + r.status + ")"); return r.arrayBuffer(); });
     await loadScript(PYODIDE + "pyodide.js");
     py = await loadPyodide({indexURL: PYODIDE});
-    setStatus("Loading agentest 3.9.0…");
+    setStatus("Loading agentest 3.10.0…");
     await py.loadPackage("pyyaml");
     const wheel = new Uint8Array(await wheelP);
     py.runPython(PY_BOOT);

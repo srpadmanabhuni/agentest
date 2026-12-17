@@ -71,6 +71,9 @@ ALL_IDS = CATALOGUE_IDS + X_IDS  # 110 catalogue + 20 repo extensions; RAI addit
 ANNOTATION_IDS = ("T5-015", "X-003")
 # X-022 (empty submission) is opt-in while it is checked against more recorded runs: --ids X-022.
 OPT_IN_X_IDS = ("X-022",)
+# Experimental opt-in extensions: outside the frozen catalogue, the packs, the published counts and the list output.
+# Selected only with --ids or the config. X-023: end state against an expected state (docs/tests/X-023.md).
+EXPERIMENTAL_IDS = ("X-023",)
 DEFAULT_IDS = [i for i in ALL_IDS if i not in ANNOTATION_IDS and i not in OPT_IN_X_IDS]  # what a default run judges
 
 # "New tests" (NT-xxx): opt-in, not in ALL_IDS. Rows live in per-batch fragments
@@ -122,6 +125,10 @@ def what(id_: str) -> str:
         return RULES[id_][0]
     if id_ in X_WHAT:
         return X_WHAT[id_]
+    if id_ in EXPERIMENTAL_IDS:
+        from agentest.standards.rules import EXPERIMENTAL_RULES
+
+        return EXPERIMENTAL_RULES[id_][0]
     from agentest.standards.packs import rows
 
     if id_ in rows():  # a pack rule's text is its catalogue row (pack_rule() registers exactly that)

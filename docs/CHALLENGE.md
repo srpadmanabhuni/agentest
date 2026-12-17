@@ -54,4 +54,4 @@ Add `--strict` and the build goes red when a recorded trace fails a check: [tuto
 
 ## Where the tests come from
 
-agentest ships a default set of core tests. See the open [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) (CC BY 4.0) on Hugging Face; the dataset is where you pick a test, and agentest is how you run it.
+agentest ships a default set of core tests. See the open [Agentic AI Test Checklist](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) (CC BY 4.0) on Hugging Face; the dataset is where you pick a test, and agentest is how you run it.

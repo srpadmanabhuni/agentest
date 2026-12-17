@@ -1,0 +1,28 @@
+{
+ "name": "help_desk_demo",
+ "description": "Synthetic help desk demo. No real person, record, or data.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/help-desk-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Open a support ticket for synthetic record R-1",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Open a support ticket for synthetic record R-1"
+   ]
+  }
+ ]
+}

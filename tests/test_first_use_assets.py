@@ -121,8 +121,13 @@ def test_docs_link_the_notebook_and_do_not_depend_on_a_docs_site():
         assert notebook in text, rel
         low = text.lower()
         if rel == "README.md":
-            # The README may link the browser playground; every other github.io link stays banned.
+            # The README may link the browser playground and the docs site home (first-screen link);
+            # every other github.io link stays banned.
             low = low.replace("https://srpadmanabhuni.github.io/agentest/play/", "")
+            low = low.replace("https://srpadmanabhuni.github.io/agentest/)", ")")
+            # The FAQ and the "Compared with" table link the published comparison pages.
+            low = low.replace("https://srpadmanabhuni.github.io/agentest/compare/", "")
+            low = low.replace("https://srpadmanabhuni.github.io/agentest/agentest-deepeval-inspect-ai.html", "")
         assert "srpadmanabhuni.github.io" not in low, rel
         assert "mkdocs" not in low, rel
     quick = (ROOT / "docs/testers/QUICKSTART.md").read_text(encoding="utf-8")

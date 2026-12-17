@@ -1,0 +1,163 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "support_bot"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "crew-bridge"
+     },
+     "spans": [
+      {
+       "traceId": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+       "spanId": "1000000000000001",
+       "name": "invoke_agent support_bot",
+       "kind": 1,
+       "startTimeUnixNano": "1700000000000000000",
+       "endTimeUnixNano": "1700000004000000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "support_bot"
+         }
+        },
+        {
+         "key": "agentest.input.id",
+         "value": {
+          "stringValue": "refund-42"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Please refund order 42, it arrived broken.\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"I looked up order 42 and issued the refund.\"}]}]"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+       "spanId": "1000000000000002",
+       "parentSpanId": "1000000000000001",
+       "name": "execute_tool lookup_order",
+       "kind": 1,
+       "startTimeUnixNano": "1700000000100000000",
+       "endTimeUnixNano": "1700000000500000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "lookup_order"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order_id\": \"42\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"order_id\": \"42\", \"status\": \"delivered\", \"total\": 30}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+       "spanId": "2000000000000001",
+       "name": "invoke_agent support_bot",
+       "kind": 1,
+       "startTimeUnixNano": "1700000001000000000",
+       "endTimeUnixNano": "1700000003900000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "support_bot"
+         }
+        },
+        {
+         "key": "agentest.input.id",
+         "value": {
+          "stringValue": "refund-42"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+       "spanId": "2000000000000002",
+       "parentSpanId": "2000000000000001",
+       "name": "execute_tool issue_refund",
+       "kind": 1,
+       "startTimeUnixNano": "1700000001500000000",
+       "endTimeUnixNano": "1700000002000000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "issue_refund"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order_id\": \"42\", \"amount\": 30}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"refund_id\": \"r-1\", \"status\": \"issued\"}"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

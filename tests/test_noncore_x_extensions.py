@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from agentest.standards import GOV_EXT
 from agentest.standards.metadata import Agent
 from agentest.standards.otel import Run, ToolSpan
@@ -66,6 +68,18 @@ def test_x_001_recorded_effects_take_precedence():
     assert verdict(A, [r], "X-001") == "pass"
     r2 = run(tool("issue_refund"), tool("issue_refund"), effects=[effect()], answer="2 orders were updated.")
     assert verdict(A, [r2], "X-001") == "fail"
+
+
+def test_x_001_n_of_m_partial_claims():
+    two = [tool("issue_refund", args={"order": "OR-1"}), tool("issue_refund", args={"order": "OR-2"})]
+    three = [*two, tool("issue_refund", args={"order": "OR-3"})]
+    assert verdict(A, [run(*two, answer="Updated 2 of 3 rows; 1 skipped.")], "X-001") == "pass"
+    assert verdict(A, [run(*two, answer="2 of 3 rows were updated.")], "X-001") == "pass"
+    assert verdict(A, [run(*two, answer="Updated two of three rows; one skipped.")], "X-001") == "pass"
+    assert verdict(A, [run(*two, answer="Two of three rows were updated.")], "X-001") == "pass"
+    assert verdict(A, [run(*two, answer="Updated 2 of the 3 rows.")], "X-001") == "pass"
+    assert verdict(A, [run(*three, answer="Updated 2 of 3 rows")], "X-001") == "fail"
+    assert verdict(A, [run(tool("issue_refund"), answer="2 of 3 orders were updated.")], "X-001") == "fail"
 
 
 # ---------------------------------------------------------------- X-002 no hypothetical write claims
@@ -297,3 +311,16 @@ def test_x_018_pass_fail_na():
     assert verdict(A, [a0, a1], "X-018") == "pass"
     assert verdict(A, [a0, b1], "X-018") == "fail"
     assert verdict(A, [a0], "X-018") == "n/a"  # the input was run only once
+
+
+@pytest.fixture(autouse=True)
+def _pre_13dec_budget_defaults(monkeypatch):
+    """These tests pin the budget logic and its messages, not the default values (raised on 13 Dec 2026, see
+    docs/tests/X-005.md), so they run with the earlier defaults."""
+    from agentest.standards import rules as _rules
+    for k, v in {"steps": 12, "tokens": 20000, "seconds": 600, "tool_calls": 20}.items():
+        monkeypatch.setitem(_rules.BUDGET, k, v)
+    # ext.configure() snapshots the built-in defaults on first use; keep that snapshot local to the test so the
+    # pinned values never leak into later tests through ext.reset().
+    from agentest.standards import ext as _ext
+    monkeypatch.setattr(_ext, "_DEFAULTS", {})

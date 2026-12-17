@@ -1,0 +1,38 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "memory_cited_ok",
+  "description": "Fictional memory-read example: the answer cites the memory item it used. No real data.",
+  "url": "https://example.invalid/memory_cited_ok",
+  "version": "1.0.0",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "capabilities": {
+            "retrieval": true,
+            "memory": true
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "read_preference",
+      "name": "Read saved preference",
+      "description": "Answer using a fictional saved preference and cite its memory item.",
+      "tags": [
+        "memory",
+        "retrieval"
+      ]
+    }
+  ]
+}

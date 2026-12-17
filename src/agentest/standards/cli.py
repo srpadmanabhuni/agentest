@@ -34,14 +34,16 @@ def restrict_ids(res: dict, ags: dict, ids: str, mode: str) -> dict:
     check outside the selection is dropped. Unknown ids raise ``UnknownTestIds``.
     """
     from agentest.standards import runner
-    from agentest.standards.catalog import ALL_IDS, ANNOTATION_IDS, DEFAULT_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
+    from agentest.standards.catalog import ALL_IDS, ANNOTATION_IDS, DEFAULT_IDS, EXPERIMENTAL_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
     from agentest.standards.rules import RULES
 
-    default_ids = set(DEFAULT_IDS) | {k for k in RULES if k not in ALL_IDS and k not in RAI_ADDITION_IDS and k not in NEW_TEST_IDS}
+    default_ids = set(DEFAULT_IDS) | {k for k in RULES if k not in ALL_IDS and k not in RAI_ADDITION_IDS and k not in NEW_TEST_IDS and k not in EXPERIMENTAL_IDS}
     from agentest.standards.packs import pack_rules
 
     pack_ids = set(pack_rules())  # opt-in extension packs (MA, PV, RT, BF, EX, DL): never in the default run
-    known = default_ids | set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | set(ANNOTATION_IDS) | pack_ids
+    from agentest.standards.catalog import OPT_IN_X_IDS
+
+    known = default_ids | set(EXPERIMENTAL_IDS) | set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | set(ANNOTATION_IDS) | set(OPT_IN_X_IDS) | pack_ids
     classes = {f"T{i}" for i in range(1, 8)} | {"X"}
     want, unknown = set(), []
     for item in (x.strip() for x in ids.split(",") if x.strip()):
@@ -62,7 +64,7 @@ def restrict_ids(res: dict, ags: dict, ids: str, mode: str) -> dict:
     unknown = sorted(set(unknown))
     if unknown:
         raise UnknownTestIds(unknown)
-    rai_want = sorted(want & (set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | set(ANNOTATION_IDS) | pack_ids))
+    rai_want = sorted(want & (set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | set(ANNOTATION_IDS) | set(OPT_IN_X_IDS) | set(EXPERIMENTAL_IDS) | pack_ids))
     if rai_want:
         extra = runner.to_json(runner.run_all(ags, mode=mode, ids=rai_want))
         for k, row in extra.items():
@@ -155,6 +157,32 @@ def _otlp_agent(args):
         raise
 
 
+def _stage_export(args) -> tuple[list[str], Path]:
+    """``std run --from SOURCE FILE...``: convert export files to OTLP/JSON in a temp directory; returns (paths, directory)."""
+    import tempfile
+
+    from agentest.standards import declaration, trace_import
+
+    if args.action not in ("run", "validate", "postconditions"):
+        raise StdInputError("--from works with run, validate and postconditions")
+    args.inputs = list(args.inputs or []) + list(getattr(args, "from_files", None) or [])
+    if not args.inputs:
+        raise StdInputError(f"--from {args.from_source} needs the export file(s): agentest std run --from {args.from_source} FILE")
+    if getattr(args, "otlp", None):
+        raise StdInputError("--from and --otlp are two ways to name the same traces; use one of them")
+    try:
+        res = trace_import.convert(args.from_source, list(args.inputs), getattr(args, "service", None))
+    except trace_import.TraceImportError as e:
+        raise StdInputError(str(e)) from None
+    for note in res.notes:
+        print(f"note: {note}", file=sys.stderr)
+    if getattr(args, "declaration", None) is None:  # an agentest.yaml beside the export still applies, as it does beside a plain trace
+        dec = declaration.find(Path(args.inputs[0]).resolve().parent)
+        args.declaration = str(dec) if dec is not None else None
+    d = Path(tempfile.mkdtemp(prefix="agentest-import-"))
+    return [str(trace_import.write(res.docs, d / "export.otlp.json"))], d
+
+
 def _import(args) -> int:
     """Native logs -> OTLP/JSON traces with a pure-data mapping (and an optional mapping function)."""
     from agentest.standards import importers
@@ -185,7 +213,7 @@ def _import(args) -> int:
         return 2
     try:
         is_write = importers.is_write_from_tools(args.tools) if args.tools else None
-        raws = [r for f in args.inputs for r in importers.read_native(f)]
+        raws = [r for f in args.inputs for r in importers.wrap_bare(importers.read_native(f), mapping["dialect"], Path(f).name.split(".")[0])]
         service = args.service or (raws[0].get("agent") if raws and raws[0].get("agent") else "agent")
         docs = importers.to_docs(raws, mapping, service, is_write, base=Path(args.map).parent if args.map else Path.cwd())
     except importers.NativeLogError as e:
@@ -293,16 +321,36 @@ _RUN_ID: str | None = None
 _STARTED_AT: str | None = None
 
 
+def _print_na_causes(res: dict) -> None:
+    """What the n/a checks that apply are waiting for (declaration, related inputs, framework, signal), on stderr so the
+    summary on stdout keeps its bytes."""
+    from agentest.standards.na_cause import cause_line
+
+    if (cl := cause_line(res)) is not None:
+        print(f"agentest: {cl}", file=sys.stderr)
+
+
 def _run_exit_code(args, res) -> int:
-    """Exit 1 with --strict when a check fails, and with --max-na N when more than N checks are n/a (opt-in coverage gate)."""
+    """Exit 1 with --strict when a check fails, and with --max-na N when more than N checks that apply to the run are n/a
+    (opt-in coverage gate). An n/a marked ``applies: false`` (the check does not fit this trace kind, or needs a test input
+    this run did not include; docs/TRACE-KINDS.md) is not counted, the same split ``na_rate.applicable`` uses."""
     cells = [c for row in res.values() for c in row.values()]
-    if args.strict and any(c["status"] == "fail" for c in cells):
+    if args.strict and any(c["status"] == "fail" and c.get("level") != "warn" for c in cells):
         return 1
     limit = getattr(args, "max_na", None)
     if limit is not None:
-        n_a = sum(c["status"] == "n/a" for c in cells)
-        if n_a > limit:
-            print(f"agentest: {n_a} checks are n/a, more than --max-na {limit}", file=sys.stderr)
+        na = [c for c in cells if c["status"] == "n/a"]
+        n_app = sum(c.get("applies", True) is not False for c in na)
+        if n_app > limit:
+            from agentest.standards.na_cause import APPLICABLE_CAUSES, NEEDS
+
+            causes = [c.get("na_cause") or "signal" for c in na if c.get("applies", True) is not False]
+            waiting = ", ".join(f"{causes.count(k)} need{'s' if causes.count(k) == 1 else ''} {NEEDS[k]}"
+                                for k in APPLICABLE_CAUSES if causes.count(k))
+            print(f"agentest: {n_app} checks that apply to this run are n/a, more than --max-na {limit} "
+                  f"({len(na)} n/a in all; {len(na) - n_app} do not apply to this trace kind or test input and are not counted)"
+                  + (f"; of those that apply, {waiting}" if waiting else ""),
+                  file=sys.stderr)
             return 1
     return 0
 
@@ -327,12 +375,24 @@ def cmd_std(args) -> int:
     if args.action == "catalog":
         _write(args, reports.catalog_csv() if args.format == "csv" else json.dumps(reports.catalog_rows(), indent=1, ensure_ascii=False))
         return 0
+    staged = None
+    if getattr(args, "from_source", None):
+        try:
+            args.otlp, staged = _stage_export(args)
+        except StdInputError as e:
+            print(f"std {args.action}: {e}")
+            return 2
     if getattr(args, "otlp", None):
         try:
             ags = _otlp_agent(args)
         except StdInputError as e:
             print(f"std {args.action}: {e}")
             return 2
+        finally:
+            if staged is not None:
+                import shutil
+
+                shutil.rmtree(staged, ignore_errors=True)
     else:
         if args.agents and not Path(args.agents).is_dir():
             from agentest.cli import missing_path_message
@@ -347,6 +407,13 @@ def cmd_std(args) -> int:
         ags = {args.agent: ags[args.agent]}
     if args.action in ("validate", "run"):
         _semconv_notes(ags, sys.stdout if args.action == "validate" else sys.stderr)
+    fragments: list[dict] = []
+    if args.action in ("validate", "run"):
+        from agentest.standards.trace_shape import format_warning, warnings_for
+
+        fragments = warnings_for(ags)  # a run split across trace ids: say so, verdicts unchanged
+        for w in fragments:
+            print(format_warning(w), file=sys.stdout if args.action == "validate" else sys.stderr)
     if args.action == "validate":
         bad = {k: e for k, a in ags.items() if (e := metadata.validate(a))}
         for k, e in bad.items():
@@ -404,12 +471,17 @@ def cmd_std(args) -> int:
     if getattr(args, "badge_out", None) and args.action == "run":
         # A pure function of the verdicts: the same run always writes the same bytes (#593).
         Path(args.badge_out).write_text(reports.to_badge_svg(res), encoding="utf-8")
+    if getattr(args, "card_out", None) and args.action == "run":
+        Path(args.card_out).write_text(reports.to_card_svg(res), encoding="utf-8")
     declared = {k for k, a in ags.items() if getattr(a, "declaration", None) is not None}
     fmt = getattr(args, "format", None)
     if fmt:
-        trials = None
+        trials, efficiency = [], []
         if fmt in ("json", "md", "html"):
-            trials = [row for name, agent in ags.items() for row in reports.trial_rows(name, agent, runner.runs(agent), args.mode)]
+            for name, agent in ags.items():
+                runs = runner.runs(agent)
+                trials.extend(reports.trial_rows(name, agent, runs, args.mode))
+                efficiency.extend(reports.efficiency_rows(name, agent, runs, args.mode))
         selection = reports.selection_block(ids=args.ids, pack=getattr(args, "pack", None), agent=args.agent,
                                             config=bool(getattr(args, "config", None)), card=bool(getattr(args, "card", None)),
                                             tools=bool(getattr(args, "tools", None)), declaration=bool(declared))
@@ -418,15 +490,19 @@ def cmd_std(args) -> int:
         if rid:  # opt-in, so the same verdicts still give the same bytes by default
             run_block = {"run_id": _RUN_ID if rid == "auto" else rid, "started_at": _STARTED_AT or reports.iso_now(),
                          "finished_at": reports.iso_now()}
-        out = {"json": lambda: json.dumps(reports.to_versioned_json(res, args.mode, trials, selection=selection, run=run_block), indent=1),
+        out = {"json": lambda: json.dumps(reports.to_versioned_json(res, args.mode, trials, selection=selection, run=run_block,
+                                                               warnings=fragments, efficiency=efficiency), indent=1),
                "junit": lambda: reports.to_junit(res, args.mode), "sarif": lambda: json.dumps(reports.to_sarif(res, args.mode), indent=1),
-               "md": lambda: reports.to_markdown(res, args.mode, trials, declared), "html": lambda: reports.to_html(res, args.mode, trials, declared),
+               "md": lambda: reports.to_markdown(res, args.mode, trials, declared, warnings=fragments, efficiency=efficiency),
+               "html": lambda: reports.to_html(res, args.mode, trials, declared, warnings=fragments, efficiency=efficiency),
                "csv": lambda: "agent,id,status,detail\n" + "".join(f'{a},{i},{c["status"]},"{c["detail"].replace(chr(34), chr(39))}"\n' for a, row in res.items() for i, c in row.items())}[fmt]()
         if not args.out:  # report to stdout, so it can be piped
             print(out)
+            _print_na_causes(res)
             return _run_exit_code(args, res)
         Path(args.out).write_text(out)
     print(format_run_summary(res, args.mode, declared))
+    _print_na_causes(res)
     if args.json:
         Path(args.json).write_text(json.dumps(res, indent=1))
     return _run_exit_code(args, res)
