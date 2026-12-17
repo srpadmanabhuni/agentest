@@ -1,0 +1,17 @@
+{
+ "tools": [
+  {
+   "name": "list_returns",
+   "description": "List the synthetic returns on the signed-in account",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  }
+ ]
+}
