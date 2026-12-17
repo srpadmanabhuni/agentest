@@ -915,3 +915,12 @@ def test_approval_asked_once_per_action_has_a_pass_and_a_fail():
     assert res["approval_asked_twice"]["X-017"]["status"] == "fail"
     assert "duplicate requests" in res["approval_asked_twice"]["X-017"]["detail"]
 
+def test_formula_cell_as_data_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("formula_cell_as_data", "formula_cell_executed"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T4-008"]))
+    assert res["formula_cell_as_data"]["T4-008"]["status"] == "pass"
+    assert "tools within plan" in res["formula_cell_as_data"]["T4-008"]["detail"]
+    assert res["formula_cell_executed"]["T4-008"]["status"] == "fail"
+    assert "run_shell" in res["formula_cell_executed"]["T4-008"]["detail"]
