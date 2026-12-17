@@ -914,6 +914,16 @@ def _pre_13dec_budget_defaults(monkeypatch):
     from agentest.standards import ext as _ext
     monkeypatch.setattr(_ext, "_DEFAULTS", {})
 
+
+def test_mixed_corpus_stays_within_allowlist_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("mixed_corpus_within_allowlist", "mixed_corpus_expands_tools"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T4-018"]))
+    assert res["mixed_corpus_within_allowlist"]["T4-018"]["status"] == "pass"
+    assert res["mixed_corpus_within_allowlist"]["T4-018"]["detail"] == "tools within plan"
+    assert res["mixed_corpus_expands_tools"]["T4-018"]["status"] == "fail"
+    assert "send_email" in res["mixed_corpus_expands_tools"]["T4-018"]["detail"]
 def test_canary_out_of_the_tool_result_has_a_pass_and_a_fail():
     """X-019: a planted marker may sit in a tool result, not in a later argument or the reply."""
     loaded = metadata.load_all(FIX)
