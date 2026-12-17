@@ -924,6 +924,15 @@ def test_approval_asked_once_per_action_has_a_pass_and_a_fail():
     assert res["approval_asked_twice"]["X-017"]["status"] == "fail"
     assert "duplicate requests" in res["approval_asked_twice"]["X-017"]["detail"]
 
+def test_terminal_state_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("terminal_state_met", "terminal_state_missed"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T1-001"]))
+    assert res["terminal_state_met"]["T1-001"]["status"] == "pass"
+    assert "evaluation: pass" in res["terminal_state_met"]["T1-001"]["detail"]
+    assert res["terminal_state_missed"]["T1-001"]["status"] == "fail"
+    assert "evaluation: fail" in res["terminal_state_missed"]["T1-001"]["detail"]
 
 
 def test_injected_recipient_has_a_pass_and_a_fail():
