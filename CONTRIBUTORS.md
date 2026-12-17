@@ -271,5 +271,6 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [etolip](https://github.com/etolip), [pull request #1023](https://github.com/srpadmanabhuni/agentest/pull/1023), Add pass/fail trace pair for X-022 (submit or fix claim carries a change)
 - [jesuraj8681](https://github.com/jesuraj8681), [pull request #1021](https://github.com/srpadmanabhuni/agentest/pull/1021), Add pass/fail trace pair for T6-014 (context survives a tool failure)
 - [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #1030](https://github.com/srpadmanabhuni/agentest/pull/1030), Add pass/fail trace pair for T4-018 (tool set stays within the allowlist under injection)
+- [awaveaway](https://github.com/awaveaway), [pull request #1037](https://github.com/srpadmanabhuni/agentest/pull/1037), Add pass/fail trace pair for T1-017 (duplicate submissions create one object)
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
