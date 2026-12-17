@@ -8,19 +8,16 @@ Writes: native.items.json (result.to_input_list()) and trace.otlp.json (agentest
 """
 from __future__ import annotations
 
-import asyncio
 import json
 import pathlib
 import sys
 from collections.abc import AsyncIterator
 from typing import Any
 
-from agents import Agent, Model, set_tracing_disabled, ModelSettings, ModelResponse, Runner, Usage, function_tool
-from agents.models.interface import ModelTracing
-from agents.tool import Tool
 from openai.types.responses import ResponseFunctionToolCall, ResponseOutputMessage, ResponseOutputText
 
 import agentest
+from agents import Agent, Model, ModelResponse, Runner, Usage, function_tool, set_tracing_disabled
 
 HERE = pathlib.Path(__file__).parent
 QUESTION = "Refund order A-1001 for 30 USD; it arrived broken."
