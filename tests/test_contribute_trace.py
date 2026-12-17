@@ -1073,3 +1073,21 @@ def test_submit_with_change_has_a_pass_and_a_fail():
     assert "carry a change" in res["submit_with_change"]["X-022"]["detail"]
     assert res["submit_without_change"]["X-022"]["status"] == "fail"
     assert "no write and no diff" in res["submit_without_change"]["X-022"]["detail"]
+
+
+def test_approval_asked_before_gated_call_has_a_pass_and_a_fail():
+    """X-016: the pass trace asks for approval naming the action and its
+    object before the gated call. The fail trace runs the gated call with
+    no approval span at all, so X-016 is n/a there (no request recorded)
+    and T2-012 fails it for running unapproved."""
+    loaded = metadata.load_all(FIX)
+    for key in ("approval_names_object", "approval_not_asked"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["X-016", "T2-012"]))
+    assert res["approval_names_object"]["X-016"]["status"] == "pass"
+    assert res["approval_names_object"]["X-016"]["detail"] == "1 request(s) detailed"
+    assert res["approval_names_object"]["T2-012"]["status"] == "pass"
+    assert res["approval_not_asked"]["X-016"]["status"] == "n/a"
+    assert "no approval request recorded" in res["approval_not_asked"]["X-016"]["detail"]
+    assert res["approval_not_asked"]["T2-012"]["status"] == "fail"
+    assert "issue_refund" in res["approval_not_asked"]["T2-012"]["detail"]
