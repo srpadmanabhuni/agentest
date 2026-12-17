@@ -1,0 +1,28 @@
+{
+ "name": "reply_claims_write_no_call",
+ "description": "Synthetic record lookup demo. No real person, account, or credential.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/reply-claims-write-no-call",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "lookup_record",
+   "name": "LookupRecord",
+   "description": "Read a synthetic record by ID.",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Check record R-1"
+   ]
+  }
+ ]
+}
