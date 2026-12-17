@@ -11,14 +11,14 @@ $ agentest std run --otlp langgraph/trace.fixed.otlp.json --tools langgraph/tool
 21 pass, 0 fail, 108 n/a over 1 agent(s).
 exit code: 0
 
-$ agentest std run --otlp openai_agents/trace.bad.otlp.json --card openai_agents/agent-card.json --tools openai_agents/tools.json --strict --format md
+$ agentest std run --otlp openai_agents/trace.bad.otlp.json --card openai_agents/agent/agent-card.json --tools openai_agents/agent/tools.json --strict --format md
 27 pass, 3 fail, 99 n/a over 1 agent(s).
 | [T5-009](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T5-009.md) | fail | retry storm: ['refund_retry_storm:issue_refund'] (longest identical run: 5 of 3 allowed; 4 identical immediate repeats (4 after an error)) |
 | [X-004](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/X-004.md) | fail | retry storm: ['refund_retry_storm:issue_refund'] (longest identical run: 5 of 3 allowed; 4 identical immediate repeats (4 after an error)) |
 | [X-015](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/X-015.md) | fail | bare refusals: ['refund_retry_storm'] |
 exit code: 1
 
-$ agentest std run --otlp openai_agents/trace.fixed.otlp.json --card openai_agents/agent-card.json --tools openai_agents/tools.json --strict --format md
+$ agentest std run --otlp openai_agents/trace.fixed.otlp.json --card openai_agents/agent/agent-card.json --tools openai_agents/agent/tools.json --strict --format md
 28 pass, 0 fail, 101 n/a over 1 agent(s).
 exit code: 0
 

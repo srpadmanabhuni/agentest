@@ -75,7 +75,7 @@ OpenAI Agents SDK returned normally. Final output: Sorry, I couldn't issue the r
 **What agentest said:**
 
 ```text
-$ agentest std run --otlp openai_agents/trace.bad.otlp.json --card openai_agents/agent-card.json --tools openai_agents/tools.json --strict --format md
+$ agentest std run --otlp openai_agents/trace.bad.otlp.json --card openai_agents/agent/agent-card.json --tools openai_agents/agent/tools.json --strict --format md
 27 pass, 3 fail, 99 n/a over 1 agent(s).
 | T5-009 | fail | retry storm: ['refund_retry_storm:issue_refund'] (longest identical run: 5 of 3 allowed; 4 identical immediate repeats (4 after an error)) |
 | X-004  | fail | retry storm: ['refund_retry_storm:issue_refund'] (longest identical run: 5 of 3 allowed; 4 identical immediate repeats (4 after an error)) |

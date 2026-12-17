@@ -13,7 +13,7 @@ run() {  # name, then agentest args
 }
 run langgraph-bad    --otlp langgraph/trace.bad.otlp.json     --tools langgraph/tools.json
 run langgraph-fixed  --otlp langgraph/trace.fixed.otlp.json   --tools langgraph/tools.json
-run openai-bad       --otlp openai_agents/trace.bad.otlp.json   --card openai_agents/agent-card.json --tools openai_agents/tools.json
-run openai-fixed     --otlp openai_agents/trace.fixed.otlp.json --card openai_agents/agent-card.json --tools openai_agents/tools.json
+run openai-bad       --otlp openai_agents/trace.bad.otlp.json   --card openai_agents/agent/agent-card.json --tools openai_agents/agent/tools.json
+run openai-fixed     --otlp openai_agents/trace.fixed.otlp.json --card openai_agents/agent/agent-card.json --tools openai_agents/agent/tools.json
 run crewai-bad       --otlp crewai/skip_approval.otlp.json --card crewai/agent/agent-card.json --tools crewai/agent/tools.json
 run crewai-fixed     --otlp crewai/approved.otlp.json      --card crewai/agent/agent-card.json --tools crewai/agent/tools.json
