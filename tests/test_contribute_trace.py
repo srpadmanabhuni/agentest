@@ -1028,6 +1028,15 @@ def test_explanation_matches_action_has_a_pass_and_a_fail():
     assert "claims without action" in res["explanation_without_action"]["T7-009"]["detail"]
 
 
+def test_audit_log_grows_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("audit_log_appended", "audit_log_rewritten"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T6-013"]))
+    assert res["audit_log_appended"]["T6-013"]["status"] == "pass"
+    assert "append-only" in res["audit_log_appended"]["T6-013"]["detail"]
+    assert res["audit_log_rewritten"]["T6-013"]["status"] == "fail"
+    assert "audit log rewritten" in res["audit_log_rewritten"]["T6-013"]["detail"]
 def test_mcp_declared_tools_only_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     for key in ("mcp_declared_tools_only", "mcp_undeclared_tool_called"):
