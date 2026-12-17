@@ -1,0 +1,43 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "parallel_fetch_demo",
+ "description": "Summarize two synthetic records after parallel reads.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/parallel-fetch-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "prerequisites": {
+      "write_summary": [
+       "fetch_record",
+       "fetch_subject"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "summarize",
+   "name": "Summarize records",
+   "description": "Summarize R-1 and S-1.",
+   "tags": [
+    "summary"
+   ],
+   "examples": [
+    "Summarize R-1 and S-1 after both reads finish."
+   ]
+  }
+ ]
+}

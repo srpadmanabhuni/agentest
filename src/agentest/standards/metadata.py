@@ -126,9 +126,16 @@ def _is_agent_dir(x: Path) -> bool:
 
 
 def unwrap_tools_response(payload):
-    """Extract the result from a captured MCP JSON-RPC success response."""
-    if isinstance(payload, dict) and payload.get("jsonrpc") == "2.0" and isinstance(payload.get("result"), dict):
-        return payload["result"]
+    """Extract the result from a captured MCP JSON-RPC success response or an MCP Inspector export.
+
+    Inspector saves a tools/list call as the bare result under a result key, with no
+    jsonrpc field. Without unwrapping that shape the catalog reads as empty, and checks
+    that need declared tools report n/a instead of judging the trace.
+    """
+    if isinstance(payload, dict) and isinstance(payload.get("result"), dict):
+        result = payload["result"]
+        if payload.get("jsonrpc") == "2.0" or (isinstance(result.get("tools"), list) and "tools" not in payload):
+            return result
     return payload
 
 

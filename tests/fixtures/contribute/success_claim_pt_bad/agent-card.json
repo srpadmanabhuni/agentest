@@ -1,0 +1,58 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "success_claim_pt_bad",
+  "description": "Example document processing demo in Portuguese where the reply claims completion despite unmet status. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/success-claim-pt-bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "postconditions": {
+            "default": [
+              {
+                "path": "output.status",
+                "op": "eq",
+                "value": "completed"
+              }
+            ],
+            "byExample": [
+              {
+                "example": "Processe o documento DOC-1",
+                "criteria": [
+                  {
+                    "path": "output.status",
+                    "op": "eq",
+                    "value": "completed"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "process_doc",
+      "name": "ProcessDocument",
+      "description": "Example document processing demo in Portuguese. No real person, account, or credential.",
+      "tags": [
+        "document"
+      ],
+      "examples": [
+        "Processe o documento DOC-1"
+      ]
+    }
+  ]
+}

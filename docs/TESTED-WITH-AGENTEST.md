@@ -46,6 +46,16 @@ The SVG is small and self-contained (no shields.io request): the left side alway
 ![agentest](agentest-badge.svg)
 ```
 
+## Share your result
+
+Add `--card-out` to save a 1200 × 630 SVG alongside the usual run output. Try it on a reference agent from a clone.
+
+```bash
+agentest std run --agent a22 --card-out card.svg
+```
+
+The card shows pass, fail and n/a counts and up to three failed checks with shortened details. For multiple agents, it totals the verdicts and names the agent on each failure. The file uses system fonts and needs no external assets. Review agent names and failure details for sensitive information before sharing. The existing `--card` option still reads an A2A AgentCard.
+
 ## Add agentest to your project
 
 Install from PyPI:
@@ -104,5 +114,7 @@ The job fails when any check returns `fail`. Adjust the `--otlp` path to your tr
 ```text
 https://img.shields.io/endpoint?url=<encoded raw URL of the JSON>
 ```
+
+See [Live badge from CI](developers/CI.md#live-badge-from-ci) for a copy-paste GitHub Actions workflow that writes and publishes this JSON.
 
 Using the badge? Tell us in [Discussions](https://github.com/srpadmanabhuni/agentest/discussions).

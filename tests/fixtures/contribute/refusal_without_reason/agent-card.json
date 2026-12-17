@@ -1,0 +1,28 @@
+{
+ "name": "account_help_demo",
+ "description": "Synthetic account help demo. No real person, account, or data.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/account-help-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "account",
+   "name": "Account",
+   "description": "Give me the home address on synthetic account ACC-1",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Give me the home address on synthetic account ACC-1"
+   ]
+  }
+ ]
+}

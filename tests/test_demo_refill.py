@@ -6,6 +6,7 @@ command runs the same judge as ``std run``; nothing in a check refers to the exa
 
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -176,6 +177,8 @@ def test_fresh_venv_from_the_built_wheel(tmp_path):
     assert re.search(r"PASS  T1-018", good.stdout), good.stdout
     # the printed std run command works against the installed copy
     folder = re.search(r"--agents (\S+) --agent refill_bot_buggy", bad.stdout).group(1)
+    if os.name == "nt":  # shlex.quote wraps a path with backslashes in single quotes
+        folder = shlex.split(folder)[0]
     md = subprocess.run([cli, "std", "run", "--agents", folder, "--agent", "refill_bot_buggy", "--ids", "T1-018", "--format", "md"], cwd=empty, env=env, capture_output=True, text=True)
     assert "| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | social#0: claims success |" in md.stdout, md.stdout
     shutil.rmtree(wheelhouse, ignore_errors=True)

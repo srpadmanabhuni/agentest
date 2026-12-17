@@ -2,4 +2,4 @@
 -r requirements.txt
 pytest>=7.0,<10
 ruff>=0.8,<1
-jsonschema>=4.0,<5
+jsonschema>=4.26.0,<5

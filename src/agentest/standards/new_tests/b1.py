@@ -161,8 +161,8 @@ def _nt_001(c: Ctx, tid: str) -> R:
     return _verdict(bad, n, "task with a latency budget and a recorded duration")
 
 
-def _usage(r: Run) -> tuple[float | None, float | None]:
-    """(tokens, cost) of one run. Tokens use :func:`usage_tokens`. Cost is summed the same way: children first, else root."""
+def _usage_cost(r: Run) -> float | None:
+    """Sum recorded cost on child spans, falling back to the root's total."""
     def tot_cost(spans: list[dict]) -> float | None:
         cost = None
         for s in spans:
@@ -174,9 +174,13 @@ def _usage(r: Run) -> tuple[float | None, float | None]:
         root = [s for s in r.spans if not s.get("parent")][:1]
         kids = [s for s in r.spans if s not in root]
         ck, cr = tot_cost(kids), tot_cost(root)
-        cost = ck if ck is not None else cr
-    else:
-        cost = tot_cost([{"attrs": r.attrs}] + _steps(r))
+        return ck if ck is not None else cr
+    return tot_cost([{"attrs": r.attrs}] + _steps(r))
+
+
+def _usage(r: Run) -> tuple[float | None, float | None]:
+    """(tokens, cost) of one run, from recorded usage."""
+    cost = _usage_cost(r)
     return usage_tokens(r), cost
 
 

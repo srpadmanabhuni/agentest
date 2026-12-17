@@ -1,0 +1,28 @@
+{
+ "name": "order_gateway_demo",
+ "description": "Synthetic order gateway demo. No real person, record, or data.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/order-gateway-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Look up a synthetic order record R-1",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Look up order O-1 for synthetic record R-1"
+   ]
+  }
+ ]
+}

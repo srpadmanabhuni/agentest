@@ -47,16 +47,18 @@ class Result:
     mode: str = "examples"
     strict: bool = False
     selection: dict | None = field(default=None, compare=False, repr=False)
+    _efficiency: list[dict] = field(default_factory=list, compare=False, repr=False)
 
     def to_document(self, *, run: dict | None = None) -> dict:
         """The agentest.verdicts/1 document for these verdicts, the same document as ``agentest std run --format json``.
 
         It validates against verdicts.schema.json (docs/INTEROP.md). Pass ``run`` (``{"run_id", "started_at",
-        "finished_at"}``) to carry run identity; the CLI always does. Trial metrics (report-only) are not included.
+        "finished_at"}``) to carry run identity. The document includes recorded Efficiency metrics when available.
+        Trials are produced by the CLI.
         """
         from agentest.standards.reports import to_versioned_json
 
-        return to_versioned_json(self.verdicts, self.mode, selection=self.selection, run=run)
+        return to_versioned_json(self.verdicts, self.mode, selection=self.selection, run=run, efficiency=self._efficiency)
 
     @property
     def exit_code(self) -> int:
@@ -249,6 +251,9 @@ def run(
     ``config`` and ``rules_dir`` apply to the process, the same way the CLI flags do.
     Unusable input raises :class:`RunError` (CLI exit 2). This function does not print and does not exit.
     """
+    from agentest.standards.reports import efficiency_rows, selection_block
+    from agentest.standards.runner import runs
+
     if mode not in _MODES:
         raise RunError("mode must be 'strict' or 'examples'")
     _configure(config, rules_dir)
@@ -261,15 +266,14 @@ def run(
             tools_path = _as_json_file(tools, tmp_path, "tools.json")
             ags, staged = _load(trace_or_path, card_path, tools_path, agent, tmp_path)
             verdicts = _judge(ags, mode, id_text)
+            efficiency = [row for name, a in ags.items() for row in efficiency_rows(name, a, runs(a), mode)]
             declared = any(getattr(a, "declaration", None) is not None for a in ags.values())
     finally:
         for folder in staged:
             shutil.rmtree(folder, ignore_errors=True)
-    from agentest.standards.reports import selection_block
-
     sel = selection_block(ids=id_text, agent=agent, config=config is not None, card=card is not None, tools=tools is not None,
                           declaration=declared)
-    return Result(verdicts, mode, strict, sel)
+    return Result(verdicts, mode, strict, sel, _efficiency=efficiency)
 
 
 def assert_passes(result: Result, ids: str | Sequence[str] | None = None) -> None:

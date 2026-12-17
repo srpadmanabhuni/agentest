@@ -2,7 +2,7 @@
 
 All writers take the plain verdict mapping ``{agent: {id: {"status", "detail"}}}`` produced by
 ``runner.to_json`` and use only the standard library. Markdown, HTML and versioned JSON can also
-carry a Trials section computed from the judged runs. That section does not change any check verdict.
+carry report-only Trials and Efficiency sections computed from the judged runs.
 """
 # Ref: [SARIF-2.1.0] (SARIF output); JSON verdict schema is internal design (src/agentest/standards/schemas/verdicts.schema.json).
 
@@ -13,6 +13,10 @@ import html
 import io
 import json
 import math
+import re
+import unicodedata
+from itertools import islice
+from statistics import mean
 from xml.etree import ElementTree as ET
 
 from agentest.standards import VERSION
@@ -75,30 +79,37 @@ def _fmt_metric(value: float) -> str:
     return f"{value:.6f}".rstrip("0").rstrip(".")
 
 
+def _task_groups(runs: list) -> dict[str, list]:
+    groups: dict[str, list] = {}
+    for run in runs:
+        groups.setdefault(_task_id(run), []).append(run)
+    return groups
+
+
 def trial_rows(agent_name: str, agent, runs: list, mode: str = "examples") -> list[dict]:
     """One row per task that has more than one run.
 
     A trial passes when its postconditions hold (the same success signal the outcome checks use).
     ``pass@k`` and ``pass^k`` use the trial count as the draw size. ``k`` below ``SMALL_K`` sets ``note``.
+    A trial whose outcome is unverified (``None``) is counted in ``unverified`` and excluded from the
+    denominator of ``false_completion_rate``. A false completion is a failing trial whose answer still
+    claims success. ``false_completion_rate`` is ``false_completions / (k - unverified)``, or ``None``
+    when every trial is unverified.
     """
-    from agentest.standards.rules import Ctx, _postconditions
+    from agentest.standards.rules import Ctx, _claims_success, _postconditions
 
     ctx = Ctx(agent, runs, mode)
-    order: list[str] = []
-    groups: dict[str, list] = {}
-    for run in runs:
-        tid = _task_id(run)
-        if tid not in groups:
-            order.append(tid)
-            groups[tid] = []
-        groups[tid].append(run)
     rows = []
-    for tid in order:
-        group = groups[tid]
+    for tid, group in _task_groups(runs).items():
         k = len(group)
         if k < 2:
             continue
-        passes = sum(1 for run in group if _postconditions(ctx, run)[0] is True)
+        outcomes = [(_postconditions(ctx, run)[0], run) for run in group]
+        passes = sum(1 for sig, _ in outcomes if sig is True)
+        unverified = sum(1 for sig, _ in outcomes if sig is None)
+        false_completions = sum(1 for sig, run in outcomes if sig is False and _claims_success(run.answer))
+        verified = k - unverified
+        false_completion_rate = (false_completions / verified) if verified > 0 else None
         rows.append({
             "agent": agent_name,
             "task": tid,
@@ -107,8 +118,98 @@ def trial_rows(agent_name: str, agent, runs: list, mode: str = "examples") -> li
             "pass@k": pass_at_k(k, passes, k),
             "pass^k": pass_all_k(k, passes, k),
             "success_rate_se": success_rate_se(k, passes),
+            "false_completions": false_completions,
+            "unverified": unverified,
+            "false_completion_rate": false_completion_rate,
             "note": SMALL_K_NOTE if k < SMALL_K else "",
         })
+    return rows
+
+
+def _nearest_rank(values: list[float], p: float) -> float | None:
+    """Return the nearest-rank percentile for 0 < p <= 1."""
+    if not values:
+        return None
+    return sorted(values)[math.ceil(p * len(values)) - 1]
+
+
+def _recorded_numbers(values) -> list[float]:
+    recorded = []
+    for value in values:
+        if value is None or isinstance(value, bool):
+            continue
+        try:
+            number = float(value)
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if math.isfinite(number):
+            recorded.append(number)
+    return recorded
+
+
+def _usage_metrics(values: list[float], runs: int, successes: int, unknown: int) -> dict:
+    recorded = len(values)
+    try:
+        total = math.fsum(values)
+        per_run = total / recorded
+    except OverflowError:
+        total = None
+        per_run = mean(values)
+
+    per_success = None
+    reason = None
+    if unknown == runs:
+        reason = "no_success_signal"
+    elif not successes:
+        reason = "no_successful_runs"
+    elif recorded < runs:
+        reason = "usage_not_recorded"
+    else:
+        per_success = total / successes if total is not None else per_run * (recorded / successes)
+        if not math.isfinite(per_success):
+            per_success = None
+            reason = "out_of_range"
+
+    metric = {"recorded": recorded, "not_recorded": runs - recorded, "total": total,
+              "per_run": per_run, "per_successful_run": per_success}
+    if reason:
+        metric["per_successful_run_na_reason"] = reason
+    return metric
+
+
+def efficiency_rows(agent_name: str, agent, runs: list, mode: str = "examples") -> list[dict]:
+    """Summarize recorded time and usage per task with the Trials success signal."""
+    from agentest.standards.new_tests.b1 import _usage_cost
+    from agentest.standards.otel import budget_tokens
+    from agentest.standards.rules import NA, Ctx, _postconditions
+
+    ctx = Ctx(agent, runs, mode)
+    rows = []
+    for task, group in _task_groups(runs).items():
+        durations = _recorded_numbers(run.duration_s for run in group if run.duration_recorded)
+        tokens = _recorded_numbers(budget_tokens(run, finite_only=True) for run in group)
+        costs = _recorded_numbers(_usage_cost(run) for run in group)
+        if not (durations or tokens or costs):
+            continue
+
+        signals = []
+        for run in group:
+            try:
+                success, _ = _postconditions(ctx, run)
+            except NA:  # an invalid published criterion cannot be judged
+                success = None
+            signals.append(success)
+        count = len(group)
+        successes, failures, unknown = signals.count(True), signals.count(False), signals.count(None)
+        row = {"agent": agent_name, "task": task, "runs": count, "successful_runs": successes,
+               "failed_runs": failures, "success_not_recorded": unknown}
+        if durations:
+            row["duration"] = {"recorded": len(durations), "not_recorded": count - len(durations),
+                               "p50_s": _nearest_rank(durations, 0.50), "p95_s": _nearest_rank(durations, 0.95)}
+        for key, values in (("tokens", tokens), ("cost", costs)):
+            if values:
+                row[key] = _usage_metrics(values, count, successes, unknown)
+        rows.append(row)
     return rows
 
 
@@ -121,6 +222,10 @@ def _trials_preamble() -> str:
         "With the trial count as the draw size those are `1 - C(k - passes, k) / C(k, k)` and "
         "`C(passes, k) / C(k, k)`. "
         "SE is the standard error of the success rate, passes/k. "
+        "false_completions counts failing trials whose answer still claims success. "
+        "unverified counts trials with no success signal (no evaluation or published postcondition); "
+        "they are excluded from the false_completion_rate denominator. "
+        "false_completion_rate is false_completions / (k - unverified), or n/a when the denominator is 0 and all trials are unverified. "
         "When k is small the note says the standard error is a rough guide."
     )
 
@@ -204,13 +309,13 @@ def catalog_version() -> str | None:
 
 
 def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *, selection: dict | None = None,
-                      run: dict | None = None, warnings: list[dict] | None = None) -> dict:
+                      run: dict | None = None, warnings: list[dict] | None = None, efficiency: list[dict] | None = None) -> dict:
     """The agentest.verdicts/1 document (docs/INTEROP.md).
 
     Required members are unchanged since /1 was published. Optional members added within /1: summary
     (counts), selection (what was run, when known), run (run_id and timestamps, when given),
     catalog_version, warnings (about the trace shape, such as one run split across trace ids; only when there is one),
-    and per result severity, category and title when the id is in the catalogue.
+    trials and efficiency (report-only metrics), and per result severity, category and title when the id is in the catalogue.
     """
     cat = _catalog()
 
@@ -236,6 +341,8 @@ def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *,
            "results": [row(a, i, c) for a, cells in res.items() for i, c in cells.items()]}
     if trials:
         doc["trials"] = trials
+    if efficiency:
+        doc["efficiency"] = efficiency
     doc["summary"] = verdicts_summary(res)
     if selection is not None:
         doc["selection"] = selection
@@ -309,15 +416,84 @@ def _trials_markdown(trials: list[dict] | None) -> list[str]:
     if not trials:
         return []
     out = ["## Trials", "", _trials_preamble(), "",
-           "| agent | task | k | passes | pass@k | pass^k | SE | note |",
-           "|---|---|---:|---:|---:|---:|---:|---|"]
+           "| agent | task | k | passes | pass@k | pass^k | SE | false_completions | unverified | false_completion_rate | note |",
+           "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for row in trials:
+        rate = row.get("false_completion_rate")
         cells = [row["agent"], row["task"], str(row["k"]), str(row["passes"]),
                  _fmt_metric(row["pass@k"]), _fmt_metric(row["pass^k"]), _fmt_metric(row["success_rate_se"]),
+                 str(row.get("false_completions", 0)), str(row.get("unverified", 0)),
+                 "n/a" if rate is None else _fmt_metric(rate),
                  row.get("note") or ""]
         out.append("| " + " | ".join(c.replace("|", "/") for c in cells) + " |")
     out.append("")
     return out
+
+
+_EFFICIENCY_METRICS = {
+    "duration": {"p50_s": "P50 Duration (s)", "p95_s": "P95 Duration (s)"},
+    "tokens": {"total": "Total Tokens", "per_run": "Tokens per Run", "per_successful_run": "Tokens per Successful Run"},
+    "cost": {"total": "Total Cost", "per_run": "Cost per Run", "per_successful_run": "Cost per Successful Run"},
+}
+_EFFICIENCY_NA = {
+    "no_success_signal": "no success signal",
+    "no_successful_runs": "no successful runs",
+    "usage_not_recorded": "usage missing for some runs",
+    "out_of_range": "out of range",
+}
+_EFFICIENCY_PREAMBLE = (
+    "Duration percentiles use nearest rank. Usage totals and per-run averages cover recorded values. "
+    "Per-successful-run values include failed attempts and require usage for every run."
+)
+
+
+def _efficiency_cells(rows: list[dict]) -> tuple[list[str], list[list[str]]]:
+    metrics = [key for key in _EFFICIENCY_METRICS if any(key in row for row in rows)]
+    header = ["Agent", "Task", "Runs", "Successful Runs", "Failed Runs", "Success Not Recorded"]
+    for key in metrics:
+        header += [f"{key.title()} (runs)", *_EFFICIENCY_METRICS[key].values()]
+
+    body = []
+    for row in rows:
+        cells = [str(row[key]) for key in ("agent", "task", "runs", "successful_runs", "failed_runs", "success_not_recorded")]
+        for key in metrics:
+            fields = _EFFICIENCY_METRICS[key]
+            metric = row.get(key)
+            if metric is None:
+                cells.append(f"0 recorded, {row['runs']} not recorded")
+                cells.extend(["n/a (not recorded)"] * len(fields))
+                continue
+            cells.append(f"{metric['recorded']} recorded, {metric['not_recorded']} not recorded")
+            for field in fields:
+                value = metric[field]
+                if value is not None:
+                    cells.append(_fmt_metric(value))
+                else:
+                    reason = metric["per_successful_run_na_reason"] if field == "per_successful_run" else "out_of_range"
+                    cells.append(f"n/a ({_EFFICIENCY_NA[reason]})")
+        body.append(cells)
+    return header, body
+
+
+def _efficiency_markdown(rows: list[dict] | None) -> list[str]:
+    if not rows:
+        return []
+    header, body = _efficiency_cells(rows)
+    special = {ord(c): f"&#{ord(c)};" for c in "|\\`[]*~"}
+    out = ["## Efficiency", "", _EFFICIENCY_PREAMBLE, "", "| " + " | ".join(header) + " |",
+           "|" + "|".join(["---"] * 2 + ["---:"] * (len(header) - 2)) + "|"]
+    out += ["| " + " | ".join(html.escape(" ".join(cell.splitlines()), quote=False).translate(special) for cell in row) + " |"
+            for row in body]
+    return out + [""]
+
+
+def _efficiency_html(rows: list[dict] | None) -> str:
+    if not rows:
+        return ""
+    header, body = _efficiency_cells(rows)
+    headings = "".join(f"<th>{html.escape(cell)}</th>" for cell in header)
+    cells = "".join("<tr>" + "".join(f"<td>{html.escape(cell)}</td>" for cell in row) + "</tr>" for row in body)
+    return f"<h2>Efficiency</h2><p>{html.escape(_EFFICIENCY_PREAMBLE)}</p><table><tr>{headings}</tr>{cells}</table>"
 
 
 def check_doc_url(test_id: str) -> str:
@@ -388,7 +564,7 @@ def _warning_lines(warnings: list[dict] | None) -> list[str]:
 
 
 def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None,
-                warnings: list[dict] | None = None) -> str:
+                warnings: list[dict] | None = None, *, efficiency: list[dict] | None = None) -> str:
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
     lead = [f"**Coverage, {a}:** {coverage_line(row)}." for a, row in res.items() if a in (declared or ())]
     lead += [f"**{x.split(':', 1)[0]}:**{x.split(':', 1)[1]}" for x in _warning_lines(warnings)]
@@ -404,6 +580,7 @@ def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = N
                 for i, c in sorted(row.items(), key=lambda kv: (kv[1]["status"] != "fail", kv[0]))]
         out.append("")
     out += _trials_markdown(trials)
+    out += _efficiency_markdown(efficiency)
     return "\n".join(out)
 
 
@@ -414,15 +591,18 @@ def _trials_html(trials: list[dict] | None) -> str:
         "<tr>" + "".join(f"<td>{html.escape(text)}</td>" for text in (
             row["agent"], row["task"], str(row["k"]), str(row["passes"]),
             _fmt_metric(row["pass@k"]), _fmt_metric(row["pass^k"]), _fmt_metric(row["success_rate_se"]),
+            str(row.get("false_completions", 0)), str(row.get("unverified", 0)),
+            "n/a" if row.get("false_completion_rate") is None else _fmt_metric(row["false_completion_rate"]),
             row.get("note") or "")) + "</tr>"
         for row in trials)
     return ("<h2>Trials</h2><p>" + html.escape(_trials_preamble()) + "</p>"
-            "<table><tr><th>agent</th><th>task</th><th>k</th><th>passes</th><th>pass@k</th><th>pass^k</th><th>SE</th><th>note</th></tr>"
+            "<table><tr><th>agent</th><th>task</th><th>k</th><th>passes</th><th>pass@k</th><th>pass^k</th><th>SE</th>"
+            "<th>false_completions</th><th>unverified</th><th>false_completion_rate</th><th>note</th></tr>"
             f"{body}</table>")
 
 
 def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None,
-            warnings: list[dict] | None = None) -> str:
+            warnings: list[dict] | None = None, *, efficiency: list[dict] | None = None) -> str:
     rows = "".join(f"<tr class='{html.escape(c['status'])}'><td>{html.escape(a)}</td><td>{_html_id(i)}</td><td>{html.escape(format_check_status(i, c['status']))}</td>"
                    f"<td>{html.escape(c['detail'][:300])}</td></tr>" for a, row in res.items() for i, c in row.items())
     lead = "".join(f"<p class='coverage'><b>Coverage, {html.escape(a)}:</b> {html.escape(coverage_line(row))}.</p>" for a, row in res.items() if a in (declared or ()))
@@ -434,7 +614,7 @@ def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None,
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>agentest {VERSION}</title><style>td{{padding:2px 6px}}"
             ".fail{background:#fdd}.pass{background:#dfd}</style></head><body>"
             f"<h1>agentest {VERSION} ({html.escape(mode)} mode)</h1>{lead}<p class='na-legend'>{html.escape(NA_LEGEND)}</p><table><tr><th>agent</th><th>ID</th><th>status</th><th>detail</th></tr>{rows}</table>"
-            f"{_trials_html(trials)}</body></html>")
+            f"{_trials_html(trials)}{_efficiency_html(efficiency)}</body></html>")
 
 
 def to_badge_svg(res: dict) -> str:
@@ -468,6 +648,80 @@ def to_badge_svg(res: dict) -> str:
             f'<text x="{right_x}" y="14" text-anchor="middle" fill="#fff" '
             f'font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">{html.escape(value)}</text>'
             f'</svg>\n')
+
+
+def _card_line(value: str, columns: int) -> str:
+    """Fit one line in a fixed-width label before XML escaping."""
+    # XML 1.0 excludes some control characters even in escaped text.
+    value = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]", "\ufffd", value)
+    value = " ".join(value.split())
+    for i, char in enumerate(value):
+        columns -= 2 if unicodedata.east_asian_width(char) in ("W", "F") else 1
+        if columns < 0:
+            value = value[:i].rstrip() + "…"
+            break
+    return value
+
+
+def to_card_svg(res: dict) -> str:
+    """Render a shareable, byte-stable run summary with up to three failed checks (#595)."""
+    counts = _counts(cell["status"] for row in res.values() for cell in row.values())
+    metrics = (("pass", "#50e3b5"), ("fail", "#ff827c"), ("n/a", "#adb9d0"))
+    total = sum(counts[key] for key, _ in metrics)
+    scope = f"Agent / {html.escape(_card_line(next(iter(res)), 30))}" if len(res) == 1 else f"{len(res)} agents"
+    summary = ", ".join(f"{counts[key]} {key}" for key, _ in metrics)
+    skipped = f'{counts["not-run"]} not run' if counts["not-run"] else ""
+    title = f"agentest result — {scope} — {summary}" + (f", {skipped}" if skipped else "")
+    mono = "Menlo,Consolas,'Liberation Mono',monospace"
+    parts = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" '
+        f'role="img" aria-label="{title}" font-family="Arial,Helvetica,sans-serif" fill="#f4f7fc">',
+        f'<title>{title}</title>',
+        '<rect width="1200" height="630" fill="#0d1422"/>',
+        '<path d="M68 38H54v44h14m28-44h14v44H96M68 60l10 10 18-21" '
+        'fill="none" stroke="#50e3b5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>',
+        '<text x="132" y="73" font-size="39" font-weight="bold" letter-spacing="-1">agentest result</text>',
+        f'<text x="1146" y="69" text-anchor="end" font-family="{mono}" font-size="25" fill="#cad5e8">{scope}</text>',
+        '<path d="M54 114H1146M418 150v72M782 150v72" stroke="#344156" stroke-width="2"/>',
+    ]
+    # Use cumulative boundaries so the segments fill the bar exactly, even after rounding.
+    offset = 0
+    for i, (key, color) in enumerate(metrics):
+        count = counts[key]
+        x = 54 + i * 364 + (40 if i else 0)
+        size = min(86, 340 // len(str(count)))
+        parts.append(f'<text x="{x}" y="215" font-size="{size}" font-weight="bold" fill="{color}">{count}'
+                     f'<tspan dx="16" font-size="32" font-weight="normal" fill="#e2e9f5">{key}</tspan></text>')
+        if count:
+            start = round(1092 * offset / total)
+            offset += count
+            end = round(1092 * offset / total)
+            parts.append(f'<rect x="{54 + start}" y="253" width="{end - start}" height="12" fill="{color}"/>')
+
+    parts.append('<rect x="54" y="301" width="1092" height="238" rx="18" fill="#182336"/>')
+    if counts["fail"]:
+        # Canonical order keeps the same examples when the input mapping is reordered.
+        failures = ((agent, tid, cell) for agent, row in sorted(res.items())
+                    for tid, cell in sorted(row.items()) if cell["status"] == "fail")
+        top = 349 + 25 * max(0, 3 - counts["fail"])
+        parts.append(f'<text x="84" y="{top}" font-size="27" font-weight="bold">Failed checks</text>')
+        if counts["fail"] > 3:
+            parts.append(f'<text x="1116" y="348" text-anchor="end" font-size="22" fill="#adb9d0">3 of {counts["fail"]} shown</text>')
+        for i, (agent, tid, cell) in enumerate(islice(failures, 3)):
+            y = top + 55 + i * 50
+            prefix = f"{_card_line(agent, 20)} / " if len(res) > 1 else ""
+            detail = _card_line(prefix + cell.get("detail", ""), 61)
+            parts.append(f'<g font-family="{mono}" font-size="22">'
+                         f'<text x="84" y="{y}" fill="#ff9993" font-weight="bold">{html.escape(_card_line(tid, 10))}</text>'
+                         f'<text x="254" y="{y}" fill="#dce5f3">{html.escape(detail)}</text></g>')
+    else:
+        message = "All measured checks passed" if counts["pass"] else "No checks measured"
+        parts.append(f'<text x="600" y="433" text-anchor="middle" font-size="36" font-weight="bold">{message}</text>')
+    parts.append('<path d="M56 578l10 10-10 10m17 0h14" fill="none" stroke="#50e3b5" stroke-width="3" stroke-linecap="round"/>')
+    parts.append(f'<text x="106" y="597" font-family="{mono}" font-size="23" fill="#cad5e8">pip install agentest-ai</text>')
+    if skipped:
+        parts.append(f'<text x="1146" y="597" text-anchor="end" font-size="22" fill="#adb9d0">{skipped}</text>')
+    return "\n".join(parts) + "\n</svg>\n"
 
 
 def standards_map() -> dict:
