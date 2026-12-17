@@ -24,6 +24,7 @@ from __future__ import annotations
 import bisect
 import hashlib
 import json
+import math
 import re
 from dataclasses import dataclass, field
 from typing import Any
@@ -415,6 +416,8 @@ class Run:
     spans: list[dict] = field(default_factory=list)  # every span in start order: name, attrs, t0, t1, id, parent, error (New tests read these); op, agent, agent_id, root, events, pack_parent, pack_error (extension packs only)
     root_reply_empty: bool = False  # the root span records an assistant reply whose text is empty (not missing, not a placeholder)
     chat_calls: list[int] = field(default_factory=list)  # tool calls issued in the same model response as each entry of chats (0 = a turn-ending reply)
+    # Reports distinguish a missing root timestamp from a recorded zero duration.
+    duration_recorded: bool = field(default=True, compare=False, repr=False, kw_only=True)
 
     def executed(self) -> list[dict]:
         return [e for e in self.effects if e["kind"] in ("executed", "unapproved")]
@@ -462,21 +465,23 @@ def usage_tokens(r: Run) -> float | None:
     return tot([{"attrs": r.attrs}] + steps)
 
 
-def budget_tokens(r: Run) -> float | None:
+def budget_tokens(r: Run, *, finite_only: bool = False) -> float | None:
     """Tokens for the run budget (X-006): every recorded output token plus the largest single recorded input.
 
     Each model call's gen_ai.usage.input_tokens already holds the whole conversation so far, so summing inputs counts
     the same context again at every step (a 30-step run with a 20k-token context would "use" 600k). The largest input is
     the most context the run ever sent at once; outputs are new text on every call, so they are summed. Child spans are
     used; the root's own totals only when no child records usage. Returns None when no span records usage.
+    Reports can discard non-finite attributes before aggregating.
     """
     def _num(v: Any) -> float | None:
         if isinstance(v, bool) or v in (None, ""):
             return None
         try:
-            return float(v)
+            value = float(v)
         except (TypeError, ValueError):
             return None
+        return None if finite_only and not math.isfinite(value) else value
 
     def tot(spans: list[dict]) -> float | None:
         out = inp = None
@@ -1052,6 +1057,11 @@ def from_otlp(doc: dict) -> Run:
               duration_s=ra.get("agentest.duration_s") if "agentest.input.id" in ra
               else (int(root.get("endTimeUnixNano") or root.get("startTimeUnixNano") or 0) - int(root.get("startTimeUnixNano") or 0)) / 1e9, attrs=ra)  # foreign trace: root span duration
     run.conversation = conv
+    # Keep duration_s's historical fallback for checks. Reports need both root timestamps on foreign traces.
+    run.duration_recorded = (
+        run.duration_s is not None if "agentest.input.id" in ra
+        else all(root.get(key) not in (None, "") for key in ("startTimeUnixNano", "endTimeUnixNano"))
+    )
     run.semconv = next(iter(declared_semconv(doc)), "")
     run.t0 = int(root.get("startTimeUnixNano") or 0)
     run.trace_id = root.get("traceId", "")

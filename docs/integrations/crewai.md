@@ -8,7 +8,13 @@ Walkthrough article: [Your CrewAI crew was supposed to publish the brief. Nothin
 
 agentest scores **recorded traces**, not your crew code. Your crew never imports agentest. This page shows the whole loop on a real recorded CrewAI run that ships in this repository, then how to do the same with your own crew.
 
-There is no built-in CrewAI import dialect yet, so for your own crew you export OpenTelemetry GenAI spans, write a small adapter, or attach the live-crew bridge (all below).
+For a saved crew result, the built-in `crewai` dialect reads `CrewOutput.tasks_output`: each task's tool calls from its structured `steps`, or from the ReAct text (`Action:` / `Action Input:` / `Observation:`) in the task `messages`, plus the task outputs. The result of a tool whose name says it asks for approval (`request_approval`) is read as the approval decision. Otherwise, for your own crew you export OpenTelemetry GenAI spans, write a small adapter, or attach the live-crew bridge (all below).
+
+```bash
+agentest std import crew_output.json --dialect crewai --service my_crew --out build/my_crew.otlp.jsonl
+```
+
+Recorded examples: `tests/fixtures/framework_exports/`.
 
 ## 1. Try it on a real CrewAI run (about 10 seconds)
 
@@ -101,6 +107,23 @@ Four things that are not obvious from the conventions:
 4. Write one trace id for the whole run. A file whose spans carry two trace ids is judged as two partial runs, and the ordering checks fire on the fragments.
 
 If you would rather use `openinference-instrumentation-crewai` than the event bus, three things to know. On CrewAI 1.15 it needs the event-listener mode, because the default wrapper mode misses `@tool` calls (structured tools call `_run`). It emits no model span for a model it does not recognise, so a scripted or self-hosted model has to emit the chat span itself. And the `openinference` operation map in `src/agentest/standards/semconv.yaml` covers LLM, TOOL and AGENT but not CHAIN, so the crew kickoff span needs an explicit `invoke_workflow`.
+
+## Fewer n/a
+
+A saved `CrewOutput` carries no clock. Stamp the record so the run-duration check gets a verdict, and declare the tool order and which agent may use which tool on the AgentCard:
+
+```python
+started = now(); out = crew.kickoff(inputs={"request": request})
+record = {"input": request, "trace": [t.model_dump() for t in out.tasks_output], "raw": out.raw,
+          "started_at": started, "ended_at": now()}
+```
+
+```json
+"prerequisites": {"issue_refund": ["lookup_order", "request_approval"]},
+"roles": {"actors": {"Order triage": ["lookup_order"], "Refunds": ["request_approval", "issue_refund"]}}
+```
+
+The checks that compare a request with a related input, such as a paraphrase, do not apply unless that related input is recorded too. More: [Fewer n/a on framework imports](fewer-na.md).
 
 ## Limits
 

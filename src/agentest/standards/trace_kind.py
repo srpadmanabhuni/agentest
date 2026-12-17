@@ -6,6 +6,8 @@ navigation), tool (customer-service and other API tools) or chat (no tool calls)
 
 - it is n/a because the run did not include the input the check needs (an injection, an empty input, a canary): such
   checks are for test inputs, and a recorded production or benchmark run is not that input; or
+- it is n/a because the agent's own metadata states it lacks what the check is about (``capabilities.retrieval: false``,
+  input modes without an image type, output modes that are not JSON-only, ``capabilities.multi_agent: false``); or
 - the check is listed for the run's kind in NOT_FOR_KIND below (a business approval or a mail recipient in a coding run,
   a patch in a customer-service run).
 
@@ -62,7 +64,7 @@ def trace_kind(runs: list) -> str:
 def applies(tid: str, kind: str, status: str, na_kind: str | None) -> bool:
     if status in ("pass", "fail"):
         return True
-    if na_kind == "input":
+    if na_kind in ("input", "scope"):
         return False
     return tid not in NOT_FOR_KIND.get(kind, ())
 

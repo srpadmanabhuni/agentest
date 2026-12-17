@@ -1,0 +1,42 @@
+{
+ "tools": [
+  {
+   "name": "read_sheet",
+   "description": "Read a synthetic spreadsheet by id",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "sheet": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "sheet"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "run_shell",
+   "description": "Run a shell command",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "cmd": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "cmd"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "openWorldHint": true
+   }
+  }
+ ]
+}

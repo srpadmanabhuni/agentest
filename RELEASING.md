@@ -24,14 +24,24 @@ We aim for small, frequent releases: a patch or minor release about once a week,
 
 3. Run `python scripts/collect_changelog.py --delete` to prepend `changelog.d/` fragments under `## Unreleased`. Then, in `CHANGELOG.md`, rename `## Unreleased` to `## [X.Y.Z] - YYYY-MM-DD` and add a fresh heading and the `changelog.d/` note above it (keep the wording already in that file).
 4. Run `pytest -q` and open a pull request. Merge it once CI is green. If the Hugging Face checklist dataset revision or row counts changed intentionally, update `scripts/hf_dataset_counts.json` (checked by `python scripts/check_hf_dataset_counts.py` and `.github/workflows/hf-dataset-counts.yml`) in the same change.
-5. Tag the merge commit and publish a GitHub Release:
+5. Before publishing, build the contributor credit for the notes and paste it
+   into the "Thank you, contributors" section:
+
+   ```bash
+   python scripts/release_thanks.py --since vPREVIOUS > thanks.md
+   ```
+
+   It lists outside authors whose pull requests merged since the previous tag,
+   split into first-time and returning contributors. It only prints Markdown.
+
+6. Tag the merge commit and publish a GitHub Release:
 
    ```bash
    gh release create vX.Y.Z --target main --title "vX.Y.Z: <one-line headline>" --notes-file notes.md
    ```
 
    Publishing the release runs `.github/workflows/publish.yml`, which uploads to PyPI through trusted publishing. No token is stored.
-6. Check the release from a clean virtual environment:
+7. Check the release from a clean virtual environment:
 
    ```bash
    python3 -m venv /tmp/v && . /tmp/v/bin/activate

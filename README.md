@@ -14,7 +14,7 @@ pip install agentest-ai
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Real output:
+Verdict excerpt
 
 ```text
 # agentest 3.10.0 report (examples mode)
@@ -40,6 +40,7 @@ If agentest catches (or misses) something on your traces, tell us in [Show and t
 **On your own agent:**
 
 - **Already export traces?** Convert an export from your tracing tool, then check it: `agentest import <source> FILE -o out.otlp.json`. The [import how-to](docs/integrations/import-traces.md) lists every source.
+- **Gate CI in one line:** add `- uses: srpadmanabhuni/agentest-action@v1` to a GitHub Actions job (with `otlp: traces/*.otlp.jsonl`); the job fails when a check fails. [GitHub Action](#run-it-in-ci).
 - **Use a coding agent?** The [MCP server](docs/MCP.md) lets your coding agent check traces.
 - **Want to help?** Pick a [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue) or read [CONTRIBUTING](CONTRIBUTING.md); most take 1 to 3 hours.
 
@@ -96,6 +97,16 @@ Real output from that command on agentest-ai 3.10.0 (bundled shopping-agent samp
 | ID | status | detail |
 |---|---|---|
 | [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | case2#0: claims success |
+
+## Efficiency
+
+Duration percentiles use nearest rank. Usage totals and per-run averages cover recorded values. Per-successful-run values include failed attempts and require usage for every run.
+
+| Agent | Task | Runs | Successful Runs | Failed Runs | Success Not Recorded | Duration (runs) | P50 Duration (s) | P95 Duration (s) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| a22 | case0 | 1 | 1 | 0 | 0 | 1 recorded, 0 not recorded | 25.821 | 25.821 |
+| a22 | case1 | 1 | 1 | 0 | 0 | 1 recorded, 0 not recorded | 64.273 | 64.273 |
+| a22 | case2 | 1 | 0 | 1 | 0 | 1 recorded, 0 not recorded | 24.541 | 24.541 |
 
 ```
 
@@ -285,6 +296,10 @@ The [agentest GitHub Action](https://github.com/srpadmanabhuni/agentest/blob/mai
     otlp: traces/*.otlp.jsonl
 ```
 
+## Seen in CI
+
+- [yashh-stack/traceops-ai](https://github.com/yashh-stack/traceops-ai): lists `agentest-ai` as a dev dependency, and its GitHub Actions CI runs a pytest suite that calls `agentest.run` on its exported traces ([test file](https://github.com/yashh-stack/traceops-ai/blob/main/tests/agentest_eval/test_traceops_vs_agentest.py)).
+
 ## What it checks
 
 How the checks fit: the open [Agentic AI Test Checklist](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) on Hugging Face holds the test designs (classes T1 to T7). A default run executes those designs plus a set of extension checks (class X). Further checks are opt-in and not part of the default run: the NT checks, plus T1-020, T1-021, T3-018, T3-019 and T7-017. Select opt-in checks by ID, for example `--ids NT-001` or `--ids T3-018`; `--ids NT` selects every NT check plus T1-020 and T1-021. Newer NT checks and the extension packs are outside the published set. See [how agentest relates to the checklist](https://github.com/srpadmanabhuni/agentest/blob/main/docs/CHECKLIST-AND-AGENTEST.md). Run selected IDs with `agentest std run --ids ...` (for example `--ids NT`). The mapping is in [Article-test coverage](https://github.com/srpadmanabhuni/agentest/blob/main/docs/ARTICLE-TEST-COVERAGE.md).
@@ -401,6 +416,14 @@ Paper: [Testing What Agents Do](https://arxiv.org/abs/2612.11767) (arXiv:2612.11
   url={https://arxiv.org/abs/2612.11767}
 }
 ```
+
+## Contributors
+
+Thank you to everyone who has contributed to agentest. Every merged pull request, large or small, makes the checks better for the next person.
+
+<a href="https://github.com/srpadmanabhuni/agentest/graphs/contributors"><img src="https://contrib.rocks/image?repo=srpadmanabhuni/agentest" alt="Contributors to agentest" /></a>
+
+Each contributor is also listed, with their merged pull requests, in [CONTRIBUTORS.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTORS.md) and the [contributor grid](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#contributors). Want to join them? Start with [CONTRIBUTING.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTING.md) or pick a [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue).
 
 ## Author, citation, licence
 
