@@ -67,7 +67,7 @@ tool named in `governance.escalation.handoffTool` / `escalation.tools` on the ca
 ## Importing recorded LangGraph message lists
 
 Dialect: `langgraph_msgs`. Each episode is one JSON object with a `trace` array of
-messages (`human` / `ai` / `tool`, optional `tool_calls`). A mapping file points at
+messages (`human` / `ai` / `tool`, optional `tool_calls`). The `trace` can also be the list that `messages_to_dict(state["messages"])` returns (each message `{"type": "ai", "data": {...}}`), and a bare `messages_to_dict` list, or `{"messages": [...]}`, is read as one run. A tool result whose message has `status: "error"` marks that call failed; when the record has no mapped `output.final_answer`, the last assistant message with text is the reply; and the result of a tool whose name says it asks for approval (`request_approval`) is read as the approval decision. A mapping file points at
 observation fields and input labels — see
 [`examples/langgraph_import/import/map.json`](../../examples/langgraph_import/import/map.json).
 
@@ -104,6 +104,21 @@ Add `--trace-format` to `agentest std import` to also write the run-level attrib
 
 The spans keep the replay clock and the verdicts do not change. A LangGraph `thread_id` in the input is already read
 as the conversation id.
+
+## Fewer n/a
+
+`messages_to_dict` carries no clock. Stamp the record you save so the run-duration check gets a verdict, and declare the order your tools must follow on the AgentCard:
+
+```python
+started = now(); state = graph.invoke({"messages": [("user", request)]})
+record = {"input": request, "trace": messages_to_dict(state["messages"]), "started_at": started, "ended_at": now()}
+```
+
+```json
+"prerequisites": {"refund": ["request_approval"]}
+```
+
+A single graph that never hands off can say `"capabilities": {"multi_agent": false}` so the handoff checks do not apply. The checks that compare a request with a related input, such as a paraphrase, do not apply unless that related input is recorded too. More: [Fewer n/a on framework imports](fewer-na.md).
 
 ## What this example deliberately is not
 

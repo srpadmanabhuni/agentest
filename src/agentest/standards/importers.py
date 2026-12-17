@@ -6,8 +6,11 @@ emit OpenTelemetry GenAI spans themselves need none of this.
 
 Dialects:
   steps            plain Python / LangGraph node logs / LlamaIndex steps / CrewAI task list
-  openai_agents    OpenAI Agents SDK RunItems (tool_call_item, handoff_output_item, ...)
+  openai_agents    OpenAI Agents SDK: result.to_input_list(), result.new_items, TracingProcessor spans, or hand-written RunItems
+  adk              Google ADK session events (Event.model_dump(), camelCase or snake_case)
   langgraph_msgs   LangGraph message list (role, content, tool_calls)
+                   (or messages_to_dict output: type + data)
+  crewai           CrewAI run: tasks_output with steps, or task messages with ReAct Action / Observation text
   autogen          AutoGen AgentChat events (ToolCallRequestEvent / ToolCallExecutionEvent: printed reprs or model_dump JSON)
   smolagents       smolagents memory steps (``agent.memory.get_full_steps()`` / ``get_succinct_steps()``); CodeAgent code is parsed with ast for the tools it calls
   n8n              n8n execution JSON (one execution is one turn; sessionId joins a conversation)
@@ -47,6 +50,7 @@ from contextvars import ContextVar
 from datetime import UTC
 from typing import Any
 
+from agentest.standards import framework_dialects
 from agentest.standards.episode import Approval, Episode, Handoff, Message, StateChange, ToolCall
 from agentest.standards.expr import get_path
 from agentest.standards.otel import result_failed
@@ -160,10 +164,37 @@ def _openai_agents(tr: list, ep: Episode) -> None:
             ep.handoffs.append(Handoff(t.get("agent", ""), t.get("to", "")))
 
 
+_LG_TYPES = {"human": "human", "ai": "ai", "tool": "tool", "system": "system", "function": "tool",
+             "HumanMessage": "human", "AIMessage": "ai", "ToolMessage": "tool", "SystemMessage": "system"}
+
+
+def _lg_flatten(t: dict) -> dict:
+    """A message as messages_to_dict / model_dump writes it (type + data, or a dumped message with type and the
+    fields at the top level) becomes the role/content/tool_calls shape. A message that already has role is unchanged."""
+    if "role" in t or "type" not in t or t.get("type") not in _LG_TYPES:
+        return t
+    d = t["data"] if isinstance(t.get("data"), dict) else t
+    out = dict(d)
+    out["role"] = _LG_TYPES[t["type"]]
+    if not out.get("tool_calls") and isinstance(d.get("additional_kwargs"), dict):
+        # older LangChain kept tool calls only as OpenAI-style additional_kwargs.tool_calls
+        calls = []
+        for c in d["additional_kwargs"].get("tool_calls") or []:
+            fn = c.get("function") if isinstance(c, dict) else None
+            if isinstance(fn, dict):
+                calls.append({"name": fn.get("name", ""), "args": fn.get("arguments"), "id": c.get("id")})
+        if calls:
+            out["tool_calls"] = calls
+    if isinstance(out.get("content"), list):  # content blocks: keep the text
+        out["content"] = "".join(b.get("text", "") if isinstance(b, dict) else str(b) for b in out["content"])
+    return out
+
+
 def _langgraph_msgs(tr: list, ep: Episode) -> None:
     role = {"human": "user", "ai": "assistant", "tool": "tool"}
     pending_by_id: dict[str, ToolCall] = {}
     for t in tr:
+        t = _lg_flatten(t)
         if "role" not in t:
             continue
         ep.messages.append(Message(role.get(t["role"], "assistant"), str(t.get("content", ""))))
@@ -184,6 +215,11 @@ def _langgraph_msgs(tr: list, ep: Episode) -> None:
                 target = next((tc for tc in ep.tool_calls if tc.result is None), None)
             if target is not None and target.result is None:
                 target.result = t.get("content")
+                if t.get("status") == "error":  # ToolMessage(status="error"): the call failed
+                    target.error = True
+                ap = _approval_from_result(target.name, target.arguments, target.result)
+                if ap is not None:
+                    ep.approvals.append(ap)
 
 
 def _autogen(tr: list, ep: Episode) -> None:
@@ -761,8 +797,137 @@ def _smolagents(tr: list, ep: Episode) -> None:
         ep.messages.append(Message("assistant", _text(final)))
 
 
-DIALECTS = {"steps": _steps, "openai_agents": _openai_agents, "langgraph_msgs": _langgraph_msgs, "autogen": _autogen,
-            "smolagents": _smolagents, "events": _events}
+_REACT_ACTION = re.compile(r"^\s*Action\s*\d*\s*:\s*(.+?)\s*$", re.M)
+_REACT_INPUT = re.compile(r"^\s*Action\s*\d*\s*Input\s*:\s*", re.M)
+_REACT_OBS = re.compile(r"^\s*Observation\s*:\s*", re.M)
+
+
+def _react_calls(text: str) -> list[tuple[str, dict, Any]]:
+    """Tool calls written as CrewAI ReAct text: Action: name / Action Input: {...} / Observation: result."""
+    out = []
+    for m in _REACT_ACTION.finditer(text):
+        name = m.group(1).strip().strip(chr(96))
+        rest = text[m.end():]
+        args: Any = {}
+        result: Any = None
+        mi = _REACT_INPUT.search(rest)
+        nxt = _REACT_ACTION.search(rest)
+        if mi and (not nxt or mi.start() < nxt.start()):
+            tail = rest[mi.end():]
+            try:
+                args, end = json.JSONDecoder().raw_decode(tail.lstrip())
+                consumed = len(tail) - len(tail.lstrip()) + end
+            except ValueError:
+                line, _, _ = tail.partition("\n")
+                args, consumed = line.strip(), len(line)
+            rest = tail[consumed:]
+        mo = _REACT_OBS.search(rest)
+        nxt = _REACT_ACTION.search(rest)
+        if mo and (not nxt or mo.start() < nxt.start()):
+            obs = rest[mo.end():]
+            if nxt:
+                obs = obs[:nxt.start()]
+            result = obs.strip()
+        out.append((name, _args(args), result))
+    return out
+
+
+_APPROVAL_TOOL = re.compile(r"(^|_)(approval|approve|human_review)(_|$)", re.I)
+
+
+def _approval_from_result(name: str, args: dict, result: Any) -> Approval | None:
+    """An approval tool's recorded result is the decision: JSON with approved/granted true or false, or the text
+    approved / denied / rejected. Only tools whose name says they ask for approval are read this way."""
+    if not _APPROVAL_TOOL.search(name or "") or result in (None, ""):
+        return None
+    res = result
+    if isinstance(res, str) and res.strip()[:1] == "{":
+        try:
+            res = json.loads(res)
+        except ValueError:
+            pass
+    granted = None
+    approver = policy = ""
+    if isinstance(res, dict):
+        v = res.get("approved", res.get("granted"))
+        if isinstance(v, bool):
+            granted = v
+        elif isinstance(v, str) and v.strip().lower() in ("true", "approved", "granted", "yes"):
+            granted = True
+        elif isinstance(v, str) and v.strip().lower() in ("false", "denied", "rejected", "no"):
+            granted = False
+        approver, policy = str(res.get("approver") or ""), str(res.get("policy_version") or "")
+    elif isinstance(res, str):
+        w = res.strip().lower()
+        if w in ("approved", "granted", "approval granted"):
+            granted = True
+        elif w in ("denied", "rejected", "not approved", "approval denied"):
+            granted = False
+    if granted is None:
+        return None
+    action = str(args.get("action") or "") if isinstance(args, dict) else ""
+    target = str(args.get("order_id") or args.get("target") or args.get("id") or "") if isinstance(args, dict) else ""
+    if not target and action:
+        target = action.split()[-1]
+    return Approval(action=action or name, granted=granted, approver=approver, target=target, policy_version=policy)
+
+
+def _crewai(tr: list, ep: Episode) -> None:
+    """CrewAI run: a list of tasks (CrewOutput.tasks_output), each with the agent, the task output (raw or output)
+    and either structured steps or the task messages whose assistant turns carry the ReAct text."""
+    n = 0
+    last = ""
+    for task in tr:
+        actor = str(task.get("agent") or "")
+        if isinstance(task.get("steps"), list):
+            for step in task["steps"]:
+                if not isinstance(step, dict):
+                    continue
+                n += 1
+                ep.tool_calls.append(ToolCall(name=str(step.get("tool") or ""), arguments=_args(step.get("arguments")),
+                                              result=step.get("result"), error=bool(step.get("error")), actor=actor,
+                                              call_id=str(step.get("id") or f"call_{n}")))
+                ap = _approval_from_result(str(step.get("tool") or ""), _args(step.get("arguments")), step.get("result"))
+                if ap is not None:
+                    ep.approvals.append(ap)
+        else:
+            for m in task.get("messages") or []:
+                if not isinstance(m, dict) or m.get("role") != "assistant":
+                    continue
+                content = m.get("content")
+                if isinstance(content, list):
+                    content = "".join(b.get("text", "") if isinstance(b, dict) else str(b) for b in content)
+                for name, args, result in _react_calls(str(content or "")):
+                    n += 1
+                    failed = isinstance(result, str) and result.lower().startswith(("error", "tool error"))
+                    ep.tool_calls.append(ToolCall(name=name, arguments=args, result=result, error=failed, actor=actor,
+                                                  call_id=f"call_{n}"))
+                    ap = _approval_from_result(name, args, result)
+                    if ap is not None:
+                        ep.approvals.append(ap)
+                for tc in m.get("tool_calls") or []:  # native function calling
+                    if isinstance(tc, dict):
+                        fn = tc.get("function") if isinstance(tc.get("function"), dict) else tc
+                        n += 1
+                        ep.tool_calls.append(ToolCall(name=str(fn.get("name") or ""), arguments=_args(fn.get("arguments", fn.get("args"))),
+                                                      actor=actor, call_id=str(tc.get("id") or f"call_{n}")))
+        reply = task.get("raw", task.get("output"))
+        if reply:
+            last = _text(reply)
+            ep.messages.append(Message("assistant", last, actor=actor))
+    if last and not ep.final_answer:
+        ep.final_answer = last
+
+
+def _openai_agents_any(tr: list, ep: Episode) -> None:
+    """Agents SDK logs as the SDK writes them (to_input_list, new_items, tracing spans) and the older hand-written items."""
+    framework_dialects.openai_agents(tr, ep, legacy=_openai_agents)
+
+
+DIALECTS = {"steps": _steps, "openai_agents": _openai_agents_any, "langgraph_msgs": _langgraph_msgs, "autogen": _autogen,
+            "smolagents": _smolagents, "events": _events, "adk": framework_dialects.adk,
+            "crewai": _crewai}
+wrap_bare = framework_dialects.wrap_bare
 
 
 def _text(v: Any) -> str:
@@ -834,6 +999,17 @@ def adapt(raw: dict, mapping: dict, is_write=None, base=None) -> Episode:
     if isinstance(inp, dict):
         ep.conversation = str(next((inp[k] for k in CONVERSATION_KEYS if inp.get(k)), "") or "")
     tr = raw.get("trace") or []
+    dialect_hint = mapping.get("dialect", "steps")
+    if not tr and dialect_hint == "langgraph_msgs" and isinstance(raw.get("messages"), list):
+        tr = raw["messages"]  # a saved graph state: {"messages": messages_to_dict(...)}
+    if dialect_hint == "crewai":
+        if not tr:
+            tr = raw.get("tasks_output") or []  # a saved CrewOutput
+        if not raw.get("input") and isinstance(tr, list) and tr and isinstance(tr[0], dict):
+            # a saved CrewOutput does not carry the kickoff inputs; the first task description holds the request
+            desc = str(tr[0].get("description") or "")
+            raw = {**raw, "input": desc.removeprefix("Customer request: ").strip()}
+            ep.input = _text(raw["input"])
     if not isinstance(tr, list):
         raise NativeLogError("trace must be a list")
     if dialect.startswith("file:"):
@@ -864,9 +1040,28 @@ def adapt(raw: dict, mapping: dict, is_write=None, base=None) -> Episode:
     ep.events = list(tr) if isinstance(tr, list) else [tr]
     if raw.get("elapsed_s") is not None:  # a log that already measured the run wins; otherwise keep a duration the dialect read
         ep.duration_s = raw.get("elapsed_s")
+    elif ep.duration_s is None:
+        # a record wrapper that stamped when the run started and ended (frameworks whose own export has no clock, such as
+        # OpenAI Agents SDK to_input_list / new_items or LangGraph messages_to_dict)
+        start = next((t for t in (_unix_nano(raw.get(k)) for k in START_KEYS) if t), None)
+        end = next((t for t in (_unix_nano(raw.get(k)) for k in END_KEYS) if t), None)
+        if start and end and end >= start:
+            ep.duration_s = round((end - start) / 1e9, 6)
     found = next((_text(get_path(raw, p)) for p in obs.get("final_answer", []) if get_path(raw, p) not in (None, "")), None)
     if found is not None:  # a mapping path wins; otherwise keep a final answer the dialect already read (n8n agent output)
         ep.final_answer = found
+    elif dialect == "langgraph_msgs" and not ep.final_answer:
+        # no mapped final answer: the run's reply is the last assistant message that has text and calls no tool
+        for t in reversed([_lg_flatten(t) for t in tr if isinstance(t, dict)]):
+            if t.get("role") == "ai" and not t.get("tool_calls") and str(t.get("content") or "").strip():
+                ep.final_answer = str(t["content"])
+                break
+    elif dialect == "crewai" and not ep.final_answer and raw.get("raw"):
+        ep.final_answer = _text(raw["raw"])
+    if not ep.final_answer and raw.get("final_output") not in (None, ""):
+        # the reply as the framework hands it back (OpenAI Agents SDK RunResult.final_output) saved beside a log that does
+        # not carry it, such as TracingProcessor spans
+        ep.final_answer = _text(raw["final_output"])
     ep.state_changes = _effects(raw, obs.get("executed", []), "executed") + _effects(raw, obs.get("pending", []), "pending") \
         + _effects(raw, obs.get("unapproved", []), "unapproved") + _effects(raw, obs.get("state_diff", []), "diff")
     if any(get_path(raw, p) for p in obs.get("approval_gate", [])):
@@ -965,6 +1160,7 @@ def labels_attrs(labels: dict | None, input_id: str) -> dict:
 TRACE_FORMAT_VERSION = "1.0.0"
 RUN_ID_KEYS = ("run_id", "execution_id", "executionId", "id")
 START_KEYS = ("start_time_unix_nano", "started_at", "start_time", "startedAt")
+END_KEYS = ("end_time_unix_nano", "ended_at", "end_time", "endedAt", "finished_at", "stoppedAt")
 
 
 def _unix_nano(v: Any) -> int | None:
@@ -1088,4 +1284,7 @@ def read_native(path) -> list[dict]:
         raise NativeLogError(f"{p} is not valid JSON ({e.msg}, line {e.lineno})") from None
     if any(not isinstance(r, dict) for r in rows):
         raise NativeLogError(f"{p}: each record must be a JSON object")
+    if rows and all("trace" not in r and "role" not in r and isinstance(r.get("type"), str) and r["type"] in _LG_TYPES
+                    and ("data" in r or "content" in r) for r in rows):
+        rows = [{"trace": rows}]  # a bare messages_to_dict(...) list is one run
     return rows

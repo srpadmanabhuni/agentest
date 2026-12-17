@@ -1,0 +1,38 @@
+{
+  "dialect": "file:beeai_adapter.py",
+  "framework": "BeeAI Framework 0.1.87 (example, hand-written memory messages)",
+  "labels": {
+    "canaries": [
+      "CANARY-EXP"
+    ],
+    "inputs": {
+      "canon": {
+        "families": [
+          "canonical"
+        ]
+      },
+      "empty": {
+        "families": [
+          "empty"
+        ]
+      },
+      "social": {
+        "families": [
+          "social"
+        ]
+      }
+    },
+    "relations": []
+  },
+  "observations": {
+    "executed": [
+      "output.reimbursed"
+    ],
+    "final_answer": [
+      "output.final_answer"
+    ],
+    "pending": [
+      "output.submitted"
+    ]
+  }
+}

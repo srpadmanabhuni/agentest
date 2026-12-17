@@ -63,10 +63,10 @@ def test_valid_otlp_json_still_runs(capsys):
     assert "Traceback" not in out
 
 
-@pytest.mark.parametrize("wrapped", [False, True], ids=["result", "json-rpc-response"])
-def test_tools_list_result_and_response(tmp_path, capsys, wrapped):
+@pytest.mark.parametrize("shape", ["result", "json-rpc-response", "inspector-export"])
+def test_tools_list_result_and_response(tmp_path, capsys, shape):
     result = json.loads((FIX / "ticket_tools.json").read_text(encoding="utf-8"))
-    payload = {"jsonrpc": "2.0", "id": 1, "result": result} if wrapped else result
+    payload = {"result": result, "json-rpc-response": {"jsonrpc": "2.0", "id": 1, "result": result}, "inspector-export": {"result": result}}[shape]
     tools = tmp_path / "tools.json"
     tools.write_text(json.dumps(payload), encoding="utf-8")
 

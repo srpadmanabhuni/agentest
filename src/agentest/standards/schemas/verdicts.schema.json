@@ -92,7 +92,7 @@
           },
           "na_cause": {
             "type": "string",
-            "description": "What an n/a is waiting for. Optional within /1; present only on n/a. Values: declaration (a fact the agent's own metadata must state), related_inputs (related test inputs such as a metamorphic relation), framework (something a framework or harness emits), signal (anything else the trace does not carry yet), input (the run did not include the test input), kind (the check does not fit this trace kind), config (disabled by configuration)."
+            "description": "What an n/a is waiting for. Optional within /1; present only on n/a. Values: declaration (a fact the agent's own metadata must state), related_inputs (related test inputs such as a metamorphic relation), framework (something a framework or harness emits), signal (anything else the trace does not carry yet), input (the run did not include the test input), scope (the agent's own metadata rules the check out, such as capabilities.retrieval false), kind (the check does not fit this trace kind), config (disabled by configuration)."
           }
         }
       }
@@ -138,6 +138,22 @@
           "success_rate_se": {
             "type": "number",
             "minimum": 0
+          },
+          "false_completions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unverified": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "false_completion_rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
           },
           "note": {
             "type": "string"

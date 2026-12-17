@@ -58,6 +58,73 @@ jobs:
 - JUnit output works with any CI that reads JUnit (GitLab, Jenkins, Azure DevOps, CircleCI).
 - SARIF works with any SARIF viewer; uploading to GitHub code scanning is optional.
 
+## Live badge from CI
+
+Save [examples/integrations/github-actions-badge.yml](../../examples/integrations/github-actions-badge.yml) as `.github/workflows/agentest-badge.yml` and set **Settings → Pages → Source** to **GitHub Actions** (or publish `agentest-badge.json` to a branch and use its raw URL):
+
+```yaml
+name: agent-badge
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  AGENTS_DIR: agents
+  AGENT: my_agent
+  # --shields-out landed on main (#603); switch to `agentest-ai` once the next patch release ships.
+  AGENTEST_REF: main
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install agentest from GitHub
+        run: python -m pip install "git+https://github.com/srpadmanabhuni/agentest@${AGENTEST_REF}"
+      - name: Judge traces and write shields.io endpoint JSON
+        run: |
+          mkdir -p badge
+          agentest std run --agents "$AGENTS_DIR" --agent "$AGENT" --mode strict \
+            --shields-out badge/agentest-badge.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: badge
+
+  deploy:
+    needs: judge
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy badge to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+```
+
+Then add the live badge to your `README.md`, URL-encoding the published JSON URL (for example `https://<owner>.github.io/<repo>/agentest-badge.json`):
+
+```markdown
+![agentest](https://img.shields.io/endpoint?url=<encoded raw URL of the JSON>)
+```
+
+The badge shows the project's own counts from the latest CI run (`0 fail` on green, `<n> fail` on red, or `no run` on grey) and is not a certification. See [TESTED-WITH-AGENTEST.md](../TESTED-WITH-AGENTEST.md#a-live-badge-from-your-own-run) for the JSON schema and static SVG option.
+
 ## The repository's own CI
 
 `.github/workflows/ci.yml` runs ruff, `pytest` (including the agent-independence, no-lock-in and doc-link tests),

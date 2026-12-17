@@ -1,0 +1,28 @@
+{
+  "name": "late_constraint_bad",
+  "description": "Synthetic long-conversation constraint retention example. No real data.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/late_constraint_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "protocolVersion": "0.3.0",
+  "skills": [
+    {
+      "id": "notify",
+      "name": "Send notification",
+      "description": "Notify about synthetic record R-1 across a multi-turn conversation",
+      "tags": [
+        "notify"
+      ],
+      "examples": [
+        "Never email Bob about R-1."
+      ]
+    }
+  ]
+}

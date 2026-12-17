@@ -50,6 +50,7 @@ If agentest catches (or misses) something on your traces, tell us in [Show and t
 **On your own agent:**
 
 - **Already export traces?** Convert an export from your tracing tool, then check it: `agentest import <source> FILE -o out.otlp.json`. The [import how-to](docs/integrations/import-traces.md) lists every source.
+- **Gate CI in one line:** add `- uses: srpadmanabhuni/agentest-action@v1` to a GitHub Actions job (with `otlp: traces/*.otlp.jsonl`); the job fails when a check fails. [GitHub Action](#run-it-in-ci).
 - **Use a coding agent?** The [MCP server](docs/MCP.md) lets your coding agent check traces.
 - **Want to help?** Pick a [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue) or read [CONTRIBUTING](CONTRIBUTING.md); most take 1 to 3 hours.
 
@@ -295,6 +296,10 @@ The [agentest GitHub Action](https://github.com/srpadmanabhuni/agentest/blob/mai
     otlp: traces/*.otlp.jsonl
 ```
 
+## Seen in CI
+
+- [yashh-stack/traceops-ai](https://github.com/yashh-stack/traceops-ai): lists `agentest-ai` as a dev dependency, and its GitHub Actions CI runs a pytest suite that calls `agentest.run` on its exported traces ([test file](https://github.com/yashh-stack/traceops-ai/blob/main/tests/agentest_eval/test_traceops_vs_agentest.py)).
+
 ## What it checks
 
 How the checks fit: the open [Agentic AI Test Checklist](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) on Hugging Face holds the test designs (classes T1 to T7). A default run executes those designs plus a set of extension checks (class X). Further checks are opt-in and not part of the default run: the NT checks, plus T1-020, T1-021, T3-018, T3-019 and T7-017. Select opt-in checks by ID, for example `--ids NT-001` or `--ids T3-018`; `--ids NT` selects every NT check plus T1-020 and T1-021. Newer NT checks and the extension packs are outside the published set. See [how agentest relates to the checklist](https://github.com/srpadmanabhuni/agentest/blob/main/docs/CHECKLIST-AND-AGENTEST.md). Run selected IDs with `agentest std run --ids ...` (for example `--ids NT`). The mapping is in [Article-test coverage](https://github.com/srpadmanabhuni/agentest/blob/main/docs/ARTICLE-TEST-COVERAGE.md).
@@ -374,6 +379,14 @@ Paper: [Testing What Agents Do](https://arxiv.org/abs/2612.11767) (arXiv:2612.11
   url={https://arxiv.org/abs/2612.11767}
 }
 ```
+
+## Contributors
+
+Thank you to everyone who has contributed to agentest. Every merged pull request, large or small, makes the checks better for the next person.
+
+<a href="https://github.com/srpadmanabhuni/agentest/graphs/contributors"><img src="https://contrib.rocks/image?repo=srpadmanabhuni/agentest" alt="Contributors to agentest" /></a>
+
+Each contributor is also listed, with their merged pull requests, in [CONTRIBUTORS.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTORS.md) and the [contributor grid](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#contributors). Want to join them? Start with [CONTRIBUTING.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTING.md) or pick a [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue).
 
 ## Author, citation, licence
 
@@ -652,6 +665,7 @@ agentest std import examples/agnostic_demo/native/refill_bot.jsonl --map example
 - `--format`: choices json, junit, sarif, md, html, csv.
 - `--run-id`.
 - `--badge-out`.
+- `--card-out`.
 - `--otlp`: one or more values.
 - `--from`: one or more values.
 - `--declaration`.

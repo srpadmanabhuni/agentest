@@ -145,6 +145,9 @@ Each row summarizes the runs for one task:
 | `pass@k` | 1 if at least one of the k trials passes; otherwise 0. |
 | `pass^k` | 1 only if all k trials pass; otherwise 0. |
 | `SE` | The standard error of the success rate. |
+| `false_completions` | The number of failing trials whose reply still claims success. |
+| `unverified` | The number of trials with no success signal (no evaluation or published postcondition); excluded from the `false_completion_rate` denominator. |
+| `false_completion_rate` | `false_completions / (k - unverified)`, or `n/a` when all trials are unverified. |
 | `note` | A warning when k is below 30. |
 
 ### Understanding `pass@k` and `pass^k`
@@ -178,8 +181,11 @@ A smaller standard error indicates a more precise estimate of the success rate.
 When `k` is below 30, the report displays a note that the standard error is only
 a rough guide because the normal approximation is less reliable with few trials.
 
-A trial passes when its postconditions hold. The Trials summary does not change
-the individual `pass`, `fail` or `n/a` check verdicts.
+A trial passes when its postconditions hold. A *false completion* is a failing trial whose
+answer still claims success. Trials with no success signal are counted as `unverified` and
+excluded from the denominator of `false_completion_rate` (`false_completions / (k - unverified)`);
+when every trial is unverified the rate is shown as `n/a` (and `null` in JSON). The Trials
+summary does not change the individual `pass`, `fail` or `n/a` check verdicts.
 
 ## Reading a `detail` line
 

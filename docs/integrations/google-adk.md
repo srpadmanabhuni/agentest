@@ -1,6 +1,40 @@
 # Google ADK
 
-Agentest can import recorded Google Agent Development Kit (ADK) events through a local mapping adapter. This lets you evaluate an ADK agent's recorded tool calls, responses, and assistant messages without running the ADK runtime during import.
+agentest judges what an ADK agent did, from its recorded session: tool calls, their arguments and order, transfers between agents, and what the agent said it did. Offline and deterministic, with no LLM judge.
+
+## Judge an ADK session (built-in `adk` dialect)
+
+Save the session ADK already keeps, then import it as it is:
+
+```python
+import json
+session = await runner.session_service.get_session(app_name=APP, user_id=USER, session_id=SID)
+json.dump(session.model_dump(mode="json", by_alias=True), open("session.json", "w"))
+```
+
+```shell
+agentest std import session.json --dialect adk --tools tools.json --out run.otlp.jsonl
+agentest std run --otlp run.otlp.jsonl --card agent-card.json --tools tools.json
+```
+
+The dialect reads the session's `events` (camelCase or snake_case keys, so `event.model_dump(mode="json")` works too):
+
+| Event field | Becomes |
+|---|---|
+| `content.parts[].functionCall` (`name`, `args`, `id`) | a tool call, made by the event's `author` |
+| `content.parts[].functionResponse` (matched on `id`, else on `name`) | that call's result; an `error` in the response or an `errorCode` on the event marks it failed |
+| `transfer_to_agent` call / `actions.transferToAgent` | a handoff from the author to that agent, not a tool call |
+| `content.parts[].text` from an agent | the agent's message; the last one is the final answer |
+| later `user` text events | user turns (multi-turn sessions) |
+| event `timestamp` | tool start and end times and the run's duration |
+
+Streamed partial events and thought parts are skipped. Several sessions: pass several files, or write one `{"input": ..., "trace": [events]}` record per JSONL line.
+
+The recorded sessions in [`tests/fixtures/framework_logs/adk/`](../../tests/fixtures/framework_logs/adk/) come from a real ADK run (agents, tools, transfer and runner are ADK's own; the model is scripted, so no API key is needed; `record_adk.py` re-records them). `tests/test_framework_dialects.py` checks their tool calls, transfer and verdicts.
+
+## Mapping-file route (older example)
+
+agentest can also import ADK events through a local mapping adapter (`file:adk_adapter.py`). The built-in `adk` dialect above replaces it for new work; the example stays for the comparison with the LangGraph reference.
 
 This example targets the Google ADK Python package version **2.15.0**.
 
@@ -52,6 +86,10 @@ When a model asks for several tools in one turn, an ADK trace can carry one more
 The rule is generic. A span is a roll-up when it carries `agentest.span.rollup=true` (any trace may set it), or when its tool name is a placeholder listed under `rollup` in `src/agentest/standards/semconv.yaml` and it records no real arguments. Set `agentest.span.rollup=false` to have such a span judged as a tool.
 
 The regression fixtures in `tests/fixtures/rollup_spans/` are hand-built from that span shape, not exports from a live ADK session.
+
+## Fewer n/a
+
+ADK events already carry timestamps and the final reply. The n/a that remain on a session are mostly facts only your team knows (which tool must come before which, roles, compensations). Each is one line. The checks that compare a request with a related input, such as a paraphrase, do not apply unless that related input is recorded too: [Fewer n/a on framework imports](fewer-na.md).
 
 ## Scope and limitations
 

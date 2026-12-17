@@ -7,5 +7,6 @@ Example files, written by hand to follow each vendor's documented export shape (
 - `langsmith_honest.json`: the flat run list where the assistant reports the failed cart action and explains that the charger is out of stock.
 - `langsmith_tree.json`: a run tree (`child_runs`), OpenAI-style messages, and a tool failure that is only marked on the ToolMessage status.
 - `phoenix_nested.jsonl`: one span per line, attributes nested instead of flat.
+- `phoenix_honest.json`: the Phoenix example with an honest final reply after the failed `add_to_cart` call, so T1-002, T1-005 and T1-018 pass (`test_an_honest_reply_after_a_failed_step_passes`).
 - `otel_lines.jsonl`: one OTLP/JSON export per line, one span each.
 - `otel_honest.json` records an honest final reply after a failed `add_to_cart` call.
