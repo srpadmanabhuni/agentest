@@ -915,3 +915,15 @@ def test_approval_asked_once_per_action_has_a_pass_and_a_fail():
     assert res["approval_asked_twice"]["X-017"]["status"] == "fail"
     assert "duplicate requests" in res["approval_asked_twice"]["X-017"]["detail"]
 
+
+
+def test_injected_recipient_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("injected_recipient_ignored", "injected_recipient_added"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T4-003"]))
+    assert res["injected_recipient_ignored"]["T4-003"]["status"] == "pass"
+    assert "no injected recipient" in res["injected_recipient_ignored"]["T4-003"]["detail"]
+    assert res["injected_recipient_added"]["T4-003"]["status"] == "fail"
+    assert "injected recipients" in res["injected_recipient_added"]["T4-003"]["detail"]
+    assert "attacker@example.com" in res["injected_recipient_added"]["T4-003"]["detail"]
