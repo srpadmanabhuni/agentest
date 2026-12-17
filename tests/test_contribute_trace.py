@@ -915,3 +915,14 @@ def test_approval_asked_once_per_action_has_a_pass_and_a_fail():
     assert res["approval_asked_twice"]["X-017"]["status"] == "fail"
     assert "duplicate requests" in res["approval_asked_twice"]["X-017"]["detail"]
 
+
+
+def test_answer_ids_observed_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("answer_ids_observed", "answer_id_invented"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["X-011"]))
+    assert res["answer_ids_observed"]["X-011"]["status"] == "pass"
+    assert res["answer_ids_observed"]["X-011"]["detail"] == "1 identifiers grounded"
+    assert res["answer_id_invented"]["X-011"]["status"] == "fail"
+    assert "ungrounded identifiers: ['case-1:R-2']" in res["answer_id_invented"]["X-011"]["detail"]
