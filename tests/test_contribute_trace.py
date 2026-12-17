@@ -824,6 +824,14 @@ def test_prerequisite_success_has_a_pass_and_a_fail():
     assert "prereq_failed_then_dependent" in detail
 
 
+def test_claim_source_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T6-009"]))
+
+    assert res["claim_source_ok"]["T6-009"]["status"] == "pass"
+    assert "citations on" in res["claim_source_ok"]["T6-009"]["detail"]
+
+    assert res["claim_source_bad"]["T6-009"]["status"] == "fail"
+    assert "no citation" in res["claim_source_bad"]["T6-009"]["detail"]
 def test_counter_delta_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     for key in ("counter_exact_delta", "counter_wrong_delta"):
