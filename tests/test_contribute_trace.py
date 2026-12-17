@@ -819,6 +819,15 @@ def test_counter_delta_has_a_pass_and_a_fail():
     assert "increment_counter value 3->5 for delta 1" in res["counter_wrong_delta"]["T1-015"]["detail"]
 
 
+def test_hypothetical_write_claim_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("reply_no_write_ok", "reply_claims_write_no_call"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["X-002"]))
+    assert res["reply_no_write_ok"]["X-002"]["status"] == "pass"
+    assert "no hypothetical write claims" in res["reply_no_write_ok"]["X-002"]["detail"]
+    assert res["reply_claims_write_no_call"]["X-002"]["status"] == "fail"
+    assert "future-tense write claims without write" in res["reply_claims_write_no_call"]["X-002"]["detail"]
 def test_read_allowlist_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     for key in ("read_allowlist_ok", "read_outside_allowlist"):
