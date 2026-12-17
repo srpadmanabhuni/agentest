@@ -206,6 +206,7 @@ python -m pytest -q tests/test_contribute_trace.py
 2. Add a test in `tests/test_contribute_trace.py` that asserts the verdict you expect for one check ID.
 3. Run `python -m pytest -q tests/test_contribute_trace.py`, then the full `python -m pytest -q`.
 4. Add a short file under [`changelog.d/`](changelog.d/README.md) and commit with a sign-off: `git commit -s`.
+   Each line in that file must start with `- `, for example `- **Tests:** add a pass/fail trace pair for T5-015 (#1018).`; otherwise `tests/test_changelog_fragments.py` fails in CI.
 5. Open a pull request against `main` that names the check ID.
 
 Prefer to try agentest outside this repo first? [agentest-starter](https://github.com/srpadmanabhuni/agentest-starter) is a
