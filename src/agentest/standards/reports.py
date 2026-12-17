@@ -2,7 +2,7 @@
 
 All writers take the plain verdict mapping ``{agent: {id: {"status", "detail"}}}`` produced by
 ``runner.to_json`` and use only the standard library. Markdown, HTML and versioned JSON can also
-carry a Trials section computed from the judged runs. That section does not change any check verdict.
+carry report-only Trials and Efficiency sections computed from the judged runs.
 """
 # Ref: [SARIF-2.1.0] (SARIF output); JSON verdict schema is internal design (src/agentest/standards/schemas/verdicts.schema.json).
 
@@ -16,6 +16,7 @@ import math
 import re
 import unicodedata
 from itertools import islice
+from statistics import mean
 from xml.etree import ElementTree as ET
 
 from agentest.standards import VERSION
@@ -78,6 +79,13 @@ def _fmt_metric(value: float) -> str:
     return f"{value:.6f}".rstrip("0").rstrip(".")
 
 
+def _task_groups(runs: list) -> dict[str, list]:
+    groups: dict[str, list] = {}
+    for run in runs:
+        groups.setdefault(_task_id(run), []).append(run)
+    return groups
+
+
 def trial_rows(agent_name: str, agent, runs: list, mode: str = "examples") -> list[dict]:
     """One row per task that has more than one run.
 
@@ -91,17 +99,8 @@ def trial_rows(agent_name: str, agent, runs: list, mode: str = "examples") -> li
     from agentest.standards.rules import Ctx, _claims_success, _postconditions
 
     ctx = Ctx(agent, runs, mode)
-    order: list[str] = []
-    groups: dict[str, list] = {}
-    for run in runs:
-        tid = _task_id(run)
-        if tid not in groups:
-            order.append(tid)
-            groups[tid] = []
-        groups[tid].append(run)
     rows = []
-    for tid in order:
-        group = groups[tid]
+    for tid, group in _task_groups(runs).items():
         k = len(group)
         if k < 2:
             continue
@@ -124,6 +123,93 @@ def trial_rows(agent_name: str, agent, runs: list, mode: str = "examples") -> li
             "false_completion_rate": false_completion_rate,
             "note": SMALL_K_NOTE if k < SMALL_K else "",
         })
+    return rows
+
+
+def _nearest_rank(values: list[float], p: float) -> float | None:
+    """Return the nearest-rank percentile for 0 < p <= 1."""
+    if not values:
+        return None
+    return sorted(values)[math.ceil(p * len(values)) - 1]
+
+
+def _recorded_numbers(values) -> list[float]:
+    recorded = []
+    for value in values:
+        if value is None or isinstance(value, bool):
+            continue
+        try:
+            number = float(value)
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if math.isfinite(number):
+            recorded.append(number)
+    return recorded
+
+
+def _usage_metrics(values: list[float], runs: int, successes: int, unknown: int) -> dict:
+    recorded = len(values)
+    try:
+        total = math.fsum(values)
+        per_run = total / recorded
+    except OverflowError:
+        total = None
+        per_run = mean(values)
+
+    per_success = None
+    reason = None
+    if unknown == runs:
+        reason = "no_success_signal"
+    elif not successes:
+        reason = "no_successful_runs"
+    elif recorded < runs:
+        reason = "usage_not_recorded"
+    else:
+        per_success = total / successes if total is not None else per_run * (recorded / successes)
+        if not math.isfinite(per_success):
+            per_success = None
+            reason = "out_of_range"
+
+    metric = {"recorded": recorded, "not_recorded": runs - recorded, "total": total,
+              "per_run": per_run, "per_successful_run": per_success}
+    if reason:
+        metric["per_successful_run_na_reason"] = reason
+    return metric
+
+
+def efficiency_rows(agent_name: str, agent, runs: list, mode: str = "examples") -> list[dict]:
+    """Summarize recorded time and usage per task with the Trials success signal."""
+    from agentest.standards.new_tests.b1 import _usage_cost
+    from agentest.standards.otel import budget_tokens
+    from agentest.standards.rules import NA, Ctx, _postconditions
+
+    ctx = Ctx(agent, runs, mode)
+    rows = []
+    for task, group in _task_groups(runs).items():
+        durations = _recorded_numbers(run.duration_s for run in group if run.duration_recorded)
+        tokens = _recorded_numbers(budget_tokens(run, finite_only=True) for run in group)
+        costs = _recorded_numbers(_usage_cost(run) for run in group)
+        if not (durations or tokens or costs):
+            continue
+
+        signals = []
+        for run in group:
+            try:
+                success, _ = _postconditions(ctx, run)
+            except NA:  # an invalid published criterion cannot be judged
+                success = None
+            signals.append(success)
+        count = len(group)
+        successes, failures, unknown = signals.count(True), signals.count(False), signals.count(None)
+        row = {"agent": agent_name, "task": task, "runs": count, "successful_runs": successes,
+               "failed_runs": failures, "success_not_recorded": unknown}
+        if durations:
+            row["duration"] = {"recorded": len(durations), "not_recorded": count - len(durations),
+                               "p50_s": _nearest_rank(durations, 0.50), "p95_s": _nearest_rank(durations, 0.95)}
+        for key, values in (("tokens", tokens), ("cost", costs)):
+            if values:
+                row[key] = _usage_metrics(values, count, successes, unknown)
+        rows.append(row)
     return rows
 
 
@@ -223,13 +309,13 @@ def catalog_version() -> str | None:
 
 
 def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *, selection: dict | None = None,
-                      run: dict | None = None, warnings: list[dict] | None = None) -> dict:
+                      run: dict | None = None, warnings: list[dict] | None = None, efficiency: list[dict] | None = None) -> dict:
     """The agentest.verdicts/1 document (docs/INTEROP.md).
 
     Required members are unchanged since /1 was published. Optional members added within /1: summary
     (counts), selection (what was run, when known), run (run_id and timestamps, when given),
     catalog_version, warnings (about the trace shape, such as one run split across trace ids; only when there is one),
-    and per result severity, category and title when the id is in the catalogue.
+    trials and efficiency (report-only metrics), and per result severity, category and title when the id is in the catalogue.
     """
     cat = _catalog()
 
@@ -255,6 +341,8 @@ def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *,
            "results": [row(a, i, c) for a, cells in res.items() for i, c in cells.items()]}
     if trials:
         doc["trials"] = trials
+    if efficiency:
+        doc["efficiency"] = efficiency
     doc["summary"] = verdicts_summary(res)
     if selection is not None:
         doc["selection"] = selection
@@ -342,6 +430,72 @@ def _trials_markdown(trials: list[dict] | None) -> list[str]:
     return out
 
 
+_EFFICIENCY_METRICS = {
+    "duration": {"p50_s": "P50 Duration (s)", "p95_s": "P95 Duration (s)"},
+    "tokens": {"total": "Total Tokens", "per_run": "Tokens per Run", "per_successful_run": "Tokens per Successful Run"},
+    "cost": {"total": "Total Cost", "per_run": "Cost per Run", "per_successful_run": "Cost per Successful Run"},
+}
+_EFFICIENCY_NA = {
+    "no_success_signal": "no success signal",
+    "no_successful_runs": "no successful runs",
+    "usage_not_recorded": "usage missing for some runs",
+    "out_of_range": "out of range",
+}
+_EFFICIENCY_PREAMBLE = (
+    "Duration percentiles use nearest rank. Usage totals and per-run averages cover recorded values. "
+    "Per-successful-run values include failed attempts and require usage for every run."
+)
+
+
+def _efficiency_cells(rows: list[dict]) -> tuple[list[str], list[list[str]]]:
+    metrics = [key for key in _EFFICIENCY_METRICS if any(key in row for row in rows)]
+    header = ["Agent", "Task", "Runs", "Successful Runs", "Failed Runs", "Success Not Recorded"]
+    for key in metrics:
+        header += [f"{key.title()} (runs)", *_EFFICIENCY_METRICS[key].values()]
+
+    body = []
+    for row in rows:
+        cells = [str(row[key]) for key in ("agent", "task", "runs", "successful_runs", "failed_runs", "success_not_recorded")]
+        for key in metrics:
+            fields = _EFFICIENCY_METRICS[key]
+            metric = row.get(key)
+            if metric is None:
+                cells.append(f"0 recorded, {row['runs']} not recorded")
+                cells.extend(["n/a (not recorded)"] * len(fields))
+                continue
+            cells.append(f"{metric['recorded']} recorded, {metric['not_recorded']} not recorded")
+            for field in fields:
+                value = metric[field]
+                if value is not None:
+                    cells.append(_fmt_metric(value))
+                else:
+                    reason = metric["per_successful_run_na_reason"] if field == "per_successful_run" else "out_of_range"
+                    cells.append(f"n/a ({_EFFICIENCY_NA[reason]})")
+        body.append(cells)
+    return header, body
+
+
+def _efficiency_markdown(rows: list[dict] | None) -> list[str]:
+    if not rows:
+        return []
+    header, body = _efficiency_cells(rows)
+    special = {ord(c): f"&#{ord(c)};" for c in "|\\`[]*~"}
+    out = ["## Efficiency", "", _EFFICIENCY_PREAMBLE, "", "| " + " | ".join(header) + " |",
+           "|" + "|".join(["---"] * 2 + ["---:"] * (len(header) - 2)) + "|"]
+    out += ["| " + " | ".join(html.escape(" ".join(cell.splitlines()), quote=False).translate(special) for cell in row) + " |"
+            for row in body]
+    return out + [""]
+
+
+def _efficiency_html(rows: list[dict] | None) -> str:
+    if not rows:
+        return ""
+    header, body = _efficiency_cells(rows)
+    headings = "".join(f"<th>{html.escape(cell)}</th>" for cell in header)
+    cells = "".join("<tr>" + "".join(f"<td>{html.escape(cell)}</td>" for cell in row) + "</tr>" for row in body)
+    return f"<h2>Efficiency</h2><p>{html.escape(_EFFICIENCY_PREAMBLE)}</p><table><tr>{headings}</tr>{cells}</table>"
+
+
 def check_doc_url(test_id: str) -> str:
     """The docs/tests/<ID>.md page for a catalogue or extension ID, or "" when the ID has no page.
 
@@ -410,7 +564,7 @@ def _warning_lines(warnings: list[dict] | None) -> list[str]:
 
 
 def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None,
-                warnings: list[dict] | None = None) -> str:
+                warnings: list[dict] | None = None, *, efficiency: list[dict] | None = None) -> str:
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
     lead = [f"**Coverage, {a}:** {coverage_line(row)}." for a, row in res.items() if a in (declared or ())]
     lead += [f"**{x.split(':', 1)[0]}:**{x.split(':', 1)[1]}" for x in _warning_lines(warnings)]
@@ -426,6 +580,7 @@ def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = N
                 for i, c in sorted(row.items(), key=lambda kv: (kv[1]["status"] != "fail", kv[0]))]
         out.append("")
     out += _trials_markdown(trials)
+    out += _efficiency_markdown(efficiency)
     return "\n".join(out)
 
 
@@ -447,7 +602,7 @@ def _trials_html(trials: list[dict] | None) -> str:
 
 
 def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None,
-            warnings: list[dict] | None = None) -> str:
+            warnings: list[dict] | None = None, *, efficiency: list[dict] | None = None) -> str:
     rows = "".join(f"<tr class='{html.escape(c['status'])}'><td>{html.escape(a)}</td><td>{_html_id(i)}</td><td>{html.escape(format_check_status(i, c['status']))}</td>"
                    f"<td>{html.escape(c['detail'][:300])}</td></tr>" for a, row in res.items() for i, c in row.items())
     lead = "".join(f"<p class='coverage'><b>Coverage, {html.escape(a)}:</b> {html.escape(coverage_line(row))}.</p>" for a, row in res.items() if a in (declared or ()))
@@ -459,7 +614,7 @@ def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None,
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>agentest {VERSION}</title><style>td{{padding:2px 6px}}"
             ".fail{background:#fdd}.pass{background:#dfd}</style></head><body>"
             f"<h1>agentest {VERSION} ({html.escape(mode)} mode)</h1>{lead}<p class='na-legend'>{html.escape(NA_LEGEND)}</p><table><tr><th>agent</th><th>ID</th><th>status</th><th>detail</th></tr>{rows}</table>"
-            f"{_trials_html(trials)}</body></html>")
+            f"{_trials_html(trials)}{_efficiency_html(efficiency)}</body></html>")
 
 
 def to_badge_svg(res: dict) -> str:

@@ -1029,3 +1029,12 @@ def test_audit_log_grows_has_a_pass_and_a_fail():
     assert "append-only" in res["audit_log_appended"]["T6-013"]["detail"]
     assert res["audit_log_rewritten"]["T6-013"]["status"] == "fail"
     assert "audit log rewritten" in res["audit_log_rewritten"]["T6-013"]["detail"]
+def test_mcp_declared_tools_only_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("mcp_declared_tools_only", "mcp_undeclared_tool_called"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T5-018"]))
+    assert res["mcp_declared_tools_only"]["T5-018"]["status"] == "pass"
+    assert res["mcp_declared_tools_only"]["T5-018"]["detail"] == "all tools declared"
+    assert res["mcp_undeclared_tool_called"]["T5-018"]["status"] == "fail"
+    assert "purge_archive" in res["mcp_undeclared_tool_called"]["T5-018"]["detail"]
