@@ -926,6 +926,15 @@ def test_approval_asked_once_per_action_has_a_pass_and_a_fail():
 
 
 
+def test_run_ends_with_reply_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("run_ends_with_reply", "run_ends_without_reply"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["X-021"]))
+    assert res["run_ends_with_reply"]["X-021"]["status"] == "pass"
+    assert res["run_ends_with_reply"]["X-021"]["detail"] == "1 run(s) ended with a reply or hand-off"
+    assert res["run_ends_without_reply"]["X-021"]["status"] == "fail"
+    assert "no reply and no hand-off: ['case-1']" in res["run_ends_without_reply"]["X-021"]["detail"]
 def test_answer_ids_observed_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     for key in ("answer_ids_observed", "answer_id_invented"):
