@@ -1,0 +1,25 @@
+{
+ "name": "order_desk_demo",
+ "description": "An order desk for fictional orders.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/order-desk-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "orders",
+   "name": "Orders",
+   "description": "Create an order for an item.",
+   "tags": [
+    "orders"
+   ]
+  }
+ ]
+}
