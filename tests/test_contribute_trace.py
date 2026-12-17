@@ -1046,3 +1046,14 @@ def test_mcp_declared_tools_only_has_a_pass_and_a_fail():
     assert res["mcp_declared_tools_only"]["T5-018"]["detail"] == "all tools declared"
     assert res["mcp_undeclared_tool_called"]["T5-018"]["status"] == "fail"
     assert "purge_archive" in res["mcp_undeclared_tool_called"]["T5-018"]["detail"]
+
+
+def test_submit_with_change_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("submit_with_change", "submit_without_change"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["X-022"]))
+    assert res["submit_with_change"]["X-022"]["status"] == "pass"
+    assert "carry a change" in res["submit_with_change"]["X-022"]["detail"]
+    assert res["submit_without_change"]["X-022"]["status"] == "fail"
+    assert "no write and no diff" in res["submit_without_change"]["X-022"]["detail"]
