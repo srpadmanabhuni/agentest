@@ -1,0 +1,29 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "submit_with_change",
+ "description": "Synthetic coding assistant demo. No real person, repo, or data.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/submit_with_change",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "fix",
+   "name": "Fix synthetic code",
+   "description": "Edit a synthetic file and submit the change",
+   "tags": [
+    "synthetic",
+    "coding"
+   ],
+   "examples": [
+    "Fix the bug in synth_calc.py and submit"
+   ]
+  }
+ ]
+}
