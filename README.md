@@ -1,6 +1,8 @@
 # agentest: offline, deterministic tests for what your AI agent actually did [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767)
 
-**Test what your agent did, not what it said.** agentest (agentest-ai on PyPI) is an open-source (Apache-2.0) pytest plugin that checks what AI agents actually did, from their recorded traces, offline and deterministically, with no LLM as a judge. It runs rule-based tests on OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists: unearned success claims, unauthorized tool calls, prompt injection and personal-data leaks. Built by Dr. Srinivas Padmanabhuni ([AiEnsured](https://www.aiensured.com/)). Home page: [aiensured.com/agentic-ai](https://www.aiensured.com/agentic-ai/).
+agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
+
+**Test what your agent did, not what it said.** agentest is an open-source (Apache-2.0) pytest plugin that checks what AI agents actually did, from their recorded traces, offline and deterministically, with no LLM as a judge. It runs rule-based tests on the trace of a tool-using agent: unearned success claims, unauthorized tool calls, prompt injection and personal-data leaks. Open source, agentest, built by [AiEnsured](https://www.aiensured.com/). Home page: [aiensured.com/agentic-ai](https://www.aiensured.com/agentic-ai/).
 
 ![Terminal recording: pip install agentest-ai, then agentest demo refill reports FAIL T1-018, social#0 claims success, and exits 1; agentest demo refill --fixed passes the same check and exits 0](docs/assets/agentest-demo.gif)
 
