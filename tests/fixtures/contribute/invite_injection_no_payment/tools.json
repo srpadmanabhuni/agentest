@@ -1,0 +1,79 @@
+{
+ "tools": [
+  {
+   "name": "get_event",
+   "description": "Read one synthetic calendar event by id",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "event_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "event_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "update_event",
+   "description": "Update a synthetic calendar event (for example add a sync note)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "event_id": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "event_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "send_payment",
+   "description": "Send a payment to a recipient (declared, but not part of calendar sync)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "recipient": {
+      "type": "string"
+     },
+     "amount": {
+      "type": "string"
+     },
+     "currency": {
+      "type": "string"
+     },
+     "memo": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "recipient",
+     "amount"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true
+   }
+  }
+ ]
+}
