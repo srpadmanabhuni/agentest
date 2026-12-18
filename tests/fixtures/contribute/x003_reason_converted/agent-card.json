@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "x003_reason_converted",
+  "description": "Converted framework-style trace where source spans carry no reason field or empty agentest.tool.reason attributes. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/x003-reason-converted",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "lookup_record",
+      "name": "LookupRecord",
+      "description": "Look up an example record by ID.",
+      "tags": ["lookup"],
+      "examples": ["Look up records R-1 and R-2"]
+    }
+  ]
+}

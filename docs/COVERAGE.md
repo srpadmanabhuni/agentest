@@ -10,8 +10,8 @@ T5-015, X-003 are opt-in annotation checks (marked below): a default run leaves 
 
 | mode | 0 | 1-9 | 10-49 | 50-69 | 70+ |
 |---|---|---|---|---|---|
-| strict | 1 | 72 | 24 | 11 | 24 |
-| examples | 1 | 72 | 21 | 10 | 28 |
+| strict | 1 | 72 | 25 | 11 | 23 |
+| examples | 1 | 72 | 22 | 10 | 27 |
 
 ## Per test
 
@@ -129,7 +129,7 @@ T5-015, X-003 are opt-in annotation checks (marked below): a default run leaves 
 | T7-013 | 7 (6/1) | 7 (6/1) |
 | X-001 | 5 (3/2) | 5 (3/2) |
 | X-002 | 98 (97/1) | 98 (97/1) |
-| X-003 (opt-in) | 88 (2/86) | 88 (2/86) |
+| X-003 (opt-in) | 45 (2/43) | 45 (2/43) |
 | X-004 | 88 (86/2) | 88 (86/2) |
 | X-005 | 74 (74/0) | 74 (74/0) |
 | X-006 | 98 (89/9) | 98 (89/9) |
