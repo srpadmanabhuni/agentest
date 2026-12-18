@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "x003_reason_all",
+  "description": "Example trace where every tool call carries a specific reason. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/x003-reason-all",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "lookup_record",
+      "name": "LookupRecord",
+      "description": "Look up an example record by ID.",
+      "tags": ["lookup"],
+      "examples": ["Look up record R-1"]
+    }
+  ]
+}

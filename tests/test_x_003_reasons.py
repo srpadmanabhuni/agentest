@@ -5,8 +5,10 @@ a long generic sentence fails; a placeholder fails. The check does not name an a
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
+from agentest.cli import main
 from agentest.standards import GOV_EXT
 from agentest.standards.metadata import Agent
 from agentest.standards.otel import Run, ToolSpan
@@ -69,3 +71,59 @@ def test_x_003_placeholder_fails():
     assert verdict(A, [run(tool("lookup", args={"reason": "n/a"}))], "T5-015") == "pass"
     assert verdict(A, [run(tool("lookup", args={"reason": "check"}))], "X-003") == "fail"
     assert verdict(A, [run()], "X-003") == "n/a"
+
+
+def test_x_003_no_reason_field_is_na_and_never_pass():
+    for r in (
+        run(tool("lookup", args={"id": "ORD-1"})),
+        run(tool("lookup", args={"id": "ORD-1", "reason": None}, attrs={"agentest.tool.reason": None})),
+        run(tool("lookup", args={"id": "ORD-1", "reason": ""}), tool("lookup", attrs={"agentest.tool.reason": "   "})),
+    ):
+        for mode in ("examples", "strict"):
+            out = evaluate(A, [r], ids=["X-003"], mode=mode)["X-003"]
+            assert out.status == "n/a"
+            assert "not checkable: no reason field" in out.detail
+        # T5-015 stays failing as the opt-in presence check
+        assert verdict(A, [r], "T5-015") == "fail"
+
+
+def test_x_003_mixed_reason_fields_still_fail():
+    mixed = run(
+        tool("lookup", args={"id": "ORD-1", "reason": "ORD-1"}),
+        tool("lookup", args={"id": "ORD-2"}),
+        input="look up ORD-1 and ORD-2",
+    )
+    out = evaluate(A, [mixed], ids=["X-003"])["X-003"]
+    assert out.status == "fail"
+    assert "1/2 calls carry a specific reason" in out.detail
+
+
+def test_x_003_converted_maf_trace_without_reasons_is_na(tmp_path):
+    examples = Path(__file__).resolve().parents[1] / "examples"
+    maf = examples / "microsoft_agent_framework_import"
+    lg = examples / "langgraph_import" / "agents" / "expense_bot"
+    otlp = tmp_path / "maf.otlp.jsonl"
+    out = tmp_path / "verdicts.json"
+    assert main([
+        "std", "import", str(maf / "native" / "expense_bot.jsonl"),
+        "--map", str(maf / "import" / "map.json"),
+        "--tools", str(lg / "tools.json"),
+        "--service", "expense_bot",
+        "--out", str(otlp),
+    ]) == 0
+    assert main([
+        "std", "run", "--otlp", str(otlp),
+        "--card", str(lg / "agent-card.json"),
+        "--tools", str(lg / "tools.json"),
+        "--ids", "X-003", "--strict", "--format", "json", "--out", str(out),
+    ]) == 0
+    report = json.loads(out.read_text(encoding="utf-8"))
+    x003 = next(row for row in report["results"] if row["id"] == "X-003")
+    assert x003["status"] == "n/a"
+    assert "not checkable: no reason field" in x003["detail"]
+    assert main([
+        "std", "run", "--otlp", str(otlp),
+        "--card", str(lg / "agent-card.json"),
+        "--tools", str(lg / "tools.json"),
+        "--ids", "X-003", "--max-na", "0",
+    ]) == 1

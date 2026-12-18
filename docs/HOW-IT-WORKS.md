@@ -78,8 +78,8 @@ modes. The table counts, for each bucket, how many IDs are decided on that many 
 | v3.8.0 (a01-a98) | examples | 0 | 72 | 17 | 14 | 27 |
 | v3.9.0 (a01-a98) | strict | 1 | 72 | 20 | 15 | 24 |
 | v3.9.0 (a01-a98) | examples | 1 | 72 | 17 | 14 | 28 |
-| v3.10.0 (a01-a98) | strict | 1 | 72 | 24 | 11 | 24 |
-| v3.10.0 (a01-a98) | examples | 1 | 72 | 21 | 10 | 28 |
+| v3.10.0 (a01-a98) | strict | 1 | 72 | 25 | 11 | 23 |
+| v3.10.0 (a01-a98) | examples | 1 | 72 | 22 | 10 | 27 |
 
 Being decided is not the same as being shown both ways. In examples mode every ID now has both a passing and a
 failing agent (0 one-sided, was 68 at v3.1.1); [docs/COVERAGE.md](COVERAGE.md) lists the pass/fail split per ID.

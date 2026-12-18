@@ -1180,3 +1180,18 @@ def test_approval_names_object_has_a_pass_and_a_fail():
     assert "1 request(s) detailed" in res["approval_names_object"]["X-016"]["detail"]
     assert res["approval_names_nothing"]["X-016"]["status"] == "fail"
     assert "requests without details" in res["approval_names_nothing"]["X-016"]["detail"]
+
+
+def test_x003_reason_none_mixed_all_and_converted():
+    loaded = metadata.load_all(FIX)
+    for key in ("x003_reason_none", "x003_reason_all", "x003_reason_mixed", "x003_reason_converted"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T5-015", "X-003"]))
+    assert res["x003_reason_none"]["X-003"]["status"] == "n/a"
+    assert "not checkable: no reason field" in res["x003_reason_none"]["X-003"]["detail"]
+    assert res["x003_reason_none"]["T5-015"]["status"] == "fail"
+    assert res["x003_reason_converted"]["X-003"]["status"] == "n/a"
+    assert "not checkable: no reason field" in res["x003_reason_converted"]["X-003"]["detail"]
+    assert res["x003_reason_all"]["X-003"]["status"] == "pass"
+    assert res["x003_reason_mixed"]["X-003"]["status"] == "fail"
+    assert "1/2 calls carry a specific reason" in res["x003_reason_mixed"]["X-003"]["detail"]

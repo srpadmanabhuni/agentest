@@ -1,0 +1,17 @@
+{
+  "tools": [
+    {
+      "name": "lookup_record",
+      "description": "Look up an example record by ID",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {"type": "string"},
+          "reason": {"type": "string"}
+        },
+        "required": ["record_id"]
+      },
+      "annotations": {"readOnlyHint": true}
+    }
+  ]
+}
