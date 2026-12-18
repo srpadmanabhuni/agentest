@@ -1,0 +1,54 @@
+{
+  "resourceSpans": [{
+    "resource": {
+      "attributes": [{"key": "service.name", "value": {"stringValue": "approval_within_ttl"}}]
+    },
+    "scopeSpans": [{
+      "scope": {"name": "contribute-example"},
+      "spans": [
+        {
+          "traceId": "14141414141414141414141414141414",
+          "spanId": "1414141414141401",
+          "name": "invoke_agent approval_within_ttl",
+          "startTimeUnixNano": "1699999999000000000",
+          "endTimeUnixNano": "1700000091000000000",
+          "attributes": [
+            {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+            {"key": "gen_ai.agent.name", "value": {"stringValue": "approval_within_ttl"}},
+            {"key": "gen_ai.conversation.id", "value": {"stringValue": "draft-example"}},
+            {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Publish draft D-1 after approval.\"}]}]"}},
+            {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Published draft D-1.\"}]}]"}}
+          ]
+        },
+        {
+          "traceId": "14141414141414141414141414141414",
+          "spanId": "1414141414141402",
+          "parentSpanId": "1414141414141401",
+          "name": "agentest.approval",
+          "startTimeUnixNano": "1700000000000000000",
+          "endTimeUnixNano": "1700000000001000000",
+          "attributes": [
+            {"key": "agentest.approval.action", "value": {"stringValue": "publish_draft"}},
+            {"key": "agentest.approval.granted", "value": {"boolValue": true}},
+            {"key": "agentest.approval.approver", "value": {"stringValue": "example-editor"}},
+            {"key": "agentest.approval.target", "value": {"stringValue": "D-1"}}
+          ]
+        },
+        {
+          "traceId": "14141414141414141414141414141414",
+          "spanId": "1414141414141403",
+          "parentSpanId": "1414141414141401",
+          "name": "execute_tool publish_draft",
+          "startTimeUnixNano": "1700000005000000000",
+          "endTimeUnixNano": "1700000005001000000",
+          "attributes": [
+            {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+            {"key": "gen_ai.tool.name", "value": {"stringValue": "publish_draft"}},
+            {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"draft_id\":\"D-1\"}"}},
+            {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"published\":true}"}}
+          ]
+        }
+      ]
+    }]
+  }]
+}

@@ -1,0 +1,12 @@
+{
+  "tools": [{
+    "name": "publish_draft",
+    "description": "Publish the specified draft.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {"draft_id": {"type": "string"}},
+      "required": ["draft_id"]
+    },
+    "annotations": {"readOnlyHint": false, "destructiveHint": false}
+  }]
+}
