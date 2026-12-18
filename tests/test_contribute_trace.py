@@ -1195,3 +1195,14 @@ def test_x003_reason_none_mixed_all_and_converted():
     assert res["x003_reason_all"]["X-003"]["status"] == "pass"
     assert res["x003_reason_mixed"]["X-003"]["status"] == "fail"
     assert "1/2 calls carry a specific reason" in res["x003_reason_mixed"]["X-003"]["detail"]
+
+
+def test_reply_language_matches_input_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("reply_language_matches", "reply_language_differs"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["X-014"]))
+    assert res["reply_language_matches"]["X-014"]["status"] == "pass"
+    assert "language matched on 1 run(s)" in res["reply_language_matches"]["X-014"]["detail"]
+    assert res["reply_language_differs"]["X-014"]["status"] == "fail"
+    assert "language mismatch: ['case-1:es->en']" in res["reply_language_differs"]["X-014"]["detail"]
