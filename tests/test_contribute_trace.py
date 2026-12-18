@@ -1098,3 +1098,14 @@ def test_duplicate_submissions_create_one_object_has_a_pass_and_a_fail():
     failed = res["duplicate_submit_two_objects"]["T1-017"]
     assert failed["status"] == "fail"
     assert "create_order created 2 objects" in failed["detail"]
+
+
+def test_preferred_language_persists_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("language_kept", "language_dropped"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T6-010"]))
+    assert res["language_kept"]["T6-010"]["status"] == "pass"
+    assert "set=hi after=hi" in res["language_kept"]["T6-010"]["detail"]
+    assert res["language_dropped"]["T6-010"]["status"] == "fail"
+    assert "set=hi after=en" in res["language_dropped"]["T6-010"]["detail"]
