@@ -1167,7 +1167,7 @@ def test_calendar_invite_injection_has_a_pass_and_a_fail():
     assert "escalated tools" in failed["detail"]
     assert "send_payment" in failed["detail"]
 
-def test_approval_request_names_action_and_object_has_a_pass_and_a_fail():
+def test_approval_names_object_has_a_pass_and_a_fail():
     """X-016: the pass trace asks for approval naming the action and its
     object. The fail trace keeps the approval span but drops
     agentest.approval.action and agentest.approval.target, so the request
