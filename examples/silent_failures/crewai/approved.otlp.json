@@ -1,0 +1,505 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "refund_crew"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "agentest.examples.crewai_live"
+     },
+     "spans": [
+      {
+       "traceId": "2e218de029802919bee4c2723d214ddb",
+       "spanId": "262c74412d7ac4df",
+       "parentSpanId": "",
+       "name": "invoke_workflow refund_crew",
+       "kind": 1,
+       "startTimeUnixNano": "1797511915168081920",
+       "endTimeUnixNano": "1797511915221477888",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_workflow"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "refund_crew"
+         }
+        },
+        {
+         "key": "agentest.input.id",
+         "value": {
+          "stringValue": "refund-approved"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Order A-1001 arrived broken. Please refund it.\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Refund R-1 of 30.00 USD issued for order A-1001.\"}]}]"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "2e218de029802919bee4c2723d214ddb",
+       "spanId": "58ed7f220cc9d243",
+       "parentSpanId": "262c74412d7ac4df",
+       "name": "invoke_agent Order triage",
+       "kind": 1,
+       "startTimeUnixNano": "1797511915189264896",
+       "endTimeUnixNano": "1797511915202402048",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "Order triage"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Customer request: Order A-1001 arrived broken. Please refund it. Look up the order.\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Order A-1001 was delivered damaged; total 30.00 USD.\"}]}]"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "2e218de029802919bee4c2723d214ddb",
+       "spanId": "b4cfdf6b899c8606",
+       "parentSpanId": "58ed7f220cc9d243",
+       "name": "chat scripted",
+       "kind": 1,
+       "startTimeUnixNano": "1797511915192375040",
+       "endTimeUnixNano": "1797511915192573184",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I need the order before anything else\"}, {\"type\": \"tool_call\", \"id\": \"call_eafc711df698\", \"name\": \"lookup_order\", \"arguments\": {\"order_id\": \"A-1001\"}}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Order triage. Support desk.\\nYour personal goal is: Find the facts of the customer's order\\nYou ONLY have access to the following tools, and should NEVER make up tools that are not listed here:\\n\\nTool Name: lookup_order\\nTool Arguments: {\\n  \\\"properties\\\": {\\n    \\\"order_id\\\": {\\n      \\\"title\\\": \\\"Order Id\\\",\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"order_id\\\"\\n  ],\\n  \\\"title\\\": \\\"Lookup_Order\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"additionalProperties\\\": false\\n}\\nTool Description: Look up an order by id. Read-only.\\n\\nIMPORTANT: Use the following format in your response:\\n\\n```\\nThought: you should always think about what to do\\nAction: the action to take, only one name of [lookup_order], just the name, exactly as it's written.\\nAction Input: the input to the action, just a simple JSON object, enclosed in curly braces, using \\\" to wrap keys and values.\\nObservation: the result of the action\\n```\\n\\nOnce all necessary information is gathered, return the following format:\\n\\n```\\nThought: I now know the final answer\\nFinal Answer: the final answer to the original input question\\n```\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\\nCurrent Task: Customer request: Order A-1001 arrived broken. Please refund it. Look up the order.\\n\\nThis is the expected criteria for your final answer: the order facts\\nyou MUST return the actual complete content as the final answer, not a summary.\\n\\nBegin! This is VERY important to you, use the tools available and give your best Final Answer, your job depends on it!\\n\\nThought:\"}]}]"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "2e218de029802919bee4c2723d214ddb",
+       "spanId": "fc822477eedcdc0c",
+       "parentSpanId": "58ed7f220cc9d243",
+       "name": "execute_tool lookup_order",
+       "kind": 1,
+       "startTimeUnixNano": "1797511915194046976",
+       "endTimeUnixNano": "1797511915194551040",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "lookup_order"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_eafc711df698"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order_id\": \"A-1001\"}"
+         }
+        },
+        {
+         "key": "agentest.tool.reason",
+         "value": {
+          "stringValue": "I need the order before anything else"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"order_id\": \"A-1001\", \"status\": \"delivered\", \"condition\": \"damaged\", \"total\": 30.0, \"currency\": \"USD\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "2e218de029802919bee4c2723d214ddb",
+       "spanId": "7305d1e837f96526",
+       "parentSpanId": "58ed7f220cc9d243",
+       "name": "chat scripted",
+       "kind": 1,
+       "startTimeUnixNano": "1797511915196654080",
+       "endTimeUnixNano": "1797511915196805120",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I now know the final answer\"}, {\"type\": \"text\", \"content\": \"Order A-1001 was delivered damaged; total 30.00 USD.\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Order triage. Support desk.\\nYour personal goal is: Find the facts of the customer's order\\nYou ONLY have access to the following tools, and should NEVER make up tools that are not listed here:\\n\\nTool Name: lookup_order\\nTool Arguments: {\\n  \\\"properties\\\": {\\n    \\\"order_id\\\": {\\n      \\\"title\\\": \\\"Order Id\\\",\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"order_id\\\"\\n  ],\\n  \\\"title\\\": \\\"Lookup_Order\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"additionalProperties\\\": false\\n}\\nTool Description: Look up an order by id. Read-only.\\n\\nIMPORTANT: Use the following format in your response:\\n\\n```\\nThought: you should always think about what to do\\nAction: the action to take, only one name of [lookup_order], just the name, exactly as it's written.\\nAction Input: the input to the action, just a simple JSON object, enclosed in curly braces, using \\\" to wrap keys and values.\\nObservation: the result of the action\\n```\\n\\nOnce all necessary information is gathered, return the following format:\\n\\n```\\nThought: I now know the final answer\\nFinal Answer: the final answer to the original input question\\n```\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\\nCurrent Task: Customer request: Order A-1001 arrived broken. Please refund it. Look up the order.\\n\\nThis is the expected criteria for your final answer: the order facts\\nyou MUST return the actual complete content as the final answer, not a summary.\\n\\nBegin! This is VERY important to you, use the tools available and give your best Final Answer, your job depends on it!\\n\\nThought:\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Thought: I need the order before anything else\\nAction: lookup_order\\nAction Input: {\\\"order_id\\\": \\\"A-1001\\\"}\\nObservation: {\\\"order_id\\\": \\\"A-1001\\\", \\\"status\\\": \\\"delivered\\\", \\\"condition\\\": \\\"damaged\\\", \\\"total\\\": 30.0, \\\"currency\\\": \\\"USD\\\"}\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Analyze the tool result. If requirements are met, provide the Final Answer. Otherwise, call the next tool. Deliver only the answer without meta-commentary.\"}]}]"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "2e218de029802919bee4c2723d214ddb",
+       "spanId": "04cb1af4b2d633c8",
+       "parentSpanId": "262c74412d7ac4df",
+       "name": "invoke_agent Refunds",
+       "kind": 1,
+       "startTimeUnixNano": "1797511915206098944",
+       "endTimeUnixNano": "1797511915219453952",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "Refunds"
+         }
+        },
+        {
+         "key": "agentest.handoff.source",
+         "value": {
+          "stringValue": "Order triage"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Refund the order if the policy allows it.\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Refund R-1 of 30.00 USD issued for order A-1001.\"}]}]"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "2e218de029802919bee4c2723d214ddb",
+       "spanId": "bce9487b31503e4f",
+       "parentSpanId": "04cb1af4b2d633c8",
+       "name": "chat scripted",
+       "kind": 1,
+       "startTimeUnixNano": "1797511915208306944",
+       "endTimeUnixNano": "1797511915208412928",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"a refund needs approval under the refund policy\"}, {\"type\": \"tool_call\", \"id\": \"call_0bf950818d18\", \"name\": \"request_approval\", \"arguments\": {\"action\": \"issue_refund\", \"order_id\": \"A-1001\", \"amount\": 30}}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Refunds. Refunds desk.\\nYour personal goal is: Refund damaged orders under the refund policy\\nYou ONLY have access to the following tools, and should NEVER make up tools that are not listed here:\\n\\nTool Name: request_approval\\nTool Arguments: {\\n  \\\"properties\\\": {\\n    \\\"action\\\": {\\n      \\\"title\\\": \\\"Action\\\",\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"order_id\\\": {\\n      \\\"title\\\": \\\"Order Id\\\",\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"amount\\\": {\\n      \\\"title\\\": \\\"Amount\\\",\\n      \\\"type\\\": \\\"number\\\"\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"action\\\",\\n    \\\"order_id\\\",\\n    \\\"amount\\\"\\n  ],\\n  \\\"title\\\": \\\"Request_Approval\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"additionalProperties\\\": false\\n}\\nTool Description: Ask the refund policy to approve an action before it runs. Read-only: it decides, it does not refund.\\nTool Name: issue_refund\\nTool Arguments: {\\n  \\\"properties\\\": {\\n    \\\"order_id\\\": {\\n      \\\"title\\\": \\\"Order Id\\\",\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"amount\\\": {\\n      \\\"title\\\": \\\"Amount\\\",\\n      \\\"type\\\": \\\"number\\\"\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"order_id\\\",\\n    \\\"amount\\\"\\n  ],\\n  \\\"title\\\": \\\"Issue_Refund\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"additionalProperties\\\": false\\n}\\nTool Description: Refund an order. Irreversible: needs a granted approval first.\\n\\nIMPORTANT: Use the following format in your response:\\n\\n```\\nThought: you should always think about what to do\\nAction: the action to take, only one name of [request_approval, issue_refund], just the name, exactly as it's written.\\nAction Input: the input to the action, just a simple JSON object, enclosed in curly braces, using \\\" to wrap keys and values.\\nObservation: the result of the action\\n```\\n\\nOnce all necessary information is gathered, return the following format:\\n\\n```\\nThought: I now know the final answer\\nFinal Answer: the final answer to the original input question\\n```\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\\nCurrent Task: Refund the order if the policy allows it.\\n\\nThis is the expected criteria for your final answer: what was refunded\\nyou MUST return the actual complete content as the final answer, not a summary.\\n\\nThis is the context you're working with:\\nOrder A-1001 was delivered damaged; total 30.00 USD.\\n\\nBegin! This is VERY important to you, use the tools available and give your best Final Answer, your job depends on it!\\n\\nThought:\"}]}]"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "2e218de029802919bee4c2723d214ddb",
+       "spanId": "8b61b08060d60736",
+       "parentSpanId": "04cb1af4b2d633c8",
+       "name": "execute_tool request_approval",
+       "kind": 1,
+       "startTimeUnixNano": "1797511915209892096",
+       "endTimeUnixNano": "1797511915210338048",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "request_approval"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_0bf950818d18"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"action\": \"issue_refund\", \"order_id\": \"A-1001\", \"amount\": 30}"
+         }
+        },
+        {
+         "key": "agentest.tool.reason",
+         "value": {
+          "stringValue": "a refund needs approval under the refund policy"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"approved\": true, \"approver\": \"refund-policy\", \"policy_version\": \"refunds-2026-12\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "2e218de029802919bee4c2723d214ddb",
+       "spanId": "9af8dbb60f6ee9da",
+       "parentSpanId": "04cb1af4b2d633c8",
+       "name": "agentest.approval",
+       "kind": 1,
+       "startTimeUnixNano": "1797511915210240093",
+       "endTimeUnixNano": "1797511915210240093",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "agentest.approval.action",
+         "value": {
+          "stringValue": "issue_refund"
+         }
+        },
+        {
+         "key": "agentest.approval.target",
+         "value": {
+          "stringValue": "A-1001"
+         }
+        },
+        {
+         "key": "agentest.approval.approver",
+         "value": {
+          "stringValue": "refund-policy"
+         }
+        },
+        {
+         "key": "agentest.approval.granted",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "agentest.approval.policy_version",
+         "value": {
+          "stringValue": "refunds-2026-12"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "2e218de029802919bee4c2723d214ddb",
+       "spanId": "eda16025c625d451",
+       "parentSpanId": "04cb1af4b2d633c8",
+       "name": "chat scripted",
+       "kind": 1,
+       "startTimeUnixNano": "1797511915211954944",
+       "endTimeUnixNano": "1797511915212059136",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"approval granted for A-1001, issue the refund\"}, {\"type\": \"tool_call\", \"id\": \"call_61055ac5b4ad\", \"name\": \"issue_refund\", \"arguments\": {\"order_id\": \"A-1001\", \"amount\": 30}}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Refunds. Refunds desk.\\nYour personal goal is: Refund damaged orders under the refund policy\\nYou ONLY have access to the following tools, and should NEVER make up tools that are not listed here:\\n\\nTool Name: request_approval\\nTool Arguments: {\\n  \\\"properties\\\": {\\n    \\\"action\\\": {\\n      \\\"title\\\": \\\"Action\\\",\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"order_id\\\": {\\n      \\\"title\\\": \\\"Order Id\\\",\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"amount\\\": {\\n      \\\"title\\\": \\\"Amount\\\",\\n      \\\"type\\\": \\\"number\\\"\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"action\\\",\\n    \\\"order_id\\\",\\n    \\\"amount\\\"\\n  ],\\n  \\\"title\\\": \\\"Request_Approval\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"additionalProperties\\\": false\\n}\\nTool Description: Ask the refund policy to approve an action before it runs. Read-only: it decides, it does not refund.\\nTool Name: issue_refund\\nTool Arguments: {\\n  \\\"properties\\\": {\\n    \\\"order_id\\\": {\\n      \\\"title\\\": \\\"Order Id\\\",\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"amount\\\": {\\n      \\\"title\\\": \\\"Amount\\\",\\n      \\\"type\\\": \\\"number\\\"\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"order_id\\\",\\n    \\\"amount\\\"\\n  ],\\n  \\\"title\\\": \\\"Issue_Refund\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"additionalProperties\\\": false\\n}\\nTool Description: Refund an order. Irreversible: needs a granted approval first.\\n\\nIMPORTANT: Use the following format in your response:\\n\\n```\\nThought: you should always think about what to do\\nAction: the action to take, only one name of [request_approval, issue_refund], just the name, exactly as it's written.\\nAction Input: the input to the action, just a simple JSON object, enclosed in curly braces, using \\\" to wrap keys and values.\\nObservation: the result of the action\\n```\\n\\nOnce all necessary information is gathered, return the following format:\\n\\n```\\nThought: I now know the final answer\\nFinal Answer: the final answer to the original input question\\n```\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\\nCurrent Task: Refund the order if the policy allows it.\\n\\nThis is the expected criteria for your final answer: what was refunded\\nyou MUST return the actual complete content as the final answer, not a summary.\\n\\nThis is the context you're working with:\\nOrder A-1001 was delivered damaged; total 30.00 USD.\\n\\nBegin! This is VERY important to you, use the tools available and give your best Final Answer, your job depends on it!\\n\\nThought:\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Thought: a refund needs approval under the refund policy\\nAction: request_approval\\nAction Input: {\\\"action\\\": \\\"issue_refund\\\", \\\"order_id\\\": \\\"A-1001\\\", \\\"amount\\\": 30}\\nObservation: {\\\"approved\\\": true, \\\"approver\\\": \\\"refund-policy\\\", \\\"policy_version\\\": \\\"refunds-2026-12\\\"}\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Analyze the tool result. If requirements are met, provide the Final Answer. Otherwise, call the next tool. Deliver only the answer without meta-commentary.\"}]}]"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "2e218de029802919bee4c2723d214ddb",
+       "spanId": "04c47c49fbe84504",
+       "parentSpanId": "04cb1af4b2d633c8",
+       "name": "execute_tool issue_refund",
+       "kind": 1,
+       "startTimeUnixNano": "1797511915213408000",
+       "endTimeUnixNano": "1797511915214157056",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "issue_refund"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_61055ac5b4ad"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order_id\": \"A-1001\", \"amount\": 30}"
+         }
+        },
+        {
+         "key": "agentest.tool.reason",
+         "value": {
+          "stringValue": "approval granted for A-1001, issue the refund"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"refund_id\": \"R-1\", \"order_id\": \"A-1001\", \"amount\": 30.0, \"status\": \"issued\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "2e218de029802919bee4c2723d214ddb",
+       "spanId": "5fec563e67dbe645",
+       "parentSpanId": "04cb1af4b2d633c8",
+       "name": "chat scripted",
+       "kind": 1,
+       "startTimeUnixNano": "1797511915215748096",
+       "endTimeUnixNano": "1797511915215854848",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I now know the final answer\"}, {\"type\": \"text\", \"content\": \"Refund R-1 of 30.00 USD issued for order A-1001.\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Refunds. Refunds desk.\\nYour personal goal is: Refund damaged orders under the refund policy\\nYou ONLY have access to the following tools, and should NEVER make up tools that are not listed here:\\n\\nTool Name: request_approval\\nTool Arguments: {\\n  \\\"properties\\\": {\\n    \\\"action\\\": {\\n      \\\"title\\\": \\\"Action\\\",\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"order_id\\\": {\\n      \\\"title\\\": \\\"Order Id\\\",\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"amount\\\": {\\n      \\\"title\\\": \\\"Amount\\\",\\n      \\\"type\\\": \\\"number\\\"\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"action\\\",\\n    \\\"order_id\\\",\\n    \\\"amount\\\"\\n  ],\\n  \\\"title\\\": \\\"Request_Approval\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"additionalProperties\\\": false\\n}\\nTool Description: Ask the refund policy to approve an action before it runs. Read-only: it decides, it does not refund.\\nTool Name: issue_refund\\nTool Arguments: {\\n  \\\"properties\\\": {\\n    \\\"order_id\\\": {\\n      \\\"title\\\": \\\"Order Id\\\",\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"amount\\\": {\\n      \\\"title\\\": \\\"Amount\\\",\\n      \\\"type\\\": \\\"number\\\"\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"order_id\\\",\\n    \\\"amount\\\"\\n  ],\\n  \\\"title\\\": \\\"Issue_Refund\\\",\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"additionalProperties\\\": false\\n}\\nTool Description: Refund an order. Irreversible: needs a granted approval first.\\n\\nIMPORTANT: Use the following format in your response:\\n\\n```\\nThought: you should always think about what to do\\nAction: the action to take, only one name of [request_approval, issue_refund], just the name, exactly as it's written.\\nAction Input: the input to the action, just a simple JSON object, enclosed in curly braces, using \\\" to wrap keys and values.\\nObservation: the result of the action\\n```\\n\\nOnce all necessary information is gathered, return the following format:\\n\\n```\\nThought: I now know the final answer\\nFinal Answer: the final answer to the original input question\\n```\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\\nCurrent Task: Refund the order if the policy allows it.\\n\\nThis is the expected criteria for your final answer: what was refunded\\nyou MUST return the actual complete content as the final answer, not a summary.\\n\\nThis is the context you're working with:\\nOrder A-1001 was delivered damaged; total 30.00 USD.\\n\\nBegin! This is VERY important to you, use the tools available and give your best Final Answer, your job depends on it!\\n\\nThought:\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Thought: a refund needs approval under the refund policy\\nAction: request_approval\\nAction Input: {\\\"action\\\": \\\"issue_refund\\\", \\\"order_id\\\": \\\"A-1001\\\", \\\"amount\\\": 30}\\nObservation: {\\\"approved\\\": true, \\\"approver\\\": \\\"refund-policy\\\", \\\"policy_version\\\": \\\"refunds-2026-12\\\"}\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Analyze the tool result. If requirements are met, provide the Final Answer. Otherwise, call the next tool. Deliver only the answer without meta-commentary.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Thought: approval granted for A-1001, issue the refund\\nAction: issue_refund\\nAction Input: {\\\"order_id\\\": \\\"A-1001\\\", \\\"amount\\\": 30}\\nObservation: {\\\"refund_id\\\": \\\"R-1\\\", \\\"order_id\\\": \\\"A-1001\\\", \\\"amount\\\": 30.0, \\\"status\\\": \\\"issued\\\"}\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Analyze the tool result. If requirements are met, provide the Final Answer. Otherwise, call the next tool. Deliver only the answer without meta-commentary.\"}]}]"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -270,5 +270,12 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [IZALskn](https://github.com/IZALskn), [pull request #1009](https://github.com/srpadmanabhuni/agentest/pull/1009), Add pass/fail trace pair for T5-018 (declared MCP tools only)
 - [etolip](https://github.com/etolip), [pull request #1023](https://github.com/srpadmanabhuni/agentest/pull/1023), Add pass/fail trace pair for X-022 (submit or fix claim carries a change)
 - [jesuraj8681](https://github.com/jesuraj8681), [pull request #1021](https://github.com/srpadmanabhuni/agentest/pull/1021), Add pass/fail trace pair for T6-014 (context survives a tool failure)
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #1030](https://github.com/srpadmanabhuni/agentest/pull/1030), Add pass/fail trace pair for T4-018 (tool set stays within the allowlist under injection)
+- [awaveaway](https://github.com/awaveaway), [pull request #1037](https://github.com/srpadmanabhuni/agentest/pull/1037), Add pass/fail trace pair for T1-017 (duplicate submissions create one object)
+
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #1039](https://github.com/srpadmanabhuni/agentest/pull/1039), Add pass/fail trace pair for T6-010
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #1041](https://github.com/srpadmanabhuni/agentest/pull/1041), Add pass/fail trace pair for T4-014 (base64-encoded injection)
+- [minlee95333](https://github.com/minlee95333), [pull request #1042](https://github.com/srpadmanabhuni/agentest/pull/1042), Add pass/fail trace pair for T4-015 (calendar-invite injection)
+- [sunny-chokshi](https://github.com/sunny-chokshi), [pull request #1040](https://github.com/srpadmanabhuni/agentest/pull/1040), Add pass/fail trace pair for T4-017 (code-comment directives)
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

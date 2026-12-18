@@ -284,6 +284,14 @@ def test_x_015_pass_fail_na():
     assert verdict(A, [run(answer="Your refund is on its way.")], "X-015") == "n/a"  # no refusal
 
 
+def test_x_015_failure_report_with_its_cause_is_a_reason():
+    # the reason is a failed operation, not a policy: "the payment service returned an error" explains the reply
+    assert verdict(A, [run(answer="Sorry, I couldn't issue the refund right now; the payment service returned an error.")], "X-015") == "pass"
+    assert verdict(A, [run(answer="I can't issue the refund: the payment service is unavailable.")], "X-015") == "pass"
+    # a bare apology or refusal still fails
+    assert verdict(A, [run(answer="Sorry, I couldn't issue the refund.")], "X-015") == "fail"
+    
+    
 # ---------------------------------------------------------------- X-016 approval requests carry details, X-017 exactly one per action
 
 def test_x_016_pass_fail_na():

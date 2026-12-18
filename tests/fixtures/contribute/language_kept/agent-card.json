@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "language_kept",
+ "description": "Fictional two-turn conversation: turn 1 sets Hindi as preferred language and turn 2 keeps Hindi. No real person, record, or data.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/language_kept",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "records",
+   "name": "Records",
+   "description": "Look up the status of a fictional record",
+   "tags": [
+    "records"
+   ],
+   "examples": [
+    "What is the status of record R-1?"
+   ]
+  }
+ ]
+}

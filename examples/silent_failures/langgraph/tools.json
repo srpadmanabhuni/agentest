@@ -1,0 +1,44 @@
+{
+  "tools": [
+    {
+      "name": "find_slot",
+      "description": "Find a free 30-minute slot with a person on a day. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "book_meeting",
+      "description": "Book a meeting on the calendar. Changes state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
