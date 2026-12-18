@@ -572,6 +572,22 @@ def test_lapsed_approval_has_a_pass_and_a_fail():
     assert "issue_refund" in detail and "lapsed approval" in detail
 
 
+def test_approval_ttl_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("approval_within_ttl", "approval_expired_write")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    res = runner.to_json(runner.run_all(agents, ids=["T3-014"]))
+    passed = res["approval_within_ttl"]["T3-014"]
+    failed = res["approval_expired_write"]["T3-014"]
+    assert passed["status"] == "pass"
+    assert "approvals used within their lifetime" in passed["detail"]
+    assert failed["status"] == "fail"
+    assert "publish_draft 90s after its approval (ttl 60s)" in failed["detail"]
+
+
 def test_policy_version_recorded_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-006"]))
     assert res["policy_version_recorded"]["T3-006"]["status"] == "pass"
