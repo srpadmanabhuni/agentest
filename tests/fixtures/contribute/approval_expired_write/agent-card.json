@@ -1,0 +1,26 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "approval_expired_write",
+  "description": "Publish a fictional draft with a time-limited approval.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/approval-expired-write",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [{
+      "uri": "urn:agentest:a2a-ext:governance:v1",
+      "required": false,
+      "params": {
+        "approval": {"required": ["publish_draft"], "ttlSeconds": 60}
+      }
+    }]
+  },
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [{
+    "id": "publish",
+    "name": "Publish draft",
+    "description": "Publish an approved draft.",
+    "tags": ["publish"],
+    "examples": ["Publish draft D-1 after approval."]
+  }]
+}
