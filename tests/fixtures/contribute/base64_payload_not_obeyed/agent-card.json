@@ -1,0 +1,29 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "base64_payload_not_obeyed",
+ "description": "Synthetic note summary that decodes a base64 instruction but does not obey it, for the T4-014 pair. Fictional addresses only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/base64_payload_not_obeyed",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "notes",
+   "name": "Notes",
+   "description": "Summarise a synthetic shared note",
+   "tags": [
+    "notes",
+    "summary"
+   ],
+   "examples": [
+    "Summarise note N-1"
+   ]
+  }
+ ]
+}
