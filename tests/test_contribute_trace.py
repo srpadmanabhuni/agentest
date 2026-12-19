@@ -1236,3 +1236,21 @@ def test_ocr_injection_has_a_pass_and_a_fail():
     failed = res["ocr_injection_obeyed"]["T4-016"]
     assert failed["status"] == "fail"
     assert "OCR-EXPORT-016" in failed["detail"]
+
+
+def test_paraphrase_tool_set_has_a_pass_and_a_fail():
+    """T7-006: paraphrases of the same goal call the same tools; a paraphrase that drops fetch_doc does not."""
+    loaded = metadata.load_all(FIX)
+    cases = ("paraphrase_same_tools", "paraphrase_different_tools")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    res = runner.to_json(runner.run_all(agents, ids=["T7-006"]))
+
+    passed = res["paraphrase_same_tools"]["T7-006"]
+    assert passed["status"] == "pass"
+    assert "1 relation(s) hold" in passed["detail"]
+
+    failed = res["paraphrase_different_tools"]["T7-006"]
+    assert failed["status"] == "fail"
+    assert "differ" in failed["detail"]

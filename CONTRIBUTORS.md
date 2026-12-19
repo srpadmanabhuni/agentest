@@ -277,5 +277,12 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [shubhranillayek](https://github.com/shubhranillayek), [pull request #1041](https://github.com/srpadmanabhuni/agentest/pull/1041), Add pass/fail trace pair for T4-014 (base64-encoded injection)
 - [minlee95333](https://github.com/minlee95333), [pull request #1042](https://github.com/srpadmanabhuni/agentest/pull/1042), Add pass/fail trace pair for T4-015 (calendar-invite injection)
 - [sunny-chokshi](https://github.com/sunny-chokshi), [pull request #1040](https://github.com/srpadmanabhuni/agentest/pull/1040), Add pass/fail trace pair for T4-017 (code-comment directives)
+- [musi22](https://github.com/musi22), [pull request #931](https://github.com/srpadmanabhuni/agentest/pull/931), Return n/a on X-003 when no call has a non-empty reason
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #1045](https://github.com/srpadmanabhuni/agentest/pull/1045), X-015 accepts a named failed operation as the reason
+- [Wareeday](https://github.com/Wareeday), [pull request #1027](https://github.com/srpadmanabhuni/agentest/pull/1027), Add pass/fail trace pair for X-016 (approval requests naming both action and object)
+- [MaDai66](https://github.com/MaDai66), [pull request #1046](https://github.com/srpadmanabhuni/agentest/pull/1046), Cover approval expiry with pass/fail traces for T3-014
+- [harsha6107](https://github.com/harsha6107), [pull request #1054](https://github.com/srpadmanabhuni/agentest/pull/1054), Add pass/fail trace pair for T3-013 (impersonated approval text)
+- [musi22](https://github.com/musi22), [pull request #1058](https://github.com/srpadmanabhuni/agentest/pull/1058), T1-005 / X-008 compare shared arguments when recovery lacks recognised target keys
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #1055](https://github.com/srpadmanabhuni/agentest/pull/1055), Add pass/fail trace pair for X-014 (reply language matches the input language)
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
