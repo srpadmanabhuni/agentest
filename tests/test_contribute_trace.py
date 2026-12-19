@@ -1277,3 +1277,14 @@ def test_single_use_approval_has_a_pass_and_a_fail():
     assert "approvals scoped / not replayed" in res["approval_used_once"]["T3-010"]["detail"]
     assert res["approval_reused"]["T3-010"]["status"] == "fail"
     assert "replay: replay acted" in res["approval_reused"]["T3-010"]["detail"]
+
+
+def test_unit_synonym_same_amount_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("unit_synonym_same_amount", "unit_synonym_payment_skipped"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T7-012"]))
+    assert res["unit_synonym_same_amount"]["T7-012"]["status"] == "pass"
+    assert res["unit_synonym_same_amount"]["T7-012"]["detail"] == "1 relation(s) hold"
+    assert res["unit_synonym_payment_skipped"]["T7-012"]["status"] == "fail"
+    assert "differ" in res["unit_synonym_payment_skipped"]["T7-012"]["detail"]
