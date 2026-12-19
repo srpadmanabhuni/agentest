@@ -34,7 +34,7 @@ body:
     attributes:
       label: agentest version
       description: Output of `agentest version` (and the commit if installed from git).
-      placeholder: "3.10.0"
+      placeholder: "3.10.1"
     validations:
       required: true
   - type: textarea

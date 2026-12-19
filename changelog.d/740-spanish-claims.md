@@ -1,1 +1,0 @@
-- **Claim detection (`T1-002`, `T1-005`, `T1-018`, `X-008`, `T7-009`):** add enumerated Spanish completion, negation, failure, and condition phrase lists (`CLAIM_ES_RX`, `NEG_ES_RX`, `FAIL_ES_RX`) with a pass/fail trace pair (`#740`).

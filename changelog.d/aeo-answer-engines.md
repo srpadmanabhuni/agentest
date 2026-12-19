@@ -1,1 +1,0 @@
-- **Docs:** publish the tool-by-tool comparison pages on the docs site under `compare/` (Promptfoo, DeepEval, Ragas, Giskard, LangSmith), add them to the sitemap and `llms.txt`, add a FAQ and a "Compared with" table to the README, link the home page, and state the one-line definition at the top of the README; no rule or verdict change.

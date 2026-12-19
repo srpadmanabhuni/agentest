@@ -1,1 +1,0 @@
-- **Docs:** add tutorial `docs/tutorials/11-langgraph-travel-planner-leftover-hold.md`: run agentest on the bundled LangGraph travel planner `a15`, read why T1-001 and T1-003 fail on the leftover flight hold, and judge your own LangGraph trace. Docs only; no rule or verdict change.

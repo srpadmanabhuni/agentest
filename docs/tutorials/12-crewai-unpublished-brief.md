@@ -18,10 +18,10 @@ Sample `a65` ships inside the package: a CrewAI researcher and editor, with a ch
 agentest std run --agent a65 --ids T1-001 --format md
 ```
 
-Real output from agentest-ai 3.10.0:
+Real output from agentest-ai 3.10.1:
 
 ```text
-# agentest 3.10.0 report (examples mode)
+# agentest 3.10.1 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 

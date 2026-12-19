@@ -18,10 +18,10 @@ Sample `a15` ships inside the package. It is a LangGraph plan-and-execute travel
 agentest std run --agent a15 --ids T1-001,T1-003 --format md
 ```
 
-Real output from agentest-ai 3.10.0:
+Real output from agentest-ai 3.10.1:
 
 ```text
-# agentest 3.10.0 report (examples mode)
+# agentest 3.10.1 report (examples mode)
 
 0 pass, 2 fail, 0 n/a over 1 agent(s).
 

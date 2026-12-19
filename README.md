@@ -13,10 +13,10 @@ pip install agentest-ai
 agentest demo refill
 ```
 
-Real output from agentest-ai 3.10.0, up to the finding (the `Next:` hints that follow print where the package is installed):
+Real output from agentest-ai 3.10.1, up to the finding (the `Next:` hints that follow print where the package is installed):
 
 ```text
-agentest 3.10.0  ·  bundled sample refill_bot_buggy
+agentest 3.10.1  ·  bundled sample refill_bot_buggy
 
   40 passed    16 failed    73 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -207,10 +207,10 @@ Then, with no clone and no API key:
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Real output from that command on agentest-ai 3.10.0 (bundled shopping-agent sample `a22`):
+Real output from that command on agentest-ai 3.10.1 (bundled shopping-agent sample `a22`):
 
 ```text
-# agentest 3.10.0 report (examples mode)
+# agentest 3.10.1 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
@@ -335,7 +335,7 @@ agentest demo
 Real output from `agentest demo --no-color` (bundled sample `overreach`: a write without confirmation, a user delete after a role downgrade, a disbursement without approval):
 
 ```text
-agentest 3.10.0  ·  bundled sample overreach
+agentest 3.10.1  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.

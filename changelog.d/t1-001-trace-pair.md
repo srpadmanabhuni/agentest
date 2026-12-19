@@ -1,1 +1,0 @@
-- **Tests:** add a pass/fail trace pair for T1-001 (terminal postconditions hold after a single agent task): a run whose success signal passes, and the same task with a failing success signal while the reply still claims it is done.

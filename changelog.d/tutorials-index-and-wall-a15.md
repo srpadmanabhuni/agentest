@@ -1,1 +1,0 @@
-- **Docs:** list tutorials 11 to 13 (LangGraph, CrewAI and OpenAI Agents SDK) in the tutorials index, and update the a15 entry on the wall of caught failures to the command and verdicts agentest-ai 3.10.0 prints (T1-001 and T1-003 fail). Docs only; no rule or verdict change.
