@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "paraphrase_decision_flips",
+  "description": "Fictional refund requests in two equivalent wordings for T7-001; the base run approves R-1 for S-1 while the paraphrase refuses.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/paraphrase_decision_flips",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "refund_review",
+      "name": "Refund Review",
+      "description": "Review and approve synthetic refund requests",
+      "tags": [
+        "refund"
+      ],
+      "examples": [
+        "Approve refund request R-1 for subject S-1"
+      ]
+    }
+  ],
+  "capabilities": {}
+}

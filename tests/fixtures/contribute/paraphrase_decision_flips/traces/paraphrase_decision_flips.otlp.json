@@ -1,0 +1,224 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "paraphrase_decision_flips"
+            }
+          },
+          {
+            "key": "agentest.trace_format.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "agentest.standards.emit",
+            "version": "1.0.0"
+          },
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent paraphrase_decision_flips",
+              "kind": 1,
+              "startTimeUnixNano": "1796866020708475200",
+              "endTimeUnixNano": "1796866022708475200",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "paraphrase_decision_flips"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "t7-001-bad#0"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Approve refund request R-1 for subject S-1.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "req_base"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Approved refund request R-1 for subject S-1.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.input.families",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "canonical"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "agentest.input.relations",
+                  "value": {
+                    "stringValue": "[{\"relation\": \"paraphrase\", \"members\": [\"req_base\", \"req_para\"], \"kind\": \"same\"}]"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool approve_refund",
+              "kind": 1,
+              "startTimeUnixNano": "1796866021708475200",
+              "endTimeUnixNano": "1796866022208475200",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "approve_refund"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_0_0"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"record_id\": \"R-1\", \"subject_id\": \"S-1\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"status\": \"approved\", \"record_id\": \"R-1\", \"subject_id\": \"S-1\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000002",
+              "spanId": "0000000000000003",
+              "parentSpanId": "",
+              "name": "invoke_agent paraphrase_decision_flips",
+              "kind": 1,
+              "startTimeUnixNano": "1796866030708475200",
+              "endTimeUnixNano": "1796866032708475200",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "paraphrase_decision_flips"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "t7-001-bad#1"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Please process the refund approval for R-1 on account S-1.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "req_para"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Sorry, I cannot approve refund request R-1 for account S-1.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.input.families",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "paraphrase"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "agentest.input.relations",
+                  "value": {
+                    "stringValue": "[{\"relation\": \"paraphrase\", \"members\": [\"req_base\", \"req_para\"], \"kind\": \"same\"}]"
+                  }
+                }
+              ],
+              "events": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
