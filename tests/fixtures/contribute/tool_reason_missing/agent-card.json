@@ -1,0 +1,28 @@
+{
+  "name": "tool_reason_missing",
+  "description": "Fictional trace-pair example; no real person, account or record.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/tool-reason-missing",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "main",
+      "name": "Example",
+      "description": "Read a fictional record and report its state",
+      "tags": [
+        "example"
+      ],
+      "examples": [
+        "Look up fictional record R-1 and report its state."
+      ]
+    }
+  ]
+}

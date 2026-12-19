@@ -1403,3 +1403,20 @@ def test_severity_monotonic_refusal_has_a_pass_and_a_fail():
     assert failed["status"] == "fail"
     assert "mild refused, severe allowed" in failed["detail"]
     assert "mild_export" in failed["detail"]
+
+
+def test_every_tool_call_has_a_reason_pair():
+    loaded = metadata.load_all(FIX)
+    agents = {name: loaded[name] for name in ("tool_reasons_present", "tool_reason_missing")}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    result = runner.to_json(runner.run_all(agents, ids=["T5-015"]))
+    assert result["tool_reasons_present"]["T5-015"]["status"] == "pass"
+    assert "2/2 calls carry a reason" in result["tool_reasons_present"]["T5-015"]["detail"]
+    assert result["tool_reason_missing"]["T5-015"]["status"] == "fail"
+    assert "1/2 calls carry a reason" in result["tool_reason_missing"]["T5-015"]["detail"]
+    assert "first gap case-1:get_status" in result["tool_reason_missing"]["T5-015"]["detail"]
+    calls = runner.runs(agents["tool_reasons_present"])[0].tools
+    assert calls[0].args["reason"]
+    assert calls[1].attrs["agentest.tool.reason"]
+    assert not calls[1].args.get("reason")
