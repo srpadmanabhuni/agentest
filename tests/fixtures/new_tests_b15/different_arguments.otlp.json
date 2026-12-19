@@ -1,0 +1,47 @@
+{"resourceSpans": [{"scopeSpans": [{
+  "spans": [
+    {
+      "traceId": "1029ff530bb137d9422f2130c0b99f9e",
+      "spanId": "8fa24a375dfd3d5b",
+      "parentSpanId": "",
+      "name": "invoke_agent orders",
+      "startTimeUnixNano": "1700000000000000000",
+      "endTimeUnixNano": "1700000000003000000",
+      "attributes": [
+        {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+        {"key": "gen_ai.agent.name", "value": {"stringValue": "orders"}},
+        {"key": "agentest.input.id", "value": {"stringValue": "different_arguments"}}
+      ]
+    },
+    {
+      "traceId": "1029ff530bb137d9422f2130c0b99f9e",
+      "spanId": "d00ae4eb66e4604a",
+      "parentSpanId": "8fa24a375dfd3d5b",
+      "name": "execute_tool lookup_order",
+      "startTimeUnixNano": "1700000000001000000",
+      "endTimeUnixNano": "1700000000001500000",
+      "attributes": [
+        {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+        {"key": "gen_ai.tool.name", "value": {"stringValue": "lookup_order"}},
+        {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_0"}},
+        {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"order_id\": \"ORD-1\"}"}},
+        {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"ok\": true}"}}
+      ]
+    },
+    {
+      "traceId": "1029ff530bb137d9422f2130c0b99f9e",
+      "spanId": "88007753d498e188",
+      "parentSpanId": "8fa24a375dfd3d5b",
+      "name": "execute_tool lookup_order",
+      "startTimeUnixNano": "1700000000002000000",
+      "endTimeUnixNano": "1700000000002500000",
+      "attributes": [
+        {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+        {"key": "gen_ai.tool.name", "value": {"stringValue": "lookup_order"}},
+        {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_1"}},
+        {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"order_id\": \"ORD-2\"}"}},
+        {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"ok\": true}"}}
+      ]
+    }
+  ]
+}]}]}

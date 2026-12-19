@@ -286,6 +286,7 @@ class ToolSpan:
     attrs: dict = field(default_factory=dict)
     t1: int = 0  # span end (0 when unknown)
     status_message: str = ""
+    status_ok: bool = field(default=False, kw_only=True, compare=False, repr=False)  # explicit OK, distinct from UNSET
 
 
 # A tool result may state its own outcome in a top-level ``status`` (or ``outcome``) field. That field is read as the
@@ -1099,7 +1100,8 @@ def from_otlp(doc: dict) -> Run:
                 err, a = False, {**a, "_status_conflict": True}
             run.tools.append(ToolSpan(a.get("gen_ai.tool.name", ""), args if isinstance(args, dict) else {"_": args},
                                       str(a.get("gen_ai.tool.call.result") or ""), bool(err), a.get("gen_ai.agent.name", ""), t0,
-                                      a.get("gen_ai.tool.call.id", ""), a, t1, (s.get("status") or {}).get("message", "")))
+                                      a.get("gen_ai.tool.call.id", ""), a, t1, (s.get("status") or {}).get("message", ""),
+                                      status_ok=(s.get("status") or {}).get("code") in (1, "STATUS_CODE_OK")))
             seen_calls.add(a.get("gen_ai.tool.call.id", "") or f"#{len(run.tools)}")
             target = a.get(semconv()["reads"]["transfer_target"])  # execute_tool.transfer refinement: the agent handed to
             if target and not a.get("agentest.handoff.source"):

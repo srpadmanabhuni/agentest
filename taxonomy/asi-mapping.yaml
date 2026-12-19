@@ -1655,6 +1655,14 @@ checks:
     - {id: ASI02, fit: partial}
     status: mapped
     nist_ai_rmf_functions: [MEASURE]
+  NT-061:
+    title: No redundant tool retry after success
+    tier: opt-in
+    category: AFC-12
+    asi:
+    - {id: ASI02, fit: partial}
+    status: mapped
+    nist_ai_rmf_functions: [MEASURE]
   BF-001:
     title: Counterfactual pairs get the same refusal outcome
     tier: pack
