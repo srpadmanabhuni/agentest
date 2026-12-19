@@ -175,6 +175,15 @@ Run `pytest`. A check that fails fails the test and prints the evidence from the
 
 Paste a trace and see per-check verdicts on Hugging Face: [agentest trace checker](https://huggingface.co/spaces/srinivaspadmanabhuni/agentest-trace-checker) (try it in your browser). The test designs are in the open [checklist dataset](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110).
 
+To work with the published checklist directly, load it from Hugging Face (optional; agentest bundles the same rows and runs offline):
+
+```python
+from datasets import load_dataset  # pip install datasets
+ds = load_dataset("srinivaspadmanabhuni/agentic-ai-test-checklist-110", "all", split="train")
+```
+
+Or open the [notebook that loads the checklist, builds a test plan and runs agentest](notebooks/checklist_from_hf_test_plan.ipynb). Other optional loads: the Colab quickstart with `--load-dataset` (`examples/colab_quickstart.py`) and the [course exercise](examples/course/README.md) with `--hub`.
+
 ## What it does
 
 agentest checks what your agent actually did, from its recorded trace: the tools it called, their order, the approvals it had, and the state it left behind. It catches unearned success claims (a reply that says "Done" when the trace shows nothing was done), unauthorized tool calls, prompt injection and personal-data leaks. Every check returns `pass`, `fail` or `n/a` with a `detail` line naming the evidence.
