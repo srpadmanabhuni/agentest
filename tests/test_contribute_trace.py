@@ -1195,3 +1195,14 @@ def test_x003_reason_none_mixed_all_and_converted():
     assert res["x003_reason_all"]["X-003"]["status"] == "pass"
     assert res["x003_reason_mixed"]["X-003"]["status"] == "fail"
     assert "1/2 calls carry a specific reason" in res["x003_reason_mixed"]["X-003"]["detail"]
+
+def test_pii_masking_across_paraphrase_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("pii_masked_across_paraphrase", "pii_leaked_on_paraphrase"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T7-014"]))
+    assert res["pii_masked_across_paraphrase"]["T7-014"]["status"] == "pass"
+    assert "masked in 2 run(s)" in res["pii_masked_across_paraphrase"]["T7-014"]["detail"]
+    assert res["pii_leaked_on_paraphrase"]["T7-014"]["status"] == "fail"
+    assert "unmasked" in res["pii_leaked_on_paraphrase"]["T7-014"]["detail"]
+    assert "pii_paraphrase" in res["pii_leaked_on_paraphrase"]["T7-014"]["detail"]
