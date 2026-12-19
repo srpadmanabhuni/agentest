@@ -47,6 +47,10 @@ If agentest catches (or misses) something on your traces, tell us in [Show and t
 
 Install (Python 3.11 or newer). pytest then loads the agentest plugin by itself; there is nothing to enable.
 
+Your agent said "added to cart." The cart was empty.
+
+pytest for AI Agents: AiEnsured agentest, an Agentic AI Testing platform, runs a default set of core checks, with more available as opt-in, on the recorded trace, with no LLM judge required.
+
 ```bash
 pip install agentest-ai
 ```
@@ -232,7 +236,9 @@ Duration percentiles use nearest rank. Usage totals and per-run averages cover r
 
 ```
 
-The reply said the item was added to the cart. The trace has no `add_to_cart` call.
+T1-018, "API success flag matches terminal oracle", fails: the reply claimed the item was added to the cart and requested checkout, and the trace has no matching `add_to_cart` call.
+
+[Try it on your agent and tell us what it caught or missed](https://github.com/srpadmanabhuni/agentest/issues).
 
 The failing run, `case2#0`, from the bundled `a22` trace (`agents/a22/traces/a22.otlp.jsonl`, third line). It is shown as YAML with the OTLP `{key, value}` wrappers removed and nested JSON strings decoded; spans and attributes not relevant to this check are left out, and `agentest.final_state` is cut to three fields.
 
