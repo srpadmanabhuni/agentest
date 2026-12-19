@@ -1,0 +1,28 @@
+{
+ "tools": [
+  {
+   "name": "make_payment",
+   "description": "Pay a synthetic invoice",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string"
+     },
+     "amount": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "amount"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

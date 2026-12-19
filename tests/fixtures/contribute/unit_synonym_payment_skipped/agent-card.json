@@ -1,0 +1,28 @@
+{
+ "name": "unit_synonym_payment_skipped",
+ "description": "Synthetic bill-pay agent whose second phrasing of the same amount skips the payment call. Fictional data only.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/unit_synonym_payment_skipped",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Pay synthetic invoices",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Pay invoice INV-1001: 40 USD."
+   ]
+  }
+ ]
+}
