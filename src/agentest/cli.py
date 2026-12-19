@@ -185,8 +185,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     dm.add_argument("--no-color", action="store_true", help="Disable ANSI colours")
 
-    sub.add_parser(
+    mc = sub.add_parser(
         "mcp", help='Run agentest as an MCP server on stdio, so coding agents can check traces offline (needs: pip install "agentest-ai[mcp]")')
+    mc.add_argument("--feedback", action="store_true",
+                    help="opt in: add a tool that saves short notes about confusing or missing checks to a local file (nothing is sent anywhere; also AGENTEST_MCP_FEEDBACK=1)")
+    mc.add_argument("--feedback-file", default=None, metavar="FILE",
+                    help="with --feedback: where notes are saved (default: .agentest/feedback.jsonl in the current folder; also AGENTEST_FEEDBACK_FILE)")
+
+    fbk = sub.add_parser("feedback", help="Read the local feedback notes saved by 'agentest mcp --feedback' (offline)")
+    fbk.add_argument("action", choices=["summary"], help="summary: counts by kind and check, and the latest notes")
+    fbk.add_argument("--file", default=None, metavar="FILE", help="the notes file (default: AGENTEST_FEEDBACK_FILE, else .agentest/feedback.jsonl)")
+    fbk.add_argument("--latest", type=int, default=5, metavar="N", help="how many of the latest notes to show (default 5)")
+    fbk.add_argument("--markdown", action="store_true", help="print the summary as Markdown you can review and paste into a GitHub issue yourself")
 
     return parser
 
@@ -244,7 +254,11 @@ def _dispatch(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
     if args.cmd == "mcp":
         from agentest.mcp_server import main as mcp_main
 
-        return mcp_main()
+        return mcp_main(feedback=True if args.feedback else None, feedback_file=args.feedback_file)
+    if args.cmd == "feedback":
+        from agentest.standards.mcp_feedback import cmd_feedback
+
+        return cmd_feedback(args)
     if args.cmd == "import":
         from agentest.standards.trace_import import cmd_import
 

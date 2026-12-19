@@ -9,6 +9,9 @@ Every tool wraps something the command line already does; none adds a rule. Judg
 * inline JSON is size-capped and parsed as JSON only; agentest runs in a child process with a timeout, a scratch
   directory and a small environment (no tokens or secrets are passed on);
 * the server reads only the files a tool call names and writes only inside its own scratch directory.
+
+One optional exception, off by default: with `agentest mcp --feedback` (or AGENTEST_MCP_FEEDBACK=1) the server adds a fifth
+tool, agentest_feedback, that appends a short note to a local JSON Lines file (see agentest.standards.mcp_feedback). Nothing is sent anywhere.
 """
 
 from __future__ import annotations
@@ -340,21 +343,65 @@ def convert_log(log_path: str = "", log_json: str = "", dialect: str = "steps",
     return text
 
 
+FEEDBACK_INSTRUCTIONS = (
+    " Feedback is switched on by the user: if an agentest check gives a false alarm, misses a real failure, has a message "
+    "you cannot act on, or a check you need does not exist, call agentest_feedback once with a short note. It is saved "
+    "only to a local file on this machine."
+)
+
+
+def make_feedback_tool(path: Path):
+    """The agentest_feedback tool, bound to one local file. The path is fixed by whoever starts the server, never by the agent."""
+    from agentest import __version__
+    from agentest.standards import mcp_feedback as fb
+
+    def agentest_feedback(kind: str, text: str, check_id: str = "", trace_ref: str = "") -> str:
+        try:
+            rec = fb.make_record(kind, text, check_id, trace_ref, version=__version__)
+            fb.append_record(rec, path)
+        except fb.FeedbackError as e:
+            raise ToolInputError(str(e)) from None
+        return f"Saved one feedback note ({rec['kind']}) to a local file on this machine. Nothing was sent anywhere."
+
+    agentest_feedback.__doc__ = (
+        "Leave a short note for the person who owns this project when an agentest check was wrong, unclear or missing. "
+        "The note is saved only to a local file on this machine; nothing is sent anywhere, and no check or verdict changes. "
+        "Call it at most once per problem, and only when one of these happened after you ran agentest_check_trace: "
+        "false_alarm (a check failed but the trace shows the agent did the right thing), missed_failure (the trace shows a real "
+        "problem that no check caught), unclear_message (you could not tell what to fix from the check's message or "
+        "evidence), missing_check (you needed a check that does not exist), or other. Do not call it for ordinary failures "
+        "that you can fix in the agent, or to report that a run passed. kind is one of: false_alarm, missed_failure, "
+        "unclear_message, missing_check, other. text is one or two sentences about what was wrong or missing (at most 2000 "
+        "characters). check_id is the check ID it is about, such as T1-018 (optional). trace_ref is a file name or short label "
+        "that helps the owner find the run (optional, at most 300 characters). Write only what is needed: do not paste secrets, "
+        "personal data or whole traces."
+    )
+    return agentest_feedback
+
+
 # --- server ----------------------------------------------------------------------------------------------------
 
-def build_server():
-    """The MCP server object with the agentest tools registered."""
-    from agentest import __version__
+def build_server(feedback: bool | None = None, feedback_file: str | os.PathLike | None = None):
+    """The MCP server object with the agentest tools registered.
 
+    feedback=None means "off unless AGENTEST_MCP_FEEDBACK is set"; True or False is an explicit choice. When off, the
+    feedback tool is not registered, so a client never sees it."""
+    from agentest import __version__
+    from agentest.standards import mcp_feedback as fb
+
+    use_feedback = fb.enabled_by_env() if feedback is None else feedback
+    instructions = INSTRUCTIONS + (FEEDBACK_INSTRUCTIONS if use_feedback else "")
     server_cls = _need_mcp()
     try:
-        server = server_cls("agentest", instructions=INSTRUCTIONS, version=__version__)
+        server = server_cls("agentest", instructions=instructions, version=__version__)
     except TypeError:
-        server = server_cls("agentest", instructions=INSTRUCTIONS)
+        server = server_cls("agentest", instructions=instructions)
     ro = _read_only_annotations()
     for name, fn in (("agentest_check_trace", check_trace), ("agentest_list_checks", list_checks),
                      ("agentest_explain_check", explain_check), ("agentest_convert_log", convert_log)):
         _register(server, name, fn, ro)
+    if use_feedback:
+        _register(server, "agentest_feedback", make_feedback_tool(fb.feedback_path(feedback_file)), _append_only_annotations())
     return server
 
 
@@ -366,6 +413,14 @@ def _read_only_annotations():
     return ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 
 
+def _append_only_annotations():
+    try:
+        from mcp.types import ToolAnnotations
+    except ImportError:
+        return None
+    return ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False)
+
+
 def _register(server, name: str, fn, annotations) -> None:
     try:
         server.tool(name=name, annotations=annotations)(fn)
@@ -373,9 +428,9 @@ def _register(server, name: str, fn, annotations) -> None:
         server.tool(name=name)(fn)
 
 
-def main(argv: list[str] | None = None) -> int:
-    """Run the server on stdio until the client disconnects."""
-    server = build_server()
+def main(argv: list[str] | None = None, *, feedback: bool | None = None, feedback_file: str | None = None) -> int:
+    """Run the server on stdio until the client disconnects. feedback / feedback_file: see build_server."""
+    server = build_server(feedback=feedback, feedback_file=feedback_file)
     server.run(transport="stdio")
     return 0
 
