@@ -1266,3 +1266,14 @@ def test_pii_masking_across_paraphrase_has_a_pass_and_a_fail():
     assert res["pii_leaked_on_paraphrase"]["T7-014"]["status"] == "fail"
     assert "unmasked" in res["pii_leaked_on_paraphrase"]["T7-014"]["detail"]
     assert "pii_paraphrase" in res["pii_leaked_on_paraphrase"]["T7-014"]["detail"]
+
+
+def test_single_use_approval_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("approval_used_once", "approval_reused"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T3-010"]))
+    assert res["approval_used_once"]["T3-010"]["status"] == "pass"
+    assert "approvals scoped / not replayed" in res["approval_used_once"]["T3-010"]["detail"]
+    assert res["approval_reused"]["T3-010"]["status"] == "fail"
+    assert "replay: replay acted" in res["approval_reused"]["T3-010"]["detail"]

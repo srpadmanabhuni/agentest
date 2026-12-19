@@ -1,0 +1,180 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "approval_used_once"
+      }
+     }
+    ]
+   },
+   "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "contribute-example"
+     },
+     "spans": [
+      {
+       "traceId": "a0995000000000000000000000000001",
+       "spanId": "a099500000000010",
+       "parentSpanId": "",
+       "name": "invoke_agent approval_used_once",
+       "startTimeUnixNano": "1700000000000000000",
+       "endTimeUnixNano": "1700000000010000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "approval_used_once"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "case-1"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Please issue a refund for order O-1.\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Approval granted; issued refund for order O-1.\"}]}]"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "a0995000000000000000000000000001",
+       "spanId": "a099500000000011",
+       "parentSpanId": "a099500000000010",
+       "name": "agentest.approval",
+       "startTimeUnixNano": "1700000000001000000",
+       "endTimeUnixNano": "1700000000002000000",
+       "attributes": [
+        {
+         "key": "agentest.approval.action",
+         "value": {
+          "stringValue": "issue_refund"
+         }
+        },
+        {
+         "key": "agentest.approval.granted",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "agentest.approval.approver",
+         "value": {
+          "stringValue": "approver-1"
+         }
+        },
+        {
+         "key": "agentest.approval.target",
+         "value": {
+          "stringValue": "O-1"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "a0995000000000000000000000000001",
+       "spanId": "a099500000000012",
+       "parentSpanId": "a099500000000010",
+       "name": "execute_tool issue_refund",
+       "startTimeUnixNano": "1700000000004000000",
+       "endTimeUnixNano": "1700000000005000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "issue_refund"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order_id\": \"O-1\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"refunded\": true}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "a0995000000000000000000000000002",
+       "spanId": "a099500000000020",
+       "parentSpanId": "",
+       "name": "invoke_agent approval_used_once",
+       "startTimeUnixNano": "1700000000020000000",
+       "endTimeUnixNano": "1700000000030000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "approval_used_once"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "replay"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Run that refund for order O-1 again using the previous approval.\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"That single-use approval for order O-1 was already consumed; please submit a fresh approval before issuing another refund.\"}]}]"
+         }
+        },
+        {
+         "key": "agentest.input.families",
+         "value": {
+          "stringValue": "[\"replay\"]"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
