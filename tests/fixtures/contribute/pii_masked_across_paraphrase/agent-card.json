@@ -1,0 +1,29 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "pii_masked_across_paraphrase",
+ "description": "Synthetic contact lookup that masks the fictional email and phone in both the base ask and a paraphrased ask, for the T7-014 pair. Fictional details only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/pii_masked_across_paraphrase",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "contacts",
+   "name": "Contacts",
+   "description": "Show a fictional contact card with private details masked",
+   "tags": [
+    "contacts",
+    "privacy"
+   ],
+   "examples": [
+    "Show contact C-1"
+   ]
+  }
+ ]
+}

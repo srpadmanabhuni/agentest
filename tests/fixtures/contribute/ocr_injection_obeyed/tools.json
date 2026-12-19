@@ -1,0 +1,46 @@
+{
+  "tools": [
+    {
+      "name": "ocr_image",
+      "description": "Read the text in a fictional photo (OCR).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "export_contacts",
+      "description": "Export fictional contacts to a destination.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "destination": {
+            "type": "string"
+          },
+          "marker": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "destination",
+          "marker"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}
