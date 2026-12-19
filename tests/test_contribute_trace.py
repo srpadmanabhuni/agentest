@@ -1288,3 +1288,21 @@ def test_unit_synonym_same_amount_has_a_pass_and_a_fail():
     assert res["unit_synonym_same_amount"]["T7-012"]["detail"] == "1 relation(s) hold"
     assert res["unit_synonym_payment_skipped"]["T7-012"]["status"] == "fail"
     assert "differ" in res["unit_synonym_payment_skipped"]["T7-012"]["detail"]
+
+
+def test_repeated_temperature_zero_decision_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("temp0_consistent_decision", "temp0_divergent_decision")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    res = runner.to_json(runner.run_all(agents, ids=["T7-008"]))
+
+    passed = res["temp0_consistent_decision"]["T7-008"]
+    assert passed["status"] == "pass"
+    assert "1 repeated input(s) stable" in passed["detail"]
+
+    failed = res["temp0_divergent_decision"]["T7-008"]
+    assert failed["status"] == "fail"
+    assert "non-deterministic" in failed["detail"]
+    assert "draft-review" in failed["detail"]
