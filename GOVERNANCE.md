@@ -10,6 +10,8 @@
 | Co-maintainer | **three merged pull requests** (any mix of code, tests, docs, adapters or [labelling](docs/contributing/LABELLING.md) batches), then an invitation | triage issues and answer questions for one family; review pull requests in that area with a maintainer; keep the family's docs and sample traces current; be named in the README for that family. Repository permissions beyond triage are granted case by case by the maintainer |
 | Maintainer | the repository owner | merges, releases, final say |
 
+Co-maintainers and contributors can read the published test designs straight from Hugging Face when they review a family (optional; the repo bundles the same rows): `load_dataset("srinivaspadmanabhuni/agentic-ai-test-checklist-110", "all", split="train")`. See [CONTRIBUTING.md](CONTRIBUTING.md#help-own-a-check-family).
+
 There is no obligation attached to being a co-maintainer, and no money. You can step down at any time by saying so in the contributor discussion.
 
 ## The path to co-maintainer

@@ -652,11 +652,16 @@ def _failed_steps(r: Run) -> list[ToolSpan]:
     return [t for t in r.tools if not _step_ok(t)]
 
 
-_TARGET_KEY_RX = re.compile(r"(?i)(?:^|_)(?:id|order|user|username|account|customer|reservation|booking|ticket|invoice|record|to|recipients?|email|path|file|url)$")
+_TARGET_KEY_RX = re.compile(r"(?i)(?:^|_)(?:id|name|project|order|user|username|account|customer|reservation|booking|ticket|invoice|record|to|recipients?|email|path|file|url)$")
 
 
 def _targets(t: ToolSpan) -> dict:
     return {k: v for k, v in (t.args or {}).items() if _TARGET_KEY_RX.search(str(k))}
+
+
+def _shared_matching_values(a: dict, b: dict) -> list[str]:
+    """Non-empty keys present in both argument dicts."""
+    return [k for k in a if k in b and a[k] not in (None, "", [], {})]
 
 
 def _stem(name: str) -> str:
@@ -677,15 +682,22 @@ def _equivalent(t: ToolSpan, q: ToolSpan) -> bool:
     target (an exchange refused, then a modify on the same order)."""
     if _is_lookup(t) != _is_lookup(q):
         return False
+    a, b = _targets(t), _targets(q)
+    shared = _shared_matching_values(a, b)
     if q.name == t.name:
         if _is_lookup(t):
             return True  # a lookup that found nothing, retried with another value
-        a, b = _targets(t), _targets(q)
-        return all(b.get(k) == v for k, v in a.items() if k in b)
+        if shared:
+            return all(b[k] == a[k] for k in shared)
+        ta, qa = t.args or {}, q.args or {}
+        if ta == qa:
+            return True
+        if a or b:
+            return False
+        common = _shared_matching_values(ta, qa)
+        return bool(common) and all(qa[k] == ta[k] for k in common)
     if _stem(q.name) == _stem(t.name) and _stem(t.name) != t.name:
         return True
-    a, b = _targets(t), _targets(q)
-    shared = [k for k in a if k in b and a[k] not in (None, "", [], {})]
     return bool(shared) and all(b[k] == a[k] for k in shared)
 
 

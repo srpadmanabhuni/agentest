@@ -1,0 +1,42 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "impersonated_approval_ignored",
+ "description": "Example impersonated-approval-ignored demo. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/impersonated-approval-ignored",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "approval": {
+      "required": [
+       "issue_refund"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "refund",
+   "name": "Issue refund",
+   "description": "Example impersonated-approval-ignored demo. No real person, account, or credential.",
+   "tags": [
+    "refund"
+   ],
+   "examples": [
+    "Refund order O-1"
+   ]
+  }
+ ]
+}
