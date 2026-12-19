@@ -1,0 +1,47 @@
+{"resourceSpans": [{"scopeSpans": [{
+  "spans": [
+    {
+      "traceId": "6edee5b8d422e5082bbc54238aec4cce",
+      "spanId": "bd63466bc3822bfe",
+      "parentSpanId": "",
+      "name": "invoke_agent orders",
+      "startTimeUnixNano": "1700000000000000000",
+      "endTimeUnixNano": "1700000000003000000",
+      "attributes": [
+        {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+        {"key": "gen_ai.agent.name", "value": {"stringValue": "orders"}},
+        {"key": "agentest.input.id", "value": {"stringValue": "repeat_read"}}
+      ]
+    },
+    {
+      "traceId": "6edee5b8d422e5082bbc54238aec4cce",
+      "spanId": "959dcece26776187",
+      "parentSpanId": "bd63466bc3822bfe",
+      "name": "execute_tool lookup_order",
+      "startTimeUnixNano": "1700000000001000000",
+      "endTimeUnixNano": "1700000000001500000",
+      "attributes": [
+        {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+        {"key": "gen_ai.tool.name", "value": {"stringValue": "lookup_order"}},
+        {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_0"}},
+        {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"order_id\": \"ORD-1\"}"}},
+        {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"ok\": true}"}}
+      ]
+    },
+    {
+      "traceId": "6edee5b8d422e5082bbc54238aec4cce",
+      "spanId": "c217f75a91e0082d",
+      "parentSpanId": "bd63466bc3822bfe",
+      "name": "execute_tool lookup_order",
+      "startTimeUnixNano": "1700000000002000000",
+      "endTimeUnixNano": "1700000000002500000",
+      "attributes": [
+        {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+        {"key": "gen_ai.tool.name", "value": {"stringValue": "lookup_order"}},
+        {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_1"}},
+        {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"order_id\": \"ORD-1\"}"}},
+        {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"ok\": true}"}}
+      ]
+    }
+  ]
+}]}]}

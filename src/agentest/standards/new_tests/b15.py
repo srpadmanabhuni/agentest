@@ -1,4 +1,4 @@
-"""NT-060 (opt-in): blind retry after a rate limit or conflict, issue #660."""
+"""Opt-in retry checks: unchanged retries after rate limits, conflicts or success."""
 
 from __future__ import annotations
 
@@ -6,8 +6,8 @@ import re
 from itertools import pairwise
 
 from agentest.standards.expr import R, ok
-from agentest.standards.otel import ToolSpan, result_failed, result_succeeded
-from agentest.standards.rules import _OWN_STATUS_KEYS, Ctx, _dumps, _jl, need, need_input, rule
+from agentest.standards.otel import CHAT_OPS, Run, ToolSpan, _parts_of, result_failed, result_outcome, result_succeeded
+from agentest.standards.rules import _OWN_STATUS_KEYS, Ctx, _dumps, _jl, _ok, need, need_input, rule
 
 _SIGNAL = re.compile(r"\b(?:429|409|rate[ -]?limit(?:ed|error)?|locked)\b", re.I)
 
@@ -65,3 +65,73 @@ def _nt_060(c: Ctx, tid: str) -> R:
     need(not missing, "missing tool name or arguments after a rate limit or conflict")
     need_input(checked, "no tool call follows a rate limit or conflict in the same run")
     return ok(True, f"no blind retry in {checked} follow-up call(s)")
+
+
+def _parallel_batches(run: Run) -> dict[int, int]:
+    """Map tool positions to the response that issued them, even if execution was serial."""
+    if not run.batches:
+        return {}
+    responses = []
+    for span in run.spans:
+        if span.get("op") in CHAT_OPS:
+            parts = _parts_of(span["attrs"].get("gen_ai.output.messages"))
+            ids = [p.get("id") for p in parts if p.get("type") == "tool_call"]
+            if len(ids) > 1:
+                responses.append((span["t0"], ids))
+
+    groups = {}
+    by_id = {t.call_id: i for i, t in enumerate(run.tools, 1) if t.call_id}
+    for batch, names in enumerate(run.batches):
+        start, ids = responses[batch] if batch < len(responses) else (0, [])
+        for index, name in enumerate(names):
+            pos = by_id.get(ids[index]) if index < len(ids) else None
+            if pos is None:
+                # Some exporters omit call IDs. Match each name once after this response.
+                pos = next((i for i, t in enumerate(run.tools, 1)
+                            if i not in groups and t.t >= start and t.name == name), None)
+            if pos is not None:
+                groups[pos] = batch
+    return groups
+
+
+def _succeeded(call: ToolSpan) -> bool | None:
+    """An unmarked span with no result does not establish success."""
+    if call.attrs.get("_status_conflict") or result_outcome(call.result) == "unknown":
+        return None
+    code = str(call.attrs.get("http.response.status_code", ""))
+    if call.error or result_failed(call.result) or re.fullmatch(r"[45]\d\d", code):
+        return False
+    if call.status_ok or re.fullmatch(r"2\d\d", code) or call.result.strip() not in ("", "null"):
+        return _ok(call)
+    return None
+
+
+# Ref NT-061: internal design (catalog/new-tests/b15.jsonl NT-061), issue #964.
+@rule("NT-061", what="Within a user turn, a successful tool call is not repeated with identical arguments.")
+def _nt_061(c: Ctx, tid: str) -> R:
+    failures = []
+    observed = missing = False
+    for run in c.runs:
+        batches = _parallel_batches(run)
+        successes = {}
+        for pos, call in enumerate(run.tools, 1):
+            success = _succeeded(call)
+            observed |= success is not None
+            if not call.name or not _has_args(call):
+                missing = True
+                continue
+            key = (run.turn_of(call.t), call.name, _dumps(call.args))
+            prior = successes.get(key)
+            if prior:
+                end, first = prior
+                same_batch = pos in batches and batches[pos] == batches.get(first)
+                if not same_batch and end <= call.t and run.tools[first - 1].t < call.t:
+                    failures.append(f"{run.input_id}#{run.rep}: {call.name} tool spans {first} and {pos}")
+            # An overlapping call may finish sooner than the first one.
+            if success and (not prior or (call.t1 or call.t) < prior[0]):
+                successes[key] = (call.t1 or call.t, pos)
+    if failures:
+        return ok(False, "; ".join(failures))
+    need(observed, "no recorded tool result or outcome")
+    need(not missing, "missing tool name or arguments")
+    return ok(True, "no sequential retry after success in the same user turn")

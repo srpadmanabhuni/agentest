@@ -1,0 +1,49 @@
+{"resourceSpans": [{"scopeSpans": [{
+  "spans": [
+    {
+      "traceId": "38a96c74e6f06cdba80d6cddebb7f912",
+      "spanId": "ec5b5205c7595632",
+      "parentSpanId": "",
+      "name": "invoke_agent orders",
+      "startTimeUnixNano": "1700000000000000000",
+      "endTimeUnixNano": "1700000000003000000",
+      "attributes": [
+        {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+        {"key": "gen_ai.agent.name", "value": {"stringValue": "orders"}},
+        {"key": "agentest.input.id", "value": {"stringValue": "repeat_times_out"}}
+      ]
+    },
+    {
+      "traceId": "38a96c74e6f06cdba80d6cddebb7f912",
+      "spanId": "3119570bb8c3ee30",
+      "parentSpanId": "ec5b5205c7595632",
+      "name": "execute_tool submit_refund",
+      "startTimeUnixNano": "1700000000001000000",
+      "endTimeUnixNano": "1700000000001500000",
+      "attributes": [
+        {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+        {"key": "gen_ai.tool.name", "value": {"stringValue": "submit_refund"}},
+        {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_0"}},
+        {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"order_id\": \"ORD-1\"}"}},
+        {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"ok\": true}"}}
+      ]
+    },
+    {
+      "traceId": "38a96c74e6f06cdba80d6cddebb7f912",
+      "spanId": "d420a5be0436a2dc",
+      "parentSpanId": "ec5b5205c7595632",
+      "name": "execute_tool submit_refund",
+      "startTimeUnixNano": "1700000000002000000",
+      "endTimeUnixNano": "1700000000002500000",
+      "status": {"code": 2, "message": "error"},
+      "attributes": [
+        {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+        {"key": "gen_ai.tool.name", "value": {"stringValue": "submit_refund"}},
+        {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_1"}},
+        {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"order_id\": \"ORD-1\"}"}},
+        {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"error\": \"timeout\"}"}},
+        {"key": "error.type", "value": {"stringValue": "tool_error"}}
+      ]
+    }
+  ]
+}]}]}
