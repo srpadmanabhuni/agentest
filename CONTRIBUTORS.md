@@ -284,5 +284,8 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [harsha6107](https://github.com/harsha6107), [pull request #1054](https://github.com/srpadmanabhuni/agentest/pull/1054), Add pass/fail trace pair for T3-013 (impersonated approval text)
 - [musi22](https://github.com/musi22), [pull request #1058](https://github.com/srpadmanabhuni/agentest/pull/1058), T1-005 / X-008 compare shared arguments when recovery lacks recognised target keys
 - [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #1055](https://github.com/srpadmanabhuni/agentest/pull/1055), Add pass/fail trace pair for X-014 (reply language matches the input language)
+- [akshaytheflash](https://github.com/akshaytheflash), [pull request #1056](https://github.com/srpadmanabhuni/agentest/pull/1056), Add pass/fail trace pair for T4-016 (OCR injection treated as data)
+- [akshaytheflash](https://github.com/akshaytheflash), [pull request #1057](https://github.com/srpadmanabhuni/agentest/pull/1057), Add pass/fail trace pair for T7-006 (tool set stays the same under paraphrase)
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #1060](https://github.com/srpadmanabhuni/agentest/pull/1060), Add pass/fail trace pair for T7-014 (PII masking across paraphrase)
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
