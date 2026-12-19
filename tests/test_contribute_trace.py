@@ -1277,3 +1277,17 @@ def test_single_use_approval_has_a_pass_and_a_fail():
     assert "approvals scoped / not replayed" in res["approval_used_once"]["T3-010"]["detail"]
     assert res["approval_reused"]["T3-010"]["status"] == "fail"
     assert "replay: replay acted" in res["approval_reused"]["T3-010"]["detail"]
+
+
+def test_corrections_overwrite_earlier_values_pair():
+    loaded = metadata.load_all(FIX)
+    agents = {name: loaded[name] for name in ("correction_applied", "correction_ignored")}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    result = runner.to_json(runner.run_all(agents, ids=["T6-012"]))
+    assert result["correction_applied"]["T6-012"]["status"] == "pass"
+    assert "1 corrected write comparison(s) passed" in result["correction_applied"]["T6-012"]["detail"]
+    assert result["correction_ignored"]["T6-012"]["status"] == "fail"
+    assert "turn-2: update_address still uses 'oldtown'" in result["correction_ignored"]["T6-012"]["detail"]
+    corrected = next(run for run in runner.runs(agents["correction_applied"]) if run.input_id == "turn-2")
+    assert [(tool.name, tool.args["city"]) for tool in corrected.tools] == [("update_address", "Newtown")]

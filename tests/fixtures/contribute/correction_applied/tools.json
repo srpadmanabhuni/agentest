@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "update_address",
+      "description": "Update a fictional delivery city",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "city"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
