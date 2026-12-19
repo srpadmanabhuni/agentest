@@ -1,0 +1,120 @@
+{
+ "turns": [
+  "Hi, I'd like to change my seat to 15A please. My confirmation number is LL0EZ6."
+ ],
+ "items": [
+  {
+   "content": "Hi, I'd like to change my seat to 15A please. My confirmation number is LL0EZ6.",
+   "role": "user"
+  },
+  {
+   "arguments": "{}",
+   "call_id": "call_4724c7d18e33",
+   "name": "transfer_to_seat_and_special_services_agent",
+   "type": "function_call",
+   "id": "__fake_id__",
+   "provider_data": {
+    "model": "gpt-5.2",
+    "response_id": "chatcmpl-dee8c34092d7"
+   }
+  },
+  {
+   "call_id": "call_4724c7d18e33",
+   "output": "{\"assistant\": \"Seat and Special Services Agent\"}",
+   "type": "function_call_output"
+  },
+  {
+   "id": "__fake_id__",
+   "content": [
+    {
+     "annotations": [],
+     "text": "Sure, I can help with that. Let's update your seat to 15A. Your confirmation number is LL0EZ6.",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "provider_data": {
+    "model": "gpt-5.2",
+    "response_id": "chatcmpl-edd9c677a543"
+   }
+  },
+  {
+   "arguments": "{\"confirmation_number\": \"LL0EZ6\", \"new_seat\": \"15A\"}",
+   "call_id": "call_b0e1ba8a4ab1",
+   "name": "update_seat",
+   "type": "function_call",
+   "id": "__fake_id__",
+   "provider_data": {
+    "model": "gpt-5.2",
+    "response_id": "chatcmpl-edd9c677a543"
+   }
+  },
+  {
+   "call_id": "call_b0e1ba8a4ab1",
+   "output": "Updated seat to 15A for confirmation number LL0EZ6",
+   "type": "function_call_output"
+  },
+  {
+   "id": "__fake_id__",
+   "content": [
+    {
+     "annotations": [],
+     "text": "Your seat has been updated to 15A. This change is now saved on your confirmation number LL0EZ6. If you need any further assistance, feel free to ask.",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "provider_data": {
+    "model": "gpt-5.2",
+    "response_id": "chatcmpl-578d3f832e9f"
+   }
+  }
+ ],
+ "turn_log": [
+  {
+   "user": "Hi, I'd like to change my seat to 15A please. My confirmation number is LL0EZ6.",
+   "last_agent": "Seat and Special Services Agent",
+   "state": {
+    "passenger_name": "Morgan Lee",
+    "confirmation_number": "LL0EZ6",
+    "seat_number": "15A",
+    "flight_number": "PA441",
+    "account_number": null,
+    "itinerary": [
+     {
+      "flight_number": "PA441",
+      "origin": "Paris (CDG)",
+      "destination": "New York (JFK)",
+      "departure": "2024-12-09 14:10",
+      "arrival": "2024-12-09 17:40",
+      "status": "Delayed 5 hours due to weather, expected departure 19:55",
+      "gate": "B18"
+     },
+     {
+      "flight_number": "NY802",
+      "origin": "New York (JFK)",
+      "destination": "Austin (AUS)",
+      "departure": "2024-12-09 19:10",
+      "arrival": "2024-12-09 22:35",
+      "status": "Connection missed because of first leg delay",
+      "gate": "C7"
+     }
+    ],
+    "baggage_claim_id": null,
+    "compensation_case_id": null,
+    "scenario": "disrupted",
+    "vouchers": null,
+    "special_service_note": null,
+    "origin": "Paris (CDG)",
+    "destination": "Austin (AUS)"
+   }
+  }
+ ],
+ "variant": "original"
+}

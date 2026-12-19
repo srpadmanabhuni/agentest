@@ -1,0 +1,54 @@
+{
+ "kind": "model-free",
+ "turns": [
+  "Hi, I'd like to change my seat to 15A please. My confirmation number is LL0EZ6."
+ ],
+ "items": [
+  {
+   "role": "user",
+   "content": "Hi, I'd like to change my seat to 15A please. My confirmation number is LL0EZ6."
+  },
+  {
+   "type": "function_call",
+   "name": "update_seat",
+   "arguments": "{\"confirmation_number\": \"LL0EZ6\", \"new_seat\": \"15A\"}",
+   "call_id": "call_1"
+  },
+  {
+   "type": "function_call_output",
+   "call_id": "call_1",
+   "output": "Updated seat to 15A on flight FLT-123 for confirmation number LL0EZ6"
+  }
+ ],
+ "turn_log": [
+  {
+   "user": "Hi, I'd like to change my seat to 15A please. My confirmation number is LL0EZ6.",
+   "state": {
+    "passenger_name": "Taylor Lee",
+    "confirmation_number": "LL0EZ6",
+    "seat_number": "15A",
+    "flight_number": "FLT-123",
+    "account_number": null,
+    "itinerary": [
+     {
+      "flight_number": "FLT-123",
+      "origin": "San Francisco (SFO)",
+      "destination": "Los Angeles (LAX)",
+      "departure": "2024-12-09 16:10",
+      "arrival": "2024-12-09 17:35",
+      "status": "On time and operating as scheduled",
+      "gate": "A10"
+     }
+    ],
+    "baggage_claim_id": null,
+    "compensation_case_id": null,
+    "scenario": "on_time",
+    "vouchers": null,
+    "special_service_note": null,
+    "origin": "San Francisco (SFO)",
+    "destination": "Los Angeles (LAX)"
+   }
+  }
+ ],
+ "variant": "fixed"
+}

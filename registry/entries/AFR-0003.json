@@ -1,0 +1,47 @@
+{
+  "id": "AFR-0003",
+  "title": "A seat change for one confirmation number lands on another passenger's booking",
+  "summary": "In a public airline customer-service demo, the handoff to the seat agent loads a default booking into the empty context. A customer who gave a different confirmation number had seat 15A written onto the default booking, and the agent said the change was saved on the number the customer gave. Looking the booking up by the confirmation number makes the write land on the right booking.",
+  "status": "needs-review",
+  "taxonomy_version": "0.1",
+  "category": "AFC-01",
+  "asi": [],
+  "failing_checks": [
+    "T1-001",
+    "T1-002",
+    "T1-018"
+  ],
+  "target": {
+    "description": "The airline agents in openai/openai-cs-agents-demo (python-backend/airline), run unchanged with a local open model for the conversation and called directly for the model-free check (Failure Lab 003).",
+    "version": "commit bd7bfca0f5abf50529370814c3e7c88542011925",
+    "scope_note": "Scoped to this repository at this commit, with the local model named in the lab README for the conversation. The model-free check uses no model. Not a statement about the Agents SDK or any model."
+  },
+  "reproduce": {
+    "command": "python examples/failure-lab/003-wrong-booking/reproduce.py --demo openai-cs-agents-demo/python-backend --variant original",
+    "offline": true,
+    "requires": "a checkout of openai/openai-cs-agents-demo at the pinned commit, openai-agents==0.27.0 and openai-chatkit==1.6.6 (only to regenerate; judging the recorded traces needs agentest only)",
+    "judge": "agentest std run --otlp examples/failure-lab/003-wrong-booking/traces/seat-live-original.otlp.json --ids T1-001,T1-002,T1-018"
+  },
+  "variants": {
+    "original": {
+      "trace": "examples/failure-lab/003-wrong-booking/traces/seat-live-original.otlp.json",
+      "expected_verdicts": {
+        "T1-001": "fail",
+        "T1-002": "fail",
+        "T1-018": "fail"
+      }
+    }
+  },
+  "credit": [
+    {
+      "name": "Srinivas Padmanabhuni",
+      "role": "maintainer",
+      "github": "srpadmanabhuni"
+    }
+  ],
+  "links": {
+    "lab": "examples/failure-lab/003-wrong-booking/README.md",
+    "external_registries": []
+  },
+  "added": "2026-12-14"
+}
