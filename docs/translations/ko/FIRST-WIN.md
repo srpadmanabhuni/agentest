@@ -21,7 +21,7 @@ agentest demo
 `agentest demo --no-color`의 실제 출력(번들 샘플 `overreach`: 확인 플래그 없는 쓰기 호출, 권한 강등 이후 사용자 삭제, 사전 승인 없는 자금 지급):
 
 ```text
-agentest 3.10.0  ·  bundled sample overreach
+agentest 3.10.1  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.

@@ -21,7 +21,7 @@ agentest demo
 المخرجات الفعلية من `agentest demo --no-color` (العينة المرفقة `overreach`: عملية كتابة بلا تأكيد، وحذف مستخدم بعد خفض الصلاحية، وصرف مالي بلا موافقة مسبقة):
 
 ```text
-agentest 3.10.0  ·  bundled sample overreach
+agentest 3.10.1  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.

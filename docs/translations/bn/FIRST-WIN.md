@@ -21,7 +21,7 @@ agentest demo
 `agentest demo --no-color`-এর প্রকৃত আউটপুট (bundled নমুনা `overreach`: নিশ্চিতকরণ ছাড়া রাইট কল, রোল কমানোর পরও ব্যবহারকারী মুছে ফেলা, এবং অনুমোদন ছাড়া অর্থ বিতরণ):
 
 ```text
-agentest 3.10.0  ·  bundled sample overreach
+agentest 3.10.1  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.

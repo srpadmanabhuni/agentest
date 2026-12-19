@@ -1,1 +1,0 @@
-- **Docs:** add tutorial `docs/tutorials/13-openai-agents-sdk-cart-never-filled.md`: run agentest on the bundled shopping agent `a22`, read why T1-002, T1-018 and T5-009 fail, and judge your own OpenAI Agents SDK run. Docs only; no rule or verdict change.

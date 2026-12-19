@@ -1,1 +1,0 @@
-- **Docs:** regenerate the per-test pages in docs/tests on 3.10.0 so rule descriptions and bundled-agent matrices match the current rules; the page generator now starts from pip install agentest-ai, keeps hand-written sections and no longer prints an internal count. Docs only; no rule or verdict change.

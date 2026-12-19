@@ -33,7 +33,7 @@ agentest std run --otlp build/expense_bot_ag_ui.otlp.jsonl \
 The second run calls `notify_manager`, which is not in `tools.json`. For that one check, add `--ids T5-001 --format md`:
 
 ```text
-# agentest 3.10.0 report (examples mode)
+# agentest 3.10.1 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
