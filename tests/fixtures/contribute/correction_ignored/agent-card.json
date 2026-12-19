@@ -1,0 +1,28 @@
+{
+  "name": "correction_ignored",
+  "description": "Fictional trace-pair example; no real person, account or record.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/correction-ignored",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "main",
+      "name": "Example",
+      "description": "Apply a delivery-city correction",
+      "tags": [
+        "example"
+      ],
+      "examples": [
+        "Set the delivery city to Oldtown, then change it to Newtown."
+      ]
+    }
+  ]
+}
