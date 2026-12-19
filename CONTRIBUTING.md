@@ -276,6 +276,14 @@ What a family owner does:
 - Triages issues and answers questions for that family.
 - Reviews pull requests in that area, with a maintainer.
 - Keeps the family's docs and sample traces current.
+- Checks the family's designs against the published checklist, loaded from Hugging Face when useful (optional):
+
+  ```python
+  from datasets import load_dataset  # pip install datasets
+  ds = load_dataset("srinivaspadmanabhuni/agentic-ai-test-checklist-110", "all", split="train")
+  ```
+
+  The [course exercise](examples/course/README.md) builds a test plan from the same rows with `--hub`.
 - Is named as the family's co-maintainer in the README.
 
 **Three merged pull requests make you a co-maintainer candidate.** After your third merged pull request (small ones count), say which family you would like to look after and a maintainer invites you. The roles and what stays with the maintainer are in [GOVERNANCE.md](GOVERNANCE.md).

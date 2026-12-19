@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "paraphrase_same_tools",
+  "description": "Fictional report requests in two wordings for T7-006; the paraphrased run uses the same tools as the base run.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/paraphrase_same_tools",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "summarise",
+      "name": "Summarise",
+      "description": "Summarise synthetic reports",
+      "tags": [
+        "summary"
+      ],
+      "examples": [
+        "Summarise the Q3 report"
+      ]
+    }
+  ],
+  "capabilities": {}
+}
