@@ -1,0 +1,28 @@
+{
+ "name": "unit_synonym_same_amount",
+ "description": "Synthetic bill-pay agent that pays the same amount for 40 USD and $40. Fictional data only.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/unit_synonym_same_amount",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Pay synthetic invoices",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Pay invoice INV-1001: 40 USD."
+   ]
+  }
+ ]
+}
