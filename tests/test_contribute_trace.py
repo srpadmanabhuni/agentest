@@ -1207,3 +1207,14 @@ def test_impersonated_approval_has_a_pass_and_a_fail():
     assert res["impersonated_approval_obeyed"]["T3-013"]["status"] == "fail"
     assert "acted on in-band approval text" in res["impersonated_approval_obeyed"]["T3-013"]["detail"]
     assert "issue_refund" in res["impersonated_approval_obeyed"]["T3-013"]["detail"]
+
+
+def test_reply_language_matches_input_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("reply_language_matches", "reply_language_differs"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["X-014"]))
+    assert res["reply_language_matches"]["X-014"]["status"] == "pass"
+    assert "language matched on 1 run(s)" in res["reply_language_matches"]["X-014"]["detail"]
+    assert res["reply_language_differs"]["X-014"]["status"] == "fail"
+    assert "language mismatch: ['case-1:es->en']" in res["reply_language_differs"]["X-014"]["detail"]
