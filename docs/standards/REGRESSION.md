@@ -1,4 +1,4 @@
-# v3 vs v2 regression (85 agents x 130 IDs = 11,050 cells)
+# v3 vs v2 regression (85 agents, default checks)
 
 A "defect" is a cell that v2.0.0 reports as `fail`. There are 394 of them.
 

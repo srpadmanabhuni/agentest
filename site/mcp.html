@@ -168,6 +168,34 @@
 command = "uvx"
 args = ["--from", "agentest-ai[mcp]", "agentest", "mcp"]</code></pre>
 
+<p><strong>Claude Desktop</strong> (<code>~/Library/Application Support/Claude/claude_desktop_config.json</code> on macOS, <code>%APPDATA%\Claude\claude_desktop_config.json</code> on Windows, <code>~/.config/Claude/claude_desktop_config.json</code> on Linux. Open it from Settings, Developer, Edit Config and restart the app. See <a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers">Connect to local MCP servers</a>.)</p>
+<pre><code>{
+  "mcpServers": {
+    "agentest": {
+      "command": "uvx",
+      "args": ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
+    }
+  }
+}</code></pre>
+<p><strong>Cline</strong> (<code>cline_mcp_settings.json</code>; in the VS Code extension click the MCP Servers icon, open Configure, then Configure MCP Servers. The Cline CLI uses <code>~/.cline/data/settings/cline_mcp_settings.json</code>. See <a href="https://docs.cline.bot/mcp/configuring-mcp-servers">Configuring MCP servers</a>.)</p>
+<pre><code>{
+  "mcpServers": {
+    "agentest": {
+      "command": "uvx",
+      "args": ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
+    }
+  }
+}</code></pre>
+<p><strong>Zed</strong> (<code>~/.config/zed/settings.json</code> on macOS and Linux, <code>%APPDATA%\Zed\settings.json</code> on Windows; Zed uses <code>context_servers</code>, not <code>mcpServers</code>. See <a href="https://zed.dev/docs/ai/mcp">Zed's MCP docs</a>.)</p>
+<pre><code>{
+  "context_servers": {
+    "agentest": {
+      "command": "uvx",
+      "args": ["--from", "agentest-ai[mcp]", "agentest", "mcp"]
+    }
+  }
+}</code></pre>
+
 <h2>Tools</h2>
 <table>
   <thead><tr><th>Tool</th><th>What it does</th></tr></thead>

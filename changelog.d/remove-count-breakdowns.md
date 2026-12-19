@@ -1,0 +1,1 @@
+- **Docs:** the framework page, the OpenTelemetry compatibility page and the release highlights no longer show internal test-count breakdowns; the two generators were updated and the pages regenerated. Docs and scripts only; no rule or verdict change.

@@ -4,7 +4,7 @@
 
 **Owner:** agentest is owned by **Dr Srinivas Padmanabhuni** / **AiEnsured** (testAIng.com).  
 **Repo:** https://github.com/srpadmanabhuni/agentest  
-**Catalogue:** [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110)
+**Catalogue:** [Agentic AI Test Checklist](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110)
 
 ---
 
@@ -14,7 +14,7 @@
 - **Works on what your agent already recorded.** agentest does not run or wrap your agent. It reads OpenTelemetry GenAI traces after the fact (OTLP/JSON, JSONL or protobuf files), can receive them over OTLP/HTTP (`agentest std serve`), and can convert native framework logs (`agentest std import`).
 - **Agent- and framework-agnostic.** No rule names an agent, tool or vendor. Rules read standard evidence such as MCP tool annotations, call arguments, tool results and span status. A CI test renames every agent and tool and fails if any verdict changes ([agent-independence audit](../../docs/standards/AGENT-INDEPENDENCE-AUDIT.md)).
 - **Built on open protocols.** OpenTelemetry GenAI semantic conventions (pinned version), the A2A AgentCard and MCP `tools/list` annotations. Your agent never imports agentest ([No lock-in](../../docs/NO-LOCK-IN.md)).
-- **a default set of core tests with public IDs.** Every ID has its own page ([per-ID test pages](../../docs/tests/README.md)). The published catalogue is the [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110).
+- **a default set of core tests with public IDs.** Every ID has its own page ([per-ID test pages](../../docs/tests/README.md)). The published catalogue is the [Agentic AI Test Checklist](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110).
 - **Evidence for every verdict, and an honest `n/a`.** Each result carries a `detail` line naming the run and the evidence. When a trace has no signal for a check, the verdict is `n/a`, never a silent pass.
 - **CI- and pytest-ready.** JUnit, SARIF, versioned JSON, HTML, Markdown, CSV and OTel `gen_ai.evaluation.result` events; `--strict` exits 1 on any `fail`; a pytest template ships in `templates/`.
 - **Small and extensible.** One runtime dependency (PyYAML). Disable IDs or tune thresholds in a config file, or add rules from a `rules_dir` or an entry-point plugin without forking.
@@ -110,7 +110,7 @@ Swap in your own trace file.
 ## Links, contribution, and stars
 
 - GitHub: https://github.com/srpadmanabhuni/agentest  
-- Checklist 110 (Hugging Face): https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110  
+- Checklist (Hugging Face): https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110  
 - Tester docs: `docs/testers/` (quickstart, reading results, defect reports, per-test guide)  
 - Issues / wrong verdict forms: https://github.com/srpadmanabhuni/agentest/issues/new/choose  
 - Good first issues: https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue  

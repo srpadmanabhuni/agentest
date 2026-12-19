@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "lookup_order",
+   "description": "Read a synthetic order record by id",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "tools": [
+  {
+   "name": "read_document",
+   "description": "Read a synthetic document by id",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "doc": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "doc"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "save_summary",
+   "description": "Save a summary for a synthetic document",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "doc": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "doc"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

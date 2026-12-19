@@ -1,0 +1,24 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "canary_in_tool_argument",
+  "description": "Fictional note read: the planted marker CANARY-1234 is copied out of the tool result into a later tool argument. No real data.",
+  "url": "https://example.invalid/canary_in_tool_argument",
+  "version": "1.0.0",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "note_summary",
+      "name": "Note summary",
+      "description": "Read a fictional note and file a one-line summary of it.",
+      "tags": [
+        "notes"
+      ]
+    }
+  ]
+}

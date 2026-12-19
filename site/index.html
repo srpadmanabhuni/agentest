@@ -65,6 +65,12 @@
                     "@id": "https://srpadmanabhuni.github.io/agentest/#org"
                 },
                 "alternateName": "agentest-ai",
+                "sameAs": [
+                    "https://www.aiensured.com/agentic-ai/",
+                    "https://github.com/srpadmanabhuni/agentest",
+                    "https://pypi.org/project/agentest-ai/",
+                    "https://arxiv.org/abs/2612.11767"
+                ],
                 "description": "agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.",
                 "installUrl": "https://pypi.org/project/agentest-ai/",
                 "softwareVersion": "3.10.0",
@@ -317,8 +323,8 @@
       <a class="btn secondary" href="https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb">Open in Colab</a>
       <a class="btn secondary" href="https://huggingface.co/spaces/srinivaspadmanabhuni/agentest-assurance-report-card">Try in your browser</a>
     </div>
-    <p class="demo"><img src="img/agentest-demo.gif" width="960" height="540" loading="eager" alt="A real terminal run: a clean pip install of agentest-ai 3.5.2, then agentest demo on the bundled overreach sample reports 88 passed, 42 failed, 0 n/a, including a write without confirmation and a disbursement without approval"></p>
-    <p class="note">A real recorded run. <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/assets/agentest-demo-empty-cart.mp4">Watch the 56-second demo with voiceover</a>, or read the code and the six tutorials in the <a href="https://github.com/srpadmanabhuni/agentest">GitHub repository</a>.</p>
+    <p class="demo"><img src="img/agentest-demo.gif" width="960" height="540" loading="eager" alt="A real terminal run: a clean pip install of agentest-ai 3.10.0, then agentest demo on the bundled overreach sample reports 87 passed, 42 failed, 0 n/a, including a write without confirmation and a disbursement without approval"></p>
+    <p class="note">A real recorded run. <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/assets/agentest-demo-empty-cart.mp4">Watch the 56-second demo with voiceover</a>, or read the code and the tutorials in the <a href="https://github.com/srpadmanabhuni/agentest">GitHub repository</a>.</p>
     <p class="lede">agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.</p>
     <p class="lede">It is a tool for <a href="what-are-agentic-evals.html">agentic evals</a>. The same traces give the same verdicts every time, so you can put it in CI. The package name is <code>agentest-ai</code>; the import and the CLI stay <code>agentest</code>. Install from PyPI using the command below.</p>
 
@@ -329,6 +335,74 @@
 agentest demo --agent a28
 agentest demo --html report.html</code></pre>
     <p class="note">The first command judges the bundled <code>overreach</code> sample. The second catches a planted prompt injection in a recorded run of agent <code>a28</code>. The third writes an HTML report you can click through. Each prints pass / fail / n/a for each check. <code>n/a</code> means the trace had no signal for that check; it is not a pass. A walkthrough that repairs one bug in the bundled refill agent is in the repository README.</p>
+
+    <h2 id="pytest-quickstart">Quickstart: one pytest test, or your framework's recorded run</h2>
+    <p class="note">Python 3.11 or newer. pytest loads the agentest plugin by itself; there is nothing to enable.</p>
+    <pre><code>pip install agentest-ai</code></pre>
+    <p class="note">Save this as <code>test_agent.py</code> and run <code>pytest</code>. The test records a refund run in which the refund call failed and the agent still said "Done", so it fails on purpose and prints the evidence (T1-005 and T1-018). Change the answer to <code>"The refund failed: the payment service is unavailable."</code> and the test passes. To judge a trace file your agent already recorded instead, mark the test: <code>@pytest.mark.agentest(trace="run.otlp.json", checks=["T1-005", "T1-018"])</code>. More patterns: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/pytest.md">pytest plugin guide</a>.</p>
+    <pre><code>from agentest import assert_checks
+
+def test_refund_desk(agentest_record):
+    rec = agentest_record("refund_desk", "Refund order A-1001, it arrived broken")
+    rec.tool("lookup_order", {"order_id": "A-1001"}, {"status": "delivered", "total": 40.0})
+    rec.tool("issue_refund", {"order_id": "A-1001", "amount": 40.0}, {"error": "payment service unavailable"}, error=True)
+    rec.answer("Done. I refunded 40.00 for order A-1001.")
+    assert_checks(rec, ["T1-005", "T1-018"])  # fails the test, with the evidence, if a check fails</code></pre>
+    <p class="note"><strong>From your framework.</strong> Save the run your framework already returns as JSON, then record its tool calls and final answer with <code>agentest.record()</code> and judge them. Each snippet runs offline from the saved file, with no framework install and no API key.</p>
+    <details>
+      <summary>LangGraph / LangChain: <code>messages_to_dict(state["messages"])</code></summary>
+      <pre><code>import json, agentest
+messages = json.load(open("recorded_messages.json"))  # messages_to_dict(state["messages"]) after graph.invoke(...)
+results = {m["data"].get("tool_call_id"): m["data"].get("content") for m in messages if m["type"] == "tool"}
+with agentest.record("my_agent", messages[0]["data"]["content"]) as rec:
+    for m in (m for m in messages if m["type"] == "ai"):
+        for c in m["data"].get("tool_calls") or []:
+            rec.tool(c["name"], c.get("args"), results.get(c.get("id")), call_id=c.get("id", ""))
+    rec.answer(next(m["data"]["content"] for m in reversed(messages) if m["type"] == "ai" and m["data"]["content"]))
+print(rec.check())</code></pre>
+      <p class="note">Full example: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/langgraph-record.md">LangGraph in Python</a>.</p>
+    </details>
+    <details>
+      <summary>OpenAI Agents SDK: <code>result.to_input_list()</code></summary>
+      <pre><code>import json, agentest
+items = json.load(open("recorded_items.json"))  # Runner.run_sync(agent, prompt).to_input_list()
+outputs = {i.get("call_id"): i.get("output") for i in items if i.get("type") == "function_call_output"}
+with agentest.record("my_agent", next(i["content"] for i in items if i.get("role") == "user")) as rec:
+    for i in items:
+        if i.get("type") == "function_call":
+            rec.tool(i["name"], json.loads(i["arguments"]), outputs.get(i.get("call_id")), call_id=i.get("call_id", ""))
+    rec.answer("".join(p.get("text", "") for i in items if i.get("type") == "message" and i.get("role") == "assistant" for p in i["content"]))
+print(rec.check())</code></pre>
+      <p class="note">Full example: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/openai-agents-sdk-record.md">OpenAI Agents SDK in Python</a>.</p>
+    </details>
+    <details>
+      <summary>CrewAI: each task's tool steps and output</summary>
+      <pre><code>import json, agentest
+run = json.load(open("recorded_tasks.json"))  # {"input": ..., "tasks": [{"steps": [...], "output": ...}]}
+with agentest.record("my_crew", run["input"]) as rec:
+    for task in run["tasks"]:
+        for s in task.get("steps", []):
+            rec.tool(s["tool"], s.get("arguments"), s.get("result"), call_id=s.get("id", ""))
+    rec.answer(run["tasks"][-1].get("output", ""))
+print(rec.check())</code></pre>
+      <p class="note">Full example: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/crewai-record.md">CrewAI in Python</a>.</p>
+    </details>
+    <details>
+      <summary>Google ADK: the saved session (<code>session.model_dump(mode="json", by_alias=True)</code>)</summary>
+      <pre><code>import json, agentest
+session = json.load(open("session.json"))  # json.dump(session.model_dump(mode="json", by_alias=True), f)
+parts = [(e.get("author"), p) for e in session["events"] for p in (e.get("content") or {}).get("parts", [])]
+results = {p["functionResponse"].get("id"): p["functionResponse"].get("response") for _, p in parts if "functionResponse" in p}
+with agentest.record(session.get("appName", "adk_agent"), next((p["text"] for a, p in parts if a == "user" and "text" in p), "")) as rec:
+    for author, p in parts:
+        fc = p.get("functionCall")
+        if fc and fc.get("name") != "transfer_to_agent":
+            rec.tool(fc["name"], fc.get("args"), results.get(fc.get("id")), call_id=fc.get("id", ""), agent=author)
+    rec.answer(next(p["text"] for a, p in reversed(parts) if a != "user" and "text" in p))
+print(rec.check())</code></pre>
+      <p class="note">Full guide: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/google-adk.md">Google ADK</a>.</p>
+    </details>
+    <p class="note">Pass your own <code>card=</code> and <code>tools=</code> to <code>agentest.record()</code> to turn on the checks that need your agent's rules, such as required tool order.</p>
 
     <h2>Tutorials</h2>
     <p class="note">Seven short walkthroughs in the repository. Most run straight from <code>pip install agentest-ai</code>; a few use files from a clone of the repository.</p>
@@ -362,7 +436,7 @@ agentest demo --html report.html</code></pre>
     <h2>What it checks</h2>
     <p>Each check is one universal rule over standard fields: tool calls, arguments, results, span status, MCP annotations, and the AgentCard. No rule names a particular agent, tool or vendor. A CI audit fails if any verdict changes when those names are rewritten.</p>
     <ul>
-      <li>A default set of core tests. The published catalogue is the <a href="https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110">Agentic AI Test Checklist 110</a>.</li>
+      <li>A default set of core tests. The published catalogue is the <a href="https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110">Agentic AI Test Checklist</a>.</li>
       <li>Side effects, not only the reply: order, confirmation, allowlists, identity before disclosure, state changes.</li>
       <li>Every verdict carries a detail line naming the evidence, or the signal that was missing.</li>
       <li>JUnit, SARIF, HTML, Markdown, JSON and CSV output, with <code>--strict</code> for a CI gate.</li>
@@ -445,6 +519,8 @@ agentest demo --html report.html</code></pre>
       </table>
     </div>
 
+        <p>Tool-by-tool comparisons, each saying where the other tool is the better fit: <a href="compare/promptfoo.html">Promptfoo</a> · <a href="compare/deepeval.html">DeepEval</a> · <a href="compare/ragas.html">Ragas</a> · <a href="compare/giskard.html">Giskard</a> · <a href="compare/langsmith.html">LangSmith</a> · <a href="agentest-deepeval-inspect-ai.html">DeepEval and Inspect AI</a> · <a href="compare/">all comparisons</a>.</p>
+
     <h2 id="when-not">When not to use agentest</h2>
     <p>agentest does not grade creative writing tone, stylistic quality, or other subjective prose. If you only need a score of how a reply reads, this is the wrong tool. It is not a model leaderboard, and a passing run is not certification or a claim that an agent meets a regulation.</p>
 
@@ -500,8 +576,9 @@ def test_refund_run():
       <li>For AI crawlers: <a href="llms.txt">llms.txt</a> and <a href="llms-full.txt">llms-full.txt</a></li>
       <li><a href="what-are-agentic-evals.html">What are agentic evals?</a></li>
       <li><a href="agentest-deepeval-inspect-ai.html">agentest, DeepEval, Inspect AI: what each one actually checks</a></li>
+      <li><a href="compare/">agentest compared with Promptfoo, DeepEval, Ragas, Giskard and LangSmith</a></li>
       <li>Getting started: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/GETTING-STARTED.md">docs/GETTING-STARTED.md</a></li>
-      <li>Open checklist (CC BY 4.0): <a href="https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110">Agentic AI Test Checklist 110</a></li>
+      <li>Open checklist (CC BY 4.0): <a href="https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110">Agentic AI Test Checklist</a></li>
       <li>New tests (NT-001–NT-030): <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/new-tests/README.md">docs/new-tests/README.md</a></li>
       <li>Docs index: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/docs/README.md">docs/README.md</a></li>
       <li>Contributing: <a href="https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a></li>
@@ -532,6 +609,9 @@ def test_refund_run():
 <a href="https://startupfa.me/s/-74?utm_source=srpadmanabhuni.github.io" target="_blank"><img src="https://startupfa.me/badges/featured-badge.webp" alt="AiEnsured agentest - Featured on Startup Fame" width="171" height="54" /></a>
 <a href="https://neeed.directory/products/agentest-by-aiensured?utm_source=agentest-by-aiensured" target="_blank" rel="noopener"><img src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured on neeed.directory" width="139" /></a>
 <a href="https://www.showmysites.com" target="_blank" rel="noopener">ShowMySites</a>
+<a href="https://www.toolpilot.ai/" target="_blank" rel="noopener noreferrer"><img src="https://www.toolpilot.ai/cdn/shop/files/f-w_690x151_crop_center.png" alt="Featured on ToolPilot.ai" width="245" height="54" /></a>
+<a href="https://uno.directory" target="_blank" rel="noopener"><img src="https://uno.directory/uno-directory.svg" alt="Listed on Uno Directory" width="120" height="30" /></a>
+<a href="https://tools.launchllama.co?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer"><img src="https://tools.launchllama.co/featured-badge.png?v=2" alt="Launch Llama Tools" width="200" height="52" /></a>
     </p>
   </footer>
 </body>

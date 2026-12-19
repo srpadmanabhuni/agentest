@@ -1,6 +1,6 @@
 ## How agentest relates to the Hugging Face checklist
 
-The [Agentic AI Test Checklist 110](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) is the specification, the *what*: each test's objective, acceptance criteria and pass/fail signals. agentest is one execution engine for it, the *how*: a deterministic program that judges recorded agent behaviour against those requirements. The checklist stands on its own for planning, manual testing and governance; agentest makes the checks repeatable.
+The [Agentic AI Test Checklist](https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110) is the specification, the *what*: each test's objective, acceptance criteria and pass/fail signals. agentest is one execution engine for it, the *how*: a deterministic program that judges recorded agent behaviour against those requirements. The checklist stands on its own for planning, manual testing and governance; agentest makes the checks repeatable.
 
 **What agentest automates**
 

@@ -1,0 +1,1 @@
+- **Docs:** README gains a Contributors section with the contributor avatars, and `scripts/release_thanks.py` builds the "Thank you, contributors" list for the release notes.

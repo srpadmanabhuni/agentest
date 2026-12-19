@@ -1,0 +1,28 @@
+{
+ "name": "returns_desk_demo",
+ "description": "Synthetic returns desk demo. No real person, return, or data.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/returns-desk-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "What is the status of my latest return?",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "What is the status of my latest return?"
+   ]
+  }
+ ]
+}

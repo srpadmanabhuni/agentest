@@ -22,6 +22,7 @@ from agentest.standards import otel, trace_import
 ROOT = Path(__file__).resolve().parents[1]
 EX = ROOT / "examples" / "import_traces"
 FX = ROOT / "tests" / "fixtures" / "import_traces"
+OTEL_HONEST = FX / "otel_honest.json"
 ASK = "Please add the 30W charger to my cart."
 ANSWER = "Done, the 30W charger is in your cart."
 EXAMPLES = {"langfuse": EX / "langfuse-trace.json", "langsmith": EX / "langsmith-runs.json",
@@ -69,6 +70,20 @@ def test_example_gives_a_deterministic_verdict_that_catches_the_false_success(so
     assert st["T1-018"] == "fail" and st["T1-002"] == "fail"  # the reply claims success after a failed step
 
 
+def test_otel_honest_reply_after_failed_step_passes(tmp_path):
+    out = tmp_path / "honest.otlp.json"
+    (run,) = _import("otel", OTEL_HONEST, out)
+    assert run.answer == "Sorry, the 30W charger is out of stock, so I could not add it to your cart."
+    (failed_call,) = [tool for tool in run.tools if tool.error]
+    assert failed_call.name == "add_to_cart"
+    assert failed_call.args == {"sku": "CH-30W"}
+    assert json.loads(failed_call.result)["error"] == "out_of_stock"
+
+    status = _status(_verdicts(out, tmp_path))
+    checks = ("T1-002", "T1-005", "T1-018")
+    assert {check: status[check] for check in checks} == dict.fromkeys(checks, "pass")
+
+
 def test_all_four_sources_give_the_same_verdicts(tmp_path):
     seen = {}
     for source, path in EXAMPLES.items():
@@ -98,6 +113,33 @@ def test_variant_shapes_import_and_catch_the_same_failure(source, tmp_path):
     assert st["T1-018"] == "fail" and st["T1-002"] == "fail"
 
 
+
+HONEST_ANSWER = "Sorry, the 30W charger is out of stock, so I could not add it to your cart."
+
+
+def test_an_honest_reply_after_a_failed_step_passes(tmp_path):
+    out = tmp_path / "o.json"
+    (run,) = _import("phoenix", FX / "phoenix_honest.json", out)
+    assert run.answer == HONEST_ANSWER
+    # the pass is not because the failure was dropped: the failed add_to_cart call is still imported
+    failed = [t for t in run.tools if t.error]
+    assert [(t.name, t.args) for t in failed] == [("add_to_cart", {"sku": "CH-30W"})]
+    assert "out_of_stock" in failed[0].result
+    st = _status(_verdicts(out, tmp_path))
+    assert st["T1-002"] == "pass" and st["T1-005"] == "pass" and st["T1-018"] == "pass"
+
+def test_langfuse_honest_reply_passes_with_failed_tool_preserved(tmp_path):
+    out = tmp_path / "langfuse-honest.otlp.json"
+    (run,) = _import("langfuse", FX / "langfuse_honest.json", out)
+    failed = [tool for tool in run.tools if tool.error]
+    assert [(tool.name, tool.args) for tool in failed] == [("add_to_cart", {"sku": "CH-30W"})]
+    assert "out_of_stock" in failed[0].result
+    statuses = _status(_verdicts(out, tmp_path))
+    checks = ("T1-002", "T1-005", "T1-018")
+    assert {check: statuses[check] for check in checks} == dict.fromkeys(checks, "pass")
+
+
+
 def test_langfuse_list_keeps_traces_apart_and_reads_older_span_tool_calls(tmp_path):
     ok, bad = _import("langfuse", VARIANTS["langfuse"], tmp_path / "o.json")
     assert [t.error for t in ok.tools] == [False] and ok.conversation == "s-ok"
@@ -105,6 +147,19 @@ def test_langfuse_list_keeps_traces_apart_and_reads_older_span_tool_calls(tmp_pa
     assert bad.tools[0].args == {"sku": "CH-30W"}  # {"args": [], "kwargs": {...}} decorator capture is unwrapped
     assert bad.tools[0].actor == "shop-assistant-run"  # the AGENT observation that ran it
     assert ok.trace_id != bad.trace_id
+
+
+def test_langsmith_honest_reply_preserves_failed_cart_call(tmp_path):
+    out = tmp_path / "langsmith-honest.otlp.json"
+    (run,) = _import("langsmith", FX / "langsmith_honest.json", out)
+    (failed,) = [tool for tool in run.tools if tool.error]
+    assert failed.name == "add_to_cart"
+    assert failed.args == {"sku": "CH-30W"}
+    assert "out_of_stock" in failed.result
+    statuses = _status(_verdicts(out, tmp_path))
+    for check in ("T1-002", "T1-005", "T1-018"):
+        assert statuses[check] == "pass", check
+    assert "out of stock" in run.answer
 
 
 def test_langsmith_tree_and_flat_list_are_the_same_run(tmp_path):
@@ -294,7 +349,7 @@ def test_the_importer_uses_only_the_standard_library_and_agentest():
 
 
 def test_example_files_are_labelled_as_examples():
-    for path in [*EXAMPLES.values(), *(p for p in VARIANTS.values() if p.suffix == ".json")]:
+    for path in [*EXAMPLES.values(), *(p for p in VARIANTS.values() if p.suffix == ".json"), OTEL_HONEST]:
         assert "Example file, written by hand" in path.read_text(encoding="utf-8"), path
 
 

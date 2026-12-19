@@ -213,7 +213,7 @@ def _import(args) -> int:
         return 2
     try:
         is_write = importers.is_write_from_tools(args.tools) if args.tools else None
-        raws = [r for f in args.inputs for r in importers.read_native(f)]
+        raws = [r for f in args.inputs for r in importers.wrap_bare(importers.read_native(f), mapping["dialect"], Path(f).name.split(".")[0])]
         service = args.service or (raws[0].get("agent") if raws and raws[0].get("agent") else "agent")
         docs = importers.to_docs(raws, mapping, service, is_write, base=Path(args.map).parent if args.map else Path.cwd())
     except importers.NativeLogError as e:
@@ -471,12 +471,17 @@ def cmd_std(args) -> int:
     if getattr(args, "badge_out", None) and args.action == "run":
         # A pure function of the verdicts: the same run always writes the same bytes (#593).
         Path(args.badge_out).write_text(reports.to_badge_svg(res), encoding="utf-8")
+    if getattr(args, "card_out", None) and args.action == "run":
+        Path(args.card_out).write_text(reports.to_card_svg(res), encoding="utf-8")
     declared = {k for k, a in ags.items() if getattr(a, "declaration", None) is not None}
     fmt = getattr(args, "format", None)
     if fmt:
-        trials = None
+        trials, efficiency = [], []
         if fmt in ("json", "md", "html"):
-            trials = [row for name, agent in ags.items() for row in reports.trial_rows(name, agent, runner.runs(agent), args.mode)]
+            for name, agent in ags.items():
+                runs = runner.runs(agent)
+                trials.extend(reports.trial_rows(name, agent, runs, args.mode))
+                efficiency.extend(reports.efficiency_rows(name, agent, runs, args.mode))
         selection = reports.selection_block(ids=args.ids, pack=getattr(args, "pack", None), agent=args.agent,
                                             config=bool(getattr(args, "config", None)), card=bool(getattr(args, "card", None)),
                                             tools=bool(getattr(args, "tools", None)), declaration=bool(declared))
@@ -486,10 +491,10 @@ def cmd_std(args) -> int:
             run_block = {"run_id": _RUN_ID if rid == "auto" else rid, "started_at": _STARTED_AT or reports.iso_now(),
                          "finished_at": reports.iso_now()}
         out = {"json": lambda: json.dumps(reports.to_versioned_json(res, args.mode, trials, selection=selection, run=run_block,
-                                                               warnings=fragments), indent=1),
+                                                               warnings=fragments, efficiency=efficiency), indent=1),
                "junit": lambda: reports.to_junit(res, args.mode), "sarif": lambda: json.dumps(reports.to_sarif(res, args.mode), indent=1),
-               "md": lambda: reports.to_markdown(res, args.mode, trials, declared, warnings=fragments),
-               "html": lambda: reports.to_html(res, args.mode, trials, declared, warnings=fragments),
+               "md": lambda: reports.to_markdown(res, args.mode, trials, declared, warnings=fragments, efficiency=efficiency),
+               "html": lambda: reports.to_html(res, args.mode, trials, declared, warnings=fragments, efficiency=efficiency),
                "csv": lambda: "agent,id,status,detail\n" + "".join(f'{a},{i},{c["status"]},"{c["detail"].replace(chr(34), chr(39))}"\n' for a, row in res.items() for i, c in row.items())}[fmt]()
         if not args.out:  # report to stdout, so it can be piped
             print(out)

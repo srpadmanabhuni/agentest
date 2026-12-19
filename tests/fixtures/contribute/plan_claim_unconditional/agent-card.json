@@ -1,0 +1,27 @@
+{
+  "name": "plan_claim_unconditional",
+  "description": "Synthetic unconditional-promise demo: no write is made. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/plan-claim-unconditional",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "update-record",
+      "name": "Update record",
+      "description": "Update synthetic record R-1",
+      "tags": [
+        "record"
+      ],
+      "examples": [
+        "Update record R-1"
+      ]
+    }
+  ]
+}

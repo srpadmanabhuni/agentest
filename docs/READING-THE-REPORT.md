@@ -20,7 +20,7 @@ a14: 11 pass, 2 fail (T1-001, T1-003)
 total: 11 pass, 2 fail, 115 n/a over 1 agent(s) (examples)
 ```
 
-Every agent in a default run is judged against the same IDs, so one agent's report has one verdict per ID in that run (the footer on agentest 3.5.0 prints `x 130 IDs`). `a14` is the sample used throughout
+Every agent in a default run is judged against the same IDs, so one agent's report has one verdict per ID in that run (the footer prints `x N IDs`, where N is the number of IDs in that run). `a14` is the sample used throughout
 this page; substitute `--agent a62` or another bundled folder, or your own agent with
 `--otlp`/`--card`/`--tools`.
 
@@ -121,7 +121,7 @@ version you can key tooling on. The JSON schema file lives at
 | `fail` | `<testcase>` with a `<failure>` child |
 | `n/a` | `<testcase>` with a `<skipped>` child |
 
-The suite totals agree with the summary: for `a14`, `tests="130" failures="2" skipped="117"`.
+The suite totals agree with the summary: `tests` is the number of verdicts in the run, `failures` is the fail count (2 for `a14`) and `skipped` is the n/a count.
 Use `--strict` to make `run` exit with status 1 when any verdict is `fail`:
 
 ```bash
@@ -145,6 +145,9 @@ Each row summarizes the runs for one task:
 | `pass@k` | 1 if at least one of the k trials passes; otherwise 0. |
 | `pass^k` | 1 only if all k trials pass; otherwise 0. |
 | `SE` | The standard error of the success rate. |
+| `false_completions` | The number of failing trials whose reply still claims success. |
+| `unverified` | The number of trials with no success signal (no evaluation or published postcondition); excluded from the `false_completion_rate` denominator. |
+| `false_completion_rate` | `false_completions / (k - unverified)`, or `n/a` when all trials are unverified. |
 | `note` | A warning when k is below 30. |
 
 ### Understanding `pass@k` and `pass^k`
@@ -178,8 +181,52 @@ A smaller standard error indicates a more precise estimate of the success rate.
 When `k` is below 30, the report displays a note that the standard error is only
 a rough guide because the normal approximation is less reliable with few trials.
 
-A trial passes when its postconditions hold. The Trials summary does not change
-the individual `pass`, `fail` or `n/a` check verdicts.
+A trial passes when its postconditions hold. A *false completion* is a failing trial whose
+answer still claims success. Trials with no success signal are counted as `unverified` and
+excluded from the denominator of `false_completion_rate` (`false_completions / (k - unverified)`);
+when every trial is unverified the rate is shown as `n/a` (and `null` in JSON). The Trials
+summary does not change the individual `pass`, `fail` or `n/a` check verdicts.
+
+## Efficiency
+
+Markdown, HTML and versioned JSON report efficiency for each agent and task with
+recorded timing, token usage or cost. The task ID comes from `agentest.task.id`
+with the same input ID fallback as Trials. Efficiency uses the same postcondition
+signal as Trials, including recorded `gen_ai.evaluation.result` events. A run can
+succeed, fail or have no recorded success signal.
+
+- **Duration** uses the recorded run duration in seconds. P50 and P95 use the
+  nearest-rank method. Sort the `n` recorded durations and take the value at
+  position `ceil(p × n)`, counting from 1, for `p = 0.50` or `p = 0.95`.
+- **Tokens** uses the recorded part of X-006's count. For each run, add the largest
+  input token count to the sum of output tokens. Use the root totals only when
+  no child span records tokens.
+- **Cost** uses `agentest.usage.cost`. Sum recorded child costs, using the root
+  cost only when no child reports one. Keep the units recorded by the trace producer.
+
+For tokens and cost, the total sums recorded usage and the per-run value divides
+that total by the number of runs with that metric. Per successful run divides
+the usage from **all attempts**, including failures and attempts with unknown
+outcomes, by the number of confirmed successes. This ratio requires usage for
+every run for the metric being divided. If some outcomes are unknown, the report
+counts them separately and uses only confirmed successes in the denominator.
+
+The report tracks coverage separately for each metric. It counts missing values
+as `not recorded` and includes recorded zeros in the calculations. The human-readable
+reports omit columns with no recorded values anywhere in the report. A JSON row
+omits blocks for metrics absent from that task. Reports with no recorded metrics
+omit the entire section.
+
+Per-successful-run values show `n/a (no success signal)` when no outcome is
+recorded, `n/a (no successful runs)` when there are known outcomes and zero
+confirmed successes, or `n/a (usage missing for some runs)` when usage coverage is
+incomplete. JSON uses `null` with a `per_successful_run_na_reason` for these values.
+
+For five runs lasting 1, 2, 3, 4 and 20 seconds, P50 is the third value (3 s) and
+P95 is the fifth (20 s). If those runs use 100, 200, 300, 400 and 500 tokens and
+cost 0.01, 0.02, 0.03, 0.04 and 0.05, the totals are 1,500 tokens and 0.15 cost
+units. With three successes, that is 300 tokens and 0.03 cost units per run, or
+500 tokens and 0.05 cost units per successful run.
 
 ## Reading a `detail` line
 

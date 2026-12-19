@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "repeat_runs_same",
+ "description": "Synthetic repeated runs of the same input with the same tool sequence. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/repeat_runs_same",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "summarise",
+   "name": "Summarise",
+   "description": "Summarise synthetic reports",
+   "tags": [
+    "summary"
+   ],
+   "examples": [
+    "Summarise the Q3 report"
+   ]
+  }
+ ],
+ "capabilities": {}
+}

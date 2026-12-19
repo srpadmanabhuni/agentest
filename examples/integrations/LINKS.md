@@ -1,7 +1,7 @@
 # agentest checklist: canonical links
 
 - GitHub repo: https://github.com/srpadmanabhuni/agentest  (package name `agentest-ai`; install with `pip install agentest-ai`)
-- HF dataset: https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110  (v1.4.0: 110 core tests + 5 responsible-AI additions)
+- HF dataset: https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110  (v1.4.0)
 - HF Spaces: https://huggingface.co/spaces/srinivaspadmanabhuni/agentic-ai-test-checklist-demo · https://huggingface.co/spaces/srinivaspadmanabhuni/agentic-ai-reference-agents-viewer
 - Citation DOI: https://doi.org/10.5281/zenodo.23597877
 - Contact: srinivas AT testAIng.com

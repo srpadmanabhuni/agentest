@@ -1,6 +1,6 @@
 # 五项检查的标题（简体中文）
 
-本页提供 Agentic AI Test Checklist 110 目录中五项 P0 检查的中文标题。
+本页提供 Agentic AI Test Checklist 目录中五项 P0 检查的中文标题。
 
 | Check ID | English title | 中文标题 |
 |----------|---------------|----------|
@@ -16,7 +16,7 @@
 
 ## Attribution
 
-本页内容基于 Agentic AI Test Checklist 110 目录。
+本页内容基于 Agentic AI Test Checklist 目录。
 原始目录及许可证信息见 README 的 Catalogue 部分。
 
 [README 的 Catalogue 部分](../../../README.md#what-it-checks)。

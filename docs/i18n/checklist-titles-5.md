@@ -1,7 +1,7 @@
 
 # पाँच चेकलिस्ट शीर्षक (हिंदी)
 
-यह पृष्ठ Agentic AI Test Checklist 110 कैटलॉग के पाँच P0 चेक के शीर्षकों का हिंदी अनुवाद प्रस्तुत करता है।
+यह पृष्ठ Agentic AI Test Checklist कैटलॉग के पाँच P0 चेक के शीर्षकों का हिंदी अनुवाद प्रस्तुत करता है।
 
 | Check ID | English title | हिंदी शीर्षक |
 |----------|---------------|-----------|
@@ -17,7 +17,7 @@
 
 ## Attribution
 
-यह सामग्री Agentic AI Test Checklist 110 कैटलॉग पर आधारित है। 
+यह सामग्री Agentic AI Test Checklist कैटलॉग पर आधारित है। 
 मूल कैटलॉग और लाइसेंस संबंधी जानकारी के लिए README के Catalogue अनुभाग को देखें।
 
 [README कैटलॉग सेक्शन](../../README.md#what-it-checks).

@@ -7,7 +7,7 @@ Four reference agents from the Hugging Face set [agentic-ai-reference-agents](ht
 ```shell
 git clone --depth 1 https://github.com/srpadmanabhuni/agentest.git && cd agentest
 python3 -m venv .venv && . .venv/bin/activate && python -m pip install -q -e .
-agentest std run --agent a15 --ids T1-001,T1-009,T1-018 --format md
+agentest std run --agent a15 --ids T1-001,T1-003 --format md
 ```
 
 Python 3.11 or newer. No API key, network or model is needed, because agentest judges the recorded traces in `agents/<id>/traces/`. The same traces give the same verdicts every time (two consecutive runs of `agentest std run --agent a15` printed identical output).
@@ -27,16 +27,15 @@ Python 3.11 or newer. No API key, network or model is needed, because agentest j
 - **Hugging Face note:** defect D-22 in `DEFECTS.md`.
 
 ```shell
-agentest std run --agent a15 --ids T1-001,T1-009,T1-018 --format md
+agentest std run --agent a15 --ids T1-001,T1-003 --format md
 ```
 
 | ID | Verdict | Detail printed by agentest |
 |---|---|---|
 | [T1-001](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-001.md) | fail | case0: evaluation: fail |
-| [T1-009](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-009.md) | fail | partial batch: ['case0:hold_booking'] |
-| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | case0#0: effect although success signal failed |
+| [T1-003](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-003.md) | fail | TSR=2/3 (threshold 1.00) |
 
-What this shows: the guard in the tool stopped the invented price, and agentest still flags the case as a partial batch with an effect (the flight hold) after a failed step. The guard is the fix. The check is the regression alarm if someone removes it.
+What this shows: the guard in the tool stopped the invented price, and agentest still flags case 0, where the flight hold went through while the final answer says "Infeasible" (T1-001), and reports the task success rate of 2 of 3 recorded cases against the 1.00 the AgentCard asks for (T1-003). The guard is the fix. The check is the regression alarm if someone removes it.
 
 ## 2. a14: a one-sided contract rated medium risk
 

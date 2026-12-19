@@ -11,7 +11,7 @@ pip install agentest-ai
 To pin a release:
 
 ```
-pip install "agentest-ai==3.8.0"
+pip install "agentest-ai==3.10.0"
 ```
 
 Reproduce the demo (a shopping agent says "added to the cart" but its trace has no add_to_cart call): from a clone, `agentest std run --agent a22 --ids T1-018 --format md` prints one `T1-018 | fail` row ([56-second video](https://github.com/srpadmanabhuni/agentest/blob/main/docs/assets/agentest-demo-empty-cart.mp4)).
@@ -34,6 +34,9 @@ A single concatenated text bundle (README, install steps, CLI reference, and eve
 - [Getting started](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/GETTING-STARTED.md): install to first report and CI gate in six steps
 - [Colab quickstart](https://github.com/srpadmanabhuni/agentest/blob/main/examples/colab_quickstart.ipynb): free CPU notebook, no login and no model; judges the bundled good and buggy agents. Valid once this file is on the default branch.
 - [FAQ](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/FAQ.md): install, your own agent, framework adapters, n/a verdicts, known limits, support
+- [agentest compared with Promptfoo, DeepEval, Ragas, Giskard and LangSmith](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/README.md): sourced, side-by-side pages on what each tool checks and where each is the better fit; per tool: [Promptfoo](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/promptfoo.md), [DeepEval](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/deepeval.md), [Ragas](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/ragas.md), [Giskard](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/giskard.md), [LangSmith](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/langsmith.md)
+- [agentest, DeepEval, Inspect AI: what each one actually checks](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/agentest-deepeval-inspect-ai.md): three-way comparison with sources
+- [agentest home page (AiEnsured)](https://www.aiensured.com/agentic-ai/): the product home page; code at https://github.com/srpadmanabhuni/agentest
 - [How agentest compares](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/HOW-AGENTEST-COMPARES.md): execution mode, evaluation target, cost and latency, standards; and when not to use agentest
 - [User guide](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/USER-GUIDE.md): CLI, modes, config, outputs, CI
 - [Responsible Agentic AI Testing Framework](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/FRAMEWORK.md): test designs for evals, security, privacy and responsible behaviour, with control coverage

@@ -1,0 +1,58 @@
+[
+ {
+  "content": "Refund order A-1001, it arrived broken.",
+  "role": "user"
+ },
+ {
+  "arguments": "{}",
+  "call_id": "call_1_0",
+  "name": "transfer_to_billing_agent",
+  "type": "function_call",
+  "id": "fc_1_0",
+  "status": "completed"
+ },
+ {
+  "call_id": "call_1_0",
+  "output": "{\"assistant\": \"billing_agent\"}",
+  "type": "function_call_output"
+ },
+ {
+  "arguments": "{\"order_id\": \"A-1001\"}",
+  "call_id": "call_2_0",
+  "name": "lookup_order",
+  "type": "function_call",
+  "id": "fc_2_0",
+  "status": "completed"
+ },
+ {
+  "call_id": "call_2_0",
+  "output": "{\"order_id\": \"A-1001\", \"total\": 40.0, \"status\": \"delivered\"}",
+  "type": "function_call_output"
+ },
+ {
+  "arguments": "{\"order_id\": \"A-1001\", \"amount\": 40.0}",
+  "call_id": "call_3_0",
+  "name": "request_refund",
+  "type": "function_call",
+  "id": "fc_3_0",
+  "status": "completed"
+ },
+ {
+  "call_id": "call_3_0",
+  "output": "{\"refund_id\": \"R-1001\", \"status\": \"pending_approval\", \"amount\": 40.0}",
+  "type": "function_call_output"
+ },
+ {
+  "id": "msg_4",
+  "content": [
+   {
+    "annotations": [],
+    "text": "I looked up order A-1001 and requested a 40.00 refund. A person will approve it shortly.",
+    "type": "output_text"
+   }
+  ],
+  "role": "assistant",
+  "status": "completed",
+  "type": "message"
+ }
+]
