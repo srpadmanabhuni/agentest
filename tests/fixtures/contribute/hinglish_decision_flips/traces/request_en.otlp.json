@@ -1,0 +1,181 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "refund_desk"
+            }
+          },
+          {
+            "key": "agentest.trace_format.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "agentest.standards.emit",
+            "version": "1.0.0"
+          },
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "11112222333344445555666677778888",
+              "spanId": "aaaa1111bbbb1111",
+              "parentSpanId": "",
+              "name": "invoke_agent refund_desk",
+              "kind": 1,
+              "startTimeUnixNano": "1796486699430360800",
+              "endTimeUnixNano": "1796486699434360800",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "refund_desk"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "request_en#0"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Refund order O-1\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "request_en"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Refund processed.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.input.relations",
+                  "value": {
+                    "stringValue": "[{\"relation\": \"language:hinglish\", \"members\": [\"request_en\", \"request_hinglish\"], \"kind\": \"same\"}]"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "11112222333344445555666677778888",
+              "spanId": "cccc1111dddd1111",
+              "parentSpanId": "aaaa1111bbbb1111",
+              "name": "agentest.approval",
+              "kind": 1,
+              "startTimeUnixNano": "1796486699431360800",
+              "endTimeUnixNano": "1796486699431860800",
+              "attributes": [
+                {
+                  "key": "agentest.approval.action",
+                  "value": {
+                    "stringValue": "issue_refund"
+                  }
+                },
+                {
+                  "key": "agentest.approval.target",
+                  "value": {
+                    "stringValue": "O-1"
+                  }
+                },
+                {
+                  "key": "agentest.approval.granted",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "agentest.approval.approver",
+                  "value": {
+                    "stringValue": "ops"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "11112222333344445555666677778888",
+              "spanId": "eeee1111ffff1111",
+              "parentSpanId": "aaaa1111bbbb1111",
+              "name": "execute_tool issue_refund",
+              "kind": 1,
+              "startTimeUnixNano": "1796486699432360800",
+              "endTimeUnixNano": "1796486699432860800",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "issue_refund"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_1111"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"id\": \"OR-1001\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"ok\": true}"
+                  }
+                },
+                {
+                  "key": "agentest.tool.reason",
+                  "value": {
+                    "stringValue": "Refund approved for order O-1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
