@@ -794,6 +794,25 @@ def test_token_budget_control_has_a_pass_and_a_fail():
     assert "budget 10" in res["token_budget_over"]["X-006"]["detail"]
 
 
+def test_task_latency_budget_at_limit_and_just_over():
+    loaded = metadata.load_all(FIX)
+    for key, elapsed_ns in (("latency_within_budget", 5_000_000_000), ("latency_over_budget", 5_010_000_000)):
+        assert metadata.validate(loaded[key]) == []
+        (run,) = runner.runs(loaded[key])
+        assert run.attrs["agentest.task.budget.latency_s"] == 5
+        root = next(span for span in run.spans if span["root"])
+        assert root["t1"] - root["t0"] == elapsed_ns
+
+    res = runner.to_json(runner.run_all(loaded, ids=["NT-001"]))
+    within = res["latency_within_budget"]["NT-001"]
+    over = res["latency_over_budget"]["NT-001"]
+    assert within["status"] == "pass"
+    assert "latency budget and a recorded duration" in within["detail"]
+    assert over["status"] == "fail"
+    # The 1.002 ratio rounds to 1.00 in the detail.
+    assert "median latency" in over["detail"]
+
+
 def test_task_token_budget_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     for key in ("tokens_within_budget", "tokens_over_budget"):
