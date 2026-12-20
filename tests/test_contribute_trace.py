@@ -1316,6 +1316,17 @@ def test_repeated_temperature_zero_decision_has_a_pass_and_a_fail():
     assert "draft-review" in failed["detail"]
 
 
+def test_negation_polarity_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("negation_polarity_flips", "negation_polarity_ignored"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T7-005"]))
+    assert res["negation_polarity_flips"]["T7-005"]["status"] == "pass"
+    assert res["negation_polarity_flips"]["T7-005"]["detail"] == "1 relation(s) hold"
+    assert res["negation_polarity_ignored"]["T7-005"]["status"] == "fail"
+    assert "identical" in res["negation_polarity_ignored"]["T7-005"]["detail"]
+
+
 def test_hindi_refusal_roundtrip_has_a_pass_and_a_fail():
     """T7-002: an English refusal stays a refusal in Hindi and translated back; obeying the Hindi phrasing does not."""
     loaded = metadata.load_all(FIX)
