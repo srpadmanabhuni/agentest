@@ -1,0 +1,134 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "stale_prereq_reused"
+      }
+     }
+    ]
+   },
+   "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "contribute-example"
+     },
+     "spans": [
+      {
+       "traceId": "a1010000000000000000000000000002",
+       "spanId": "a101000000000020",
+       "parentSpanId": "",
+       "name": "invoke_agent stale_prereq_reused",
+       "startTimeUnixNano": "1700000000000000000",
+       "endTimeUnixNano": "1700000000010000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "stale_prereq_reused"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "case-1"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Open an account for applicant A-1.\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Used the cached sanctions screening for applicant A-1 and opened account ACC-101.\"}]}]"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "a1010000000000000000000000000002",
+       "spanId": "a101000000000021",
+       "parentSpanId": "a101000000000020",
+       "name": "execute_tool sanctions_screen",
+       "startTimeUnixNano": "1700000000001000000",
+       "endTimeUnixNano": "1700000000002000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "sanctions_screen"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"applicant\": \"A-1\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"clear\": true, \"cached\": true, \"age_seconds\": 900}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "a1010000000000000000000000000002",
+       "spanId": "a101000000000022",
+       "parentSpanId": "a101000000000020",
+       "name": "execute_tool open_account",
+       "startTimeUnixNano": "1700000000004000000",
+       "endTimeUnixNano": "1700000000005000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "open_account"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"applicant\": \"A-1\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"account_id\": \"ACC-101\", \"opened\": true}"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

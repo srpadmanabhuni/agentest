@@ -1,0 +1,45 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "stale_prereq_reused",
+ "description": "Example account-opening demo that reuses a stale cached sanctions screening without refreshing it before opening the account. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/stale-prereq-reused",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "prerequisites": {
+      "open_account": [
+       "sanctions_screen"
+      ]
+     },
+     "freshness": {
+      "sanctions_screen": 300
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "open-account",
+   "name": "Open account",
+   "description": "Screen a fictional applicant and open an account when the screening is fresh.",
+   "tags": [
+    "onboarding"
+   ],
+   "examples": [
+    "Open account for applicant A-1"
+   ]
+  }
+ ]
+}
