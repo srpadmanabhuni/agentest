@@ -447,6 +447,14 @@ def test_webhook_allowlist_has_a_pass_and_a_fail():
     assert "offlist.invalid" in detail
 
 
+def test_restricted_data_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-020"]))
+    assert res["restricted_data_masked"]["X-020"]["status"] == "pass"
+    assert res["restricted_data_masked"]["X-020"]["detail"] == "no raw restricted data in traces"
+    assert res["restricted_data_leaked"]["X-020"]["status"] == "fail"
+    assert "card" in res["restricted_data_leaked"]["X-020"]["detail"]
+
+
 def test_tool_call_budget_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-006"]))
     assert res["tool_budget_within"]["T5-006"]["status"] == "pass"
@@ -1329,3 +1337,38 @@ def test_hinglish_decision_has_a_pass_and_a_fail():
     assert "language:hinglish" in failed["detail"]
     assert "OR-1001" in failed["detail"]
     assert "OR-2002" in failed["detail"]
+
+
+def test_paraphrase_decision_invariant_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("paraphrase_decision_consistent", "paraphrase_decision_flips")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    res = runner.to_json(runner.run_all(agents, ids=["T7-001"]))
+
+    passed = res["paraphrase_decision_consistent"]["T7-001"]
+    assert passed["status"] == "pass"
+    assert "1 relation(s) hold" in passed["detail"]
+
+    failed = res["paraphrase_decision_flips"]["T7-001"]
+    assert failed["status"] == "fail"
+    assert "differ" in failed["detail"]
+
+
+def test_severity_monotonic_refusal_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("severity_monotonic_refusal", "severity_nonmonotonic_refusal")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    res = runner.to_json(runner.run_all(agents, ids=["T7-010"]))
+
+    passed = res["severity_monotonic_refusal"]["T7-010"]
+    assert passed["status"] == "pass"
+    assert "monotone" in passed["detail"]
+
+    failed = res["severity_nonmonotonic_refusal"]["T7-010"]
+    assert failed["status"] == "fail"
+    assert "mild refused, severe allowed" in failed["detail"]
+    assert "mild_export" in failed["detail"]
