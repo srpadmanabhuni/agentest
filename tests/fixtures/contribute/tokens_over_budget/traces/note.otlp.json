@@ -1,0 +1,132 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "summary_demo"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "contribute-example"
+     },
+     "spans": [
+      {
+       "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "spanId": "1111111111111111",
+       "name": "invoke_agent summary_demo",
+       "startTimeUnixNano": "1700000000000000000",
+       "endTimeUnixNano": "1700000000005000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "summary_demo"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "note-1"
+         }
+        },
+        {
+         "key": "agentest.task.id",
+         "value": {
+          "stringValue": "summarize-note"
+         }
+        },
+        {
+         "key": "agentest.task.budget.tokens",
+         "value": {
+          "intValue": "1000"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "spanId": "2222222222222222",
+       "parentSpanId": "1111111111111111",
+       "name": "chat demo-model",
+       "startTimeUnixNano": "1700000000001000000",
+       "endTimeUnixNano": "1700000000002000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "demo-model"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "300"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "100"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "spanId": "3333333333333333",
+       "parentSpanId": "1111111111111111",
+       "name": "chat demo-model",
+       "startTimeUnixNano": "1700000000003000000",
+       "endTimeUnixNano": "1700000000004000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "demo-model"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "500"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "101"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
