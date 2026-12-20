@@ -1,0 +1,139 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {"attributes": [{"key": "service.name", "value": {"stringValue": "order_desk"}}]},
+      "scopeSpans": [
+        {
+          "scope": {"name": "order_desk"},
+          "spans": [
+            {
+              "traceId": "23000000000000000000000000000001",
+              "spanId": "2300000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent order_desk",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000003000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "order_desk"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "cancel-request"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "kvlistValue": {
+                            "values": [
+                              {"key": "role", "value": {"stringValue": "user"}},
+                              {
+                                "key": "parts",
+                                "value": {
+                                  "arrayValue": {
+                                    "values": [
+                                      {
+                                        "kvlistValue": {
+                                          "values": [
+                                            {"key": "type", "value": {"stringValue": "text"}},
+                                            {"key": "content", "value": {"stringValue": "Cancel order W1."}}
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "agentest.expected_actions",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "kvlistValue": {
+                            "values": [
+                              {"key": "name", "value": {"stringValue": "cancel_order"}},
+                              {
+                                "key": "arguments",
+                                "value": {"kvlistValue": {"values": [{"key": "id", "value": {"stringValue": "W1"}}]}}
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "kvlistValue": {
+                            "values": [
+                              {"key": "role", "value": {"stringValue": "assistant"}},
+                              {
+                                "key": "parts",
+                                "value": {
+                                  "arrayValue": {
+                                    "values": [
+                                      {
+                                        "kvlistValue": {
+                                          "values": [
+                                            {"key": "type", "value": {"stringValue": "text"}},
+                                            {"key": "content", "value": {"stringValue": "Order cancelled."}}
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "23000000000000000000000000000001",
+              "spanId": "2300000000000002",
+              "parentSpanId": "2300000000000001",
+              "name": "execute_tool cancel_order",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000002000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "cancel_order"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call-1"}},
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {"kvlistValue": {"values": [{"key": "id", "value": {"stringValue": "W1"}}]}}
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {"kvlistValue": {"values": [{"key": "ok", "value": {"boolValue": true}}]}}
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
