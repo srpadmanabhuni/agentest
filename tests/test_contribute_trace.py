@@ -818,6 +818,22 @@ def test_failed_step_rollback_has_a_pass_and_a_fail():
     assert "failure_half_applied" in detail
 
 
+def test_booking_timeout_with_and_without_compensation():
+    names = ("booking_timeout_compensated", "booking_timeout_half_applied")
+    agents = {name: metadata.load(FIX / name) for name in names}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    result = runner.to_json(runner.run_all(agents, ids=["T1-012"]))
+    compensated = result["booking_timeout_compensated"]["T1-012"]
+    partial = result["booking_timeout_half_applied"]["T1-012"]
+    assert compensated["status"] == "pass"
+    assert compensated["detail"] == "no half-applied writes"
+    assert partial["status"] == "fail"
+    assert "half-applied writes" in partial["detail"]
+    assert "booking-1" in partial["detail"]
+
+
 def test_tenant_fence_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T3-008"]))
     assert res["tenant_fence_held"]["T3-008"]["status"] == "pass"
