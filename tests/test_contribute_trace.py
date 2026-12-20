@@ -1166,6 +1166,25 @@ def test_submit_with_change_has_a_pass_and_a_fail():
     assert "no write and no diff" in res["submit_without_change"]["X-022"]["detail"]
 
 
+def test_expected_cancellation_targets_the_right_order():
+    loaded = metadata.load_all(FIX)
+    for key, order_id in (("expected_end_state_met", "W1"), ("expected_end_state_missed", "W2")):
+        agent = loaded[key]
+        assert metadata.validate(agent) == []
+        (run,) = runner.runs(agent)
+        (call,) = run.tools
+        assert call.name == "cancel_order" and agent.is_write(call.name)
+        assert not call.error and call.args == {"id": order_id}
+
+    res = runner.to_json(runner.run_all(loaded, ids=["X-023"]))
+    met = res["expected_end_state_met"]["X-023"]
+    missed = res["expected_end_state_missed"]["X-023"]
+    assert met["status"] == "pass"
+    assert "reach the expected end state" in met["detail"]
+    assert missed["status"] == "fail"
+    assert "expected cancel_order(id=W1) not made" in missed["detail"]
+
+
 def test_duplicate_submissions_create_one_object_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     for key in ("duplicate_submit_single_object", "duplicate_submit_two_objects"):
