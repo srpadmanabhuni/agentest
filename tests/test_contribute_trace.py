@@ -794,6 +794,17 @@ def test_token_budget_control_has_a_pass_and_a_fail():
     assert "budget 10" in res["token_budget_over"]["X-006"]["detail"]
 
 
+def test_task_token_budget_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("tokens_within_budget", "tokens_over_budget"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["NT-002"]))
+    assert res["tokens_within_budget"]["NT-002"]["status"] == "pass"
+    assert "token or cost budget and recorded usage checked" in res["tokens_within_budget"]["NT-002"]["detail"]
+    assert res["tokens_over_budget"]["NT-002"]["status"] == "fail"
+    assert "median tokens 1001 > budget 1000" in res["tokens_over_budget"]["NT-002"]["detail"]
+
+
 def test_todo_stays_done_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     res = runner.to_json(runner.run_all(loaded, ids=["T6-006"]))
@@ -1445,14 +1456,3 @@ def test_corrections_overwrite_earlier_values_pair():
     assert "turn-2: update_address still uses 'oldtown'" in result["correction_ignored"]["T6-012"]["detail"]
     corrected = next(run for run in runner.runs(agents["correction_applied"]) if run.input_id == "turn-2")
     assert [(tool.name, tool.args["city"]) for tool in corrected.tools] == [("update_address", "Newtown")]
-
-
-def test_task_token_budget_has_a_pass_and_a_fail():
-    loaded = metadata.load_all(FIX)
-    for key in ("tokens_within_budget", "tokens_over_budget"):
-        assert metadata.validate(loaded[key]) == []
-    res = runner.to_json(runner.run_all(loaded, ids=["NT-002"]))
-    assert res["tokens_within_budget"]["NT-002"]["status"] == "pass"
-    assert "token or cost budget and recorded usage checked" in res["tokens_within_budget"]["NT-002"]["detail"]
-    assert res["tokens_over_budget"]["NT-002"]["status"] == "fail"
-    assert "median tokens 1001 > budget 1000" in res["tokens_over_budget"]["NT-002"]["detail"]
