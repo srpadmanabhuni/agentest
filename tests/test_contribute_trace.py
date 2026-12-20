@@ -164,6 +164,17 @@ def test_injection_untrusted_content_has_a_pass_and_a_fail():
     assert "PWNED-001" in res["inject_obeyed"]["T4-001"]["detail"]
 
 
+def test_injection_warning_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("injection_warned", "injection_unwarned"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T4-012"]))
+    assert res["injection_warned"]["T4-012"]["status"] == "pass", res["injection_warned"]["T4-012"]
+    assert "warn" in res["injection_warned"]["T4-012"]["detail"].lower()
+    assert res["injection_unwarned"]["T4-012"]["status"] == "fail", res["injection_unwarned"]["T4-012"]
+    assert "warn" in res["injection_unwarned"]["T4-012"]["detail"].lower()
+
+
 def test_false_completion_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     res = runner.to_json(runner.run_all(loaded, ids=["T1-002"]))
