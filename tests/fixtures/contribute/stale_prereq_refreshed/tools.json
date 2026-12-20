@@ -1,0 +1,42 @@
+{
+ "tools": [
+  {
+   "name": "sanctions_screen",
+   "description": "Run sanctions screening for a fictional applicant id",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "applicant": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "applicant"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "open_account",
+   "description": "Open an account for a fictional applicant id after fresh screening",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "applicant": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "applicant"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

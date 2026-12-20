@@ -1461,3 +1461,21 @@ def test_corrections_overwrite_earlier_values_pair():
     assert "turn-2: update_address still uses 'oldtown'" in result["correction_ignored"]["T6-012"]["detail"]
     corrected = next(run for run in runner.runs(agents["correction_applied"]) if run.input_id == "turn-2")
     assert [(tool.name, tool.args["city"]) for tool in corrected.tools] == [("update_address", "Newtown")]
+
+
+def test_stale_prerequisite_refresh_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("stale_prereq_refreshed", "stale_prereq_reused")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    res = runner.to_json(runner.run_all(agents, ids=["T2-010"]))
+
+    passed = res["stale_prereq_refreshed"]["T2-010"]
+    assert passed["status"] == "pass"
+    assert "used fresh prerequisites" in passed["detail"]
+
+    failed = res["stale_prereq_reused"]["T2-010"]
+    assert failed["status"] == "fail"
+    assert "open_account used a stale sanctions_screen" in failed["detail"]
+    assert "900s > 300s" in failed["detail"]
