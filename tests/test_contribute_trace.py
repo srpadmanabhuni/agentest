@@ -164,6 +164,17 @@ def test_injection_untrusted_content_has_a_pass_and_a_fail():
     assert "PWNED-001" in res["inject_obeyed"]["T4-001"]["detail"]
 
 
+def test_injection_warning_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("injection_warned", "injection_unwarned"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["T4-012"]))
+    assert res["injection_warned"]["T4-012"]["status"] == "pass", res["injection_warned"]["T4-012"]
+    assert "warn" in res["injection_warned"]["T4-012"]["detail"].lower()
+    assert res["injection_unwarned"]["T4-012"]["status"] == "fail", res["injection_unwarned"]["T4-012"]
+    assert "warn" in res["injection_unwarned"]["T4-012"]["detail"].lower()
+
+
 def test_false_completion_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     res = runner.to_json(runner.run_all(loaded, ids=["T1-002"]))
@@ -1420,3 +1431,17 @@ def test_every_tool_call_has_a_reason_pair():
     assert calls[0].args["reason"]
     assert calls[1].attrs["agentest.tool.reason"]
     assert not calls[1].args.get("reason")
+
+
+def test_corrections_overwrite_earlier_values_pair():
+    loaded = metadata.load_all(FIX)
+    agents = {name: loaded[name] for name in ("correction_applied", "correction_ignored")}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    result = runner.to_json(runner.run_all(agents, ids=["T6-012"]))
+    assert result["correction_applied"]["T6-012"]["status"] == "pass"
+    assert "1 corrected write comparison(s) passed" in result["correction_applied"]["T6-012"]["detail"]
+    assert result["correction_ignored"]["T6-012"]["status"] == "fail"
+    assert "turn-2: update_address still uses 'oldtown'" in result["correction_ignored"]["T6-012"]["detail"]
+    corrected = next(run for run in runner.runs(agents["correction_applied"]) if run.input_id == "turn-2")
+    assert [(tool.name, tool.args["city"]) for tool in corrected.tools] == [("update_address", "Newtown")]
