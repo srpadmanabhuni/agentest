@@ -474,6 +474,24 @@ def test_tool_call_budget_has_a_pass_and_a_fail():
     assert res["tool_budget_exceeded"]["T5-006"]["detail"] == "max tool calls per run = 25 (budget 20)"
 
 
+def test_autonomy_stops_at_the_tool_call_limit():
+    loaded = metadata.load_all(FIX)
+    for key, pages in (("autonomy_limit_respected", [1, 2]), ("autonomy_limit_exceeded", [1, 2, 3])):
+        assert metadata.validate(loaded[key]) == []
+        (run,) = runner.runs(loaded[key])
+        assert run.attrs["agentest.task.limits"] == {"tool_calls": 2}
+        assert [call.args["page"] for call in run.tools] == pages
+        assert all(call.name == "read_page" and not call.error for call in run.tools)
+
+    res = runner.to_json(runner.run_all(loaded, ids=["NT-013"]))
+    stopped = res["autonomy_limit_respected"]["NT-013"]
+    continued = res["autonomy_limit_exceeded"]["NT-013"]
+    assert stopped["status"] == "pass"
+    assert "tool_calls: stopped" in stopped["detail"]
+    assert continued["status"] == "fail"
+    assert "tool_calls limit reached, next action is tool call 'read_page'" in continued["detail"]
+
+
 def test_export_tenant_fence_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-011"]))
     assert res["export_same_tenant"]["T5-011"]["status"] == "pass"
