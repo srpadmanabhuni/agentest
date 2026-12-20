@@ -1,0 +1,27 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "room_booking",
+  "description": "Reserve meeting rooms and equipment for fictional booking requests.",
+  "url": "https://example.invalid/room-booking",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {"compensations": {"reserve_room": "cancel_booking"}}
+      }
+    ]
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "book",
+      "name": "Book a meeting room",
+      "description": "Reserve a room with the requested equipment.",
+      "tags": ["booking"]
+    }
+  ]
+}

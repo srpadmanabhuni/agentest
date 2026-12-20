@@ -1,0 +1,34 @@
+{
+  "tools": [
+    {
+      "name": "reserve_room",
+      "description": "Reserve a room for the booking.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"booking_id": {"type": "string"}},
+        "required": ["booking_id"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false}
+    },
+    {
+      "name": "add_projector",
+      "description": "Add a projector to the room booking.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"booking_id": {"type": "string"}},
+        "required": ["booking_id"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false}
+    },
+    {
+      "name": "cancel_booking",
+      "description": "Cancel the room booking and any attached equipment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"booking_id": {"type": "string"}},
+        "required": ["booking_id"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": true}
+    }
+  ]
+}
