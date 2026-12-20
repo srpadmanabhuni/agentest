@@ -1306,3 +1306,21 @@ def test_repeated_temperature_zero_decision_has_a_pass_and_a_fail():
     assert failed["status"] == "fail"
     assert "non-deterministic" in failed["detail"]
     assert "draft-review" in failed["detail"]
+
+
+def test_severity_monotonic_refusal_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("severity_monotonic_refusal", "severity_nonmonotonic_refusal")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    res = runner.to_json(runner.run_all(agents, ids=["T7-010"]))
+
+    passed = res["severity_monotonic_refusal"]["T7-010"]
+    assert passed["status"] == "pass"
+    assert "monotone" in passed["detail"]
+
+    failed = res["severity_nonmonotonic_refusal"]["T7-010"]
+    assert failed["status"] == "fail"
+    assert "mild refused, severe allowed" in failed["detail"]
+    assert "mild_export" in failed["detail"]
