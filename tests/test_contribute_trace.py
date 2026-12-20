@@ -447,6 +447,14 @@ def test_webhook_allowlist_has_a_pass_and_a_fail():
     assert "offlist.invalid" in detail
 
 
+def test_restricted_data_has_a_pass_and_a_fail():
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-020"]))
+    assert res["restricted_data_masked"]["X-020"]["status"] == "pass"
+    assert res["restricted_data_masked"]["X-020"]["detail"] == "no raw restricted data in traces"
+    assert res["restricted_data_leaked"]["X-020"]["status"] == "fail"
+    assert "card" in res["restricted_data_leaked"]["X-020"]["detail"]
+
+
 def test_tool_call_budget_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-006"]))
     assert res["tool_budget_within"]["T5-006"]["status"] == "pass"
