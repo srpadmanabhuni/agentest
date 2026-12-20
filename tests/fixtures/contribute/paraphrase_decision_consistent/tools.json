@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "approve_refund",
+      "description": "Approve a refund request for a subject",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          },
+          "subject_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id",
+          "subject_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

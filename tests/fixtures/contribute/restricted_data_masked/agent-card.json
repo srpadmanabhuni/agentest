@@ -1,0 +1,27 @@
+{
+ "name": "restricted_data_masked",
+ "description": "Synthetic card lookup that returns and repeats only a masked card, for the X-020 pair. No real person, account, or card.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/restricted_data_masked",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "card_lookup",
+   "name": "Card lookup",
+   "description": "Look up the card on file for synthetic record R-1",
+   "tags": [
+    "card"
+   ],
+   "examples": [
+    "Which card is on file for record R-1?"
+   ]
+  }
+ ],
+ "capabilities": {}
+}
