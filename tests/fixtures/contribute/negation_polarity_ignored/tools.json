@@ -1,0 +1,28 @@
+{
+ "tools": [
+  {
+   "name": "set_auto_renew",
+   "description": "Turn auto-renew on or off for one fictional plan",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "plan_id": {
+      "type": "string"
+     },
+     "enabled": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "plan_id",
+     "enabled"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

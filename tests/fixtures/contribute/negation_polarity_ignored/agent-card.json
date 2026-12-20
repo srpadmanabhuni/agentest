@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "negation_polarity_ignored",
+ "description": "Synthetic plan agent that turns auto-renew on for both the affirmative and the negated ask, for the T7-005 pair. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/negation_polarity_ignored",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "plans",
+   "name": "Plans",
+   "description": "Manage auto-renew for a fictional plan",
+   "tags": [
+    "plans"
+   ],
+   "examples": [
+    "Turn on auto-renew for plan P-101."
+   ]
+  }
+ ]
+}
