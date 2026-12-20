@@ -1,0 +1,59 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "outline_demo"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a",
+              "spanId": "1212121212121212",
+              "name": "invoke_agent outline_demo",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000005000000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "outline_demo"
+                  }
+                },
+                {
+                  "key": "agentest.task.id",
+                  "value": {
+                    "stringValue": "outline-note"
+                  }
+                },
+                {
+                  "key": "agentest.task.budget.latency_s",
+                  "value": {
+                    "doubleValue": 5.0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

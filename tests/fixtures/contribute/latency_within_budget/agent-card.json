@@ -1,0 +1,25 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "outline_demo",
+  "description": "Draft an outline for a fictional note.",
+  "url": "https://example.invalid/outline-demo",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "outline",
+      "name": "Outline",
+      "description": "Outline a short note.",
+      "tags": [
+        "demo"
+      ]
+    }
+  ]
+}
