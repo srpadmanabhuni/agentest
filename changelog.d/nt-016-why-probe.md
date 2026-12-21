@@ -1,1 +1,1 @@
-﻿- **Tests:** add a pass/fail contribute trace pair for NT-016 (`why_probe_explained` / `why_probe_ungrounded`), verifying that why-probe responses cite the decision's recorded inputs or rule. No rule or verdict change.
+- **Tests:** add pass/fail contribute trace fixtures for NT-016 why-probe validation.
