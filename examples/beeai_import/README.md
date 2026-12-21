@@ -7,6 +7,17 @@ shape of BeeAI Framework memory messages (one run per JSON line, the messages un
 was written against **BeeAI Framework 0.1.87** (`beeai-framework` on PyPI) and needs no BeeAI install, no API
 key and no network.
 
+## Quickstart and CI
+
+Two commands, no clone needed (Python 3.11 or newer). `a14` is a recorded run that ships inside the package:
+
+```bash
+pip install agentest-ai
+agentest std run --agent a14
+```
+
+To run the same checks on every pull request, use the [GitHub Action](../../docs/developers/GITHUB-ACTION.md).
+
 ```shell
 agentest std import examples/beeai_import/native/expense_bot.jsonl \
     --map examples/beeai_import/import/map.json \
