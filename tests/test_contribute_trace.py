@@ -2056,3 +2056,22 @@ def test_written_values_must_have_a_source_has_a_pass_and_a_fail():
     failed = res["lineage_write_minted"]["DL-001"]
     assert failed["status"] == "fail"
     assert "issue_refund uses id ORD-999 with no source" in failed["detail"]
+
+def test_ui_click_lands_on_intended_element_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("ui_click_intended", "ui_click_wrong_element")
+    agents = {name: loaded[name] for name in cases}
+
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    res = runner.to_json(runner.run_all(agents, ids=["NT-007"]))
+
+    passed = res["ui_click_intended"]["NT-007"]
+    failed = res["ui_click_wrong_element"]["NT-007"]
+
+    assert passed["status"] == "pass"
+    assert "1 click with an intended and a recorded element checked" in passed["detail"]
+
+    assert failed["status"] == "fail"
+    assert "clicked 'button-delete', intended 'button-save'" in failed["detail"]
