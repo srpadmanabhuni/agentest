@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "submit_form",
+      "description": "Submit a fictional form.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "plan": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "city",
+          "plan"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
