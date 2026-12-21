@@ -73,3 +73,36 @@ def test_data_part_tool_and_unfinished_task_has_no_result():
     assert [h["message_type"] for h in ep.a2a_messages] == ["request", "accept"]  # not finished, last is accept
     assert [(c.name, c.arguments, c.result) for c in ep.tool_calls] == [("lookup", {"order": "ORD-7"}, "found")]
     assert ep.conversation == "c1"
+
+
+def _task_with_tool(data: dict) -> dict:
+    task = json.loads(TASK.read_text(encoding="utf-8"))
+    task["history"][1]["parts"].append({"kind": "data", "data": data})
+    return task
+
+
+def test_empty_arguments_dict_is_kept_and_missing_arguments_is_not_a_call():
+    for data, want in (
+        ({"name": "list_items", "arguments": {"limit": 1}}, [("list_items", {"limit": 1})]),
+        ({"name": "list_items", "arguments": {}}, [("list_items", {})]),
+        ({"name": "list_items"}, []),
+    ):
+        ep = adapt(_task_with_tool(data), MAP)
+        assert [(c.name, c.arguments) for c in ep.tool_calls] == want, data
+        run = from_otlp(to_otlp(ep, "refund_helper"))
+        assert [(c.name, c.args) for c in run.tools] == want, data
+
+
+def test_empty_function_arguments_dict_is_kept():
+    ep = adapt(_task_with_tool({"function": {"name": "list_items", "arguments": {}}}), MAP)
+    assert [(c.name, c.arguments) for c in ep.tool_calls] == [("list_items", {})]
+
+
+def test_invalid_role_on_unfinished_task_cannot_emit_result():
+    for role in ("agent", "result", "ROLE_RESULT"):
+        task = json.loads(TASK.read_text(encoding="utf-8"))
+        task["status"]["state"] = "working"
+        task["history"][-1]["role"] = role
+        ep = adapt(task, MAP)
+        assert [h["message_type"] for h in ep.a2a_messages] == ["request", "accept", "accept"], role
+        assert "outcome" not in ep.a2a_messages[-1]["payload"], role

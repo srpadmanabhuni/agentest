@@ -865,7 +865,11 @@ def _a2a(raw: dict, ep: Episode, mapping: dict | None = None) -> None:
         for data in _a2a_data_parts(parts):
             payload.update({k: v for k, v in data.items() if k != "task_id" or "task_id" not in payload})
             tool_name = data.get("tool") or data.get("name") or ((data.get("function") or {}) if isinstance(data.get("function"), dict) else {}).get("name")
-            args = data.get("arguments") or data.get("input") or data.get("toolInput") or ((data.get("function") or {}) if isinstance(data.get("function"), dict) else {}).get("arguments")
+            # Pick the first argument field that is present and not None, so an explicitly empty
+            # ``arguments: {}`` is kept as a tool call instead of being treated as missing.
+            fn = data.get("function") if isinstance(data.get("function"), dict) else {}
+            args = next((v for v in (data.get("arguments"), data.get("input"), data.get("toolInput"),
+                                     fn.get("arguments")) if v is not None), None)
             if tool_name and (args is not None or data.get("tool") or data.get("toolInput") is not None):
                 parsed = args
                 if isinstance(parsed, str):
@@ -877,7 +881,14 @@ def _a2a(raw: dict, ep: Episode, mapping: dict | None = None) -> None:
                     parsed = {} if parsed is None else {"value": parsed}
                 ep.add_tool(str(tool_name), arguments=parsed, result=data.get("result", data.get("toolOutput")),
                             call_id=str(data.get("id") or mid))
-        typ = "request" if role == "user" else ("result" if role == "agent" and message is last_agent and done else "accept" if role == "agent" else role)
+        # A2A roles are only ``user`` and ``agent``; any other role (for example a malformed ``result``)
+        # is treated as an agent hop, so only the completion logic below can emit a ``result`` message.
+        if role == "user":
+            typ = "request"
+        elif role == "agent" and message is last_agent and done:
+            typ = "result"
+        else:
+            typ = "accept"
         if typ == "result":
             for k, v in artifact_data.items():
                 payload.setdefault(k, v)
