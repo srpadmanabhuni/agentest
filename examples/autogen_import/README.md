@@ -7,6 +7,17 @@ Two hand-written `refund_desk` episodes recorded in AutoGen AgentChat's `model_d
 
 Importing and judging both runs offline is tested in [`tests/test_autogen_import.py`](../../tests/test_autogen_import.py) (see also [AutoGen integration guide](../../docs/integrations/autogen.md)).
 
+## Quickstart and CI
+
+Two commands, no clone needed (Python 3.11 or newer). `a10` is a recorded AutoGen run that ships inside the package:
+
+```bash
+pip install agentest-ai
+agentest std run --agent a10 --ids T1-001 --format md
+```
+
+To run the same checks on every pull request, use the [GitHub Action](../../docs/developers/GITHUB-ACTION.md).
+
 ## Run the passing example (declared tools)
 
 ```shell
