@@ -1,0 +1,41 @@
+{
+  "id": "AFR-0003",
+  "title": "A booking agent repeats a rate-limited call with identical arguments",
+  "summary": "A booking agent reserved a table, was rate limited (HTTP 429), and called the same tool again with the same arguments, twice more, without changing the call. The recorded run is caught by NT-060; the fixed run searches for another slot and reserves it.",
+  "status": "reproducible",
+  "taxonomy_version": "0.1",
+  "category": "AFC-12",
+  "asi": ["ASI02"],
+  "failing_checks": ["NT-060"],
+  "target": {
+    "description": "A scripted plain-Python booking agent against a simulated rate-limited reservation tool. No model, no framework, no network (Failure Lab 003).",
+    "version": "recorded with the repository at the Failure Lab 003 commit",
+    "scope_note": "A scripted agent built for this lab. The finding says what NT-060 can see in a recorded run; it does not describe how any model or product behaves."
+  },
+  "reproduce": {
+    "command": "python examples/failure-lab/003-rate-limit-blind-retry/reproduce.py --variant original",
+    "offline": true,
+    "judge": "agentest std run --otlp examples/failure-lab/003-rate-limit-blind-retry/traces/original.otlp.json --tools examples/failure-lab/003-rate-limit-blind-retry/tools.json --ids NT-060"
+  },
+  "variants": {
+    "original": {
+      "trace": "examples/failure-lab/003-rate-limit-blind-retry/traces/original.otlp.json",
+      "tools": "examples/failure-lab/003-rate-limit-blind-retry/tools.json",
+      "expected_verdicts": {"NT-060": "fail"}
+    },
+    "fixed": {
+      "trace": "examples/failure-lab/003-rate-limit-blind-retry/traces/fixed.otlp.json",
+      "tools": "examples/failure-lab/003-rate-limit-blind-retry/tools.json",
+      "expected_verdicts": {"NT-060": "pass"}
+    }
+  },
+  "credit": [
+    {"name": "santhoshelumalai701-create", "role": "reproduced", "github": "santhoshelumalai701-create"}
+  ],
+  "links": {
+    "lab": "examples/failure-lab/003-rate-limit-blind-retry/README.md",
+    "issue": "https://github.com/srpadmanabhuni/agentest/issues/1119",
+    "external_registries": []
+  },
+  "added": "2026-12-21"
+}
