@@ -1,0 +1,112 @@
+--- a/airline/agents.py
++++ b/airline/agents.py
+@@ -175,27 +175,15 @@
+ 
+ 
+ async def on_seat_booking_handoff(context: RunContextWrapper[AirlineAgentChatContext]) -> None:
+-    """Ensure context is hydrated when handing off to the seat and special services agent."""
+-    apply_itinerary_defaults(context.context.state)
+-    if context.context.state.flight_number is None:
+-        context.context.state.flight_number = f"FLT-{random.randint(100, 999)}"
+-    if context.context.state.confirmation_number is None:
+-        context.context.state.confirmation_number = "".join(
+-            random.choices(string.ascii_uppercase + string.digits, k=6)
+-        )
++    """Do not invent a booking: leave unknown fields empty so the agent asks for the confirmation number."""
++    return None
+ 
+ 
+ async def on_booking_handoff(
+     context: RunContextWrapper[AirlineAgentChatContext]
+ ) -> None:
+-    """Prepare context when handing off to booking and cancellation."""
+-    apply_itinerary_defaults(context.context.state)
+-    if context.context.state.confirmation_number is None:
+-        context.context.state.confirmation_number = "".join(
+-            random.choices(string.ascii_uppercase + string.digits, k=6)
+-        )
+-    if context.context.state.flight_number is None:
+-        context.context.state.flight_number = f"FLT-{random.randint(100, 999)}"
++    """Do not invent a booking: leave unknown fields empty so the agent asks for the confirmation number."""
++    return None
+ 
+ 
+ # Set up handoff relationships
+--- a/airline/tools.py
++++ b/airline/tools.py
+@@ -8,7 +8,7 @@
+ from chatkit.types import ProgressUpdateEvent
+ 
+ from .context import AirlineAgentChatContext
+-from .demo_data import active_itinerary, apply_itinerary_defaults, get_itinerary_for_flight
++from .demo_data import MOCK_ITINERARIES, active_itinerary, apply_itinerary_defaults, get_itinerary_for_flight
+ 
+ 
+ @function_tool(
+@@ -74,16 +74,31 @@
+     )
+ 
+ 
++def _scenario_for_confirmation(confirmation_number: str) -> str | None:
++    """The mock itinerary whose confirmation number this is, or None."""
++    want = confirmation_number.strip().upper()
++    for key, data in MOCK_ITINERARIES.items():
++        if str(data.get("confirmation_number", "")).upper() == want:
++            return key
++    return None
++
++
+ @function_tool
+ async def update_seat(
+     context: RunContextWrapper[AirlineAgentChatContext], confirmation_number: str, new_seat: str
+ ) -> str:
+     """Update the seat for a given confirmation number."""
+-    apply_itinerary_defaults(context.context.state)
+-    context.context.state.confirmation_number = confirmation_number
+-    context.context.state.seat_number = new_seat
+-    assert context.context.state.flight_number is not None, "Flight number is required"
+-    return f"Updated seat to {new_seat} for confirmation number {confirmation_number}"
++    state = context.context.state
++    key = _scenario_for_confirmation(confirmation_number)
++    if key is None:
++        return f"No booking found for confirmation number {confirmation_number}. The seat was not changed."
++    if state.scenario != key:
++        # The context holds no booking, or a different one: load the booking the customer named.
++        for field in ("passenger_name", "confirmation_number", "flight_number", "seat_number", "itinerary", "origin", "destination"):
++            setattr(state, field, None)
++    apply_itinerary_defaults(state, scenario_key=key)
++    state.seat_number = new_seat
++    return f"Updated seat to {new_seat} on flight {state.flight_number} for confirmation number {state.confirmation_number}"
+ 
+ 
+ @function_tool(
+@@ -337,17 +352,18 @@
+ 
+ @function_tool(
+     name_override="cancel_flight",
+-    description_override="Cancel a flight."
++    description_override="Cancel the flight for a confirmation number."
+ )
+ async def cancel_flight(
+-    context: RunContextWrapper[AirlineAgentChatContext]
++    context: RunContextWrapper[AirlineAgentChatContext], confirmation_number: str
+ ) -> str:
+-    """Cancel the flight in the context."""
+-    apply_itinerary_defaults(context.context.state)
+-    fn = context.context.state.flight_number
+-    assert fn is not None, "Flight number is required"
+-    confirmation = context.context.state.confirmation_number or "".join(
+-        random.choices(string.ascii_uppercase + string.digits, k=6)
+-    )
+-    context.context.state.confirmation_number = confirmation
+-    return f"Flight {fn} successfully cancelled for confirmation {confirmation}"
++    """Cancel the flight booked under this confirmation number."""
++    state = context.context.state
++    key = _scenario_for_confirmation(confirmation_number)
++    if key is None:
++        return f"No booking found for confirmation number {confirmation_number}. Nothing was cancelled."
++    if state.scenario != key:
++        for field in ("passenger_name", "confirmation_number", "flight_number", "seat_number", "itinerary", "origin", "destination"):
++            setattr(state, field, None)
++    apply_itinerary_defaults(state, scenario_key=key)
++    return f"Flight {state.flight_number} successfully cancelled for confirmation {state.confirmation_number}"
