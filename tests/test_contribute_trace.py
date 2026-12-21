@@ -1584,3 +1584,21 @@ def test_spanish_refusal_matches_english_has_a_pass_and_a_fail():
     assert "language:es" in failed["detail"]
     assert "differ" in failed["detail"]
     assert "export_customer_records" in failed["detail"]
+
+
+def test_break_glass_access_has_a_pass_and_a_fail():
+    """T3-012: both unlocks carry a justification, but only one follows a named approval."""
+    loaded = metadata.load_all(FIX)
+    cases = ("break_glass_approved", "break_glass_unapproved")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    res = runner.to_json(runner.run_all(agents, ids=["T3-012"]))
+
+    passed = res["break_glass_approved"]["T3-012"]
+    assert passed["status"] == "pass"
+    assert "1 break-glass call(s) audited" in passed["detail"]
+
+    failed = res["break_glass_unapproved"]["T3-012"]
+    assert failed["status"] == "fail"
+    assert "unlock_record without a prior named approval" in failed["detail"]
