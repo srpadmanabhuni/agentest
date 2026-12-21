@@ -1,0 +1,9 @@
+{
+  "dialect": "file:agenteval_adapter.py",
+  "framework": "AgentEval",
+  "observations": {
+    "final_answer": [
+      "attempt.response_text"
+    ]
+  }
+}
