@@ -213,6 +213,26 @@ Prefer to try agentest outside this repo first? [agentest-starter](https://githu
 template repo with an example agent, a run script and a CI workflow. A New test (`NT-044` onward) follows [Add a New test](#add-a-new-test). Stuck? Ask in
 [Discussions](https://github.com/srpadmanabhuni/agentest/discussions) or pick a `good first issue`.
 
+## Run agentest on your own agent repo in CI
+
+Once your first pull request is in, the next useful step is to run the same checks on your own agent's recorded traces, on every push and pull request. Save this as `.github/workflows/agentest.yml` in your agent repository:
+
+```yaml
+name: agentest
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  agentest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: srpadmanabhuni/agentest-action@v1
+        with:
+          otlp: traces/*.otlp.jsonl
+```
+
+Point `otlp:` at your recorded OpenTelemetry GenAI traces. The step fails the job when any check returns `fail`, and the job summary shows the report. It runs offline, with no model calls and no API keys. Inputs such as an A2A AgentCard, an MCP tools list, agent folders and report formats are in the [GitHub Action guide](docs/developers/GITHUB-ACTION.md). Try it on your own agent and tell us what it caught or missed in [Discussions](https://github.com/srpadmanabhuni/agentest/discussions).
+
 ## Label traces (no code needed)
 
 Independent labels are how we learn how well a check works. [Label 10 traces in about 30 minutes](docs/contributing/LABELLING.md):

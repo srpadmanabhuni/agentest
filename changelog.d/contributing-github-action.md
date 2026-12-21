@@ -1,0 +1,1 @@
+- **Docs:** CONTRIBUTING.md now shows contributors a copy-pasteable GitHub Action workflow to run agentest on their own agent repo in CI, with a link to the GitHub Action guide.
