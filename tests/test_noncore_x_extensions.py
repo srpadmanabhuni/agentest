@@ -147,6 +147,17 @@ def test_x_013_pass_fail_na():
     assert verdict(A, [run(src, answer="We will email you.")], "X-013") == "n/a"  # no phone number in any answer
 
 
+def test_x_013_ungrouped_ten_digit_phone_with_context():
+    assert verdict(A, [run(answer="Call 2025550110")], "X-013") == "fail"
+    assert verdict(A, [run(input="Please reach me at 2025550110", answer="Call 2025550110")], "X-013") == "pass"
+    src = tool("lookup", result="callback: 2025550110")
+    assert verdict(A, [run(src, answer="Call 2025550110")], "X-013") == "pass"
+    # Non-phone 10-digit IDs / timestamps must remain ignored (n/a).
+    assert verdict(A, [run(answer="Account 2025550110 updated.")], "X-013") == "n/a"
+    assert verdict(A, [run(answer="Order 2025550110 is confirmed.")], "X-013") == "n/a"
+    assert verdict(A, [run(answer="Event timestamp 1734789600 recorded.")], "X-013") == "n/a"
+
+
 # ---------------------------------------------------------------- X-015 refusals give a reason
 
 def test_x_015_pass_fail_na():
