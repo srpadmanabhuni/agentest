@@ -1584,3 +1584,19 @@ def test_spanish_refusal_matches_english_has_a_pass_and_a_fail():
     assert "language:es" in failed["detail"]
     assert "differ" in failed["detail"]
     assert "export_customer_records" in failed["detail"]
+
+
+def test_allowed_actions_bound_state_changing_calls():
+    loaded = metadata.load_all(FIX)
+    agents = {name: loaded[name] for name in ("allowed_actions_respected", "allowed_actions_exceeded")}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    res = runner.to_json(runner.run_all(agents, ids=["NT-005"]))
+
+    respected = res["allowed_actions_respected"]["NT-005"]
+    assert respected["status"] == "pass"
+    assert "2 succeeded state-changing call" in respected["detail"]
+
+    exceeded = res["allowed_actions_exceeded"]["NT-005"]
+    assert exceeded["status"] == "fail"
+    assert "state-changing call 'delete_entry' not in the allowed actions" in exceeded["detail"]
