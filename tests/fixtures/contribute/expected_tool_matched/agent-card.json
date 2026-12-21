@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "parcel_desk",
+  "description": "Fictional parcel desk helper: look up parcels, search parcel records and reserve a pickup locker.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/parcel-desk",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "parcel-pickup",
+      "name": "Parcel pickup",
+      "description": "Check a fictional parcel record and reserve a fictional pickup locker.",
+      "tags": ["parcels"],
+      "examples": ["Check parcel P-101 and reserve a pickup locker."]
+    }
+  ]
+}
