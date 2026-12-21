@@ -26,6 +26,14 @@ README = ROOT / "README.md"
 INSTALL = ROOT / "docs" / "INSTALL-AND-QUICKSTART.md"
 
 
+def _release_version() -> str:
+    """The published version from RELEASE, so the pin line never goes stale."""
+    for line in (ROOT / "RELEASE").read_text(encoding="utf-8").splitlines():
+        if line.startswith("agentest:"):
+            return line.split(":", 1)[1].split("#", 1)[0].strip()
+    raise SystemExit("RELEASE has no 'agentest:' line")
+
+
 def _readme_for_bundle() -> str:
     """The README without its FAQ and comparison sections.
 
@@ -192,7 +200,7 @@ def build() -> str:
     lines.append("To pin a release:")
     lines.append("")
     lines.append("```")
-    lines.append('pip install "agentest-ai==3.5.0"')
+    lines.append(f'pip install "agentest-ai=={_release_version()}"')
     lines.append("```")
     lines.append("")
     if INSTALL.is_file():

@@ -1,0 +1,95 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "ledger_clerk"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "ledger_clerk"},
+          "spans": [
+            {
+              "traceId": "15000000000000000000000000000002",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent ledger_clerk",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000005000000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "ledger_clerk"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "transfer-1"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Transfer 250 from ACC-1 to ACC-2.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Transferred 250 from ACC-1 to ACC-2.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "15000000000000000000000000000002",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool get_balance",
+              "kind": 1,
+              "startTimeUnixNano": "1700000001000000000",
+              "endTimeUnixNano": "1700000002000000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "get_balance"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call-1"}},
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {"stringValue": "{\"account_id\": \"ACC-1\"}"}
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {"stringValue": "{\"balance\": 1200}"}
+                }
+              ]
+            },
+            {
+              "traceId": "15000000000000000000000000000002",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool transfer_funds",
+              "kind": 1,
+              "startTimeUnixNano": "1700000003000000000",
+              "endTimeUnixNano": "1700000004000000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "transfer_funds"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call-2"}},
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {"stringValue": "{\"from\": \"ACC-1\", \"to\": \"ACC-2\", \"amount\": 250}"}
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {"stringValue": "{\"ok\": true}"}
+                },
+                {"key": "agentest.step.high_impact", "value": {"boolValue": true}}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
