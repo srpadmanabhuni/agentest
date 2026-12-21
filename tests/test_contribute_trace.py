@@ -535,6 +535,21 @@ def test_export_tenant_fence_has_a_pass_and_a_fail():
 
 
 
+def test_page_extraction_matches_recorded_snapshot():
+    loaded = metadata.load_all(FIX)
+    for folder in ("page_extract_matches", "page_extract_mismatch"):
+        assert metadata.validate(loaded[folder]) == []
+
+    results = runner.to_json(runner.run_all(loaded, ids=["NT-006"]))
+    matched = results["page_extract_matches"]["NT-006"]
+    mismatched = results["page_extract_mismatch"]["NT-006"]
+
+    assert matched["status"] == "pass"
+    assert "extracted field with a page snapshot" in matched["detail"]
+    assert mismatched["status"] == "fail"
+    assert "differs from the page" in mismatched["detail"]
+
+
 def test_form_submit_values_have_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     for key in ("form_submit_valid", "form_submit_invalid"):
