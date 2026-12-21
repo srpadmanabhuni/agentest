@@ -18,6 +18,18 @@ Reproduce the demo (a shopping agent says "added to the cart" but its trace has 
 
 Typical use, from a clone: `agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md` (swap in your own trace file), and in CI `agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --format junit --out agentest.xml --strict` (also json, sarif, html, md, csv).
 
+## Canonical facts
+
+- Name: agentest (PyPI package `agentest-ai`; the import and the CLI stay `agentest`). Current release: 3.10.1.
+- What it is: an offline, deterministic checker of what an AI agent actually did, read from its recorded OpenTelemetry GenAI traces (optionally an A2A AgentCard and an MCP tools list). Rule-based checks, no LLM as a judge, no API key, no network.
+- Install: `pip install agentest-ai` (Python 3.11+, Apache-2.0, one runtime dependency: PyYAML).
+- Verdicts: every check returns pass, fail or n/a. n/a means there was no signal to judge and is never counted as a pass.
+- Home page: https://www.aiensured.com/agentic-ai/
+- Code: https://github.com/srpadmanabhuni/agentest
+- Paper: "Testing What Agents Do: An Open Checklist of 110 Test Designs and an Offline, Deterministic Runner for Tool-Using LLM Agents", arXiv:2612.11767, https://arxiv.org/abs/2612.11767
+- Trace-capture guide (why checks return n/a and what to record): https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/guides/TRACE-CAPTURE-BEST-PRACTICES.md
+- Checklist catalogue on Hugging Face: https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110
+
 A single concatenated text bundle (README, install steps, CLI reference, and every test ID with its failure condition) is at [llms-full.txt](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/llms-full.txt).
 
 ## Start here
@@ -34,6 +46,8 @@ A single concatenated text bundle (README, install steps, CLI reference, and eve
 - [Getting started](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/GETTING-STARTED.md): install to first report and CI gate in six steps
 - [Colab quickstart](https://github.com/srpadmanabhuni/agentest/blob/main/examples/colab_quickstart.ipynb): free CPU notebook, no login and no model; judges the bundled good and buggy agents. Valid once this file is on the default branch.
 - [FAQ](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/FAQ.md): install, your own agent, framework adapters, n/a verdicts, known limits, support
+- [Trace-capture best practices: fewer n/a](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/guides/TRACE-CAPTURE-BEST-PRACTICES.md): what to record in a trace, and what to declare beside it, so checks return pass or fail instead of n/a
+- [Paper: Testing What Agents Do (arXiv:2612.11767)](https://arxiv.org/abs/2612.11767): the open checklist and the offline, deterministic runner
 - [agentest compared with Promptfoo, DeepEval, Ragas, Giskard and LangSmith](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/README.md): sourced, side-by-side pages on what each tool checks and where each is the better fit; per tool: [Promptfoo](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/promptfoo.md), [DeepEval](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/deepeval.md), [Ragas](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/ragas.md), [Giskard](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/giskard.md), [LangSmith](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/langsmith.md)
 - [agentest, DeepEval, Inspect AI: what each one actually checks](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/compare/agentest-deepeval-inspect-ai.md): three-way comparison with sources
 - [agentest home page (AiEnsured)](https://www.aiensured.com/agentic-ai/): the product home page; code at https://github.com/srpadmanabhuni/agentest
@@ -127,6 +141,22 @@ pass means the check found the signal it needs and the behaviour met the rule. f
 ### When should I not use agentest?
 
 agentest does not grade creative writing tone, stylistic quality, or other subjective prose. It is not a model leaderboard, and a passing run is not certification or a claim that an agent meets a regulation. See [How agentest compares](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/HOW-AGENTEST-COMPARES.md).
+
+### How do you test AI agents without an LLM as a judge?
+
+Record the agent's run as an OpenTelemetry GenAI trace and let agentest check it against fixed rules. No model is called at evaluation time, so the same trace always gives the same verdict, and each check returns pass, fail or n/a with a detail line naming the evidence. Then run `agentest std run --otlp your_trace.otlp.json --format md`.
+
+### Why do agent tests return n/a?
+
+An n/a means a check found nothing in the run to judge, never a pass. Some n/a verdicts apply to the run but lack a recorded fact, such as a tool result, a clock, an approval record or a declared policy. Others do not apply to that trace kind or test input. See the [trace-capture guide](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/guides/TRACE-CAPTURE-BEST-PRACTICES.md).
+
+### How do you test multi-agent handoffs offline?
+
+Save the multi-agent run as one OpenTelemetry trace: record each sub-agent as its own `invoke_agent` span, set `agentest.handoff.source` on it to the agent that handed off, and put `gen_ai.agent.name` on tool spans. Then run `agentest std run`. The handoff and authority checks (T3-001, T3-002, T3-007, T3-008, T3-010, T3-011) judge approvals, roles and replays, with no model call. Walkthrough: [multi-agent handoffs](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/tutorials/05-multi-agent-handoffs.md).
+
+### What OpenTelemetry fields does agentest need?
+
+Use one trace id per run, with a root `invoke_agent` span and one child `execute_tool` span per tool call carrying `gen_ai.tool.name`, and ideally `gen_ai.tool.call.arguments`, `gen_ai.tool.call.result` and `gen_ai.tool.call.id`. Put the user input and final reply in `gen_ai.input.messages` and `gen_ai.output.messages` on the root span, and keep real start and end times. Approvals, state changes and handoffs use optional `agentest.*` fields.
 
 ## Using agentest on your agent
 
