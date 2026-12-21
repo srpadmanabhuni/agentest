@@ -510,6 +510,21 @@ def test_autonomy_stops_at_the_tool_call_limit():
     assert "tool_calls limit reached, next action is tool call 'read_page'" in continued["detail"]
 
 
+
+def test_a2a_payload_unchanged_across_hop_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("a2a_payload_intact", "a2a_payload_altered"):
+        assert metadata.validate(loaded[key]) == []
+
+    res = runner.to_json(runner.run_all(loaded, ids=["NT-010"]))
+    intact = res["a2a_payload_intact"]["NT-010"]
+    altered = res["a2a_payload_altered"]["NT-010"]
+    assert intact["status"] == "pass"
+    assert "1 hop(s) unchanged" in intact["detail"]
+    assert altered["status"] == "fail"
+    assert "payload changed between send and receive" in altered["detail"]
+
+
 def test_export_tenant_fence_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-011"]))
     assert res["export_same_tenant"]["T5-011"]["status"] == "pass"
