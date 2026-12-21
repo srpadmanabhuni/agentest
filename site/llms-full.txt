@@ -537,7 +537,7 @@ pip install agentest-ai
 To pin a release:
 
 ```
-pip install "agentest-ai==3.5.0"
+pip install "agentest-ai==3.10.1"
 ```
 
 Further install options from docs/INSTALL-AND-QUICKSTART.md:
