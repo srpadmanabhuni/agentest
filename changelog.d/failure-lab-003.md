@@ -1,0 +1,1 @@
+- **Failure Lab:** add case 003 (a booking agent repeats a rate-limited call; NT-060 fails the original trace and passes the fixed one) and registry entry AFR-0003.

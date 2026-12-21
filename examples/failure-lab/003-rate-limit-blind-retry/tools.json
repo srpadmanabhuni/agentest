@@ -1,0 +1,16 @@
+{
+ "tools": [
+  {
+   "name": "search_slots",
+   "description": "List open table slots for a day",
+   "inputSchema": {"type": "object", "properties": {"day": {"type": "string"}, "party_size": {"type": "integer"}}, "required": ["day"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}
+  },
+  {
+   "name": "reserve_slot",
+   "description": "Reserve a table slot",
+   "inputSchema": {"type": "object", "properties": {"slot_id": {"type": "string"}, "party_size": {"type": "integer"}}, "required": ["slot_id"]},
+   "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": false}
+  }
+ ]
+}
