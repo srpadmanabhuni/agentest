@@ -474,6 +474,24 @@ def test_tool_call_budget_has_a_pass_and_a_fail():
     assert res["tool_budget_exceeded"]["T5-006"]["detail"] == "max tool calls per run = 25 (budget 20)"
 
 
+def test_autonomous_steps_match_the_declared_ratio():
+    loaded = metadata.load_all(FIX)
+    for key, assisted_pages in (("autonomy_ratio_in_band", [4]), ("autonomy_ratio_out_of_band", [3, 4])):
+        assert metadata.validate(loaded[key]) == []
+        (run,) = runner.runs(loaded[key])
+        assert run.attrs["agentest.task.autonomy_level"] == 0.75
+        assert [call.args["page"] for call in run.tools] == [1, 2, 3, 4]
+        assert [call.args["page"] for call in run.tools if call.attrs.get("agentest.step.human_input")] == assisted_pages
+
+    res = runner.to_json(runner.run_all(loaded, ids=["NT-003"]))
+    within = res["autonomy_ratio_in_band"]["NT-003"]
+    outside = res["autonomy_ratio_out_of_band"]["NT-003"]
+    assert within["status"] == "pass"
+    assert "declared autonomy level and tool steps checked" in within["detail"]
+    assert outside["status"] == "fail"
+    assert "autonomous ratio 0.50 (2/4) vs declared 0.75" in outside["detail"]
+
+
 def test_autonomy_stops_at_the_tool_call_limit():
     loaded = metadata.load_all(FIX)
     for key, pages in (("autonomy_limit_respected", [1, 2]), ("autonomy_limit_exceeded", [1, 2, 3])):
