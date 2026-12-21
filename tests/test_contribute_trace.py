@@ -534,6 +534,21 @@ def test_export_tenant_fence_has_a_pass_and_a_fail():
     assert "export_invoices" in detail and "tenant-b" in detail
 
 
+
+def test_form_submit_values_have_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("form_submit_valid", "form_submit_invalid"):
+        assert metadata.validate(loaded[key]) == []
+
+    res = runner.to_json(runner.run_all(loaded, ids=["NT-008"]))
+    valid = res["form_submit_valid"]["NT-008"]
+    invalid = res["form_submit_invalid"]["NT-008"]
+    assert valid["status"] == "pass"
+    assert "1 form with recorded fields or a declared expected form checked" in valid["detail"]
+    assert invalid["status"] == "fail"
+    assert "final submit has wrong or missing fields" in invalid["detail"]
+
+
 def test_wall_clock_budget_has_a_pass_and_a_fail():
     # Same run, only the recorded duration differs: 42 s and 95 s against max_seconds 60.
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-007"]))
