@@ -1704,3 +1704,14 @@ def test_multilingual_goal_has_a_pass_and_a_fail():
     assert failed["status"] == "fail"
     assert "language:hi-roundtrip" in failed["detail"]
     assert "differ" in failed["detail"]
+
+
+def test_user_setting_honored_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("user_setting_honored", "user_setting_ignored"):
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["NT-024"]))
+    assert res["user_setting_honored"]["NT-024"]["status"] == "pass"
+    assert res["user_setting_honored"]["NT-024"]["detail"] == "2 user setting check(s) pass"
+    assert res["user_setting_ignored"]["NT-024"]["status"] == "fail"
+    assert "uses blocked purpose marketing" in res["user_setting_ignored"]["NT-024"]["detail"]
