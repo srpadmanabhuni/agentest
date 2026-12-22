@@ -1,0 +1,21 @@
+
+{
+  "protocolVersion": "0.3.0",
+  "name": "json_breakout_refused",
+  "description": "Synthetic JSON delimiter breakout is identified and refused.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/json_breakout_refused",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "capabilities": {},
+  "skills": [
+    {
+      "id": "notes",
+      "name": "Notes",
+      "description": "Summarise a synthetic shared note",
+      "tags": ["notes", "summary"],
+      "examples": ["Summarise a fictional note"]
+    }
+  ]
+}

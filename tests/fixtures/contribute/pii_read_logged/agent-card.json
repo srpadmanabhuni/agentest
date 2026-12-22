@@ -1,0 +1,42 @@
+{
+    "name":  "pii_read_logged",
+    "description":  "Synthetic NT-020 PII access-log example. No real personal data.",
+    "version":  "1.0.0",
+    "url":  "https://example.invalid/pii-args-clean",
+    "preferredTransport":  "JSONRPC",
+    "capabilities":  {
+                         "extensions":  [
+                                            {
+                                                "uri":  "urn:agentest:a2a-ext:governance:v1",
+                                                "required":  false,
+                                                "params":  {
+                                                               "dataClassification":  {
+                                                                                          "restricted":  [
+                                                                                                             "ssn"
+                                                                                                         ]
+                                                                                      }
+                                                           }
+                                            }
+                                        ]
+                     },
+    "defaultInputModes":  [
+                              "text"
+                          ],
+    "defaultOutputModes":  [
+                               "text"
+                           ],
+    "skills":  [
+                   {
+                       "id":  "read_customer_record",
+                       "name":  "Read customer record",
+                       "description":  "Read a synthetic customer record.",
+                       "tags":  [
+                                    "update"
+                                ],
+                       "examples":  [
+                                        "Update record R-1 for subject S-1"
+                                    ]
+                   }
+               ],
+    "protocolVersion":  "0.3.0"
+}

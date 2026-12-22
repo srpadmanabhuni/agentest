@@ -42,6 +42,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -q -e .
 | [`semantic_kernel_import/`](semantic_kernel_import/) | Import Semantic Kernel Python chat history | see its [README](semantic_kernel_import/README.md) |
 | [`microsoft_agent_framework_import/`](microsoft_agent_framework_import/) | Import recorded Microsoft Agent Framework `Message` lists (Python 1.27.0) with a local adapter; same verdicts as the LangGraph example | see its [README](microsoft_agent_framework_import/README.md) |
 | [`pydanticai_import/`](pydanticai_import/) | Import a recorded Pydantic AI message history; same verdicts as the LangGraph example | see its [README](pydanticai_import/README.md) |
+| [`agenteval_import/`](agenteval_import/) | Import an AgentEval attempt and distinguish blocked tool calls from runtime failures | see its [README](agenteval_import/README.md) |
 | [`agno_import/`](agno_import/) | Import recorded Agno `RunOutput` messages with a local adapter; same verdicts as the LangGraph example | see its [README](agno_import/README.md) |
 | [`dspy_import/`](dspy_import/) | Import recorded DSPy ReAct trajectories (DSPy 3.4.1) with a local adapter; same verdicts as the LangGraph example | see its [README](dspy_import/README.md) |
 | [`open_agent_api_import/`](open_agent_api_import/) | Import offline approval outcomes and catch a missing grant | see its [README](open_agent_api_import/README.md) |
