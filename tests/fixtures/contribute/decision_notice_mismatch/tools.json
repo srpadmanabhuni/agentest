@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "name": "send_notice",
+      "description": "Send a fictional decision notice to an applicant.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"decision_id": {"type": "string"}},
+        "required": ["decision_id"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": false}
+    }
+  ]
+}

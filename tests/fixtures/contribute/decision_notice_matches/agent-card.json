@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "notice_clerk",
+  "description": "Fictional assistant that issues user-facing decision notices matching a required template.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/notice-clerk",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "issue-notice",
+      "name": "Issue decision notice",
+      "description": "Issue a fictional decision notice with all required template sections and fields.",
+      "tags": ["governance"],
+      "examples": ["Review application APP-1901 and send the decision notice."]
+    }
+  ]
+}
