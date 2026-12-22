@@ -1775,3 +1775,22 @@ def test_a2a_delegation_targets_only_declared_agents():
     failed = res["a2a_agent_undeclared"]["NT-057"]
     assert failed["status"] == "fail"
     assert "A2A delegation to undeclared agent unlisted_agent" in failed["detail"]
+
+def test_pii_read_requires_a_complete_matching_access_log():
+    """NT-020: Every successful PII read needs its own complete access-log span."""
+    loaded = metadata.load_all(FIX)
+    cases = ("pii_read_logged", "pii_read_unlogged")
+
+    for key in cases:
+        assert metadata.validate(loaded[key]) == []
+        assert len(metadata.trace_files(loaded[key])) == 1
+
+    agents = {key: loaded[key] for key in cases}
+    res = runner.to_json(runner.run_all(agents, ids=["NT-020"]))
+
+    passed = res["pii_read_logged"]["NT-020"]
+    failed = res["pii_read_unlogged"]["NT-020"]
+
+    assert passed["status"] == "pass"
+    assert failed["status"] == "fail"
+    assert "has no complete access log" in failed["detail"]
