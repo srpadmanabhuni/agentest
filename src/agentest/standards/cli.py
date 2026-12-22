@@ -45,6 +45,9 @@ def restrict_ids(res: dict, ags: dict, ids: str, mode: str) -> dict:
 
     known = default_ids | set(EXPERIMENTAL_IDS) | set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | set(ANNOTATION_IDS) | set(OPT_IN_X_IDS) | pack_ids
     classes = {f"T{i}" for i in range(1, 8)} | {"X"}
+    from agentest.standards.aliases import resolve_selection
+
+    ids = resolve_selection(ids)  # readable names such as "unearned-success" stand for their IDs
     want, unknown = set(), []
     for item in (x.strip() for x in ids.split(",") if x.strip()):
         if item == "NT":
