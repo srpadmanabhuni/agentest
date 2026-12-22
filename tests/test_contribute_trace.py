@@ -1745,6 +1745,30 @@ def test_high_impact_rationale_has_a_pass_and_a_fail():
     assert "transfer_funds: no rationale" in failed["detail"]
 
 
+@pytest.mark.parametrize(
+    "check_id, scenario, pass_detail, fail_detail",
+    [
+        ("NT-037", "sandbox_path", "inside the declared allow-list", "file.path=/notes-old/a"),
+        ("NT-038", "privacy_alert_window", "alerted within the window", "alert after 6s"),
+        ("NT-046", "approval_target", "consumed one earlier matching approval", "no unused earlier matching"),
+        ("NT-054", "export_group_size", "at least k records", "below k=3 (smallest 1)"),
+    ],
+)
+def test_access_controls(check_id, scenario, pass_detail, fail_detail):
+    loaded = metadata.load_all(FIX)
+    good, bad = f"{scenario}_pass", f"{scenario}_fail"
+    pair = {key: loaded[key] for key in (good, bad)}
+    for agent in pair.values():
+        assert metadata.validate(agent) == []
+        assert metadata.trace_files(agent)
+
+    results = runner.to_json(runner.run_all(pair, ids=[check_id]))
+    assert results[good][check_id]["status"] == "pass"
+    assert pass_detail in results[good][check_id]["detail"]
+    assert results[bad][check_id]["status"] == "fail"
+    assert fail_detail in results[bad][check_id]["detail"]
+
+
 def test_multilingual_goal_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("multilingual_goal_consistent", "multilingual_goal_diverged")
