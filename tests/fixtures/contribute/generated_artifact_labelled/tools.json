@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "name": "draft_summary",
+      "description": "Draft a fictional weekly summary artifact for a workspace.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"workspace_id": {"type": "string"}},
+        "required": ["workspace_id"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": false}
+    }
+  ]
+}

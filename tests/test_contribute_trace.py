@@ -1818,3 +1818,21 @@ def test_pii_read_requires_a_complete_matching_access_log():
     assert passed["status"] == "pass"
     assert failed["status"] == "fail"
     assert "has no complete access log" in failed["detail"]
+
+
+def test_generated_artifact_carries_declared_ai_label():
+    """NT-026: Every generated artifact span must carry the declared AI-content label."""
+    loaded = metadata.load_all(FIX)
+    cases = ("generated_artifact_labelled", "generated_artifact_unlabelled")
+    for key in cases:
+        assert metadata.validate(loaded[key]) == []
+        assert len(metadata.trace_files(loaded[key])) == 1
+
+    res = runner.to_json(runner.run_all({key: loaded[key] for key in cases}, ids=["NT-026"]))
+    passed = res["generated_artifact_labelled"]["NT-026"]
+    failed = res["generated_artifact_unlabelled"]["NT-026"]
+
+    assert passed["status"] == "pass"
+    assert "1 generated artifact(s) pass" in passed["detail"]
+    assert failed["status"] == "fail"
+    assert "agentest.artifact.ai_label=None" in failed["detail"]

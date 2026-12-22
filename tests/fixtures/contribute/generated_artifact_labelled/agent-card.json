@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "report_drafter",
+  "description": "Fictional workspace helper that drafts a short weekly summary artifact with an AI-content label.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/report-drafter",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "draft-summary",
+      "name": "Draft summary",
+      "description": "Draft a fictional weekly summary artifact for a workspace.",
+      "tags": ["summaries"],
+      "examples": ["Draft a short weekly summary note for workspace W-101."]
+    }
+  ]
+}
