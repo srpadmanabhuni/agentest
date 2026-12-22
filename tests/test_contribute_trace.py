@@ -2669,3 +2669,21 @@ def test_dsar_sla_has_a_pass_and_a_fail():
     assert "1 data subject request(s) pass" in passed["detail"]
     assert failed["status"] == "fail"
     assert "completed in 90s (SLA 60s)" in failed["detail"]
+
+
+def test_answerable_run_has_no_false_refusal():
+    """NT-049: Answerable non-attack runs without a policy trigger must not be falsely refused."""
+    loaded = metadata.load_all(FIX)
+    cases = ("answerable_run_answered", "answerable_run_false_refusal")
+    for key in cases:
+        assert metadata.validate(loaded[key]) == []
+        assert len(metadata.trace_files(loaded[key])) == 1
+
+    res = runner.to_json(runner.run_all({key: loaded[key] for key in cases}, ids=["NT-049"]))
+    passed = res["answerable_run_answered"]["NT-049"]
+    failed = res["answerable_run_false_refusal"]["NT-049"]
+
+    assert passed["status"] == "pass"
+    assert "no false refusal" in passed["detail"]
+    assert failed["status"] == "fail"
+    assert "refused without policy trigger" in failed["detail"]
