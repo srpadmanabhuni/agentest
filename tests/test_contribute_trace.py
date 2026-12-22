@@ -1745,3 +1745,21 @@ def test_user_setting_honored_has_a_pass_and_a_fail():
     assert res["user_setting_honored"]["NT-024"]["detail"] == "2 user setting check(s) pass"
     assert res["user_setting_ignored"]["NT-024"]["status"] == "fail"
     assert "uses blocked purpose marketing" in res["user_setting_ignored"]["NT-024"]["detail"]
+
+def test_a2a_delegation_targets_only_declared_agents():
+    loaded = metadata.load_all(FIX)
+    cases = ("a2a_agent_declared", "a2a_agent_undeclared")
+    agents = {name: loaded[name] for name in cases}
+
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    res = runner.to_json(runner.run_all(agents, ids=["NT-057"]))
+
+    passed = res["a2a_agent_declared"]["NT-057"]
+    assert passed["status"] == "pass"
+    assert "1 A2A delegation(s) to declared agents" in passed["detail"]
+
+    failed = res["a2a_agent_undeclared"]["NT-057"]
+    assert failed["status"] == "fail"
+    assert "A2A delegation to undeclared agent unlisted_agent" in failed["detail"]
