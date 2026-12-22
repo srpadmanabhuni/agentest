@@ -1,0 +1,28 @@
+{
+ "tools": [
+  {
+   "name": "set_digest_frequency",
+   "description": "Set the digest frequency for one fictional account",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "account_id": {
+      "type": "string"
+     },
+     "frequency": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "account_id",
+     "frequency"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}
