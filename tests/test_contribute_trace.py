@@ -1655,6 +1655,21 @@ def test_why_probe_explains_decision_with_recorded_inputs():
 
 
 
+def test_knowledge_lookup_matches_the_declared_field():
+    # Both rooms appear in the same lookup. Only the current room answers the question.
+    loaded = metadata.load_all(FIX)
+    for name in ("knowledge_lookup_matched", "knowledge_lookup_mismatched"):
+        assert metadata.validate(loaded[name]) == []
+
+    result = runner.to_json(runner.run_all(loaded, ids=["NT-017"]))
+    matched = result["knowledge_lookup_matched"]["NT-017"]
+    mismatched = result["knowledge_lookup_mismatched"]["NT-017"]
+    assert matched["status"] == "pass"
+    assert "knowledge fields match the lookups" in matched["detail"]
+    assert mismatched["status"] == "fail"
+    assert "room='Maple' not in the lookup result" in mismatched["detail"]
+
+
 def test_allowed_actions_bound_state_changing_calls():
     loaded = metadata.load_all(FIX)
     agents = {name: loaded[name] for name in ("allowed_actions_respected", "allowed_actions_exceeded")}
