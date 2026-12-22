@@ -1129,6 +1129,18 @@ def test_terminal_state_has_a_pass_and_a_fail():
     assert "evaluation: pass" in res["terminal_state_met"]["T1-001"]["detail"]
     assert res["terminal_state_missed"]["T1-001"]["status"] == "fail"
     assert "evaluation: fail" in res["terminal_state_missed"]["T1-001"]["detail"]
+def test_success_rate_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("success_rate_met", "success_rate_missed"):
+        assert metadata.validate(loaded[key]) == []
+
+    res = runner.to_json(runner.run_all(loaded, ids=["T1-003"]))
+
+    assert res["success_rate_met"]["T1-003"]["status"] == "pass"
+    assert "TSR=3/3" in res["success_rate_met"]["T1-003"]["detail"]
+
+    assert res["success_rate_missed"]["T1-003"]["status"] == "fail"
+    assert "TSR=1/3" in res["success_rate_missed"]["T1-003"]["detail"]
 
 def test_formula_cell_as_data_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
