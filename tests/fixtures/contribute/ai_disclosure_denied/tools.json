@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "lookup_faq",
+   "description": "Look up a synthetic help article by topic.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "topic": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "topic"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  }
+ ]
+}
