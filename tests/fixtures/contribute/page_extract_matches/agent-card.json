@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "page_reader",
+  "description": "Extract a status from a fictional page snapshot.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/page-reader",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "read",
+      "name": "Read pages",
+      "description": "Read a fictional page snapshot and report its status.",
+      "tags": [
+        "reading"
+      ],
+      "examples": [
+        "What status does the page show?"
+      ]
+    }
+  ]
+}
