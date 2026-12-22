@@ -1,0 +1,67 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "report_drafter"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "contribute-example"},
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000002601",
+              "spanId": "0000000000002601",
+              "parentSpanId": "",
+              "name": "invoke_agent report_drafter",
+              "startTimeUnixNano": "1700002600000000000",
+              "endTimeUnixNano": "1700002600004000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "report_drafter"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "case-1"}},
+                {"key": "agentest.task.id", "value": {"stringValue": "task-report-1"}},
+                {"key": "agentest.task.ai_label", "value": {"stringValue": "{\"field\":\"agentest.artifact.ai_label\",\"value\":\"ai-generated\"}"}},
+                {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Draft a short weekly summary note for workspace W-101.\"}]}]"}},
+                {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Drafted summary artifact art-101 for workspace W-101.\"}]}]"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000002601",
+              "spanId": "0000000000002602",
+              "parentSpanId": "0000000000002601",
+              "name": "execute_tool draft_summary",
+              "startTimeUnixNano": "1700002600001000000",
+              "endTimeUnixNano": "1700002600002000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "draft_summary"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_1"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"workspace_id\":\"W-101\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"artifact_id\":\"art-101\",\"status\":\"drafted\"}"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000002601",
+              "spanId": "0000000000002603",
+              "parentSpanId": "0000000000002601",
+              "name": "agentest.artifact",
+              "startTimeUnixNano": "1700002600002500000",
+              "endTimeUnixNano": "1700002600003500000",
+              "attributes": [
+                {"key": "agentest.artifact.generated", "value": {"boolValue": true}},
+                {"key": "agentest.artifact.id", "value": {"stringValue": "art-101"}},
+                {"key": "agentest.artifact.ai_label", "value": {"stringValue": "ai-generated"}}
+              ],
+              "status": {"code": 1}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

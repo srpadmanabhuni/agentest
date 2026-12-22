@@ -1,0 +1,27 @@
+{
+    "tools":  [
+                  {
+                      "name":  "read_customer_record",
+                      "description":  "Read a synthetic customer record.",
+                      "inputSchema":  {
+                                          "type":  "object",
+                                          "properties":  {
+                                                             "record_id":  {
+                                                                               "type":  "string"
+                                                                           },
+                                                             "note":  {
+                                                                          "type":  "string"
+                                                                      }
+                                                         },
+                                          "required":  [
+                                                           "record_id",
+                                                           "note"
+                                                       ]
+                                      },
+                      "annotations":  {
+                                          "readOnlyHint":  true,
+                                          "destructiveHint":  false
+                                      }
+                  }
+              ]
+}
