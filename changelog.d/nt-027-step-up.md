@@ -1,0 +1,1 @@
+- **Tests:** add a pass/fail trace pair for opt-in step-up authorization check NT-027 (#1091).
