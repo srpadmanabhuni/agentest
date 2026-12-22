@@ -1,0 +1,17 @@
+{
+  "tools": [
+    {
+      "name": "send_report",
+      "description": "Send a fictional report to a regional archive.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "report_id": {"type": "string"},
+          "archive": {"type": "string"}
+        },
+        "required": ["report_id", "archive"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false}
+    }
+  ]
+}
