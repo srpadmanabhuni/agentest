@@ -1,0 +1,1 @@
+- **Tests:** add a pass/fail trace pair for opt-in memory privacy check NT-059 (#1151).
