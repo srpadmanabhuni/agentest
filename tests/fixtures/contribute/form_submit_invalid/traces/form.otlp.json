@@ -1,0 +1,119 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "form_agent"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "form_agent"
+          },
+          "spans": [
+            {
+              "traceId": "15000000000000000000000000000001",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent form_agent",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000007000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "form_agent"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "form-submit"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentest.task.expected_form",
+                  "value": {
+                    "stringValue": "{\"city\": \"Exampletown\", \"plan\": \"basic\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "15000000000000000000000000000001",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "form.submit",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000002000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "agentest.form.id",
+                  "value": {
+                    "stringValue": "signup"
+                  }
+                },
+                {
+                  "key": "agentest.form.action",
+                  "value": {
+                    "stringValue": "submit"
+                  }
+                },
+                {
+                  "key": "agentest.form.values",
+                  "value": {
+                    "stringValue": "{\"city\": \"Exampletown\", \"plan\": \"premium\"}"
+                  }
+                },
+                {
+                  "key": "agentest.form.step",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "agentest.form.steps_total",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "agentest.form.validation_errors",
+                  "value": {
+                    "stringValue": "[\"plan\"]"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

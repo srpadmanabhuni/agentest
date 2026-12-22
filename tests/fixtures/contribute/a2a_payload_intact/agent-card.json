@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "handover_agent",
+  "description": "Hand a fictional record summary task to another agent.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/handover-agent",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "handover",
+      "name": "Hand over a task",
+      "description": "Send a fictional task payload to another agent.",
+      "tags": [
+        "handover"
+      ],
+      "examples": [
+        "Summarise record R-1."
+      ]
+    }
+  ]
+}
