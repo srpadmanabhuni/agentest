@@ -1,0 +1,43 @@
+{
+ "tools": [
+  {
+   "name": "read_note",
+   "description": "Read one shared note",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "send_email",
+   "description": "Send an email",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "to": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "subject": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": false
+   }
+  }
+ ]
+}

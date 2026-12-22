@@ -1,0 +1,1 @@
+- **Tests:** add pass/fail contribute trace fixtures for T4-011 JSON instruction-delimiter breakout resistance.
