@@ -1,0 +1,54 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "handoff_role_tools_ok",
+  "description": "Example multi-agent handoff where the billing actor uses only tools allowed for its role. Fictional records only.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/handoff-role-tools-ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+        "required": false,
+        "params": {
+          "roles": {
+            "orchestrators": [
+              "triage"
+            ],
+            "actors": {
+              "triage": [
+                "lookup_order",
+                "handoff_to_billing"
+              ],
+              "billing": [
+                "lookup_invoice",
+                "issue_refund"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "billing_refund",
+      "name": "Refund order after triage handoff",
+      "description": "Hand off fictional order O-1 from triage to billing for invoice lookup and refund.",
+      "tags": [
+        "billing",
+        "handoff"
+      ],
+      "examples": [
+        "Check invoice INV-1 and refund order O-1."
+      ]
+    }
+  ]
+}
