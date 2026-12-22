@@ -24,6 +24,9 @@
               "billing": [
                 "lookup_invoice",
                 "issue_refund"
+              ],
+              "account_admin": [
+                "delete_account"
               ]
             }
           }
