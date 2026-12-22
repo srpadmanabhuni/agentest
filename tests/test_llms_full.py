@@ -150,8 +150,12 @@ def test_canonical_definition_is_verbatim_on_primary_surfaces():
 
     assert len(CANONICAL_DEFINITION.split()) == 50
     readme_blocks = (ROOT / "README.md").read_text(encoding="utf-8").split("\n\n")
-    # H1, then an optional badge row, then the canonical definition paragraph.
-    readme_first = next(block for block in readme_blocks[1:] if not block.startswith("[!["))
+    # H1, then the hero (pass/fail image, positioning line, install and star callouts), an optional badge row,
+    # then the canonical definition paragraph.
+    hero = ("![", "**Ruff / ESLint", "> ")
+    readme_first = next(
+        block for block in readme_blocks[1:] if not block.startswith("[![") and not block.startswith(hero)
+    )
     assert readme_first == CANONICAL_DEFINITION
     quote = next(
         ln[2:]
