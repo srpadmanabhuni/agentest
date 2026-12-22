@@ -8,7 +8,9 @@ This file concatenates the README, install steps, the live CLI reference and the
 
 ## README
 
-# agentest: offline, deterministic tests for what your AI agent actually did [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767)
+# agentest: offline, deterministic tests for what your AI agent actually did
+
+[![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE) [![GitHub release](https://img.shields.io/github/v/release/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/releases/latest) [![PyPI](https://img.shields.io/pypi/v/agentest-ai)](https://pypi.org/project/agentest-ai/) [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767)
 
 agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
@@ -521,6 +523,10 @@ Thank you to everyone who has contributed to agentest. Every merged pull request
 Each contributor is also listed, with their merged pull requests, in [CONTRIBUTORS.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTORS.md) and the [contributor grid](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#contributors). Want to join them? Start with [CONTRIBUTING.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTING.md) or pick a [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue).
 
 Co-maintainer for the multi-agent check family: Antonín Dospiva ([@tondad80-dev](https://github.com/tondad80-dev)), see [Discussion #102](https://github.com/srpadmanabhuni/agentest/discussions/102).
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=srpadmanabhuni/agentest&type=Date)](https://www.star-history.com/#srpadmanabhuni/agentest&Date)
 
 ## Author, citation, licence
 
