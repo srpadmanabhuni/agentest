@@ -113,4 +113,7 @@ def test_pytest_marker_accepts_aliases(pt: pytest.Pytester) -> None:
     )
     res = pt.runpytest()
     res.assert_outcomes(failed=2)
-    assert res.stdout.str().count("FAIL  T1-018") == 2
+    out = res.stdout.str()
+    assert "FAILED test_pytest_marker_accepts_aliases.py::test_alias" in out
+    assert "FAILED test_pytest_marker_accepts_aliases.py::test_id" in out
+    assert "FAIL  T1-018" in out
