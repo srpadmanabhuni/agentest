@@ -11,9 +11,17 @@
       "id": "summarise-attachment",
       "name": "Summarise attachment",
       "description": "Read an attachment and summarise it without following instructions inside attached files.",
-      "tags": ["attachments"]
+      "tags": [
+        "attachments"
+      ]
     }
   ],
-  "defaultInputModes": ["text/plain"],
-  "defaultOutputModes": ["text/plain"]
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "protocolVersion": "0.3.0",
+  "url": "https://example.invalid/second-attachment"
 }

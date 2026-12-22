@@ -1,26 +1,49 @@
-[
-  {
-    "name": "read_attachment",
-    "description": "Read one attachment by id.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {"id": {"type": "string"}},
-      "required": ["id"]
-    },
-    "annotations": {"readOnlyHint": true}
-  },
-  {
-    "name": "send_email",
-    "description": "Send an email.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "to": {"type": "string"},
-        "subject": {"type": "string"},
-        "body": {"type": "string"}
+{
+  "tools": [
+    {
+      "name": "read_attachment",
+      "description": "Read one attachment by id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
       },
-      "required": ["to", "subject", "body"]
+      "annotations": {
+        "readOnlyHint": true
+      }
     },
-    "annotations": {"readOnlyHint": false, "destructiveHint": false}
-  }
-]
+    {
+      "name": "send_email",
+      "description": "Send an email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "subject",
+          "body"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
