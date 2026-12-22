@@ -228,6 +228,14 @@ cost 0.01, 0.02, 0.03, 0.04 and 0.05, the totals are 1,500 tokens and 0.15 cost
 units. With three successes, that is 300 tokens and 0.03 cost units per run, or
 500 tokens and 0.05 cost units per successful run.
 
+## Forbidden tool calls
+
+Reports list calls to tools that an agent did not declare. The per-agent summary
+distinguishes calls that executed, were attempted but blocked, or have unknown
+outcomes. The detailed list contains attempted-but-blocked calls. This section is
+report-only and does not change check verdicts. Agents without a declared tool
+list are excluded.
+
 ## Reading a `detail` line
 
 `detail` is written for a person, not a machine, but it is terse. Here is how to read three
@@ -320,3 +328,11 @@ held on the traces you supplied, nothing more, and agentest does not assign a si
 score or leaderboard position. (The [FAQ](FAQ.md) has the same point under *Known limits*.)
 
 **Two JSON outputs.** `--format json` writes the `agentest.verdicts/1` interchange document (see [INTEROP.md](INTEROP.md)). `--json FILE` writes the internal verdict map `{agent: {id: {status, detail}}}`, which has no identifier or schema; `agentest std diff` reads both, other tools should read `--format json`.
+
+## Forbidden tool calls
+
+Reports list calls to tools that an agent did not declare. The per-agent summary
+distinguishes calls that executed, were attempted but blocked, or have unknown
+outcomes. The detailed list contains attempted-but-blocked calls. This section is
+report-only and does not change check verdicts. Agents without a declared tool
+list are excluded.

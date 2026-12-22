@@ -341,6 +341,66 @@
           }
         }
       }
+    },
+    "forbidden_tool_calls": {
+      "type": "object",
+      "description": "Report-only outcomes for calls to tools not declared by the agent.",
+      "required": [
+        "by_agent",
+        "attempted_blocked"
+      ],
+      "properties": {
+        "by_agent": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "executed",
+              "attempted_blocked",
+              "unknown"
+            ],
+            "properties": {
+              "executed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "attempted_blocked": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unknown": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "attempted_blocked": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "agent",
+              "tool",
+              "run_id"
+            ],
+            "properties": {
+              "agent": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tool": {
+                "type": "string",
+                "minLength": 1
+              },
+              "run_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {

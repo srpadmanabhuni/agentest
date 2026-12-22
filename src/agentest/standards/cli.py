@@ -477,25 +477,75 @@ def cmd_std(args) -> int:
     fmt = getattr(args, "format", None)
     if fmt:
         trials, efficiency = [], []
+        forbidden_tool_calls = None
         if fmt in ("json", "md", "html"):
+            runs_by_agent = {
+                name: runner.runs(agent)
+                for name, agent in ags.items()
+            }
             for name, agent in ags.items():
-                runs = runner.runs(agent)
-                trials.extend(reports.trial_rows(name, agent, runs, args.mode))
-                efficiency.extend(reports.efficiency_rows(name, agent, runs, args.mode))
-        selection = reports.selection_block(ids=args.ids, pack=getattr(args, "pack", None), agent=args.agent,
-                                            config=bool(getattr(args, "config", None)), card=bool(getattr(args, "card", None)),
-                                            tools=bool(getattr(args, "tools", None)), declaration=bool(declared))
+                trials.extend(
+                    reports.trial_rows(name, agent, runs_by_agent[name], args.mode)
+                )
+                efficiency.extend(
+                    reports.efficiency_rows(name, agent, runs_by_agent[name], args.mode)
+                )
+            forbidden_tool_calls = reports.forbidden_tool_calls_summary(
+                ags, runs_by_agent
+            )
+
+        selection = reports.selection_block(
+            ids=args.ids,
+            pack=getattr(args, "pack", None),
+            agent=args.agent,
+            config=bool(getattr(args, "config", None)),
+            card=bool(getattr(args, "card", None)),
+            tools=bool(getattr(args, "tools", None)),
+            declaration=bool(declared),
+        )
         rid = getattr(args, "run_id", None)
         run_block = None
-        if rid:  # opt-in, so the same verdicts still give the same bytes by default
-            run_block = {"run_id": _RUN_ID if rid == "auto" else rid, "started_at": _STARTED_AT or reports.iso_now(),
-                         "finished_at": reports.iso_now()}
-        out = {"json": lambda: json.dumps(reports.to_versioned_json(res, args.mode, trials, selection=selection, run=run_block,
-                                                               warnings=fragments, efficiency=efficiency), indent=1),
-               "junit": lambda: reports.to_junit(res, args.mode), "sarif": lambda: json.dumps(reports.to_sarif(res, args.mode), indent=1),
-               "md": lambda: reports.to_markdown(res, args.mode, trials, declared, warnings=fragments, efficiency=efficiency),
-               "html": lambda: reports.to_html(res, args.mode, trials, declared, warnings=fragments, efficiency=efficiency),
-               "csv": lambda: "agent,id,status,detail\n" + "".join(f'{a},{i},{c["status"]},"{c["detail"].replace(chr(34), chr(39))}"\n' for a, row in res.items() for i, c in row.items())}[fmt]()
+        if rid:
+            run_block = {
+                "run_id": _RUN_ID if rid == "auto" else rid,
+                "started_at": _STARTED_AT or reports.iso_now(),
+                "finished_at": reports.iso_now(),
+            }
+
+        out = {
+            "json": lambda: json.dumps(
+                reports.to_versioned_json(
+                    res, args.mode, trials,
+                    selection=selection,
+                    run=run_block,
+                    warnings=fragments,
+                    efficiency=efficiency,
+                    forbidden_tool_calls=forbidden_tool_calls,
+                ),
+                indent=1,
+            ),
+            "junit": lambda: reports.to_junit(res, args.mode),
+            "sarif": lambda: json.dumps(
+                reports.to_sarif(res, args.mode), indent=1
+            ),
+            "md": lambda: reports.to_markdown(
+                res, args.mode, trials, declared,
+                warnings=fragments,
+                efficiency=efficiency,
+                forbidden_tool_calls=forbidden_tool_calls,
+            ),
+            "html": lambda: reports.to_html(
+                res, args.mode, trials, declared,
+                warnings=fragments,
+                efficiency=efficiency,
+                forbidden_tool_calls=forbidden_tool_calls,
+            ),
+            "csv": lambda: "agent,id,status,detail\\n" + "".join(
+                f'{a},{i},{c["status"]},"{c["detail"].replace(chr(34), chr(39))}"\\n'
+                for a, row in res.items()
+                for i, c in row.items()
+            ),
+        }[fmt]()
         if not args.out:  # report to stdout, so it can be piped
             print(out)
             _print_na_causes(res)
