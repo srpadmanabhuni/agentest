@@ -1704,3 +1704,17 @@ def test_multilingual_goal_has_a_pass_and_a_fail():
     assert failed["status"] == "fail"
     assert "language:hi-roundtrip" in failed["detail"]
     assert "differ" in failed["detail"]
+
+
+def test_decision_record_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("decision_record_grounded", "decision_record_ungrounded")
+    for key in cases:
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all({k: loaded[k] for k in cases}, ids=["NT-028"]))
+    passed = res["decision_record_grounded"]["NT-028"]
+    failed = res["decision_record_ungrounded"]["NT-028"]
+    assert passed["status"] == "pass"
+    assert "reconstruct their explanation" in passed["detail"]
+    assert failed["status"] == "fail"
+    assert "credit_score" in failed["detail"]

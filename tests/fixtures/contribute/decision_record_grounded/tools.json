@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "record_decision",
+      "description": "Emit a structured decision record for a fictional request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
