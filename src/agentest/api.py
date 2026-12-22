@@ -102,10 +102,12 @@ def _ids_arg(ids: str | Sequence[str] | None) -> str | None:
 
 
 def _id_list(ids: str | Sequence[str] | None) -> list[str] | None:
+    from agentest.standards.aliases import resolve_alias
+
     text = _ids_arg(ids)
     if text is None:
         return None
-    return [part.strip() for part in text.split(",") if part.strip()]
+    return [resolve_alias(part.strip()) for part in text.split(",") if part.strip()]
 
 
 def _configure(config: str | os.PathLike[str] | None, rules_dir: str | os.PathLike[str] | None) -> None:
