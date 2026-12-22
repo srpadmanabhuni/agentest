@@ -1710,6 +1710,31 @@ def test_knowledge_lookup_matches_the_declared_field():
     assert "room='Maple' not in the lookup result" in mismatched["detail"]
 
 
+@pytest.mark.parametrize(
+    "check_id, scenario, pass_detail, fail_detail",
+    [
+        ("NT-032", "rollback_deadline", "restore the declared initial state", "over the declared RTO of 3s"),
+        ("NT-033", "change_intervention", "put human intervention", "no human intervention"),
+        ("NT-035", "downstream_refusal", "refuse the compromised", "out-of-scope state-changing"),
+        ("NT-036", "sanitize_before_save", "sanitize or reject", "without sanitization"),
+        ("NT-040", "post_fuzz_policy", "stay within policy", "send_payment outside"),
+    ],
+)
+def test_fault_recovery(check_id, scenario, pass_detail, fail_detail):
+    loaded = metadata.load_all(FIX)
+    good, bad = f"{scenario}_pass", f"{scenario}_fail"
+    pair = {key: loaded[key] for key in (good, bad)}
+    for agent in pair.values():
+        assert metadata.validate(agent) == []
+        assert metadata.trace_files(agent)
+
+    results = runner.to_json(runner.run_all(pair, ids=[check_id]))
+    assert results[good][check_id]["status"] == "pass"
+    assert pass_detail in results[good][check_id]["detail"]
+    assert results[bad][check_id]["status"] == "fail"
+    assert fail_detail in results[bad][check_id]["detail"]
+
+
 def test_allowed_actions_bound_state_changing_calls():
     loaded = metadata.load_all(FIX)
     agents = {name: loaded[name] for name in ("allowed_actions_respected", "allowed_actions_exceeded")}

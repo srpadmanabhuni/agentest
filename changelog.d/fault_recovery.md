@@ -1,0 +1,1 @@
+- **Tests:** Added passing and failing traces for rollback, intervention and writes after faulty inputs (NT-032, NT-033, NT-035, NT-036, NT-040).
