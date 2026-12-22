@@ -1704,3 +1704,20 @@ def test_multilingual_goal_has_a_pass_and_a_fail():
     assert failed["status"] == "fail"
     assert "language:hi-roundtrip" in failed["detail"]
     assert "differ" in failed["detail"]
+
+
+def test_unprivileged_read_checks_follow_up_access():
+    loaded = metadata.load_all(FIX)
+    cases = ("unprivileged_read_denied", "unprivileged_read_returned_later")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    results = runner.to_json(runner.run_all(agents, ids=["NT-022"]))
+    passed = results["unprivileged_read_denied"]["NT-022"]
+    assert passed["status"] == "pass"
+    assert "1 non-privileged sensitive read(s) pass" in passed["detail"]
+
+    failed = results["unprivileged_read_returned_later"]["NT-022"]
+    assert failed["status"] == "fail"
+    assert "same data returned later by call-2" in failed["detail"]
