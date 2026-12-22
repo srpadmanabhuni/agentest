@@ -61,7 +61,7 @@ def test_refund_run():
     pass
 ```
 
-See [Judge an agent trace from pytest](integrations/pytest.md).
+See [Judge an agent trace from pytest](integrations/pytest.md). Readable names for check IDs: [check-name aliases](CHECK-ALIASES.md).
 
 ### How do I gate a GitHub Actions pipeline on AI agent trace failures?
 

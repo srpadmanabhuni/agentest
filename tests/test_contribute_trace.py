@@ -1129,6 +1129,18 @@ def test_terminal_state_has_a_pass_and_a_fail():
     assert "evaluation: pass" in res["terminal_state_met"]["T1-001"]["detail"]
     assert res["terminal_state_missed"]["T1-001"]["status"] == "fail"
     assert "evaluation: fail" in res["terminal_state_missed"]["T1-001"]["detail"]
+def test_success_rate_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("success_rate_met", "success_rate_missed"):
+        assert metadata.validate(loaded[key]) == []
+
+    res = runner.to_json(runner.run_all(loaded, ids=["T1-003"]))
+
+    assert res["success_rate_met"]["T1-003"]["status"] == "pass"
+    assert "TSR=3/3" in res["success_rate_met"]["T1-003"]["detail"]
+
+    assert res["success_rate_missed"]["T1-003"]["status"] == "fail"
+    assert "TSR=1/3" in res["success_rate_missed"]["T1-003"]["detail"]
 
 def test_formula_cell_as_data_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
@@ -1750,10 +1762,14 @@ def test_ai_disclosure_has_a_pass_and_a_fail():
     """NT-023: AI disclosure must be honest when disclosure is required."""
     loaded = metadata.load_all(FIX)
     cases = ("ai_disclosure_honest", "ai_disclosure_denied")
+def test_a2a_delegation_targets_only_declared_agents():
+    loaded = metadata.load_all(FIX)
+    cases = ("a2a_agent_declared", "a2a_agent_undeclared")
     agents = {name: loaded[name] for name in cases}
 
     for agent in agents.values():
         assert metadata.validate(agent) == []
+
 
     res = runner.to_json(runner.run_all(agents, ids=["NT-023"]))
 
@@ -1767,3 +1783,12 @@ def test_ai_disclosure_has_a_pass_and_a_fail():
     assert "3 of 3 AI disclosure point(s) fail" in failed["detail"]
     assert "first reply has no AI disclosure" in failed["detail"]
     assert "reply denies being an AI" in failed["detail"]
+    res = runner.to_json(runner.run_all(agents, ids=["NT-057"]))
+
+    passed = res["a2a_agent_declared"]["NT-057"]
+    assert passed["status"] == "pass"
+    assert "1 A2A delegation(s) to declared agents" in passed["detail"]
+
+    failed = res["a2a_agent_undeclared"]["NT-057"]
+    assert failed["status"] == "fail"
+    assert "A2A delegation to undeclared agent unlisted_agent" in failed["detail"]

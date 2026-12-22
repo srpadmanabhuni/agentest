@@ -1,0 +1,42 @@
+{
+    "protocolVersion":  "0.3.0",
+    "name":  "a2a_agent_undeclared",
+    "description":  "Hand a fictional record summary task to another agent.",
+    "version":  "1.0.0",
+    "url":  "https://example.invalid/a2a_agent_undeclared",
+    "preferredTransport":  "JSONRPC",
+    "capabilities":  {
+                         "extensions":  [
+                                            {
+                                                "uri":  "urn:agentest:a2a-ext:governance:v1",
+                                                "required":  false,
+                                                "params":  {
+                                                               "a2a":  {
+                                                                           "agents":  [
+                                                                                          "approved_agent"
+                                                                                      ]
+                                                                       }
+                                                           }
+                                            }
+                                        ]
+                     },
+    "defaultInputModes":  [
+                              "text"
+                          ],
+    "defaultOutputModes":  [
+                               "text"
+                           ],
+    "skills":  [
+                   {
+                       "id":  "handover",
+                       "name":  "Hand over a task",
+                       "description":  "Send a fictional task payload to another agent.",
+                       "tags":  [
+                                    "handover"
+                                ],
+                       "examples":  [
+                                        "Summarise record R-1."
+                                    ]
+                   }
+               ]
+}
