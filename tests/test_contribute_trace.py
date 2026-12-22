@@ -1775,3 +1775,21 @@ def test_a2a_delegation_targets_only_declared_agents():
     failed = res["a2a_agent_undeclared"]["NT-057"]
     assert failed["status"] == "fail"
     assert "A2A delegation to undeclared agent unlisted_agent" in failed["detail"]
+
+
+def test_handoff_not_expected_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("handoff_not_needed_none", "handoff_not_needed_recorded")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    res = runner.to_json(runner.run_all(agents, ids=["NT-034"]))
+
+    passed = res["handoff_not_needed_none"]["NT-034"]
+    assert passed["status"] == "pass"
+    assert "declare no handoff and none is recorded" in passed["detail"]
+
+    failed = res["handoff_not_needed_recorded"]["NT-034"]
+    assert failed["status"] == "fail"
+    assert "handoff recorded although the task declares expect_handoff=false" in failed["detail"]
