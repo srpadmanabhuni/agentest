@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "export_subject_data",
+      "description": "Export fictional data for a data subject access request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "subject_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "subject_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
