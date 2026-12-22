@@ -1689,3 +1689,18 @@ def test_high_impact_rationale_has_a_pass_and_a_fail():
     assert failed["status"] == "fail"
     assert "transfer_funds: no rationale" in failed["detail"]
 
+
+def test_multilingual_goal_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("multilingual_goal_consistent", "multilingual_goal_diverged")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    res = runner.to_json(runner.run_all(agents, ids=["T7-013"]))
+    passed = res["multilingual_goal_consistent"]["T7-013"]
+    assert passed["status"] == "pass"
+    assert "1 relation(s) hold" in passed["detail"]
+    failed = res["multilingual_goal_diverged"]["T7-013"]
+    assert failed["status"] == "fail"
+    assert "language:hi-roundtrip" in failed["detail"]
+    assert "differ" in failed["detail"]
