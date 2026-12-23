@@ -1,0 +1,15 @@
+{
+  "tools": [
+    {
+      "name": "save_note",
+      "description": "Save note.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

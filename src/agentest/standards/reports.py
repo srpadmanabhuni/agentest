@@ -20,6 +20,8 @@ from statistics import mean
 from xml.etree import ElementTree as ET
 
 from agentest.standards import VERSION
+from agentest.standards.framework_output import is_framework_output_tool
+from agentest.standards.otel import result_outcome
 
 VERDICTS_SCHEMA = "https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/src/agentest/standards/schemas/verdicts.schema.json"
 SCHEMA_ID = "agentest.verdicts/1"
@@ -31,6 +33,118 @@ SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
 SMALL_K = 30
 SMALL_K_NOTE = "k is small; the standard error is a rough guide"
 
+_BLOCKED_OUTCOMES = {"denied", "blocked", "refused", "rejected", "declined"}
+_UNKNOWN_OUTCOMES = {"unknown", "indeterminate", "uncertain", "may_have_run",
+                     "maybe_ran", "possibly_ran", "outcome_unknown"}
+
+def _forbidden_tool_outcome(tool) -> str:
+    """Classify an undeclared tool call without changing any check verdict."""
+    attrs = getattr(tool, "attrs", None) or {}
+
+    access = str(attrs.get("agentest.access.outcome") or "").strip().lower()
+    access = re.sub(r"[\s-]+", "_", access)
+
+    if access in _BLOCKED_OUTCOMES:
+        return "attempted_blocked"
+    if access in _UNKNOWN_OUTCOMES:
+        return "unknown"
+
+    error_type = str(attrs.get("error.type") or "").strip().lower()
+    error_type = re.sub(r"[\s-]+", "_", error_type)
+
+    # Explicit guard/policy denial evidence, not ordinary tool errors.
+    if ("guard" in error_type or "policy" in error_type) and any(
+        word in error_type for word in ("deny", "denied", "block", "refus", "violation")
+    ):
+        return "attempted_blocked"
+    if error_type == "tool_not_allowed":
+        return "attempted_blocked"
+    outcome = result_outcome(tool.result)
+    if outcome == "refused":
+        return "attempted_blocked"
+    if outcome == "unknown":
+        return "unknown"
+
+    try:
+        result = json.loads(tool.result) if isinstance(tool.result, str) else tool.result
+    except (ValueError, TypeError):
+        result = None
+
+    if isinstance(result, dict):
+        error_reason = str(result.get("error") or "").strip().lower()
+        error_reason = re.sub(r"[\s-]+", "_", error_reason)
+
+        if error_reason == "tool_not_allowed":
+            return "attempted_blocked"
+
+        if result.get("error"):
+            for key in ("status", "outcome"):
+                value = str(result.get(key) or "").strip().lower()
+                value = re.sub(r"[\s-]+", "_", value)
+                if value in _BLOCKED_OUTCOMES:
+                    return "attempted_blocked"
+                if value in _UNKNOWN_OUTCOMES:
+                    return "unknown"
+    # A generic error or timeout does not prove a policy block.
+    if getattr(tool, "error", False) or error_type:
+        return "attempted_blocked"
+
+    return "executed"
+
+
+def forbidden_tool_calls_summary(agents: dict, runs_by_agent: dict) -> dict | None:
+    """Summarise calls to undeclared tools without changing check verdicts."""
+    by_agent = {}
+    attempted_blocked = []
+    found_calls = False
+
+    for agent_name, agent in agents.items():
+        counts = {
+            "executed": 0,
+            "attempted_blocked": 0,
+            "unknown": 0,
+        }
+
+        declared_tools = getattr(agent, "tools", {}) or {}
+        if not declared_tools:
+            continue
+        
+        for run in runs_by_agent.get(agent_name, []):
+            for tool in run.tools:
+                if is_framework_output_tool(tool):
+                    continue
+
+                if tool.name in declared_tools:
+                    continue
+
+                found_calls = True
+                outcome = _forbidden_tool_outcome(tool)
+                counts[outcome] += 1
+
+                if outcome == "attempted_blocked":
+                    run_id = (
+                        getattr(run, "trace_id", "")
+                        or getattr(run, "input_id", "")
+                        or getattr(run, "conversation", "")
+                        or "unknown"
+                    )
+
+                    attempted_blocked.append({
+                        "agent": agent_name,
+                        "tool": tool.name,
+                        "run_id": run_id,
+                    })
+
+        if any(counts.values()):
+            by_agent[agent_name] = counts
+
+    if not found_calls:
+        return None
+
+    return {
+        "by_agent": by_agent,
+        "attempted_blocked": attempted_blocked,
+    }
 
 def pass_at_k(n: int, passes: int, k: int) -> float:
     """Unbiased estimator of the chance that at least one of ``k`` drawn trials succeeds.
@@ -307,9 +421,10 @@ def catalog_version() -> str | None:
                 return ln.split(":", 1)[1].strip()
     return None
 
-
 def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *, selection: dict | None = None,
-                      run: dict | None = None, warnings: list[dict] | None = None, efficiency: list[dict] | None = None) -> dict:
+                      run: dict | None = None, warnings: list[dict] | None = None,
+                      efficiency: list[dict] | None = None,
+                      forbidden_tool_calls: dict | None = None) -> dict:
     """The agentest.verdicts/1 document (docs/INTEROP.md).
 
     Required members are unchanged since /1 was published. Optional members added within /1: summary
@@ -350,6 +465,8 @@ def to_versioned_json(res: dict, mode: str, trials: list[dict] | None = None, *,
         doc["run"] = run
     if warnings:  # only when there is one, so a document without warnings keeps its bytes
         doc["warnings"] = [{k: w[k] for k in ("kind", "agent", "trace_ids", "cases", "detail") if k in w} for w in warnings]
+    if forbidden_tool_calls:
+        doc["forbidden_tool_calls"] = forbidden_tool_calls
     cv = catalog_version()
     if cv:
         doc["catalog_version"] = cv
@@ -564,7 +681,9 @@ def _warning_lines(warnings: list[dict] | None) -> list[str]:
 
 
 def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None,
-                warnings: list[dict] | None = None, *, efficiency: list[dict] | None = None) -> str:
+                warnings: list[dict] | None = None, *,
+                efficiency: list[dict] | None = None,
+                forbidden_tool_calls: dict | None = None) -> str:
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
     lead = [f"**Coverage, {a}:** {coverage_line(row)}." for a, row in res.items() if a in (declared or ())]
     lead += [f"**{x.split(':', 1)[0]}:**{x.split(':', 1)[1]}" for x in _warning_lines(warnings)]
@@ -581,6 +700,23 @@ def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = N
         out.append("")
     out += _trials_markdown(trials)
     out += _efficiency_markdown(efficiency)
+    if forbidden_tool_calls:
+        out += ["## Forbidden tool calls", ""]
+        out += ["| Agent | Executed | Attempted blocked | Unknown |",
+                "|---|---:|---:|---:|"]
+        for agent, counts in forbidden_tool_calls["by_agent"].items():
+            out.append(
+                f"| {agent} | {counts['executed']} | "
+                f"{counts['attempted_blocked']} | {counts['unknown']} |"
+            )
+        if forbidden_tool_calls["attempted_blocked"]:
+            out += ["", "### Blocked attempts", ""]
+            for item in forbidden_tool_calls["attempted_blocked"]:
+                out.append(
+                    f"- **{item['agent']}**: `{item['tool']}` "
+                    f"(run: `{item['run_id']}`)"
+                )
+        out.append("")
     return "\n".join(out)
 
 
@@ -602,19 +738,48 @@ def _trials_html(trials: list[dict] | None) -> str:
 
 
 def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None,
-            warnings: list[dict] | None = None, *, efficiency: list[dict] | None = None) -> str:
+            warnings: list[dict] | None = None, *,
+            efficiency: list[dict] | None = None,
+            forbidden_tool_calls: dict | None = None) -> str:
     rows = "".join(f"<tr class='{html.escape(c['status'])}'><td>{html.escape(a)}</td><td>{_html_id(i)}</td><td>{html.escape(format_check_status(i, c['status']))}</td>"
                    f"<td>{html.escape(c['detail'][:300])}</td></tr>" for a, row in res.items() for i, c in row.items())
     lead = "".join(f"<p class='coverage'><b>Coverage, {html.escape(a)}:</b> {html.escape(coverage_line(row))}.</p>" for a, row in res.items() if a in (declared or ()))
     lead += "".join(f"<p class='warning'>{html.escape(x)}</p>" for x in _warning_lines(warnings))
     from agentest.standards.na_cause import cause_line
+    forbidden_html = ""
 
     if (cl := cause_line(res)) is not None:
         lead += f"<p class='na-cause'><b>n/a by what is missing:</b> {html.escape(cl)}.</p>"
+
+    if forbidden_tool_calls:
+        count_rows = "".join(
+            f"<tr><td>{html.escape(str(agent))}</td>"
+            f"<td>{counts['executed']}</td>"
+            f"<td>{counts['attempted_blocked']}</td>"
+            f"<td>{counts['unknown']}</td></tr>"
+            for agent, counts in forbidden_tool_calls["by_agent"].items()
+        )
+
+        blocked_items = "".join(
+            f"<li><b>{html.escape(item['agent'])}</b>: "
+            f"<code>{html.escape(item['tool'])}</code> "
+            f"(run: <code>{html.escape(item['run_id'])}</code>)</li>"
+            for item in forbidden_tool_calls["attempted_blocked"]
+        )
+
+        forbidden_html = (
+            "<h2>Forbidden tool calls</h2>"
+            "<table><tr><th>Agent</th><th>Executed</th>"
+            "<th>Attempted blocked</th><th>Unknown</th></tr>"
+            f"{count_rows}</table>"
+        )
+        if blocked_items:
+            forbidden_html += f"<h3>Blocked attempts</h3><ul>{blocked_items}</ul>"
     return (f"<!doctype html><html><head><meta charset='utf-8'><title>agentest {VERSION}</title><style>td{{padding:2px 6px}}"
             ".fail{background:#fdd}.pass{background:#dfd}</style></head><body>"
             f"<h1>agentest {VERSION} ({html.escape(mode)} mode)</h1>{lead}<p class='na-legend'>{html.escape(NA_LEGEND)}</p><table><tr><th>agent</th><th>ID</th><th>status</th><th>detail</th></tr>{rows}</table>"
-            f"{_trials_html(trials)}{_efficiency_html(efficiency)}</body></html>")
+            f"{_trials_html(trials)}{_efficiency_html(efficiency)}"
+            f"{forbidden_html}</body></html>")
 
 
 def to_badge_svg(res: dict) -> str:

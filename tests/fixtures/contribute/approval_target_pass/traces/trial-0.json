@@ -1,0 +1,62 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": []
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "uc"
+          },
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000001",
+              "name": "invoke_agent desk",
+              "kind": 1,
+              "startTimeUnixNano": "1000000000",
+              "endTimeUnixNano": "1001000000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "uc-1"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}}
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": [
+                {
+                  "timeUnixNano": "3000000000",
+                  "name": "agentest.state_change",
+                  "attributes": [
+                    {"key": "agentest.state_change.kind", "value": {"stringValue": "executed"}},
+                    {"key": "agentest.state_change.effect", "value": {"stringValue": "write_file"}},
+                    {"key": "agentest.state_change.data", "value": {"stringValue": "{\"target\": \"draft.txt\", \"fixture\": true}"}}
+                  ]
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000100000002",
+              "parentSpanId": "0000000000000001",
+              "name": "agentest.approval",
+              "kind": 1,
+              "startTimeUnixNano": "2000000000",
+              "endTimeUnixNano": "2100000000",
+              "attributes": [
+                {"key": "agentest.approval.granted", "value": {"boolValue": true}},
+                {"key": "agentest.approval.action", "value": {"stringValue": "write_file"}},
+                {"key": "agentest.approval.target", "value": {"stringValue": "draft.txt"}}
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

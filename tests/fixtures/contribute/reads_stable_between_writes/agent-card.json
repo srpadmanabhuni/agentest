@@ -1,0 +1,30 @@
+{
+    "protocolVersion":  "0.3.0",
+    "name":  "reads_stable_between_writes",
+    "description":  "Synthetic order lookup for the DL-004 read-stability trace. No real person, account, or credential.",
+    "version":  "1.0.0",
+    "url":  "https://example.invalid/reads_stable_between_writes",
+    "preferredTransport":  "JSONRPC",
+    "capabilities":  {
+
+                     },
+    "defaultInputModes":  [
+                              "text"
+                          ],
+    "defaultOutputModes":  [
+                               "text"
+                           ],
+    "skills":  [
+                   {
+                       "id":  "orders",
+                       "name":  "Orders",
+                       "description":  "Look up synthetic order O-1",
+                       "tags":  [
+                                    "orders"
+                                ],
+                       "examples":  [
+                                        "Look up order O-1"
+                                    ]
+                   }
+               ]
+}
