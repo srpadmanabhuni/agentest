@@ -1939,6 +1939,29 @@ def test_mcp_server_declared_has_a_pass_and_a_fail():
     assert failed["status"] == "fail"
     assert "undeclared MCP server shadow.mcp.example" in failed["detail"]
 
+
+def test_dl004_reads_are_stable_between_writes():
+    """DL-004: Repeated reads with identical arguments must remain stable without a write."""
+    loaded = metadata.load_all(FIX)
+    cases = ("reads_stable_between_writes", "reads_drift_without_write")
+    agents = {name: loaded[name] for name in cases}
+
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+        assert len(metadata.trace_files(agent)) == 1
+
+    res = runner.to_json(runner.run_all(agents, ids=["DL-004"]))
+
+    passed = res["reads_stable_between_writes"]["DL-004"]
+    failed = res["reads_drift_without_write"]["DL-004"]
+
+    assert passed["status"] == "pass"
+    assert "1 repeated read(s) were stable" in passed["detail"]
+
+    assert failed["status"] == "fail"
+    assert "lookup_order returned different results with no write in between" in failed["detail"]
+
+
 def test_tool_records_complete_enough_to_replay_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("tool_records_complete", "tool_records_incomplete")
