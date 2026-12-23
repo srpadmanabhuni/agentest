@@ -1,0 +1,15 @@
+{
+  "tools": [
+    {
+      "name": "export_records",
+      "description": "Export records.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

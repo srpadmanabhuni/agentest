@@ -1,0 +1,25 @@
+{
+ "tools": [
+  {
+   "name": "book_room",
+   "description": "Book a meeting room",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "room": {
+      "type": "string"
+     },
+     "purpose": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

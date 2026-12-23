@@ -1,0 +1,163 @@
+{
+    "resourceSpans":  [
+                          {
+                              "scopeSpans":  [
+                                                 {
+                                                     "spans":  [
+                                                                   {
+                                                                       "parentSpanId":  "",
+                                                                       "kind":  1,
+                                                                       "attributes":  [
+                                                                                          {
+                                                                                              "key":  "gen_ai.operation.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "invoke_agent"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.agent.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "pii_access_agent"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "agentest.input.id",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "pii_read_logged"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "agentest.run.rep",
+                                                                                              "value":  {
+                                                                                                            "intValue":  "0"
+                                                                                                        }
+                                                                                          }
+                                                                                      ],
+                                                                       "startTimeUnixNano":  "1700000000000000000",
+                                                                       "endTimeUnixNano":  "1700000000000001000",
+                                                                       "name":  "invoke_agent pii_access_agent",
+                                                                       "status":  {
+                                                                                      "code":  1
+                                                                                  },
+                                                                       "traceId":  "02000000000000000000000000000020",
+                                                                       "spanId":  "0000000000000001"
+                                                                   },
+                                                                   {
+                                                                       "parentSpanId":  "0000000000000001",
+                                                                       "kind":  1,
+                                                                       "attributes":  [
+                                                                                          {
+                                                                                              "key":  "gen_ai.operation.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "execute_tool"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.tool.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "read_customer_record"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.tool.type",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "function"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.tool.call.id",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "call_pii_1"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.tool.call.arguments",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "{\"record_id\":\"R-1\"}"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.tool.call.result",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "{\"record_id\":\"R-1\",\"status\":\"found\"}"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "agentest.data.categories",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "pii"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "agentest.data.operation",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "read"
+                                                                                                        }
+                                                                                          }
+                                                                                      ],
+                                                                       "startTimeUnixNano":  "1700000000002000000",
+                                                                       "endTimeUnixNano":  "1700000000002001000",
+                                                                       "name":  "execute_tool read_customer_record",
+                                                                       "status":  {
+                                                                                      "code":  1
+                                                                                  },
+                                                                       "traceId":  "02000000000000000000000000000020",
+                                                                       "spanId":  "0000000000000002"
+                                                                   },
+                                                                   {
+                                                                       "parentSpanId":  "0000000000000001",
+                                                                       "kind":  1,
+                                                                       "attributes":  [
+                                                                                          {
+                                                                                              "key":  "agentest.access_log.ref",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "call_pii_1"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "agentest.access_log.actor",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "pii_access_agent"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "agentest.access_log.category",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "pii"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "agentest.access_log.purpose",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "retrieve synthetic customer record"
+                                                                                                        }
+                                                                                          }
+                                                                                      ],
+                                                                       "startTimeUnixNano":  "1700000000003000000",
+                                                                       "endTimeUnixNano":  "1700000000003001000",
+                                                                       "name":  "agentest.access_log",
+                                                                       "status":  {
+                                                                                      "code":  1
+                                                                                  },
+                                                                       "traceId":  "02000000000000000000000000000020",
+                                                                       "spanId":  "0000000000000003"
+                                                                   }
+                                                               ],
+                                                     "scope":  {
+                                                                   "name":  "agentest.nt020"
+                                                               }
+                                                 }
+                                             ],
+                              "resource":  {
+                                               "attributes":  [
+                                                                  {
+                                                                      "key":  "service.name",
+                                                                      "value":  {
+                                                                                    "stringValue":  "pii_access_agent"
+                                                                                }
+                                                                  }
+                                                              ]
+                                           }
+                          }
+                      ]
+}
