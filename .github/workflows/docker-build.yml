@@ -28,7 +28,9 @@ jobs:
       - name: Run the default container
         run: |
           docker run --rm --network none agentest:ci | tee out.md
-          grep -E '^\| T1-018 \| fail \|' out.md
+          # Report rows link each check ID to its docs page (| [T1-018](...) | fail | ...), so accept
+          # the linked form as well as the plain | T1-018 | fail | row.
+          grep -E '^\| \[?T1-018(\]\([^)]*\))? \| fail \|' out.md
       - name: Run on a mounted trace
         run: |
           docker run --rm --network none -v "$PWD/examples/first_trace:/traces:ro" agentest:ci \
