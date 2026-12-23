@@ -19,17 +19,17 @@ python3 refund_desk/agent.py --out "$WORK/clean.otlp.jsonl"
 python3 refund_desk/agent.py --bug --out "$WORK/broken.otlp.jsonl"
 
 if [ "$REFRESH" = 1 ]; then
-  cp "$WORK/clean.otlp.jsonl" traces/clean.otlp.jsonl
-  cp "$WORK/broken.otlp.jsonl" traces/broken.otlp.jsonl
+  cp "$WORK/clean.otlp.jsonl" agent/clean.otlp.jsonl
+  cp "$WORK/broken.otlp.jsonl" agent/broken.otlp.jsonl
 else
-  cmp "$WORK/clean.otlp.jsonl" traces/clean.otlp.jsonl
-  cmp "$WORK/broken.otlp.jsonl" traces/broken.otlp.jsonl
+  cmp "$WORK/clean.otlp.jsonl" agent/clean.otlp.jsonl
+  cmp "$WORK/broken.otlp.jsonl" agent/broken.otlp.jsonl
   echo "recorded traces are byte-identical to the committed traces"
 fi
 
 judge() {  # name, extra flags...
   local name="$1"; shift
-  agentest std run --otlp "$WORK/$name.otlp.jsonl" --card agent-card.json --tools tools.json \
+  agentest std run --otlp "$WORK/$name.otlp.jsonl" --card agent/agent-card.json --tools agent/tools.json \
     --json "$WORK/$name.json" --format md --out "$WORK/$name.md" "$@"
 }
 
@@ -65,9 +65,9 @@ if [ "$REFRESH" = 1 ]; then
     cp "$WORK/$n.json" "reports/$n.json"
     cp "$WORK/$n.md" "reports/$n.md"
   done
-  agentest std run --otlp traces/clean.otlp.jsonl --card agent-card.json --tools tools.json --strict --max-na 0 > reports/clean.txt 2>&1
-  agentest std run --otlp traces/broken.otlp.jsonl --card agent-card.json --tools tools.json --strict > reports/broken.txt 2>&1 || true
-  echo "refreshed traces/ and reports/"
+  agentest std run --otlp agent/clean.otlp.jsonl --card agent/agent-card.json --tools agent/tools.json --strict --max-na 0 > reports/clean.txt 2>&1
+  agentest std run --otlp agent/broken.otlp.jsonl --card agent/agent-card.json --tools agent/tools.json --strict > reports/broken.txt 2>&1 || true
+  echo "refreshed agent/ traces and reports/"
 else
   for n in clean broken; do
     cmp "$WORK/$n.json" "reports/$n.json"

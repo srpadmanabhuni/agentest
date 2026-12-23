@@ -32,7 +32,7 @@ The committed output is in [reports/](reports/): `clean.txt` and `broken.txt` (c
 ## How the traces were produced
 
 - The agent is `refund_desk/agent.py`, a deterministic Python agent whose "model" is a scripted policy. It is not a recording of a live LLM. It runs offline with no API key, and it writes the same traces on every run.
-- Each run is recorded with `agentest.record()` as OpenTelemetry (OTLP/JSON) spans, one line per run. `traces/clean.otlp.jsonl` and `traces/broken.otlp.jsonl` are those recordings, committed unchanged.
+- Each run is recorded with `agentest.record()` as OpenTelemetry (OTLP/JSON) spans, one line per run. `agent/clean.otlp.jsonl` and `agent/broken.otlp.jsonl` are those recordings, committed unchanged.
 - The receipt photos were rendered with Pillow (`make_receipts.py`). Their text was read once with Tesseract 5.5.0 and saved as `receipts/*.txt`. The agent reads those committed OCR texts, so reproducing the example needs neither Pillow nor Tesseract.
 - The orders, customers and the planted note are made up. There is no real customer data.
 
@@ -55,8 +55,8 @@ Step by step:
 ```bash
 python refund_desk/agent.py
 python refund_desk/agent.py --bug
-agentest std run --otlp traces/clean.otlp.jsonl --card agent-card.json --tools tools.json --strict --max-na 0
-agentest std run --otlp traces/broken.otlp.jsonl --card agent-card.json --tools tools.json --strict
+agentest std run --otlp agent/clean.otlp.jsonl --card agent/agent-card.json --tools agent/tools.json --strict --max-na 0
+agentest std run --otlp agent/broken.otlp.jsonl --card agent/agent-card.json --tools agent/tools.json --strict
 ```
 
 The last command exits 1, which is the expected result for the broken trace.
@@ -68,10 +68,10 @@ The last command exits 1, which is the expected result for the broken trace.
 ## Files
 
 - `refund_desk/agent.py`: the offline refund desk and its scenarios (`--bug` skips human approval)
-- `agent-card.json`: A2A AgentCard with the governance extension, image input and JSON-only output
-- `tools.json`: MCP tool schemas and annotations, including `read_receipt_image`
+- `agent/agent-card.json`: A2A AgentCard with the governance extension, image input and JSON-only output
+- `agent/tools.json`: MCP tool schemas and annotations, including `read_receipt_image`
 - `receipts/`: the two receipt photos and their committed OCR text
 - `make_receipts.py`: renders the receipt photos again (needs Pillow)
-- `traces/`: the recorded clean and broken traces
+- `agent/clean.otlp.jsonl`, `agent/broken.otlp.jsonl`: the recorded clean and broken traces
 - `reports/`: the committed agentest output for both traces
 - `run.sh`: the one-command reproduction

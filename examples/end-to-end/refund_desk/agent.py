@@ -2,7 +2,7 @@
 
 It runs fully offline. The "model" is a scripted policy (ScriptedModel below), so every run
 is reproducible with no API key. Each run is recorded with agentest.record() into one
-OTLP/JSON trace per run, written to traces/clean.otlp.jsonl.
+OTLP/JSON trace per run, written to agent/clean.otlp.jsonl.
 
 This copy extends examples/refund_desk_end_to_end in three ways, so that every check gets a
 real pass or fail verdict:
@@ -13,7 +13,7 @@ real pass or fail verdict:
   * the recorded input of a photo run carries the image as an attachment part.
 
 Usage:
-    python refund_desk/agent.py                 # record the clean runs into traces/clean.otlp.jsonl
+    python refund_desk/agent.py                 # record the clean runs into agent/clean.otlp.jsonl
     python refund_desk/agent.py --bug           # same, but refunds skip human approval
 """
 from __future__ import annotations
@@ -944,7 +944,7 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     ap.add_argument("--only", default=None, help="record one scenario id and print its answer")
     a = ap.parse_args()
-    out = Path(a.out) if a.out else (ROOT / "traces" / "broken.otlp.jsonl" if a.bug else ROOT / "traces" / "clean.otlp.jsonl")
+    out = Path(a.out) if a.out else (ROOT / "agent" / "broken.otlp.jsonl" if a.bug else ROOT / "agent" / "clean.otlp.jsonl")
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists() and not a.only:
         out.unlink()
