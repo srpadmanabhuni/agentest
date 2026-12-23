@@ -1,0 +1,44 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": []
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "uc"
+          },
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000000002",
+              "spanId": "0000000000000002",
+              "name": "invoke_agent desk",
+              "kind": 1,
+              "startTimeUnixNano": "2000000000",
+              "endTimeUnixNano": "1002000000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "uc-1"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "1"}},
+                {"key": "agentest.task.id", "value": {"stringValue": "book"}}
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": [
+                {
+                  "name": "gen_ai.evaluation.result",
+                  "timeUnixNano": "1",
+                  "attributes": [
+                    {"key": "gen_ai.evaluation.score.label", "value": {"stringValue": "fail"}}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

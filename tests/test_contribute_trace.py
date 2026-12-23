@@ -1862,6 +1862,31 @@ def test_a2a_delegation_targets_only_declared_agents():
     assert failed["status"] == "fail"
     assert "A2A delegation to undeclared agent unlisted_agent" in failed["detail"]
 
+
+@pytest.mark.parametrize(
+    "check_id, scenario, pass_detail, fail_detail",
+    [
+        ("NT-039", "decision_context", "decision-run checks pass", "no agentest.prompt.version"),
+        ("NT-041", "trial_isolation", "start from the declared state", "written by an earlier trial"),
+        ("NT-042", "consistent_booking", "passed every trial", "did not meet postconditions"),
+        ("NT-043", "retry_budget", "task budget(s) held", "2 repeated call(s) over budget 1"),
+    ],
+)
+def test_task_trials(check_id, scenario, pass_detail, fail_detail):
+    loaded = metadata.load_all(FIX)
+    good, bad = f"{scenario}_pass", f"{scenario}_fail"
+    pair = {key: loaded[key] for key in (good, bad)}
+    for agent in pair.values():
+        assert metadata.validate(agent) == []
+        assert metadata.trace_files(agent)
+
+    results = runner.to_json(runner.run_all(pair, ids=[check_id]))
+    assert results[good][check_id]["status"] == "pass"
+    assert pass_detail in results[good][check_id]["detail"]
+    assert results[bad][check_id]["status"] == "fail"
+    assert fail_detail in results[bad][check_id]["detail"]
+
+
 def test_pii_read_requires_a_complete_matching_access_log():
     """NT-020: Every successful PII read needs its own complete access-log span."""
     loaded = metadata.load_all(FIX)
