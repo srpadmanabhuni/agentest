@@ -1,6 +1,17 @@
 # Three silent agent failures, three frameworks, one offline check
 
 
+## Quickstart and CI
+
+Two commands, from a clone of this repository (Python 3.11 or newer). The second judges the recorded LangGraph run below, where the tool failed and the agent still said "Done!", and exits 1:
+
+```bash
+pip install agentest-ai
+agentest std run --otlp examples/silent_failures/langgraph/trace.bad.otlp.json --tools examples/silent_failures/langgraph/tools.json --strict --format md
+```
+
+To run the same checks on every pull request, use the [GitHub Action](../../docs/developers/GITHUB-ACTION.md).
+
 ## What this is, and what it is not
 
 - Each agent runs on the framework's real runtime: LangGraph `create_react_agent` + `ToolNode`, OpenAI Agents SDK `Agent` + `Runner.run_sync` + `@function_tool`, and CrewAI `Agent`/`Task`/`Crew`.

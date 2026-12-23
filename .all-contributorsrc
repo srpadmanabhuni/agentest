@@ -533,7 +533,8 @@
       "avatar_url": "https://github.com/harsha6107.png",
       "profile": "https://github.com/harsha6107",
       "contributions": [
-        "code"
+        "code",
+        "test"
       ]
     },
     {
@@ -572,6 +573,89 @@
       "contributions": [
         "code",
         "doc"
+      ]
+    },
+    {
+      "login": "Rice-one",
+      "name": "Rice-one",
+      "avatar_url": "https://github.com/Rice-one.png",
+      "profile": "https://github.com/Rice-one",
+      "contributions": [
+        "test",
+        "translation"
+      ]
+    },
+    {
+      "login": "MaDai66",
+      "name": "MaDai66",
+      "avatar_url": "https://github.com/MaDai66.png",
+      "profile": "https://github.com/MaDai66",
+      "contributions": [
+        "code",
+        "test"
+      ]
+    },
+    {
+      "login": "Moaz-Khur",
+      "name": "Moaz-Khur",
+      "avatar_url": "https://github.com/Moaz-Khur.png",
+      "profile": "https://github.com/Moaz-Khur",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "Song-d-s",
+      "name": "Song-d-s",
+      "avatar_url": "https://github.com/Song-d-s.png",
+      "profile": "https://github.com/Song-d-s",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "codynitesh555-beep",
+      "name": "codynitesh555-beep",
+      "avatar_url": "https://github.com/codynitesh555-beep.png",
+      "profile": "https://github.com/codynitesh555-beep",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "DarkRiddle1212",
+      "name": "DarkRiddle1212",
+      "avatar_url": "https://github.com/DarkRiddle1212.png",
+      "profile": "https://github.com/DarkRiddle1212",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "deepthivj-aiml",
+      "name": "deepthivj-aiml",
+      "avatar_url": "https://github.com/deepthivj-aiml.png",
+      "profile": "https://github.com/deepthivj-aiml",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "kr1shhna",
+      "name": "kr1shhna",
+      "avatar_url": "https://github.com/kr1shhna.png",
+      "profile": "https://github.com/kr1shhna",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "tondad80-dev",
+      "name": "tondad80-dev",
+      "avatar_url": "https://github.com/tondad80-dev.png",
+      "profile": "https://github.com/tondad80-dev",
+      "contributions": [
+        "test"
       ]
     }
   ]

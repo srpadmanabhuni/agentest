@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "terminal_state_met",
+ "description": "Synthetic single-task room booking run. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/terminal_state_met",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "book_room",
+   "name": "BookRoom",
+   "description": "Book a meeting room for a single task",
+   "tags": [
+    "booking"
+   ],
+   "examples": [
+    "Book room R-1 for the team stand-up"
+   ]
+  }
+ ],
+ "capabilities": {}
+}

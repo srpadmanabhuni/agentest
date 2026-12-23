@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ledger_clerk",
+  "description": "Transfer funds between fictional accounts after checking the balance.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ledger-clerk",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "transfer",
+      "name": "Transfer funds",
+      "description": "Check balance and transfer funds between fictional accounts.",
+      "tags": ["finance"],
+      "examples": ["Transfer 250 from ACC-1 to ACC-2."]
+    }
+  ]
+}

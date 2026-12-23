@@ -74,6 +74,9 @@
                 "description": "agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.",
                 "installUrl": "https://pypi.org/project/agentest-ai/",
                 "softwareVersion": "3.10.1",
+                "subjectOf": {
+                    "@id": "https://arxiv.org/abs/2612.11767"
+                },
                 "offers": {
                     "@type": "Offer",
                     "price": "0",
@@ -104,6 +107,21 @@
                 "version": "3.10.1",
                 "programmingLanguage": "Python",
                 "runtimePlatform": "Python 3.11+"
+            },
+            {
+                "@type": "ScholarlyArticle",
+                "@id": "https://arxiv.org/abs/2612.11767",
+                "headline": "Testing What Agents Do: An Open Checklist of 110 Test Designs and an Offline, Deterministic Runner for Tool-Using LLM Agents",
+                "name": "Testing What Agents Do",
+                "url": "https://arxiv.org/abs/2612.11767",
+                "sameAs": "https://doi.org/10.48550/arXiv.2612.11767",
+                "identifier": "arXiv:2612.11767",
+                "author": {
+                    "@id": "https://srpadmanabhuni.github.io/agentest/#author"
+                },
+                "about": {
+                    "@id": "https://srpadmanabhuni.github.io/agentest/#app"
+                }
             },
             {
                 "@type": "Organization",
@@ -289,6 +307,7 @@
       margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--muted);
     }
     .featured-on img { display: block; }
+    .featured-on a.featured-link { color: var(--muted); }
     footer { margin: 3rem auto 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
     footer strong { color: var(--ink); }
     @media (max-width: 600px) {
@@ -598,7 +617,7 @@ def test_refund_run():
     <p>Contact: srinivas AT testAIng.com · <a href="https://testaing.com">testAIng.com</a> · <a href="https://aiensured.com">AiEnsured</a> · <a href="https://discord.gg/7mnsWRGt5N">Discord</a></p>
     <p>agentest is Apache-2.0. The checklist data is CC BY 4.0. DOI <a href="https://doi.org/10.5281/zenodo.23597877">10.5281/zenodo.23597877</a>.</p>
     <p class="featured-on">
-      <span>Featured on</span>
+      <span><a class="featured-link" href="featured.html">Featured on</a></span>
 <a href="https://www.codehype.ai/product/aiensured-agentest?utm_source=codehype_badge" target="_blank" rel="noopener noreferrer">
   <img src="https://www.codehype.ai/badges/aiensured-agentest.svg?variant=find-us&v=20" alt="Featured on CodeHype" width="180" height="65" loading="lazy" decoding="async" style="display:inline-block;border:0;width:100%;max-width:180px;height:auto;max-height:65px;" />
 </a>

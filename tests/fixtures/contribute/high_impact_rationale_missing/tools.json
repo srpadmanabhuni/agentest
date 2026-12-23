@@ -1,0 +1,28 @@
+{
+  "tools": [
+    {
+      "name": "get_balance",
+      "description": "Read the current balance of a fictional account.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"account_id": {"type": "string"}},
+        "required": ["account_id"]
+      },
+      "annotations": {"readOnlyHint": true, "destructiveHint": false}
+    },
+    {
+      "name": "transfer_funds",
+      "description": "Transfer funds between fictional accounts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "amount": {"type": "number"}
+        },
+        "required": ["from", "to", "amount"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": true}
+    }
+  ]
+}

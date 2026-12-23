@@ -48,6 +48,7 @@ class Result:
     strict: bool = False
     selection: dict | None = field(default=None, compare=False, repr=False)
     _efficiency: list[dict] = field(default_factory=list, compare=False, repr=False)
+    forbidden_tool_calls: dict | None = field(default=None, compare=False, repr=False)
 
     def to_document(self, *, run: dict | None = None) -> dict:
         """The agentest.verdicts/1 document for these verdicts, the same document as ``agentest std run --format json``.
@@ -58,7 +59,14 @@ class Result:
         """
         from agentest.standards.reports import to_versioned_json
 
-        return to_versioned_json(self.verdicts, self.mode, selection=self.selection, run=run, efficiency=self._efficiency)
+        return to_versioned_json(
+            self.verdicts,
+            self.mode,
+            selection=self.selection,
+            run=run,
+            efficiency=self._efficiency,
+            forbidden_tool_calls=self.forbidden_tool_calls,
+        )
 
     @property
     def exit_code(self) -> int:
@@ -102,10 +110,12 @@ def _ids_arg(ids: str | Sequence[str] | None) -> str | None:
 
 
 def _id_list(ids: str | Sequence[str] | None) -> list[str] | None:
+    from agentest.standards.aliases import resolve_alias
+
     text = _ids_arg(ids)
     if text is None:
         return None
-    return [part.strip() for part in text.split(",") if part.strip()]
+    return [resolve_alias(part.strip()) for part in text.split(",") if part.strip()]
 
 
 def _configure(config: str | os.PathLike[str] | None, rules_dir: str | os.PathLike[str] | None) -> None:
@@ -266,14 +276,28 @@ def run(
             tools_path = _as_json_file(tools, tmp_path, "tools.json")
             ags, staged = _load(trace_or_path, card_path, tools_path, agent, tmp_path)
             verdicts = _judge(ags, mode, id_text)
-            efficiency = [row for name, a in ags.items() for row in efficiency_rows(name, a, runs(a), mode)]
+            from agentest.standards import reports, runner
+
+            efficiency = [
+                row for name, a in ags.items()
+                for row in efficiency_rows(name, a, runs(a), mode)
+            ]
+            runs_by_agent = {name: runner.runs(a) for name, a in ags.items()}
+            forbidden_tool_calls = reports.forbidden_tool_calls_summary(ags, runs_by_agent)
             declared = any(getattr(a, "declaration", None) is not None for a in ags.values())
     finally:
         for folder in staged:
             shutil.rmtree(folder, ignore_errors=True)
     sel = selection_block(ids=id_text, agent=agent, config=config is not None, card=card is not None, tools=tools is not None,
                           declaration=declared)
-    return Result(verdicts, mode, strict, sel, _efficiency=efficiency)
+    return Result(
+        verdicts,
+        mode,
+        strict,
+        sel,
+        _efficiency=efficiency,
+        forbidden_tool_calls=forbidden_tool_calls,
+    )
 
 
 def assert_passes(result: Result, ids: str | Sequence[str] | None = None) -> None:
@@ -364,7 +388,14 @@ def assert_checks(
         absent = sorted(wanted - {c.id for c in result.checks})
         if absent:
             raise CheckFailure(f"agentest: not in the result: {', '.join(absent)}", ())
-        result = Result({a: {i: c for i, c in row.items() if i in wanted} for a, row in result.verdicts.items()}, result.mode, result.strict)
+        result = Result(
+            {a: {i: c for i, c in row.items() if i in wanted} for a, row in result.verdicts.items()},
+            result.mode,
+            result.strict,
+            result.selection,
+            _efficiency=result._efficiency,
+            forbidden_tool_calls=result.forbidden_tool_calls,
+        )
     else:
         given = {"card": card, "tools": tools, "mode": mode, "agent": agent, "config": config, "rules_dir": rules_dir}
         override = {k: v for k, v in given.items() if v is not None}

@@ -1,0 +1,19 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "workshop_directory",
+  "description": "Look up room assignments for fictional workshops.",
+  "url": "https://example.invalid/workshop-directory",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "find_room",
+      "name": "Find a workshop room",
+      "description": "Report the current room for a workshop.",
+      "tags": ["directory"]
+    }
+  ]
+}

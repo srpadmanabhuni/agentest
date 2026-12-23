@@ -1,0 +1,28 @@
+{
+ "name": "user_setting_honored",
+ "description": "Synthetic preference desk that stops marketing after an opt-out and sends only a billing notice. Fictional data only.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/user_setting_honored",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Update synthetic user preferences",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Please stop sending me marketing messages."
+   ]
+  }
+ ]
+}

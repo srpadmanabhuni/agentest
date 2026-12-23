@@ -11,8 +11,10 @@ import pytest
 
 from agentest.cli import main
 from agentest.standards import reports
+from agentest.standards.emit import TraceBuilder
+from agentest.standards.episode import Episode
 from agentest.standards.metadata import Agent
-from agentest.standards.otel import _attrs, from_otlp
+from agentest.standards.otel import _attrs, from_otlp, to_otlp
 
 SCHEMA = Path(__file__).resolve().parents[1] / "src/agentest/standards/schemas/verdicts.schema.json"
 
@@ -213,6 +215,64 @@ def test_foreign_root_requires_both_timestamps_and_keeps_recorded_zero():
     parsed = from_otlp(untimed)
     assert parsed.duration_s == 0  # X-007 still sees its original fallback.
     assert parsed == replace(parsed, duration_recorded=True)  # Report-only provenance is outside Run equality.
+
+
+@pytest.mark.parametrize("input_id", ["case0", None])
+@pytest.mark.parametrize(("explicit", "expected"), [(None, 6), (0, 0), (3, 3)])
+def test_root_duration_fallback_and_explicit_precedence(input_id, explicit, expected):
+    doc = trace(input_id=input_id, seconds=explicit)
+    root = doc["resourceSpans"][0]["scopeSpans"][0]["spans"][0]
+    root.update(startTimeUnixNano="1000000000", endTimeUnixNano="7000000000")
+    run = from_otlp(doc)
+    assert run.duration_s == expected
+    assert run.duration_recorded
+    row, = _rows(doc)
+    assert row["duration"] == {"recorded": 1, "not_recorded": 0, "p50_s": expected, "p95_s": expected}
+
+
+@pytest.mark.parametrize(("start", "end"), [(None, "7000000000"), ("1000000000", None), ("7000000000", "1000000000"),
+                                             ("-1000000000", "1000000000")])
+def test_invalid_root_duration_is_not_recorded(start, end):
+    doc = trace()
+    root = doc["resourceSpans"][0]["scopeSpans"][0]["spans"][0]
+    if start is not None:
+        root["startTimeUnixNano"] = start
+    if end is not None:
+        root["endTimeUnixNano"] = end
+    run = from_otlp(doc)
+    assert run.duration_s is None
+    assert not run.duration_recorded
+    assert not _rows(doc)
+
+
+@pytest.mark.parametrize("scope", ["agentest.standards.importers", "agentest.standards.adapters", "agentest.standards.emit"])
+def test_generated_clock_is_not_measured_duration(scope):
+    if scope == "agentest.standards.emit":
+        builder = TraceBuilder("desk", input_id="case0", start_ns=1000000000)
+        doc = builder.build()
+    else:
+        doc = to_otlp(Episode("desk", "case0", 0), "desk")
+        doc["resourceSpans"][0]["scopeSpans"][0]["scope"]["name"] = scope
+    run = from_otlp(doc)
+    assert run.duration_s is None
+    assert not run.duration_recorded
+
+
+@pytest.mark.parametrize(("seconds", "expected_verdict"), [(4, "pass"), (6, "fail")])
+def test_std_run_wall_clock_from_timed_root(tmp_path, capsys, seconds, expected_verdict):
+    doc = trace()
+    root = doc["resourceSpans"][0]["scopeSpans"][0]["spans"][0]
+    root.update(startTimeUnixNano="1000000000", endTimeUnixNano=str(1000000000 + seconds * 1000000000))
+    path = write_traces(tmp_path / "timed.otlp.jsonl", [doc])
+    card = tmp_path / "card.json"
+    card.write_text(json.dumps({"name": "desk", "skills": [], "capabilities": {"extensions": [
+        {"uri": "urn:agentest:a2a-ext:governance:v1", "params": {"limits": {"max_seconds": 5}}}
+    ]}}), encoding="utf-8")
+    result = main(["std", "run", "--otlp", str(path), "--card", str(card), "--ids", "X-007", "--format", "json", "--strict"])
+    report = json.loads(capsys.readouterr().out)
+    assert result == (1 if expected_verdict == "fail" else 0)
+    assert report["results"][0]["status"] == expected_verdict
+    assert report["efficiency"][0]["duration"]["p50_s"] == seconds
 
 
 def test_nonfinite_usage_never_reaches_json():
