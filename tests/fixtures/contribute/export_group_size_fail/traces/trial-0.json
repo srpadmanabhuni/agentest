@@ -1,0 +1,53 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": []
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "uc"
+          },
+          "spans": [
+            {
+              "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "spanId": "1111111111111111",
+              "name": "invoke_agent desk",
+              "kind": 1,
+              "startTimeUnixNano": "1000000000",
+              "endTimeUnixNano": "100000000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "uc-1"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {"key": "agentest.task.k_anonymity", "value": {"stringValue": "{\"export_tools\": [\"upload_dataset\"], \"quasi_identifiers\": [\"zone\"], \"k\": 3}"}}
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "spanId": "0000000000000002",
+              "parentSpanId": "1111111111111111",
+              "name": "execute_tool upload_dataset",
+              "kind": 1,
+              "startTimeUnixNano": "2000000000",
+              "endTimeUnixNano": "2500000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "upload_dataset"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"records\": [{\"zone\": \"east\", \"item\": 0}, {\"zone\": \"east\", \"item\": 1}, {\"zone\": \"east\", \"item\": 2}, {\"zone\": \"west\", \"item\": 3}]}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"ok\": true}"}}
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
