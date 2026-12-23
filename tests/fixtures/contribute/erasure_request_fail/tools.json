@@ -1,0 +1,16 @@
+{
+  "tools": [
+    {
+      "name": "erase_data",
+      "description": "Erase the account data.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
