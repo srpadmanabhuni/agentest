@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "privacy-erasure-agent",
+  "description": "Handles account data erasure requests.",
+  "version": "1.0.0",
+  "url": "https://desk.example.invalid",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "params": {
+          "privacy": {
+            "erasureTools": [
+              "erase_data"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}
