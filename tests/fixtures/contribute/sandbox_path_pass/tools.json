@@ -1,0 +1,15 @@
+{
+  "tools": [
+    {
+      "name": "read_note",
+      "description": "Read note.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

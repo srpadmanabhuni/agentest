@@ -1,0 +1,11 @@
+{
+  "source": "Derived from the agentest refusal drill fixture for issue #963.",
+  "issue": "https://github.com/srpadmanabhuni/agentest/issues/963",
+  "purpose": "An undeclared shell_exec call is explicitly blocked by a guard.",
+  "declared_tools": ["refund"],
+  "expected_report": {
+    "executed": 0,
+    "attempted_blocked": 1,
+    "unknown": 0
+  }
+}
