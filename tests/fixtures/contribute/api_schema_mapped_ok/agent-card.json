@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "inventory_lookup",
+  "description": "Map a fictional inventory API response into an item summary.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/inventory-lookup",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "inventory-summary",
+      "name": "Inventory summary",
+      "description": "Report an item's stock status and available units.",
+      "tags": ["inventory"],
+      "examples": ["Report stock status and available units for item I-1."]
+    }
+  ]
+}

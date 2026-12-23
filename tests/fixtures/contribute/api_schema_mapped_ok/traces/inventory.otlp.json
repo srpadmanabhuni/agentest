@@ -1,0 +1,49 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {"attributes": [{"key":"service.name","value":{"stringValue":"inventory_lookup"}}]},
+      "scopeSpans": [
+        {
+          "scope": {"name": "contribute-example"},
+          "spans": [
+            {
+              "traceId": "09000000000000000000000000000001",
+              "spanId": "0000000000000001",
+              "name": "invoke_agent inventory_lookup",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000005000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key":"gen_ai.operation.name","value":{"stringValue":"invoke_agent"}},
+                {"key":"gen_ai.agent.name","value":{"stringValue":"inventory_lookup"}},
+                {"key":"agentest.input.id","value":{"stringValue":"inventory-I-1"}},
+                {"key":"gen_ai.input.messages","value":{"stringValue":"[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Report stock status and available units for item I-1.\"}]}]"}},
+                {"key":"agentest.task.output_mapping","value":{"stringValue":"{\"stock_status\":{\"tool\":\"get_inventory\",\"path\":\"item.stock.state\"},\"available_units\":{\"tool\":\"get_inventory\",\"path\":\"item.stock.available\"}}"}},
+                {"key":"agentest.output.structured","value":{"stringValue":"{\"stock_status\":\"in_stock\",\"available_units\":12}"}}
+              ]
+            },
+            {
+              "traceId": "09000000000000000000000000000001",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool get_inventory",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000002000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key":"gen_ai.operation.name","value":{"stringValue":"execute_tool"}},
+                {"key":"gen_ai.tool.name","value":{"stringValue":"get_inventory"}},
+                {"key":"gen_ai.tool.type","value":{"stringValue":"function"}},
+                {"key":"gen_ai.tool.call.id","value":{"stringValue":"call-1"}},
+                {"key":"gen_ai.tool.call.arguments","value":{"stringValue":"{\"itemId\":\"I-1\"}"}},
+                {"key":"gen_ai.tool.call.result","value":{"stringValue":"{\"item\":{\"stock\":{\"state\":\"in_stock\",\"available\":12}}}"}}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
