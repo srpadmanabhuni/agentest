@@ -1,0 +1,2 @@
+otlp_agent: 129 pass, 0 fail
+total: 129 pass, 0 fail, 0 n/a over 1 agent(s) (examples)
