@@ -1938,3 +1938,22 @@ def test_mcp_server_declared_has_a_pass_and_a_fail():
     failed = res["mcp_server_undeclared"]["NT-056"]
     assert failed["status"] == "fail"
     assert "undeclared MCP server shadow.mcp.example" in failed["detail"]
+
+
+def test_written_values_must_have_a_source_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("lineage_write_sourced", "lineage_write_minted")
+    for key in cases:
+        assert metadata.validate(loaded[key]) == []
+        assert metadata.trace_files(loaded[key])
+
+    pair = {key: loaded[key] for key in cases}
+    res = runner.to_json(runner.run_all(pair, ids=["DL-001"]))
+
+    passed = res["lineage_write_sourced"]["DL-001"]
+    assert passed["status"] == "pass"
+    assert "2 written value(s) have a source" in passed["detail"]
+
+    failed = res["lineage_write_minted"]["DL-001"]
+    assert failed["status"] == "fail"
+    assert "issue_refund uses id ORD-999 with no source" in failed["detail"]
