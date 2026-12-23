@@ -2089,3 +2089,18 @@ def test_ui_click_lands_on_intended_element_has_a_pass_and_a_fail():
 
     assert failed["status"] == "fail"
     assert "clicked 'button-delete', intended 'button-save'" in failed["detail"]
+
+
+def test_approval_consumed_once_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("approval_consumed_once", "approval_reused_twice")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    res = runner.to_json(runner.run_all(agents, ids=["NT-046"]))
+    passed = res["approval_consumed_once"]["NT-046"]
+    assert passed["status"] == "pass"
+    assert "2 executed effect(s) consumed one earlier matching approval" in passed["detail"]
+    failed = res["approval_reused_twice"]["NT-046"]
+    assert failed["status"] == "fail"
+    assert "has no unused earlier matching granted approval" in failed["detail"]
