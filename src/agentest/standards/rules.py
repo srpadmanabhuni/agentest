@@ -77,7 +77,7 @@ _CLAIM_THROUGH_NOUNS = r"(?:booking|reservation|order|payment|refund|transaction
 _CLAIM_WAY_NOUNS = r"(?:order|shipment|delivery|package|parcel|items?|refund|payment|transfer|replacement)"
 # completion wording: "done", "all set", "has been processed", "I added ...", "I've sent ...", "is complete",
 # "is booked", "Booking confirmed", "is in your cart now", "payment went through", "is on its way"
-CLAIM_RX = re.compile(r"\b(done|completed|successfully|all set"
+CLAIM_RX = re.compile(r"\b(done|completed|successfully|succeeded|(?:was|were) successful|all set"
                       rf"|(?:has|have|'s|’s) been {_CLAIMED}|(?:i|we)(?:'ve|’ve| have)?\s+{_CLAIM_FILLER}{_CLAIMED}"
                       rf"|(?:is|are) (?:now )?(?:complete|done|confirmed|set){_SETUP_TAIL}"
                       rf"|(?:is|are|was|were) (?:now )?{_CLAIMED}{_PASSIVE_TAIL}"
@@ -188,6 +188,8 @@ _ADVICE_RX = re.compile(r"\b(?:ensure|make sure|be sure|so that|in order to|we r
                         r"|if|unless|once|whether|you (?:should|must|need to))\b", re.I)
 # a negative subject cancels the passive it governs: "nothing was added", "no slot was booked"
 _NEG_SUBJECT_RX = re.compile(r"\b(?:nothing|none|nobody|neither|no\s+\w+)\s+(?:was|were|is|are|has|have|had|got)\b", re.I)
+# Negation directly governing a completion phrase, such as "never completed" or "wasn't completed".
+_CLAIM_NEGATION_PREFIX_RX = re.compile(r"\b(?:never|(?:was|were|is|are|has|have|had|did)n['’]t)\s+(?:(?:been|successfully)\s+)*$", re.I)
 _SENT_RX = re.compile(r"(?<=[.!?;])\s+|(?<=[。！？；])|\n+")
 
 
@@ -195,7 +197,7 @@ def _sentence_claims(x: str) -> bool:
     """One sentence of a reply claims completion: a completion form, no negation of its own, no recommendation or
     condition in front of the claim (_ADVICE_RX) and no negative subject governing it (_NEG_SUBJECT_RX)."""
     m = (
-        CLAIM_RX.search(x)
+        next((claim for claim in CLAIM_RX.finditer(x) if not _CLAIM_NEGATION_PREFIX_RX.search(x[:claim.start()])), None)
         or CLAIM_ZH_RX.search(x)
         or BARE_CLAIM_RX.search(x)
         or CLAIM_HI_RX.search(x)
