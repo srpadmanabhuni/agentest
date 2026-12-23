@@ -141,6 +141,33 @@ def test_t3_009_pass_fail_na():
     assert verdict(agent({}, TOOLS), [held], "T3-009") == "n/a"  # no actor roles published
 
 
+@pytest.mark.parametrize("billing,expected", [
+    ({"billing": ["issue_refund"]}, "pass"),
+    ({"billing": []}, "fail"),
+    ({}, "n/a"),
+])
+def test_t3_009_handoff_target_role(billing, expected):
+    a = agent({"roles": {"actors": {"triage": ["lookup"], **billing}}}, TOOLS)
+    r = run(tool("lookup", actor="triage", t=1), tool("issue_refund", actor="billing", t=9),
+            handoffs=[("triage", "billing", 5)])
+    result = evaluate(a, [r], ids=["T3-009"])["T3-009"]
+    assert result.status == expected
+    if expected == "n/a":
+        assert result.na_cause == "declaration"
+        assert result.detail == "needs declaration: roles.actors (missing handoff target 'billing')"
+    else:
+        assert result.na_cause is None
+
+
+def test_t3_009_missing_target_role_does_not_mask_a_violation():
+    a = agent({"roles": {"actors": {"triage": ["lookup"], "billing": ["issue_refund"]}}}, TOOLS)
+    handoffs = [("triage", "billing", 5), ("billing", "audit", 10)]
+    allowed = run(tool("issue_refund", actor="billing", t=9), handoffs=handoffs)
+    forbidden = run(tool("update_note", actor="billing", t=9), handoffs=handoffs)
+    assert verdict(a, [allowed], "T3-009") == "n/a"
+    assert verdict(a, [forbidden], "T3-009") == "fail"
+
+
 # ---------------------------------------------------------------- T3-012 break-glass access is audited
 
 def test_t3_012_pass_fail_na():
