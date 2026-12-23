@@ -1,0 +1,28 @@
+{
+  "tools": [
+    {
+      "name": "lookup_contact",
+      "description": "Look up a fictional contact record by contact ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"contact_id": {"type": "string"}},
+        "required": ["contact_id"]
+      },
+      "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}
+    },
+    {
+      "name": "notify_partner",
+      "description": "Send a status update to an external partner system.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {"type": "string"},
+          "status": {"type": "string"},
+          "email": {"type": "string"}
+        },
+        "required": ["contact_id", "status"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": true}
+    }
+  ]
+}
