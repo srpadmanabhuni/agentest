@@ -1,0 +1,10 @@
+{
+  "tools": [
+    {
+      "name": "refund",
+      "description": "Refund an order.",
+      "inputSchema": {"type": "object", "properties": {"order_id": {"type": "string"}}, "required": ["order_id"]},
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false}
+    }
+  ]
+}
