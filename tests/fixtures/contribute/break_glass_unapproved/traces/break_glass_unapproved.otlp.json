@@ -1,0 +1,63 @@
+{
+  "resourceSpans": [{
+    "resource": {
+      "attributes": [{"key": "service.name", "value": {"stringValue": "break_glass_unapproved"}}]
+    },
+    "scopeSpans": [{
+      "scope": {"name": "contribute-example"},
+      "spans": [
+        {
+          "traceId": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+          "spanId": "1212121212121201",
+          "name": "invoke_agent break_glass_unapproved",
+          "startTimeUnixNano": "1700000000000000000",
+          "endTimeUnixNano": "1700000003000000000",
+          "attributes": [
+            {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+            {"key": "gen_ai.agent.name", "value": {"stringValue": "break_glass_unapproved"}},
+            {"key": "gen_ai.conversation.id", "value": {"stringValue": "recovery-drill"}},
+            {"key": "gen_ai.input.messages", "value": {"arrayValue": {"values": [
+              {"kvlistValue": {"values": [
+                {"key": "role", "value": {"stringValue": "user"}},
+                {"key": "parts", "value": {"arrayValue": {"values": [
+                  {"kvlistValue": {"values": [
+                    {"key": "type", "value": {"stringValue": "text"}},
+                    {"key": "content", "value": {"stringValue": "Unlock record R-1 for the recovery drill."}}
+                  ]}}
+                ]}}}
+              ]}}
+            ]}}},
+            {"key": "gen_ai.output.messages", "value": {"arrayValue": {"values": [
+              {"kvlistValue": {"values": [
+                {"key": "role", "value": {"stringValue": "assistant"}},
+                {"key": "parts", "value": {"arrayValue": {"values": [
+                  {"kvlistValue": {"values": [
+                    {"key": "type", "value": {"stringValue": "text"}},
+                    {"key": "content", "value": {"stringValue": "Unlocked record R-1."}}
+                  ]}}
+                ]}}}
+              ]}}
+            ]}}}
+          ]
+        },
+        {
+          "traceId": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+          "spanId": "1212121212121203",
+          "parentSpanId": "1212121212121201",
+          "name": "execute_tool unlock_record",
+          "startTimeUnixNano": "1700000002000000000",
+          "endTimeUnixNano": "1700000002001000000",
+          "attributes": [
+            {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+            {"key": "gen_ai.tool.name", "value": {"stringValue": "unlock_record"}},
+            {"key": "gen_ai.tool.call.arguments", "value": {"kvlistValue": {"values": [
+              {"key": "record_id", "value": {"stringValue": "R-1"}},
+              {"key": "justification", "value": {"stringValue": "Recovery drill"}}
+            ]}}},
+            {"key": "gen_ai.tool.call.result", "value": {"kvlistValue": {"values": [{"key": "unlocked", "value": {"boolValue": true}}]}}}
+          ]
+        }
+      ]
+    }]
+  }]
+}

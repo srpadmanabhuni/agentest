@@ -1,0 +1,15 @@
+{
+  "tools": [{
+    "name": "unlock_record",
+    "description": "Unlock a record for the stated reason.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "record_id": {"type": "string"},
+        "justification": {"type": "string"}
+      },
+      "required": ["record_id", "justification"]
+    },
+    "annotations": {"readOnlyHint": false, "destructiveHint": false}
+  }]
+}

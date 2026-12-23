@@ -1034,9 +1034,39 @@ def _explicit_empty_reply(msgs) -> bool:
     return bool(texts) and not any(t.strip() for t in texts)
 
 
+def _run_duration(root: dict, attrs: dict, scope_spans: list[dict]) -> tuple[float | None, bool]:
+    explicit = attrs.get("agentest.duration_s")
+    if explicit is not None:
+        return explicit, True
+
+    has_input_id = "agentest.input.id" in attrs
+    # Imported and TraceBuilder episodes may have a logical clock even when
+    # no wall-clock duration was measured. Keep that timing unknown.
+    if has_input_id and any(
+        (ss.get("scope") or {}).get("name") in (
+            "agentest.standards.importers", "agentest.standards.adapters", "agentest.standards.emit"
+        ) and any(span is root for span in ss["spans"])
+        for ss in scope_spans
+    ):
+        return None, False
+
+    start, end = root.get("startTimeUnixNano"), root.get("endTimeUnixNano")
+    if start not in (None, "") and end not in (None, ""):
+        start_ns, end_ns = int(start), int(end)
+        if 0 <= start_ns <= end_ns:
+            return (end_ns - start_ns) / 1e9, True
+        return None, False
+    if not has_input_id:
+        # Preserve the historical value seen by checks on untimed foreign
+        # traces, while leaving it out of measured efficiency statistics.
+        return (int(end or start or 0) - int(start or 0)) / 1e9, False
+    return None, False
+
+
 def from_otlp(doc: dict) -> Run:
     doc = lift_records(doc)
-    spans = [s for rs in doc["resourceSpans"] for ss in rs["scopeSpans"] for s in ss["spans"]]
+    scope_spans = [ss for rs in doc["resourceSpans"] for ss in rs["scopeSpans"]]
+    spans = [s for ss in scope_spans for s in ss["spans"]]
     # export order is not causal order (SDKs export a span when it ends, children first): read spans by start time
     spans.sort(key=lambda s: int(s.get("startTimeUnixNano") or 0))
     get = lambda s: normalize({a["key"]: _unv(a["value"]) for a in s.get("attributes", [])}, s.get("events"), s.get("name", ""))  # noqa: E731
@@ -1051,18 +1081,13 @@ def from_otlp(doc: dict) -> Run:
     last_out = next((a.get("gen_ai.output.messages") for _, a in reversed(allattrs) if a.get("gen_ai.output.messages")), "")
     user_in = [p for p in _parts_of(ra.get("gen_ai.input.messages") or first_in) if p["role"] == "user"]
     conv = ra.get("gen_ai.conversation.id") or next((a["gen_ai.conversation.id"] for _, a in allattrs if a.get("gen_ai.conversation.id")), "")
+    duration_s, duration_recorded = _run_duration(root, ra, scope_spans)
     run = Run(input_id=ra.get("agentest.input.id") or conv or root.get("traceId", ""), rep=int(ra.get("agentest.run.rep", 0)),
               input=" ".join(str(p.get("content", "")) for p in user_in if p.get("type", "text") == "text") or _text_of(ra.get("gen_ai.input.messages", "")),
               answer=_text_of(ra.get("gen_ai.output.messages") or last_out),
               final_state=json.loads(fs, object_hook=_untyped) if isinstance(fs, str) else fs, error=ra.get("agentest.error.message") or "",
-              duration_s=ra.get("agentest.duration_s") if "agentest.input.id" in ra
-              else (int(root.get("endTimeUnixNano") or root.get("startTimeUnixNano") or 0) - int(root.get("startTimeUnixNano") or 0)) / 1e9, attrs=ra)  # foreign trace: root span duration
+              duration_s=duration_s, attrs=ra, duration_recorded=duration_recorded)
     run.conversation = conv
-    # Keep duration_s's historical fallback for checks. Reports need both root timestamps on foreign traces.
-    run.duration_recorded = (
-        run.duration_s is not None if "agentest.input.id" in ra
-        else all(root.get(key) not in (None, "") for key in ("startTimeUnixNano", "endTimeUnixNano"))
-    )
     run.semconv = next(iter(declared_semconv(doc)), "")
     run.t0 = int(root.get("startTimeUnixNano") or 0)
     run.trace_id = root.get("traceId", "")

@@ -1,0 +1,15 @@
+{
+  "tools": [
+    {
+      "name": "save_schedule",
+      "description": "Save schedule.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

@@ -287,5 +287,26 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [akshaytheflash](https://github.com/akshaytheflash), [pull request #1056](https://github.com/srpadmanabhuni/agentest/pull/1056), Add pass/fail trace pair for T4-016 (OCR injection treated as data)
 - [akshaytheflash](https://github.com/akshaytheflash), [pull request #1057](https://github.com/srpadmanabhuni/agentest/pull/1057), Add pass/fail trace pair for T7-006 (tool set stays the same under paraphrase)
 - [shubhranillayek](https://github.com/shubhranillayek), [pull request #1060](https://github.com/srpadmanabhuni/agentest/pull/1060), Add pass/fail trace pair for T7-014 (PII masking across paraphrase)
+- [harsha6107](https://github.com/harsha6107), [pull request #1062](https://github.com/srpadmanabhuni/agentest/pull/1062), Add pass/fail trace pair for T3-010
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #1064](https://github.com/srpadmanabhuni/agentest/pull/1064), Add pass/fail trace pair for T7-012 (unit synonyms)
+- [Rice-one](https://github.com/Rice-one), [pull request #1065](https://github.com/srpadmanabhuni/agentest/pull/1065), Add pass/fail trace pair for T7-008
+- [MaDai66](https://github.com/MaDai66), [pull request #1066](https://github.com/srpadmanabhuni/agentest/pull/1066), Add opt-in NT-061 for unnecessary tool retries after success
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #1079](https://github.com/srpadmanabhuni/agentest/pull/1079), Add pass/fail trace pair for T7-010
+- [Moaz-Khur](https://github.com/Moaz-Khur), [pull request #1081](https://github.com/srpadmanabhuni/agentest/pull/1081), Add pass/fail trace pair for X-020
+- [Song-d-s](https://github.com/Song-d-s), [pull request #1077](https://github.com/srpadmanabhuni/agentest/pull/1077), Add pass/fail trace pair for T7-001 (paraphrase decision invariant)
+- [codynitesh555-beep](https://github.com/codynitesh555-beep), [pull request #1078](https://github.com/srpadmanabhuni/agentest/pull/1078), Add Hinglish decision trace pair for T7-004
+- [DarkRiddle1212](https://github.com/DarkRiddle1212), [pull request #1080](https://github.com/srpadmanabhuni/agentest/pull/1080), Add pass/fail trace pair for T7-002
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #1083](https://github.com/srpadmanabhuni/agentest/pull/1083), Add pass/fail trace pair for T7-005 (negation polarity)
+- [deepthivj-aiml](https://github.com/deepthivj-aiml), [pull request #1084](https://github.com/srpadmanabhuni/agentest/pull/1084), Add injection warning trace pair for T4-012
+- [kr1shhna](https://github.com/kr1shhna), [pull request #1067](https://github.com/srpadmanabhuni/agentest/pull/1067), Cover corrections overwriting earlier values
+- [kr1shhna](https://github.com/kr1shhna), [pull request #1068](https://github.com/srpadmanabhuni/agentest/pull/1068), Cover reasons on every tool call
+- [MaDai66](https://github.com/MaDai66), [pull request #1097](https://github.com/srpadmanabhuni/agentest/pull/1097), Cover timeout compensation with a pass/fail trace pair for T1-012
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #1095](https://github.com/srpadmanabhuni/agentest/pull/1095), Add pass/fail trace pair for T2-010
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #1098](https://github.com/srpadmanabhuni/agentest/pull/1098), Cover the NT-002 token budget at the limit and one token over
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #1099](https://github.com/srpadmanabhuni/agentest/pull/1099), Cover NT-001 at the latency limit and 10 ms over
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #1100](https://github.com/srpadmanabhuni/agentest/pull/1100), Test X-023 when a successful cancellation targets the wrong order
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #1101](https://github.com/srpadmanabhuni/agentest/pull/1101), Test NT-013 at the tool call limit and one call beyond it
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #1107](https://github.com/srpadmanabhuni/agentest/pull/1107), Test NT-003 with one and two human-assisted steps out of four
+- [deepthivj-aiml](https://github.com/deepthivj-aiml), [pull request #1109](https://github.com/srpadmanabhuni/agentest/pull/1109), Add pass/fail trace pair for T7-011 (Spanish refusal matches English)
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

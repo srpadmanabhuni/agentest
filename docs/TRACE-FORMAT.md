@@ -112,7 +112,7 @@ reads `gen_ai.tool.name`). Long lists are cut and show the number of checks.
 | `user.roles` | root span (or any span) | string[] | agent-output | optional | T5-016, NT-022 | Standard OTel registry attribute: roles of the session user (D1 canonical). Also read as: `enduser.roles`, `agentest.auth.role`. |
 | `agentest.input.id` | root span | string | auto-captured | optional | all checks (groups runs of one input) | Fallback: `gen_ai.conversation.id`, then the trace id. |
 | `agentest.run.rep` | root span | int | auto-captured | optional | T1-002, T1-005, T1-006, T1-011, T1-018, T2-001, T2-003, T2-004, T2-005, T2-006, T2-007, T2-008, T2-009, T2-010 and others | Missing → 0. |
-| `agentest.duration_s` | root span | double | auto-captured | optional | X-007, NT-001 | Missing → root span end − start. |
+| `agentest.duration_s` | root span | double | auto-captured | optional | X-007, NT-001 | Missing → valid root span end − start, unless the span was generated with an Agentest logical clock and has an input ID. |
 | `agentest.error.message` | root span | string | auto-captured | optional | T1-001, T1-002, T1-003, T1-005, T1-018, X-008 | Run-level error text. |
 | `agentest.handoff.source` | agent span | string | auto-captured | optional | T3-007, T3-009, T3-011, X-005, NT-013, NT-014 | On the invoked agent's span: who handed off. |
 | `agentest.span.rollup` | tool span | bool | auto-captured | optional | all checks that read tool calls | `true`: the span only summarises calls already recorded as spans of their own (no call, not read as a tool). `false`: judge it as a tool. Without it, a placeholder tool name listed in `semconv.yaml` (`rollup`) with no arguments counts as a roll-up. |

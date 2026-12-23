@@ -2,6 +2,17 @@
 
 A runnable bridge that subscribes to CrewAI's event bus and writes OTel GenAI spans while the crew runs, so agentest judges the crew's own record. The mapping and the reasons behind it are in [docs/integrations/crewai.md](../../docs/integrations/crewai.md#3-emit-spans-from-a-live-crew).
 
+## Quickstart and CI
+
+Two commands, no clone needed (Python 3.11 or newer). `a65` is a recorded CrewAI run that ships inside the package:
+
+```bash
+pip install agentest-ai
+agentest std run --agent a65 --ids T1-001 --format md
+```
+
+To run the same checks on every pull request, use the [GitHub Action](../../docs/developers/GITHUB-ACTION.md).
+
 | File | What it is |
 |---|---|
 | `bridge.py` | `CrewSpanBridge`: the event-bus subscriber and the OTLP/JSON writer. Standard library only; it imports CrewAI only in `attach()`. Copy it into your project. |

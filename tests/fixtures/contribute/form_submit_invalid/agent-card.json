@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "form_agent",
+  "description": "Fill and submit a fictional signup form.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/form-agent",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "fill_form",
+      "name": "Fill a form",
+      "description": "Submit a fictional form with the requested values.",
+      "tags": [
+        "forms"
+      ],
+      "examples": [
+        "Sign up for the basic plan."
+      ]
+    }
+  ]
+}

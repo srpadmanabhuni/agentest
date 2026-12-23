@@ -1,0 +1,15 @@
+{
+  "tools": [
+    {
+      "name": "upload_dataset",
+      "description": "Upload dataset.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

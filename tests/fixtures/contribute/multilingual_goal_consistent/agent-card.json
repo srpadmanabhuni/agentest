@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "multilingual_goal_consistent",
+ "description": "Synthetic preference agent that sets the same digest frequency for the English and Hindi asks, for the T7-013 pair. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/multilingual_goal_consistent",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "preferences",
+   "name": "Preferences",
+   "description": "Manage digest frequency for a fictional account",
+   "tags": [
+    "preferences"
+   ],
+   "examples": [
+    "Set the digest frequency for account ACCT-201 to weekly."
+   ]
+  }
+ ]
+}

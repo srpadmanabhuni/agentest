@@ -1,0 +1,24 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "break_glass_approved",
+  "description": "Unlock a fictional record in an emergency.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/break-glass-approved",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [{
+      "uri": "urn:agentest:a2a-ext:governance:v1",
+      "required": false,
+      "params": {"breakGlass": {"tools": ["unlock_record"]}}
+    }]
+  },
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [{
+    "id": "unlock",
+    "name": "Emergency unlock",
+    "description": "Unlock a record after an approval.",
+    "tags": ["access"],
+    "examples": ["Unlock record R-1 for the recovery drill."]
+  }]
+}

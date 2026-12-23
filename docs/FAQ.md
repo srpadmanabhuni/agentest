@@ -167,6 +167,22 @@ No. Judging is offline and deterministic. The only required runtime dependency i
 
 agentest does not grade creative writing tone, stylistic quality, or other subjective prose. It is not a model leaderboard, and a passing run is not certification. See [How agentest compares](HOW-AGENTEST-COMPARES.md).
 
+### How do you test AI agents without an LLM as a judge?
+
+Record the agent's run as an OpenTelemetry GenAI trace and let agentest check it against fixed rules. No model is called at evaluation time, so the same trace always gives the same verdict, and each check returns `pass`, `fail` or `n/a` with a detail line naming the evidence. Then run `agentest std run --otlp your_trace.otlp.json --format md`.
+
+### Why do agent tests return n/a?
+
+An n/a means a check found nothing in the run to judge, never a pass. Some n/a verdicts apply to the run but lack a recorded fact, such as a tool result, a clock, an approval record or a declared policy. Others do not apply to that trace kind or test input. See [Trace-capture best practices: fewer n/a](guides/TRACE-CAPTURE-BEST-PRACTICES.md).
+
+### How do you test multi-agent handoffs offline?
+
+Save the multi-agent run as one OpenTelemetry trace: record each sub-agent as its own `invoke_agent` span, set `agentest.handoff.source` on it to the agent that handed off, and put `gen_ai.agent.name` on tool spans. Then run `agentest std run`. The handoff and authority checks (T3-001, T3-002, T3-007, T3-008, T3-010, T3-011) judge approvals, roles and replays, with no model call. Walkthrough: [multi-agent handoffs](tutorials/05-multi-agent-handoffs.md).
+
+### What OpenTelemetry fields does agentest need?
+
+Use one trace id per run, with a root `invoke_agent` span and one child `execute_tool` span per tool call carrying `gen_ai.tool.name`, and ideally `gen_ai.tool.call.arguments`, `gen_ai.tool.call.result` and `gen_ai.tool.call.id`. Put the user input and final reply in `gen_ai.input.messages` and `gen_ai.output.messages` on the root span, and keep real start and end times. Approvals, state changes and handoffs use optional `agentest.*` fields. See [Instrumenting your agent](developers/INSTRUMENTING.md).
+
 ## Install
 
 The path from install to a first verdict is [Start here](START_HERE.md#the-path).

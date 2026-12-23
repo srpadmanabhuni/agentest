@@ -1,0 +1,1 @@
+- **Tests:** add pass/fail contribute trace fixtures for NT-016 why-probe validation.
