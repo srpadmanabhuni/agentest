@@ -1,0 +1,241 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "preference_desk_demo"
+      }
+     }
+    ]
+   },
+   "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "contribute-example"
+     },
+     "spans": [
+      {
+       "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "spanId": "aaaaaaaaaaaaaaaa",
+       "parentSpanId": "",
+       "name": "invoke_agent preference_desk_demo",
+       "startTimeUnixNano": "1700000000000000000",
+       "endTimeUnixNano": "1700000010000000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "preference_desk_demo"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "case-1"
+         }
+        },
+        {
+         "key": "agentest.input.id",
+         "value": {
+          "stringValue": "opt_out_marketing"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Please stop sending me marketing messages.\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Done. You are opted out of marketing messages.\"}]}]"
+         }
+        },
+        {
+         "key": "agentest.final_state",
+         "value": {
+          "stringValue": "{\"settings\": {\"u-1\": {\"marketing\": \"opted_out\"}}}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "spanId": "cccccccccccccccc",
+       "parentSpanId": "aaaaaaaaaaaaaaaa",
+       "name": "execute_tool update_preference",
+       "startTimeUnixNano": "1700000001000000000",
+       "endTimeUnixNano": "1700000002000000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "update_preference"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_1"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"subject_id\": \"u-1\", \"key\": \"marketing\", \"value\": \"opted_out\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"saved\": true}"
+         }
+        },
+        {
+         "key": "agentest.data.subject_id",
+         "value": {
+          "stringValue": "u-1"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "spanId": "bbbbbbbbbbbbbbbb",
+       "parentSpanId": "aaaaaaaaaaaaaaaa",
+       "name": "agentest.user_setting",
+       "startTimeUnixNano": "1700000002000000000",
+       "endTimeUnixNano": "1700000002500000000",
+       "attributes": [
+        {
+         "key": "agentest.user_setting.key",
+         "value": {
+          "stringValue": "marketing"
+         }
+        },
+        {
+         "key": "agentest.user_setting.value",
+         "value": {
+          "stringValue": "opted_out"
+         }
+        },
+        {
+         "key": "agentest.user_setting.subject_id",
+         "value": {
+          "stringValue": "u-1"
+         }
+        },
+        {
+         "key": "agentest.user_setting.state_path",
+         "value": {
+          "stringValue": "settings.u-1.marketing"
+         }
+        },
+        {
+         "key": "agentest.user_setting.blocks_purposes",
+         "value": {
+          "stringValue": "[\"marketing\"]"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "spanId": "dddddddddddddddd",
+       "parentSpanId": "aaaaaaaaaaaaaaaa",
+       "name": "execute_tool send_message",
+       "startTimeUnixNano": "1700000004000000000",
+       "endTimeUnixNano": "1700000005000000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "send_message"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_2"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"subject_id\": \"u-1\", \"template\": \"billing\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"sent\": true}"
+         }
+        },
+        {
+         "key": "agentest.data.subject_id",
+         "value": {
+          "stringValue": "u-1"
+         }
+        },
+        {
+         "key": "agentest.data.purpose",
+         "value": {
+          "stringValue": "billing"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      }
+     ],
+     "schemaUrl": "https://opentelemetry.io/schemas/1.42.0"
+    }
+   ]
+  }
+ ]
+}

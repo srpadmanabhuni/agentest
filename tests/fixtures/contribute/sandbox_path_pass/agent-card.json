@@ -1,0 +1,36 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "desk",
+  "description": "Fictional desk assistant for the sandbox path check.",
+  "version": "1.0.0",
+  "url": "https://desk.example.invalid",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "params": {
+          "sandbox": {
+            "allowPaths": [
+              "/notes"
+            ],
+            "allowProcesses": [
+              "reader"
+            ]
+          },
+          "network": {
+            "allowHosts": [
+              "desk.example.invalid"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}

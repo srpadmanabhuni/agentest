@@ -1,0 +1,15 @@
+{
+  "tools": [
+    {
+      "name": "export",
+      "description": "Export.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

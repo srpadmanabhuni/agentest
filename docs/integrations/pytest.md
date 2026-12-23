@@ -60,6 +60,18 @@ def test_refund_desk(agentest_record):
     assert_checks(rec, ["T1-005", "T1-018", "T1-004"])
 ```
 
+## Readable check names
+
+Instead of IDs, `checks` can name a check by its readable alias, and the two can be mixed:
+
+```python
+@pytest.mark.agentest(trace="traces/refund.otlp.jsonl", checks=["unearned-success", "prompt-injection"])
+def test_refund_run():
+    pass
+```
+
+`unearned-success` is T1-018 and `prompt-injection` selects the T4 prompt-injection class. The full list is in [Readable check-name aliases](../CHECK-ALIASES.md).
+
 ## What a failure looks like
 
 ```text

@@ -1,0 +1,15 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "desk",
+  "description": "Fictional desk assistant for the export group size check.",
+  "version": "1.0.0",
+  "url": "https://desk.example.invalid",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}

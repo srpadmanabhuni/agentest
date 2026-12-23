@@ -1,0 +1,35 @@
+{
+  "trace_id": "22222222222222222222222222222222",
+  "root_span_id": "df48792af2c5761a",
+  "partial": false,
+  "configuration": {
+    "config": {
+      "tools": [
+        "lookup_order"
+      ]
+    }
+  },
+  "task": {
+    "prompt": "What is the order status?"
+  },
+  "attempt": {
+    "response_text": "shipped"
+  },
+  "events": [
+    {
+      "seq": 2,
+      "span_id": "db1fc8dc28f8da32",
+      "parent_span_id": "df48792af2c5761a",
+      "kind": "tool_call",
+      "name": "calculator",
+      "status": "error",
+      "metadata": {
+        "arguments": {
+          "order_id": "A-100"
+        },
+        "ok": false,
+        "error": "tool_not_allowed"
+      }
+    }
+  ]
+}

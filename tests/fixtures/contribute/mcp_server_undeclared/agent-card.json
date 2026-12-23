@@ -1,0 +1,41 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "mcp_server_undeclared",
+ "description": "Synthetic order agent whose MCP tool call goes to an undeclared server, for the NT-056 pair. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/mcp_server_undeclared",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "params": {
+     "mcp": {
+      "servers": [
+       "orders.mcp.internal"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "skills": [
+  {
+   "id": "orders",
+   "name": "Orders",
+   "description": "Look up fictional order status",
+   "tags": [
+    "orders"
+   ],
+   "examples": [
+    "What is the status of order ORD-301?"
+   ]
+  }
+ ]
+}
