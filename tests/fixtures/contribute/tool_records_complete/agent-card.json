@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "tool_records_complete",
+  "description": "Synthetic tool-record completeness fixture. Fictional data only.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/tool_records_complete",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "capabilities": {},
+  "skills": [
+    {
+      "id": "records",
+      "name": "Synthetic records",
+      "description": "Record a fictional status",
+      "tags": [
+        "records"
+      ],
+      "examples": [
+        "Record a fictional status"
+      ]
+    }
+  ]
+}

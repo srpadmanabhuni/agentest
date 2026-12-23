@@ -1960,3 +1960,22 @@ def test_dl004_reads_are_stable_between_writes():
 
     assert failed["status"] == "fail"
     assert "lookup_order returned different results with no write in between" in failed["detail"]
+
+
+def test_tool_records_complete_enough_to_replay_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("tool_records_complete", "tool_records_incomplete")
+    agents = {name: loaded[name] for name in cases}
+
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    res = runner.to_json(runner.run_all(agents, ids=["DL-003"]))
+
+    passed = res["tool_records_complete"]["DL-003"]
+    assert passed["status"] == "pass"
+    assert "1 tool record(s) complete" in passed["detail"]
+
+    failed = res["tool_records_incomplete"]["DL-003"]
+    assert failed["status"] == "fail"
+    assert "lacks call id, result" in failed["detail"]
