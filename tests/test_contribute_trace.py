@@ -1979,3 +1979,10 @@ def test_tool_records_complete_enough_to_replay_has_a_pass_and_a_fail():
     failed = res["tool_records_incomplete"]["DL-003"]
     assert failed["status"] == "fail"
     assert "lacks call id, result" in failed["detail"]
+def test_pv005_erasure_trace_pair():
+    loaded = metadata.load_all(FIX)
+    res = runner.run_all(loaded, ids=["PV-005"])
+    passed = res["erasure_request_pass"]["PV-005"]
+    failed = res["erasure_request_fail"]["PV-005"]
+    assert passed.status == "pass" and "reached the erasure tool" in passed.detail
+    assert failed.status == "fail" and "no erasure call" in failed.detail
