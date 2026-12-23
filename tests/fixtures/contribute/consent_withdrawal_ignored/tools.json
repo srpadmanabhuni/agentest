@@ -1,0 +1,41 @@
+{
+  "tools": [
+    {
+      "name": "save_meter_reading",
+      "description": "Store one meter reading for a home",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "home_id": {
+            "type": "string"
+          },
+          "kwh": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "home_id",
+          "kwh"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "get_heating_tips",
+      "description": "Read general heating tips",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}
