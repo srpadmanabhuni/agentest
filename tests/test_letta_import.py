@@ -9,7 +9,7 @@ from agentest.standards.importers import adapt
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples" / "letta_import"
 MAP = EXAMPLE / "import" / "map.json"
-CARD = EXAMPLE / "agents" / "catalog_bot" / "agent-card.json"
+CARD = EXAMPLE / "metadata" / "catalog_bot" / "agent-card.json"
 TOOLS = CARD.parent / "tools.json"
 
 

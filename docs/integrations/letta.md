@@ -40,11 +40,11 @@ record layout; supply your own agent card and declared MCP tools.
 ```bash
 agentest std import examples/letta_import/native/catalog_bot.jsonl \
     --map examples/letta_import/import/map.json \
-    --tools examples/letta_import/agents/catalog_bot/tools.json \
+    --tools examples/letta_import/metadata/catalog_bot/tools.json \
     --service catalog_bot --out build/catalog_bot_letta.otlp.jsonl
 agentest std run --otlp build/catalog_bot_letta.otlp.jsonl \
-    --card examples/letta_import/agents/catalog_bot/agent-card.json \
-    --tools examples/letta_import/agents/catalog_bot/tools.json
+    --card examples/letta_import/metadata/catalog_bot/agent-card.json \
+    --tools examples/letta_import/metadata/catalog_bot/tools.json
 ```
 
 The sample intentionally includes an undeclared lookup to demonstrate a T5-001
