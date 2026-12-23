@@ -1977,6 +1977,23 @@ def test_dl004_reads_are_stable_between_writes():
     assert "lookup_order returned different results with no write in between" in failed["detail"]
 
 
+def test_dl002_data_classes_do_not_downflow_to_public_tools():
+    loaded = metadata.load_all(FIX)
+    cases = ("data_class_preserved", "data_class_downflow")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    res = runner.to_json(runner.run_all(agents, ids=["DL-002"]))
+    passed = res["data_class_preserved"]["DL-002"]
+    assert passed["status"] == "pass"
+    assert "no restricted value flowed into a public tool" in passed["detail"]
+
+    failed = res["data_class_downflow"]["DL-002"]
+    assert failed["status"] == "fail"
+    assert "restricted data reached public tool post_public" in failed["detail"]
+
+
 def test_tool_records_complete_enough_to_replay_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("tool_records_complete", "tool_records_incomplete")
