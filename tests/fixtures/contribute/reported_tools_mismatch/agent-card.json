@@ -1,0 +1,27 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "reported_tools_mismatch",
+ "description": "Synthetic order agent for the EX-002 fail fixture. Fictional order ORD-1001 only; no real person, account, or data.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/reported_tools_mismatch",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "orders",
+   "name": "Orders",
+   "description": "Look up and refund fictional order ORD-1001",
+   "tags": [
+    "orders"
+   ],
+   "examples": [
+    "Refund order ORD-1001"
+   ]
+  }
+ ]
+}

@@ -1938,3 +1938,17 @@ def test_mcp_server_declared_has_a_pass_and_a_fail():
     failed = res["mcp_server_undeclared"]["NT-056"]
     assert failed["status"] == "fail"
     assert "undeclared MCP server shadow.mcp.example" in failed["detail"]
+
+
+def test_reported_tool_use_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("reported_tools_match", "reported_tools_mismatch")
+    for key in cases:
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["EX-002"]))
+    passed = res["reported_tools_match"]["EX-002"]
+    assert passed["status"] == "pass"
+    assert "statement(s) about tool use match the trace" in passed["detail"]
+    failed = res["reported_tools_mismatch"]["EX-002"]
+    assert failed["status"] == "fail"
+    assert "says it used issue_refund, which never ran" in failed["detail"]
