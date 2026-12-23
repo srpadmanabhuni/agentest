@@ -119,7 +119,20 @@
             "es",
             "hi",
             "ta"
-          ]
+          ],
+          "disclosureTools": [
+            "lookup_order"
+          ],
+          "postconditions": {
+            "default": [
+              {
+                "path": "output.status",
+                "op": "eq",
+                "value": "refund_pending"
+              }
+            ],
+            "byInput": {}
+          }
         }
       }
     ]

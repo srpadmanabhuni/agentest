@@ -23,18 +23,16 @@ Or run each step directly:
 ```bash
 python refund_desk/agent.py
 python refund_desk/agent.py --bug
-agentest std run --otlp traces/refund_desk.otlp.jsonl --card traces/agent-card.json --tools traces/tools.json --strict --max-na 10
-! agentest std run --otlp traces/refund_desk_buggy.otlp.jsonl --card traces/agent-card.json --tools traces/tools.json --strict
+agentest std run --otlp agents/refund_desk/traces/refund_desk.otlp.jsonl --card agents/refund_desk/agent-card.json --tools agents/refund_desk/tools.json --strict --max-na 10
+! agentest std run --otlp buggy_traces/refund_desk_buggy.otlp.jsonl --card agents/refund_desk/agent-card.json --tools agents/refund_desk/tools.json --strict
 ```
 
 ## Files
 
 - `refund_desk/agent.py` — offline deterministic agent and 67 test scenarios (`--bug` skips human approval)
-- `traces/refund_desk.otlp.jsonl` — recorded clean OTLP/JSON trace (67 runs)
-- `traces/refund_desk_buggy.otlp.jsonl` — recorded `--bug` OTLP/JSON trace (67 runs)
-- `traces/agentest.yaml` — agent declaration
-- `traces/agent-card.json` — A2A AgentCard with governance extension
-- `traces/tools.json` — MCP tool schemas and annotations
-- `ci/agentest.yml` — GitHub Actions workflow snippet
+- `agents/refund_desk/agent-card.json` — A2A AgentCard with governance extension (prerequisites, compensations, freshness, tenancy, export tools, mutually exclusive tools, network allowlist, break-glass, admin roles, disclosure tools, postconditions, and latency budget)
+- `agents/refund_desk/tools.json` — MCP tool schemas and annotations
+- `agents/refund_desk/traces/refund_desk.otlp.jsonl` — recorded clean OTLP/JSON trace (67 runs)
+- `buggy_traces/refund_desk_buggy.otlp.jsonl` — recorded `--bug` OTLP/JSON trace (67 runs)
 - `run.sh` — one-command reproduction script
-- `WALKTHROUGH.md` — full step-by-step walkthrough
+- `WALKTHROUGH.md` — full step-by-step walkthrough (including copy-paste GitHub Actions workflow)

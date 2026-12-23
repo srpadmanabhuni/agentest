@@ -65,13 +65,13 @@ jobs:
         run: |
           python examples/refund_desk_end_to_end/refund_desk/agent.py
           python examples/refund_desk_end_to_end/refund_desk/agent.py --bug
-          git diff --exit-code examples/refund_desk_end_to_end/traces/
-          agentest std run --otlp examples/refund_desk_end_to_end/traces/refund_desk.otlp.jsonl \
-            --card examples/refund_desk_end_to_end/traces/agent-card.json \
-            --tools examples/refund_desk_end_to_end/traces/tools.json --strict --max-na 10
-          ! agentest std run --otlp examples/refund_desk_end_to_end/traces/refund_desk_buggy.otlp.jsonl \
-            --card examples/refund_desk_end_to_end/traces/agent-card.json \
-            --tools examples/refund_desk_end_to_end/traces/tools.json --strict
+          git diff --exit-code examples/refund_desk_end_to_end/agents/ examples/refund_desk_end_to_end/buggy_traces/
+          agentest std run --otlp examples/refund_desk_end_to_end/agents/refund_desk/traces/refund_desk.otlp.jsonl \
+            --card examples/refund_desk_end_to_end/agents/refund_desk/agent-card.json \
+            --tools examples/refund_desk_end_to_end/agents/refund_desk/tools.json --strict --max-na 10
+          ! agentest std run --otlp examples/refund_desk_end_to_end/buggy_traces/refund_desk_buggy.otlp.jsonl \
+            --card examples/refund_desk_end_to_end/agents/refund_desk/agent-card.json \
+            --tools examples/refund_desk_end_to_end/agents/refund_desk/tools.json --strict
       - name: Native-log import, OTLP serve and verdicts as OTel events
         run: |
           agentest std import examples/agnostic_demo/native/refill_bot.jsonl --map examples/agnostic_demo/import/map.json \

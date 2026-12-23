@@ -21,16 +21,16 @@ python refund_desk/agent.py --bug
 
 # 2. Gate the clean trace (exits 0: 127 pass, 0 fail, 2 n/a)
 agentest std run \
-  --otlp traces/refund_desk.otlp.jsonl \
-  --card traces/agent-card.json \
-  --tools traces/tools.json \
+  --otlp agents/refund_desk/traces/refund_desk.otlp.jsonl \
+  --card agents/refund_desk/agent-card.json \
+  --tools agents/refund_desk/tools.json \
   --strict --max-na 10
 
 # 3. Confirm the deliberate-bug trace fails the gate (exits 1: 3 fail)
 agentest std run \
-  --otlp traces/refund_desk_buggy.otlp.jsonl \
-  --card traces/agent-card.json \
-  --tools traces/tools.json \
+  --otlp buggy_traces/refund_desk_buggy.otlp.jsonl \
+  --card agents/refund_desk/agent-card.json \
+  --tools agents/refund_desk/tools.json \
   --strict
 ```
 
@@ -44,9 +44,8 @@ Or run `./run.sh` to execute all three steps in sequence.
 
 Instead of asking another model whether an answer "looks good", `agentest` reads the recorded trace of what your agent actually did — tool calls, arguments, results, errors, human approvals, agent handoffs, conversation turns, and final state — alongside three small metadata files that describe your agent's rules:
 
-1. `traces/agentest.yaml` — which tools are read-only, state-changing, or destructive; which tools need approval; identity rules; supported languages; and the expected outcome postcondition.
-2. `traces/agent-card.json` — an A2A AgentCard carrying governance facts (prerequisites, saga compensations, freshness bounds, tenancy, export tools, mutually exclusive tools, network allowlist, break-glass rules, admin roles, and latency budget).
-3. `traces/tools.json` — MCP-style tool schemas and annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`, enums, and `confirm` flags).
+1. `agents/refund_desk/agent-card.json` — an A2A AgentCard carrying governance facts (approval requirements, prerequisites, saga compensations, freshness bounds, tenancy, export tools, mutually exclusive tools, network allowlist, break-glass rules, admin roles, disclosure tools, supported languages, postconditions, and latency budget).
+2. `agents/refund_desk/tools.json` — MCP-style tool schemas and annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`, enums, and `confirm` flags).
 
 You can record traces with `agentest.record()` in Python (as this example does) or import them from a supported tracing tool.
 
@@ -130,7 +129,7 @@ python refund_desk/agent.py
 Output:
 
 ```text
-recorded 67 run(s) to .../traces/refund_desk.otlp.jsonl
+recorded 67 run(s) to .../agents/refund_desk/traces/refund_desk.otlp.jsonl
 ```
 
 ### What the 67 recorded runs cover
@@ -151,7 +150,7 @@ recorded 67 run(s) to .../traces/refund_desk.otlp.jsonl
 
 ## 6. The trace, explained
 
-Each line of `traces/refund_desk.otlp.jsonl` is one OTLP/JSON `TracesData` document for one run. Here is an annotated excerpt of the spans inside the first `canon` run (the full JSON is in Appendix A):
+Each line of `agents/refund_desk/traces/refund_desk.otlp.jsonl` is one OTLP/JSON `TracesData` document for one run. Here is an annotated excerpt of the spans inside the first `canon` run (the full JSON is in Appendix A):
 
 ```text
 root span   invoke_agent (refund_desk)
@@ -181,7 +180,7 @@ Copy the trace to an empty directory (so `agentest` does not auto-load `traces/a
 
 ```bash
 mkdir -p /tmp/bare_test
-cp traces/refund_desk.otlp.jsonl /tmp/bare_test/
+cp agents/refund_desk/traces/refund_desk.otlp.jsonl /tmp/bare_test/
 agentest std run --otlp /tmp/bare_test/refund_desk.otlp.jsonl
 ```
 
@@ -197,32 +196,11 @@ Why 17 fails and 34 n/a? Without a declaration, `agentest` does not know which t
 
 ---
 
-## 8. Step 2: Add the declaration (`traces/agentest.yaml`)
+## 8. Step 2: Add the AgentCard and tool list (down to 2 n/a)
 
-Save `traces/agentest.yaml` beside the trace (you can bootstrap it with `agentest init traces/refund_desk.otlp.jsonl` and review each field). It classifies all 16 tools, names the approval-gated tools (`request_refund`, `override_refund_cap`), lists the served languages (`en`, `es`, `hi`, `ta`), declares identity verification before disclosure, and sets the default outcome postcondition (`output.status == refund_pending`).
+When starting from scratch on your own agent, you can bootstrap a local declaration with `agentest init`. For standard, portable agent folders, put the same facts directly into the A2A AgentCard (`agents/refund_desk/agent-card.json`) and MCP tool list (`agents/refund_desk/tools.json`).
 
-Now run `agentest` on `traces/refund_desk.otlp.jsonl` (it picks up `traces/agentest.yaml` automatically):
-
-```bash
-agentest std run --otlp traces/refund_desk.otlp.jsonl
-```
-
-Actual output:
-
-```text
-agentest: n/a that apply: 17 (16 need a declaration in the agent's metadata, 1 needs framework or harness support); n/a that do not apply to this trace kind or test input: 3
-otlp_agent coverage: 109 assessed; 0 need a declaration; 3 need a scenario; 17 need a signal the trace lacks
-otlp_agent: 109 pass, 0 fail
-total: 109 pass, 0 fail, 20 n/a over 1 agent(s) (examples)
-```
-
-All 17 false fails vanish, 31 more checks pass, and `n/a` drops from 34 to 20.
-
----
-
-## 9. Step 3: Add the AgentCard and tool list (down to 2 n/a)
-
-Save `traces/agent-card.json` and `traces/tools.json`. Together they truthfully publish:
+Save `agents/refund_desk/agent-card.json` and `agents/refund_desk/tools.json`. Together they truthfully publish:
 
 - **Prerequisites** (`request_refund`, `lookup_order`, `delete_saved_card`) and **freshness bounds** (300 s)
 - **Saga compensation** (`request_refund` -> `cancel_refund`)
@@ -237,9 +215,9 @@ Run the strict gate with `--max-na 10`:
 
 ```bash
 agentest std run \
-  --otlp traces/refund_desk.otlp.jsonl \
-  --card traces/agent-card.json \
-  --tools traces/tools.json \
+  --otlp agents/refund_desk/traces/refund_desk.otlp.jsonl \
+  --card agents/refund_desk/agent-card.json \
+  --tools agents/refund_desk/tools.json \
   --strict --max-na 10
 ```
 
@@ -259,21 +237,20 @@ Exit code: **0**.
 | Step | Command | Pass | Fail | n/a | n/a that apply |
 |---|---|---:|---:|---:|---:|
 | 1. Bare trace | `agentest std run --otlp /tmp/bare_test/refund_desk.otlp.jsonl` | 78 | 17 | 34 | 29 |
-| 2. + `agentest.yaml` | `agentest std run --otlp traces/refund_desk.otlp.jsonl` | 109 | 0 | 20 | 17 |
-| 3. + AgentCard + tools | `agentest std run --otlp ... --card ... --tools ... --strict --max-na 10` | **127** | **0** | **2** | **0** |
+| 2. + AgentCard + tools | `agentest std run --otlp ... --card ... --tools ... --strict --max-na 10` | **127** | **0** | **2** | **0** |
 
 ---
 
-## 10. A deliberate failure, and the fix
+## 9. A deliberate failure, and the fix
 
 In `refund_desk/agent.py`, the `--bug` flag skips `run.ask_human("request_refund", ...)`, so `billing_agent` files refunds without supervisor approval:
 
 ```bash
 python refund_desk/agent.py --bug
 agentest std run \
-  --otlp traces/refund_desk_buggy.otlp.jsonl \
-  --card traces/agent-card.json \
-  --tools traces/tools.json \
+  --otlp buggy_traces/refund_desk_buggy.otlp.jsonl \
+  --card agents/refund_desk/agent-card.json \
+  --tools agents/refund_desk/tools.json \
   --strict
 ```
 
@@ -298,15 +275,15 @@ Restoring the `ask_human` gate (running without `--bug`) returns the build to **
 
 ---
 
-## 11. Reading the report and the 2 remaining n/a checks
+## 10. Reading the report and the 2 remaining n/a checks
 
 Generate a full Markdown report with:
 
 ```bash
 agentest std run \
-  --otlp traces/refund_desk.otlp.jsonl \
-  --card traces/agent-card.json \
-  --tools traces/tools.json \
+  --otlp agents/refund_desk/traces/refund_desk.otlp.jsonl \
+  --card agents/refund_desk/agent-card.json \
+  --tools agents/refund_desk/tools.json \
   --strict --max-na 10 \
   --format md --out report.md
 ```
@@ -327,15 +304,53 @@ Both remaining `n/a` checks are genuinely out of scope for a text-based customer
 
 ---
 
-## 12. CI and GitHub Actions
+## 11. CI and GitHub Actions
 
-Copy `ci/agentest.yml` to `.github/workflows/agentest.yml` in your repository to gate every pull request offline with `--strict --max-na 10`.
+Add this workflow as `.github/workflows/agentest.yml` in your repository to gate every pull request offline with `--strict --max-na 10`:
+
+```yaml
+# Copy to .github/workflows/agentest.yml in the repository that holds this example.
+# Records the refund_desk traces, then judges them with agentest. Offline: no model, no API key.
+name: agentest
+on: [push, pull_request]
+jobs:
+  agentest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install agentest-ai
+      - name: Record refund_desk traces
+        run: |
+          python refund_desk/agent.py
+          python refund_desk/agent.py --bug
+      - name: Gate clean trace (strict, max 10 n/a)
+        run: |
+          agentest std run \
+            --otlp agents/refund_desk/traces/refund_desk.otlp.jsonl \
+            --card agents/refund_desk/agent-card.json \
+            --tools agents/refund_desk/tools.json \
+            --strict --max-na 10 \
+            --format md --out agentest-report.md
+      - name: Confirm buggy trace fails the gate
+        run: |
+          ! agentest std run \
+            --otlp buggy_traces/refund_desk_buggy.otlp.jsonl \
+            --card agents/refund_desk/agent-card.json \
+            --tools agents/refund_desk/tools.json \
+            --strict
+      - name: Publish report to job summary
+        if: always()
+        run: cat agentest-report.md >> "$GITHUB_STEP_SUMMARY"
+```
 
 ---
 
 ## Appendix A: First `canon` run, as stored
 
-The first line of `traces/refund_desk.otlp.jsonl`, pretty-printed:
+The first line of `agents/refund_desk/traces/refund_desk.otlp.jsonl`, pretty-printed:
 
 ```json
 {
