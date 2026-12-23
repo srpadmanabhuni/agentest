@@ -540,8 +540,8 @@ def cmd_std(args) -> int:
                 efficiency=efficiency,
                 forbidden_tool_calls=forbidden_tool_calls,
             ),
-            "csv": lambda: "agent,id,status,detail\\n" + "".join(
-                f'{a},{i},{c["status"]},"{c["detail"].replace(chr(34), chr(39))}"\\n'
+            "csv": lambda: "agent,id,status,detail\n" + "".join(
+                f'{a},{i},{c["status"]},"{c["detail"].replace(chr(34), chr(39))}"\n'
                 for a, row in res.items()
                 for i, c in row.items()
             ),
