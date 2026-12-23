@@ -1,0 +1,42 @@
+{
+ "tools": [
+  {
+   "name": "lookup_invoice",
+   "description": "Look up one fictional invoice",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "invoice_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "track_parcel",
+   "description": "Track one fictional parcel",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "parcel_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "parcel_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

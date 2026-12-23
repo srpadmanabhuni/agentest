@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "ma_001_bad",
+ "description": "Synthetic help desk where the shipping agent's tool call names the billing agent, for the MA-001 pair. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/ma_001_bad",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "help_desk",
+   "name": "Help desk",
+   "description": "Answer fictional billing and shipping questions",
+   "tags": [
+    "help_desk"
+   ],
+   "examples": [
+    "Check invoice INV-1001 and where parcel PKG-2002 is"
+   ]
+  }
+ ]
+}

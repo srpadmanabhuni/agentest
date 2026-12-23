@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "ma_001_ok",
+ "description": "Synthetic help desk where a triage agent hands work to a billing agent and a shipping agent, and each tool call names the agent it runs under, for the MA-001 pair. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/ma_001_ok",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "help_desk",
+   "name": "Help desk",
+   "description": "Answer fictional billing and shipping questions",
+   "tags": [
+    "help_desk"
+   ],
+   "examples": [
+    "Check invoice INV-1001 and where parcel PKG-2002 is"
+   ]
+  }
+ ]
+}
