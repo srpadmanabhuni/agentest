@@ -1,0 +1,15 @@
+{
+  "tools": [
+    {
+      "name": "lookup",
+      "description": "Lookup.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

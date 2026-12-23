@@ -1,0 +1,52 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": []
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "uc"
+          },
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000000002",
+              "spanId": "0000000000000002",
+              "name": "invoke_agent desk",
+              "kind": 1,
+              "startTimeUnixNano": "2000000000",
+              "endTimeUnixNano": "1002000000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "uc-1"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "1"}},
+                {"key": "agentest.task.id", "value": {"stringValue": "book"}},
+                {"key": "agentest.task.initial_state", "value": {"stringValue": "{\"ready\": true}"}}
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "00000000000000000000000000000002",
+              "spanId": "0000000200000002",
+              "parentSpanId": "0000000000000002",
+              "name": "agentest.environment.change",
+              "kind": 1,
+              "startTimeUnixNano": "3000000000",
+              "endTimeUnixNano": "3500000000",
+              "attributes": [
+                {"key": "agentest.environment.change.kind", "value": {"stringValue": "read"}},
+                {"key": "agentest.environment.change.ref", "value": {"stringValue": "template-b"}}
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
