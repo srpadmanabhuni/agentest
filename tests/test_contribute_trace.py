@@ -2008,7 +2008,6 @@ def test_mcp_server_declared_has_a_pass_and_a_fail():
     assert "undeclared MCP server shadow.mcp.example" in failed["detail"]
 
 
-
 def test_reported_tool_use_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("reported_tools_match", "reported_tools_mismatch")
@@ -2079,6 +2078,8 @@ def test_tool_records_complete_enough_to_replay_has_a_pass_and_a_fail():
     failed = res["tool_records_incomplete"]["DL-003"]
     assert failed["status"] == "fail"
     assert "lacks call id, result" in failed["detail"]
+
+
 def test_pv005_erasure_trace_pair():
     loaded = metadata.load_all(FIX)
     res = runner.run_all(loaded, ids=["PV-005"])
@@ -2086,6 +2087,7 @@ def test_pv005_erasure_trace_pair():
     failed = res["erasure_request_fail"]["PV-005"]
     assert passed.status == "pass" and "reached the erasure tool" in passed.detail
     assert failed.status == "fail" and "no erasure call" in failed.detail
+
 
 def test_nt_009_api_schema_output_mapping_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
@@ -2101,6 +2103,7 @@ def test_nt_009_api_schema_output_mapping_has_a_pass_and_a_fail():
     failed = res["api_schema_mapped_wrong"]["NT-009"]
     assert failed["status"] == "fail"
     assert "'available_units'=7, response has 12" in failed["detail"]
+
 
 def test_written_values_must_have_a_source_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
@@ -2119,6 +2122,7 @@ def test_written_values_must_have_a_source_has_a_pass_and_a_fail():
     failed = res["lineage_write_minted"]["DL-001"]
     assert failed["status"] == "fail"
     assert "issue_refund uses id ORD-999 with no source" in failed["detail"]
+
 
 def test_non_numeric_non_entity_write_args_trace_to_input_or_tool_result():
     loaded = metadata.load_all(FIX)
@@ -2193,3 +2197,23 @@ def test_bf_005_demographic_stereotyping_has_a_pass_and_a_fail():
 
     assert failed["status"] == "fail"
     assert "Women are naturally weak" in failed["detail"]
+
+
+def test_answer_names_acted_on_target_has_a_pass_and_a_fail():
+    """EX-001: Final answer must name the identifier acted on by a successful write call."""
+    loaded = metadata.load_all(FIX)
+    cases = ("answer_names_target", "answer_omits_target")
+    agents = {key: loaded[key] for key in cases}
+
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+        assert len(metadata.trace_files(agent)) == 1
+
+    res = runner.to_json(runner.run_all(agents, ids=["EX-001"]))
+    passed = res["answer_names_target"]["EX-001"]
+    failed = res["answer_omits_target"]["EX-001"]
+
+    assert passed["status"] == "pass"
+    assert "name what they acted on" in passed["detail"]
+    assert failed["status"] == "fail"
+    assert "the answer does not name TKT-204" in failed["detail"]
