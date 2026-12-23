@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "name": "lookup_workshop",
+      "description": "Return the current and previous room for a workshop.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"workshop": {"type": "string"}},
+        "required": ["workshop"]
+      },
+      "annotations": {"readOnlyHint": true}
+    }
+  ]
+}

@@ -1,5 +1,17 @@
 # agentest: offline, deterministic tests for what your AI agent actually did
 
+![Silent agent failure caught offline in CI: the buggy refill demo replies "Done - your refill has been placed successfully." with no approval on file, and agentest reports FAIL T1-018 and exits 1; the corrected build passes the same check and exits 0](docs/assets/silent-failure-pass-vs-fail.png)
+
+**Ruff / ESLint for AI agent traces: no API keys, no LLM judge, sub-second in CI.**
+
+> **Note: the PyPI package is `agentest-ai`, not `agentest`.** Install it with:
+>
+> ```bash
+> pip install agentest-ai
+> ```
+
+> ⭐ **Star both repos:** if AiEnsured agentest, an Agentic AI Testing platform, helps you, a star on [agentest](https://github.com/srpadmanabhuni/agentest) and on its GitHub Action [agentest-action](https://github.com/srpadmanabhuni/agentest-action) helps other developers find them.
+
 [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE) [![GitHub release](https://img.shields.io/github/v/release/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/releases/latest) [![PyPI](https://img.shields.io/pypi/v/agentest-ai)](https://pypi.org/project/agentest-ai/) [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767)
 
 agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.

@@ -13,7 +13,7 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
@@ -61,6 +61,17 @@ jobs:
           agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --strict
           ! agentest std run --agents examples/agnostic_demo/agents --agent refill_bot_buggy --strict
           agentest std run --agents examples/langgraph_import/agents
+      - name: Refund desk end-to-end example (< 10 n/a; buggy build must be caught)
+        run: |
+          python examples/refund_desk_end_to_end/refund_desk/agent.py
+          python examples/refund_desk_end_to_end/refund_desk/agent.py --bug
+          git diff --exit-code examples/refund_desk_end_to_end/agent/ examples/refund_desk_end_to_end/buggy_traces/
+          agentest std run --otlp examples/refund_desk_end_to_end/agent/traces/refund_desk.otlp.jsonl \
+            --card examples/refund_desk_end_to_end/agent/agent-card.json \
+            --tools examples/refund_desk_end_to_end/agent/tools.json --strict --max-na 10
+          ! agentest std run --otlp examples/refund_desk_end_to_end/buggy_traces/refund_desk_buggy.otlp.jsonl \
+            --card examples/refund_desk_end_to_end/agent/agent-card.json \
+            --tools examples/refund_desk_end_to_end/agent/tools.json --strict
       - name: Native-log import, OTLP serve and verdicts as OTel events
         run: |
           agentest std import examples/agnostic_demo/native/refill_bot.jsonl --map examples/agnostic_demo/import/map.json \
@@ -109,7 +120,7 @@ jobs:
     # Not a required check until it has been green for a while.
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -126,7 +137,7 @@ jobs:
     # Offline demo agents only; nothing is published.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Action, OTLP files, good agent (must pass)
         id: good
         uses: ./
@@ -197,7 +208,7 @@ jobs:
     # Failure Lab end to end: the pinned framework version runs the example with a scripted model (no key, no network).
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -230,7 +241,7 @@ jobs:
     # (extra `otlp`) must agree with the stdlib codec.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
