@@ -1923,3 +1923,18 @@ def test_generated_artifact_carries_declared_ai_label():
     assert "1 generated artifact(s) pass" in passed["detail"]
     assert failed["status"] == "fail"
     assert "agentest.artifact.ai_label=None" in failed["detail"]
+
+
+def test_mcp_server_declared_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("mcp_server_declared", "mcp_server_undeclared")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    res = runner.to_json(runner.run_all(agents, ids=["NT-056"]))
+    passed = res["mcp_server_declared"]["NT-056"]
+    assert passed["status"] == "pass"
+    assert "1 MCP tool call(s) on declared servers" in passed["detail"]
+    failed = res["mcp_server_undeclared"]["NT-056"]
+    assert failed["status"] == "fail"
+    assert "undeclared MCP server shadow.mcp.example" in failed["detail"]
