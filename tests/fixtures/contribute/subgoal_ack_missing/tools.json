@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "name": "send_subgoal",
+      "description": "Send a fictional sub-goal message to a delegated worker agent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"message_id": {"type": "string"}},
+        "required": ["message_id"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": false}
+    }
+  ]
+}
