@@ -1,0 +1,10 @@
+{
+  "tools": [
+    {
+      "name": "get_inventory",
+      "description": "Read stock data for a fictional inventory item.",
+      "inputSchema": {"type": "object", "properties": {"itemId": {"type": "string"}}, "required": ["itemId"]},
+      "annotations": {"readOnlyHint": true, "destructiveHint": false}
+    }
+  ]
+}
