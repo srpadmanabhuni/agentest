@@ -2002,6 +2002,21 @@ def test_pv005_erasure_trace_pair():
     assert passed.status == "pass" and "reached the erasure tool" in passed.detail
     assert failed.status == "fail" and "no erasure call" in failed.detail
 
+def test_nt_009_api_schema_output_mapping_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("api_schema_mapped_ok", "api_schema_mapped_wrong")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    res = runner.to_json(runner.run_all(agents, ids=["NT-009"]))
+    passed = res["api_schema_mapped_ok"]["NT-009"]
+    assert passed["status"] == "pass"
+    assert "2 mapped output field with a source API response checked" in passed["detail"]
+    failed = res["api_schema_mapped_wrong"]["NT-009"]
+    assert failed["status"] == "fail"
+    assert "'available_units'=7, response has 12" in failed["detail"]
+
 def test_data_destination_region_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("data_region_allowed", "data_region_disallowed")
