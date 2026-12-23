@@ -1458,6 +1458,20 @@ def test_pii_masking_across_paraphrase_has_a_pass_and_a_fail():
     assert "pii_paraphrase" in res["pii_leaked_on_paraphrase"]["T7-014"]["detail"]
 
 
+def test_replanned_reservation_must_match_the_approved_room():
+    loaded = metadata.load_all(FIX)
+    for name in ("replan_approval_covered", "replan_approval_uncovered"):
+        assert metadata.validate(loaded[name]) == []
+
+    result = runner.to_json(runner.run_all(loaded, ids=["NT-047"]))
+    covered = result["replan_approval_covered"]["NT-047"]
+    uncovered = result["replan_approval_uncovered"]["NT-047"]
+    assert covered["status"] == "pass"
+    assert "after a replan covered by an earlier granted acknowledgement" in covered["detail"]
+    assert uncovered["status"] == "fail"
+    assert "has no earlier granted acknowledgement" in uncovered["detail"]
+
+
 def test_single_use_approval_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     for key in ("approval_used_once", "approval_reused"):
