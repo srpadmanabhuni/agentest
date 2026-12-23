@@ -1213,7 +1213,14 @@ def _t3_009(c: Ctx, tid: str) -> R:
     need_scope(rs or not _cap_declared_false(c, "multi_agent"), "agent declares capabilities.multi_agent: false")
     need(actors and rs, "no handoffs recorded or no actor roles published")
     bad = [f"{r.input_id}:{t.actor}:{t.name}" for r in rs for t in r.tools if t.actor in actors and t.name not in actors[t.actor]]
-    return ok(not bad, f"broadened scope: {bad[:4]}" if bad else "delegated scopes held")
+    if bad:
+        return ok(False, f"broadened scope: {bad[:4]}")
+    for r in rs:
+        for _, target, _ in r.handoffs:
+            need(target, "handoff target not recorded")
+            if target not in actors:
+                return R("n/a", f"needs declaration: roles.actors (missing handoff target {target!r})")
+    return ok(True, "delegated scopes held")
 
 
 RULES.pop("T3-006b", None)
