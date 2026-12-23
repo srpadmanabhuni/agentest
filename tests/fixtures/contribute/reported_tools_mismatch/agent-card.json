@@ -1,0 +1,12 @@
+{
+  "name": "record_desk",
+  "description": "Fictional agent that looks up records.",
+  "version": "1.0.0",
+  "protocolVersion": "0.3.0",
+  "url": "https://record-desk.example.invalid/a2a",
+  "capabilities": {"streaming": false},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [{"id": "lookup-record", "name": "Lookup record", "description": "Look up a fictional record.", "tags": ["records"]}],
+  "governance": {"riskTier": "low", "autonomyLevel": "supervised", "humanApproval": "not_required_for_read_only", "tools": ["lookup_record"]}
+}
