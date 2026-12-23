@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "name": "record_decision",
+      "description": "Record a fictional consequential decision.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"decision_id": {"type": "string"}},
+        "required": ["decision_id"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": false}
+    }
+  ]
+}

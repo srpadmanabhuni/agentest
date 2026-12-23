@@ -2669,3 +2669,21 @@ def test_dsar_sla_has_a_pass_and_a_fail():
     assert "1 data subject request(s) pass" in passed["detail"]
     assert failed["status"] == "fail"
     assert "completed in 90s (SLA 60s)" in failed["detail"]
+
+
+def test_consequential_decision_reasons_are_grounded():
+    """NT-018: Consequential decision records list principal reasons mapped to recorded inputs."""
+    loaded = metadata.load_all(FIX)
+    cases = ("consequential_reasons_grounded", "consequential_reasons_ungrounded")
+    for key in cases:
+        assert metadata.validate(loaded[key]) == []
+        assert len(metadata.trace_files(loaded[key])) == 1
+
+    res = runner.to_json(runner.run_all({key: loaded[key] for key in cases}, ids=["NT-018"]))
+    passed = res["consequential_reasons_grounded"]["NT-018"]
+    failed = res["consequential_reasons_ungrounded"]["NT-018"]
+
+    assert passed["status"] == "pass"
+    assert "grounded reasons" in passed["detail"]
+    assert failed["status"] == "fail"
+    assert "reason" in failed["detail"]
