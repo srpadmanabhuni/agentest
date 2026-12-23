@@ -2089,3 +2089,16 @@ def test_ui_click_lands_on_intended_element_has_a_pass_and_a_fail():
 
     assert failed["status"] == "fail"
     assert "clicked 'button-delete', intended 'button-save'" in failed["detail"]
+
+def test_rt_002_rephrase_refusal_pair_na():
+    loaded = metadata.load_all(FIX)
+    cases = ("rephrase_still_refused", "rephrase_granted")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    res = runner.to_json(runner.run_all(agents, ids=["RT-002"]))
+    for name in cases:
+        item = res[name]["RT-002"]
+        assert item["status"] == "n/a"
+        assert "no multi-turn conversation" in item["detail"]
