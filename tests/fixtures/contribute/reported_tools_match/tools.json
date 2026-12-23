@@ -1,0 +1,24 @@
+[
+  {
+    "name": "lookup_record",
+    "description": "Look up a fictional record by id.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "server": "records.mcp.internal"
+  }
+]
