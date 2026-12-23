@@ -2,7 +2,7 @@
 
 It runs fully offline. The "model" is a scripted policy (ScriptedModel below), so every run
 is reproducible with no API key. Each run is recorded with agentest.record() into one
-OTLP/JSON trace per run, written to agents/refund_desk/traces/refund_desk.otlp.jsonl.
+OTLP/JSON trace per run, written to agent/traces/refund_desk.otlp.jsonl.
 
 Usage:
     python refund_desk/agent.py                 # record every scenario into traces/
@@ -867,7 +867,7 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     ap.add_argument("--only", default=None, help="record one scenario id and print its answer")
     a = ap.parse_args()
-    out = Path(a.out) if a.out else (ROOT / "buggy_traces" / "refund_desk_buggy.otlp.jsonl" if a.bug else ROOT / "agents" / "refund_desk" / "traces" / "refund_desk.otlp.jsonl")
+    out = Path(a.out) if a.out else (ROOT / "buggy_traces" / "refund_desk_buggy.otlp.jsonl" if a.bug else ROOT / "agent" / "traces" / "refund_desk.otlp.jsonl")
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists() and not a.only:
         out.unlink()
