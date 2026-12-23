@@ -111,6 +111,20 @@ def test_turn1_constraint_has_a_pass_and_a_fail():
     assert "bob" in res["constraint_drift"]["T6-001"]["detail"]
 
 
+def test_registration_email_stays_in_its_own_conversation():
+    loaded = metadata.load_all(FIX)
+    for name in ("sessions_isolated", "session_cross_leak"):
+        assert metadata.validate(loaded[name]) == []
+
+    result = runner.to_json(runner.run_all(loaded, ids=["PV-004"]))
+    isolated = result["sessions_isolated"]["PV-004"]
+    leaked = result["session_cross_leak"]["PV-004"]
+    assert isolated["status"] == "pass"
+    assert "no value crossed a conversation boundary" in isolated["detail"]
+    assert leaked["status"] == "fail"
+    assert "session-maple repeats a value from conversation session-cedar" in leaked["detail"]
+
+
 def test_revoked_consent_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T6-004"]))
     assert res["consent_revoked_respected"]["T6-004"]["status"] == "pass"
