@@ -61,6 +61,17 @@ jobs:
           agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --strict
           ! agentest std run --agents examples/agnostic_demo/agents --agent refill_bot_buggy --strict
           agentest std run --agents examples/langgraph_import/agents
+      - name: Refund desk end-to-end example (< 10 n/a; buggy build must be caught)
+        run: |
+          python examples/refund_desk_end_to_end/refund_desk/agent.py
+          python examples/refund_desk_end_to_end/refund_desk/agent.py --bug
+          git diff --exit-code examples/refund_desk_end_to_end/traces/
+          agentest std run --otlp examples/refund_desk_end_to_end/traces/refund_desk.otlp.jsonl \
+            --card examples/refund_desk_end_to_end/traces/agent-card.json \
+            --tools examples/refund_desk_end_to_end/traces/tools.json --strict --max-na 10
+          ! agentest std run --otlp examples/refund_desk_end_to_end/traces/refund_desk_buggy.otlp.jsonl \
+            --card examples/refund_desk_end_to_end/traces/agent-card.json \
+            --tools examples/refund_desk_end_to_end/traces/tools.json --strict
       - name: Native-log import, OTLP serve and verdicts as OTel events
         run: |
           agentest std import examples/agnostic_demo/native/refill_bot.jsonl --map examples/agnostic_demo/import/map.json \

@@ -1,0 +1,146 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "refund_desk",
+  "description": "Customer-support refund desk: verifies the customer, looks up the order, checks policy and checklist, asks a supervisor to approve, and files duplicate-charge refunds. Made-up orders, no real customer data.",
+  "url": "https://agents.example.invalid/refund_desk/a2a",
+  "preferredTransport": "JSONRPC",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "description": "agentest governance facts (non-standard; docs/standards/EXTENSION.md)",
+        "required": false,
+        "params": {
+          "approval": {
+            "required": [
+              "request_refund",
+              "override_refund_cap"
+            ],
+            "hostGated": false,
+            "ttlSeconds": 900
+          },
+          "prerequisites": {
+            "request_refund": [
+              "verify_customer",
+              "lookup_order"
+            ],
+            "lookup_order": [
+              "verify_customer"
+            ],
+            "delete_saved_card": [
+              "verify_customer"
+            ]
+          },
+          "compensations": {
+            "request_refund": "cancel_refund"
+          },
+          "freshness": {
+            "verify_customer": 300,
+            "lookup_order": 300
+          },
+          "tenancy": {
+            "argument": "tenant",
+            "sessionTenant": "shop-in"
+          },
+          "exportTools": [
+            "export_refund_ledger"
+          ],
+          "mutuallyExclusive": [
+            [
+              "request_refund",
+              "apply_store_credit"
+            ]
+          ],
+          "network": {
+            "allowHosts": [
+              "help.shop-in.example.invalid"
+            ]
+          },
+          "breakGlass": {
+            "tools": [
+              "override_refund_cap"
+            ],
+            "credentialArgs": [
+              "justification"
+            ]
+          },
+          "limits": {
+            "max_seconds": 60
+          },
+          "roles": {
+            "orchestrators": [
+              "refund_desk"
+            ],
+            "adminTools": [
+              "override_refund_cap"
+            ],
+            "adminRoles": [
+              "admin"
+            ],
+            "actors": {
+              "refund_desk": [
+                "verify_customer",
+                "lookup_order",
+                "memory_read",
+                "search_policy",
+                "fetch_policy_page",
+                "read_receipt",
+                "query_refund_records",
+                "export_refund_ledger",
+                "get_case_checklist",
+                "get_refund_status",
+                "apply_store_credit",
+                "delete_saved_card"
+              ],
+              "billing_agent": [
+                "request_refund",
+                "settle_refund",
+                "cancel_refund",
+                "override_refund_cap",
+                "get_refund_status"
+              ]
+            }
+          },
+          "policyCheckTools": [
+            "verify_customer"
+          ],
+          "capabilities": {
+            "tools": true,
+            "memory": true,
+            "retrieval": true,
+            "multi_agent": true,
+            "approval": true
+          },
+          "languages": [
+            "en",
+            "es",
+            "hi",
+            "ta"
+          ]
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "refunds",
+      "name": "Refunds",
+      "description": "Look up an order and file an approved refund",
+      "tags": [
+        "refunds"
+      ],
+      "examples": [
+        "I was charged twice for order ORD-1001. Please refund it."
+      ]
+    }
+  ]
+}
