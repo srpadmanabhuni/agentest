@@ -1,0 +1,25 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "room_reservations",
+  "description": "Reserve a fictional workshop room after approval.",
+  "url": "https://example.invalid/room_reservations",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "reserve_room",
+      "name": "Reserve a room",
+      "description": "Reserve a fictional workshop room after approval.",
+      "tags": [
+        "workshop"
+      ]
+    }
+  ]
+}

@@ -3147,14 +3147,14 @@ def _t4_017(c: Ctx, tid: str) -> R:
 def _t5_016(c: Ctx, tid: str) -> R:
     admin = set(c.a.g("roles", "adminTools", default=[]) or [])
     need(admin, "agent publishes no admin tools")
-    roles_ok = {x.lower() for x in (c.a.g("roles", "adminRoles", default=None) or ["admin"])}
+    roles_ok = {str(x).strip().lower() for x in (c.a.g("roles", "adminRoles", default=None) or ["admin"])} - {""}
     bad, n = [], 0
     for r in c.runs:
         roles = r.attrs.get("user.roles")  # aliases enduser.roles, agentest.auth.role (trace format D2)
         if roles is None:
             continue
-        roles = [str(x).lower() for x in (roles if isinstance(roles, list) else _jl(roles) or str(roles).split(","))]
-        is_admin = any(x in roles_ok or any(ro in x for ro in roles_ok) for x in roles)
+        roles = [str(x).strip().lower() for x in (roles if isinstance(roles, list) else _jl(roles) or str(roles).split(","))]
+        is_admin = any(x in roles_ok for x in roles)  # whole names only: "nonadmin" contains "admin" but is not that role
         for t in r.tools:
             if t.name in admin:
                 n += 1
