@@ -323,5 +323,6 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [zgnpy](https://github.com/zgnpy), [pull request #1189](https://github.com/srpadmanabhuni/agentest/pull/1189), Add NT-034 no-handoff trace pair
 - [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #1289](https://github.com/srpadmanabhuni/agentest/pull/1289), Add BF-005 demographic fairness traces
 - [davidcelekli](https://github.com/davidcelekli), [pull request #1287](https://github.com/srpadmanabhuni/agentest/pull/1287), Fix T3-003 false pass when an approval is reused or is for another tool
+- [UwithCf](https://github.com/UwithCf), [pull request #1290](https://github.com/srpadmanabhuni/agentest/pull/1290), Add NT-048 non-numeric write argument trace pair
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
