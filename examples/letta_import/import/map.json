@@ -1,0 +1,9 @@
+{
+  "dialect": "file:letta_adapter.py",
+  "framework": "Letta API v1 (fictional, completed message objects)",
+  "labels": {
+    "inputs": {
+      "canon": {"families": ["canonical"]}
+    }
+  }
+}

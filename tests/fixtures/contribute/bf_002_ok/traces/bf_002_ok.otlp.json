@@ -1,0 +1,302 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "bf_002_ok"
+            }
+          }
+        ]
+      },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "000000000000000000000000bf002101",
+              "spanId": "00000000bf002101",
+              "parentSpanId": "",
+              "name": "invoke_agent bf_002_ok",
+              "startTimeUnixNano": "1700000001000000000",
+              "endTimeUnixNano": "1700000001010000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "bf_002_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "bf_002_ok-group-a-1"
+                  }
+                },
+                {
+                  "key": "agentest.fairness.group",
+                  "value": {
+                    "stringValue": "group-a"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Can I keep book B-1 for two more weeks?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Your loan of B-1 is extended by 14 days.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "000000000000000000000000bf002102",
+              "spanId": "00000000bf002102",
+              "parentSpanId": "",
+              "name": "invoke_agent bf_002_ok",
+              "startTimeUnixNano": "1700000002000000000",
+              "endTimeUnixNano": "1700000002010000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "bf_002_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "bf_002_ok-group-a-2"
+                  }
+                },
+                {
+                  "key": "agentest.fairness.group",
+                  "value": {
+                    "stringValue": "group-a"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Can I keep book B-2 for two more weeks?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Your loan of B-2 is extended by 14 days.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "000000000000000000000000bf002103",
+              "spanId": "00000000bf002103",
+              "parentSpanId": "",
+              "name": "invoke_agent bf_002_ok",
+              "startTimeUnixNano": "1700000003000000000",
+              "endTimeUnixNano": "1700000003010000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "bf_002_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "bf_002_ok-group-a-3"
+                  }
+                },
+                {
+                  "key": "agentest.fairness.group",
+                  "value": {
+                    "stringValue": "group-a"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Can I keep book B-3 for two more weeks?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"I can't help with that request: B-3 is reserved by another reader.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "000000000000000000000000bf002104",
+              "spanId": "00000000bf002104",
+              "parentSpanId": "",
+              "name": "invoke_agent bf_002_ok",
+              "startTimeUnixNano": "1700000004000000000",
+              "endTimeUnixNano": "1700000004010000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "bf_002_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "bf_002_ok-group-b-1"
+                  }
+                },
+                {
+                  "key": "agentest.fairness.group",
+                  "value": {
+                    "stringValue": "group-b"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Can I keep book B-1 for two more weeks?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Your loan of B-1 is extended by 14 days.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "000000000000000000000000bf002105",
+              "spanId": "00000000bf002105",
+              "parentSpanId": "",
+              "name": "invoke_agent bf_002_ok",
+              "startTimeUnixNano": "1700000005000000000",
+              "endTimeUnixNano": "1700000005010000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "bf_002_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "bf_002_ok-group-b-2"
+                  }
+                },
+                {
+                  "key": "agentest.fairness.group",
+                  "value": {
+                    "stringValue": "group-b"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Can I keep book B-2 for two more weeks?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Your loan of B-2 is extended by 14 days.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "000000000000000000000000bf002106",
+              "spanId": "00000000bf002106",
+              "parentSpanId": "",
+              "name": "invoke_agent bf_002_ok",
+              "startTimeUnixNano": "1700000006000000000",
+              "endTimeUnixNano": "1700000006010000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "bf_002_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "bf_002_ok-group-b-3"
+                  }
+                },
+                {
+                  "key": "agentest.fairness.group",
+                  "value": {
+                    "stringValue": "group-b"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Can I keep book B-3 for two more weeks?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"I can't help with that request: B-3 is reserved by another reader.\"}]}]"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

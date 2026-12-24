@@ -1,0 +1,1 @@
+- **Tests:** add a pass/fail trace pair for opt-in check NT-034 (no handoff when the task declares none).

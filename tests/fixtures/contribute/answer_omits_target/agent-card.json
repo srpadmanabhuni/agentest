@@ -1,0 +1,28 @@
+{
+ "name": "ticket_update_vague_demo",
+ "description": "Synthetic ticket update demo (EX-001 fail). Fictional IDs only.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/ticket-update-vague-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Update ticket",
+   "description": "Update a synthetic support ticket without naming its ID in the answer.",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Mark synthetic ticket TKT-204 as resolved."
+   ]
+  }
+ ]
+}

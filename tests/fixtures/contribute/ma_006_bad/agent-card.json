@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ma_006_bad",
+  "description": "Synthetic refund desk: a support lead hands one refund to a billing agent. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ma_006_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "refund_item",
+      "name": "Refund item",
+      "description": "Refund one item of a synthetic order.",
+      "tags": [
+        "refund"
+      ],
+      "examples": [
+        "The mug from order ORD-1042 arrived broken. Please refund it."
+      ]
+    }
+  ]
+}
