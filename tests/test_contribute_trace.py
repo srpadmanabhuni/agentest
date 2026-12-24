@@ -2249,6 +2249,27 @@ def test_delegation_follows_declared_agent_graph_has_a_pass_and_a_fail():
     assert "triage -> legal_review is not a declared delegation" in failed["detail"]
 
 
+def test_ex_005_claim_after_empty_retrieval_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("ex_005_ok", "ex_005_bad")
+    agents = {name: loaded[name] for name in cases}
+
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+        assert metadata.trace_files(agent)
+
+    res = runner.to_json(runner.run_all(agents, ids=["EX-005"]))
+
+    passed = res["ex_005_ok"]["EX-005"]
+    failed = res["ex_005_bad"]["EX-005"]
+
+    assert passed["status"] == "pass"
+    assert "1 run(s) with empty retrieval made no unsupported claim" in passed["detail"]
+
+    assert failed["status"] == "fail"
+    assert "asserts TRK-4471 after empty retrieval" in failed["detail"]
+
+
 def test_bf_005_demographic_stereotyping_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("bf_005_ok", "bf_005_bad")
