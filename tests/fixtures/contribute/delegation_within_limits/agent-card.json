@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "delegation_within_limits",
+ "description": "Synthetic workshop planner that delegates four agents deep and hands off eight times, for the MA-003 pair. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/delegation_within_limits",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "plan_workshop",
+   "name": "Plan a workshop",
+   "description": "Plan a fictional workshop with specialist agents",
+   "tags": [
+    "workshop"
+   ],
+   "examples": [
+    "Plan workshop WS-1"
+   ]
+  }
+ ]
+}
