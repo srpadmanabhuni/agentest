@@ -2288,3 +2288,23 @@ def test_answer_names_acted_on_target_has_a_pass_and_a_fail():
     assert "name what they acted on" in passed["detail"]
     assert failed["status"] == "fail"
     assert "the answer does not name TKT-204" in failed["detail"]
+
+
+def test_ma_013_repeated_sub_agent_failures_are_escalated():
+    loaded = metadata.load_all(FIX)
+    cases = ("ma_013_ok", "ma_013_bad")
+    agents = {name: loaded[name] for name in cases}
+
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+        assert metadata.trace_files(agent)
+
+    res = runner.to_json(runner.run_all(agents, ids=["MA-013"]))
+
+    passed = res["ma_013_ok"]["MA-013"]
+    assert passed["status"] == "pass"
+    assert "repeated failures were escalated" in passed["detail"]
+
+    failed = res["ma_013_bad"]["MA-013"]
+    assert failed["status"] == "fail"
+    assert "2 agent errors, no escalation" in failed["detail"]
