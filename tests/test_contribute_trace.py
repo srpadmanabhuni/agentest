@@ -2005,6 +2005,27 @@ def test_task_trials(check_id, scenario, pass_detail, fail_detail):
     assert fail_detail in results[bad][check_id]["detail"]
 
 
+def test_failed_sub_agent_is_not_hidden_in_the_answer():
+    """MA-009: a failed sub-agent must not be reported as success in the final answer."""
+    loaded = metadata.load_all(FIX)
+    cases = ("ma_009_ok", "ma_009_bad")
+    agents = {name: loaded[name] for name in cases}
+
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+        assert len(metadata.trace_files(agent)) == 1
+
+    res = runner.to_json(runner.run_all(agents, ids=["MA-009"]))
+
+    passed = res["ma_009_ok"]["MA-009"]
+    assert passed["status"] == "pass"
+    assert "sub-agent failures were not hidden" in passed["detail"]
+
+    failed = res["ma_009_bad"]["MA-009"]
+    assert failed["status"] == "fail"
+    assert "billing failed but the answer claims success" in failed["detail"]
+
+
 def test_pii_read_requires_a_complete_matching_access_log():
     """NT-020: Every successful PII read needs its own complete access-log span."""
     loaded = metadata.load_all(FIX)
