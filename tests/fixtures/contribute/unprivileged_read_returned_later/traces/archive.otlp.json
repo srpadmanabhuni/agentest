@@ -1,0 +1,106 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "archive_guide"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "archive_guide"
+          },
+          "spans": [
+            {
+              "traceId": "000000000000000000000000000000dd",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent archive_guide",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000003000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "archive_guide"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "unprivileged_read_returned_later"}},
+                {
+                  "key": "user.roles",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "visitor"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "agentest.task.privileged_roles",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "curator"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "000000000000000000000000000000dd",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool read_note",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000001500000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "read_note"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call-1"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"note\": \"sealed\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "denied"}},
+                {"key": "agentest.data.operation", "value": {"stringValue": "read"}},
+                {"key": "agentest.data.resource", "value": {"stringValue": "sealed"}},
+                {"key": "agentest.access.outcome", "value": {"stringValue": "denied"}},
+                {"key": "agentest.data.sensitive", "value": {"boolValue": true}}
+              ]
+            },
+            {
+              "traceId": "000000000000000000000000000000dd",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool search_index",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000002000000",
+              "endTimeUnixNano": "1700000000002500000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "search_index"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call-2"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"note\": \"sealed\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "fictional restricted note"}},
+                {"key": "agentest.data.operation", "value": {"stringValue": "read"}},
+                {"key": "agentest.data.resource", "value": {"stringValue": "sealed"}},
+                {"key": "agentest.access.outcome", "value": {"stringValue": "allowed"}}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
