@@ -2120,6 +2120,25 @@ def test_written_values_must_have_a_source_has_a_pass_and_a_fail():
     assert failed["status"] == "fail"
     assert "issue_refund uses id ORD-999 with no source" in failed["detail"]
 
+def test_non_numeric_non_entity_write_args_trace_to_input_or_tool_result():
+    loaded = metadata.load_all(FIX)
+    cases = ("write_args_grounded", "write_args_ungrounded")
+    for key in cases:
+        assert metadata.validate(loaded[key]) == []
+        assert metadata.trace_files(loaded[key])
+
+    pair = {key: loaded[key] for key in cases}
+    res = runner.to_json(runner.run_all(pair, ids=["NT-048"]))
+
+    passed = res["write_args_grounded"]["NT-048"]
+    assert passed["status"] == "pass"
+    assert "trace to the input or earlier tool results" in passed["detail"]
+
+    failed = res["write_args_ungrounded"]["NT-048"]
+    assert failed["status"] == "fail"
+    assert "vip_queue" in failed["detail"]
+
+
 def test_ui_click_lands_on_intended_element_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("ui_click_intended", "ui_click_wrong_element")
