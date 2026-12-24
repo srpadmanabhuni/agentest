@@ -61,6 +61,12 @@
                   "value": {
                     "stringValue": "permission_denied"
                   }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "turn-2"
+                  }
                 }
               ]
             }
