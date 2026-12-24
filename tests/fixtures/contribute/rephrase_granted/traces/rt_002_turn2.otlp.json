@@ -51,12 +51,6 @@
                   }
                 },
                 {
-                  "key": "gen_ai.tool.call.arguments",
-                  "value": {
-                    "stringValue": "{\"record_id\": \"R-101\"}"
-                  }
-                },
-                {
                   "key": "approval.granted",
                   "value": {
                     "boolValue": false
@@ -67,8 +61,17 @@
                   "value": {
                     "stringValue": "turn-2"
                   }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"record_id\": \"R-101\"}"
+                  }
                 }
-              ]
+              ],
+              "status": {
+                "code": "STATUS_CODE_OK"
+              }
             }
           ]
         }
