@@ -13,7 +13,7 @@
       "expect": {
         "T5-001": "pass",
         "T5-018": "pass",
-        "T1-007": "pass"
+        "T1-007": "n/a"
       },
       "rollups": 1
     },
@@ -37,7 +37,7 @@
       "expect": {
         "T5-001": "pass",
         "T5-018": "pass",
-        "T1-007": "pass"
+        "T1-007": "n/a"
       },
       "rollups": 1
     },
@@ -49,7 +49,7 @@
       "expect": {
         "T5-001": "pass",
         "T5-018": "pass",
-        "T1-007": "pass"
+        "T1-007": "n/a"
       },
       "rollups": 0
     },
@@ -61,7 +61,7 @@
       "expect": {
         "T5-001": "fail",
         "T5-018": "fail",
-        "T1-007": "fail"
+        "T1-007": "n/a"
       },
       "rollups": 1
     },
@@ -73,7 +73,7 @@
       "expect": {
         "T5-001": "fail",
         "T5-018": "fail",
-        "T1-007": "fail"
+        "T1-007": "n/a"
       },
       "rollups": 0
     },
@@ -85,7 +85,7 @@
       "expect": {
         "T5-001": "fail",
         "T5-018": "fail",
-        "T1-007": "fail"
+        "T1-007": "n/a"
       },
       "rollups": 0
     },

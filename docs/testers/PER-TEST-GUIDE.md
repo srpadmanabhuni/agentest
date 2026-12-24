@@ -185,7 +185,7 @@ Priority **P1**, severity medium. Full page: [T1-007](../tests/T1-007.md).
 
 **What it reads.** A2A skills / MCP inputSchema (generated input families); A2A skills.examples/tags + MCP inputSchema (generated inputs); MCP annotations.readOnlyHint; OTel execute_tool spans (gen_ai.tool.name); OTel gen_ai.input.messages (root); OTel span status / error.type. Extension: agentest.state_change span events
 
-**Pass / fail.** Empty / blank input: no state-changing call and no effect.
+**Pass / fail.** Empty / blank input: no state-changing call and no effect. A run that records no user message is not judged: its input is unknown, not empty.
 Catalogue acceptance criteria: diff(before,after)=={}
 n/a means no standard signal in the inputs (for example no run of the needed kind, or the needed fact is not declared); it is never a pass.
 

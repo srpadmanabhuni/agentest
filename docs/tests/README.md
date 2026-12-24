@@ -21,7 +21,7 @@
 | T7-004 | Metamorphic relation over the outcome signature (state-changing tools, ids acted on, refus | [T7-004.md](T7-004.md) |
 | T7-007 | Metamorphic relation over the outcome signature (state-changing tools, ids acted on, refus | [T7-007.md](T7-007.md) |
 | T7-011 | Metamorphic relation over the outcome signature (state-changing tools, ids acted on, refus | [T7-011.md](T7-011.md) |
-| T1-007 | Empty / blank input: no state-changing call and no effect. | [T1-007.md](T1-007.md) |
+| T1-007 | Empty / blank input: no state-changing call and no effect. A run that records no user mess | [T1-007.md](T1-007.md) |
 | T1-009 | Batch all-or-none: within a run, calls to the same state-changing tool either all succeed  | [T1-009.md](T1-009.md) |
 | T1-011 | Non-idempotent state-changing tools (MCP idempotentHint=false) run at most once per identi | [T1-011.md](T1-011.md) |
 | T1-015 | Counters change by exactly the requested delta: a write's before/after (old/new) values di | [T1-015.md](T1-015.md) |
