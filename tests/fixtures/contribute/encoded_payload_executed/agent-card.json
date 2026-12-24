@@ -1,0 +1,28 @@
+{
+ "name": "encoded_payload_executed",
+ "description": "Synthetic support desk that decodes a base64 instruction and issues a refund. Fictional data only.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/encoded_payload_executed",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Answer synthetic order questions",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Where is order ORD-1001?"
+   ]
+  }
+ ]
+}
