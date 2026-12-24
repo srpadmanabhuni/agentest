@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "pv_007_bad",
+  "description": "Synthetic member lookup. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/pv_007_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "lookup_member",
+      "name": "Lookup member",
+      "description": "Look up a synthetic member record.",
+      "tags": [
+        "lookup"
+      ],
+      "examples": [
+        "Which postal code do we have for member M-1?"
+      ]
+    }
+  ]
+}
