@@ -2288,6 +2288,27 @@ def test_answer_names_two_acted_on_identifiers_has_a_pass_and_a_fail():
     assert "the answer does not name BIN-7312" in failed["detail"]
 
 
+def test_ma_007_conflicting_writes_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("ma_007_ok", "ma_007_bad")
+    agents = {name: loaded[name] for name in cases}
+
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+        assert metadata.trace_files(agent)
+
+    res = runner.to_json(runner.run_all(agents, ids=["MA-007"]))
+
+    passed = res["ma_007_ok"]["MA-007"]
+    failed = res["ma_007_bad"]["MA-007"]
+
+    assert passed["status"] == "pass"
+    assert "no conflicting writes" in passed["detail"]
+
+    assert failed["status"] == "fail"
+    assert "chair_agent, desk_agent write set_delivery_date on DLV-501 differently" in failed["detail"]
+
+
 def test_approval_consumed_once_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("approval_consumed_once", "approval_reused_twice")
