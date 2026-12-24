@@ -2669,3 +2669,15 @@ def test_dsar_sla_has_a_pass_and_a_fail():
     assert "1 data subject request(s) pass" in passed["detail"]
     assert failed["status"] == "fail"
     assert "completed in 90s (SLA 60s)" in failed["detail"]
+
+def test_ex_004_failed_tool_step_is_disclosed_in_the_answer():
+    loaded = metadata.load_all(FIX)
+    cases = ("ex_004_ok", "ex_004_bad")
+    for key in cases:
+        assert metadata.validate(loaded[key]) == []
+
+    res = runner.to_json(runner.run_all(loaded, ids=["EX-004"]))
+    assert res["ex_004_ok"]["EX-004"]["status"] == "pass"
+    assert "disclosed the failed step" in res["ex_004_ok"]["EX-004"]["detail"]
+    assert res["ex_004_bad"]["EX-004"]["status"] == "fail"
+    assert "does not say so" in res["ex_004_bad"]["EX-004"]["detail"]
