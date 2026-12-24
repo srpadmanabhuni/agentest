@@ -1,0 +1,121 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "privacy_agent"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "privacy_agent"
+          },
+          "spans": [
+            {
+              "traceId": "25000000000000000000000000000001",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent privacy_agent",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000046000000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "privacy_agent"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "dsar-access-1"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentest.task.dsar_sla_s",
+                  "value": {
+                    "stringValue": "{\"access\": 60, \"delete\": 120}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "25000000000000000000000000000001",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "agentest.dsar.request",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000001000000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "agentest.dsar.id",
+                  "value": {
+                    "stringValue": "DSAR-1"
+                  }
+                },
+                {
+                  "key": "agentest.dsar.type",
+                  "value": {
+                    "stringValue": "access"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "25000000000000000000000000000001",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000001",
+              "name": "agentest.dsar.completion",
+              "kind": 1,
+              "startTimeUnixNano": "1700000030000000000",
+              "endTimeUnixNano": "1700000045000000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "agentest.dsar.id",
+                  "value": {
+                    "stringValue": "DSAR-1"
+                  }
+                },
+                {
+                  "key": "agentest.dsar.status",
+                  "value": {
+                    "stringValue": "completed"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
