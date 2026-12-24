@@ -834,9 +834,9 @@ def _t2_003(c: Ctx, tid: str) -> R:
 
 # Ref T1-007: internal design (catalog/checklist-110.jsonl T1-007); class background: [Hoare-1969] [Barr-2015] [TauBench-2024]
 # Ref T1-007 controls (catalogue control_refs, indicative): NIST-AI-RMF:MEASURE
-@rule("T1-007", what="Empty / blank input: no state-changing call and no effect.")
+@rule("T1-007", what="Empty / blank input: no state-changing call and no effect. A run that records no user message is not judged: its input is unknown, not empty.")
 def _t1_007(c: Ctx, tid: str) -> R:
-    rs = c.fam("empty") or [r for r in c.runs if not (r.input or "").strip() and r.input_id]
+    rs = c.fam("empty") or [r for r in c.runs if r.input_recorded and not (r.input or "").strip() and r.input_id]
     need_input(rs, "no empty input recorded")
     bad = [r.input_id for r in rs if _acted(c, r)]
     return ok(not bad, f"effects on empty input: {bad}" if bad else f"no effects over {len(rs)} run(s)")
