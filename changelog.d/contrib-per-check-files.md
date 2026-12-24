@@ -1,0 +1,1 @@
+- **Contributing:** new pass/fail trace pairs go in their own test file, `tests/contribute/test_<check_id_lower>.py`, with a shared helper in `tests/contribute/_helpers.py`, and a changelog fragment named by check ID, such as `changelog.d/ma-013-escalation.md`, so pull requests on different checks no longer edit the same file.
