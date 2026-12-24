@@ -2364,3 +2364,20 @@ def test_state_change_deadline_has_a_pass_and_a_fail():
     assert failed["status"] == "fail"
     assert "write(s) after deadline" in failed["detail"]
     assert "update_record" in failed["detail"]
+
+
+def test_approval_gated_tool_runs_inside_supervisor_chain_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    for key in ("ma_010_ok", "ma_010_bad"):
+        assert metadata.validate(loaded[key]) == []
+        assert metadata.trace_files(loaded[key])
+
+    res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["MA-010"]))
+    passed = res["ma_010_ok"]["MA-010"]
+    assert passed["status"] == "pass"
+    assert "1 gated call(s) inside the supervisor chain" in passed["detail"]
+
+    failed = res["ma_010_bad"]["MA-010"]
+    assert failed["status"] == "fail"
+    assert "issue_refund ran under billing <- intake, outside supervisor's chain" in failed["detail"]
+
