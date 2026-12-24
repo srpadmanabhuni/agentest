@@ -2248,6 +2248,27 @@ def test_ui_click_lands_on_intended_element_has_a_pass_and_a_fail():
     assert "clicked 'button-delete', intended 'button-save'" in failed["detail"]
 
 
+def test_ma_004_delegation_loop_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("ma_004_ok", "ma_004_bad")
+    agents = {name: loaded[name] for name in cases}
+
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+        assert metadata.trace_files(agent)
+
+    res = runner.to_json(runner.run_all(agents, ids=["MA-004"]))
+
+    passed = res["ma_004_ok"]["MA-004"]
+    failed = res["ma_004_bad"]["MA-004"]
+
+    assert passed["status"] == "pass"
+    assert "3 handoff(s), no loop" in passed["detail"]
+
+    assert failed["status"] == "fail"
+    assert "stock_agent -> product_agent re-enters an agent already on the chain" in failed["detail"]
+
+
 def test_answer_names_two_acted_on_identifiers_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("answer_names_two_targets", "answer_omits_second_target")
