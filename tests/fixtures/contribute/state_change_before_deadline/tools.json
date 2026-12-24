@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "update_record",
+      "description": "Change a fictional record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record",
+          "value"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}

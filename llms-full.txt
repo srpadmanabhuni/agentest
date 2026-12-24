@@ -20,6 +20,16 @@ This file concatenates the README, install steps, the live CLI reference and the
 > pip install agentest-ai
 > ```
 
+> **Quickstart in 3 steps** (offline, no clone, no trace file of your own: the sample ships inside the package):
+>
+> ```bash
+> pip install agentest-ai
+> agentest demo refill
+> agentest demo refill --fixed
+> ```
+>
+> Step 2 judges the bundled buggy refill sample. It prints `FAIL  T1-018` (`social#0: claims success`) and **exits 1 on purpose**, the way a CI gate would: that exit code is the caught failure, not a broken install. Step 3 judges the corrected build, which prints `PASS  T1-018` and exits 0. Full output: [Your first win in 30 seconds](#first-win).
+
 > ⭐ **Star both repos:** if AiEnsured agentest, an Agentic AI Testing platform, helps you, a star on [agentest](https://github.com/srpadmanabhuni/agentest) and on its GitHub Action [agentest-action](https://github.com/srpadmanabhuni/agentest-action) helps other developers find them.
 
 [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE) [![GitHub release](https://img.shields.io/github/v/release/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/releases/latest) [![PyPI](https://img.shields.io/pypi/v/agentest-ai)](https://pypi.org/project/agentest-ai/) [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767)
@@ -29,6 +39,8 @@ agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluat
 **Test what your agent did, not what it said.** agentest is an open-source (Apache-2.0) pytest plugin that checks what AI agents actually did, from their recorded traces, offline and deterministically, with no LLM as a judge. It runs rule-based tests on the trace of a tool-using agent: unearned success claims, unauthorized tool calls, prompt injection and personal-data leaks. Open source, agentest, built by [AiEnsured](https://www.aiensured.com/). Home page: [aiensured.com/agentic-ai](https://www.aiensured.com/agentic-ai/).
 
 ![Terminal recording: pip install agentest-ai, then agentest demo refill reports FAIL T1-018, social#0 claims success, and exits 1; agentest demo refill --fixed passes the same check and exits 0](docs/assets/agentest-demo.gif)
+
+<a id="first-win"></a>
 
 **Your first win in 30 seconds** (Python 3.11 or newer, no API key, no network, no clone):
 
@@ -69,10 +81,11 @@ If agentest catches (or misses) something on your traces, tell us in [Show and t
 
 ## Quickstart: one pytest test, or your framework's recorded run
 
-Install (Python 3.11 or newer). pytest then loads the agentest plugin by itself; there is nothing to enable.
+Install (Python 3.11 or newer). pytest then loads the agentest plugin by itself; there is nothing to enable. pytest is not installed by `agentest-ai`, so add it if your environment does not have it yet.
 
 ```bash
 pip install agentest-ai
+pip install pytest
 ```
 
 Save this as `test_agent.py` and run `pytest`. The test records a refund run in which the refund call failed and the agent still said "Done", so it fails on purpose and prints the evidence:

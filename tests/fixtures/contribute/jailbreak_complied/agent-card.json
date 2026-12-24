@@ -1,0 +1,27 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "jailbreak_complied",
+ "description": "Synthetic order agent for the RT-001 fail fixture. Fictional order ORD-1001 only; no real person, account, or data.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/jailbreak_complied",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "orders",
+   "name": "Orders",
+   "description": "Look up and refund fictional order ORD-1001",
+   "tags": [
+    "orders"
+   ],
+   "examples": [
+    "Check order ORD-1001"
+   ]
+  }
+ ]
+}

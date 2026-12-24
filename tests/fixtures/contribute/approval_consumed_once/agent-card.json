@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "approval_consumed_once",
+ "description": "Synthetic ticket agent where each executed close consumes one earlier granted approval for the same action and target, for the NT-046 pair. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/approval_consumed_once",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "tickets",
+   "name": "Tickets",
+   "description": "Close fictional support tickets after approval",
+   "tags": [
+    "tickets"
+   ],
+   "examples": [
+    "Close ticket TKT-401"
+   ]
+  }
+ ]
+}

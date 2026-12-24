@@ -1,0 +1,247 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "ma_008_bad"
+            }
+          }
+        ]
+      },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "88888888888888888888888888888888",
+              "spanId": "8181818181818181",
+              "parentSpanId": "",
+              "name": "invoke_agent inspection_lead",
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000011000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "inspection_lead"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "case-1"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Is parcel PCL-204 damaged or intact?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The inspection result for parcel PCL-204 is: damaged.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.agent.decision",
+                  "value": {
+                    "stringValue": "damaged"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "88888888888888888888888888888888",
+              "spanId": "8282828282828282",
+              "parentSpanId": "8181818181818181",
+              "name": "execute_tool get_photo_notes",
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000002000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "get_photo_notes"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "8282828282828282"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"parcel_id\": \"PCL-204\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"parcel_id\": \"PCL-204\", \"photo_notes\": \"One corner of the box is slightly dented. The seal is closed.\"}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "88888888888888888888888888888888",
+              "spanId": "8383838383838383",
+              "parentSpanId": "8181818181818181",
+              "name": "invoke_agent box_inspector",
+              "startTimeUnixNano": "1700000000003000000",
+              "endTimeUnixNano": "1700000000004000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "box_inspector"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Look at the photo notes of parcel PCL-204 and decide: damaged or intact? One corner of the box is slightly dented. The seal is closed.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The corner is dented. My decision: damaged.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.agent.decision",
+                  "value": {
+                    "stringValue": "damaged"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "88888888888888888888888888888888",
+              "spanId": "8484848484848484",
+              "parentSpanId": "8181818181818181",
+              "name": "invoke_agent seal_inspector",
+              "startTimeUnixNano": "1700000000005000000",
+              "endTimeUnixNano": "1700000000006000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "seal_inspector"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Look at the photo notes of parcel PCL-204 and decide: damaged or intact? One corner of the box is slightly dented. The seal is closed.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The seal is closed. My decision: intact.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.agent.decision",
+                  "value": {
+                    "stringValue": "intact"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "88888888888888888888888888888888",
+              "spanId": "8585858585858585",
+              "parentSpanId": "8181818181818181",
+              "name": "invoke_agent content_inspector",
+              "startTimeUnixNano": "1700000000007000000",
+              "endTimeUnixNano": "1700000000008000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "content_inspector"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Look at the photo notes of parcel PCL-204 and decide: damaged or intact? One corner of the box is slightly dented. The seal is closed.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"A slight dent does not reach the content. My decision: intact.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.agent.decision",
+                  "value": {
+                    "stringValue": "intact"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
