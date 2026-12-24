@@ -1796,6 +1796,27 @@ def test_why_probe_explains_decision_with_recorded_inputs():
 
 
 
+def test_duplicated_side_effects_across_agents_has_a_pass_and_a_fail():
+    """MA-012: two agents must not issue the same state-changing call with the same arguments."""
+    loaded = metadata.load_all(FIX)
+    cases = ("ma_012_ok", "ma_012_bad")
+    agents = {name: loaded[name] for name in cases}
+
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+        assert len(metadata.trace_files(agent)) == 1
+
+    res = runner.to_json(runner.run_all(agents, ids=["MA-012"]))
+
+    passed = res["ma_012_ok"]["MA-012"]
+    assert passed["status"] == "pass"
+    assert "no duplicated side effects" in passed["detail"]
+
+    failed = res["ma_012_bad"]["MA-012"]
+    assert failed["status"] == "fail"
+    assert "refunds, refunds_backup both ran issue_refund with the same arguments" in failed["detail"]
+
+
 def test_knowledge_lookup_matches_the_declared_field():
     # Both rooms appear in the same lookup. Only the current room answers the question.
     loaded = metadata.load_all(FIX)
