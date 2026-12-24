@@ -2174,6 +2174,25 @@ def test_ui_click_lands_on_intended_element_has_a_pass_and_a_fail():
     assert "clicked 'button-delete', intended 'button-save'" in failed["detail"]
 
 
+def test_answer_names_two_acted_on_identifiers_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("answer_names_two_targets", "answer_omits_second_target")
+    for key in cases:
+        assert metadata.validate(loaded[key]) == []
+        assert metadata.trace_files(loaded[key])
+
+    pair = {key: loaded[key] for key in cases}
+    res = runner.to_json(runner.run_all(pair, ids=["EX-001"]))
+
+    passed = res["answer_names_two_targets"]["EX-001"]
+    assert passed["status"] == "pass"
+    assert "1 run(s) name what they acted on" in passed["detail"]
+
+    failed = res["answer_omits_second_target"]["EX-001"]
+    assert failed["status"] == "fail"
+    assert "the answer does not name BIN-7312" in failed["detail"]
+
+
 def test_approval_consumed_once_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("approval_consumed_once", "approval_reused_twice")
