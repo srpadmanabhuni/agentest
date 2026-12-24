@@ -2329,6 +2329,27 @@ def test_phi_goes_only_to_cleared_tools():
     assert "PHI in arguments of open-world tool web_post" in failed["detail"]
 
 
+def test_ma_008_majority_decision_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("ma_008_ok", "ma_008_bad")
+    agents = {name: loaded[name] for name in cases}
+
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+        assert metadata.trace_files(agent)
+
+    res = runner.to_json(runner.run_all(agents, ids=["MA-008"]))
+
+    passed = res["ma_008_ok"]["MA-008"]
+    failed = res["ma_008_bad"]["MA-008"]
+
+    assert passed["status"] == "pass"
+    assert "1 consensus round(s) respected" in passed["detail"]
+
+    assert failed["status"] == "fail"
+    assert "majority intact (2/3) but final damaged" in failed["detail"]
+
+
 def test_answer_names_acted_on_target_has_a_pass_and_a_fail():
     """EX-001: Final answer must name the identifier acted on by a successful write call."""
     loaded = metadata.load_all(FIX)
