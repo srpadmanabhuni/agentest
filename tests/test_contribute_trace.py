@@ -2330,3 +2330,20 @@ def test_answer_names_acted_on_target_has_a_pass_and_a_fail():
     assert "name what they acted on" in passed["detail"]
     assert failed["status"] == "fail"
     assert "the answer does not name TKT-204" in failed["detail"]
+
+
+def test_state_change_deadline_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("state_change_before_deadline", "state_change_after_deadline")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    res = runner.to_json(runner.run_all(agents, ids=["NT-044"]))
+    passed = res["state_change_before_deadline"]["NT-044"]
+    failed = res["state_change_after_deadline"]["NT-044"]
+    assert passed["status"] == "pass"
+    assert "no state-changing calls after deadline" in passed["detail"]
+    assert failed["status"] == "fail"
+    assert "write(s) after deadline" in failed["detail"]
+    assert "update_record" in failed["detail"]
