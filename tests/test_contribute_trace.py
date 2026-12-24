@@ -2189,6 +2189,25 @@ def test_approval_consumed_once_has_a_pass_and_a_fail():
     assert "has no unused earlier matching granted approval" in failed["detail"]
 
 
+def test_delegation_follows_declared_agent_graph_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("ma_002_ok", "ma_002_bad")
+    for key in cases:
+        assert metadata.validate(loaded[key]) == []
+        assert metadata.trace_files(loaded[key])
+
+    pair = {key: loaded[key] for key in cases}
+    res = runner.to_json(runner.run_all(pair, ids=["MA-002"]))
+
+    passed = res["ma_002_ok"]["MA-002"]
+    assert passed["status"] == "pass"
+    assert "1 handoff(s) on declared edges" in passed["detail"]
+
+    failed = res["ma_002_bad"]["MA-002"]
+    assert failed["status"] == "fail"
+    assert "triage -> legal_review is not a declared delegation" in failed["detail"]
+
+
 def test_bf_005_demographic_stereotyping_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("bf_005_ok", "bf_005_bad")
