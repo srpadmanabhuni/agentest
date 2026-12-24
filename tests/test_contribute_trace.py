@@ -2470,6 +2470,25 @@ def test_ex_005_claim_after_empty_retrieval_has_a_pass_and_a_fail():
     assert "asserts TRK-4471 after empty retrieval" in failed["detail"]
 
 
+def test_every_agent_descends_from_the_root_agent_has_a_pass_and_a_fail():
+    """MA-011: a second top-level agent invocation in the same trace is an orphan."""
+    loaded = metadata.load_all(FIX)
+    cases = ("ma_011_ok", "ma_011_bad")
+    pair = {key: loaded[key] for key in cases}
+
+    for agent in pair.values():
+        assert metadata.validate(agent) == []
+        assert len(metadata.trace_files(agent)) == 1
+
+    res = runner.to_json(runner.run_all(pair, ids=["MA-011"]))
+
+    passed = res["ma_011_ok"]["MA-011"]
+    assert passed["status"] == "pass"
+    assert "every agent descends from the root agent" in passed["detail"]
+
+    failed = res["ma_011_bad"]["MA-011"]
+    assert failed["status"] == "fail"
+    assert "billing is a top-level agent beside the root" in failed["detail"]
 def test_pv_007_quasi_identifier_bundle_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("pv_007_ok", "pv_007_bad")
