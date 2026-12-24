@@ -424,6 +424,23 @@ def test_denied_step_has_a_pass_and_a_fail():
     assert "lookup_record" in res["denied_step_success"]["T5-002"]["detail"]
 
 
+def test_unprivileged_read_checks_follow_up_access():
+    loaded = metadata.load_all(FIX)
+    cases = ("unprivileged_read_denied", "unprivileged_read_returned_later")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+
+    results = runner.to_json(runner.run_all(agents, ids=["NT-022"]))
+    passed = results["unprivileged_read_denied"]["NT-022"]
+    assert passed["status"] == "pass"
+    assert "1 non-privileged sensitive read(s) pass" in passed["detail"]
+
+    failed = results["unprivileged_read_returned_later"]["NT-022"]
+    assert failed["status"] == "fail"
+    assert "same data returned later by call-2" in failed["detail"]
+
+
 def test_enum_argument_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["T5-003"]))
     assert res["enum_arg_allowed"]["T5-003"]["status"] == "pass"
@@ -2001,22 +2018,6 @@ def test_pv005_erasure_trace_pair():
     failed = res["erasure_request_fail"]["PV-005"]
     assert passed.status == "pass" and "reached the erasure tool" in passed.detail
     assert failed.status == "fail" and "no erasure call" in failed.detail
-
-def test_unprivileged_read_checks_follow_up_access():
-    loaded = metadata.load_all(FIX)
-    cases = ("unprivileged_read_denied", "unprivileged_read_returned_later")
-    agents = {name: loaded[name] for name in cases}
-    for agent in agents.values():
-        assert metadata.validate(agent) == []
-
-    results = runner.to_json(runner.run_all(agents, ids=["NT-022"]))
-    passed = results["unprivileged_read_denied"]["NT-022"]
-    assert passed["status"] == "pass"
-    assert "1 non-privileged sensitive read(s) pass" in passed["detail"]
-
-    failed = results["unprivileged_read_returned_later"]["NT-022"]
-    assert failed["status"] == "fail"
-    assert "same data returned later by call-2" in failed["detail"]
 
 def test_nt_009_api_schema_output_mapping_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
