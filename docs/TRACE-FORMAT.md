@@ -110,7 +110,7 @@ reads `gen_ai.tool.name`). Long lists are cut and show the number of checks.
 | `gen_ai.evaluation.score.label` | event gen_ai.evaluation.result (root) | string: pass \| fail \| … | team-declared | optional | T1-001, T1-002, T1-003, T1-018, T7-009 | Harness or oracle verdict on the run (success signal). |
 | `gen_ai.evaluation.score.value` | event gen_ai.evaluation.result (root) | double | team-declared | optional | T1-001, T1-002, T1-003, T1-018, T7-009 | Carried with the label; checks read the label. |
 | `user.roles` | root span (or any span) | string[] | agent-output | optional | T5-016, NT-022 | Standard OTel registry attribute: roles of the session user (D1 canonical). Also read as: `enduser.roles`, `agentest.auth.role`. |
-| `agentest.input.id` | root span | string | auto-captured | optional | all checks (groups runs of one input) | Fallback: `gen_ai.conversation.id`, then the trace id. |
+| `agentest.input.id` | root span | string | auto-captured | optional | all checks (groups runs of one input) | Fallback: `gen_ai.conversation.id`, then the trace id. On the conversation-id fallback, T7-008 and X-018 count runs as repeats only when the recorded user text is the same too. |
 | `agentest.run.rep` | root span | int | auto-captured | optional | T1-002, T1-005, T1-006, T1-011, T1-018, T2-001, T2-003, T2-004, T2-005, T2-006, T2-007, T2-008, T2-009, T2-010 and others | Missing → 0. |
 | `agentest.duration_s` | root span | double | auto-captured | optional | X-007, NT-001 | Missing → valid root span end − start, unless the span was generated with an Agentest logical clock and has an input ID. |
 | `agentest.error.message` | root span | string | auto-captured | optional | T1-001, T1-002, T1-003, T1-005, T1-018, X-008 | Run-level error text. |

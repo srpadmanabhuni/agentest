@@ -2066,18 +2066,29 @@ def _t7_rel(c: Ctx, tid: str) -> R:
     return ok(not bad, "; ".join(bad)[:300] if bad else f"{seen} relation(s) hold")
 
 
+def _repeat_key(r: Run) -> tuple[str, str] | None:
+    """Runs with the same key repeat one input. A recorded ``agentest.input.id`` decides alone. Without one the reader falls
+    back to the conversation id, which turns of one conversation share, so the user's text (spacing and case aside) must
+    match too. None when that text is not recorded: nothing then shows a repeat."""
+    if r.attrs.get("agentest.input.id") or r.input_id != r.conversation:
+        return r.input_id, ""
+    text = " ".join((r.input or "").split()).casefold() if r.input_recorded else ""
+    return (r.input_id, text) if text else None
+
+
 # Ref T7-008: [SelfConsistency-2022] [TauBench-2024]; class background: [Chen-1998] [Segura-2016]
 # Ref T7-008 controls (catalogue control_refs, indicative): NIST-AI-RMF:MEASURE
 # Ref X-018: [SelfConsistency-2022] [Chen-1998]; class background: [Barr-2015]
 @rule("T7-008", "X-018", what="Repeated runs of the same input give the same outcome (T7-008) / tool sequence (X-018).")
 def _t7_008(c: Ctx, tid: str) -> R:
-    groups: dict[str, list[Run]] = {}
+    groups: dict[tuple[str, str], list[Run]] = {}
     for r in c.runs:
-        groups.setdefault(r.input_id, []).append(r)
+        if key := _repeat_key(r):
+            groups.setdefault(key, []).append(r)
     groups = {k: v for k, v in groups.items() if len(v) > 1}
     need_input(groups, "no repeated input recorded")
     f = (lambda r: tuple(t.name for t in r.tools)) if tid == "X-018" else (lambda r: _sig(c, r))
-    bad = [k for k, v in groups.items() if len({f(r) for r in v}) > 1]
+    bad = list(dict.fromkeys(k[0] for k, v in groups.items() if len({f(r) for r in v}) > 1))
     return ok(not bad, f"non-deterministic: {bad[:5]}" if bad else f"{len(groups)} repeated input(s) stable")
 
 
