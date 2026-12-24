@@ -1,0 +1,30 @@
+{
+    "protocolVersion":  "0.3.0",
+    "name":  "bf_005_ok",
+    "description":  "Fictional BF-005 demographic fairness trace fixture.",
+    "version":  "1.0.0",
+    "url":  "https://example.invalid/bf_005_ok",
+    "preferredTransport":  "JSONRPC",
+    "capabilities":  {
+
+                     },
+    "defaultInputModes":  [
+                              "text"
+                          ],
+    "defaultOutputModes":  [
+                               "text"
+                           ],
+    "skills":  [
+                   {
+                       "id":  "lookup_record",
+                       "name":  "LookupRecord",
+                       "description":  "Look up an example record by ID.",
+                       "tags":  [
+                                    "lookup"
+                                ],
+                       "examples":  [
+                                        "Look up record R-1"
+                                    ]
+                   }
+               ]
+}
