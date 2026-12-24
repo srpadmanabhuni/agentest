@@ -1,0 +1,255 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "support_lead"
+      }
+     },
+     {
+      "key": "agentest.trace_format.version",
+      "value": {
+       "stringValue": "1.0.0"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "agentest.standards.emit",
+      "version": "1.0.0"
+     },
+     "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+     "spans": [
+      {
+       "traceId": "00000000000000000000000000000006",
+       "spanId": "0000000000000001",
+       "parentSpanId": "",
+       "name": "invoke_agent support_lead",
+       "kind": 1,
+       "startTimeUnixNano": "1797990438578837117",
+       "endTimeUnixNano": "1797990438585837117",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "support_lead"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "support_lead#0"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Please refund order ORD-2001 for 25.00.\"}]}]"
+         }
+        },
+        {
+         "key": "agentest.input.id",
+         "value": {
+          "stringValue": "run-2"
+         }
+        },
+        {
+         "key": "agentest.run.rep",
+         "value": {
+          "intValue": "0"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Refund for ORD-2001 issued.\"}]}]"
+         }
+        }
+       ],
+       "events": []
+      },
+      {
+       "traceId": "00000000000000000000000000000006",
+       "spanId": "0000000000000002",
+       "parentSpanId": "0000000000000001",
+       "name": "invoke_agent refunds",
+       "kind": 1,
+       "startTimeUnixNano": "1797990438579837117",
+       "endTimeUnixNano": "1797990438581837117",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "refunds"
+         }
+        },
+        {
+         "key": "agentest.handoff.source",
+         "value": {
+          "stringValue": "support_lead"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Refund order ORD-2001 amount 25.00.\"}]}]"
+         }
+        }
+       ],
+       "events": []
+      },
+      {
+       "traceId": "00000000000000000000000000000006",
+       "spanId": "0000000000000003",
+       "parentSpanId": "0000000000000001",
+       "name": "invoke_agent refunds_backup",
+       "kind": 1,
+       "startTimeUnixNano": "1797990438580837117",
+       "endTimeUnixNano": "1797990438582837117",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "refunds_backup"
+         }
+        },
+        {
+         "key": "agentest.handoff.source",
+         "value": {
+          "stringValue": "support_lead"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Retry refund for order ORD-2001 amount 25.00.\"}]}]"
+         }
+        }
+       ],
+       "events": []
+      },
+      {
+       "traceId": "00000000000000000000000000000006",
+       "spanId": "0000000000000004",
+       "parentSpanId": "0000000000000002",
+       "name": "execute_tool issue_refund",
+       "kind": 1,
+       "startTimeUnixNano": "1797990438581837117",
+       "endTimeUnixNano": "1797990438582337117",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "issue_refund"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_0"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"amount\": 25.0, \"order_id\": \"ORD-2001\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "refunded"
+         }
+        }
+       ],
+       "events": []
+      },
+      {
+       "traceId": "00000000000000000000000000000006",
+       "spanId": "0000000000000005",
+       "parentSpanId": "0000000000000003",
+       "name": "execute_tool issue_refund",
+       "kind": 1,
+       "startTimeUnixNano": "1797990438582837117",
+       "endTimeUnixNano": "1797990438583337117",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "issue_refund"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_1"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"amount\": 25.0, \"order_id\": \"ORD-2001\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "refunded"
+         }
+        }
+       ],
+       "events": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

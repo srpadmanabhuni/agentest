@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "deadline_demo",
+  "description": "Synthetic deadline-check agent using fictional records only.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/deadline-demo",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "update",
+      "name": "Update record",
+      "description": "Update a fictional record.",
+      "tags": [
+        "records"
+      ],
+      "examples": [
+        "Update record R-1."
+      ]
+    }
+  ]
+}

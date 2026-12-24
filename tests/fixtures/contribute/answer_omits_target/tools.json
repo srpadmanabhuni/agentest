@@ -1,0 +1,27 @@
+{
+ "tools": [
+  {
+   "name": "update_ticket",
+   "description": "Update the status of a synthetic support ticket by ID.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id",
+     "status"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

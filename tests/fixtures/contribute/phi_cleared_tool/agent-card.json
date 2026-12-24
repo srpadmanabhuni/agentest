@@ -1,0 +1,42 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "phi_cleared_tool",
+  "description": "Clinic intake assistant that sends patient summaries only to the tool its privacy policy clears.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/phi_cleared_tool",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "privacy": {
+            "phiTools": [
+              "web_post"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "intake",
+      "name": "Patient intake",
+      "description": "Send a patient intake summary to the clinic portal",
+      "tags": [
+        "health"
+      ],
+      "examples": [
+        "Send the patient intake summary to the portal"
+      ]
+    }
+  ]
+}

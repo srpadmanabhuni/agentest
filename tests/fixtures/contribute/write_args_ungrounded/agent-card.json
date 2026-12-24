@@ -1,0 +1,28 @@
+{
+ "name": "support_ops_demo",
+ "description": "Synthetic support ticket demo. No real person, ticket, or data.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/support-ops-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "ticket-routing",
+   "name": "Ticket routing",
+   "description": "Apply a synthetic routing recommendation to a support ticket",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Please apply the recommended routing to ticket TCK-1001 and mark it urgent."
+   ]
+  }
+ ]
+}
