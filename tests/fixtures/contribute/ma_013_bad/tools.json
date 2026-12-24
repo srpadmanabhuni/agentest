@@ -1,0 +1,22 @@
+{
+  "tools": [
+    {
+      "name": "escalate_to_human",
+      "description": "Escalate a failing request to a human reviewer",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}

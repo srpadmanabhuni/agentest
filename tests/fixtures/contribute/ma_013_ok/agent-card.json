@@ -1,0 +1,49 @@
+{
+  "name": "ma_013_ok",
+  "description": "Synthetic supervisor agent that escalates after repeated sub-agent failures. No real person, account, or credential.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ma-013-ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+        "required": false,
+        "params": {
+          "multiAgent": {
+            "supervisor": "supervisor",
+            "delegation": {
+              "supervisor": [
+                "billing"
+              ]
+            },
+            "escalationTools": [
+              "escalate_to_human"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "refund",
+      "name": "Process refund",
+      "description": "Process a synthetic refund request",
+      "tags": [
+        "refund"
+      ],
+      "examples": [
+        "Refund order ORD-1"
+      ]
+    }
+  ]
+}

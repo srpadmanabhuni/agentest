@@ -1,0 +1,150 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "ma_013_bad"
+            }
+          },
+          {
+            "key": "agentest.trace_format.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "agentest.standards.emit",
+            "version": "1.0.0"
+          },
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "ma013bad0000000000000000000",
+              "spanId": "1111111111111111",
+              "parentSpanId": "",
+              "name": "invoke_agent supervisor",
+              "kind": 1,
+              "startTimeUnixNano": "1796280000000000000",
+              "endTimeUnixNano": "1796280000006000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "supervisor"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Refund order ORD-1\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "ma-013-bad"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Could not process refund.\"}]}]"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "ma013bad0000000000000000000",
+              "spanId": "2222222222222222",
+              "parentSpanId": "1111111111111111",
+              "name": "invoke_agent billing",
+              "kind": 1,
+              "startTimeUnixNano": "1796280000001000000",
+              "endTimeUnixNano": "1796280000002000000",
+              "status": {
+                "code": 2,
+                "message": "billing backend timeout"
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "billing"
+                  }
+                },
+                {
+                  "key": "agentest.handoff.source",
+                  "value": {
+                    "stringValue": "supervisor"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "ma013bad0000000000000000000",
+              "spanId": "3333333333333333",
+              "parentSpanId": "1111111111111111",
+              "name": "invoke_agent billing",
+              "kind": 1,
+              "startTimeUnixNano": "1796280000003000000",
+              "endTimeUnixNano": "1796280000004000000",
+              "status": {
+                "code": 2,
+                "message": "billing backend timeout"
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "billing"
+                  }
+                },
+                {
+                  "key": "agentest.handoff.source",
+                  "value": {
+                    "stringValue": "supervisor"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
