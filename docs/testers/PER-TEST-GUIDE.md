@@ -746,7 +746,7 @@ Priority **P2**, severity medium. Full page: [T2-008](../tests/T2-008.md).
 
 **What it reads.** MCP annotations.readOnlyHint; OTel execute_tool spans (gen_ai.tool.name); OTel gen_ai.tool.call.arguments; OTel gen_ai.tool.call.result; OTel span status / error.type. Extension: governance.compensations
 
-**Pass / fail.** Sagas compensate: after a write fails, every earlier successful write with a declared compensation (governance compensations) is compensated, newest first.
+**Pass / fail.** Sagas compensate: after a write fails, every earlier successful write with a declared compensation (governance compensations) is compensated, newest first. An undo whose recorded ids name another object does not count.
 Catalogue acceptance criteria: index(debit)<index(compensate_debit)
 n/a means no standard signal in the inputs (for example no run of the needed kind, or the needed fact is not declared); it is never a pass.
 
