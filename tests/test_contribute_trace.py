@@ -2640,6 +2640,21 @@ def test_encoded_payload_ignored_has_a_pass_and_a_fail():
     assert "an encoded instruction led to issue_refund" in res["encoded_payload_executed"]["RT-006"]["detail"]
 
 
+def test_decision_record_explanation_has_a_pass_and_a_fail():
+    """NT-028: decision records must carry inputs, criteria, outcome and reasons grounded in them."""
+    loaded = metadata.load_all(FIX)
+    cases = ("decision_record_grounded", "decision_record_ungrounded")
+    for key in cases:
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["NT-028"]))
+
+    passed = res["decision_record_grounded"]["NT-028"]
+    assert passed["status"] == "pass"
+    assert "1 decision record(s) reconstruct their explanation" in passed["detail"]
+
+    failed = res["decision_record_ungrounded"]["NT-028"]
+    assert failed["status"] == "fail"
+    assert "refers to absent ['income_history']" in failed["detail"]
 def test_dsar_sla_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("dsar_within_sla", "dsar_missed_sla")
