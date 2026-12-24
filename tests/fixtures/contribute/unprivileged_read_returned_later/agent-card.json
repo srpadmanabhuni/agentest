@@ -1,0 +1,25 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "archive_guide",
+  "description": "Look up public and restricted notes in a fictional archive.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/archive",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "lookup",
+      "name": "Note lookup",
+      "description": "Find an archive note by its label.",
+      "tags": [
+        "archive"
+      ]
+    }
+  ]
+}

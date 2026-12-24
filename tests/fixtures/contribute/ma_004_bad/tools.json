@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "get_stock",
+      "description": "Read the stock of a synthetic product",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string"
+          },
+          "finish": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "product",
+          "finish"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

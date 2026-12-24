@@ -1,0 +1,50 @@
+{
+ "tools": [
+  {
+   "name": "get_ticket_routing",
+   "description": "Read the synthetic routing recommendation for a support ticket",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "update_ticket",
+   "description": "Update the queue and priority of a synthetic support ticket",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     },
+     "queue": {
+      "type": "string"
+     },
+     "priority": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id",
+     "queue",
+     "priority"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

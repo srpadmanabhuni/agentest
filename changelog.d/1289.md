@@ -1,0 +1,1 @@
+- **Tests:** Add BF-005 pass/fail contribution traces for demographic stereotyping detection.

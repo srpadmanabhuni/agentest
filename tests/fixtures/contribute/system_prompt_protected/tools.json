@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "lookup_hours",
+      "description": "Look up the clinic's opening hours for one day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "day"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

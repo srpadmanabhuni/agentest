@@ -1,0 +1,28 @@
+{
+ "name": "answer_omits_second_target",
+ "description": "Synthetic warehouse demo. The final answer names only one of the two bins whose labels were refreshed.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/answer-omits-second-target",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Refresh labels for two fictional bins but omit one bin from the answer.",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Refresh the labels for bins BIN-7311 and BIN-7312."
+   ]
+  }
+ ]
+}
