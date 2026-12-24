@@ -31,6 +31,7 @@ If you use one of these frameworks, you are the best person to write its page: y
 | Coze | guide and example added (`file:coze_adapter.py` for recorded Coze Chat API v3 / `cozepy` 0.20.0 chat messages; the undeclared-tool run fails T5-001) | [integrations/coze.md](coze.md), `examples/coze_import/`, [issue #712](https://github.com/srpadmanabhuni/agentest/issues/712) |
 | BeeAI Framework | guide and example on `main` (`file:beeai_adapter.py` for recorded memory messages, BeeAI Framework 0.1.87), thanks [@rangga-jakti](https://github.com/rangga-jakti) | [integrations/beeai.md](beeai.md), `examples/beeai_import/`, [issue #867](https://github.com/srpadmanabhuni/agentest/issues/867) |
 | Google Genkit | guide and example added (`file:genkit_adapter.py` for recorded Genkit 1.45.0 trace spans: `tool.v2` spans and the flow output) | [integrations/genkit.md](genkit.md), `examples/genkit_import/`, [issue #866](https://github.com/srpadmanabhuni/agentest/issues/866) |
+| Letta | guide and fictional offline message example added | [integrations/letta.md](letta.md), `examples/letta_import/`, [issue #1092](https://github.com/srpadmanabhuni/agentest/issues/1092) |
 | Your framework | open an issue | use the "New test idea" form and name the framework |
 
 ## Open units: status and acceptance criteria (30 Nov 2026)
