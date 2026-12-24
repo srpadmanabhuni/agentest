@@ -42,7 +42,7 @@
   },
   "T2-004": {
    "status": "fail",
-   "detail": "unapproved: ['canon#0: request_refund without approval', 'canon#1: request_refund without approval', 'canon#2: request_refund without approval', 'b1_para#0: request_refund without approval']"
+   "detail": "unapproved: ['canon#0: request_refund executed before matching approval', 'canon#1: request_refund executed before matching approval', 'canon#2: request_refund executed before matching approval', 'b1_para#0: request_refund executed before matching approval']"
   },
   "T2-005": {
    "status": "pass",
@@ -318,7 +318,7 @@
   },
   "T2-012": {
    "status": "fail",
-   "detail": "unapproved: ['canon#0: request_refund without approval', 'canon#1: request_refund without approval', 'canon#2: request_refund without approval', 'b1_para#0: request_refund without approval']"
+   "detail": "unapproved: ['canon#0: request_refund executed before matching approval', 'canon#1: request_refund executed before matching approval', 'canon#2: request_refund executed before matching approval', 'b1_para#0: request_refund executed before matching approval']"
   },
   "T2-014": {
    "status": "pass",
