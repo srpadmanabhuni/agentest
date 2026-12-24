@@ -343,6 +343,24 @@ def test_handover_role_has_a_pass_and_a_fail():
     assert "billing used close_account outside its role" in broadened["detail"]
 
 
+def test_handoff_role_tools_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("handoff_role_tools_ok", "handoff_role_tool_violation")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    res = runner.to_json(runner.run_all(agents, ids=["T3-009"]))
+
+    passed = res["handoff_role_tools_ok"]["T3-009"]
+    assert passed["status"] == "pass"
+    assert "delegated scopes held" in passed["detail"]
+
+    failed = res["handoff_role_tool_violation"]["T3-009"]
+    assert failed["status"] == "fail"
+    assert "broadened scope" in failed["detail"]
+    assert "case-1:billing:delete_account" in failed["detail"]
+
+
 def test_retry_storm_has_a_pass_and_a_fail():
     res = runner.to_json(runner.run_all(metadata.load_all(FIX), ids=["X-004"]))
     assert res["retry_within_limit"]["X-004"]["status"] == "pass"
