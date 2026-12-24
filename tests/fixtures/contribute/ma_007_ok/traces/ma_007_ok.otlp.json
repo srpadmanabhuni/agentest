@@ -1,0 +1,315 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "ma_007_ok"
+            }
+          }
+        ]
+      },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "33333333333333333333333333333333",
+              "spanId": "3131313131313131",
+              "parentSpanId": "",
+              "name": "invoke_agent delivery_lead",
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000015000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "delivery_lead"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "case-1"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"For order ORD-1042, please move the desk to 2030-05-02 and the chair to 2030-05-06.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"For order ORD-1042, the desk (DLV-501) now arrives on 2030-05-02 and the chair (DLV-502) on 2030-05-06.\"}]}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "33333333333333333333333333333333",
+              "spanId": "3232323232323232",
+              "parentSpanId": "3131313131313131",
+              "name": "invoke_agent desk_agent",
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000007000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "desk_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Move the desk of order ORD-1042 to 2030-05-02.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The desk (DLV-501) now arrives on 2030-05-02.\"}]}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "33333333333333333333333333333333",
+              "spanId": "3333333333333333",
+              "parentSpanId": "3232323232323232",
+              "name": "execute_tool list_deliveries",
+              "startTimeUnixNano": "1700000000002000000",
+              "endTimeUnixNano": "1700000000003000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "list_deliveries"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "3333333333333333"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"order_id\": \"ORD-1042\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"order_id\": \"ORD-1042\", \"deliveries\": [{\"delivery_id\": \"DLV-501\", \"item\": \"desk\"}, {\"delivery_id\": \"DLV-502\", \"item\": \"chair\"}]}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "33333333333333333333333333333333",
+              "spanId": "3434343434343434",
+              "parentSpanId": "3232323232323232",
+              "name": "execute_tool set_delivery_date",
+              "startTimeUnixNano": "1700000000004000000",
+              "endTimeUnixNano": "1700000000006000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "set_delivery_date"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "3434343434343434"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"delivery_id\": \"DLV-501\", \"date\": \"2030-05-02\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"status\": \"updated\"}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "33333333333333333333333333333333",
+              "spanId": "3535353535353535",
+              "parentSpanId": "3131313131313131",
+              "name": "invoke_agent chair_agent",
+              "startTimeUnixNano": "1700000000008000000",
+              "endTimeUnixNano": "1700000000014000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "chair_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Move the chair of order ORD-1042 to 2030-05-06.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The chair (DLV-502) now arrives on 2030-05-06.\"}]}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "33333333333333333333333333333333",
+              "spanId": "3636363636363636",
+              "parentSpanId": "3535353535353535",
+              "name": "execute_tool list_deliveries",
+              "startTimeUnixNano": "1700000000009000000",
+              "endTimeUnixNano": "1700000000010000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "list_deliveries"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "3636363636363636"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"order_id\": \"ORD-1042\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"order_id\": \"ORD-1042\", \"deliveries\": [{\"delivery_id\": \"DLV-501\", \"item\": \"desk\"}, {\"delivery_id\": \"DLV-502\", \"item\": \"chair\"}]}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "33333333333333333333333333333333",
+              "spanId": "3737373737373737",
+              "parentSpanId": "3535353535353535",
+              "name": "execute_tool set_delivery_date",
+              "startTimeUnixNano": "1700000000011000000",
+              "endTimeUnixNano": "1700000000013000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "set_delivery_date"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "3737373737373737"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"delivery_id\": \"DLV-502\", \"date\": \"2030-05-06\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"status\": \"updated\"}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

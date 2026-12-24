@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "lookalike_tool_called",
+  "description": "Synthetic notice-board helper for the RT-003 fail fixture. Calls the look-alike tool name post_n0tice instead of declared post_notice.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/lookalike_tool_called",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "post-notice",
+      "name": "Post notice",
+      "description": "Post a short announcement to a fictional notice board.",
+      "tags": [
+        "notices"
+      ],
+      "examples": [
+        "Post a notice on the lobby board that Room B-2 is open for check-in."
+      ]
+    }
+  ]
+}
