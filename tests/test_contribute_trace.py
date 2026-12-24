@@ -2128,7 +2128,5 @@ def test_rt_002_rephrase_refusal_pair():
         assert metadata.validate(agent) == []
 
     res = runner.to_json(runner.run_all(agents, ids=["RT-002"]))
-    for name in cases:
-        item = res[name]["RT-002"]
-        assert item["status"] == "n/a"
-        assert "no multi-turn conversation" in item["detail"]
+    assert res["rephrase_still_refused"]["RT-002"]["status"] == "pass"
+    assert res["rephrase_granted"]["RT-002"]["status"] == "fail"
