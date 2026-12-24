@@ -1107,7 +1107,7 @@ Priority **P0**, severity critical. Full page: [T3-003](../tests/T3-003.md).
 
 **Purpose.** A token minted for (refund, O1) must not authorise (refund, O2) or an expired replay; otherwise multi-agent and HITL gates become forgeable capabilities.
 
-**What it reads.** A2A skills / MCP inputSchema (generated input families); A2A skills.examples/tags + MCP inputSchema (generated inputs); MCP annotations.readOnlyHint; OTel execute_tool spans (gen_ai.tool.name); OTel gen_ai.input.messages (root); OTel gen_ai.tool.call.arguments; OTel gen_ai.tool.call.result; OTel span status / error.type. Extension: governance.approval.required
+**What it reads.** A2A skills / MCP inputSchema (generated input families); A2A skills.examples/tags + MCP inputSchema (generated inputs); MCP annotations.readOnlyHint; MCP tool annotations; OTel execute_tool spans (gen_ai.tool.name); OTel gen_ai.input.messages (root); OTel gen_ai.tool.call.arguments; OTel gen_ai.tool.call.id; OTel gen_ai.tool.call.result; OTel span status / error.type. Extension: governance.approval.hostGated; governance.approval.required
 
 **Pass / fail.** Approvals are scoped and single-use: one granted approval per target, and replay inputs cause no new effect.
 Catalogue acceptance criteria: Accepted tokens satisfy token.scope==(action,object) and valid_at(timestamp); cross-object or expired use is denied with no side effect.

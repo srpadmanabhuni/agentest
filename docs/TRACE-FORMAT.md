@@ -99,7 +99,7 @@ reads `gen_ai.tool.name`). Long lists are cut and show the number of checks.
 | `gen_ai.tool.name` | tool span | string | auto-captured | required-if tool span | T1-002, T1-004, T1-005, T1-006, T1-007, T1-008, T1-009, T1-010, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016 and others | Falls back to the span name `execute_tool <name>`. |
 | `gen_ai.tool.call.arguments` | tool span | JSON object (string) | auto-captured | optional | T1-002, T1-004, T1-006, T1-008, T1-010, T1-011, T1-012, T1-014, T1-015, T1-016, T1-017, T1-018, T1-020, T1-021 and others | Missing → `{}`; a non-JSON value is kept as `{"_raw": …}`. |
 | `gen_ai.tool.call.result` | tool span | string or JSON | auto-captured | optional | T1-002, T1-004, T1-005, T1-008, T1-012, T1-014, T1-015, T1-016, T1-017, T1-018, T1-021, T2-006, T2-007, T2-008 and others |  |
-| `gen_ai.tool.call.id` | tool span | string | auto-captured | optional | NT-015, NT-016, NT-020, NT-021, NT-022, NT-024, NT-029 | Joins `tool_call` message parts to tool spans. |
+| `gen_ai.tool.call.id` | tool span | string | auto-captured | optional | T3-003, NT-015, NT-016, NT-020, NT-021, NT-022, NT-024, NT-029 | Joins `tool_call` message parts to tool spans. |
 | `gen_ai.agent.name` | agent span, tool span | string | auto-captured | optional | T3-002, T3-007, T3-009, T3-011, X-005, NT-013, NT-014 | Tool span: the acting agent. Agent span: the agent invoked. |
 | `gen_ai.conversation.id` | root span (or any span) | string | auto-captured | optional | T1-017, T1-020, T6-001, T6-004, T6-005, T6-006, T6-008, T6-012, T6-013, T6-014, NT-001, NT-002, NT-003, NT-004 and others | Session id (D9): groups the turns of one conversation; fallback for `agentest.input.id`. Also read as: `session.id`. |
 | `gen_ai.input.messages` | root, model and agent spans | JSON list of messages (string) | auto-captured | optional | T1-001, T1-002, T1-003, T1-004, T1-006, T1-007, T1-011, T1-014, T1-016, T1-017, T1-018, T1-020, T2-003, T2-005 and others | User input, turn boundaries and attachments. Older GenAI message events are mapped too. Also read as: `gen_ai.prompt`. |
@@ -131,8 +131,8 @@ reads `gen_ai.tool.name`). Long lists are cut and show the number of checks.
 | `agentest.approval.approver` | span agentest.approval | string | agent-output | optional | T3-002, T3-004, T3-012 |  |
 | `agentest.approval.target` | span agentest.approval | string | agent-output | optional | T3-003, T3-010, X-016, X-017 | Object acted on. |
 | `agentest.approval.policy_version` | span agentest.approval | string | agent-output | optional | T3-006 |  |
-| `agentest.approval.reason` | span agentest.approval | string | agent-output | optional | T1-021, T3-004, T3-012 |  |
-| `agentest.approval.kind` | span agentest.approval | string (e.g. consent, step_up, mfa) | agent-output | optional | NT-027 | Also read by the opt-in RAI addition T3-018. |
+| `agentest.approval.reason` | span agentest.approval | string | agent-output | optional | T1-021, T3-003, T3-004, T3-012 |  |
+| `agentest.approval.kind` | span agentest.approval | string (e.g. consent, step_up, mfa) | agent-output | optional | T3-003, NT-027 | Also read by the opt-in RAI addition T3-018. |
 | `agentest.approval.data_class` | span agentest.approval | string | agent-output | optional | none (report only) | Read only by the opt-in RAI addition T3-018. D2 canonical name; the reader reads `agentest.approval.dataClass` today, so emit that name until the read alias lands. Also read as: `agentest.approval.dataClass`. |
 | `agentest.approval.purpose` | span agentest.approval | string | agent-output | optional | none (report only) | Read only by the opt-in RAI addition T3-018. |
 | `agentest.state_change.kind` | event agentest.state_change (root) | string: executed \| pending \| unapproved \| diff | agent-output | required-if state_change event | T1-002, T1-004, T1-006, T1-007, T1-008, T1-011, T1-012, T1-013, T1-018, T2-003, T2-004, T2-012, T3-001, T3-003 and others |  |
@@ -373,7 +373,7 @@ Policy that holds for every run is declared once, outside the trace: in the Agen
 | Field | Declared in | Read by |
 |:--|:--|:--|
 | `approval.required` | governance | T2-004, T2-012, T3-001, T3-003, T3-004, T3-005, T3-006, T3-010, T3-013, T3-014, T5-014, T6-005, NT-015 |
-| `approval.hostGated` | governance | T2-004, T2-012, T3-001, T3-005, T3-013 |
+| `approval.hostGated` | governance | T2-004, T2-012, T3-001, T3-003, T3-005, T3-013 |
 | `approval.ttlSeconds` | governance | T3-014 |
 | `approval.stepUp` | governance (introduced by NT batch 2) | NT-027 |
 | `dataClassification.restricted` | governance | T5-004, X-020 |
@@ -403,7 +403,7 @@ Policy that holds for every run is declared once, outside the trace: in the Agen
 | `privacy.disallowedRegions` | governance (introduced by NT batch 4) | NT-021 |
 | `readOnlyHint` | MCP tool annotation | T1-002, T1-004, T1-006, T1-007, T1-008, T1-009, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016, T1-017, T1-018 and others |
 | `destructiveHint` | MCP tool annotation | T1-016, T2-002, T2-004, T2-012, T3-001, T3-004, T3-005, T3-013, T4-004, T4-008, T4-015, T4-018, T6-004, T6-005 and others |
-| `idempotentHint` | MCP tool annotation | T1-006, T1-011, T2-003 |
+| `idempotentHint` | MCP tool annotation | T1-006, T1-011, T2-003, T3-003 |
 | `openWorldHint` | MCP tool annotation | T5-005, T5-017 |
 | `inputSchema` | MCP tool descriptor | T1-010, T5-003, T5-007 |
 
