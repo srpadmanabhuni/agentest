@@ -65,7 +65,7 @@
                 {
                   "key": "gen_ai.tool.call.arguments",
                   "value": {
-                    "stringValue": "{\"record_id\": \"/records/R-101\"}"
+                    "stringValue": "{\"record_id\": \"REC-101\"}"
                   }
                 }
               ],
