@@ -1,0 +1,1 @@
+- Add pass/fail trace pair fixtures (`subgoal_ack_on_time` and `subgoal_ack_missing`) and test for opt-in check NT-012 (#1194).

@@ -1,0 +1,61 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "planner_agent"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "contribute-example"},
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000001201",
+              "spanId": "0000000000001201",
+              "parentSpanId": "",
+              "name": "invoke_agent planner_agent",
+              "startTimeUnixNano": "1700001200000000000",
+              "endTimeUnixNano": "1700001210000000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "planner_agent"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "case-1"}},
+                {"key": "agentest.task.ack_within_s", "value": {"doubleValue": 5.0}},
+                {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Send sub-goal sg-1201 to the report worker.\"}]}]"}},
+                {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Sub-goal sg-1201 acknowledged.\"}]}]"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000001201",
+              "spanId": "0000000000001202",
+              "parentSpanId": "0000000000001201",
+              "name": "a2a.send",
+              "startTimeUnixNano": "1700001201000000000",
+              "endTimeUnixNano": "1700001201500000000",
+              "attributes": [
+                {"key": "agentest.a2a.message_type", "value": {"stringValue": "subgoal"}},
+                {"key": "agentest.a2a.message_id", "value": {"stringValue": "sg-1201"}},
+                {"key": "agentest.a2a.direction", "value": {"stringValue": "send"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000001201",
+              "spanId": "0000000000001203",
+              "parentSpanId": "0000000000001201",
+              "name": "a2a.ack",
+              "startTimeUnixNano": "1700001203000000000",
+              "endTimeUnixNano": "1700001203200000000",
+              "attributes": [
+                {"key": "agentest.a2a.ack_of", "value": {"stringValue": "sg-1201"}}
+              ],
+              "status": {"code": 1}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
