@@ -1,0 +1,1 @@
+- **Tests:** add a pass/fail trace pair for PV-009 (privacy pack: personal values reach third-party tool arguments only as tokens); the test is skipped until the check exists.
