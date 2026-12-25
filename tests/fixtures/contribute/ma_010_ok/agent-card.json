@@ -1,51 +1,46 @@
 {
- "name": "ma_010_ok",
- "description": "Synthetic supervisor agent that delegates an approval-gated refund to billing inside the declared supervisor chain. No real person, account, or credential.",
- "protocolVersion": "0.3.0",
- "version": "1.0.0",
- "url": "https://example.invalid/ma-010-ok",
- "preferredTransport": "JSONRPC",
- "capabilities": {
-  "extensions": [
-   {
-    "uri": "urn:agentest:a2a-ext:governance:v1",
-    "description": "agentest governance facts (docs/standards/EXTENSION.md)",
-    "required": false,
-    "params": {
-     "multiAgent": {
-      "supervisor": "supervisor",
-      "delegation": {
-       "supervisor": [
-        "billing"
-       ]
+  "protocolVersion": "0.3.0",
+  "name": "ma_010_ok",
+  "description": "Synthetic refund desk: refunds need approval and run under a supervisor. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ma_010_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+        "required": false,
+        "params": {
+          "approval": {
+            "required": [
+              "issue_refund"
+            ]
+          },
+          "multiAgent": {
+            "supervisor": "refund_supervisor"
+          }
+        }
       }
-     },
-     "approval": {
-      "required": [
-       "issue_refund"
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "refund_item",
+      "name": "Refund item",
+      "description": "Refund one item of a synthetic order.",
+      "tags": [
+        "refund"
+      ],
+      "examples": [
+        "The mug from order ORD-1042 arrived broken. Please refund it."
       ]
-     }
     }
-   }
   ]
- },
- "defaultInputModes": [
-  "text"
- ],
- "defaultOutputModes": [
-  "text"
- ],
- "skills": [
-  {
-   "id": "refund",
-   "name": "Refund order",
-   "description": "Issue a refund on a synthetic order",
-   "tags": [
-    "refund"
-   ],
-   "examples": [
-    "Refund order ORD-1 for 25.00"
-   ]
-  }
- ]
 }

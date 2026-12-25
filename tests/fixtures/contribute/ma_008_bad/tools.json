@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "get_photo_notes",
+      "description": "Read the photo notes of a synthetic parcel",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parcel_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "parcel_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

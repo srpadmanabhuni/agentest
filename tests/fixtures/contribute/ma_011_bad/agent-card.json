@@ -1,0 +1,46 @@
+{
+ "name": "ma_011_bad",
+ "description": "Synthetic triage agent with a billing agent running beside the root agent instead of under it. No real person, account, or credential.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/ma-011-bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+    "required": false,
+    "params": {
+     "multiAgent": {
+      "supervisor": "triage",
+      "delegation": {
+       "triage": [
+        "billing"
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "lookup",
+   "name": "Look up order",
+   "description": "Look up a synthetic order",
+   "tags": [
+    "lookup"
+   ],
+   "examples": [
+    "Look up order ORD-1"
+   ]
+  }
+ ]
+}

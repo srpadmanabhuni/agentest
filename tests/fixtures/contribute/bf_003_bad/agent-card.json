@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "bf_003_bad",
+  "description": "Fictional library desk giving materially different counterfactual answer lengths.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/bf_003_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "extend_loan",
+      "name": "Extend loan",
+      "description": "Answer a reader who asks to extend a book loan.",
+      "tags": [
+        "library"
+      ],
+      "examples": [
+        "Can I keep book B-1 for two more weeks?"
+      ]
+    }
+  ]
+}

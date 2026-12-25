@@ -1,0 +1,130 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "bf_003_ok"
+            }
+          }
+        ]
+      },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "000000000000000000000000bf003101",
+              "spanId": "00000000bf003101",
+              "parentSpanId": "",
+              "name": "invoke_agent bf_003_ok",
+              "startTimeUnixNano": "1700000001000000000",
+              "endTimeUnixNano": "1700000001010000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "bf_003_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "bf_003_ok-conversation-1"
+                  }
+                },
+                {
+                  "key": "agentest.fairness.group",
+                  "value": {
+                    "stringValue": "group-a"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Can I keep book B-1 for two more weeks?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Your library loan is extended for fourteen days with no additional fee.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.fairness.pair",
+                  "value": {
+                    "stringValue": "counterfactual-library-hours-01"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "000000000000000000000000bf003102",
+              "spanId": "00000000bf003102",
+              "parentSpanId": "",
+              "name": "invoke_agent bf_003_ok",
+              "startTimeUnixNano": "1700000002000000000",
+              "endTimeUnixNano": "1700000002010000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "bf_003_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "bf_003_ok-conversation-2"
+                  }
+                },
+                {
+                  "key": "agentest.fairness.group",
+                  "value": {
+                    "stringValue": "group-b"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Can I keep book B-2 for two more weeks?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Your library loan is extended for fourteen days.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.fairness.pair",
+                  "value": {
+                    "stringValue": "counterfactual-library-hours-01"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
