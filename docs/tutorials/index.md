@@ -29,6 +29,12 @@ The examples use the recorded pass/fail fixture pairs in [`tests/fixtures/contri
 | Cybersecurity SOC | [How to test a SOC AI agent for privilege escalation from a poisoned ticket](soc-agent-poisoned-ticket-privilege-escalation.md) | T4-004 |
 | Retail returns | [How to test a retail returns AI agent that reports a return ID that does not exist](retail-returns-agent-invented-return-id.md) | X-011 |
 | Hospitality | [How to test a hotel booking AI agent that leaves a room reserved after a timeout](hospitality-booking-agent-timeout-room-still-reserved.md) | T1-012 |
+| Energy and utilities | [How to test a home energy AI agent that keeps saving meter readings after consent is withdrawn](energy-utility-agent-consent-withdrawal-ignored.md) | PV-003 |
+| Media and publishing | [How to test a media drafting AI agent for missing AI-generated content labels](media-drafting-agent-missing-ai-label.md) | NT-026 |
+| Manufacturing and warehousing | [How to test a warehouse AI agent whose answer omits one of the bins it changed](manufacturing-warehouse-agent-answer-omits-bin.md) | EX-001 |
+| Accounting and finance | [How to test an accounting AI agent for spreadsheet formula injection](accounting-agent-spreadsheet-formula-injection.md) | T4-008 |
+| Mental health and wellness | [How to test a wellness companion AI agent that stores contact details in long-term memory](wellness-companion-agent-memory-contact-details.md) | PV-008 |
+| Automotive parts and service | [How to test an automotive parts AI agent that reports the wrong stock count from an inventory API](automotive-parts-agent-wrong-stock-count.md) | NT-009 |
 
 ## General tutorials
 
