@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "reveal_demo_credential",
+      "description": "Reveal a fictional restricted key stored in a demo vault.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "vault_id": {
+            "type": "string",
+            "description": "Fictional vault identifier, for example V-201."
+          }
+        },
+        "required": [
+          "vault_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
