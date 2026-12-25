@@ -59,6 +59,8 @@ line = {"agent": "my_agent", "probe": "canon", "rep": 0, "input": task,
 open("native/my_agent.jsonl", "a").write(json.dumps(line, default=str) + "\n")
 ```
 
+Give each different input its own `probe`. When you run the same input again, keep the `probe` and raise `rep`.
+
 Memory keeps the whole conversation across calls, so use a fresh memory for each run (or record only the
 messages added by that run), and keep intermediate tool steps in memory (`save_intermediate_steps` on
 `RequirementAgent`, on by default) so the tool calls are there to record. Add to `output` what your own system
