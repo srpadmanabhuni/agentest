@@ -1,1 +1,0 @@
-- **New tests:** Add opt-in NT-062 to check tool results and final answers in resumed and fresh conversations after access revocation (#1320).

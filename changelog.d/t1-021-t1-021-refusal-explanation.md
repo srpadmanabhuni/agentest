@@ -1,1 +1,0 @@
-- **Tests:** add a pass/fail trace pair for T1-021 (a refusal gives the specific reason and names the declared escalation route) (#1335).

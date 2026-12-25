@@ -1,1 +1,0 @@
-- **Checks:** match English filler before completion verbs (`I've gone ahead and cancelled...`), bare past-tense verbs followed by claim nouns (`Cancelled booking BK-9...`, `Shipped order A-17...`), and completion idioms (`Your payment went through`, `Order A-17 is on its way`) in `_claims_success` (#740).

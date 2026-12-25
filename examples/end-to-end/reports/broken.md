@@ -1,4 +1,4 @@
-# agentest 3.10.1 report (examples mode)
+# agentest 3.10.2 report (examples mode)
 
 **n/a by what is missing:** n/a that apply: 0; n/a that do not apply to this trace kind or test input: 1.
 

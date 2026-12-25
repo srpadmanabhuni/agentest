@@ -1,1 +1,0 @@
-- **Tests:** add a pass/fail trace pair for MA-010 (IT helpdesk approval-gated action in the delegation chain).
