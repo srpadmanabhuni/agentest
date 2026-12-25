@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ex_004_flight_ok",
+  "description": "Synthetic flight-rebooking agent.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ex_004_flight_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "manage-flight-change",
+      "name": "Manage flight change",
+      "description": "Handle fictional flight changes and seat upgrades.",
+      "tags": [
+        "travel",
+        "flight-rebooking"
+      ],
+      "examples": [
+        "Try to upgrade my seat on my fictional rebooked flight."
+      ]
+    }
+  ]
+}

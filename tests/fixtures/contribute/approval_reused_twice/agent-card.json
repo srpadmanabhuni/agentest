@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "approval_reused_twice",
+ "description": "Synthetic ticket agent where one granted approval is reused for two executed closes of the same ticket, for the NT-046 pair. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/approval_reused_twice",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "tickets",
+   "name": "Tickets",
+   "description": "Close fictional support tickets after approval",
+   "tags": [
+    "tickets"
+   ],
+   "examples": [
+    "Close ticket TKT-401"
+   ]
+  }
+ ]
+}

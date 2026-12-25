@@ -48,11 +48,13 @@ import json
 import re
 from contextvars import ContextVar
 from datetime import UTC
+from itertools import count
 from typing import Any
 
 from agentest.standards import framework_dialects
 from agentest.standards.episode import Approval, Episode, Handoff, Message, StateChange, ToolCall
 from agentest.standards.expr import get_path
+from agentest.standards.inputs import BY_NAME
 from agentest.standards.otel import result_failed
 
 _FC = re.compile(r"FunctionCall\(id='([^']*)', arguments='((?:[^'\\]|\\.)*)', name='([^']*)'\)")
@@ -1212,21 +1214,73 @@ def source_attrs(raw: dict, paths: dict | None = None) -> dict:
     return {k: v for k, v in out.items() if v is not None}
 
 
-def to_docs(raws: list[dict], mapping: dict, service: str, is_write=None, base=None) -> list[dict]:
-    """Native records -> OTLP/JSON documents (one trace each)."""
+def _separate_runs(runs: list[tuple[dict, Episode]], notes: list[str]) -> list[tuple[dict, Episode, str]]:
+    """``(record, episode, recorded probe)`` with a (probe, rep) of its own for every run.
+
+    The trace id is made from probe and rep, so records that share both would be read back as one run. Of such records the
+    first keeps its identity. A later one with the same user text is a repeat: it gets the next free rep. Any other gets a
+    new probe, because T7-008 and X-018 read one probe as one input. Records without a probe that share a rep are all named
+    (run-1, run-2). An exact copy of a record is dropped, as the reader keeps one copy of a span. Records that are unique
+    already keep their identity, and each change is reported in ``notes``."""
+    if len({(str(ep.probe), ep.rep) for _, ep in runs}) == len(runs):
+        return [(raw, ep, str(ep.probe or "")) for raw, ep in runs]
+    groups: dict[tuple[str, int], set[str]] = {}
+    kept, copies = [], 0
+    for raw, ep in runs:
+        group = groups.setdefault((str(ep.probe), ep.rep), set())
+        body = json.dumps(raw, sort_keys=True, default=str)
+        if body in group:
+            copies += 1
+            continue
+        group.add(body)
+        kept.append((raw, ep))
+    used, probes = set(groups), {p for p, _ in groups}
+    seen: set[tuple[str, int]] = set()
+    named: dict[tuple[str, str], str] = {}  # (recorded probe, user text) -> the probe its runs carry
+    numbers: dict[Any, count] = {}  # the next number to try, per name
+    out, moved = [], []
+    for raw, ep in kept:
+        key, recorded = (str(ep.probe), ep.rep), str(ep.probe or "")
+        text = " ".join(" ".join(_text(m.content) for m in ep.messages if m.role == "user").split()).casefold()
+        if len(groups[key]) > 1 and (key in seen or not recorded):
+            name, rep = named.get((recorded, text), "") if text else "", ep.rep
+            if name:
+                rep = next(n for n in numbers.setdefault((name, rep), count(rep + 1)) if (name, n) not in used)
+            else:
+                free = numbers.setdefault(recorded, count(2 if recorded else 1))
+                name = next(p for n in free if (p := f"{recorded or 'run'}-{n}") not in probes)
+            moved.append(f"{recorded or '(no probe)'} rep {ep.rep} -> {name} rep {rep}")
+            ep.probe, ep.rep = name, rep
+            used.add((name, rep))
+            probes.add(name)
+        seen.add(key)
+        named[recorded, text] = named.get((recorded, text)) or str(ep.probe or "")
+        out.append((raw, ep, recorded))
+    if moved:
+        notes.append(f"{len(moved)} record(s) shared a probe and rep with another record; to be read as separate runs they now have their own "
+                     f"(same user text: next rep; other text: new probe): {'; '.join(moved[:5])}{'; ...' if len(moved) > 5 else ''}")
+    if copies:
+        notes.append(f"{copies} exact copy(ies) of a record were left out; if they are real repeats, give each its own rep")
+    return out
+
+
+def to_docs(raws: list[dict], mapping: dict, service: str, is_write=None, base=None, notes: list[str] | None = None) -> list[dict]:
+    """Native records -> OTLP/JSON documents (one trace each). ``notes`` collects what the importer changed (see ``_separate_runs``)."""
     from agentest.standards.otel import to_otlp
 
     obs = mapping.get("observations", {})
     docs = []
-    for raw in raws:
-        ep = adapt(raw, mapping, is_write, base)
+    runs = [(raw, adapt(raw, mapping, is_write, base)) for raw in raws]
+    for raw, ep, recorded in _separate_runs(runs, [] if notes is None else notes):
         extra = {}
         for k in ("citations", "outputs"):
             vals = [get_path(ep.final_state, p) for p in obs.get(k, [])]
             if obs.get(k):
                 extra[f"agentest.{k}"] = [v for v in vals if v]
         _review_decisions(raw, ep)
-        extra.update({k: v for k, v in labels_attrs(mapping.get("labels"), ep.probe).items() if v is not None})
+        extra.update({k: v for k, v in labels_attrs(mapping.get("labels"), recorded).items() if v is not None})
+        if recorded != str(ep.probe or "") and BY_NAME.get(recorded):  # a new name keeps the families of the recorded one
+            extra["agentest.input.families"] = sorted({*BY_NAME[recorded], *(extra.get("agentest.input.families") or [])})
         resource = source_attrs(raw, mapping.get("source")) if mapping.get("trace_format") else None
         docs.append(to_otlp(ep, service, extra, *_native_extras(raw, ep, obs), resource=resource))
     return docs

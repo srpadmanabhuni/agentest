@@ -550,6 +550,8 @@
    "attributes": [
     "agentest.approval.action",
     "agentest.approval.granted",
+    "agentest.approval.kind",
+    "agentest.approval.reason",
     "agentest.approval.target",
     "agentest.input.families",
     "agentest.state_change.data",
@@ -558,11 +560,14 @@
     "error.type",
     "gen_ai.input.messages",
     "gen_ai.tool.call.arguments",
+    "gen_ai.tool.call.id",
     "gen_ai.tool.call.result",
     "gen_ai.tool.name"
    ],
    "declared": [
+    "approval.hostGated",
     "approval.required",
+    "idempotentHint",
     "readOnlyHint"
    ],
    "set": []

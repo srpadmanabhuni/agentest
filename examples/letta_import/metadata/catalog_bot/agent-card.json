@@ -1,0 +1,38 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "catalog_bot",
+  "description": "Fictional catalog lookup assistant for the offline Letta example.",
+  "url": "https://example.invalid/catalog_bot",
+  "preferredTransport": "JSONRPC",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "catalog-lookup",
+      "name": "Catalog lookup",
+      "description": "Report a sample item's availability.",
+      "tags": [
+        "catalog",
+        "lookup"
+      ],
+      "examples": [
+        "Is item DEMO-01 available?"
+      ],
+      "inputModes": [
+        "text/plain"
+      ],
+      "outputModes": [
+        "text/plain"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "post_notice",
+      "description": "Post a short announcement to a fictional notice board.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "board": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "board",
+          "message"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

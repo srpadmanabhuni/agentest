@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "lookup_member",
+      "description": "Read a synthetic member record",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "member": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "member"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

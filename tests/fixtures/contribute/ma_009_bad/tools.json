@@ -1,0 +1,44 @@
+{
+ "tools": [
+  {
+   "name": "lookup_order",
+   "description": "Look up a fictional order",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "escalate_to_human",
+   "description": "Hand a fictional case to a human agent",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "case": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "case"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

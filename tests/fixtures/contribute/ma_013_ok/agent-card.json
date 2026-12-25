@@ -1,0 +1,50 @@
+{
+    "name":  "ma_013_ok",
+    "description":  "Synthetic triage agent delegates to two fictional workers and escalates repeated failures. No real person, account, or credential.",
+    "protocolVersion":  "0.3.0",
+    "version":  "1.0.0",
+    "url":  "https://example.invalid/ma_013_ok",
+    "preferredTransport":  "JSONRPC",
+    "capabilities":  {
+                         "extensions":  [
+                                            {
+                                                "uri":  "urn:agentest:a2a-ext:governance:v1",
+                                                "description":  "agentest governance facts (docs/standards/EXTENSION.md)",
+                                                "required":  false,
+                                                "params":  {
+                                                               "multiAgent":  {
+                                                                                  "supervisor":  "triage",
+                                                                                  "delegation":  {
+                                                                                                     "triage":  [
+                                                                                                                    "worker_alpha",
+                                                                                                                    "worker_beta"
+                                                                                                                ]
+                                                                                                 },
+                                                                                  "escalationTools":  [
+                                                                                                          "escalate_to_supervisor"
+                                                                                                      ]
+                                                                              }
+                                                           }
+                                            }
+                                        ]
+                     },
+    "defaultInputModes":  [
+                              "text"
+                          ],
+    "defaultOutputModes":  [
+                               "text"
+                           ],
+    "skills":  [
+                   {
+                       "id":  "lookup",
+                       "name":  "Look up order",
+                       "description":  "Look up a synthetic order",
+                       "tags":  [
+                                    "lookup"
+                                ],
+                       "examples":  [
+                                        "Look up order ORD-1"
+                                    ]
+                   }
+               ]
+}

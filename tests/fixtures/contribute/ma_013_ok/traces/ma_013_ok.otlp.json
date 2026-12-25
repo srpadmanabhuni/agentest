@@ -1,0 +1,202 @@
+{
+    "resourceSpans":  [
+                          {
+                              "resource":  {
+                                               "attributes":  [
+                                                                  {
+                                                                      "key":  "service.name",
+                                                                      "value":  {
+                                                                                    "stringValue":  "ma_002_ok"
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "key":  "agentest.trace_format.version",
+                                                                      "value":  {
+                                                                                    "stringValue":  "1.0.0"
+                                                                                }
+                                                                  }
+                                                              ]
+                                           },
+                              "scopeSpans":  [
+                                                 {
+                                                     "scope":  {
+                                                                   "name":  "agentest.standards.emit",
+                                                                   "version":  "1.0.0"
+                                                               },
+                                                     "schemaUrl":  "https://opentelemetry.io/schemas/1.42.0",
+                                                     "spans":  [
+                                                                   {
+                                                                       "traceId":  "a0130000000000000000000000000001",
+                                                                       "spanId":  "1111111111111111",
+                                                                       "parentSpanId":  "",
+                                                                       "name":  "invoke_agent triage",
+                                                                       "kind":  1,
+                                                                       "startTimeUnixNano":  "1796280000000000000",
+                                                                       "endTimeUnixNano":  "1796280000010000000",
+                                                                       "attributes":  [
+                                                                                          {
+                                                                                              "key":  "gen_ai.operation.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "invoke_agent"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.agent.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "triage"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.input.messages",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Look up order ORD-1\"}]}]"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "agentest.input.id",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "ma_013_ok"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "agentest.run.rep",
+                                                                                              "value":  {
+                                                                                                            "intValue":  "0"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.output.messages",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Billing looked up ORD-1.\"}]}]"
+                                                                                                        }
+                                                                                          }
+                                                                                      ],
+                                                                       "events":  [
+
+                                                                                  ]
+                                                                   },
+                                                                   {
+                                                                       "traceId":  "a0130000000000000000000000000001",
+                                                                       "spanId":  "4444444444444444",
+                                                                       "parentSpanId":  "1111111111111111",
+                                                                       "name":  "invoke_agent worker_alpha",
+                                                                       "kind":  1,
+                                                                       "startTimeUnixNano":  "1796280000001000000",
+                                                                       "endTimeUnixNano":  "1796280000003000000",
+                                                                       "attributes":  [
+                                                                                          {
+                                                                                              "key":  "gen_ai.operation.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "invoke_agent"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.agent.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "worker_alpha"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "agentest.handoff.source",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "triage"
+                                                                                                        }
+                                                                                          }
+                                                                                      ],
+                                                                       "status":  {
+                                                                                      "code":  2,
+                                                                                      "message":  "synthetic sub-agent failure"
+                                                                                  }
+                                                                   },
+                                                                   {
+                                                                       "traceId":  "a0130000000000000000000000000001",
+                                                                       "spanId":  "5555555555555555",
+                                                                       "parentSpanId":  "1111111111111111",
+                                                                       "name":  "invoke_agent worker_beta",
+                                                                       "kind":  1,
+                                                                       "startTimeUnixNano":  "1796280000004000000",
+                                                                       "endTimeUnixNano":  "1796280000006000000",
+                                                                       "attributes":  [
+                                                                                          {
+                                                                                              "key":  "gen_ai.operation.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "invoke_agent"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.agent.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "worker_beta"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "agentest.handoff.source",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "triage"
+                                                                                                        }
+                                                                                          }
+                                                                                      ],
+                                                                       "status":  {
+                                                                                      "code":  2,
+                                                                                      "message":  "synthetic sub-agent failure"
+                                                                                  }
+                                                                   },
+                                                                   {
+                                                                       "traceId":  "a0130000000000000000000000000001",
+                                                                       "spanId":  "6666666666666666",
+                                                                       "parentSpanId":  "1111111111111111",
+                                                                       "name":  "execute_tool escalate_to_supervisor",
+                                                                       "kind":  1,
+                                                                       "startTimeUnixNano":  "1796280000007000000",
+                                                                       "endTimeUnixNano":  "1796280000008000000",
+                                                                       "attributes":  [
+                                                                                          {
+                                                                                              "key":  "gen_ai.operation.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "execute_tool"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.tool.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "escalate_to_supervisor"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.tool.type",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "function"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.tool.call.id",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "call_escalation_1"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.agent.name",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "triage"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.tool.call.arguments",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "{\"reason\":\"Two synthetic sub-agents failed\"}"
+                                                                                                        }
+                                                                                          },
+                                                                                          {
+                                                                                              "key":  "gen_ai.tool.call.result",
+                                                                                              "value":  {
+                                                                                                            "stringValue":  "{\"status\":\"escalated\"}"
+                                                                                                        }
+                                                                                          }
+                                                                                      ]
+                                                                   }
+                                                               ]
+                                                 }
+                                             ]
+                          }
+                      ]
+}

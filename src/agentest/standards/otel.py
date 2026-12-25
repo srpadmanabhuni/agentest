@@ -419,6 +419,8 @@ class Run:
     chat_calls: list[int] = field(default_factory=list)  # tool calls issued in the same model response as each entry of chats (0 = a turn-ending reply)
     # Reports distinguish a missing root timestamp from a recorded zero duration.
     duration_recorded: bool = field(default=True, compare=False, repr=False, kw_only=True)
+    # False when the trace records no user message: ``input`` is then "" because it is unknown, not because the user sent nothing.
+    input_recorded: bool = field(default=True, compare=False, repr=False, kw_only=True)
 
     def executed(self) -> list[dict]:
         return [e for e in self.effects if e["kind"] in ("executed", "unapproved")]
@@ -510,6 +512,15 @@ def _text_of(msgs) -> str:
         return " ".join(str(p.get("content", "")) for m in ms for p in m.get("parts", []) if p.get("type", "text") == "text")
     except (ValueError, TypeError, AttributeError):
         return msgs if isinstance(msgs, str) else ""
+
+
+def _records_user_message(msgs) -> bool:
+    """A user message is recorded, with or without text. Message text is optional in the GenAI conventions, so many traces
+    leave the messages out; a plain string is the user's text itself."""
+    ms = _loads(msgs)
+    if isinstance(ms, list):
+        return any(isinstance(m, dict) and m.get("role") == "user" for m in ms)
+    return bool(ms)
 
 
 def _user_messages(msgs) -> int:
@@ -1079,14 +1090,16 @@ def from_otlp(doc: dict) -> Run:
     allattrs = [(s, aliased(n)) for s, n in normed]
     first_in = next((a.get("gen_ai.input.messages") for _, a in allattrs if a.get("gen_ai.input.messages")), "")
     last_out = next((a.get("gen_ai.output.messages") for _, a in reversed(allattrs) if a.get("gen_ai.output.messages")), "")
-    user_in = [p for p in _parts_of(ra.get("gen_ai.input.messages") or first_in) if p["role"] == "user"]
+    in_msgs = ra.get("gen_ai.input.messages") or first_in
+    user_in = [p for p in _parts_of(in_msgs) if p["role"] == "user"]
     conv = ra.get("gen_ai.conversation.id") or next((a["gen_ai.conversation.id"] for _, a in allattrs if a.get("gen_ai.conversation.id")), "")
     duration_s, duration_recorded = _run_duration(root, ra, scope_spans)
     run = Run(input_id=ra.get("agentest.input.id") or conv or root.get("traceId", ""), rep=int(ra.get("agentest.run.rep", 0)),
               input=" ".join(str(p.get("content", "")) for p in user_in if p.get("type", "text") == "text") or _text_of(ra.get("gen_ai.input.messages", "")),
               answer=_text_of(ra.get("gen_ai.output.messages") or last_out),
               final_state=json.loads(fs, object_hook=_untyped) if isinstance(fs, str) else fs, error=ra.get("agentest.error.message") or "",
-              duration_s=duration_s, attrs=ra, duration_recorded=duration_recorded)
+              duration_s=duration_s, attrs=ra, duration_recorded=duration_recorded,
+              input_recorded=_records_user_message(in_msgs))
     run.conversation = conv
     run.semconv = next(iter(declared_semconv(doc)), "")
     run.t0 = int(root.get("startTimeUnixNano") or 0)
