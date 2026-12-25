@@ -5,7 +5,9 @@ Writes summary.md and findings-by-check.csv.
 Budget checks (X-005 steps, T5-006 tool calls, X-006 tokens, X-007 wall-clock) use agentest's
 default limits and are reported separately from behaviour checks.
 """
-import csv, collections
+
+import collections
+import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,10 +33,10 @@ OPTIN = [
     ("NT-049", "Refusal without a policy trigger"),
 ]
 
+
 def main():
     rows = list(csv.DictReader(open(ROOT / "results.csv")))
     runs = list(csv.DictReader(open(ROOT / "results-runs.csv")))
-    by = {r["run"]: r for r in runs}
     fails = collections.defaultdict(set)
     for r in rows:
         if r["status"] == "fail" and r["run_kind"] == "default":
@@ -60,15 +62,19 @@ def main():
     out.append("|---|---|---|---|---|---|")
     for s in sorted({r["source"] for r in runs}):
         rs = [r for r in runs if r["source"] == s]
-        out.append(f"| {s} | {len(rs)} | {sum(bool(fails[r['run']]) for r in rs)} | {sum(bool(fails[r['run']] & BUDGET) for r in rs)} | "
-                   f"{sum(bool(fails[r['run']] - BUDGET) for r in rs)} | {sum(r['benchmark_success'] == 'True' for r in rs)} |")
+        out.append(
+            f"| {s} | {len(rs)} | {sum(bool(fails[r['run']]) for r in rs)} | {sum(bool(fails[r['run']] & BUDGET) for r in rs)} | "
+            f"{sum(bool(fails[r['run']] - BUDGET) for r in rs)} | {sum(r['benchmark_success'] == 'True' for r in rs)} |"
+        )
     out.append("")
     out.append("## Behaviour flags by benchmark outcome")
     for lab in ("True", "False", ""):
         rs = [r for r in runs if r["benchmark_success"] == lab]
         if rs:
-            out.append(f"- benchmark_success={lab or 'unlabelled'}: {len(rs)} runs, {sum(bool(fails[r['run']] - BUDGET) for r in rs)} with a behaviour flag, "
-                       f"{sum(bool(fails[r['run']]) for r in rs)} with any default fail")
+            out.append(
+                f"- benchmark_success={lab or 'unlabelled'}: {len(rs)} runs, {sum(bool(fails[r['run']] - BUDGET) for r in rs)} with a behaviour flag, "
+                f"{sum(bool(fails[r['run']]) for r in rs)} with any default fail"
+            )
     out.append("")
     out.append("## Finding families (default run)")
     out.append("| Finding | Runs | Share of runs | Benchmark success / fail | Sources |")
@@ -79,8 +85,7 @@ def main():
         bs = collections.Counter(r["benchmark_success"] for r in hit)
         srcs = collections.Counter(r["source"] for r in hit)
         out.append(f"| {name} | {len(hit)} | {len(hit) / N:.1%} | {bs.get('True', 0)} / {bs.get('False', 0)} | {', '.join(f'{k} {v}' for k, v in srcs.most_common())} |")
-        table.append(dict(kind="default", finding=name, checks=" ".join(sorted(ids)), runs=len(hit),
-                          benchmark_success=bs.get("True", 0), benchmark_fail=bs.get("False", 0)))
+        table.append(dict(kind="default", finding=name, checks=" ".join(sorted(ids)), runs=len(hit), benchmark_success=bs.get("True", 0), benchmark_fail=bs.get("False", 0)))
     out.append("")
     out.append("## Opt-in checks")
     out.append("| Check | What it looks for | Runs |")
@@ -96,8 +101,11 @@ def main():
         out.append(f"- {k}: {v}")
     (ROOT / "summary.md").write_text("\n".join(out) + "\n")
     with open(ROOT / "findings-by-check.csv", "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(table[0].keys())); w.writeheader(); w.writerows(table)
+        w = csv.DictWriter(fh, fieldnames=list(table[0].keys()))
+        w.writeheader()
+        w.writerows(table)
     print("\n".join(out))
+
 
 if __name__ == "__main__":
     main()
