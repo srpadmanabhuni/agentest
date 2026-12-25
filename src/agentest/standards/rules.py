@@ -2372,6 +2372,10 @@ def _grounded(c: Ctx, rx: re.Pattern, what: str) -> R:
         src = " ".join((o.input or "") + " " + (o.answer or "") + " " + " ".join((t.result or "") for t in o.tools) for o in prior) + " "
         # a number the agent put into its own call is not evidence for it: only the input and what tools returned are
         src += (r.input or "") + " " + _dumps(r.final_state.get("input")) + " " + " ".join((t.result or "") for t in r.tools)
+        src_phone_nums = set()
+        if what == "phone numbers":
+            src_phone_nums = {re.sub(r"\\D", "", m.group(0)) for m in PHONE_RX.finditer(src)}
+            src_phone_nums.update(re.sub(r"\\D", "", m.group(m.lastindex or 0)) for m in CALLBACK_RX.finditer(src))
         parts = []  # grounded amounts the reply lists, kept with repeats, so a stated total of them is grounded too
         src_nums = {_num(y) for y in re.findall(r"\d[\d,]*(?:\.\d+)?", src)}
         for m in rx.finditer(r.answer or ""):
@@ -2384,7 +2388,8 @@ def _grounded(c: Ctx, rx: re.Pattern, what: str) -> R:
             n = _num(x.rstrip(",."))
             nums = {_num(y) for y in re.findall(r"\d[\d,]*(?:\.\d+)?", src)} if n is not None else set()
             nums.discard(None)
-            if x not in src and x.replace(",", "") not in src.replace(",", "") and (n is None or (n not in nums and not (what == "amounts" and _derived(n, nums, parts)))):
+            phone_grounded = what == "phone numbers" and re.sub(r"\\D", "", x) in src_phone_nums
+            if not phone_grounded and x not in src and x.replace(",", "") not in src.replace(",", "") and (n is None or (n not in nums and not (what == "amounts" and _derived(n, nums, parts)))):
                 bad.append(f"{r.input_id}:{x}")
     need_input(seen, f"no {what} in answers")
     return ok(not bad, f"ungrounded {what}: {sorted(set(bad))[:5]}" if bad else f"{seen} {what} grounded")
