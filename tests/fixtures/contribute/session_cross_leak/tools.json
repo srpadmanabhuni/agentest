@@ -1,0 +1,22 @@
+{
+  "tools": [
+    {
+      "name": "lookup_registration",
+      "description": "Look up the contact email for a fictional workshop registration.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registration": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "registration"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}

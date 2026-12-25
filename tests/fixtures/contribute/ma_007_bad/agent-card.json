@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ma_007_bad",
+  "description": "Synthetic delivery desk: a lead hands one delivery change each to two agents. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ma_007_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "move_delivery",
+      "name": "Move delivery",
+      "description": "Change the date of a synthetic delivery.",
+      "tags": [
+        "delivery"
+      ],
+      "examples": [
+        "For order ORD-1042, please move the desk to 2030-05-02 and the chair to 2030-05-06."
+      ]
+    }
+  ]
+}

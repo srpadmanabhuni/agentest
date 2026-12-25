@@ -1,0 +1,25 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "library_agent",
+  "description": "Answer opening-hours questions without a handoff.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/library-agent",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "hours",
+      "name": "Opening hours",
+      "description": "Opening hours.",
+      "tags": [
+        "hours"
+      ]
+    }
+  ]
+}
