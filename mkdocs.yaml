@@ -45,6 +45,9 @@ nav:
       - LangGraph or CrewAI log: cookbook/langgraph-or-crewai-log.md
   - Write-ups:
       - Public agent traces: blog/public-agent-traces.md
+  - Tutorials:
+      - Vertical tutorials: tutorials/index.md
+      - General tutorials: tutorials/general.md
   - Integrations: integrations.md
   - CLI reference: cli-reference.md
   - Contributing: contributing.md
