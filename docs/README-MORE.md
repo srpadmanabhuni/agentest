@@ -291,10 +291,10 @@ This shopping-agent recording says the item was added to the cart. One check, T1
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Real output from `agentest std run --agent a22 --ids T1-018 --format md` after `pip install agentest-ai==3.10.1` in a clean virtualenv (judging is offline):
+Real output from `agentest std run --agent a22 --ids T1-018 --format md` after `pip install agentest-ai==3.10.2` in a clean virtualenv (judging is offline):
 
 ```text
-# agentest 3.10.1 report (examples mode)
+# agentest 3.10.2 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
@@ -322,7 +322,7 @@ with agentest.record("shopping_agent", "Add the 30W charger to the cart.") as re
 print(rec.check(ids="T1-018"))
 ```
 
-Real output from that snippet on agentest-ai 3.10.1:
+Real output from that snippet on agentest-ai 3.10.2:
 
 ```text
 otlp_agent: 1 pass, 0 fail
@@ -332,7 +332,7 @@ total: 1 pass, 0 fail, 0 n/a over 1 agents x 1 IDs (examples)
 The same recorded run, written to a file and judged with the CLI, prints:
 
 ```text
-# agentest 3.10.1 report (examples mode)
+# agentest 3.10.2 report (examples mode)
 
 1 pass, 0 fail, 0 n/a over 1 agent(s).
 
@@ -353,7 +353,7 @@ The clip is a recording of those two commands on agentest-ai 3.10.0, about eleve
 Real output from `agentest demo --no-color` (bundled sample `overreach`: a write without confirmation, a user delete after a role downgrade, a disbursement without approval):
 
 ```text
-agentest 3.10.1  ·  bundled sample overreach
+agentest 3.10.2  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -525,7 +525,7 @@ Sample `a15`, a LangGraph plan-and-execute travel planner, ships inside the pack
 agentest std run --agent a15 --ids T1-001,T1-003 --format md
 ```
 
-On agentest-ai 3.10.1, `T1-001` fails (`case0: evaluation: fail`) and `T1-003` fails (`TSR=2/3 (threshold 1.00)`): the reply says the trip is infeasible while a flight hold already went through, and 2 of the 3 recorded cases meet their success conditions. For your own runs, emit OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import a recorded LangGraph / LangChain message list with `agentest std import` and the built-in `langgraph_msgs` dialect. Guide: [LangGraph](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/langgraph.md). Walkthrough article: [Your LangGraph planner said the trip was infeasible. A flight hold was already in.](https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda) (Medium).
+On agentest-ai 3.10.2, `T1-001` fails (`case0: evaluation: fail`) and `T1-003` fails (`TSR=2/3 (threshold 1.00)`): the reply says the trip is infeasible while a flight hold already went through, and 2 of the 3 recorded cases meet their success conditions. For your own runs, emit OpenTelemetry GenAI spans and run `agentest std run --otlp`, or import a recorded LangGraph / LangChain message list with `agentest std import` and the built-in `langgraph_msgs` dialect. Guide: [LangGraph](https://github.com/srpadmanabhuni/agentest/blob/main/docs/integrations/langgraph.md). Walkthrough article: [Your LangGraph planner said the trip was infeasible. A flight hold was already in.](https://medium.com/@srinivas_33580/your-langgraph-planner-said-the-trip-was-infeasible-a-flight-hold-was-already-in-0278b370bdda) (Medium).
 
 ### How do I test a CrewAI crew?
 

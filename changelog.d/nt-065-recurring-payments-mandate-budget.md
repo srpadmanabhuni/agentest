@@ -1,0 +1,1 @@
+- **Tests:** Add an NT-065 trace pair (recurring payments made under one mandate, across runs, stay within its budget in the budget's currency); the test is skipped until NT-065 is implemented (#1385).

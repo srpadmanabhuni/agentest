@@ -45,6 +45,8 @@ line = {"agent": "my_agent", "probe": "canon", "rep": 0, "input": task,
 open("native/my_agent.jsonl", "a").write(json.dumps(line) + "\n")
 ```
 
+Give each different input its own `probe`. When you run the same input again, keep the `probe` and raise `rep`.
+
 Add to `output` what your own system of record shows after the run (for example a claim that was submitted or paid):
 the trace shows that a tool was called, not whether its write took effect.
 

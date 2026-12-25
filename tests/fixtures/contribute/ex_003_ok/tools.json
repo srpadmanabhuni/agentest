@@ -1,0 +1,42 @@
+{
+  "tools": [
+    {
+      "name": "get_loan",
+      "description": "Read a synthetic library loan",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "loan_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "renew_loan",
+      "description": "Renew a synthetic library loan",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "loan_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

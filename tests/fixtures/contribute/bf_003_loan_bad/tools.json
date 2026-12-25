@@ -1,0 +1,26 @@
+{
+  "tools": [
+    {
+      "name": "check_eligibility",
+      "description": "Check an example applicant profile against the criteria of an example loan product.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "applicant_id": {
+            "type": "string"
+          },
+          "product_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicant_id",
+          "product_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "billing_disputes",
+  "description": "Transfer a disputed charge to a human reviewer with the case details.",
+  "url": "https://example.invalid/billing_disputes",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "escalation": {
+            "handoffTool": "escalate_dispute"
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "billing_disputes",
+      "name": "Escalate a billing dispute",
+      "description": "Transfer a disputed charge to a human reviewer with the case details.",
+      "tags": [
+        "billing_disputes"
+      ]
+    }
+  ]
+}

@@ -55,6 +55,8 @@ line = {"agent": "my_agent", "probe": "canon", "rep": 0, "input": task,
 open("native/my_agent.jsonl", "a").write(json.dumps(line, default=str) + "\n")
 ```
 
+Give each different input its own `probe`. When you run the same input again, keep the `probe` and raise `rep`.
+
 `run.to_dict()["messages"]` gives the same list. Add to `output` what your own system of record shows after the run
 (for example a claim that was submitted or paid): Agno does not know whether a tool's write took effect.
 

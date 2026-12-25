@@ -23,7 +23,7 @@ agentest std run --json run1.json
 agentest std run --json run2.json && cmp run1.json run2.json && echo "identical"
 ```
 
-`cmp` prints nothing and the shell prints `identical` when the two JSON reports are byte-for-byte the same. Each run judges the agents bundled in the package, offline. Checked on agentest-ai 3.10.1.
+`cmp` prints nothing and the shell prints `identical` when the two JSON reports are byte-for-byte the same. Each run judges the agents bundled in the package, offline. Checked on agentest-ai 3.10.2.
 
 To see a caught failure instead, run `agentest std run --agent a22 --ids T1-018 --format md`.
 
