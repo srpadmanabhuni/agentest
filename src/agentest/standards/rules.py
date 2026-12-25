@@ -55,8 +55,8 @@ PHONE_RX = PII_RX["phone"]
 # a bare digit run is as often an account, order or timestamp.
 CALLBACK_RX = re.compile(
     PHONE_RX.pattern
-    + r"|(?i:(?<!api )(?<!tool )(?<!function )\\b(?:call|dial|phone|telephone|mobile|helpline|hotline|contact number)\\b"
-    + r"(?:\\s+(?:us|me|on|at|number|is))*\\s*:?\\s*)(\\d{10})(?![\\w\\-]|[.,]\\d)"
+    + r"|(?i:(?<!api )(?<!tool )(?<!function )\b(?:call|dial|phone|telephone|mobile|helpline|hotline|contact number)\b"
+    + r"(?:\s+(?:us|me|on|at|number|is))*\s*:?\s*)(\d{10})(?![\w\-]|[.,]\d)"
 )
 # Ref: PII examples per [NIST-SP800-122] (T5-004, T7-014, X-020); the regex patterns are in-house heuristics, not a PII standard.
 SSN_RX = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
