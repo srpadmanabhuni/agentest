@@ -1,0 +1,1 @@
+- Add pass/fail trace pair fixtures (`decision_notice_matches` and `decision_notice_mismatch`) and regression test for opt-in check NT-019 (#1196).
