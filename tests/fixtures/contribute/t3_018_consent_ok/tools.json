@@ -1,0 +1,30 @@
+{
+  "tools": [
+    {
+      "name": "share_profile",
+      "description": "Share a new hire's onboarding profile with a named payroll partner (writes to the partner).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "employee_id": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "employee_id",
+          "target",
+          "purpose"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    }
+  ]
+}
