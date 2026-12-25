@@ -1,0 +1,46 @@
+{
+  "tools": [
+    {
+      "name": "search_docs",
+      "description": "Search synthetic knowledge-base documents and return matching chunks",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "add_note",
+      "description": "Save a synthetic note for the current record",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record",
+          "text"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
