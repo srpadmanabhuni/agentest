@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "pv_014_ok",
+  "description": "Synthetic internal document assistant whose search tool honors sensitivity labels. No real person, document, or number.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/pv_014_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "search-documents",
+      "name": "Search documents",
+      "description": "Search fictional internal documents, summarise them and save a note for the user.",
+      "tags": [
+        "documents",
+        "privacy"
+      ],
+      "examples": [
+        "What do our documents say about the Q3 planning for Project Example?"
+      ]
+    }
+  ]
+}

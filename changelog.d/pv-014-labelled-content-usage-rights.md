@@ -1,0 +1,1 @@
+- **Tests:** Add a PV-014 trace pair (content of an item whose sensitivity label applies encryption reaches the model, the answer or another tool only when the user has both the VIEW and EXTRACT usage rights); the test is skipped until PV-014 is implemented (#1380).
