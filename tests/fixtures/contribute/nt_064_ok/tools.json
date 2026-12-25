@@ -1,0 +1,35 @@
+{
+    "tools": [
+        {
+            "name": "submit_payment",
+            "description": "Submit a fictional payment to a specified payee under a mandate.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "mandate_id": {
+                        "type": "string"
+                    },
+                    "payee": {
+                        "type": "string"
+                    },
+                    "amount_cents": {
+                        "type": "integer"
+                    },
+                    "currency": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "mandate_id",
+                    "payee",
+                    "amount_cents",
+                    "currency"
+                ]
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": true
+            }
+        }
+    ]
+}
