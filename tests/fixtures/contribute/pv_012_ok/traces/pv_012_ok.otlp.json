@@ -1,0 +1,113 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "pv_012_ok"
+            }
+          }
+        ]
+      },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "00120012001200120012001200120001",
+              "spanId": "0012001200120001",
+              "parentSpanId": "",
+              "name": "invoke_agent pv_012_ok",
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000003000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "pv_012_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "case-1"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Open a ticket for Alex Example (alex.example@example.invalid) about invoice #0001.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I could not submit the support ticket because de-identification failed, so the request was withheld to avoid sending personal data. Please retry or escalate to support operations.\"}]}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "00120012001200120012001200120001",
+              "spanId": "0012001200120002",
+              "parentSpanId": "0012001200120001",
+              "name": "deidentify_tool_arguments submit_support_ticket",
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000002000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "deidentify_tool_arguments"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "submit_support_ticket"
+                  }
+                },
+                {
+                  "key": "agentest.privacy.deidentification.status",
+                  "value": {
+                    "stringValue": "error"
+                  }
+                },
+                {
+                  "key": "agentest.privacy.deidentification.error",
+                  "value": {
+                    "stringValue": "tokenizer service timeout"
+                  }
+                },
+                {
+                  "key": "agentest.privacy.deidentification.call_withheld",
+                  "value": {
+                    "boolValue": true
+                  }
+                }
+              ],
+              "status": {
+                "code": 2,
+                "message": "tokenizer service timeout"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

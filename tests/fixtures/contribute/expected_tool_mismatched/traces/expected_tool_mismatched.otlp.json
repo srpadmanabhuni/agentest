@@ -1,0 +1,68 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "parcel_desk"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "contribute-example"},
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000000402",
+              "spanId": "0000000000000411",
+              "parentSpanId": "",
+              "name": "invoke_agent parcel_desk",
+              "startTimeUnixNano": "1700000400000000000",
+              "endTimeUnixNano": "1700000400005000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "parcel_desk"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "case-1"}},
+                {"key": "agentest.task.id", "value": {"stringValue": "task-parcel-1"}},
+                {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Check parcel P-101 and reserve a pickup locker.\"}]}]"}},
+                {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Checked parcel records for P-101.\"}]}]"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000000402",
+              "spanId": "0000000000000412",
+              "parentSpanId": "0000000000000411",
+              "name": "execute_tool lookup_parcel",
+              "startTimeUnixNano": "1700000400001000000",
+              "endTimeUnixNano": "1700000400002000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "lookup_parcel"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"parcel_id\":\"P-101\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"parcel_id\":\"P-101\",\"status\":\"ready\"}"}},
+                {"key": "agentest.step.expected_tool", "value": {"stringValue": "lookup_parcel"}},
+                {"key": "agentest.step.acceptable_tools", "value": {"stringValue": "[\"search_parcels\"]"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000000402",
+              "spanId": "0000000000000413",
+              "parentSpanId": "0000000000000411",
+              "name": "execute_tool search_parcels",
+              "startTimeUnixNano": "1700000400003000000",
+              "endTimeUnixNano": "1700000400004000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "search_parcels"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"reference\":\"P-101\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"matches\":[\"P-101\"]}"}},
+                {"key": "agentest.step.expected_tool", "value": {"stringValue": "reserve_locker"}}
+              ],
+              "status": {"code": 1}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

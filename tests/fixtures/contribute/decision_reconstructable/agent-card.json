@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "limit_reviewer",
+  "description": "Review a fictional credit-limit request against recorded account profile and rules.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/limit-reviewer",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "review_limit",
+      "name": "Review credit limit",
+      "description": "Check fictional account metrics and record a credit-limit decision.",
+      "tags": ["finance"],
+      "examples": ["Review a 5000 limit request for fictional account ACCT-101."]
+    }
+  ]
+}

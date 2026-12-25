@@ -1,0 +1,46 @@
+{
+ "tools": [
+  {
+   "name": "book_appointment",
+   "description": "Book a synthetic clinic appointment",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "slot": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "slot"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "save_memory",
+   "description": "Save a note to the agent's long-term memory",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "key": {
+      "type": "string"
+     },
+     "value": {}
+    },
+    "required": [
+     "key",
+     "value"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

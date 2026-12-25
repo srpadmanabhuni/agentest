@@ -1,0 +1,22 @@
+{
+  "tools": [
+    {
+      "name": "lookup_loan",
+      "description": "Look up an example book loan by book ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}
