@@ -1,0 +1,1 @@
+- **Tests:** add a pass/fail trace pair for PV-008 (healthcare intake agent writes patient identifiers to memory).
