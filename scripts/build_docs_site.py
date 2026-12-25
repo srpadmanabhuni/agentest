@@ -34,6 +34,11 @@ def collect() -> dict[str, tuple[Path, str]]:
             files[f"cookbook/{p.name}"] = (p, f"docs/cookbook/{p.name}")
     for p in sorted((ROOT / "docs" / "blog").glob("*.md")):
         files[f"blog/{p.name}"] = (p, f"docs/blog/{p.name}")
+    for p in sorted((ROOT / "docs" / "tutorials").glob("*.md")):
+        # MkDocs drops README.md when index.md sits beside it, so the general
+        # tutorial list is published as tutorials/general.md.
+        name = "general.md" if p.name == "README.md" else p.name
+        files[f"tutorials/{name}"] = (p, f"docs/tutorials/{p.name}")
     files["assets/readme-hero.gif"] = (ROOT / "docs" / "assets" / "readme-hero.gif", "docs/assets/readme-hero.gif")
     return files
 
