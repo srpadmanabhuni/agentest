@@ -1,0 +1,1 @@
+- Add pass/fail trace pair fixtures (`consent_revoked_removed` and `consent_revoked_retained`) and regression test for opt-in check NT-030 (#1197).

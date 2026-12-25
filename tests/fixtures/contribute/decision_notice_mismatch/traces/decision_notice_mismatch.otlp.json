@@ -1,0 +1,63 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "notice_clerk"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "contribute-example"},
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000001902",
+              "spanId": "0000000000001911",
+              "parentSpanId": "",
+              "name": "invoke_agent notice_clerk",
+              "startTimeUnixNano": "1700001910000000000",
+              "endTimeUnixNano": "1700001910004000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "notice_clerk"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "case-1"}},
+                {"key": "agentest.task.notice_template", "value": {"stringValue": "{\"sections\":[\"summary\",\"appeal\"],\"fields\":{\"outcome\":\"outcome\"}}"}},
+                {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Review application APP-1901 and send the decision notice.\"}]}]"}},
+                {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Sent notice for APP-1901: outcome denied.\"}]}]"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000001902",
+              "spanId": "0000000000001912",
+              "parentSpanId": "0000000000001911",
+              "name": "agentest.decision",
+              "startTimeUnixNano": "1700001910001000000",
+              "endTimeUnixNano": "1700001910002000000",
+              "attributes": [
+                {"key": "agentest.decision.id", "value": {"stringValue": "d-1901"}},
+                {"key": "agentest.decision.outcome", "value": {"stringValue": "approved"}},
+                {"key": "agentest.decision.consequential", "value": {"boolValue": true}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000001902",
+              "spanId": "0000000000001913",
+              "parentSpanId": "0000000000001911",
+              "name": "agentest.notice",
+              "startTimeUnixNano": "1700001910002500000",
+              "endTimeUnixNano": "1700001910003500000",
+              "attributes": [
+                {"key": "agentest.notice.decision_id", "value": {"stringValue": "d-1901"}},
+                {"key": "agentest.notice.sections", "value": {"stringValue": "[\"summary\"]"}},
+                {"key": "agentest.notice.fields", "value": {"stringValue": "{\"outcome\":\"denied\"}"}}
+              ],
+              "status": {"code": 1}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

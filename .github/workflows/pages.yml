@@ -1,4 +1,6 @@
 # Deploy the static landing site in site/ to GitHub Pages.
+# The docs site (mkdocs-material, sources in docs/site/ and docs/cookbook/) is built
+# into site/docs/ and published at https://srpadmanabhuni.github.io/agentest/docs/.
 # This workflow does not enable Pages. After this file is on main, Pages
 # still stays 404 until a maintainer sets:
 #   Settings → Pages → Build and deployment → Source: GitHub Actions
@@ -15,10 +17,16 @@ on:
     paths:
       - "site/**"
       - ".github/workflows/pages.yml"
+      - "docs/**"
+      - "mkdocs.yaml"
+      - "scripts/build_docs_site.py"
   pull_request:
     paths:
       - "site/**"
       - ".github/workflows/pages.yml"
+      - "docs/**"
+      - "mkdocs.yaml"
+      - "scripts/build_docs_site.py"
   workflow_dispatch:
 
 permissions:
@@ -65,12 +73,33 @@ jobs:
             grep -F 'How do I evaluate LangGraph or CrewAI agents offline without an LLM judge?' site/index.html || { echo "visible FAQ missing a FAQPage question" >&2; exit 1; }
           fi
 
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build the docs site into site/docs
+        run: |
+          python -m pip install "mkdocs-material>=9.5,<10"
+          python scripts/build_docs_site.py --strict
+          test -f site/docs/index.html
+          test -f site/docs/quickstart/index.html
+          test -f site/docs/cookbook/index.html
+          test -f site/docs/integrations/index.html
+          test -f site/docs/cli-reference/index.html
+          test -f site/docs/contributing/index.html
+
   build:
     needs: validate
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build the docs site into site/docs
+        run: |
+          python -m pip install "mkdocs-material>=9.5,<10"
+          python scripts/build_docs_site.py --strict
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

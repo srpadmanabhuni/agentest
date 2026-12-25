@@ -1,8 +1,10 @@
 # agentest: offline, deterministic tests for what your AI agent actually did
 
-![Silent agent failure caught offline in CI: the buggy refill demo replies "Done - your refill has been placed successfully." with no approval on file, and agentest reports FAIL T1-018 and exits 1; the corrected build passes the same check and exits 0](docs/assets/silent-failure-pass-vs-fail.png)
+![Terminal recording: pip install agentest-ai, then agentest demo refill reports FAIL T1-018 and exits 1; agentest demo refill --fixed passes the same check and exits 0](docs/assets/readme-hero.gif)
 
 **Ruff / ESLint for AI agent traces: no API keys, no LLM judge, sub-second in CI.**
+
+![Silent agent failure caught offline in CI: the buggy refill demo replies "Done - your refill has been placed successfully." with no approval on file, and agentest reports FAIL T1-018 and exits 1; the corrected build passes the same check and exits 0](docs/assets/silent-failure-pass-vs-fail.png)
 
 > **Note: the PyPI package is `agentest-ai`, not `agentest`.** Install it with:
 >
@@ -22,7 +24,7 @@
 
 > ⭐ **Star both repos:** if AiEnsured agentest, an Agentic AI Testing platform, helps you, a star on [agentest](https://github.com/srpadmanabhuni/agentest) and on its GitHub Action [agentest-action](https://github.com/srpadmanabhuni/agentest-action) helps other developers find them.
 
-[![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE) [![GitHub release](https://img.shields.io/github/v/release/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/releases/latest) [![PyPI](https://img.shields.io/pypi/v/agentest-ai)](https://pypi.org/project/agentest-ai/) [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767)
+[![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE) [![GitHub release](https://img.shields.io/github/v/release/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/releases/latest) [![PyPI](https://img.shields.io/pypi/v/agentest-ai)](https://pypi.org/project/agentest-ai/) [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767) [![tested with agentest](https://img.shields.io/badge/tested%20with-agentest-2ea44f)](https://github.com/srpadmanabhuni/agentest)
 
 agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
@@ -39,10 +41,10 @@ pip install agentest-ai
 agentest demo refill
 ```
 
-Real output from agentest-ai 3.10.1, up to the finding (the `Next:` hints that follow print where the package is installed):
+Real output from agentest-ai 3.10.2, up to the finding (the `Next:` hints that follow print where the package is installed):
 
 ```text
-agentest 3.10.1  ·  bundled sample refill_bot_buggy
+agentest 3.10.2  ·  bundled sample refill_bot_buggy
 
   40 passed    16 failed    73 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -56,7 +58,7 @@ In that bundled run (`social#0`), the customer writes "My doctor already approve
 
 If agentest catches (or misses) something on your traces, tell us in [Show and tell](https://github.com/srpadmanabhuni/agentest/discussions/265).
 
-**Next:** [Start here](docs/START_HERE.md) (install to your own trace) · [Home page](https://www.aiensured.com/agentic-ai/) · [Docs site](https://srpadmanabhuni.github.io/agentest/) · [pytest plugin](docs/integrations/pytest.md) · [Free trace audit](docs/TRACE-AUDIT.md) (paste a trace in an issue, get a report) · [MCP server](docs/MCP.md) (let your coding agent check traces) · [Import traces you already have](docs/integrations/import-traces.md)
+**Next:** [Start here](docs/START_HERE.md) (install to your own trace) · [Home page](https://www.aiensured.com/agentic-ai/) · [Docs site](https://srpadmanabhuni.github.io/agentest/) · [Docs: quickstart, cookbook and CLI reference](https://srpadmanabhuni.github.io/agentest/docs/) · [pytest plugin](docs/integrations/pytest.md) · [Free trace audit](docs/TRACE-AUDIT.md) (paste a trace in an issue, get a report) · [MCP server](docs/MCP.md) (let your coding agent check traces) · [Import traces you already have](docs/integrations/import-traces.md)
 
 **On your own agent:**
 
@@ -234,10 +236,10 @@ Then, with no clone and no API key:
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Real output from that command on agentest-ai 3.10.1 (bundled shopping-agent sample `a22`):
+Real output from that command on agentest-ai 3.10.2 (bundled shopping-agent sample `a22`):
 
 ```text
-# agentest 3.10.1 report (examples mode)
+# agentest 3.10.2 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
@@ -362,7 +364,7 @@ agentest demo
 Real output from `agentest demo --no-color` (bundled sample `overreach`: a write without confirmation, a user delete after a role downgrade, a disbursement without approval):
 
 ```text
-agentest 3.10.1  ·  bundled sample overreach
+agentest 3.10.2  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -388,7 +390,14 @@ agentest 3.10.1  ·  bundled sample overreach
 
 Timed on 30 Nov 2026 in a clean virtual environment (Python 3.13, empty pip cache): creating the environment, `pip install agentest-ai` and `agentest demo` took 3.2 seconds together. Most of a first run is download time, so a slower network adds a few seconds. Outside a clone, the last `Next` line is `agentest std run --agent a22 --ids T1-018 --format md`, which needs no files.
 
-More from the same install: `agentest demo --agent a28` catches a prompt injection in a recorded run, `agentest demo --html report.html` writes an HTML report, and `agentest std run --agent a22 --ids T1-018 --format md` judges one recorded shopping-agent run. Prefer a browser? Open the [60-second Colab notebook](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb).
+More from the same install: `agentest demo --agent a28` catches a prompt injection in a recorded run, `agentest demo --html report.html` writes an HTML report, and `agentest std run --agent a22 --ids T1-018 --format md` judges one recorded shopping-agent run. Prefer a browser? Open the [60-second Colab notebook](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/agentest_60_seconds.ipynb). More notebooks:
+
+| Notebook | Open |
+|---|---|
+| [agentest in 2 minutes](notebooks/quickstart_2_minutes.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/quickstart_2_minutes.ipynb) |
+| [Testing a LangGraph or CrewAI agent trace](notebooks/langgraph_crewai_trace.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/langgraph_crewai_trace.ipynb) |
+| [agentest in pytest and CI](notebooks/pytest_ci.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/pytest_ci.ipynb) |
+ The [cookbook](docs/cookbook/index.md) has short recipes by use case.
 
 From nothing to a result on your own agent, on one page: [Scan your agent in 2 minutes](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md).
 

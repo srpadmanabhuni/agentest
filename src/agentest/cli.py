@@ -155,7 +155,11 @@ def build_parser() -> argparse.ArgumentParser:
         "scan", parents=[hub],
         help="Judge your own trace files, print the result and write a 'tested with agentest' badge for your README (offline)",
     )
-    sc.add_argument("files", nargs="+", metavar="trace", help="Trace file(s): OTLP/JSON .json/.jsonl or OTLP/protobuf .pb (or exports from --from)")
+    sc.add_argument("files", nargs="*", metavar="path", help=(
+        "Trace file(s), or a folder to search for trace files (OTLP/JSON or JSON lines with resourceSpans, "
+        "or .otlp.pb / .otlp.binpb). Default: search the current folder"))
+    sc.add_argument("--badge-json", default=None, metavar="FILE",
+                    help="also write a shields.io endpoint badge JSON from the result (counts only), for a live badge")
     sc.add_argument("--from", dest="from_source", default=None, choices=_FromAction.SOURCES, metavar="SOURCE",
                     help="the files are exports from this source (langfuse, langsmith, phoenix, otel); they are converted in memory first")
     sc.add_argument("--badge-out", default="agentest-badge.svg", metavar="FILE", help="where to write the SVG badge (default: agentest-badge.svg)")

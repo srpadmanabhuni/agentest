@@ -14,3 +14,5 @@ reference_agents/**/enterprise.db
 venv/
 .agentest/
 .ipynb_checkpoints/
+.docs-src/
+site/docs/

@@ -44,6 +44,8 @@ YAML_ALLOWED = {".github/workflows/ci.yml", ".github/workflows/trace-audit.yml",
                 ".github/ISSUE_TEMPLATE/false-positive.yml", ".github/ISSUE_TEMPLATE/false-negative.yml",
                 # GitHub Pages deploy workflow, not an agent profile
                 ".github/workflows/pages.yml",
+                # docs site configuration (mkdocs-material), not an agent profile
+                "mkdocs.yaml",
                 # composite GitHub Action and pre-commit hook manifests (CI integration metadata, not agent profiles)
                 "action.yml", ".pre-commit-hooks.yaml",
                 # pull-request verdict-diff comment workflows (CI only, not agent profiles)

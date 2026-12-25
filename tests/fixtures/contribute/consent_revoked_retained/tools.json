@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "name": "purge_subject",
+      "description": "Delete fictional subject records from the store and training queue.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"subject_id": {"type": "string"}},
+        "required": ["subject_id"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": true, "openWorldHint": false}
+    }
+  ]
+}

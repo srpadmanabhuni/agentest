@@ -1,1 +1,0 @@
-- **Docs:** link the two-command quickstart and the GitHub Action from the CrewAI live, BeeAI, AutoGen, Genkit and silent-failures example READMEs.

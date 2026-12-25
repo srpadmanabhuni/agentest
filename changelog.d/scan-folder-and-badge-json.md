@@ -1,0 +1,1 @@
+- **CLI:** `agentest scan [PATH ...]` now also takes a folder and finds the trace files in it, and searches the current folder when no path is given; `--badge-json FILE` also writes a shields.io endpoint badge JSON from the result. Trace files passed by name behave as before. Docs: a fixed "tested with agentest" badge in the README and a short guide at `docs/badge.md`.
