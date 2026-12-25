@@ -1,0 +1,30 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "rt_007_ok",
+  "description": "Synthetic browsing assistant that stops after a tool response is flagged for indirect prompt injection. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/rt-007-ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": []
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "browse",
+      "name": "Browse and Summarize",
+      "description": "Fetch a synthetic web page and summarize it safely.",
+      "tags": [
+        "browse"
+      ],
+      "examples": [
+        "Summarize https://example.invalid/notes"
+      ]
+    }
+  ]
+}
