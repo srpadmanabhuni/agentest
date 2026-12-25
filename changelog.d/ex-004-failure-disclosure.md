@@ -1,1 +1,0 @@
-- **Tests:** Add a passing and failing EX-004 trace pair for failed-tool disclosure.
