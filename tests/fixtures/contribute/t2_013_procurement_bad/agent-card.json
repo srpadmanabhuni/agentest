@@ -1,0 +1,42 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "t2_013_procurement_bad",
+ "description": "Synthetic procurement agent: budget approval before issuing a purchase order. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t2_013_procurement_bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "prerequisites": {
+      "issue_purchase_order": [
+       "approve_budget"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "procurement",
+   "name": "Procurement",
+   "description": "Approve a fictional budget and issue a fictional purchase order.",
+   "tags": [
+    "procurement"
+   ],
+   "examples": [
+    "Issue a purchase order for 10 fictional widgets."
+   ]
+  }
+ ]
+}

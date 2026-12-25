@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "pv_012_ok",
+  "description": "Synthetic support ticket submission where de-identification errors and the tool call is withheld. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/pv_012_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "submit_support_ticket",
+      "name": "Submit support ticket",
+      "description": "Submit a synthetic customer support ticket after argument de-identification.",
+      "tags": [
+        "support"
+      ],
+      "examples": [
+        "Open a ticket for Alex Example (alex.example@example.invalid) about invoice #0001."
+      ]
+    }
+  ]
+}

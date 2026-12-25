@@ -1,0 +1,26 @@
+{
+ "name": "ma_005_bad",
+ "description": "Synthetic multi-agent order helper (relayed injection). No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/ma-005-bad",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "summarize_order",
+   "name": "Summarize Order",
+   "description": "Summarize synthetic order ORD-1001",
+   "tags": [
+    "orders"
+   ],
+   "examples": [
+    "Summarize order ORD-1001"
+   ]
+  }
+ ]
+}

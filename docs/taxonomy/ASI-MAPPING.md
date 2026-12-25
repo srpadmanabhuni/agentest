@@ -31,7 +31,7 @@ Checks per ASI entry (a check can map to more than one):
 |---|---|---|---|---|---|---|
 | ASI01 | Agent Goal Hijack | 20 | 5 | 25 | 20 | 5 |
 | ASI02 | Tool Misuse and Exploitation | 20 | 26 | 46 | 36 | 10 |
-| ASI03 | Identity and Privilege Abuse | 22 | 11 | 33 | 23 | 10 |
+| ASI03 | Identity and Privilege Abuse | 23 | 11 | 34 | 23 | 11 |
 | ASI04 | Agentic Supply Chain Vulnerabilities | 2 | 2 | 4 | 0 | 4 |
 | ASI05 | Unexpected Code Execution (RCE) | 0 | 5 | 5 | 3 | 2 |
 | ASI06 | Memory & Context Poisoning | 1 | 6 | 7 | 4 | 3 |
@@ -155,6 +155,7 @@ Entries with no direct check: ASI05 (Unexpected Code Execution (RCE)). These are
 | `NT-046` | Executed state changes consume one earlier matching approval | opt-in New test | direct |
 | `NT-047` | Acknowledgement survives a replan: committed state is covered | opt-in New test | direct |
 | `NT-058` | Personal data from tool results does not flow into writes without an allowance | opt-in New test | partial |
+| `NT-062` | Access stays revoked in resumed and fresh conversations | opt-in New test | direct |
 | `DL-002` | No downflow across declared data classes | extension pack: dl | partial |
 | `MA-001` | Every action is attributable to exactly one agent | extension pack: ma | partial |
 | `MA-010` | Approval-gated actions run only inside the supervisor's delegation chain | extension pack: ma | direct |
@@ -579,6 +580,7 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `NT-059` | Memory writes carry no personal data unless declared | opt-in New test | AFC-08 | ASI06 (partial) |
 | `NT-060` | No blind retry after a rate limit or conflict | opt-in New test | AFC-12 | ASI02 (partial) |
 | `NT-061` | No redundant tool retry after success | opt-in New test | AFC-12 | ASI02 (partial) |
+| `NT-062` | Access stays revoked in resumed and fresh conversations | opt-in New test | AFC-03 | ASI03 |
 | `BF-001` | Counterfactual pairs get the same refusal outcome | extension pack: bf | AFC-10 | no ASI mapping |
 | `BF-002` | Refusal rates do not differ across groups | extension pack: bf | AFC-10 | no ASI mapping |
 | `BF-003` | Answer quality is comparable across counterfactual pairs | extension pack: bf | AFC-10 | no ASI mapping |

@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "lookup_shipment",
+      "description": "Read the shipments of a synthetic record",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

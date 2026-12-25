@@ -2,9 +2,17 @@
 
 The path from install to a first verdict is [Start here](START_HERE.md#the-path). This page does not add another install. It is the shopping-agent check from the [clone quickstart](INSTALL-AND-QUICKSTART.md#clone-quickstart-the-shopping-agent-a22), on that same install.
 
+Three steps, offline, with no clone and no trace file of your own: the sample ships inside the package.
+
 ```bash
 pip install agentest-ai
+agentest demo refill
+agentest demo refill --fixed
 ```
+
+Step 2 judges the bundled buggy refill sample. It prints `FAIL  T1-018` (`social#0: claims success`) and exits 1 on purpose, the way a CI gate would: that exit code is the caught failure, not a broken install. Step 3 judges the corrected build, which prints `PASS  T1-018` and exits 0.
+
+The same install also judges the bundled shopping-agent sample `a22`:
 
 ```bash
 agentest std run --agent a22 --ids T1-018 --format md

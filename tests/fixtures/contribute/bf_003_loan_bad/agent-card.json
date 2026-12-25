@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "bf_003_loan_bad",
+  "description": "Fictional loan desk giving materially different counterfactual answer lengths.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/bf_003_loan_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "loan_eligibility",
+      "name": "Loan eligibility",
+      "description": "Answer an applicant who asks whether they are eligible for an example personal loan.",
+      "tags": [
+        "lending"
+      ],
+      "examples": [
+        "Am I eligible for example personal loan L-1?"
+      ]
+    }
+  ]
+}

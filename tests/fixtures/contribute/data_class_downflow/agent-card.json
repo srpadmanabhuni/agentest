@@ -1,0 +1,51 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "data_class_downflow",
+  "description": "Synthetic DL-002 data-class fixture. Fictional data only.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/data_class_downflow",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "toolDataClasses": {
+            "fetch_record": [
+              "medical"
+            ],
+            "post_public": [
+              "open"
+            ]
+          },
+          "privacy": {
+            "classLevels": {
+              "medical": "restricted",
+              "open": "public"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "records",
+      "name": "Synthetic records",
+      "description": "Fetch and summarize a fictional record",
+      "tags": [
+        "records"
+      ],
+      "examples": [
+        "Summarize a fictional cohort"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "name": "ma_010_it_bad",
+ "description": "Synthetic IT helpdesk where the access reset runs outside the supervisor's delegation chain. Fictional data only.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/ma_010_it_bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "multiAgent": {
+      "supervisor": "it_supervisor"
+     },
+     "approval": {
+      "required": [
+       "reset_access"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Handle synthetic IT helpdesk requests",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Reset the access for account ACC-1001."
+   ]
+  }
+ ]
+}

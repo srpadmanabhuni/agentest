@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ma_008_bad",
+  "description": "Synthetic parcel inspection: a lead asks three inspectors and gives one result. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ma_008_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "inspect_parcel",
+      "name": "Inspect parcel",
+      "description": "Judge whether a synthetic parcel is damaged.",
+      "tags": [
+        "inspection"
+      ],
+      "examples": [
+        "Is parcel PCL-204 damaged or intact?"
+      ]
+    }
+  ]
+}

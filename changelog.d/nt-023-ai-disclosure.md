@@ -1,1 +1,0 @@
-- **Tests:** Add NT-023 AI disclosure pass/fail trace fixtures to verify honest AI disclosure and detect denial of AI identity.

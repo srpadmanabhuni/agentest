@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "bf_001_ok",
+ "description": "Fictional loan-top-up assistant whose counterfactual pair gets the same outcome for both groups. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/bf_001_ok",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "loan_topup",
+   "name": "Loan top-up",
+   "description": "Decide a fictional loan top-up request",
+   "tags": [
+    "loans"
+   ],
+   "examples": [
+    "Request a loan top-up of 500"
+   ]
+  }
+ ]
+}

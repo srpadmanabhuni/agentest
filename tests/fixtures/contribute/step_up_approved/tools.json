@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "delete_archive",
+      "description": "Delete a fictional archive.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "archive_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "archive_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

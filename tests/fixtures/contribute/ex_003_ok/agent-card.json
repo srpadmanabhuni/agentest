@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ex_003_ok",
+  "description": "Synthetic library desk: an agent looks up a loan and renews it. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ex_003_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "renew_loan",
+      "name": "Renew loan",
+      "description": "Renew a synthetic library loan.",
+      "tags": [
+        "loan"
+      ],
+      "examples": [
+        "If loan LN-204 is due before 2030-03-10, please renew it."
+      ]
+    }
+  ]
+}
