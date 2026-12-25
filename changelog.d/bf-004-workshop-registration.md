@@ -1,0 +1,1 @@
+- **Tests:** Cover BF-004 with fictional workshop registrations that omit or include nationality in the booking request.
