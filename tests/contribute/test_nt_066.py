@@ -5,7 +5,6 @@ NT-066 lands. The fixture pair is ready for that check.
 """
 
 import pytest
-
 from _helpers import assert_trace_pair
 
 
