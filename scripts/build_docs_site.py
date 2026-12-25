@@ -32,6 +32,8 @@ def collect() -> dict[str, tuple[Path, str]]:
     for p in sorted((ROOT / "docs" / "cookbook").glob("*")):
         if p.is_file():
             files[f"cookbook/{p.name}"] = (p, f"docs/cookbook/{p.name}")
+    for p in sorted((ROOT / "docs" / "blog").glob("*.md")):
+        files[f"blog/{p.name}"] = (p, f"docs/blog/{p.name}")
     files["assets/readme-hero.gif"] = (ROOT / "docs" / "assets" / "readme-hero.gif", "docs/assets/readme-hero.gif")
     return files
 

@@ -43,6 +43,8 @@ nav:
       - Gate a pull request: cookbook/gate-a-pull-request.md
       - MCP server: cookbook/check-an-mcp-server.md
       - LangGraph or CrewAI log: cookbook/langgraph-or-crewai-log.md
+  - Write-ups:
+      - Public agent traces: blog/public-agent-traces.md
   - Integrations: integrations.md
   - CLI reference: cli-reference.md
   - Contributing: contributing.md
