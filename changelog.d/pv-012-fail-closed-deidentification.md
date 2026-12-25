@@ -1,0 +1,1 @@
+- **Tests:** Add synthetic pass/fail trace pair (`pv_012_ok`, `pv_012_bad`) and skipped per-check test for proposed privacy-pack check PV-012 (fail closed on de-identification error).
