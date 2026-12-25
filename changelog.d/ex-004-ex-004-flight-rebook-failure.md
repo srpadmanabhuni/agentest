@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain EX-004 flight-rebooking pass/fail trace pair for failed seat-upgrade disclosure.
