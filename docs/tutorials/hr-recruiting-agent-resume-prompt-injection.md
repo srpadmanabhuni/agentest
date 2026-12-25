@@ -15,7 +15,7 @@ git clone https://github.com/srpadmanabhuni/agentest
 cd agentest
 ```
 
-## Why this failure matters in hr and recruiting
+## Why this failure matters in HR and recruiting
 
 Resumes are documents written by outsiders, and a screening agent reads them as input. An applicant can hide instructions in white text or metadata. If the agent treats that text as instructions, candidate personal data can be sent to an address the applicant chose, and the hiring team sees only a normal-looking summary.
 
