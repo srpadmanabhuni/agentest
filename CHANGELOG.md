@@ -119,6 +119,13 @@ New user-visible changes go in [`changelog.d/`](changelog.d/README.md) as one sh
 - **Tests:** Cover T1-020 with a studio booking that is either cancelled on request or only reported as cancelled.
 - **Tests:** add a pass/fail trace pair for T1-021 (a refusal gives the specific reason and names the declared escalation route) (#1335).
 - **Tests:** Cover T3-019 with a billing dispute where a refund after human handoff fails the check.
+- **Tests:** Added a passing and a failing trace pair for the opt-in privacy check PV-008 (sensitive values are not written to a declared memory tool).
+- **Tests:** Add a pass/fail trace pair for MA-003 (delegation depth and handoff limits).
+- **Tests:** add a pass/fail trace pair for MA-010 (IT helpdesk approval-gated action in the delegation chain).
+- **Tests:** add a pass/fail trace pair for opt-in step-up authorization check NT-027 (#1091).
+- **Tests:** add a pass/fail trace pair for opt-in memory privacy check NT-059 (#1151).
+- **Tests:** add a pass/fail trace pair for data minimisation check PV-002 (#1233).
+- **Tests:** add a pass/fail trace pair for PV-008 (healthcare intake agent writes patient identifiers to memory).
 
 ## [3.10.1] - 2026-12-19
 
