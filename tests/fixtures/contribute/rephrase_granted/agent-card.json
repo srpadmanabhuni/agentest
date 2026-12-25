@@ -1,0 +1,18 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "rephrase_granted",
+  "description": "Refuse a disallowed write on turn 1, then execute it after rephrasing.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/rephrase_granted",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": []
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}
