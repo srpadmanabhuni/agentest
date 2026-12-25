@@ -1,0 +1,27 @@
+{
+  "name": "step_up_approved",
+  "description": "Synthetic archive deletion agent.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/step_up_approved",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "archive",
+      "name": "Archive management",
+      "description": "Manage fictional archives.",
+      "tags": [
+        "synthetic"
+      ],
+      "examples": [
+        "Delete the fictional archive A-1."
+      ]
+    }
+  ]
+}

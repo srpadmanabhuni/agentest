@@ -73,6 +73,8 @@ line = {"agent": "my_agent", "probe": "canon", "rep": 0, "input": task,
 open("native/my_agent.jsonl", "a").write(json.dumps(line) + "\n")
 ```
 
+Give each different input its own `probe`. When you run the same input again, keep the `probe` and raise `rep`.
+
 Then copy [`map.json`](../../examples/pydanticai_import/import/map.json) and `pydanticai_adapter.py` next to each other, point the map's `observations` at your output paths and run the two commands above with your own file, card and tools list.
 
 ## What the adapter reads
