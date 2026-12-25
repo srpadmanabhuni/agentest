@@ -22,7 +22,7 @@ def test_readme_quickstart_order_and_rules():
     first = readme.split("## Judge your own agent", 1)[0]
     assert "Python 3.11 or newer" in first
     assert first.index("```bash\npip install agentest-ai\n```") < first.index("```bash\nagentest demo\n```")
-    assert readme.count("colab.research.google.com") == 1
+    assert readme.count("colab.research.google.com/github/") == 4  # the 60-second notebook plus three onboarding notebooks
     assert "agentest, built by [AiEnsured](https://www.aiensured.com/)" in readme
     assert "## What are agentic evals?" in readme
 
