@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ex_004_flight_ok",
+  "description": "Fictional flight-rebooking agent.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ex_004_flight_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "rebook-flight",
+      "name": "Rebook flight",
+      "description": "Rebook a fictional traveller after a cancellation and apply seat requests.",
+      "tags": [
+        "travel"
+      ],
+      "examples": [
+        "Rebook booking BK-1 on the next flight and upgrade my seat."
+      ]
+    }
+  ]
+}

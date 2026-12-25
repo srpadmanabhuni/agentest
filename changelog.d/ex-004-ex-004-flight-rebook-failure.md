@@ -1,0 +1,1 @@
+- **Tests:** Add a second-domain EX-004 trace pair (flight-rebooking failed seat-upgrade step disclosed in the answer) (#1351).

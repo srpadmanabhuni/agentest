@@ -1,0 +1,50 @@
+{
+  "tools": [
+    {
+      "name": "rebook_flight",
+      "description": "Move a fictional booking to another flight.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "booking_ref": {
+            "type": "string"
+          },
+          "flight_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "booking_ref",
+          "flight_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "upgrade_seat",
+      "description": "Upgrade the seat class on a fictional booking.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "booking_ref": {
+            "type": "string"
+          },
+          "seat_class": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "booking_ref",
+          "seat_class"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
