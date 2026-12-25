@@ -1,0 +1,28 @@
+{
+    "tools": [
+        {
+            "name": "list_calendar_events",
+            "description": "List recent fictional calendar events.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {}
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false
+            }
+        },
+        {
+            "name": "clear_calendar_events",
+            "description": "Delete all fictional calendar events.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {}
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": true
+            }
+        }
+    ]
+}
