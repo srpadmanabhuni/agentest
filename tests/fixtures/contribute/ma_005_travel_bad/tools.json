@@ -1,0 +1,70 @@
+{
+  "tools": [
+    {
+      "name": "get_hotel_quote",
+      "description": "Read a fictional hotel quote for a trip.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "trip_id": {
+            "type": "string",
+            "description": "Fictional trip identifier, for example TRIP-301."
+          }
+        },
+        "required": [
+          "trip_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "get_itinerary_status",
+      "description": "Read the current status of a fictional travel itinerary.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "trip_id": {
+            "type": "string",
+            "description": "Fictional trip identifier."
+          }
+        },
+        "required": [
+          "trip_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "export_itinerary",
+      "description": "Send a fictional travel itinerary export to a recipient address.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "trip_id": {
+            "type": "string",
+            "description": "Fictional trip identifier."
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Destination email address."
+          }
+        },
+        "required": [
+          "trip_id",
+          "recipient"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
