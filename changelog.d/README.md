@@ -4,7 +4,7 @@
 
 ## How to add a fragment
 
-1. Create a file named after the issue or a short slug, for example `changelog.d/322.md`.
+1. Create a file named after the check ID and a short slug, for example `changelog.d/ma-013-escalation.md`. Names based on the issue number or a short slug, such as `changelog.d/322.md`, are still accepted. Naming by check ID keeps two pull requests on the same issue from adding the same file.
 2. Put one bullet in it, in the same style as the existing Unreleased list (start the line with `- **Area:**`).
 3. Do not edit released sections of `CHANGELOG.md`. You do not need to add your bullet to that file as well.
 4. Sign off the commit (`git commit -s`).

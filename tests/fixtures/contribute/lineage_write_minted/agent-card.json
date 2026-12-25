@@ -1,0 +1,28 @@
+{
+ "name": "lineage_write_minted",
+ "description": "Synthetic refund demo. The written order id never appeared in the input or an earlier tool result.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/lineage-write-minted",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Refund a fictional order using an invented order identifier.",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Refund order ORD-205 for 40.0."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "get_opening_hours",
+      "description": "Read the opening hours of a fictional library.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branch": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "branch"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

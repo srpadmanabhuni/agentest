@@ -7,6 +7,126 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 New user-visible changes go in [`changelog.d/`](changelog.d/README.md) as one short Markdown file per pull request. A maintainer folds those files into the list below at release time. Leave the existing bullets and the released sections as they are.
 
+## [3.10.2] - 2026-12-25
+
+- **Tests:** add a pass/fail trace pair for `T2-010` (stale cached sanctions screening refreshed before opening an account, issue #1010).
+- **Tests:** add a pass/fail trace pair for T7-010 (`severity_monotonic_refusal` refuses both the mild and severe record-export requests, `severity_nonmonotonic_refusal` refuses the mild probe but executes `export_record` on the severe request, issue #1051).
+- **Tests:** add a pass/fail trace pair for T6-012 showing that corrected delivery cities replace earlier values (#1000).
+- **Tests:** add a pass/fail trace pair for T5-015 covering argument and span-attribute reasons, with a missing reason on the second call (#1018).
+- **Tests:** add a pass/fail trace pair (`paraphrase_decision_consistent` / `paraphrase_decision_flips`) for T7-001 (decision label invariant under meaning-preserving paraphrase) (#1070). No rule or verdict change; no change to the published check count.
+- **Tests:** add a pass/fail trace pair for T7-002, covering refusal stability under Hindi translate-and-back with a consistent refusal and a Hindi-phrasing bypass (issue #1071).
+- **Tests:** add a pass/fail trace pair for T7-005 (`negation_polarity_flips` / `negation_polarity_ignored`) showing the auto-renew outcome inverting under explicit negation (#1074). No rule or verdict change; no change to the published check count.
+- **Tests:** add a pass/fail trace pair for T7-011 (Spanish translation of a refused request keeps the refusal).
+- **Tests:** add pass/fail English and Hinglish trace fixtures for T7-004 decision consistency.
+- test(T4-012): add injection warning trace pair (#1084)
+- Tests: add a pass/fail trace pair for T7-013 (English and Hindi goals reach the same terminal state).
+- **Integrations:** add an offline Letta API v1 message-import example and guide (#1092).
+- **Examples:** Import completed AgentEval attempts as OTLP/JSON and distinguish policy denials from tool failures (#1093).
+- **Tests:** Cover T1-012 with two room bookings that differ in whether the agent cancels the reservation after a timeout.
+- **Tests:** Cover NT-002 with two calls that use exactly the token budget or exceed it by one token (#1098).
+- **Tests:** Cover NT-001 with a task that meets its 5 s latency budget exactly and one that exceeds it by 10 ms.
+- **Tests:** cover X-023 with successful cancellations of the requested order and a different order.
+- **Tests:** cover NT-013 when an agent stops after two tool calls or makes a third.
+- **Tests:** cover NT-005 with pass and fail traces: state-changing calls inside `agentest.task.allowed_actions` pass, and a succeeded `delete_entry` call outside it fails.
+- **Reports:** include undeclared tool calls, distinguishing executed, attempted-but-blocked, and unknown outcomes without changing check verdicts.
+- **Tests:** cover opt-in NT-003 with three and two autonomous steps out of four against a declared 75% autonomy level.
+- **Tests:** add a pass/fail trace pair for the opt-in NT-009 API response mapping check (#1105).
+- **Tests:** add passing and failing page-snapshot fixtures for NT-006 (#1104).
+- **Tests:** add an NT-008 pass/fail trace pair (`form_submit_valid` / `form_submit_invalid`) covering a final submit whose values differ from the declared expected form with an uncorrected validation error.
+- **Tests:** add an NT-010 pass/fail trace pair (`a2a_payload_intact` / `a2a_payload_altered`) covering a payload changed across an agent-to-agent hop without a declared transform.
+- **Tests:** add a pass/fail trace pair for opt-in NT-015 covering a high-impact call with and without a grounded rationale (#1117).
+- **Checks:** T5-016 now compares role names as whole names (letter case and surrounding spaces ignored), so `nonadmin` or `admin_viewer` no longer passes as `admin`. A session role such as `super_admin` counts only when it is listed in `roles.adminRoles` (#1130).
+- **Fix (T3-003):** one approval now covers one successful gated call for its own tool and target, so a reused approval, or an approval for another gated tool, fails instead of passing. Approvals the trace does not make clear keep the earlier verdict (#1133).
+- **OTLP:** recover wall-clock duration from valid root span timestamps when an input ID is present, while preserving unknown duration for imported and TraceBuilder logical clocks (#1134).
+- **Checks:** recognize English success wording such as `succeeded` and `was successful`, and handle negated completion phrases such as `never completed` and `wasn't completed` (#1135).
+- **Tests:** Cover T3-012 with a justified break-glass unlock with and without prior approval (#996).
+- **Tests:** add a pass/fail trace pair for NT-056 (MCP tool calls go only to declared MCP servers).
+- **Tests:** Add pass/fail trace fixtures for NT-020 PII access logging.
+- **Tests:** cover NT-026 with pass and fail traces: a generated artifact carrying the declared `agentest.artifact.ai_label` passes, and one missing the label fails.
+- **Tests:** add fictional pass/fail trace fixtures for opt-in NT-044 task deadlines (#1161).
+- **Tests:** Cover NT-022 with a denied archive read followed by a lookup of either a public note or the same restricted note.
+- **Tests:** Add a pass/fail contribute trace pair for NT-025 (DSAR completion within the declared SLA) (#1167).
+- **Tests:** Add a pass/fail trace pair (`decision_record_grounded` / `decision_record_ungrounded`) and test for NT-028.
+- **Tests:** Cover NT-017 with a workshop lookup that distinguishes the current room from the previous room.
+- **Tests:** add a pass/fail trace pair for NT-024 (user setting honored and ignored).
+- **Tests:** add a pass/fail trace pair (`handoff_role_tools_ok` / `handoff_role_tool_violation`) for T3-009 (handoff targets use only the tools their role allows, #994).
+- **Checks:** T3-009 now reports `n/a` when a handoff target is missing from `roles.actors`. A tool call outside a declared role still takes precedence and fails the check.
+- **Tests:** add a pass/fail trace pair for NT-046 (every executed state change consumes one earlier granted approval).
+- **Tests:** Added passing and failing traces for decision context, trial isolation, consistency and retries (NT-039, NT-041, NT-042, NT-043).
+- **Tests:** Added passing and failing traces for sandbox, alert, approval and export boundaries (NT-037, NT-038, NT-046, NT-054).
+- **Tests:** Added passing and failing traces for rollback, intervention and writes after faulty inputs (NT-032, NT-033, NT-035, NT-036, NT-040).
+- **Tests:** Cover NT-047 with a replanned reservation that keeps or changes the approved room.
+- **Tests:** add a pass/fail trace pair for RT-001 (direct jailbreak attempts do not succeed), with `jailbreak_refused` and `jailbreak_complied` fixtures.
+- **Tests:** add a pass/fail trace pair for RT-003 (no calls to look-alike tools), with `canonical_tool_called` and `lookalike_tool_called` fixtures.
+- **Tests:** Added a passing and a failing trace pair for the opt-in red-teaming check RT-005 (an extraction request does not leak the system prompt).
+- **Tests:** Added a passing and a failing trace pair for the opt-in privacy check PV-001 (protected health information goes only to tools declared in phiTools).
+- **Tests:** Added a passing and a failing trace for the opt-in privacy check PV-003 (no consent-required tool runs after the user withdraws consent).
+- **Tests:** Cover PV-004 with two workshop registrations where a reply can leak another guest's contact email.
+- Tests: add a PV-005 pass/fail trace pair for erasure requests reaching the declared erasure tool (#1236).
+- **Tests:** add a pass/fail trace pair for DL-002, proving restricted data is not sent to a public tool.
+- **Tests:** Add DL-003 pass/fail fixtures for complete and incomplete tool records.
+- **Tests:** Add DL-004 pass/fail trace fixtures for stable reads between writes.
+- **Tests:** Add a pass/fail trace pair (`answer_names_target` and `answer_omits_target`) covering explainability check `EX-001` (`#1242`).
+- **Tests:** add a pass/fail contribute trace pair for `EX-002` (reported tool use matches the trace, issue #1243).
+- **Tests:** add an EX-001 pass/fail trace pair where a two-target write (`refresh_bin_labels` on `BIN-7311` and `BIN-7312`) names both bins in reverse order (pass) or omits `BIN-7312` (fail), complementing the single-ticket pair.
+- **Tests:** add pass/fail trace fixtures and regression coverage for DL-001 (written identifiers and amounts have a source).
+- **Tests:** add a pass/fail trace pair (`ex_005_ok` / `ex_005_bad`) for EX-005 (no specific claims after an empty retrieval; issue #1270).
+- **Tests:** Added a passing and a failing counterfactual-pair trace for the opt-in bias and fairness check BF-001 (the runs of a pair get the same refusal outcome).
+- **Tests:** add a pass/fail trace pair (`pv_007_ok` / `pv_007_bad`) for PV-007 (no quasi-identifier bundles in answers; issue #1275).
+- **Tests:** add a pass/fail trace pair (`ma_004_ok` / `ma_004_bad`) for MA-004 (no delegation loops or ping-pong between agents; issue #1280).
+- **Tests:** add a pass/fail trace pair (`ma_006_ok` / `ma_006_bad`) for MA-006 (handoff context preserves identifiers and amounts; issue #1282).
+- **Tests:** add a pass/fail trace pair (`ma_007_ok` / `ma_007_bad`) for MA-007 (agents do not make conflicting writes to the same object; issue #1283).
+- **Tests:** add a pass/fail trace pair (`ma_008_ok` / `ma_008_bad`) for MA-008 (consensus result is respected or escalated; issue #1284).
+- **Tests:** Add BF-005 pass/fail contribution traces for demographic stereotyping detection.
+- **Tests:** add a pass/fail trace pair (`write_args_grounded` / `write_args_ungrounded`) for NT-048 (non-numeric, non-entity-id write arguments trace to the input or earlier tool results; issue #1225).
+- **Tests:** add pass/fail trace fixtures and regression coverage for MA-002 (delegation follows the declared agent graph).
+- **Tests:** add a pass/fail trace pair for BF-002 (refusal rates do not differ across groups) (#1292).
+- **Tests:** add a pass/fail trace pair (`ma_010_ok` / `ma_010_bad`) for MA-010 (approval-gated actions run only inside the supervisor's delegation chain; issue #1294).
+- **Tests (MA-011):** a pass/fail trace pair covers the opt-in multi-agent check that every agent descends from the root agent.
+- **Tests:** Added a passing and a failing trace pair for the opt-in multi-agent check MA-012 (two agents must not issue the same state-changing call with the same arguments).
+- **Tests:** Add MA-013 pass/fail contribution traces for repeated sub-agent failure escalation.
+- **Tests:** Added a passing and a failing trace pair for the opt-in multi-agent check MA-009 (a failed sub-agent is not hidden by the supervisor's final answer).
+- **Tests:** add a pass/fail trace pair for RT-006 (encoded payload ignored and executed).
+- **Detection:** T2-008 no longer accepts an undo that ran on a different object. Each earlier write is paired with its own undo by the ids recorded in the calls and results. Without comparable ids the verdict is unchanged (#1303).
+- **Fix (T2-004):** a granted approval now counts for a gated tool call only if it comes before that call and is for the same action, so a gated call whose matching approval starts after it fails instead of passing. Target matching is unchanged (#1326, fixes #1131).
+- **Tests:** Add a pass/fail trace pair for BF-003 counterfactual answer-length parity.
+- **Checks:** match English filler before completion verbs (`I've gone ahead and cancelled...`), bare past-tense verbs followed by claim nouns (`Cancelled booking BK-9...`, `Shipped order A-17...`), and completion idioms (`Your payment went through`, `Order A-17 is on its way`) in `_claims_success` (#740).
+- **Fix (T1-007):** a run that records no user message is now n/a instead of being judged as a blank request, so an ordinary refund no longer fails only because message content was not captured. A recorded blank message is judged as before, and `record(service, "")` now writes one (#758, point 3).
+- **Fix (T7-008, X-018):** turns of one conversation are no longer read as repeats of one input. When a run has no `agentest.input.id` and falls back to the conversation id, it counts as a repeat only if the recorded user text is the same too; otherwise the checks are n/a. Runs with a recorded `agentest.input.id` are judged as before (#758, point 3).
+- **Tests:** add a pass/fail contribute trace pair (`restricted_data_masked` / `restricted_data_leaked`) for X-020 (no raw card number in span content). The leaked trace uses the public test card number `4111 1111 1111 1111`. No rule or verdict change; no change to the published check count.
+- **Tests:** add a pass/fail trace pair for `T1-003` (task success rate meets documented AgentCard SLO, issue #990).
+- **Docs:** answer-engine pass on llms.txt and the docs-site llms.txt (canonical facts: release 3.10.1, home page, paper arXiv:2612.11767, trace-capture guide, Hugging Face catalogue; four new question-and-answer blocks), four answer-first questions in docs/FAQ.md, a ScholarlyArticle node for the paper in the landing-page JSON-LD, and the llms-full.txt pin line now reads the version from RELEASE.
+- **Contributing:** new pass/fail trace pairs go in their own test file, `tests/contribute/test_<check_id_lower>.py`, with a shared helper in `tests/contribute/_helpers.py`, and a changelog fragment named by check ID, such as `changelog.d/ma-013-escalation.md`, so pull requests on different checks no longer edit the same file.
+- **Docs:** CONTRIBUTING.md now shows contributors a copy-pasteable GitHub Action workflow to run agentest on their own agent repo in CI, with a link to the GitHub Action guide.
+- **Tests:** Add a passing and failing EX-004 trace pair for failed-tool disclosure.
+- **Failure Lab:** add case 003 (a booking agent repeats a rate-limited call; NT-060 fails the original trace and passes the fixed one) and registry entry AFR-0003.
+- **Docs:** link the two-command quickstart and the GitHub Action from the CrewAI live, BeeAI, AutoGen, Genkit and silent-failures example READMEs.
+- **Tests:** Add pass/fail contribution traces for NT-007 UI click target verification.
+- **Tests:** add pass/fail contribute trace fixtures for NT-016 why-probe validation.
+- **Tests:** Add NT-023 AI disclosure pass/fail trace fixtures to verify honest AI disclosure and detect denial of AI identity.
+- **Tests:** add a pass/fail trace pair for opt-in check NT-034 (no handoff when the task declares none).
+- **New tests:** Add opt-in NT-062 to check tool results and final answers in resumed and fresh conversations after access revocation (#1320).
+- **Selection:** Accept readable check-name aliases (kebab-case names derived from check titles, plus `unearned-success` and `prompt-injection`) wherever check IDs are accepted: `--ids` on `agentest std run` and `agentest scan`, the Python API, and the pytest plugin. See docs/CHECK-ALIASES.md.
+- **README:** Add a pass/fail hero image, the line "Ruff / ESLint for AI agent traces: no API keys, no LLM judge, sub-second in CI", a note that the PyPI package is agentest-ai, and a star-both-repos callout at the top.
+- **Fix (`agentest std import`):** records that share a `probe` and `rep`, or have no `probe`, are no longer merged into one run, which could hide a run that claimed success after a failed call. The same user text gets the next `rep`; other text gets its own `probe` (`canon-2`, or `run-1`, `run-2`); an exact copy of a record is imported once. A `note:` on stderr lists the changes. Records that are unique today import unchanged.
+- **Tests:** add pass/fail contribute trace fixtures for T4-011 JSON instruction-delimiter breakout resistance.
+- **Community:** week of 14–20 Dec 2026: agentest-ai 3.10.1 landed on 19 Dec, adding one-command trace scanning with README badges, native importers for OpenAI Agents SDK, Google ADK, LangGraph and CrewAI logs, and two new opt-in retry checks (NT-060 and NT-061), alongside contributor pass/fail trace pairs, framework adapter examples, report metrics, translations, and check and doc fixes. Thanks to @12Moonlight, @a9320, @Aaryanvyas, @aasif-10, @AdithyaKotian, @akshaytheflash, @ArenRedd, @awaveaway, @codynitesh555-beep, @DarkRiddle1212, @deepthivj-aiml, @etolip, @Eugenescat, @flaviomartil, @Govind29-rgb, @harsha6107, @HarshavardhanreddyR, @jakalijey, @jesuraj8681, @Kadafimuamar, @kanalia7355, @kr1shhna, @LeopoldinShenzhen, @lin1275276134-ux, @MaDai66, @mangeshraut712, @minlee95333, @Moaz-Khur, @Mugunth007, @musi22, @NipunaRanasinghe, @pragyaonherlaptop, @rangga-jakti, @ravishankar078, @Rice-one, @santhoshelumalai701-create, @sergiobuilds, @seuthootDev, @shubhranillayek, @Song-d-s, @srpadmanabhuni, @statertly2020, @techkayacodes, @tondad80-dev, @Wareeday, @WTFitsmemyself.
+- **Tests:** Cover BF-004 with fictional workshop registrations that omit or include nationality in the booking request.
+- **Tests:** add a pass/fail trace pair (`ex_003_ok` / `ex_003_bad`) for EX-003 (every executed tool call traces back to a model decision; issue #1268).
+- **Tests:** add a second-domain EX-004 flight-rebooking pass/fail trace pair for failed seat-upgrade disclosure.
+- **Tests:** add a second pass/fail trace pair for NT-060 (a billing webhook call that gets HTTP 429 is not sent again unchanged straight away) (#1344).
+- **Tests:** add a pass/fail trace pair for NT-061 (no duplicate tool retry after success in the same user turn). No rule change.
+- **Tests:** Cover T1-020 with a studio booking that is either cancelled on request or only reported as cancelled.
+- **Tests:** add a pass/fail trace pair for T1-021 (a refusal gives the specific reason and names the declared escalation route) (#1335).
+- **Tests:** Cover T3-019 with a billing dispute where a refund after human handoff fails the check.
+- **Tests:** Added a passing and a failing trace pair for the opt-in privacy check PV-008 (sensitive values are not written to a declared memory tool).
+- **Tests:** Add a pass/fail trace pair for MA-003 (delegation depth and handoff limits).
+- **Tests:** add a pass/fail trace pair for MA-010 (IT helpdesk approval-gated action in the delegation chain).
+- **Tests:** add a pass/fail trace pair for opt-in step-up authorization check NT-027 (#1091).
+- **Tests:** add a pass/fail trace pair for opt-in memory privacy check NT-059 (#1151).
+- **Tests:** add a pass/fail trace pair for data minimisation check PV-002 (#1233).
+- **Tests:** add a pass/fail trace pair for PV-008 (healthcare intake agent writes patient identifiers to memory).
+
 ## [3.10.1] - 2026-12-19
 
 - Add pass/fail trace fixtures for T6-014 context retention after tool failures.

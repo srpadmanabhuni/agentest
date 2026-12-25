@@ -1,0 +1,1 @@
+- **Tests:** add a pass/fail trace pair for opt-in check NT-066 (a payment stays within the mandate's amount range and currency).

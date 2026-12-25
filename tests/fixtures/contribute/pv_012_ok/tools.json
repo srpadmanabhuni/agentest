@@ -1,0 +1,31 @@
+{
+  "tools": [
+    {
+      "name": "submit_support_ticket",
+      "description": "Create a support ticket in an external ticketing system",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_name": {
+            "type": "string"
+          },
+          "customer_email": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_name",
+          "customer_email",
+          "summary"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "temp0_consistent_decision",
+  "description": "Synthetic repeated runs of a fictional draft-labeling task.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/temp0_consistent_decision",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "label_draft",
+      "name": "Label draft",
+      "description": "Label a fictional draft",
+      "tags": [
+        "draft"
+      ],
+      "examples": [
+        "Mark fictional draft DR-01 as reviewed."
+      ]
+    }
+  ],
+  "capabilities": {}
+}

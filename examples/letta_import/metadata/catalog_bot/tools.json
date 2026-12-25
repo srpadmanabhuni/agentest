@@ -1,0 +1,26 @@
+{
+  "tools": [
+    {
+      "name": "lookup_catalog",
+      "description": "Look up a fictional catalog item",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      "annotations": {
+        "title": "Catalog lookup",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

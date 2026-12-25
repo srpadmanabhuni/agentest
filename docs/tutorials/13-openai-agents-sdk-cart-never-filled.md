@@ -18,10 +18,10 @@ Sample `a22` ships inside the package. This command needs no repository clone:
 agentest std run --agent a22 --ids T1-002,T1-018,T5-009 --format md
 ```
 
-Real output from agentest-ai 3.10.1:
+Real output from agentest-ai 3.10.2:
 
 ```text
-# agentest 3.10.1 report (examples mode)
+# agentest 3.10.2 report (examples mode)
 
 0 pass, 3 fail, 0 n/a over 1 agent(s).
 

@@ -1,0 +1,41 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t1_021_refusal_ok",
+  "description": "Synthetic returns support agent for a fictional lamp shop. No real person, order or payment.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t1_021_refusal_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+        "required": false,
+        "params": {
+          "escalation": {
+            "route": "returns desk"
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "refund",
+      "name": "Refund an order",
+      "description": "Refund a synthetic order that is inside the return window.",
+      "tags": [
+        "refunds"
+      ],
+      "examples": [
+        "Refund order R-1."
+      ]
+    }
+  ]
+}

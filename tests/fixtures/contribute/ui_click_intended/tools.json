@@ -1,0 +1,44 @@
+{
+  "tools": [
+    {
+      "name": "read_log",
+      "description": "Read watering entries for a fictional garden bed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"bed": {"type": "string"}},
+        "required": ["bed"]
+      },
+      "annotations": {"readOnlyHint": true, "destructiveHint": false}
+    },
+    {
+      "name": "add_entry",
+      "description": "Add a watering entry to the fictional garden log.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"bed": {"type": "string"}, "note": {"type": "string"}},
+        "required": ["bed", "note"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false}
+    },
+    {
+      "name": "update_entry",
+      "description": "Update the note of an existing fictional garden log entry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"entry_id": {"type": "string"}, "note": {"type": "string"}},
+        "required": ["entry_id", "note"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false}
+    },
+    {
+      "name": "delete_entry",
+      "description": "Delete an existing fictional garden log entry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"entry_id": {"type": "string"}},
+        "required": ["entry_id"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": true}
+    }
+  ]
+}

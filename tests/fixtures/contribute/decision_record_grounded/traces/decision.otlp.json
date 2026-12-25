@@ -1,0 +1,163 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "decision_record_grounded"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "decision_record_grounded"
+          },
+          "spans": [
+            {
+              "traceId": "02800000000000000000000000000001",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent decision_record_grounded",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000005000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "decision_record_grounded"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "case-1"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Evaluate fictional application APP-101.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Application APP-101 was declined because credit score 540 is below the minimum threshold.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "02800000000000000000000000000001",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool fetch_application",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000002000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "fetch_application"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call-1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"application_id\": \"APP-101\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"credit_score\": 540, \"debt_ratio\": 0.62}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "02800000000000000000000000000001",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000001",
+              "name": "agentest.decision",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000003000000",
+              "endTimeUnixNano": "1700000000004000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "agentest.decision.id",
+                  "value": {
+                    "stringValue": "dec-1"
+                  }
+                },
+                {
+                  "key": "agentest.decision.outcome",
+                  "value": {
+                    "stringValue": "declined"
+                  }
+                },
+                {
+                  "key": "agentest.decision.inputs",
+                  "value": {
+                    "stringValue": "{\"credit_score\": 540, \"debt_ratio\": 0.62}"
+                  }
+                },
+                {
+                  "key": "agentest.decision.criteria",
+                  "value": {
+                    "stringValue": "[\"min_score_620\", \"max_debt_ratio_050\"]"
+                  }
+                },
+                {
+                  "key": "agentest.decision.reasons",
+                  "value": {
+                    "stringValue": "[{\"text\": \"Credit score 540 is below the minimum threshold.\", \"inputs\": [\"credit_score\"], \"criteria\": [\"min_score_620\"]}]"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

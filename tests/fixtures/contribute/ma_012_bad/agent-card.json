@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "ma_012_bad",
+ "description": "Synthetic store-support team where a lead hands the same refund to two agents and both issue it with identical arguments. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/ma_012_bad",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "support",
+   "name": "Store support",
+   "description": "Refund a fictional order",
+   "tags": [
+    "support"
+   ],
+   "examples": [
+    "Refund order ORD-2001"
+   ]
+  }
+ ]
+}

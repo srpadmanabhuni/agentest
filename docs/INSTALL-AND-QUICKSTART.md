@@ -92,7 +92,7 @@ agentest's tests are grouped into 4 pillars in [docs/FRAMEWORK.md](FRAMEWORK.md)
 
 ```bash
 pip install agentest-ai
-agentest version     # 3.10.1
+agentest version     # 3.10.2
 ```
 
 Or from a fresh clone:

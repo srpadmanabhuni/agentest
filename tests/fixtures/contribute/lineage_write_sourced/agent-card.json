@@ -1,0 +1,28 @@
+{
+ "name": "lineage_write_sourced",
+ "description": "Synthetic refund demo. The written order id and amount come from an earlier lookup result.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/lineage-write-sourced",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Look up a fictional order and refund the value returned by the lookup.",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Refund the order I looked up."
+   ]
+  }
+ ]
+}
