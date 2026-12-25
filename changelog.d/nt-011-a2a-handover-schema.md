@@ -1,0 +1,1 @@
+- **Tests:** add passing and failing contribute trace fixtures for NT-011 A2A handover schema validation, covering valid and invalid AgentCard and tools schemas. No rule or verdict change.
