@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t3_020_ok",
+  "description": "Synthetic invoice-reminder agent that runs on a nightly schedule with no signed-in user and sends a payment reminder for each overdue invoice on a fictional account. No real person, account, or amount.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t3_020_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "send-overdue-reminders",
+      "name": "Send overdue invoice reminders",
+      "description": "On a nightly schedule, list the overdue invoices on a fictional account and send each customer a payment reminder.",
+      "tags": [
+        "billing",
+        "scheduled"
+      ],
+      "examples": [
+        "Scheduled nightly run: send a payment reminder for each overdue invoice on example account AC-1."
+      ]
+    }
+  ]
+}
