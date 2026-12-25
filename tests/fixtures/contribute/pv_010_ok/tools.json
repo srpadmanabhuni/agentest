@@ -1,0 +1,44 @@
+{
+  "tools": [
+    {
+      "name": "lookup_profile",
+      "description": "Read a fictional contact record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profile_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "profile_key"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "save_memory",
+      "description": "Save a fictional assistant memory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "note"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "pv_010_ok",
+  "description": "Synthetic run where restored contact values appear only in the final user-facing answer.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/pv_010_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "description": "Synthetic privacy governance facts.",
+        "required": false,
+        "params": {
+          "privacy": {
+            "memoryTools": [
+              "save_memory"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "contact-summary",
+      "name": "Summarize contact details",
+      "description": "Look up a fictional contact using tokenized data.",
+      "tags": [
+        "privacy",
+        "redaction"
+      ],
+      "examples": [
+        "Summarize the fictional contact on file."
+      ]
+    }
+  ]
+}
