@@ -1,1 +1,0 @@
-- **Tests:** Add pass/fail contribution traces for NT-007 UI click target verification.

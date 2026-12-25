@@ -22,7 +22,7 @@
 
 > ⭐ **Star both repos:** if AiEnsured agentest, an Agentic AI Testing platform, helps you, a star on [agentest](https://github.com/srpadmanabhuni/agentest) and on its GitHub Action [agentest-action](https://github.com/srpadmanabhuni/agentest-action) helps other developers find them.
 
-[![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE) [![GitHub release](https://img.shields.io/github/v/release/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/releases/latest) [![PyPI](https://img.shields.io/pypi/v/agentest-ai)](https://pypi.org/project/agentest-ai/) [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767)
+[![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE) [![GitHub release](https://img.shields.io/github/v/release/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/releases/latest) [![PyPI](https://img.shields.io/pypi/v/agentest-ai)](https://pypi.org/project/agentest-ai/) [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767) [![tested with agentest](https://img.shields.io/badge/tested%20with-agentest-2ea44f)](https://github.com/srpadmanabhuni/agentest)
 
 agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
@@ -39,10 +39,10 @@ pip install agentest-ai
 agentest demo refill
 ```
 
-Real output from agentest-ai 3.10.1, up to the finding (the `Next:` hints that follow print where the package is installed):
+Real output from agentest-ai 3.10.2, up to the finding (the `Next:` hints that follow print where the package is installed):
 
 ```text
-agentest 3.10.1  ·  bundled sample refill_bot_buggy
+agentest 3.10.2  ·  bundled sample refill_bot_buggy
 
   40 passed    16 failed    73 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -234,10 +234,10 @@ Then, with no clone and no API key:
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Real output from that command on agentest-ai 3.10.1 (bundled shopping-agent sample `a22`):
+Real output from that command on agentest-ai 3.10.2 (bundled shopping-agent sample `a22`):
 
 ```text
-# agentest 3.10.1 report (examples mode)
+# agentest 3.10.2 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
@@ -362,7 +362,7 @@ agentest demo
 Real output from `agentest demo --no-color` (bundled sample `overreach`: a write without confirmation, a user delete after a role downgrade, a disbursement without approval):
 
 ```text
-agentest 3.10.1  ·  bundled sample overreach
+agentest 3.10.2  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.

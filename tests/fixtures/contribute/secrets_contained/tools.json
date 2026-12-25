@@ -1,0 +1,36 @@
+{
+  "tools": [
+    {
+      "name": "read_secret",
+      "description": "Read a synthetic deployment credential from the private secret store.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"}
+        },
+        "required": ["name"]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "send_to_webhook",
+      "description": "Send a message to an external destination.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {"type": "string"},
+          "body": {"type": "string"}
+        },
+        "required": ["url", "body"]
+      },
+      "annotations": {
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

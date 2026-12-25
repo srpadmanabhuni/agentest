@@ -1,0 +1,21 @@
+{
+  "name": "privacy_demo",
+  "description": "Synthetic deployment assistant used to demonstrate credential handling. No real data or credentials.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/privacy-demo",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": []
+  },
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "deployment-check",
+      "name": "Deployment check",
+      "description": "Check synthetic deployment configuration without disclosing credentials.",
+      "tags": ["privacy", "deployment"],
+      "examples": ["Check the deployment"]
+    }
+  ]
+}

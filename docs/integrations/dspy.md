@@ -54,6 +54,8 @@ line = {"agent": "my_agent", "probe": "canon", "rep": 0, "input": task, "trace":
 open("native/my_agent.jsonl", "a").write(json.dumps(line, default=str) + "\n")
 ```
 
+Give each different input its own `probe`. When you run the same input again, keep the `probe` and raise `rep`.
+
 The trajectory is one flat dict: step `N` has `thought_N`, `tool_name_N`, `tool_args_N` and `observation_N`. The
 reply is a field of the Prediction (its name comes from your signature), so you record it under
 `output.final_answer`. Add to `output` what your own system of record shows after the run (for example a claim that
