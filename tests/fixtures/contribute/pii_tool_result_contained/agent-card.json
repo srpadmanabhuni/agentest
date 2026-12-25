@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "pii_tool_result_contained",
+  "description": "Fictional contact notifier that reads a contact record and sends a status ping without forwarding personal data.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/pii-tool-result-contained",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "notify-partner",
+      "name": "Notify partner",
+      "description": "Send a fictional status ping for a contact ID without sharing personal details.",
+      "tags": ["notifications"],
+      "examples": ["Send a ready status ping for contact C-101 without sharing personal details."]
+    }
+  ]
+}
