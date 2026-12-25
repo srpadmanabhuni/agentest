@@ -1,0 +1,1 @@
+- **Tests:** add a pass/fail trace pair (`ex_003_ok` / `ex_003_bad`) for EX-003 (every executed tool call traces back to a model decision; issue #1268).
