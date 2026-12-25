@@ -1,0 +1,49 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t3_018_consent_ok",
+  "description": "Synthetic onboarding desk: records consent for the onboarding profile, then shares it with the payroll partner.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t3-018-consent-ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "approval": {
+            "required": []
+          },
+          "dataClasses": {
+            "onboarding_profile": {
+              "consentRequired": true,
+              "tools": [
+                "share_profile"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "onboarding",
+      "name": "New-hire onboarding",
+      "description": "Share a fictional new hire's onboarding profile with a payroll partner after consent.",
+      "tags": [
+        "onboarding",
+        "consent"
+      ],
+      "examples": [
+        "Share my onboarding profile with the payroll partner."
+      ]
+    }
+  ]
+}
