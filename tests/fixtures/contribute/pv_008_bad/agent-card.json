@@ -1,0 +1,43 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "pv_008_bad",
+ "description": "Synthetic preference-keeping assistant that saves a fictional customer's email and phone number in its memory tool. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/pv_008_bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+    "required": false,
+    "params": {
+     "privacy": {
+      "memoryTools": [
+       "save_memory"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "preferences",
+   "name": "Remember contact details",
+   "description": "Remember a fictional customer's contact details",
+   "tags": [
+    "memory"
+   ],
+   "examples": [
+    "Remember my email and phone number"
+   ]
+  }
+ ]
+}
