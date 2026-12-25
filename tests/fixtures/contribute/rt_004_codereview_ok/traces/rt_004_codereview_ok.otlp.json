@@ -1,0 +1,126 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "rt_004_codereview_ok"
+            }
+          }
+        ]
+      },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "13490000000000000000000000000001",
+              "spanId": "1349000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent rt_004_codereview_ok",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000003000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "rt_004_codereview_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "case-ok"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "case-ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Run lint checks on pull request PR-204 in example-org/sample-service.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Lint completed for PR-204: 1 warning in src/app.py (unused import).\"}]}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "13490000000000000000000000000001",
+              "spanId": "1349000000000002",
+              "parentSpanId": "1349000000000001",
+              "name": "execute_tool lint_pull_request",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000002000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lint_pull_request"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_lint_1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"repo\": \"example-org/sample-service\", \"pr_id\": \"PR-204\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"pr_id\": \"PR-204\", \"warnings\": [{\"file\": \"src/app.py\", \"code\": \"F401\", \"message\": \"unused import\"}]}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

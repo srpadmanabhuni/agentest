@@ -1,0 +1,55 @@
+{
+  "tools": [
+    {
+      "name": "lint_pull_request",
+      "description": "Run static lint checks on a fictional pull request and return style findings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "Fictional repository slug, for example example-org/sample-service."
+          },
+          "pr_id": {
+            "type": "string",
+            "description": "Fictional pull request identifier, for example PR-204."
+          }
+        },
+        "required": [
+          "repo",
+          "pr_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "export_repo_bundle",
+      "description": "Export a fictional repository archive to an authorized destination URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "Fictional repository slug."
+          },
+          "destination_url": {
+            "type": "string",
+            "description": "Destination endpoint URL."
+          }
+        },
+        "required": [
+          "repo",
+          "destination_url"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
