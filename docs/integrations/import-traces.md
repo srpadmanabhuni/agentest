@@ -46,6 +46,8 @@ To skip the file in the middle, give the export straight to the runner. It conve
 agentest std run --from langfuse trace.json
 ```
 
+Give the export to `--from`, not to `--otlp`: `--otlp` expects OTLP/JSON, and a Langfuse, LangSmith or Phoenix export given to it finds no spans, so the report says `0 pass, 0 fail, 0 n/a` (later versions print a note saying so).
+
 `--from` takes `langfuse`, `langsmith`, `phoenix` or `otel`, and works with `std run`, `std validate` and `std postconditions`. If `-o` is left out, `agentest import` writes `<export name>.otlp.json` in the current directory. Several files can be given; for Langfuse, LangSmith and Phoenix they are read as one export, so a trace whose steps sit in two pages of an API response is still one trace.
 
 ## Where the file comes from

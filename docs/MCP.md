@@ -16,6 +16,8 @@ agentest mcp
 uvx --from "agentest-ai[mcp]" agentest mcp
 ```
 
+On agentest-ai 3.10.2, running `agentest mcp` from the core install without the `mcp` extra ends in a `TypeError` traceback about a method resolution order, instead of an install hint. Install the extra first. A later version prints the hint.
+
 The core install stays light: the MCP SDK is the optional `mcp` extra. `agentest mcp` speaks MCP over stdio, so you do not run it by hand; your client starts it.
 
 ## Add it to your client

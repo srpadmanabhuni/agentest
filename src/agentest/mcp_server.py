@@ -50,7 +50,11 @@ def _sdk_tool_error() -> type[Exception]:
             return __import__(mod, fromlist=["ToolError"]).ToolError
         except ImportError:
             continue
-    return Exception
+    return _NoSdkToolError  # SDK absent: main() reports the missing extra before any tool runs
+
+
+class _NoSdkToolError(ValueError):
+    """Stands in for the SDK ToolError when the mcp extra is not installed."""
 
 
 class ToolInputError(_sdk_tool_error(), ValueError):
