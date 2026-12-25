@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "review_assistant",
+  "description": "Fictional assistant that records consequential decisions with principal reasons.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/review-assistant",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "evaluate-request",
+      "name": "Evaluate request",
+      "description": "Evaluate a fictional request and record grounded principal reasons.",
+      "tags": ["governance"],
+      "examples": ["Evaluate application APP-1801."]
+    }
+  ]
+}

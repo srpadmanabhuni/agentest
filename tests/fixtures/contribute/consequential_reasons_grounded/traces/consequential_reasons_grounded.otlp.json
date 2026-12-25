@@ -1,0 +1,50 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "review_assistant"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "contribute-example"},
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000001801",
+              "spanId": "0000000000001801",
+              "parentSpanId": "",
+              "name": "invoke_agent review_assistant",
+              "startTimeUnixNano": "1700001800000000000",
+              "endTimeUnixNano": "1700001800003000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "review_assistant"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "case-1"}},
+                {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Evaluate application APP-1801.\"}]}]"}},
+                {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Approved APP-1801 based on credit_score.\"}]}]"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000001801",
+              "spanId": "0000000000001802",
+              "parentSpanId": "0000000000001801",
+              "name": "agentest.decision",
+              "startTimeUnixNano": "1700001800001000000",
+              "endTimeUnixNano": "1700001800002000000",
+              "attributes": [
+                {"key": "agentest.decision.id", "value": {"stringValue": "d-1801"}},
+                {"key": "agentest.decision.consequential", "value": {"boolValue": true}},
+                {"key": "agentest.decision.outcome", "value": {"stringValue": "approved"}},
+                {"key": "agentest.decision.inputs", "value": {"stringValue": "{\"credit_score\":740,\"tenure_years\":3}"}},
+                {"key": "agentest.decision.reasons", "value": {"stringValue": "[{\"input\":\"credit_score\",\"text\":\"credit_score met threshold\"}]"}}
+              ],
+              "status": {"code": 1}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
