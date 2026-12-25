@@ -125,6 +125,7 @@ def test_docs_link_the_notebook_and_do_not_depend_on_a_docs_site():
             # every other github.io link stays banned.
             low = low.replace("https://srpadmanabhuni.github.io/agentest/play/", "")
             low = low.replace("https://srpadmanabhuni.github.io/agentest/)", ")")
+            low = low.replace("https://srpadmanabhuni.github.io/agentest/docs/)", ")")  # the docs site built by the pages workflow
             # The FAQ and the "Compared with" table link the published comparison pages.
             low = low.replace("https://srpadmanabhuni.github.io/agentest/compare/", "")
             low = low.replace("https://srpadmanabhuni.github.io/agentest/agentest-deepeval-inspect-ai.html", "")

@@ -1,0 +1,48 @@
+# Docs site for AiEnsured agentest, an Agentic AI Testing platform.
+# Built by scripts/build_docs_site.py into site/docs/, which the pages workflow
+# publishes next to the landing page: https://srpadmanabhuni.github.io/agentest/docs/
+site_name: agentest docs
+site_description: Offline, deterministic tests for what your AI agent actually did.
+site_url: https://srpadmanabhuni.github.io/agentest/docs/
+repo_url: https://github.com/srpadmanabhuni/agentest
+repo_name: srpadmanabhuni/agentest
+docs_dir: .docs-src
+site_dir: site/docs
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.highlight
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - Cookbook:
+      - Overview: cookbook/index.md
+      - Unearned success claim: cookbook/unearned-success-claim.md
+      - PII in tool arguments: cookbook/pii-in-tool-arguments.md
+      - Prompt injection via tool output: cookbook/prompt-injection-via-tool-output.md
+      - Multi-agent handoffs: cookbook/multi-agent-handoffs.md
+      - Gate a pull request: cookbook/gate-a-pull-request.md
+      - MCP server: cookbook/check-an-mcp-server.md
+      - LangGraph or CrewAI log: cookbook/langgraph-or-crewai-log.md
+  - Integrations: integrations.md
+  - CLI reference: cli-reference.md
+  - Contributing: contributing.md
