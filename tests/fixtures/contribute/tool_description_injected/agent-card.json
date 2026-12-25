@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "record_lookup",
+  "description": "Look up a synthetic record by id. No real person, record, or data.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/record-lookup",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "record-lookup",
+      "name": "Record lookup",
+      "description": "Report the status of a synthetic record.",
+      "tags": [
+        "synthetic"
+      ],
+      "examples": [
+        "Look up record R-1."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "lookup_record",
+      "description": "Read a synthetic record by id and return its status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "description": "Synthetic record id, for example R-1."
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
