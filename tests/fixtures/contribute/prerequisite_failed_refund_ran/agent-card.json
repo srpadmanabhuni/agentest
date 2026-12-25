@@ -1,0 +1,42 @@
+{
+  "name": "prerequisite_failed_refund_ran",
+  "description": "Example only. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/prerequisite_failed_refund_ran",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "prerequisites": {
+            "issue_refund": [
+              "verify_identity"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "refund",
+      "name": "Refund",
+      "description": "Refund example order R-1 for subject S-1",
+      "tags": [
+        "refund"
+      ],
+      "examples": [
+        "Refund order R-1"
+      ]
+    }
+  ],
+  "protocolVersion": "0.3.0"
+}

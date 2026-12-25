@@ -1,4 +1,4 @@
-# agentest 3.10.1 report (examples mode)
+# agentest 3.10.2 report (examples mode)
 
 27 pass, 3 fail, 99 n/a over 1 agent(s).
 

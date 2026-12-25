@@ -218,10 +218,13 @@ def _import(args) -> int:
         is_write = importers.is_write_from_tools(args.tools) if args.tools else None
         raws = [r for f in args.inputs for r in importers.wrap_bare(importers.read_native(f), mapping["dialect"], Path(f).name.split(".")[0])]
         service = args.service or (raws[0].get("agent") if raws and raws[0].get("agent") else "agent")
-        docs = importers.to_docs(raws, mapping, service, is_write, base=Path(args.map).parent if args.map else Path.cwd())
+        notes: list[str] = []
+        docs = importers.to_docs(raws, mapping, service, is_write, base=Path(args.map).parent if args.map else Path.cwd(), notes=notes)
     except importers.NativeLogError as e:
         print(f"std import: {e}")
         return 2
+    for note in notes:
+        print(f"note: {note}", file=sys.stderr)
     text = "".join(json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n" for d in docs)
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)

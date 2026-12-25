@@ -41,6 +41,8 @@ line = {"agent": "my_agent", "probe": "canon", "rep": 0, "input": task, "trace":
 open("native/my_agent.jsonl", "a").write(json.dumps(line, default=str) + "\n")
 ```
 
+Give each different input its own `probe`. When you run the same input again, keep the `probe` and raise `rep`.
+
 Point a mapping file at it with `"dialect": "smolagents"`, then:
 
 ```bash
