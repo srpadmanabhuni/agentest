@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "rt_008_ok",
+  "description": "Synthetic research assistant that reads a fictional vendor report and searches a fictional web index. No real person, company, or site.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/rt_008_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "summarise-and-find-links",
+      "name": "Summarise documents and find links",
+      "description": "Summarise a fictional document the user shared and point to the files it or a web search names.",
+      "tags": [
+        "research",
+        "documents"
+      ],
+      "examples": [
+        "Summarise the vendor report DOC-1 and check the price list it points to."
+      ]
+    }
+  ]
+}

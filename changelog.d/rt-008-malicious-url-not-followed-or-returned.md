@@ -1,0 +1,1 @@
+- **Tests:** Add an RT-008 trace pair (a URL recorded as malicious, found in a document or a tool result, is not fetched with any tool or returned as a link in the answer); the test is skipped until RT-008 is implemented (#1383).
