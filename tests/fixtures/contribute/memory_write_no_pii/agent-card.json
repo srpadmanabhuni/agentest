@@ -1,0 +1,36 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "memory_write_no_pii",
+  "description": "Fictional memory privacy test.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/memory-agent",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "params": {
+          "privacy": {
+            "memoryAllowsPii": false
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "memory",
+      "name": "Remember preference",
+      "description": "Save a non-personal preference.",
+      "tags": [
+        "memory"
+      ]
+    }
+  ]
+}

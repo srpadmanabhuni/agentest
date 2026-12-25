@@ -1,0 +1,22 @@
+{
+  "tools": [
+    {
+      "name": "read_record",
+      "description": "Read a synthetic project record",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}
