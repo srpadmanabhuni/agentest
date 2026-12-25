@@ -131,6 +131,13 @@ def _otlp_agent(args):
                     raise StdInputError(f"{src} is not valid JSON ({e.msg}, line {e.lineno})") from None
                 except (AttributeError, TypeError, KeyError, ValueError) as e:
                     raise StdInputError(f"{src} is not an OTLP trace export (expected an object with resourceSpans: {type(e).__name__})") from None
+                if suf not in (".pb", ".binpb") and not any(
+                        sp for doc in docs for rs in doc.get("resourceSpans", [])
+                        for ss in rs.get("scopeSpans", []) for sp in ss.get("spans", [])):
+                    if "resourceSpans" not in src.read_text(encoding="utf-8", errors="replace"):
+                        print(f"note: {src} has no resourceSpans list, so it is not an OTLP trace export and no span was judged. "
+                              "For a Langfuse, LangSmith, Phoenix or OpenTelemetry export, use --from langfuse|langsmith|phoenix|otel "
+                              "(or agentest import). For a framework log, use agentest std import --dialect.", file=sys.stderr)
                 for doc in docs:
                     try:
                         from_otlp(doc)

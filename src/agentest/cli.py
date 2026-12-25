@@ -143,7 +143,7 @@ def build_parser() -> argparse.ArgumentParser:
     sd.add_argument("--rules-dir", default=None, help="import extra @rule plugins from this directory")
     sd.add_argument("--emit-otlp", default=None, help="run: also write the verdicts as OTLP/JSON (gen_ai.evaluation.result events)")
     sd.add_argument("--shields-out", default=None, help="run: also write a shields.io endpoint badge JSON (counts only)")
-    sd.add_argument("--dialect", default=None, help="import: native log dialect (steps, events, openai_agents, adk, langgraph_msgs, autogen, smolagents, n8n, file:my.py)")
+    sd.add_argument("--dialect", default=None, help="import: native log dialect (steps, events, openai_agents, adk, langgraph_msgs, autogen, smolagents, crewai, n8n, file:my.py)")
     sd.add_argument("--map", default=None, help="import: mapping file (JSON): dialect, framework, observations, labels")
     sd.add_argument("--service", default=None, help="import: service / agent name written to the traces")
     sd.add_argument("--trace-format", action="store_true", help="import: also write the run-level trace format 1.0.0 attributes to the resource")

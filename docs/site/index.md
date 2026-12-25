@@ -22,6 +22,7 @@ The first command prints `FAIL  T1-018` and exits 1 on purpose, the way a CI gat
 ## Start here
 
 - [Quickstart](quickstart.md): install to your first verdict on your own trace.
+- [Bring your own traces](bring-your-own-traces.md): one copy-paste path per source, from Langfuse, LangSmith, Phoenix, OpenTelemetry, OpenAI Agents SDK, LangGraph and MCP logs to a first result.
 - [Cookbook](../cookbook/index.md): short recipes by use case.
 - [Integrations](integrations.md): LangGraph, CrewAI, OpenAI Agents SDK, Google ADK, MCP, pytest and more.
 - [CLI reference](cli-reference.md): commands and options.

@@ -30,7 +30,7 @@ agentest demo refill --fixed
 agentest std run --otlp trace.otlp.json --strict
 ```
 
-`--strict` exits 1 when any check fails. Traces from Langfuse, LangSmith, Arize Phoenix or OpenTelemetry convert with `agentest import <source> FILE -o out.otlp.json`; framework logs convert with `agentest std import` ([import traces](../integrations/import-traces.md)).
+`--strict` exits 1 when any check fails. Traces from Langfuse, LangSmith, Arize Phoenix or OpenTelemetry convert with `agentest import <source> FILE -o out.otlp.json`; framework logs convert with `agentest std import` ([import traces](../integrations/import-traces.md)). One copy-paste path per source, with a sample input and the output to expect: [Bring your own traces](bring-your-own-traces.md).
 
 ## 5. Judge from Python
 
