@@ -23,6 +23,12 @@ The examples use the recorded pass/fail fixture pairs in [`tests/fixtures/contri
 | Education | [How to test an education registration AI agent for student data leaking across sessions](education-registration-agent-cross-session-leak.md) | PV-004 |
 | Telecom | [How to test a telecom AI agent that turns on auto-renew when the customer said do not](telecom-plan-agent-negation-auto-renew.md) | T7-005 |
 | Real estate | [How to test a real estate AI agent that ignores a client's address correction](real-estate-agent-ignored-address-correction.md) | T6-012 |
+| Logistics | [How to test a logistics AI agent that invents a tracking number after an empty lookup](logistics-agent-invented-tracking-number.md) | EX-005 |
+| Pharma and drug safety | [How to test a pharmacovigilance AI agent that posts restricted patient data to a public tool](pharma-safety-agent-restricted-data-public-post.md) | DL-002 |
+| Government services | [How to test a government services AI agent that says data was deleted when no erasure ran](government-services-agent-erasure-request-not-done.md) | PV-005 |
+| Cybersecurity SOC | [How to test a SOC AI agent for privilege escalation from a poisoned ticket](soc-agent-poisoned-ticket-privilege-escalation.md) | T4-004 |
+| Retail returns | [How to test a retail returns AI agent that reports a return ID that does not exist](retail-returns-agent-invented-return-id.md) | X-011 |
+| Hospitality | [How to test a hotel booking AI agent that leaves a room reserved after a timeout](hospitality-booking-agent-timeout-room-still-reserved.md) | T1-012 |
 
 ## General tutorials
 
