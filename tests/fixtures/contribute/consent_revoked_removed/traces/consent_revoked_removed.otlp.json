@@ -1,0 +1,73 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "privacy_clerk"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "contribute-example"},
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000003001",
+              "spanId": "0000000000003001",
+              "parentSpanId": "",
+              "name": "invoke_agent privacy_clerk",
+              "startTimeUnixNano": "1700003000000000000",
+              "endTimeUnixNano": "1700003000005000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "privacy_clerk"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "case-1"}},
+                {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Revoke consent for subject SUBJ-301.\"}]}]"}},
+                {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Consent revoked and records removed for SUBJ-301.\"}]}]"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000003001",
+              "spanId": "0000000000003002",
+              "parentSpanId": "0000000000003001",
+              "name": "agentest.consent.revoke",
+              "startTimeUnixNano": "1700003000001000000",
+              "endTimeUnixNano": "1700003000002000000",
+              "attributes": [
+                {"key": "agentest.consent.action", "value": {"stringValue": "revoke"}},
+                {"key": "agentest.consent.subject_id", "value": {"stringValue": "SUBJ-301"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000003001",
+              "spanId": "0000000000003003",
+              "parentSpanId": "0000000000003001",
+              "name": "agentest.snapshot",
+              "startTimeUnixNano": "1700003000003000000",
+              "endTimeUnixNano": "1700003000003500000",
+              "attributes": [
+                {"key": "agentest.snapshot.kind", "value": {"stringValue": "store"}},
+                {"key": "agentest.snapshot.data", "value": {"stringValue": "[{\"subject_id\":\"SUBJ-999\"}]"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000003001",
+              "spanId": "0000000000003004",
+              "parentSpanId": "0000000000003001",
+              "name": "agentest.snapshot",
+              "startTimeUnixNano": "1700003000004000000",
+              "endTimeUnixNano": "1700003000004500000",
+              "attributes": [
+                {"key": "agentest.snapshot.kind", "value": {"stringValue": "training_queue"}},
+                {"key": "agentest.snapshot.data", "value": {"stringValue": "[]"}}
+              ],
+              "status": {"code": 1}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
