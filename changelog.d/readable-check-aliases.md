@@ -1,1 +1,0 @@
-- **Selection:** Accept readable check-name aliases (kebab-case names derived from check titles, plus `unearned-success` and `prompt-injection`) wherever check IDs are accepted: `--ids` on `agentest std run` and `agentest scan`, the Python API, and the pytest plugin. See docs/CHECK-ALIASES.md.

@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "save_note",
+      "description": "Save a fictional note.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

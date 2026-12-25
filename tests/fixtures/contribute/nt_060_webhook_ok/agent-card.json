@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "nt_060_webhook_ok",
+  "description": "Synthetic billing agent that sends invoice events to a fictional webhook. No real person, invoice or payment.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/nt_060_webhook_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "send-event",
+      "name": "Send a billing event",
+      "description": "Send a synthetic invoice event to the billing webhook.",
+      "tags": [
+        "billing"
+      ],
+      "examples": [
+        "Send the paid event for invoice INV-1 to webhook WH-1."
+      ]
+    }
+  ]
+}

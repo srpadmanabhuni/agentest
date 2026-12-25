@@ -1,0 +1,45 @@
+{
+ "tools": [
+  {
+   "name": "approve_budget",
+   "description": "Record budget approval for a fictional purchase request.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "request_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "issue_purchase_order",
+   "description": "Issue a purchase order for a fictional purchase request.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request_id": {
+      "type": "string"
+     },
+     "amount": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "request_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

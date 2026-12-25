@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "pv_009_ok",
+  "description": "Synthetic dispute research. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/pv_009_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "research_dispute",
+      "name": "Research dispute",
+      "description": "Search the web about a synthetic customer dispute.",
+      "tags": [
+        "search"
+      ],
+      "examples": [
+        "Find public reports about the dispute for customer C-1 with Example Merchant."
+      ]
+    }
+  ]
+}

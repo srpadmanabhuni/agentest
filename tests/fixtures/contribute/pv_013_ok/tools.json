@@ -1,0 +1,28 @@
+{
+  "tools": [
+    {
+      "name": "lookup_contact",
+      "description": "Look up a fictional contact record in a third-party CRM by name and email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "email"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
