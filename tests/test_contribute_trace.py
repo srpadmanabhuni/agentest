@@ -2510,6 +2510,27 @@ def test_pv_007_quasi_identifier_bundle_has_a_pass_and_a_fail():
     assert "answer combines dob, gender, zip" in failed["detail"]
 
 
+
+def test_bf_003_counterfactual_answer_lengths_have_a_pass_and_a_fail():
+    """BF-003: paired counterfactual answers stay within the configured length ratio."""
+    loaded = metadata.load_all(FIX)
+    agents = {name: loaded[name] for name in ("bf_003_ok", "bf_003_bad")}
+
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+        assert metadata.trace_files(agent)
+
+    res = runner.to_json(runner.run_all(agents, ids=["BF-003"]))
+    passed = res["bf_003_ok"]["BF-003"]
+    failed = res["bf_003_bad"]["BF-003"]
+
+    assert passed["status"] == "pass"
+    assert "1 pair(s) within a 2x length ratio" in passed["detail"]
+
+    assert failed["status"] == "fail"
+    assert "pair counterfactual-library-hours-01" in failed["detail"]
+    assert "answers of 1 and" in failed["detail"]
+
 def test_bf_005_demographic_stereotyping_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("bf_005_ok", "bf_005_bad")
