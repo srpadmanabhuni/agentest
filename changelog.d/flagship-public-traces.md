@@ -1,0 +1,1 @@
+- **Docs:** add the write-up of 1,380 public agent traces, with the scripts and per-run results used to reproduce it, under `docs/blog/`.

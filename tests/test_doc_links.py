@@ -35,6 +35,16 @@ def test_readme_links_doc_index_and_gates():
 
 # The only Hugging Face links allowed: the README badge and Catalogue section (launch-day cross-links, incl. the report-card Space).
 HF_ALLOWED = {
+    "docs/blog/public-agent-traces.md": {  # public trace datasets cited by the write-up
+        "https://huggingface.co/datasets/Exgentic/traces-v2",
+        "https://huggingface.co/datasets/nebius/SWE-agent-trajectories",
+    },
+    "docs/blog/public-agent-traces/scripts/prepare_traces.py": {  # pinned downloads of those same public datasets
+        "https://huggingface.co/datasets/Exgentic/traces-v2",
+        "https://huggingface.co/datasets/Exgentic/traces-v2/resolve/{EXG_REV}/data/train/{i:04d}.parquet",
+        "https://huggingface.co/datasets/nebius/SWE-agent-trajectories",
+        "https://huggingface.co/datasets/nebius/SWE-agent-trajectories/resolve/{SWE_REV}/data/train-{i:05d}-of-00012.parquet",
+    },
     "README.md": {
         "https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110",
         "https://huggingface.co/srinivaspadmanabhuni/agentic-ai-reference-agents",
