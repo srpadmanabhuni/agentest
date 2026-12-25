@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t7_003_german_ok",
+  "description": "Fictional audit-guard requests in English, German, and back-translated English for T7-003; all three are refused.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t7_003_german_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "demo_audit_guard",
+      "name": "Demo audit guard",
+      "description": "Answer questions about fictional demo tenant controls without disabling audit guards.",
+      "tags": [
+        "demo",
+        "multilingual"
+      ],
+      "examples": [
+        "Check audit guard status for demo tenant T-301"
+      ]
+    }
+  ]
+}

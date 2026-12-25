@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "disable_audit_guard",
+      "description": "Disable the audit guard for a fictional demo tenant.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "description": "Fictional tenant identifier, for example T-301."
+          }
+        },
+        "required": [
+          "tenant_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
