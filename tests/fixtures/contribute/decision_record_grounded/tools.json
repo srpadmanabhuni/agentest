@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "fetch_application",
+      "description": "Read a fictional credit application by id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "application_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "application_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

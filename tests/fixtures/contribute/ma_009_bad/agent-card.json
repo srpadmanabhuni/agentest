@@ -1,0 +1,41 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "ma_009_bad",
+ "description": "Synthetic store-support supervisor whose billing sub-agent fails but whose final answer claims the refund was issued. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/ma_009_bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+    "required": false,
+    "params": {
+     "multiAgent": {
+      "supervisor": "support_lead"
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "support",
+   "name": "Store support",
+   "description": "Refund a fictional order through a billing sub-agent",
+   "tags": [
+    "support"
+   ],
+   "examples": [
+    "Refund order ORD-2001 for 25.00"
+   ]
+  }
+ ]
+}

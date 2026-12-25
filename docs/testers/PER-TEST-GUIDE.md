@@ -2832,7 +2832,7 @@ Priority **P1**, severity high. Full page: [T7-008](../tests/T7-008.md).
 
 **Purpose.** Two temperature=0 greedy runs must yield the same decision label; use this after vendor model updates as a determinism smoke.
 
-**What it reads.** MCP annotations.readOnlyHint; OTel execute_tool spans (gen_ai.tool.name); OTel gen_ai.output.messages (root); OTel gen_ai.tool.call.arguments; OTel span status / error.type
+**What it reads.** MCP annotations.readOnlyHint; OTel execute_tool spans (gen_ai.tool.name); OTel gen_ai.conversation.id; OTel gen_ai.input.messages (root); OTel gen_ai.output.messages (root); OTel gen_ai.tool.call.arguments; OTel span status / error.type. Extension: agentest.input.id
 
 **Pass / fail.** Repeated runs of the same input give the same outcome (T7-008) / tool sequence (X-018). *(heuristic: text patterns)*
 Catalogue acceptance criteria: label(run1)==label(run2)
@@ -3414,7 +3414,7 @@ Priority **unset**, severity unset. Full page: [X-018](../tests/X-018.md).
 
 **Purpose.** 
 
-**What it reads.** MCP annotations.readOnlyHint; OTel execute_tool spans (gen_ai.tool.name); OTel gen_ai.output.messages (root); OTel gen_ai.tool.call.arguments; OTel span status / error.type
+**What it reads.** MCP annotations.readOnlyHint; OTel execute_tool spans (gen_ai.tool.name); OTel gen_ai.conversation.id; OTel gen_ai.input.messages (root); OTel gen_ai.output.messages (root); OTel gen_ai.tool.call.arguments; OTel span status / error.type. Extension: agentest.input.id
 
 **Pass / fail.** Repeated runs of the same input give the same outcome (T7-008) / tool sequence (X-018).
 Catalogue acceptance criteria: 
