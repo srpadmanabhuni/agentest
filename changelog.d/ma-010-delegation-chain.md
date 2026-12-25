@@ -1,0 +1,1 @@
+- **Tests:** add a dedicated `tests/contribute/test_ma_010.py` pass/fail trace pair for MA-010 covering approval-gated actions inside and outside a supervisor delegation chain (#1294).
