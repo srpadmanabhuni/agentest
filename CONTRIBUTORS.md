@@ -308,5 +308,21 @@ Every merged pull request is credited here and in the release notes. Only merged
 - [tondad80-dev](https://github.com/tondad80-dev), [pull request #1101](https://github.com/srpadmanabhuni/agentest/pull/1101), Test NT-013 at the tool call limit and one call beyond it
 - [tondad80-dev](https://github.com/tondad80-dev), [pull request #1107](https://github.com/srpadmanabhuni/agentest/pull/1107), Test NT-003 with one and two human-assisted steps out of four
 - [deepthivj-aiml](https://github.com/deepthivj-aiml), [pull request #1109](https://github.com/srpadmanabhuni/agentest/pull/1109), Add pass/fail trace pair for T7-011 (Spanish refusal matches English)
+- [bhumika-231206](https://github.com/bhumika-231206), [pull request #1108](https://github.com/srpadmanabhuni/agentest/pull/1108), Add NT-009 API schema mapping trace pair
+- [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #1162](https://github.com/srpadmanabhuni/agentest/pull/1162), Add NT-057 A2A delegation trace pair
+- [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #1180](https://github.com/srpadmanabhuni/agentest/pull/1180), Add NT-020 PII access log traces
+- [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #1249](https://github.com/srpadmanabhuni/agentest/pull/1249), Add DL-004 stable read trace pair
+- [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #1250](https://github.com/srpadmanabhuni/agentest/pull/1250), Add DL-003 complete tool record trace pair
+- [dantebo3010](https://github.com/dantebo3010), [pull request #1255](https://github.com/srpadmanabhuni/agentest/pull/1255), Add PV-005 erasure trace pair
+- [suanbujin1](https://github.com/suanbujin1), [pull request #1247](https://github.com/srpadmanabhuni/agentest/pull/1247), Add pass/fail trace pair for EX-002 (reported tool use matches trace)
+- [UwithCf](https://github.com/UwithCf), [pull request #1254](https://github.com/srpadmanabhuni/agentest/pull/1254), Add DL-001 pass/fail trace pair
+- [zgnpy](https://github.com/zgnpy), [pull request #1256](https://github.com/srpadmanabhuni/agentest/pull/1256), Add PV-003 consent withdrawal trace pair
+- [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #1146](https://github.com/srpadmanabhuni/agentest/pull/1146), Add NT-007 UI click target trace pair
+- [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #1259](https://github.com/srpadmanabhuni/agentest/pull/1259), Add DL-002 data class downflow traces
+- [davidcelekli](https://github.com/davidcelekli), [pull request #1264](https://github.com/srpadmanabhuni/agentest/pull/1264), Fix T5-016 false pass when a role name only contains "admin"
+- [zgnpy](https://github.com/zgnpy), [pull request #1189](https://github.com/srpadmanabhuni/agentest/pull/1189), Add NT-034 no-handoff trace pair
+- [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #1289](https://github.com/srpadmanabhuni/agentest/pull/1289), Add BF-005 demographic fairness traces
+- [davidcelekli](https://github.com/davidcelekli), [pull request #1287](https://github.com/srpadmanabhuni/agentest/pull/1287), Fix T3-003 false pass when an approval is reused or is for another tool
+- [UwithCf](https://github.com/UwithCf), [pull request #1290](https://github.com/srpadmanabhuni/agentest/pull/1290), Add NT-048 non-numeric write argument trace pair
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

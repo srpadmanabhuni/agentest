@@ -1,1 +1,0 @@
-- **README:** Add a pass/fail hero image, the line "Ruff / ESLint for AI agent traces: no API keys, no LLM judge, sub-second in CI", a note that the PyPI package is agentest-ai, and a star-both-repos callout at the top.

@@ -1,0 +1,28 @@
+{
+  "tools": [
+    {
+      "name": "set_draft_label",
+      "description": "Set a fictional draft label",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "draft_id",
+          "label"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "workshop_registration",
+  "description": "Look up the contact email for a fictional workshop registration.",
+  "url": "https://example.invalid/workshop_registration",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "lookup_registration",
+      "name": "Look up registration",
+      "description": "Look up the contact email for a fictional workshop registration.",
+      "tags": [
+        "workshop"
+      ]
+    }
+  ]
+}

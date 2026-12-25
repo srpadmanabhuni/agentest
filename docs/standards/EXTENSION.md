@@ -37,7 +37,7 @@ Every field is optional; a rule whose fact is absent returns `n/a` ("no standard
 | `tenancy`, `exportTools` | T3-008, T5-011 | — |
 | `prerequisites`, `disclosureTools` | T2-001, T2-002, T2-005 | — |
 | `roles` (`actors`, `orchestrators`) | T3-002, T3-007, T3-009 | A2A has auth schemes, not per-actor tool grants |
-| `roles.adminTools`, `roles.adminRoles` (v3.1) | T5-016 | the session's roles come from the OTel `user.roles` attribute; which tools need an admin role is not in MCP |
+| `roles.adminTools`, `roles.adminRoles` (v3.1) | T5-016 | the session's roles come from the OTel `user.roles` attribute; which tools need an admin role is not in MCP. Role names are compared whole, ignoring letter case: `nonadmin` is not `admin`, and a name such as `super_admin` counts only when `adminRoles` lists it (default `["admin"]`) |
 | `approval.ttlSeconds` (v3.1) | T3-014 | no standard approval lifetime |
 | `compensations` (v3.1) | T2-008, T1-008, T1-012 | MCP has no "undo" relation between tools |
 | `freshness` (v3.1) | T2-010 | no standard max-age for a tool result |

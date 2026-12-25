@@ -33,7 +33,7 @@ agentest std run --otlp build/expense_bot_ag_ui.otlp.jsonl \
 The second run calls `notify_manager`, which is not in `tools.json`. For that one check, add `--ids T5-001 --format md`:
 
 ```text
-# agentest 3.10.1 report (examples mode)
+# agentest 3.10.2 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
@@ -64,6 +64,8 @@ line = {
 }
 open("native/my_agent.jsonl", "a").write(json.dumps(line, default=str) + "\n")
 ```
+
+Give each different input its own `probe`. When you run the same input again, keep the `probe` and raise `rep`.
 
 Then point the map's `observations` at your output paths and run the two commands above with your own file. The adapter writes `gen_ai.tool.name`, `gen_ai.tool.call.arguments` and `gen_ai.tool.call.result` from the tool events; the `submitted` / `reimbursed` effects in this example come from the example system of record, not from the model.
 

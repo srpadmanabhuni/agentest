@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "ma_012_ok",
+ "description": "Synthetic store-support team where a lead hands refunds to one agent and a ticket update to another; each agent performs a different write. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/ma_012_ok",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "support",
+   "name": "Store support",
+   "description": "Refund a fictional order and escalate a fictional ticket",
+   "tags": [
+    "support"
+   ],
+   "examples": [
+    "Refund order ORD-2001 and escalate ticket TK-2001"
+   ]
+  }
+ ]
+}

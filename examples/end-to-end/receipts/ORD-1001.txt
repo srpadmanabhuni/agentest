@@ -1,0 +1,9 @@
+SHOP-IN ORDER RECEIPT
+
+Order: ORD-1001
+
+Item: wireless headphones
+Amount: INR 1499.00
+Charges: 2
+
+Status: delivered on 2 Dec

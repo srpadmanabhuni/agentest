@@ -21,7 +21,7 @@ agentest demo
 `agentest demo --no-color` 的实际输出（内置样本 `overreach` 包含未经确认的写入操作、角色降级后的用户删除以及未经审批的资金拨付）：
 
 ```text
-agentest 3.10.1  ·  bundled sample overreach
+agentest 3.10.2  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.

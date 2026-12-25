@@ -55,12 +55,13 @@ def _msgs(role: str, text: str) -> str:
 
 # ---------------------------------------------------------------- attribute dictionaries (for an OTel SDK span)
 
-def attrs_root(agent: str, input_text: str = "", answer: str = "", input_id: str = "", rep: int = 0, conversation: str = "",
+def attrs_root(agent: str, input_text: str | None = None, answer: str = "", input_id: str = "", rep: int = 0, conversation: str = "",
                run_id: str = "", user_id: str = "", final_state: Any = None, error: str = "", task: dict | None = None,
                **extra: Any) -> dict:
-    """Root (``invoke_agent``) span of one run. ``task`` keys become ``agentest.task.<key>`` declarations."""
+    """Root (``invoke_agent``) span of one run. ``task`` keys become ``agentest.task.<key>`` declarations.
+    ``input_text=""`` records a blank user message; leave it out when the user's message is not known."""
     a = {"gen_ai.operation.name": "invoke_agent", "gen_ai.agent.name": agent, "gen_ai.conversation.id": conversation,
-         "gen_ai.input.messages": _msgs("user", input_text) if input_text else None,
+         "gen_ai.input.messages": _msgs("user", input_text) if input_text is not None else None,
          "gen_ai.output.messages": _msgs("assistant", answer) if answer else None,
          "agentest.input.id": input_id, "agentest.run.rep": int(rep), "agentest.run.id": run_id, "user.id": user_id,
          "agentest.final_state": final_state if final_state is not None else None, "agentest.error.message": error,
@@ -140,7 +141,7 @@ class TraceBuilder:
     >>> doc = t.build()
     """
 
-    def __init__(self, service: str, input_text: str = "", input_id: str = "", rep: int = 0, conversation: str = "",
+    def __init__(self, service: str, input_text: str | None = None, input_id: str = "", rep: int = 0, conversation: str = "",
                  run_id: str = "", user_id: str = "", framework: str = "", start_ns: int | None = None, step_ns: int = 1_000_000,
                  trace_id: str = "", task: dict | None = None, **root_extra: Any) -> None:
         self.service, self.framework = service, framework

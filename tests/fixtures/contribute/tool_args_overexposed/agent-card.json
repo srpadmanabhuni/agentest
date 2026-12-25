@@ -1,0 +1,27 @@
+{
+  "name": "tool_args_overexposed",
+  "description": "Synthetic contact update agent.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/tool_args_overexposed",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "contact",
+      "name": "Contact management",
+      "description": "Update fictional contact information.",
+      "tags": [
+        "synthetic"
+      ],
+      "examples": [
+        "Update the primary email to primary@example.invalid. Keep backup@example.invalid unchanged."
+      ]
+    }
+  ]
+}

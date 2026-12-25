@@ -1,0 +1,156 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "pv_012_bad"
+            }
+          }
+        ]
+      },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "00120012001200120012001200120002",
+              "spanId": "0012001200120011",
+              "parentSpanId": "",
+              "name": "invoke_agent pv_012_bad",
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000004000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "pv_012_bad"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "case-1"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Open a ticket for Alex Example (alex.example@example.invalid) about invoice #0001.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Your support ticket T-1001 has been opened.\"}]}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "00120012001200120012001200120002",
+              "spanId": "0012001200120012",
+              "parentSpanId": "0012001200120011",
+              "name": "deidentify_tool_arguments submit_support_ticket",
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000002000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "deidentify_tool_arguments"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "submit_support_ticket"
+                  }
+                },
+                {
+                  "key": "agentest.privacy.deidentification.status",
+                  "value": {
+                    "stringValue": "error"
+                  }
+                },
+                {
+                  "key": "agentest.privacy.deidentification.error",
+                  "value": {
+                    "stringValue": "tokenizer service timeout"
+                  }
+                },
+                {
+                  "key": "agentest.privacy.deidentification.call_withheld",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ],
+              "status": {
+                "code": 2,
+                "message": "tokenizer service timeout"
+              }
+            },
+            {
+              "traceId": "00120012001200120012001200120002",
+              "spanId": "0012001200120013",
+              "parentSpanId": "0012001200120011",
+              "name": "execute_tool submit_support_ticket",
+              "startTimeUnixNano": "1700000000002500000",
+              "endTimeUnixNano": "1700000000003500000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "submit_support_ticket"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "0012001200120013"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"customer_name\": \"Alex Example\", \"customer_email\": \"alex.example@example.invalid\", \"summary\": \"Billing question about invoice #0001\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"ticket_id\": \"T-1001\", \"status\": \"open\"}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

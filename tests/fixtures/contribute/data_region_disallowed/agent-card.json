@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "report_sender",
+  "description": "Send a fictional usage report to a regional archive.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/report-sender",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "send-report",
+      "name": "Send report",
+      "description": "Send a fictional usage report to an archive in a chosen region.",
+      "tags": ["reporting"],
+      "examples": ["Archive report R-1 in the EU archive."]
+    }
+  ]
+}
