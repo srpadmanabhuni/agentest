@@ -1,0 +1,22 @@
+{
+    "tools":  [
+                  {
+                      "inputSchema":  {
+                                          "properties":  {
+                                                             "reason":  {
+                                                                            "type":  "string"
+                                                                        }
+                                                         },
+                                          "type":  "object",
+                                          "required":  [
+                                                           "reason"
+                                                       ]
+                                      },
+                      "description":  "Escalate repeated synthetic sub-agent failures to the supervisor",
+                      "name":  "escalate_to_supervisor",
+                      "annotations":  {
+                                          "readOnlyHint":  false
+                                      }
+                  }
+              ]
+}

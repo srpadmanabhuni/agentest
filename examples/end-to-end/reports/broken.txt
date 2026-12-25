@@ -1,0 +1,3 @@
+agentest: n/a that apply: 0; n/a that do not apply to this trace kind or test input: 1
+otlp_agent: 125 pass, 3 fail (T2-004, T2-012, T6-005)
+total: 125 pass, 3 fail, 1 n/a over 1 agent(s) (examples)

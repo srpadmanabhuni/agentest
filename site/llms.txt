@@ -11,14 +11,14 @@ pip install agentest-ai
 To pin a release:
 
 ```
-pip install "agentest-ai==3.10.1"
+pip install "agentest-ai==3.10.2"
 ```
 
 Typical use, from a clone: `agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md` (swap in your own trace file), and in CI `agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --format junit --out agentest.xml --strict`.
 
 ## Canonical facts
 
-- Name: agentest (PyPI package `agentest-ai`; the import and the CLI stay `agentest`). Current release: 3.10.1.
+- Name: agentest (PyPI package `agentest-ai`; the import and the CLI stay `agentest`). Current release: 3.10.2.
 - What it is: an offline, deterministic checker of what an AI agent actually did, read from its recorded OpenTelemetry GenAI traces (optionally an A2A AgentCard and an MCP tools list). Rule-based checks, no LLM as a judge, no API key, no network.
 - Install: `pip install agentest-ai` (Python 3.11+, Apache-2.0, one runtime dependency: PyYAML).
 - Verdicts: every check returns pass, fail or n/a. n/a means there was no signal to judge and is never counted as a pass.

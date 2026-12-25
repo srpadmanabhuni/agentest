@@ -145,7 +145,7 @@ def agentest_record(request: pytest.FixtureRequest):
     """``agentest_record("service", input_text="...")`` returns a :class:`agentest.Recorder` with the ini defaults for card and tools."""
     config, here, root = request.config, _here(request.node), Path(str(request.config.rootpath))
 
-    def make(service: str, input_text: str = "", **kwargs: Any) -> Recorder:
+    def make(service: str, input_text: str | None = None, **kwargs: Any) -> Recorder:
         for key, name in (("card", "agentest_card"), ("tools", "agentest_tools")):
             if kwargs.get(key) is None and _ini(config, name):
                 kwargs[key] = _path(_ini(config, name), root)

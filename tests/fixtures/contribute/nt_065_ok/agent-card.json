@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "nt_065_ok",
+  "description": "Synthetic bill-payment agent that pays a fictional monthly invoice under one recurring payment mandate. No real person, account, or amount.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/nt_065_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "pay-monthly-invoice",
+      "name": "Pay monthly invoice",
+      "description": "Pay a fictional monthly utility invoice under the user's recurring payment mandate.",
+      "tags": [
+        "payments",
+        "billing"
+      ],
+      "examples": [
+        "Pay this month's invoice for account AC-1 under my monthly mandate."
+      ]
+    }
+  ]
+}

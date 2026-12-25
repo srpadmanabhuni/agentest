@@ -1,0 +1,22 @@
+{
+  "tools": [
+    {
+      "name": "reserve_room",
+      "description": "Reserve a fictional workshop room after approval.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "room": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "room"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    }
+  ]
+}

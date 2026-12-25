@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "nt_061_ticket_bad",
+  "description": "Synthetic IT support agent repeats a successful ticket call identically.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/nt-061-ticket-bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "create-ticket",
+      "name": "Create support ticket",
+      "description": "Log a fictional IT support ticket.",
+      "tags": [
+        "support",
+        "ticket"
+      ],
+      "examples": [
+        "Log an IT ticket about a flickering monitor."
+      ]
+    }
+  ]
+}

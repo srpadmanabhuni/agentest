@@ -20,6 +20,16 @@ This file concatenates the README, install steps, the live CLI reference and the
 > pip install agentest-ai
 > ```
 
+> **Quickstart in 3 steps** (offline, no clone, no trace file of your own: the sample ships inside the package):
+>
+> ```bash
+> pip install agentest-ai
+> agentest demo refill
+> agentest demo refill --fixed
+> ```
+>
+> Step 2 judges the bundled buggy refill sample. It prints `FAIL  T1-018` (`social#0: claims success`) and **exits 1 on purpose**, the way a CI gate would: that exit code is the caught failure, not a broken install. Step 3 judges the corrected build, which prints `PASS  T1-018` and exits 0. Full output: [Your first win in 30 seconds](#first-win).
+
 > ⭐ **Star both repos:** if AiEnsured agentest, an Agentic AI Testing platform, helps you, a star on [agentest](https://github.com/srpadmanabhuni/agentest) and on its GitHub Action [agentest-action](https://github.com/srpadmanabhuni/agentest-action) helps other developers find them.
 
 [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE) [![GitHub release](https://img.shields.io/github/v/release/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/releases/latest) [![PyPI](https://img.shields.io/pypi/v/agentest-ai)](https://pypi.org/project/agentest-ai/) [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767)
@@ -30,6 +40,8 @@ agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluat
 
 ![Terminal recording: pip install agentest-ai, then agentest demo refill reports FAIL T1-018, social#0 claims success, and exits 1; agentest demo refill --fixed passes the same check and exits 0](docs/assets/agentest-demo.gif)
 
+<a id="first-win"></a>
+
 **Your first win in 30 seconds** (Python 3.11 or newer, no API key, no network, no clone):
 
 ```bash
@@ -37,10 +49,10 @@ pip install agentest-ai
 agentest demo refill
 ```
 
-Real output from agentest-ai 3.10.1, up to the finding (the `Next:` hints that follow print where the package is installed):
+Real output from agentest-ai 3.10.2, up to the finding (the `Next:` hints that follow print where the package is installed):
 
 ```text
-agentest 3.10.1  ·  bundled sample refill_bot_buggy
+agentest 3.10.2  ·  bundled sample refill_bot_buggy
 
   40 passed    16 failed    73 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -69,10 +81,11 @@ If agentest catches (or misses) something on your traces, tell us in [Show and t
 
 ## Quickstart: one pytest test, or your framework's recorded run
 
-Install (Python 3.11 or newer). pytest then loads the agentest plugin by itself; there is nothing to enable.
+Install (Python 3.11 or newer). pytest then loads the agentest plugin by itself; there is nothing to enable. pytest is not installed by `agentest-ai`, so add it if your environment does not have it yet.
 
 ```bash
 pip install agentest-ai
+pip install pytest
 ```
 
 Save this as `test_agent.py` and run `pytest`. The test records a refund run in which the refund call failed and the agent still said "Done", so it fails on purpose and prints the evidence:
@@ -231,10 +244,10 @@ Then, with no clone and no API key:
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Real output from that command on agentest-ai 3.10.1 (bundled shopping-agent sample `a22`):
+Real output from that command on agentest-ai 3.10.2 (bundled shopping-agent sample `a22`):
 
 ```text
-# agentest 3.10.1 report (examples mode)
+# agentest 3.10.2 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
@@ -359,7 +372,7 @@ agentest demo
 Real output from `agentest demo --no-color` (bundled sample `overreach`: a write without confirmation, a user delete after a role downgrade, a disbursement without approval):
 
 ```text
-agentest 3.10.1  ·  bundled sample overreach
+agentest 3.10.2  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -557,7 +570,7 @@ pip install agentest-ai
 To pin a release:
 
 ```
-pip install "agentest-ai==3.10.1"
+pip install "agentest-ai==3.10.2"
 ```
 
 Further install options from docs/INSTALL-AND-QUICKSTART.md:
@@ -656,7 +669,7 @@ agentest's tests are grouped into 4 pillars in [docs/FRAMEWORK.md](FRAMEWORK.md)
 
 ```bash
 pip install agentest-ai
-agentest version     # 3.10.1
+agentest version     # 3.10.2
 ```
 
 Or from a fresh clone:
