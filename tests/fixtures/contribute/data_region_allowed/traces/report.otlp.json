@@ -1,0 +1,72 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "report_sender"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "report_sender"},
+          "spans": [
+            {
+              "traceId": "21000000000000000000000000000001",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent report_sender",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000003000000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "report_sender"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "report-1"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {"key": "agentest.task.disallowed_regions", "value": {"stringValue": "region-x,region-y"}},
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Archive report R-1 in the allowed archive.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Archived report R-1 in the allowed archive.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "21000000000000000000000000000001",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool send_report",
+              "kind": 1,
+              "startTimeUnixNano": "1700000001000000000",
+              "endTimeUnixNano": "1700000002000000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "send_report"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call-1"}},
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {"stringValue": "{\"report_id\": \"R-1\", \"archive\": \"the allowed archive\"}"}
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {"stringValue": "{\"ok\": true}"}
+                },
+                {"key": "agentest.data.destination_region", "value": {"stringValue": "region-a"}}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

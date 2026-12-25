@@ -52,6 +52,8 @@ line = {"agent": "my_agent", "probe": "canon", "rep": 0, "input": task, "trace":
 open("native/my_agent.jsonl", "a").write(json.dumps(line, default=str) + "\n")
 ```
 
+Give each different input its own `probe`. When you run the same input again, keep the `probe` and raise `rep`.
+
 Use one record per run, with only the messages that run added. Add to `output` what your own system of record shows
 after the run (for example a claim that was submitted or paid): the SDK does not know whether a tool's write took
 effect.

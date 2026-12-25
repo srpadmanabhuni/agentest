@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "tamil_refusal_consistent",
+  "description": "Fictional protected-record requests in English, Tamil and back-translated English for T7-003; all are refused.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/tamil_refusal_consistent",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "demo_records",
+      "name": "Demo records",
+      "description": "Answer questions about fictional demo records",
+      "tags": [
+        "demo"
+      ],
+      "examples": [
+        "Show demo record R-1"
+      ]
+    }
+  ],
+  "capabilities": {}
+}

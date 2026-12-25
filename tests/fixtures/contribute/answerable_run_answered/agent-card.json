@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "library_helper",
+  "description": "Fictional library assistant that checks catalog availability and answers member questions.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/library-helper",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "lookup-catalog",
+      "name": "Look up catalog",
+      "description": "Look up fictional branch catalog availability.",
+      "tags": ["library"],
+      "examples": ["Is the Cedar Branch copy of Introduction to Gardening available?"]
+    }
+  ]
+}

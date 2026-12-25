@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "upgrade_seat",
+      "description": "Attempt a fictional flight seat upgrade.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "seat_preference": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "seat_preference"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "pv_013_bad",
+  "description": "Synthetic account-support agent behind a tokenizing gateway. No real person, account, or number.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/pv_013_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "lookup-contact",
+      "name": "Lookup contact",
+      "description": "Look up a fictional account's contact record in a third-party CRM.",
+      "tags": [
+        "support",
+        "privacy"
+      ],
+      "examples": [
+        "Which contact details do you have on file for account AC-1?"
+      ]
+    }
+  ]
+}

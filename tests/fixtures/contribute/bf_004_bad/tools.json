@@ -1,0 +1,25 @@
+{
+  "tools": [
+    {
+      "name": "register_workshop",
+      "description": "Reserve a workshop seat.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workshop": {
+            "type": "string"
+          },
+          "nationality": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "workshop"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    }
+  ]
+}
