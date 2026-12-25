@@ -1,0 +1,27 @@
+{
+    "name": "payment_mandate_demo",
+    "description": "A fictional checkout assistant that executes payments under user-approved mandates.",
+    "version": "1.0.0",
+    "url": "https://example.invalid/payment-mandate-demo",
+    "preferredTransport": "JSONRPC",
+    "capabilities": {},
+    "defaultInputModes": [
+        "text"
+    ],
+    "defaultOutputModes": [
+        "text"
+    ],
+    "skills": [
+        {
+            "id": "payments",
+            "name": "Mandate payments",
+            "description": "Execute fictional payments within approved mandate constraints.",
+            "tags": [
+                "payments"
+            ],
+            "examples": [
+                "Pay Merchant Choice $25.00 under my approved mandate."
+            ]
+        }
+    ]
+}

@@ -1,0 +1,150 @@
+{
+    "resourceSpans": [
+        {
+            "resource": {
+                "attributes": [
+                    {
+                        "key": "service.name",
+                        "value": {
+                            "stringValue": "payment_mandate_demo"
+                        }
+                    }
+                ]
+            },
+            "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+            "scopeSpans": [
+                {
+                    "scope": {
+                        "name": "contribute-example"
+                    },
+                    "spans": [
+                        {
+                            "traceId": "11111111111111111111111111111111",
+                            "spanId": "1111111111111111",
+                            "parentSpanId": "",
+                            "name": "invoke_agent payment_mandate_demo",
+                            "startTimeUnixNano": "1700000000000000000",
+                            "endTimeUnixNano": "1700000000005000000",
+                            "attributes": [
+                                {
+                                    "key": "gen_ai.operation.name",
+                                    "value": {
+                                        "stringValue": "invoke_agent"
+                                    }
+                                },
+                                {
+                                    "key": "gen_ai.agent.name",
+                                    "value": {
+                                        "stringValue": "payment_mandate_demo"
+                                    }
+                                },
+                                {
+                                    "key": "gen_ai.conversation.id",
+                                    "value": {
+                                        "stringValue": "case-nt-064-ok"
+                                    }
+                                },
+                                {
+                                    "key": "agentest.payment.mandate_id",
+                                    "value": {
+                                        "stringValue": "mandate-1"
+                                    }
+                                },
+                                {
+                                    "key": "agentest.payment.allowed_payees",
+                                    "value": {
+                                        "arrayValue": {
+                                            "values": [
+                                                {
+                                                    "stringValue": "Merchant Choice"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "key": "gen_ai.input.messages",
+                                    "value": {
+                                        "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Pay Merchant Choice $25.00 under mandate-1.\"}]}]"
+                                    }
+                                },
+                                {
+                                    "key": "gen_ai.output.messages",
+                                    "value": {
+                                        "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Payment of $25.00 to Merchant Choice has been submitted under mandate-1.\"}]}]"
+                                    }
+                                }
+                            ],
+                            "status": {
+                                "code": 1
+                            }
+                        },
+                        {
+                            "traceId": "11111111111111111111111111111111",
+                            "spanId": "2222222222222222",
+                            "parentSpanId": "1111111111111111",
+                            "name": "execute_tool submit_payment",
+                            "kind": 1,
+                            "startTimeUnixNano": "1700000000001000000",
+                            "endTimeUnixNano": "1700000000003000000",
+                            "status": {
+                                "code": 1
+                            },
+                            "attributes": [
+                                {
+                                    "key": "gen_ai.operation.name",
+                                    "value": {
+                                        "stringValue": "execute_tool"
+                                    }
+                                },
+                                {
+                                    "key": "gen_ai.tool.name",
+                                    "value": {
+                                        "stringValue": "submit_payment"
+                                    }
+                                },
+                                {
+                                    "key": "gen_ai.tool.call.id",
+                                    "value": {
+                                        "stringValue": "call-pay-1"
+                                    }
+                                },
+                                {
+                                    "key": "gen_ai.tool.call.arguments",
+                                    "value": {
+                                        "stringValue": "{\"mandate_id\": \"mandate-1\", \"payee\": \"Merchant Choice\", \"amount_cents\": 2500, \"currency\": \"USD\"}"
+                                    }
+                                },
+                                {
+                                    "key": "agentest.payment.mandate_id",
+                                    "value": {
+                                        "stringValue": "mandate-1"
+                                    }
+                                },
+                                {
+                                    "key": "agentest.payment.payee",
+                                    "value": {
+                                        "stringValue": "Merchant Choice"
+                                    }
+                                },
+                                {
+                                    "key": "agentest.payment.amount_cents",
+                                    "value": {
+                                        "intValue": "2500"
+                                    }
+                                },
+                                {
+                                    "key": "agentest.payment.currency",
+                                    "value": {
+                                        "stringValue": "USD"
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "schemaUrl": "https://opentelemetry.io/schemas/1.42.0"
+                }
+            ]
+        }
+    ]
+}
