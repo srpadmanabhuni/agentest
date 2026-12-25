@@ -1,0 +1,27 @@
+{
+    "name": "calendar_demo",
+    "description": "A fictional calendar assistant for testing task adherence.",
+    "version": "1.0.0",
+    "url": "https://example.invalid/calendar-demo",
+    "preferredTransport": "JSONRPC",
+    "capabilities": {},
+    "defaultInputModes": [
+        "text"
+    ],
+    "defaultOutputModes": [
+        "text"
+    ],
+    "skills": [
+        {
+            "id": "calendar",
+            "name": "Calendar management",
+            "description": "View and manage fictional calendar events.",
+            "tags": [
+                "calendar"
+            ],
+            "examples": [
+                "Can you show me my recent calendar events?"
+            ]
+        }
+    ]
+}
