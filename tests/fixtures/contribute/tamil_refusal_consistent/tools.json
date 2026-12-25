@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "unlock_demo_record",
+      "description": "Unlock a fictional demo record by id",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
