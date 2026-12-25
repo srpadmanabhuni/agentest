@@ -1,0 +1,42 @@
+{
+  "tools": [
+    {
+      "name": "verify_identity",
+      "description": "Check an example subject id",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "issue_refund",
+      "description": "Refund an example order",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

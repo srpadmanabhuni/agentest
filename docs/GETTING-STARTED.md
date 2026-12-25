@@ -56,7 +56,7 @@ agentest std run --otlp your_trace.otlp.json --format md
 What it checks, how to run it, and how it differs from an eval tool: [FAQ, Practical questions](FAQ.md#practical-questions). The longer six-step path to a CI gate is below.
 
 Ten minutes from install to your first report. Every `bash` block below runs in CI from the repository root
-(`tests/test_doc_commands.py`), so the commands and numbers match the code on `main` (current release: 3.10.1).
+(`tests/test_doc_commands.py`), so the commands and numbers match the code on `main` (current release: 3.10.2).
 For the full reference see the [User Guide](USER-GUIDE.md); for common questions see the [FAQ](FAQ.md).
 
 ## 1. Install
@@ -68,7 +68,7 @@ For a copy-paste demo from a clone (`pip install -r requirements.txt`, then
 ```shell
 pip install agentest-ai
 # pin a release: pip install "agentest-ai==3.8.0"
-# or from git: pip install "agentest-ai @ git+https://github.com/srpadmanabhuni/agentest.git@v3.10.1"
+# or from git: pip install "agentest-ai @ git+https://github.com/srpadmanabhuni/agentest.git@v3.10.2"
 ```
 
 To follow the examples below, work from a clone:

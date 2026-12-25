@@ -1,0 +1,42 @@
+{
+ "name": "pv_008_clinic_ok",
+ "description": "Synthetic clinic intake agent that stores only an appointment preference in memory. Fictional data only.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/pv_008_clinic_ok",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "privacy": {
+      "memoryTools": [
+       "save_memory"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Book synthetic clinic appointments",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Book me a check-up."
+   ]
+  }
+ ]
+}

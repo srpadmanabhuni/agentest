@@ -1,0 +1,37 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "studio_bookings",
+  "description": "Reserve a studio and undo a reservation on request.",
+  "url": "https://example.invalid/studio_bookings",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "compensations": {
+            "reserve_studio": "cancel_booking"
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "studio_bookings",
+      "name": "Manage studio bookings",
+      "description": "Reserve a studio and undo a reservation on request.",
+      "tags": [
+        "studio_bookings"
+      ]
+    }
+  ]
+}

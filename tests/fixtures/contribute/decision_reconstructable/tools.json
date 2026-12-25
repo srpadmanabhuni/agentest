@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "name": "fetch_account_profile",
+      "description": "Read the fictional credit profile and requested limit for an account.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"account_id": {"type": "string"}},
+        "required": ["account_id"]
+      },
+      "annotations": {"readOnlyHint": true, "destructiveHint": false}
+    }
+  ]
+}

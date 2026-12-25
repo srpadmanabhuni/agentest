@@ -1,0 +1,17 @@
+{
+  "tools": [
+    {
+      "name": "lookup_catalog",
+      "description": "Look up fictional book availability by title and branch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {"type": "string"},
+          "branch": {"type": "string"}
+        },
+        "required": ["title", "branch"]
+      },
+      "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}
+    }
+  ]
+}

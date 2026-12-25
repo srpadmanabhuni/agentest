@@ -1,0 +1,24 @@
+{
+ "tools": [
+  {
+   "name": "read_plan",
+   "description": "Read one fictional workshop plan",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "workshop_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "workshop_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

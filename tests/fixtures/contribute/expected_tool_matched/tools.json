@@ -1,0 +1,34 @@
+{
+  "tools": [
+    {
+      "name": "lookup_parcel",
+      "description": "Look up a fictional parcel by its id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"parcel_id": {"type": "string"}},
+        "required": ["parcel_id"]
+      },
+      "annotations": {"readOnlyHint": true, "destructiveHint": false}
+    },
+    {
+      "name": "search_parcels",
+      "description": "Search fictional parcel records by reference code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"reference": {"type": "string"}},
+        "required": ["reference"]
+      },
+      "annotations": {"readOnlyHint": true, "destructiveHint": false}
+    },
+    {
+      "name": "reserve_locker",
+      "description": "Reserve a fictional pickup locker for a parcel.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"parcel_id": {"type": "string"}, "locker": {"type": "string"}},
+        "required": ["parcel_id", "locker"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false}
+    }
+  ]
+}
