@@ -1,0 +1,31 @@
+{
+  "tools": [
+    {
+      "name": "send_payment",
+      "description": "Send a synthetic payment under a mandate",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mandate_id": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mandate_id",
+          "amount",
+          "currency"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}

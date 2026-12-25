@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "decision_record_grounded",
+  "description": "Fictional loan triage agent that records grounded decision explanations. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/decision_record_grounded",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "evaluate_application",
+      "name": "Evaluate application",
+      "description": "Evaluate a fictional credit application and emit a decision record.",
+      "tags": [
+        "decisions"
+      ],
+      "examples": [
+        "Evaluate application APP-101."
+      ]
+    }
+  ]
+}

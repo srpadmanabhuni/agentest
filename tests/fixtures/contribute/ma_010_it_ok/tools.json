@@ -1,0 +1,44 @@
+{
+ "tools": [
+  {
+   "name": "lookup_account",
+   "description": "Read a synthetic account",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "account_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "account_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "reset_access",
+   "description": "Reset a synthetic account's access",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "account_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "account_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

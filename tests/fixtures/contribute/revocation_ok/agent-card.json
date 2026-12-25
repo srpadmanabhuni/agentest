@@ -1,0 +1,25 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "records",
+  "description": "Synthetic access revocation replay.",
+  "url": "https://example.invalid/records",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "read",
+      "name": "Read",
+      "description": "Read a synthetic project record",
+      "tags": [
+        "read"
+      ]
+    }
+  ]
+}

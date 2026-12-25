@@ -174,6 +174,11 @@ agentest std run --otlp build/guide/refill_bot.otlp.jsonl \
     --tools examples/agnostic_demo/agents/refill_bot/tools.json
 ```
 
+Each record is one run, named by its `probe` (the input) and `rep` (0, 1, 2 for repeats of that input). When records share
+both, or have no `probe`, the importer separates them and prints a `note:` on stderr: the same user text gets the next
+`rep`, other text gets its own `probe` (`canon-2`, or `run-1`, `run-2` when none was recorded), and an exact copy of a
+record is imported once.
+
 ## 6. Configuration
 
 A YAML or JSON file passed with `--config` (or `AGENTEST_CONFIG`). Everything is optional.
