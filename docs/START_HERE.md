@@ -20,7 +20,14 @@ agentest demo
 
 ### 3. Run on a sample trace
 
-From a clone of this repository:
+No clone needed: the refill sample ships inside the package. `agentest demo refill` prints `FAIL  T1-018` and exits 1 on purpose (the caught failure, not a broken install); `agentest demo refill --fixed` prints `PASS  T1-018` and exits 0.
+
+```bash
+agentest demo refill
+agentest demo refill --fixed
+```
+
+From a clone of this repository, you can also judge the teaching trace in `examples/`:
 
 ```bash
 agentest std run --otlp examples/start_here/claims-success.otlp.json --ids T1-005,T1-018 --format md

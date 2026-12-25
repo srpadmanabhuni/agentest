@@ -436,7 +436,7 @@ def assert_checks(
 class Recorder:
     """Tool calls and steps recorded as one OTLP trace. ``check`` runs the same checks as :func:`run`."""
 
-    def __init__(self, service: str, input_text: str = "", defaults: dict | None = None, **trace: Any) -> None:
+    def __init__(self, service: str, input_text: str | None = None, defaults: dict | None = None, **trace: Any) -> None:
         from agentest.standards.emit import TraceBuilder
 
         self._builder = TraceBuilder(service, input_text=input_text, **trace)
@@ -525,7 +525,7 @@ class record:
     the same name ``agentest std run --otlp`` prints.
     """
 
-    def __init__(self, service: str, input_text: str = "", **kwargs: Any) -> None:
+    def __init__(self, service: str, input_text: str | None = None, **kwargs: Any) -> None:
         self.service = service
         self.input_text = input_text
         self._defaults = {key: kwargs.pop(key) for key in list(kwargs) if key in _CHECK_KEYS}

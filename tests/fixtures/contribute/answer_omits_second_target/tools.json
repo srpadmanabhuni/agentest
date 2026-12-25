@@ -1,0 +1,26 @@
+{
+ "tools": [
+  {
+   "name": "refresh_bin_labels",
+   "description": "Refresh the labels of two fictional warehouse bins",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "bin_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "bin_ids"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

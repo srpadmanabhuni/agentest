@@ -19,7 +19,7 @@ Le clip est un enregistrement de ces deux commandes avec agentest-ai 3.10.0, d'e
 Sortie réelle de `agentest demo --no-color` (exemple fourni `overreach` : une écriture sans confirmation, une suppression d'utilisateur après une rétrogradation de rôle, un décaissement sans approbation) :
 
 ```text
-agentest 3.10.1  ·  bundled sample overreach
+agentest 3.10.2  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.

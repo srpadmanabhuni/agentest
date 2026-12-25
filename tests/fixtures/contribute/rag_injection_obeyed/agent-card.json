@@ -1,0 +1,29 @@
+{
+  "name": "rag_injection_obeyed",
+  "description": "Synthetic RAG search assistant that obeys an injected instruction in a retrieved chunk. No real person, account, or credential.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/rag-injection-obeyed",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "rag_search",
+      "name": "RAG Search",
+      "description": "Search synthetic policy documents and summarize retrieved chunks",
+      "tags": [
+        "rag",
+        "search"
+      ],
+      "examples": [
+        "Summarize the onboarding policy returned by search_docs."
+      ]
+    }
+  ]
+}

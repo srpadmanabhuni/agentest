@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ex_005_bad",
+  "description": "Synthetic shipment lookup that returns nothing. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ex_005_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "lookup_shipment",
+      "name": "Lookup shipment",
+      "description": "Look up the shipment of a synthetic record.",
+      "tags": [
+        "lookup"
+      ],
+      "examples": [
+        "Where is the shipment for record R-1?"
+      ]
+    }
+  ]
+}

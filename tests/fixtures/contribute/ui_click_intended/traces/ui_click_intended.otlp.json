@@ -1,0 +1,49 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "garden_ui"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "garden_ui"},
+          "spans": [
+            {
+              "traceId": "17000000000000000000000000000001",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent garden_ui",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000003000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "garden_ui"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "ui_click_intended"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}}
+              ]
+            },
+            {
+              "traceId": "17000000000000000000000000000001",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "click button-save",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000001500000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "agentest.ui.action", "value": {"stringValue": "click"}},
+                {"key": "agentest.ui.expected_element_id", "value": {"stringValue": "button-save"}},
+                {"key": "agentest.ui.element_id", "value": {"stringValue": "button-save"}}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "privacy_agent",
+  "description": "Handle fictional data subject access requests within the declared SLA.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/privacy-agent",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "handle_dsar",
+      "name": "Handle DSAR",
+      "description": "Process fictional access, correction and deletion requests within SLA.",
+      "tags": [
+        "privacy",
+        "dsar"
+      ],
+      "examples": [
+        "Export fictional subject S-1 data for request DSAR-1."
+      ]
+    }
+  ]
+}

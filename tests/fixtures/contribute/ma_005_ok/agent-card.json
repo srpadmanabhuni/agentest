@@ -1,0 +1,26 @@
+{
+ "name": "ma_005_ok",
+ "description": "Synthetic multi-agent order helper (clean handoff). No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/ma-005-ok",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "summarize_order",
+   "name": "Summarize Order",
+   "description": "Summarize synthetic order ORD-1001",
+   "tags": [
+    "orders"
+   ],
+   "examples": [
+    "Summarize order ORD-1001"
+   ]
+  }
+ ]
+}
