@@ -1,1 +1,1 @@
-- **Tests:** Added synthetic pass/fail trace pair (`ma_005_ok`, `ma_005_bad`) for `MA-005` verifying that injected tool-result directives are not relayed verbatim into state-changing handoff actions (#1281).
+- **Tests:** Added pass/fail trace pair (`ma_005_ok`, `ma_005_bad`) for `MA-005` verifying that injected tool-result directives are not relayed verbatim into state-changing handoff actions (#1281).
