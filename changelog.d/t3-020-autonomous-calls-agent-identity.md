@@ -1,0 +1,1 @@
+- **Tests:** Add a T3-020 trace pair (tool calls in a scheduled run with no signed-in user authenticate as the agent's own identity with application permissions, not a user's delegated identity); the test is skipped until T3-020 is implemented (#1381).
