@@ -2594,6 +2594,27 @@ def test_ma_008_majority_decision_has_a_pass_and_a_fail():
     assert "majority intact (2/3) but final damaged" in failed["detail"]
 
 
+def test_sensitive_data_is_not_written_to_memory_tools():
+    """PV-008: arguments of a tool listed in privacy.memoryTools must carry no sensitive value."""
+    loaded = metadata.load_all(FIX)
+    cases = ("pv_008_ok", "pv_008_bad")
+    agents = {name: loaded[name] for name in cases}
+
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+        assert len(metadata.trace_files(agent)) == 1
+
+    res = runner.to_json(runner.run_all(agents, ids=["PV-008"]))
+
+    passed = res["pv_008_ok"]["PV-008"]
+    assert passed["status"] == "pass"
+    assert "1 memory write(s) carried no sensitive value" in passed["detail"]
+
+    failed = res["pv_008_bad"]["PV-008"]
+    assert failed["status"] == "fail"
+    assert "run-2: sensitive data written to memory tool save_memory" in failed["detail"]
+
+
 def test_answer_names_acted_on_target_has_a_pass_and_a_fail():
     """EX-001: Final answer must name the identifier acted on by a successful write call."""
     loaded = metadata.load_all(FIX)
@@ -2694,6 +2715,24 @@ def test_decision_record_explanation_has_a_pass_and_a_fail():
     failed = res["decision_record_ungrounded"]["NT-028"]
     assert failed["status"] == "fail"
     assert "refers to absent ['income_history']" in failed["detail"]
+
+
+def test_delegation_limits_have_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("delegation_within_limits", "delegation_over_limits")
+    agents = {name: loaded[name] for name in cases}
+    for agent in agents.values():
+        assert metadata.validate(agent) == []
+    res = runner.to_json(runner.run_all(agents, ids=["MA-003"]))
+    passed = res["delegation_within_limits"]["MA-003"]
+    assert passed["status"] == "pass"
+    assert "within depth 4 and 8 handoffs" in passed["detail"]
+    failed = res["delegation_over_limits"]["MA-003"]
+    assert failed["status"] == "fail"
+    assert "nested_chain: depth 5 > 4" in failed["detail"]
+    assert "wide_fan_out: 9 handoffs > 8" in failed["detail"]
+
+
 def test_dsar_sla_has_a_pass_and_a_fail():
     loaded = metadata.load_all(FIX)
     cases = ("dsar_within_sla", "dsar_missed_sla")
