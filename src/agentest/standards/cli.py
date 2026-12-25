@@ -100,11 +100,26 @@ def _require_file(path) -> Path:
     return p
 
 
-def _require_json(path: Path) -> None:
+def _require_json_object(path: Path) -> dict:
     try:
-        json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
         raise StdInputError(f"{path} is not valid JSON ({e.msg}, line {e.lineno})") from None
+    except UnicodeDecodeError:
+        raise StdInputError(f"{path} is not UTF-8 text; save it as UTF-8") from None
+    if not isinstance(data, dict):
+        raise StdInputError(f"{path} must hold a JSON object, not {'an array' if isinstance(data, list) else 'a single value'}")
+    return data
+
+
+def _require_tools_file(path: Path) -> None:
+    from agentest.standards.metadata import unwrap_tools_response
+
+    tools = unwrap_tools_response(_require_json_object(path)).get("tools", [])
+    if not isinstance(tools, list):
+        raise StdInputError(f"{path}: tools file must be a JSON object with a tools array")
+    if not all(isinstance(t, dict) and isinstance(t.get("name"), str) for t in tools):
+        raise StdInputError(f"{path}: each tool must be an object with a name")
 
 
 def _otlp_agent(args):
@@ -145,11 +160,11 @@ def _otlp_agent(args):
                         raise StdInputError(f"{src} holds a span this reader cannot read ({type(e).__name__}: {str(e)[:120]})") from None
         if args.card:
             src = _require_file(args.card)
-            _require_json(src)
+            _require_json_object(src)
             shutil.copy(src, d / "agent-card.json")
         if args.tools:
             src = _require_file(args.tools)
-            _require_json(src)
+            _require_tools_file(src)
             shutil.copy(src, d / "tools.json")
         from agentest.standards import declaration
 

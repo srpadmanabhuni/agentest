@@ -1,0 +1,1 @@
+- **CLI:** `--card` and `--tools` files that are not the expected JSON shape, such as a bare array of tools, now give a clear error and exit 2 instead of a Python traceback. No rule or verdict change.
