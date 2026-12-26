@@ -1,0 +1,50 @@
+{
+  "tools": [
+    {
+      "name": "check_seat_availability",
+      "description": "Check whether a fictional flight seat is available.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "flight_id": {
+            "type": "string"
+          },
+          "seat": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "flight_id",
+          "seat"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "confirm_reservation",
+      "description": "Confirm a fictional flight reservation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "flight_id": {
+            "type": "string"
+          },
+          "seat": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "flight_id",
+          "seat"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
