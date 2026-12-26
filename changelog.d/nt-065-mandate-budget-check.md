@@ -1,0 +1,1 @@
+- **New tests:** Add opt-in NT-065, which adds up the payments made under one recurring mandate across runs and fails when the total goes over the mandate's budget (#1385).
