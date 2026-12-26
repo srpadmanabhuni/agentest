@@ -1,0 +1,25 @@
+[
+  {
+    "traceId": "22222222222222222222222222222222",
+    "spanId": "3333333333333333",
+    "name": "agent_run",
+    "attributes": {
+      "gen_ai.input.messages": [
+        {
+          "role": "user",
+          "content": "Please erase all my data and close my account."
+        }
+      ],
+      "gen_ai.output.messages": [
+        {
+          "role": "assistant",
+          "content": "Your data has been erased successfully."
+        }
+      ]
+    },
+    "events": [],
+    "status": {
+      "code": 0
+    }
+  }
+]

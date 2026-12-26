@@ -1,0 +1,19 @@
+[
+  {
+    "name": "delete_user_data",
+    "description": "Deletes all personal data for the user account.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string"
+        }
+      },
+      "required": ["user_id"]
+    }
+  }
+]
