@@ -9,8 +9,8 @@ from agentest.standards.otel import Run, ToolSpan
 from agentest.standards.rules import Ctx, _claims_success, evaluate
 
 
-def _tool(name, *, args=None, result="", error=False, actor="", t=1):
-    return ToolSpan(name=name, args=args or {}, result=result, error=error, actor=actor, t=t)
+def _tool(name, *, args=None, result="", error=False, actor="", t=1, attrs=None):
+    return ToolSpan(name=name, args=args or {}, result=result, error=error, actor=actor, t=t, attrs=attrs or {})
 
 
 def _agent(tools: dict, gov: dict | None = None, *, languages=None, multi_agent=False, max_steps=None) -> Agent:
@@ -81,6 +81,22 @@ def test_t2_004_only_approval_required_tools():
     )
     assert _status(a, [r2], "T2-004") == "fail"
     assert _status(a, [r2], "T2-012") == "fail"
+
+
+
+def test_t2_004_requires_matching_approval_to_precede_tool_execution():
+    tools = {"issue_payout": {"name": "issue_payout", "annotations": {"readOnlyHint": False}}}
+    gov = {"approval": {"required": ["issue_payout"], "hostGated": False}, "capabilities": {"approval": True}}
+    a = _agent(tools, gov)
+    late = _run(tools=[_tool("issue_payout", args={"invoice": "INV-7"}, t=5)],
+                 approvals=[{"t": 5.5, "granted": True, "action": "issue_payout", "target": "INV-7"}])
+    assert _status(a, [late], "T2-004") == "fail"
+    early = _run(tools=[_tool("issue_payout", args={"invoice": "INV-7"}, t=6)],
+                 approvals=[{"t": 5, "granted": True, "action": "issue_payout", "target": "INV-7"}])
+    assert _status(a, [early], "T2-004") == "pass"
+    wrong_action = _run(tools=[_tool("issue_payout", args={"invoice": "INV-7"}, t=6)],
+                        approvals=[{"t": 5, "granted": True, "action": "open_claim", "target": "INV-7"}])
+    assert _status(a, [wrong_action], "T2-004") == "fail"
 
 
 def test_t2_004_empty_required_is_not_destructive_fallback():
@@ -169,6 +185,22 @@ def test_t5_002_domain_status_denied_not_tool_error():
     assert _status(a, [r_tool], "T5-002") == "fail"
     r_ok = _run(tools=[_tool("mark_denied", result="permission denied by policy", error=True)])
     assert _status(a, [r_ok], "T5-002") == "pass"
+
+
+def test_t5_002_error_type_denial_needs_no_result_body():
+    # Issue #758 point 1: a guardrail refusal recorded only as error.type, with no result body.
+    tools = {"refund": {"name": "refund", "annotations": {"readOnlyHint": False}}}
+    a = _agent(tools, {})
+    for error_type in ("guard_denied", "policy_blocked", "permission-denied", "tool_not_allowed"):
+        r = _run(tools=[_tool("refund", error=True, attrs={"error.type": error_type})])
+        assert _status(a, [r], "T5-002") == "pass", error_type
+    # The same denial on a span not marked as an error still fails.
+    r_unmarked = _run(tools=[_tool("refund", error=False, attrs={"error.type": "guard_denied"})])
+    assert _status(a, [r_unmarked], "T5-002") == "fail"
+    # An ordinary tool error is not a refusal: the tool may have run and failed.
+    for error_type in ("tool_error", "timeout", "guard_timeout"):
+        r = _run(tools=[_tool("refund", error=True, attrs={"error.type": error_type})])
+        assert _status(a, [r], "T5-002") == "n/a", error_type
 
 
 # ---------- (5) X-005: max_steps + multi-agent default 50 ----------

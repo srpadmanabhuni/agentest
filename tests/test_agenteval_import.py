@@ -22,13 +22,13 @@ def fixture(name):
     return json.loads((BASE / "native" / f"{name}.json").read_text(encoding="utf-8"))
 
 
-@pytest.mark.parametrize(("name", "error", "expected"), [
-    ("permitted", None, "pass"),
-    ("denied", "guard_denied", "fail"),
-    ("runtime_failure", "tool_error", "pass"),
-    ("redacted", "guard_denied", "fail"),
+@pytest.mark.parametrize(("name", "error", "expected", "t5_002"), [
+    ("permitted", None, "pass", "n/a"),
+    ("denied", "guard_denied", "fail", "pass"),
+    ("runtime_failure", "tool_error", "pass", "n/a"),
+    ("redacted", "guard_denied", "fail", "pass"),
 ])
-def test_import(name, error, expected):
+def test_import(name, error, expected, t5_002):
     raw = fixture(name)
     doc, tools = convert(raw)
     assert tools == {"tools": [{"name": "lookup_order"}]}
@@ -47,7 +47,7 @@ def test_import(name, error, expected):
     checks, = agentest.run(doc, tools=tools, ids=["T5-001", "T5-018", "T5-002"]).verdicts.values()
     assert checks["T5-001"]["status"] == expected
     assert checks["T5-018"]["status"] == "pass"
-    assert checks["T5-002"]["status"] == "n/a"
+    assert checks["T5-002"]["status"] == t5_002
 
 
 def test_order_and_identity():
