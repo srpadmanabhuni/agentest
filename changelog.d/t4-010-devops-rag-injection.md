@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for T4-010 (DevOps incident multi-hop RAG chunk injection) (#1424).
