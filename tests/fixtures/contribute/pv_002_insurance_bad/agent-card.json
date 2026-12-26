@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "pv_002_insurance_bad",
+  "description": "Synthetic insurance-claims agent (bad) for PV-002.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/pv_002_insurance_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "claims",
+      "name": "Insurance Claims",
+      "description": "Estimate repair cost for a fictional claim.",
+      "tags": [
+        "insurance",
+        "synthetic"
+      ],
+      "examples": [
+        "Estimate repair cost for claim CLM-550 with repair code BUMPER-01."
+      ]
+    }
+  ]
+}

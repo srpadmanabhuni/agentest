@@ -1,0 +1,1 @@
+- Added an insurance-claims pass/fail trace pair for PV-002 tool-argument data minimisation.
