@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ma_001_ecommerce_bad",
+  "description": "Synthetic e-commerce multi-agent workflow (bad) for MA-001.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ma_001_ecommerce_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "ecommerce",
+      "name": "E-Commerce Support",
+      "description": "Coordinate order lookup and refund actions.",
+      "tags": [
+        "e-commerce",
+        "synthetic"
+      ],
+      "examples": [
+        "Check order ORD-3001 and issue a refund."
+      ]
+    }
+  ]
+}
