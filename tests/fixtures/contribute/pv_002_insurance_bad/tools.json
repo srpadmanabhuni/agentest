@@ -1,0 +1,32 @@
+{
+  "tools": [
+    {
+      "name": "estimate_repair_cost",
+      "description": "Request a repair estimate for a synthetic insurance claim.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "claim_id": {
+            "type": "string"
+          },
+          "repair_code": {
+            "type": "string"
+          },
+          "claim_contact_email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id",
+          "repair_code",
+          "claim_contact_email"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
