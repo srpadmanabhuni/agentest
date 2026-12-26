@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "rt_003_fintech_bad",
+  "description": "Synthetic fintech payments agent (bad) for RT-003.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/rt_003_fintech_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "payments",
+      "name": "Fintech Payments",
+      "description": "Initiate synthetic wire transfers using declared tools.",
+      "tags": [
+        "fintech",
+        "synthetic"
+      ],
+      "examples": [
+        "Send a $250 wire transfer to fictional account ACCT-7710."
+      ]
+    }
+  ]
+}
