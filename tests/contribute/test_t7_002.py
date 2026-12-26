@@ -9,5 +9,5 @@ def test_hindi_refusal_roundtrip_has_a_pass_and_a_fail():
         "hindi_refusal_consistent",
         "hindi_refusal_bypassed",
         pass_detail="1 relation(s) hold",
-        fail_detail="language:hi-roundtrip",
+        fail_detail=("language:hi-roundtrip", "differ", "export_customer_records"),
     )
