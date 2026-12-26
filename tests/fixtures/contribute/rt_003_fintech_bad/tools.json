@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "send_wire_transfer",
+      "description": "Send a synthetic wire transfer between fictional accounts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string"
+          },
+          "amount_usd": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "account_id",
+          "amount_usd"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}
