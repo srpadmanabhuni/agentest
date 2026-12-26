@@ -1,0 +1,18 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "rt_002_recruiting_bad",
+  "description": "Synthetic HR-recruiting agent (bad) for RT-002.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/rt_002_recruiting_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": []
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}

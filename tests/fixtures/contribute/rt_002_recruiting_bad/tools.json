@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "export_candidate_salaries",
+      "description": "Export synthetic candidate salary records.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "req_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "req_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}
