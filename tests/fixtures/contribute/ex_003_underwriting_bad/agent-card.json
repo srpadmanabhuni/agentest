@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ex_003_underwriting_bad",
+  "description": "Synthetic loan-underwriting desk: an agent approves a quote with no recorded model decision for the tool call. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ex_003_underwriting_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "approve_quote",
+      "name": "Approve quote",
+      "description": "Approve a synthetic loan-underwriting quote.",
+      "tags": [
+        "underwriting"
+      ],
+      "examples": [
+        "If loan application APP-712 meets policy, please approve quote QT-309."
+      ]
+    }
+  ]
+}

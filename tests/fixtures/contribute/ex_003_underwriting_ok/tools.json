@@ -1,0 +1,46 @@
+{
+  "tools": [
+    {
+      "name": "fetch_application",
+      "description": "Read a synthetic loan application",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "application_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "application_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "approve_quote",
+      "description": "Approve a synthetic loan-underwriting quote",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "application_id": {
+            "type": "string"
+          },
+          "quote_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "application_id",
+          "quote_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
