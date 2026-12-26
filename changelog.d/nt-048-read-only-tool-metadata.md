@@ -1,0 +1,1 @@
+- **Docs:** explain read-only tool metadata for NT-048, with regression coverage for retrieval query rephrasing.

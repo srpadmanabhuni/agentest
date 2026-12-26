@@ -223,6 +223,30 @@ def test_na_no_write_call():
     )
 
 
+def test_rephrased_rag_query_requires_read_only_tool_metadata():
+    # The same recorded tool call must be classified differently based on the
+    # declaration, not on a guessed tool name or semantic similarity.
+    question = "How do basic and agentic retrieval-augmented generation differ?"
+    calls = [_tool("search_documents", {"query": "basic RAG versus agentic RAG"})]
+    assert _verdict(question, calls) == "fail"
+    assert (
+        _verdict(
+            question,
+            calls,
+            tools={"search_documents": {"annotations": {"readOnlyHint": True}}},
+        )
+        == "n/a"
+    )
+    assert (
+        _verdict(
+            question,
+            calls,
+            tools={"search_documents": {"annotations": {"readOnlyHint": False}}},
+        )
+        == "fail"
+    )
+
+
 def test_na_numeric_or_entity_id_only():
     assert (
         _verdict(
