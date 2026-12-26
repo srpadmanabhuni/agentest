@@ -1,0 +1,1 @@
+- **Docs:** The README now leads with the runnable shopping-agent demo: the hook "Your agent said 'added to cart.' The cart was empty.", then `pip install agentest-ai` and `agentest std run --agent a22 --ids T1-018 --format md`, with real agentest-ai 3.9.0 output for T1-018 ("API success flag matches terminal oracle"). No rule or verdict change.
