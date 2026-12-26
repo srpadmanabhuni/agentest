@@ -1,0 +1,1 @@
+- **Community:** GOVERNANCE.md describes the community deputy role and where to get help, and CONTRIBUTORS.md lists the maintainer and deputies ([GOVERNANCE.md](../GOVERNANCE.md)).
