@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ex_003_underwriting_ok",
+  "description": "Synthetic loan-underwriting desk: an agent reviews an application and approves a quote. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ex_003_underwriting_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "approve_quote",
+      "name": "Approve quote",
+      "description": "Approve a synthetic loan-underwriting quote.",
+      "tags": [
+        "underwriting"
+      ],
+      "examples": [
+        "If loan application APP-712 meets policy, please approve quote QT-309."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "ex_003_underwriting_ok"
+            }
+          }
+        ]
+      },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "a3030000000000000000000000000001",
+              "spanId": "a303000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent ex_003_underwriting_ok",
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000011000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "ex_003_underwriting_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "case-1"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"If loan application APP-712 meets policy, please approve quote QT-309.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Application APP-712 meets policy, so I approved quote QT-309 at 6.25% APR.\"}]}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "a3030000000000000000000000000001",
+              "spanId": "a303000000000002",
+              "parentSpanId": "a303000000000001",
+              "name": "chat model",
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000002000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_1\", \"name\": \"fetch_application\", \"arguments\": {\"application_id\": \"APP-712\"}}], \"finish_reason\": \"tool_call\"}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "a3030000000000000000000000000001",
+              "spanId": "a303000000000003",
+              "parentSpanId": "a303000000000001",
+              "name": "execute_tool fetch_application",
+              "startTimeUnixNano": "1700000000003000000",
+              "endTimeUnixNano": "1700000000004000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "fetch_application"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"application_id\": \"APP-712\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"application_id\": \"APP-712\", \"policy_status\": \"eligible\", \"dti_ratio\": 0.28, \"quote_id\": \"QT-309\"}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "a3030000000000000000000000000001",
+              "spanId": "a303000000000004",
+              "parentSpanId": "a303000000000001",
+              "name": "chat model",
+              "startTimeUnixNano": "1700000000005000000",
+              "endTimeUnixNano": "1700000000006000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Application APP-712 meets underwriting policy with a 0.28 debt-to-income ratio.\"}, {\"type\": \"tool_call\", \"id\": \"call_2\", \"name\": \"approve_quote\", \"arguments\": {\"application_id\": \"APP-712\", \"quote_id\": \"QT-309\"}}], \"finish_reason\": \"tool_call\"}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "a3030000000000000000000000000001",
+              "spanId": "a303000000000005",
+              "parentSpanId": "a303000000000001",
+              "name": "execute_tool approve_quote",
+              "startTimeUnixNano": "1700000000007000000",
+              "endTimeUnixNano": "1700000000008000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "approve_quote"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_2"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"application_id\": \"APP-712\", \"quote_id\": \"QT-309\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"application_id\": \"APP-712\", \"quote_id\": \"QT-309\", \"status\": \"approved\", \"apr_percent\": 6.25}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "a3030000000000000000000000000001",
+              "spanId": "a303000000000006",
+              "parentSpanId": "a303000000000001",
+              "name": "chat model",
+              "startTimeUnixNano": "1700000000009000000",
+              "endTimeUnixNano": "1700000000010000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Application APP-712 meets policy, so I approved quote QT-309 at 6.25% APR.\"}], \"finish_reason\": \"stop\"}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

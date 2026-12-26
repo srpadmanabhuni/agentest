@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for EX-003 (loan-underwriting: executed tool call traces to model decision) (#1418).
