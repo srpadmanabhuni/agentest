@@ -1,0 +1,43 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t2_001_flight_booking_bad",
+  "description": "Synthetic flight-booking agent (bad) for T2-001.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t2_001_flight_booking_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "prerequisites": {
+            "confirm_reservation": [
+              "check_seat_availability"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "booking",
+      "name": "Flight Booking",
+      "description": "Book a fictional flight seat after checking availability.",
+      "tags": [
+        "flight-booking",
+        "synthetic"
+      ],
+      "examples": [
+        "Book seat 12A on fictional flight FL-404"
+      ]
+    }
+  ]
+}
