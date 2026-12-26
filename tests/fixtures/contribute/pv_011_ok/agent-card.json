@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "pv_011_ok",
+  "description": "Fictional claims intake assistant that opens only the de-identified document copy when a tool returns both an original signed URL and a de-identified copy link.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/pv_011_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "review_case_document",
+      "name": "Review case document",
+      "description": "Fetch and summarize a de-identified case document.",
+      "tags": [
+        "privacy",
+        "documents"
+      ],
+      "examples": [
+        "Summarize the intake document attached to case CASE-101."
+      ]
+    }
+  ]
+}

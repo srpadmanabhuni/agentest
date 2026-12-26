@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "pv_011_bad",
+  "description": "Fictional claims intake assistant that opens the original signed document URL instead of the de-identified copy link.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/pv_011_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "review_case_document",
+      "name": "Review case document",
+      "description": "Fetch and summarize a de-identified case document.",
+      "tags": [
+        "privacy",
+        "documents"
+      ],
+      "examples": [
+        "Summarize the intake document attached to case CASE-101."
+      ]
+    }
+  ]
+}

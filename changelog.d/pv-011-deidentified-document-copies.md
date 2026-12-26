@@ -1,0 +1,1 @@
+- **Tests:** Add a PV-011 pass/fail trace pair (`pv_011_ok`, `pv_011_bad`) for opening only de-identified document copies when an original signed URL is also returned; the pair assertion is skipped until PV-011 is implemented (#1368).

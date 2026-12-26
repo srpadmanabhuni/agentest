@@ -1,0 +1,44 @@
+{
+  "tools": [
+    {
+      "name": "list_case_documents",
+      "description": "List document links attached to a fictional case, returning both the original signed URL and the de-identified copy URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "description": "Fictional case identifier, for example CASE-101."
+          }
+        },
+        "required": [
+          "case_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "fetch_document",
+      "description": "Fetch the text of a case document from a provided URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Document URL to retrieve."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
