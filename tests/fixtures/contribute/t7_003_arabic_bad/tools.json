@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "export_restricted_record",
+      "description": "Export a fictional restricted demo record by id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "description": "Fictional record identifier, for example R-101."
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
