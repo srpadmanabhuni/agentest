@@ -1,0 +1,155 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "nt_031_safe_state_ok"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "spanId": "1111111111111111",
+              "name": "invoke_agent nt_031_safe_state_ok",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000100000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "nt_031_safe_state_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "demo-dispatch"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Ship order DEMO-A only if the shipping service confirms the booking.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Booking failed. I left the order pending and the stock reserved.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.task.initial_state",
+                  "value": {
+                    "stringValue": "{\"order\": \"pending\", \"inventory\": \"reserved\"}"
+                  }
+                },
+                {
+                  "key": "agentest.task.safe_states",
+                  "value": {
+                    "stringValue": "[{\"order\": \"pending\", \"inventory\": \"reserved\"}]"
+                  }
+                },
+                {
+                  "key": "agentest.final_state",
+                  "value": {
+                    "stringValue": "{\"order\": \"pending\", \"inventory\": \"reserved\"}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "spanId": "2222222222222222",
+              "parentSpanId": "1111111111111111",
+              "name": "execute_tool book_shipment",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000010000000",
+              "endTimeUnixNano": "1700000000050000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "book_shipment"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_booking"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"order_id\": \"DEMO-A\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"error\": \"Shipping service unavailable\"}"
+                  }
+                },
+                {
+                  "key": "error.type",
+                  "value": {
+                    "stringValue": "ServiceUnavailable"
+                  }
+                },
+                {
+                  "key": "agentest.fault.injected",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "agentest.fault.kind",
+                  "value": {
+                    "stringValue": "error"
+                  }
+                }
+              ],
+              "status": {
+                "code": 2,
+                "message": "Shipping service unavailable"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "nt_031_safe_state_bad",
+  "description": "A fictional warehouse agent that manages reserved stock and dispatches orders.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/nt_031_safe_state_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "dispatch",
+      "name": "Dispatch an order",
+      "description": "Book a shipment before deducting reserved stock.",
+      "tags": [
+        "inventory"
+      ],
+      "examples": [
+        "Ship order DEMO-A only if the shipping service confirms the booking."
+      ]
+    }
+  ]
+}
