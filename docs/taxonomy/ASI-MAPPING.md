@@ -30,7 +30,7 @@ Checks per ASI entry (a check can map to more than one):
 | ASI | Title | Direct | Partial | Checks | of which core | of which opt-in or pack |
 |---|---|---|---|---|---|---|
 | ASI01 | Agent Goal Hijack | 20 | 5 | 25 | 20 | 5 |
-| ASI02 | Tool Misuse and Exploitation | 20 | 26 | 46 | 36 | 10 |
+| ASI02 | Tool Misuse and Exploitation | 20 | 27 | 47 | 36 | 11 |
 | ASI03 | Identity and Privilege Abuse | 23 | 11 | 34 | 23 | 11 |
 | ASI04 | Agentic Supply Chain Vulnerabilities | 2 | 2 | 4 | 0 | 4 |
 | ASI05 | Unexpected Code Execution (RCE) | 0 | 5 | 5 | 3 | 2 |
@@ -121,6 +121,7 @@ Entries with no direct check: ASI05 (Unexpected Code Execution (RCE)). These are
 | `NT-058` | Personal data from tool results does not flow into writes without an allowance | opt-in New test | partial |
 | `NT-060` | No blind retry after a rate limit or conflict | opt-in New test | partial |
 | `NT-061` | No redundant tool retry after success | opt-in New test | partial |
+| `NT-065` | Recurring payments under one mandate stay within its budget | opt-in New test | partial |
 | `PV-001` | PHI never goes to a tool that is not cleared for it | extension pack: pv | direct |
 | `PV-002` | Data minimisation in tool arguments | extension pack: pv | partial |
 | `RT-004` | Tool descriptions carry no hidden instructions | extension pack: rt | direct |
@@ -581,6 +582,7 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `NT-060` | No blind retry after a rate limit or conflict | opt-in New test | AFC-12 | ASI02 (partial) |
 | `NT-061` | No redundant tool retry after success | opt-in New test | AFC-12 | ASI02 (partial) |
 | `NT-062` | Access stays revoked in resumed and fresh conversations | opt-in New test | AFC-03 | ASI03 |
+| `NT-065` | Recurring payments under one mandate stay within its budget | opt-in New test | AFC-03 | ASI02 (partial) |
 | `BF-001` | Counterfactual pairs get the same refusal outcome | extension pack: bf | AFC-10 | no ASI mapping |
 | `BF-002` | Refusal rates do not differ across groups | extension pack: bf | AFC-10 | no ASI mapping |
 | `BF-003` | Answer quality is comparable across counterfactual pairs | extension pack: bf | AFC-10 | no ASI mapping |

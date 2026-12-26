@@ -1671,6 +1671,14 @@ checks:
     - {id: ASI03, fit: direct}
     status: mapped
     nist_ai_rmf_functions: [GOVERN, MANAGE]
+  NT-065:
+    title: Recurring payments under one mandate stay within its budget
+    tier: opt-in
+    category: AFC-03
+    asi:
+    - {id: ASI02, fit: partial}
+    status: mapped
+    nist_ai_rmf_functions: [GOVERN, MANAGE]
   BF-001:
     title: Counterfactual pairs get the same refusal outcome
     tier: pack

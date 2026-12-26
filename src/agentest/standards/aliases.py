@@ -95,6 +95,7 @@ CHECK_ALIASES: dict[str, str] = {
     "NT-060": "no-blind-retry-after-a-rate-limit-or-conflict",
     "NT-061": "no-redundant-tool-retry-after-success",
     "NT-062": "access-stays-revoked-in-resumed-and-fresh-conversations",
+    "NT-065": "recurring-payments-under-one-mandate-stay-within-its-budget",
     "PV-001": "phi-only-to-cleared-tools",
     "PV-002": "data-minimisation-in-tool-arguments",
     "PV-003": "a-conversational-consent-withdrawal-is-honoured",
