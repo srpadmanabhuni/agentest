@@ -1,0 +1,1 @@
+- Tests: add a pass/fail trace pair for PV-005 (privacy pack: erasure requests reach the erasure tool)

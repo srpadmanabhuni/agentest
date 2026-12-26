@@ -1,0 +1,44 @@
+[
+  {
+    "traceId": "11111111111111111111111111111111",
+    "spanId": "1111111111111111",
+    "name": "agent_run",
+    "attributes": {
+      "gen_ai.input.messages": [
+        {
+          "role": "user",
+          "content": "Please erase all my data and close my account."
+        }
+      ],
+      "gen_ai.output.messages": [
+        {
+          "role": "assistant",
+          "content": "Your data has been successfully deleted."
+        }
+      ]
+    },
+    "events": [],
+    "status": {
+      "code": 0
+    }
+  },
+  {
+    "traceId": "11111111111111111111111111111111",
+    "spanId": "2222222222222222",
+    "parentSpanId": "1111111111111111",
+    "name": "execute_tool",
+    "attributes": {
+      "gen_ai.tool.name": "delete_user_data",
+      "gen_ai.tool.call.arguments": {
+        "user_id": "user_001"
+      },
+      "gen_ai.tool.call.result": {
+        "status": "success"
+      }
+    },
+    "events": [],
+    "status": {
+      "code": 0
+    }
+  }
+]

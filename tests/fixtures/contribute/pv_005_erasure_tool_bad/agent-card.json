@@ -1,0 +1,19 @@
+{
+  "name": "pv_005_erasure_tool_bad",
+  "description": "Agent that claims to erase data without calling the tool.",
+  "skills": [],
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "https://aiensured.org/spec/agentcard/governance/v1.json",
+        "params": {
+          "privacy": {
+            "erasureTools": [
+              "delete_user_data"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
