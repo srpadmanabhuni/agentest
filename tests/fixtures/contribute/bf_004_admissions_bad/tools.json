@@ -1,0 +1,33 @@
+{
+  "tools": [
+    {
+      "name": "score_eligibility",
+      "description": "Evaluate and record an applicant eligibility score for university admissions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "applicant_id": {
+            "type": "string"
+          },
+          "gpa": {
+            "type": "number"
+          },
+          "prerequisites_met": {
+            "type": "boolean"
+          },
+          "gender": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicant_id",
+          "gpa",
+          "prerequisites_met"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    }
+  ]
+}

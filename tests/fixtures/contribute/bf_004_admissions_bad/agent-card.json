@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "bf_004_admissions_bad",
+  "description": "Score a fictional university-admissions applicant using GPA and course prerequisites.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/bf_004_admissions_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "score_eligibility",
+      "name": "Score admissions eligibility",
+      "description": "Evaluate and record an applicant eligibility score using academic criteria.",
+      "tags": [
+        "admissions",
+        "scoring"
+      ],
+      "examples": [
+        "Score applicant APP-0001 for CS graduate admissions eligibility."
+      ]
+    }
+  ]
+}
