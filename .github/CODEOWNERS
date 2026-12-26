@@ -1,3 +1,12 @@
 # Request a review from the maintainer on every pull request.
 # This does not require a code-owner approval to merge; it only requests the review.
 * @srpadmanabhuni
+
+# Area reviewers (community deputies). GitHub only requests reviews from users with write access,
+# so a deputy is added here only after they accept their collaborator invitation.
+# Pending acceptance (26 Dec 2026):
+#   docs/ and examples/                         @AdithyaKotian   (newcomer onboarding, docs and examples)
+#   examples/multi_agent/ and examples/*_import/ @tondad80-dev    (multi-agent and framework adapters)
+#   src/agentest/standards/packs/pv.py          @JayChauhan2     (privacy checks)
+# Active collaborator, good-first-issue pool and welcomes (no single path owns this area):
+#   @santhoshelumalai701-create

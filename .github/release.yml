@@ -1,5 +1,6 @@
 # Categories for GitHub's automatically generated release notes.
 # A pull request is listed under the first category that matches one of its labels.
+# GitHub adds the "New Contributors" list and the full changelog link on its own.
 # https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes
 changelog:
   exclude:
@@ -36,6 +37,13 @@ changelog:
         - "type: docs"
         - docs
         - documentation
+    - title: Multi-agent and privacy
+      labels:
+        - "area/multi-agent"
+        - "area/privacy"
+    - title: Examples
+      labels:
+        - "area/examples"
     - title: Other changes
       labels:
         - "*"

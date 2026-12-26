@@ -30,3 +30,29 @@ There is no obligation attached to being a co-maintainer, and no money. You can 
 ## Everyone
 
 Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Sign off your commits ([DCO](CONTRIBUTING.md#sign-your-commits-dco)). Disagree in the open, about the change, not the person.
+
+## Community deputies
+
+Community deputies are contributors who help run the community: they welcome newcomers, give first reviews, keep starter issues ready, and help more developers try agentest. The role is voluntary, carries no obligation and no money, and can be ended at any time by saying so. Deputies do not merge; merges, releases and final decisions stay with the maintainer.
+
+| Deputy | Focus |
+|---|---|
+| [@AdithyaKotian](https://github.com/AdithyaKotian) | newcomer onboarding and first reviews on good-first-issue pull requests |
+| [@tondad80-dev](https://github.com/tondad80-dev) | multi-agent examples, and bringing framework developers in |
+| [@santhoshelumalai701-create](https://github.com/santhoshelumalai701-create) | keeping the good-first-issue pool stocked, and welcome replies |
+| [@Amaann190](https://github.com/Amaann190) | developer communities and colleges, and short try-it tutorials |
+| [@JayChauhan2](https://github.com/JayChauhan2) | privacy trace pairs, and helping new contributors in that area |
+
+The role was offered to these five contributors on 26 Dec 2026. A deputy is listed as active once they reply to accept on their offer thread.
+
+### How deputies help
+
+- **First review.** A deputy may leave a first review on a newcomer's pull request in their area: does it add a passing and a failing trace, is the trace redacted, does CI pass. A maintainer still merges.
+- **Triage.** Once a deputy has accepted a collaborator invitation, [CODEOWNERS](.github/CODEOWNERS) can request their review on pull requests in their area.
+- **Starter issues.** Deputies help keep [good first issues](https://github.com/srpadmanabhuni/agentest/issues?q=is%3Aopen+label%3A%22good+first+issue%22) open, well scoped and labelled.
+
+### Where to get help
+
+- New here? Pick a [good first issue](https://github.com/srpadmanabhuni/agentest/issues?q=is%3Aopen+label%3A%22good+first+issue%22) and follow [your first pull request in about ten minutes](CONTRIBUTING.md#your-first-pull-request-in-about-ten-minutes).
+- Questions and ideas go to [Discussions](https://github.com/srpadmanabhuni/agentest/discussions); bugs and wrong verdicts go to the [issue forms](https://github.com/srpadmanabhuni/agentest/issues/new/choose).
+- Roles and the path to co-maintainer are on this page; the review timing is the [response promise](CONTRIBUTING.md#response-promise).

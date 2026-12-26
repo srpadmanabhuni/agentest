@@ -59,6 +59,10 @@ Contribute a trace: [CONTRIBUTING.md](../CONTRIBUTING.md).
 ```bash
 pip install agentest-ai
 # or from git: pip install git+https://github.com/srpadmanabhuni/agentest
+# or without installing, in a throwaway environment (uvx comes with uv):
+# uvx --from agentest-ai agentest demo refill
+# or with pipx:
+# pipx run --spec agentest-ai agentest demo refill
 agentest std run --agent a14                                   # one bundled sample agent's recorded traces
 agentest std run --agent a14 --format html --out report.html   # html, json, junit, sarif, md, csv
 ```

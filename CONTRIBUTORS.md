@@ -4,6 +4,16 @@ Thank you to everyone who helps improve AiEnsured agentest, an Agentic AI Testin
 
 Every merged pull request is credited here and in the release notes. Only merged pull requests are listed.
 
+## People
+
+| Role | Who |
+|---|---|
+| Maintainer | Dr Srinivas Padmanabhuni ([@srpadmanabhuni](https://github.com/srpadmanabhuni)) |
+| Community deputies (offered 26 Dec 2026) | [@AdithyaKotian](https://github.com/AdithyaKotian) (newcomer onboarding and first reviews), [@tondad80-dev](https://github.com/tondad80-dev) (multi-agent examples and framework developers), [@santhoshelumalai701-create](https://github.com/santhoshelumalai701-create) (good first issues and welcomes), [@Amaann190](https://github.com/Amaann190) (developer communities and tutorials), [@JayChauhan2](https://github.com/JayChauhan2) (privacy trace pairs) |
+| Co-maintainer, multi-agent check family | Antonín Dospiva ([@tondad80-dev](https://github.com/tondad80-dev)) |
+
+Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyone with a merged pull request is listed below.
+
 ## Merged pull requests
 
 - [nikhil-mewar](https://github.com/nikhil-mewar), [pull request #31](https://github.com/srpadmanabhuni/agentest/pull/31), T3-019 checks writes across all actors after a handoff
