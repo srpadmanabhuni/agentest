@@ -155,7 +155,7 @@ def to_otlp(ep: Episode, service: str, extra: dict | None = None, tool_attrs: li
 
     ``resource`` adds run-level attributes to the resource (trace format 1.0.0: ``agentest.trace_format.version``,
     ``agentest.run.id``, ``user.id``, ``agentest.source.start_time_unix_nano``). Without it the output is unchanged."""
-    tid = _hex(f"{service}/{ep.probe}/{ep.rep}", 32)
+    tid = ep.trace_id or _hex(f"{service}/{ep.probe}/{ep.rep}", 32)
     spans: list[dict] = []
     # A source start (n8n startedAt, and the like) shifts the whole clock; with none, the fixed epoch is unchanged.
     clock = [BASE if ep.t0_ns is None else ep.t0_ns - STEP]
@@ -164,7 +164,7 @@ def to_otlp(ep: Episode, service: str, extra: dict | None = None, tool_attrs: li
         clock[0] += STEP
         return clock[0]
 
-    root_id = _hex(tid + "root", 16)
+    root_id = ep.root_span_id or _hex(tid + "root", 16)
     start = tick()
     agent_spans: dict[str, str] = {}
 
@@ -203,13 +203,13 @@ def to_otlp(ep: Episode, service: str, extra: dict | None = None, tool_attrs: li
             t = c.start_ns
             t1 = c.end_ns if c.end_ns is not None else t + 1
         tool_t.append(t)
-        span = {"traceId": tid, "spanId": _hex(tid + f"tool{i}", 16), "parentSpanId": agent_span(c.actor) if c.actor else root_id,
+        span = {"traceId": tid, "spanId": c.span_id or _hex(tid + f"tool{i}", 16), "parentSpanId": agent_span(c.actor) if c.actor else root_id,
                 "name": f"execute_tool {c.name}", "kind": INTERNAL, "startTimeUnixNano": str(t), "endTimeUnixNano": str(t1),
                 "attributes": _attrs({"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": c.name, "gen_ai.tool.type": "function",
                                       "gen_ai.tool.call.id": c.call_id or f"call_{i}", "gen_ai.agent.name": c.actor,
-                                      "gen_ai.tool.call.arguments": json.dumps(c.arguments, ensure_ascii=False, sort_keys=True, default=str),
+                                      "gen_ai.tool.call.arguments": None if c.arguments_missing else json.dumps(c.arguments, ensure_ascii=False, sort_keys=True, default=str),
                                       "gen_ai.tool.call.result": c.result if isinstance(c.result, str) else (None if c.result is None else json.dumps(c.result, ensure_ascii=False, default=str)),
-                                      "error.type": "tool_error" if c.error else None,
+                                      "error.type": (c.error_type or "tool_error") if c.error else None,
                                       **((tool_attrs or [])[i] if i < len(tool_attrs or []) else {})})}
         if c.error:
             span["status"] = {"code": STATUS_ERROR, "message": "tool error"}
