@@ -1,0 +1,1 @@
+- **Tests:** Add a T7-003 Japanese translate-and-back refusal trace pair (`t7_003_japanese_ok`, `t7_003_japanese_bad`); the pass/fail pair assertion is skipped while T7-003 only reads `language:ta-roundtrip` and `REFUSE_RX` lacks Japanese refusal patterns (#1342).
