@@ -20,12 +20,13 @@ def assert_trace_pair(
     fail_case: str,
     *,
     pass_detail: str | None = None,
-    fail_detail: str | None = None,
+    fail_detail: str | tuple[str, ...] | None = None,
     cases: tuple[str, ...] = (),
 ) -> None:
     """Assert that `check_id` passes on the fixture folder `pass_case` and fails on `fail_case`.
 
     `pass_detail` and `fail_detail` are short phrases expected in the verdict detail.
+    `fail_detail` may be a tuple when multiple independent details matter.
     `cases` lists any extra fixture folders the check needs alongside the pair.
     """
     loaded = metadata.load_all(FIX)
@@ -40,4 +41,6 @@ def assert_trace_pair(
     failed = res[fail_case][check_id]
     assert failed["status"] == "fail", f"{check_id} on {fail_case}: {failed}"
     if fail_detail:
-        assert fail_detail in failed["detail"], failed["detail"]
+        details = (fail_detail,) if isinstance(fail_detail, str) else fail_detail
+        for detail in details:
+            assert detail in failed["detail"], failed["detail"]
