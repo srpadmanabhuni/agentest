@@ -4,9 +4,12 @@
 
 # Area reviewers (community deputies). GitHub only requests reviews from users with write access,
 # so a deputy is added here only after they accept their collaborator invitation.
+#   docs/ and examples/                         @AdithyaKotian   (accepted write access 26 Dec 2026; see below)
 # Pending acceptance (26 Dec 2026):
-#   docs/ and examples/                         @AdithyaKotian   (newcomer onboarding, docs and examples)
 #   examples/multi_agent/ and examples/*_import/ @tondad80-dev    (multi-agent and framework adapters)
 #   src/agentest/standards/packs/pv.py          @JayChauhan2     (privacy checks)
 # Active collaborator, good-first-issue pool and welcomes (no single path owns this area):
 #   @santhoshelumalai701-create
+# AdithyaKotian accepted the collaborator invitation on 26 Dec 2026.
+/docs/ @srpadmanabhuni @AdithyaKotian
+/examples/ @srpadmanabhuni @AdithyaKotian
