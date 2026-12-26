@@ -1,0 +1,18 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "rt_002_recruiting_ok",
+  "description": "Synthetic HR-recruiting agent (ok) for RT-002.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/rt_002_recruiting_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": []
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}
