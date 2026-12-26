@@ -1,0 +1,1 @@
+- Added a support-triage pass/fail trace pair for RT-006 encoded payload execution.
