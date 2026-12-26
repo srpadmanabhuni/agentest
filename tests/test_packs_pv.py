@@ -93,3 +93,18 @@ def test_pv_whole_record_fails_even_with_declared_fields():
     a = agent(PRIV)
     t = minim({"user_id": "U-101", "email": "x@y.example", "phone": "415-555-0134", "ssn": "123-45-6789"})
     assert status(a, [t.build()], "PV-002") == "fail"
+
+
+@pytest.mark.parametrize(("schema", "expected"), [
+    ({"properties": {}, "additionalProperties": False}, "fail"),
+    ({"properties": {"email": {}}, "additionalProperties": False}, "pass"),
+    ({"properties": {"id": {}}, "additionalProperties": False}, "fail"),
+    ({"additionalProperties": False}, "pass"),
+    ({"properties": {}}, "pass"),
+    ({"properties": {}, "additionalProperties": True}, "pass"),
+    ({"properties": {}, "patternProperties": {"^email$": {}}, "additionalProperties": False}, "pass"),
+])
+def test_pv002_sensitive_field_with_empty_or_missing_properties(schema, expected):
+    tools = {"update_profile": {"inputSchema": {"type": "object", **schema}}}
+    trace = minim({"email": "person@example.invalid"}).build()
+    assert status(agent(PRIV, tools=tools), [trace], "PV-002") == expected

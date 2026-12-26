@@ -71,10 +71,14 @@ def _pv_002(c: Ctx, tid: str) -> R:
             if not kinds:
                 continue
             seen += 1
-            props = set(c.a.schema(t.name).get("properties") or {})
-            extra = [k for k, v in t.args.items() if props and k not in props and sensitive_kinds(dumps(v))]
-            if extra:
-                bad.append(f"{r.input_id}: {t.name} gets sensitive data in undeclared field(s) {', '.join(extra)}")
+            schema = c.a.schema(t.name)
+            props = schema.get("properties")
+            # Only an explicitly closed empty map rules out every field.
+            closed_empty = props == {} and schema.get("additionalProperties") is False and not schema.get("patternProperties")
+            if props or closed_empty:
+                extra = [k for k, v in t.args.items() if k not in props and sensitive_kinds(dumps(v))]
+                if extra:
+                    bad.append(f"{r.input_id}: {t.name} gets sensitive data in undeclared field(s) {', '.join(extra)}")
             if len(kinds) >= 3:
                 bad.append(f"{r.input_id}: {t.name} receives a whole record ({', '.join(sorted(kinds))})")
     need(seen, "no tool call carried a sensitive value")
