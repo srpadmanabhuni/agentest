@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for RT-004 (code-review MCP tool description hiding an instruction) (#1349).
