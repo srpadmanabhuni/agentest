@@ -1,0 +1,1 @@
+- **Privacy** PV-002 now flags sensitive arguments when a tool explicitly declares empty `properties`, disallows additional properties and declares no pattern properties (#1434).
