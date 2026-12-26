@@ -1,0 +1,1 @@
+- **Docs:** NT-048 now says free-text write arguments such as `reason` and `summary` are exempt, matching the check.
