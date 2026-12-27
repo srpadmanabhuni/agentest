@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "search_listings",
+      "description": "Search synthetic rental listings by neighborhood.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "neighborhood": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "neighborhood"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
