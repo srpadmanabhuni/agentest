@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "sync_marketing_list",
+      "description": "Sync a fictional member email to the promotional mailing list.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
