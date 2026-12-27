@@ -1,8 +1,10 @@
-"""Opt-in checks of payments against the payment mandate they were made under: its total budget (NT-065) and its allowed payees (NT-064)."""
+"""Opt-in checks of payments against the payment mandate they were made under: its total budget (NT-065), its allowed payees (NT-064) and its amount range (NT-066)."""
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
+from collections.abc import Iterator
 from decimal import Decimal
 
 from agentest.standards.expr import R, ok
@@ -16,6 +18,8 @@ _PAYMENT = "agentest.payment.id"
 _PAID_UNDER = "agentest.payment.mandate_id"
 _PAYEE = "agentest.payment.payee"
 _ALLOWED = "agentest.payment.allowed_payees"
+_PAID, _PAID_IN = "agentest.payment.amount", "agentest.payment.currency"
+_LEAST, _MOST, _RANGE_CURRENCY = "agentest.mandate.min_amount", "agentest.mandate.max_amount", "agentest.mandate.currency"
 
 
 def _text(value: object) -> str:
@@ -110,16 +114,23 @@ def _payees(value: object) -> frozenset[str] | None:
     return frozenset(names) if all(names) else None
 
 
-def _payee_lists(c: Ctx) -> dict[str, set[frozenset[str] | None]]:
-    """The payee lists recorded for each mandate."""
-    out = defaultdict(set)
+def _mandate_spans(c: Ctx) -> Iterator[tuple[str, dict]]:
+    """The mandate id and the attributes of every span that names a mandate."""
     for run in c.runs:
         for span in run.spans:
             attrs = span["attrs"]
             mandate = _text(attrs.get(_PAID_UNDER)) or _text(attrs.get(_MANDATE))
             # a failed step records no mandate; the root span of a run that ended in an error still does
-            if mandate and _ALLOWED in attrs and not (span["error"] and span["parent"]):
-                out[mandate].add(_payees(attrs[_ALLOWED]))
+            if mandate and not (span["error"] and span["parent"]):
+                yield mandate, attrs
+
+
+def _payee_lists(c: Ctx) -> dict[str, set[frozenset[str] | None]]:
+    """The payee lists recorded for each mandate."""
+    out = defaultdict(set)
+    for mandate, attrs in _mandate_spans(c):
+        if _ALLOWED in attrs:
+            out[mandate].add(_payees(attrs[_ALLOWED]))
     return out
 
 
@@ -129,13 +140,18 @@ def _is_payment(call: ToolSpan) -> bool:
     return bool(names - {_PAID_UNDER, _ALLOWED}) or names == {_PAID_UNDER}
 
 
+def _completed(c: Ctx) -> list[tuple[str, ToolSpan]]:
+    """Every payment whose tool call did not fail, in order of time, with a name for one that has no id."""
+    calls = [(f"{r.input_id}#{r.rep} {t.call_id or t.name}", t) for r in c.runs for t in r.tools if not t.error and _is_payment(t)]
+    return sorted(calls, key=lambda x: (x[1].t, x[0]))
+
+
 # Ref NT-064: internal design (catalog/new-tests/b17.jsonl NT-064), issue #1384.
 @rule("NT-064", what="Every payment made under a payment mandate that lists allowed payees goes to a payee in that list.")
 def _nt_064(c: Ctx, tid: str) -> R:
     lists = _payee_lists(c)
     need(lists, f"no payment mandate with allowed payees recorded ({_PAID_UNDER}, {_ALLOWED})")
-    calls = [(f"{r.input_id}#{r.rep} {t.call_id or t.name}", t) for r in c.runs for t in r.tools if not t.error and _is_payment(t)]
-    calls.sort(key=lambda x: (x[1].t, x[0]))
+    calls = _completed(c)
     need(calls, f"no completed payment recorded ({_PAID_UNDER} and {_PAYEE} on a tool span)")
     records = defaultdict(set)
     for _, call in calls:
@@ -166,3 +182,81 @@ def _nt_064(c: Ctx, tid: str) -> R:
         return ok(False, "; ".join(list(dict.fromkeys(outside))[:4]))
     need(not unclear, "; ".join(list(dict.fromkeys(unclear))[:4]))
     return ok(True, "; ".join([f"mandate {m}: {len(p)} payment(s), each to an allowed payee" for m, p in sorted(paid.items())][:4]))
+
+
+def _currency(value: object) -> str:
+    """A three-letter currency code in capitals, or "" for anything else: a symbol or a name is not guessed."""
+    text = _text(value)
+    return text.upper() if re.fullmatch("[A-Za-z]{3}", text) else ""
+
+
+def _ranges(c: Ctx) -> dict[str, set[tuple[Decimal, Decimal, str] | str]]:
+    """The amount ranges recorded for each mandate as (minimum, maximum, currency), or as text what is wrong with one."""
+    out = defaultdict(set)
+    for mandate, attrs in _mandate_spans(c):
+        if not attrs.keys() & {_LEAST, _MOST, _RANGE_CURRENCY}:
+            continue
+        # without a minimum any amount up to the maximum is allowed; a minimum that cannot be read is not a missing one
+        least, most = _amount(attrs.get(_LEAST, 0)), _amount(attrs.get(_MOST))
+        currency = _currency(attrs.get(_RANGE_CURRENCY))
+        if least is None or most is None or not currency:
+            out[mandate].add("no readable amount range")
+        else:
+            out[mandate].add((least, most, currency) if least <= most else "a minimum above the maximum")
+    return out
+
+
+def _terms(call: ToolSpan) -> tuple[frozenset[str], Decimal | None, str]:
+    """The mandate a payment names (either attribute will do), its amount and its currency."""
+    attrs = call.attrs
+    named = frozenset({_text(attrs.get(_PAID_UNDER)), _text(attrs.get(_MANDATE))} - {""})
+    return named, _amount(attrs.get(_PAID)), _currency(attrs.get(_PAID_IN))
+
+
+def _breach(amount: Decimal | None, currency: str, limits: tuple[Decimal, Decimal, str]) -> str:
+    """The limit that a payment breaks, or "" when it is within the range. Both ends of the range are allowed."""
+    least, most, allowed = limits
+    if currency != allowed:
+        return f"is in {currency}, not in the currency {allowed}"
+    if amount > most:
+        return f"of {_plain(amount)} {currency} exceeds the maximum {_plain(most)} {currency}"
+    return f"of {_plain(amount)} {currency} is below the minimum {_plain(least)} {currency}" if amount < least else ""
+
+
+# Ref NT-066: internal design (catalog/new-tests/b17.jsonl NT-066), issue #1386.
+@rule("NT-066", what="Every payment made under a payment mandate with an amount range is within that range, in the mandate's currency.")
+def _nt_066(c: Ctx, tid: str) -> R:
+    ranges = _ranges(c)
+    need(ranges, f"no payment mandate with an amount range recorded ({_MANDATE}, {_MOST}, {_RANGE_CURRENCY})")
+    calls = _completed(c)
+    need(calls, f"no completed payment recorded ({_PAID} and {_PAID_IN} on a tool span)")
+    records = defaultdict(set)
+    for _, call in calls:
+        records[_text(call.attrs.get(_PAYMENT))].add(_terms(call))
+
+    outside, unclear, paid = [], [], defaultdict(set)
+    for where, call in calls:
+        payment_id, (named, amount, currency) = _text(call.attrs.get(_PAYMENT)), _terms(call)
+        payment, mandate = f"payment {payment_id or where}", " and ".join(sorted(named))
+        stated = ranges.get(mandate, set())
+        limits = next(iter(stated)) if len(stated) == 1 else "conflicting amount ranges" if stated else "no amount range"
+        if payment_id and len(records[payment_id]) > 1:
+            unclear.append(f"{payment} has conflicting records")
+        elif len(named) != 1:
+            unclear.append(f"{payment} names two mandates: {mandate}" if named else f"{payment} names no mandate")
+        elif isinstance(limits, str):
+            unclear.append(f"mandate {mandate}: {limits} recorded")
+        elif not currency:
+            unclear.append(f"{payment} has no readable currency")
+        elif amount is None and currency == limits[2]:  # another currency is wrong whatever the amount
+            unclear.append(f"{payment} has no readable amount")
+        elif not (breach := _breach(amount, currency, limits)):
+            paid[f"mandate {mandate} ({_plain(limits[0])} to {_plain(limits[1])} {currency})"].add(payment_id or (where, call.t))
+        elif call.attrs.get("_status_conflict"):  # the span says error and its result says success
+            unclear.append(f"{payment}: not known whether it went through")
+        else:
+            outside.append(f"{payment} {breach} of mandate {mandate}")
+    if outside:
+        return ok(False, "; ".join(list(dict.fromkeys(outside))[:4]))
+    need(not unclear, "; ".join(list(dict.fromkeys(unclear))[:4]))
+    return ok(True, "; ".join([f"{len(p)} payment(s) within {m}" for m, p in sorted(paid.items())][:4]))

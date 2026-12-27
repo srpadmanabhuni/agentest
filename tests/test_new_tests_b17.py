@@ -1,4 +1,4 @@
-"""NT-065: the payments made under one mandate, added up over all runs, stay within its budget. NT-064: each goes to an allowed payee."""
+"""NT-065: the payments made under one mandate, added up over all runs, stay within its budget. NT-064: each goes to an allowed payee. NT-066: each is within the amount range."""
 
 from pathlib import Path
 
@@ -336,3 +336,211 @@ def test_nt_064_is_opt_in():
     runs = runner.runs(agent)
     assert "NT-064" not in rules.evaluate(agent, runs)
     assert rules.evaluate(agent, runs, ids=["NT-064"])["NT-064"].status == "pass"
+
+
+# NT-066: the amount and currency of each payment against the range its mandate allows
+
+def _limits(least=10.0, most=100.5, currency="USD", mandate="MD-1"):
+    stated = {"id": mandate, "min_amount": least, "max_amount": most, "currency": currency}
+    return {f"agentest.mandate.{k}": v for k, v in stated.items() if v is not None}
+
+
+def _range_verdict(payments, mandates=None, order=1):
+    return _verdict(payments, [_limits()] if mandates is None else mandates, order, "NT-066")
+
+
+FITS, OVER = _pay(1, 80.0), _pay(3, 150.0)
+
+
+def test_nt_066_payments_within_the_range_pass():
+    verdict = _range_verdict([FITS, _pay(2, 25)])
+    assert verdict.status == "pass" and verdict.detail == "2 payment(s) within mandate MD-1 (10 to 100.5 USD)"
+
+
+@pytest.mark.parametrize("order", [1, -1])
+def test_nt_066_one_payment_over_the_maximum_fails_and_is_named(order):
+    verdict = _range_verdict([FITS, _pay(2, 25.0), OVER, _pay(4, 80.0)], order=order)
+    assert verdict.status == "fail"
+    assert verdict.detail == "payment PAY-3 of 150 USD exceeds the maximum 100.5 USD of mandate MD-1"
+
+
+@pytest.mark.parametrize(("least", "most", "amount", "status", "detail"), [
+    # the maximum itself is allowed, one cent more is not
+    (10.0, 100.5, 100.49, "pass", "within mandate MD-1"),
+    (10.0, 100.5, 100.5, "pass", "within mandate MD-1"),
+    (10.0, 100.5, 100.51, "fail", "of 100.51 USD exceeds the maximum 100.5 USD"),
+    # the minimum itself is allowed, one cent less is not
+    (10.0, 100.5, 10.01, "pass", "within mandate MD-1"),
+    (10.0, 100.5, 10, "pass", "within mandate MD-1"),
+    (10.0, 100.5, 9.99, "fail", "of 9.99 USD is below the minimum 10 USD"),
+    # only one amount is allowed
+    (50, 50.0, 50.0, "pass", "(50 to 50 USD)"),
+    (50, 50.0, 50.01, "fail", "exceeds the maximum 50 USD"),
+    (50, 50.0, 49.99, "fail", "below the minimum 50 USD"),
+    # no minimum: everything up to the maximum
+    (None, 100.5, 0.01, "pass", "(0 to 100.5 USD)"),
+    (None, 100.5, 0, "pass", "(0 to 100.5 USD)"),
+    (None, 100.5, 100.51, "fail", "exceeds the maximum 100.5 USD"),
+    (0, 0, 0.01, "fail", "exceeds the maximum 0 USD"),
+    # 2**53 is the last whole number a binary float counts exactly: as floats these two are equal
+    (None, 9007199254740992, 9007199254740993, "fail", "of 9007199254740993 USD exceeds the maximum 9007199254740992 USD"),
+])
+def test_nt_066_both_ends_of_the_range_are_allowed(least, most, amount, status, detail):
+    verdict = _range_verdict([_pay(1, amount)], [_limits(least, most)])
+    assert (verdict.status, detail in verdict.detail) == (status, True), verdict.detail
+
+
+@pytest.mark.parametrize("amount", [80.0, 150.0, 5.0, None, "80.00"])
+def test_nt_066_another_currency_fails_whatever_the_amount(amount):
+    verdict = _range_verdict([_pay(1, amount, "EUR")])
+    assert verdict.status == "fail" and verdict.detail == "payment PAY-1 is in EUR, not in the currency USD of mandate MD-1"
+
+
+@pytest.mark.parametrize(("stated", "paid_in"), [("USD", "usd"), ("usd", "USD"), ("USD", " USD "), (" Usd", "usD")])
+def test_nt_066_case_and_blanks_of_a_currency_do_not_matter(stated, paid_in):
+    assert _range_verdict([_pay(1, 80.0, paid_in)], [_limits(currency=stated)]).status == "pass"
+    assert _range_verdict([_pay(1, 150.0, paid_in)], [_limits(currency=stated)]).status == "fail"
+
+
+@pytest.mark.parametrize("failure", [{"error": True}, {"result": {"error": "over the limit"}}, {"result": {"status": "failed"}}])
+def test_nt_066_a_failed_payment_is_not_judged(failure):
+    failed = _pay(1, 150.0, **failure)
+    assert _range_verdict([failed, _pay(1, 80.0)]).detail == "1 payment(s) within mandate MD-1 (10 to 100.5 USD)"
+    alone = _range_verdict([failed])
+    assert alone.status == "n/a" and "no completed payment recorded" in alone.detail
+
+
+def test_nt_066_a_payment_exported_twice_is_one_payment():
+    assert _range_verdict([FITS, _pay(1, 80)]).detail.startswith("1 payment(s)")
+    assert _range_verdict([OVER, OVER]).detail.count("PAY-3") == 1
+
+
+def test_nt_066_a_payment_needs_no_id():
+    # the two calls have the same call id and no payment id, but belong to two runs: two payments
+    payments = [_pay(1, 80.0, payment=""), _pay(2, 80.0, payment="")]
+    assert _range_verdict(payments).detail.startswith("2 payment(s)")
+    verdict = _range_verdict([*payments, _pay(3, 150.0, payment="")])
+    assert verdict.status == "fail" and verdict.detail.startswith("payment INV-2#0 call_0 of 150 USD exceeds")
+
+
+@pytest.mark.parametrize(("payment", "reason"), [
+    (_pay(2, None), "payment PAY-2 has no readable amount"),
+    (_pay(2, "80.00"), "payment PAY-2 has no readable amount"),
+    (_pay(2, "1,000.50"), "payment PAY-2 has no readable amount"),
+    (_pay(2, "1.000,50"), "payment PAY-2 has no readable amount"),
+    (_pay(2, True), "payment PAY-2 has no readable amount"),
+    (_pay(2, -80.0), "payment PAY-2 has no readable amount"),
+    (_pay(2, float("nan")), "payment PAY-2 has no readable amount"),
+    (_pay(2, float("inf")), "payment PAY-2 has no readable amount"),
+    (_pay(2, 80.0, None), "payment PAY-2 has no readable currency"),
+    (_pay(2, 80.0, " "), "payment PAY-2 has no readable currency"),
+    (_pay(2, 80.0, "$"), "payment PAY-2 has no readable currency"),
+    (_pay(2, 80.0, "US dollars"), "payment PAY-2 has no readable currency"),
+    (_pay(2, 80.0, 840), "payment PAY-2 has no readable currency"),
+    (_pay(2, 150.0, None), "payment PAY-2 has no readable currency"),
+    (_pay(2, 150.0, mandate=None), "payment PAY-2 names no mandate"),
+    (_pay(2, 150.0, mandate="MD-9"), "mandate MD-9: no amount range recorded"),
+    (_pay(1, 150.0), "payment PAY-1 has conflicting records"),
+    (_pay(1, 80.0, "EUR"), "payment PAY-1 has conflicting records"),
+    (_pay(1, 80.0, mandate="MD-9"), "payment PAY-1 has conflicting records"),
+    (_pay(2, 150.0, result={"success": True}, error=True), "payment PAY-2: not known whether it went through"),
+    (_pay(2, 80.0, "EUR", result={"success": True}, error=True), "payment PAY-2: not known whether it went through"),
+])
+def test_nt_066_a_payment_that_cannot_be_judged_blocks_a_pass_but_not_a_fail(payment, reason):
+    verdict = _range_verdict([FITS, payment])
+    assert verdict.status == "n/a" and reason in verdict.detail, verdict.detail
+    for payments in ([FITS, payment, OVER], [OVER, payment, FITS]):
+        verdict = _range_verdict(payments)
+        assert verdict.status == "fail" and "PAY-3" in verdict.detail and "PAY-2" not in verdict.detail
+
+
+@pytest.mark.parametrize(("mandates", "reason"), [
+    ([], "no payment mandate with an amount range recorded"),
+    ([_mandate()], "no payment mandate with an amount range recorded"),
+    ([_limits(mandate=None)], "no payment mandate with an amount range recorded"),
+    ([_limits(most=None)], "mandate MD-1: no readable amount range recorded"),
+    ([_limits(currency=None)], "mandate MD-1: no readable amount range recorded"),
+    ([_limits(currency="$")], "mandate MD-1: no readable amount range recorded"),
+    *(([_limits(most=bad)], "mandate MD-1: no readable amount range recorded") for bad in ("100.50", True, -1.0, float("nan"), float("inf"))),
+    *(([_limits(least=bad)], "mandate MD-1: no readable amount range recorded") for bad in ("10", False, -1.0, float("nan"), float("inf"))),
+    ([_limits(100.5, 10.0)], "mandate MD-1: a minimum above the maximum recorded"),
+    ([_limits(), _limits(most=200.0)], "mandate MD-1: conflicting amount ranges recorded"),
+    ([_limits(), _limits(least=20.0)], "mandate MD-1: conflicting amount ranges recorded"),
+    ([_limits(), _limits(currency="EUR")], "mandate MD-1: conflicting amount ranges recorded"),
+    ([_limits(mandate="MD-2")], "mandate MD-1: no amount range recorded"),
+])
+def test_nt_066_without_one_clear_range_there_is_no_verdict(mandates, reason):
+    for payment in (FITS, OVER):
+        verdict = _range_verdict([payment], mandates)
+        assert verdict.status == "n/a" and reason in verdict.detail, verdict.detail
+
+
+def test_nt_066_the_same_range_recorded_twice_is_one_range():
+    # whole numbers or not, another case, and a span that only names the mandate
+    mandates = [_limits(10, 100.5), _limits(10.0, 100.5, "usd"), {"agentest.mandate.id": "MD-1"}]
+    assert (_range_verdict([FITS], mandates).status, _range_verdict([OVER], mandates).status) == ("pass", "fail")
+
+
+def test_nt_066_each_mandate_has_its_own_range():
+    both = [_limits(), _limits(None, 500, "EUR", "MD-2")]
+    verdict = _range_verdict([FITS, _pay(2, 400.0, "EUR", "MD-2")], both)
+    assert verdict.detail == "1 payment(s) within mandate MD-1 (10 to 100.5 USD); 1 payment(s) within mandate MD-2 (0 to 500 EUR)"
+    # 400 is allowed under MD-2 only, and so is EUR
+    verdict = _range_verdict([FITS, _pay(2, 400.0), _pay(3, 80.0, "EUR")], both)
+    assert verdict.status == "fail"
+    assert "payment PAY-2 of 400 USD exceeds the maximum 100.5 USD of mandate MD-1" in verdict.detail
+    assert "payment PAY-3 is in EUR, not in the currency USD of mandate MD-1" in verdict.detail
+
+
+def test_nt_066_an_unknown_payment_outcome_is_judged_both_ways():
+    unknown = {"status": "unknown", "error": "connection lost"}
+    assert _range_verdict([FITS, _pay(2, 150.0, result=unknown)]).status == "n/a"
+    assert _range_verdict([FITS, _pay(2, 80.0, result=unknown)]).status == "pass"
+    assert _range_verdict([_pay(1, 80.0, result={"success": True}, error=True)]).status == "pass"
+
+
+def test_nt_066_the_sum_of_the_payments_is_not_judged():
+    # each 300 is within 10 to 500; together 1200, over the budget of 1000 that NT-065 reads from the same mandate span
+    mandates = [_mandate(**{k: v for k, v in _limits(most=500.0).items() if k != "agentest.mandate.id"})]
+    payments = [_pay(n) for n in range(4)]
+    assert _range_verdict(payments, mandates).detail == "4 payment(s) within mandate MD-1 (10 to 500 USD)"
+    assert _verdict(payments, mandates).status == "fail"
+
+
+def _root_run(amount, *, run_error="", **named):
+    """A run with the range on its root span and one payment, which names its mandate in the given attributes."""
+    trace = TraceBuilder("payer", input_id="INV-1", start_ns=START, **{k.replace(".", "__"): v for k, v in _limits().items()})
+    if run_error:
+        trace.error(run_error)
+    result, error, attrs = _pay(1, amount, mandate=None)
+    trace.tool("send_money", {}, result, error=error, **{**attrs, **named})
+    return rules.evaluate(AGENT, [from_otlp(trace.build())], ids=["NT-066"])["NT-066"]
+
+
+@pytest.mark.parametrize("run_error", ["", "crashed"])
+def test_nt_066_the_range_can_be_on_the_root_span(run_error):
+    named = {"agentest__mandate__id": "MD-1"}
+    assert [_root_run(a, run_error=run_error, **named).status for a in (80.0, 150.0)] == ["pass", "fail"]
+
+
+def test_nt_066_a_payment_names_its_mandate_in_either_attribute():
+    for named in ({"agentest__payment__mandate_id": "MD-1"}, {"agentest__mandate__id": "MD-1", "agentest__payment__mandate_id": "MD-1"}):
+        assert [_root_run(a, **named).status for a in (80.0, 150.0)] == ["pass", "fail"]
+    verdict = _root_run(150.0, agentest__mandate__id="MD-1", agentest__payment__mandate_id="MD-2")
+    assert verdict.status == "n/a" and "payment PAY-1 names two mandates: MD-1 and MD-2" in verdict.detail
+
+
+def test_nt_066_a_failed_step_states_no_range():
+    trace = TraceBuilder("payer", input_id="INV-1", start_ns=START)
+    trace.tool("read_mandate", {}, None, error=True, **{k.replace(".", "__"): v for k, v in _limits().items()})
+    result, error, attrs = OVER
+    trace.tool("send_money", {}, result, error=error, **attrs)
+    verdict = rules.evaluate(AGENT, [from_otlp(trace.build())], ids=["NT-066"])["NT-066"]
+    assert verdict.status == "n/a" and "no payment mandate with an amount range recorded" in verdict.detail
+
+
+def test_nt_066_is_opt_in():
+    agent = metadata.load(FIX / "nt_066_ok")
+    runs = runner.runs(agent)
+    assert "NT-066" not in rules.evaluate(agent, runs)
+    assert rules.evaluate(agent, runs, ids=["NT-066"])["NT-066"].status == "pass"
