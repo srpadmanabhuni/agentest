@@ -1,0 +1,1 @@
+- **Docs & Tests:** Documented the `_recovered` / `_equivalent` recovery definition in `docs/tests/T1-005.md` and `docs/tests/X-008.md` via `scripts/gen_test_docs.py` and pinned the read-only fallback regression case in `tests/test_t1005_recovery_target.py`.
