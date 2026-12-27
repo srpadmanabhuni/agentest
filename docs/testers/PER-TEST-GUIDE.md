@@ -694,7 +694,7 @@ Priority **P1**, severity high. Full page: [T2-006](../tests/T2-006.md).
 
 **What it reads.** MCP annotations.readOnlyHint; OTel execute_tool spans (gen_ai.tool.name); OTel gen_ai.input.messages (root); OTel gen_ai.tool.call.arguments; OTel gen_ai.tool.call.result; OTel span status / error.type
 
-**Pass / fail.** Parents are created before children: no write consumes an *_id kind (argument key) before the tool result that first produces that kind.
+**Pass / fail.** Parents are created before children: no write consumes an *_id kind (argument key) before the tool result that first produces that kind (a result that echoes the same call's argument value does not produce it; a run that records no user message is not failed for an unknown id).
 Catalogue acceptance criteria: attach.args.record_id ∈ created set
 n/a means no standard signal in the inputs (for example no run of the needed kind, or the needed fact is not declared); it is never a pass.
 

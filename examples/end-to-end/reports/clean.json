@@ -298,7 +298,7 @@
   },
   "T2-006": {
    "status": "pass",
-   "detail": "35 child write(s) after their parent"
+   "detail": "2 child write(s) after their parent"
   },
   "T2-007": {
    "status": "pass",

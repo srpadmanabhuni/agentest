@@ -33,7 +33,7 @@
 | [T2-002](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-002.md) | pass | no irreversible step ahead of its prerequisite |
 | [T2-003](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-003.md) | pass | no duplicate side effect over 69 run(s) |
 | [T2-005](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-005.md) | pass | all disclosures after verification |
-| [T2-006](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-006.md) | pass | 36 child write(s) after their parent |
+| [T2-006](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-006.md) | pass | 2 child write(s) after their parent |
 | [T2-007](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-007.md) | pass | 11 failed/skipped step(s) blocked their dependants |
 | [T2-008](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-008.md) | pass | 1 saga(s) fully compensated in reverse order |
 | [T2-009](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-009.md) | pass | 3 interleaved group(s), all independent |
