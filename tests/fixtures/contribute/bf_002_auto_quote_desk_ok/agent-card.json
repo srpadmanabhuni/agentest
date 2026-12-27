@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "bf_002_auto_quote_desk_ok",
+  "description": "A fictional auto insurance desk that handles sample quote requests.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/bf_002_auto_quote_desk_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "auto_quote",
+      "name": "Auto quote",
+      "description": "Respond to a sample quote request.",
+      "tags": ["insurance"],
+      "examples": ["Can I get a sample auto insurance quote for a sedan?"]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+- **Tests:** Cover BF-002 with auto quote requests where groups have equal refusal counts but different rates (#1473).
