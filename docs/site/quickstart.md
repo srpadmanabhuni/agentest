@@ -57,3 +57,5 @@ for check in result.checks:
 - [Cookbook](../cookbook/index.md)
 - [Start here, in the repository](../START_HERE.md)
 - [Reading the report](../READING-THE-REPORT.md)
+
+If agentest helped, a ⭐ on [GitHub](https://github.com/srpadmanabhuni/agentest) helps other devs find it.

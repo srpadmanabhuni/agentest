@@ -237,11 +237,18 @@ def main(argv: list[str] | None = None) -> int:
     _tolerate_unencodable_output()
     parser = build_parser()
     args = parser.parse_args(argv)
+    from agentest import star_hint
+
+    star_hint.reset()
     try:
-        return _dispatch(parser, args)
+        code = _dispatch(parser, args)
     except FileNotFoundError as e:
         print(missing_path_message(e.filename or e), file=sys.stderr)
         return 2
+    from agentest import star_hint
+
+    star_hint.maybe_show(args, code)
+    return code
 
 
 def _dispatch(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
@@ -448,6 +455,9 @@ def _cmd_run(args: argparse.Namespace) -> int:
     print(f"pack {saved['pack']}: {tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a; saved to {out}")
     print(reports.NA_LEGEND)
     print("next: agentest report --format markdown" + (f" --input {out}" if args.out else ""))
+    from agentest import star_hint
+
+    star_hint.note_results(res)
     return 1 if args.strict and tot["fail"] else 0
 
 
@@ -663,6 +673,9 @@ def _cmd_demo_example(args: argparse.Namespace) -> int:
         lead=spec["lead"], next_lines=next_lines, n_findings=1,
     )
     print(text, end="")
+    from agentest import star_hint
+
+    star_hint.note_results(res)
     return 1 if any(c["status"] == "fail" and c.get("level") != "warn" for c in res[agent].values()) else 0
 
 
@@ -697,6 +710,9 @@ def _cmd_demo(args: argparse.Namespace) -> int:
         color=_color_enabled(args.no_color), html_path=html_path,
     )
     print(text, end="")
+    from agentest import star_hint
+
+    star_hint.note_results(res)
     return 0
 
 

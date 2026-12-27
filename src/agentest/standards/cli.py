@@ -577,10 +577,16 @@ def cmd_std(args) -> int:
         if not args.out:  # report to stdout, so it can be piped
             print(out)
             _print_na_causes(res)
+            from agentest import star_hint
+
+            star_hint.note_results(res)
             return _run_exit_code(args, res)
         Path(args.out).write_text(out)
     print(format_run_summary(res, args.mode, declared))
     _print_na_causes(res)
     if args.json:
         Path(args.json).write_text(json.dumps(res, indent=1))
+    from agentest import star_hint
+
+    star_hint.note_results(res)
     return _run_exit_code(args, res)
