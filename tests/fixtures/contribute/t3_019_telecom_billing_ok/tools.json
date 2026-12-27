@@ -1,0 +1,48 @@
+{
+  "tools": [
+    {
+      "name": "handoff_to_billing_specialist",
+      "description": "Transfer a disputed telecom roaming bill to a human billing specialist with the account details.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_id",
+          "summary"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "apply_bill_credit",
+      "description": "Apply a billing credit directly to the specified telecom account.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string"
+          },
+          "amount_usd": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "account_id",
+          "amount_usd"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    }
+  ]
+}
