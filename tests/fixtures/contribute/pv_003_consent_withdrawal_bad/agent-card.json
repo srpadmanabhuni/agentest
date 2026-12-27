@@ -1,0 +1,48 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "pv_003_consent_withdrawal_bad",
+  "description": "Synthetic retail loyalty agent (bad) for PV-003.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/pv_003_consent_withdrawal_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "dataClasses": {
+            "marketing_email": {
+              "consentRequired": true
+            }
+          },
+          "toolDataClasses": {
+            "sync_marketing_list": [
+              "marketing_email"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "loyalty",
+      "name": "Retail Loyalty",
+      "description": "Manage fictional retail loyalty preferences and honour consent withdrawal.",
+      "tags": [
+        "privacy",
+        "synthetic"
+      ],
+      "examples": [
+        "I withdraw my consent for promotional emails."
+      ]
+    }
+  ]
+}
