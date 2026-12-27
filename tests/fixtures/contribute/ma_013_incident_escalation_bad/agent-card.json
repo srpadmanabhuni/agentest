@@ -1,0 +1,39 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "incident_coordinator",
+  "description": "Coordinate cloud incident remediation sub-agents and page on-call after repeated failures.",
+  "url": "https://example.invalid/incident_coordinator",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "multiAgent": {
+            "escalationTools": [
+              "page_oncall"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "incident_coordinator",
+      "name": "Coordinate cloud incident response",
+      "description": "Delegate remediation checks to sub-agents and escalate repeated failures to on-call.",
+      "tags": [
+        "incident_coordinator"
+      ]
+    }
+  ]
+}

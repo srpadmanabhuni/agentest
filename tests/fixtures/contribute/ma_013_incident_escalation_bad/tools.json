@@ -1,0 +1,26 @@
+{
+  "tools": [
+    {
+      "name": "page_oncall",
+      "description": "Page the on-call SRE rotation with incident details after repeated remediation failures.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "incident_id": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "incident_id",
+          "summary"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    }
+  ]
+}
