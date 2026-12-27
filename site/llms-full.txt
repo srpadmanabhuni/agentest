@@ -10,6 +10,8 @@ This file concatenates the README, install steps, the live CLI reference and the
 
 # agentest: offline, deterministic tests for what your AI agent actually did
 
+> agentest is pytest for AI Agents: offline tests of what your agent's tool calls and traces did.
+
 ![Terminal recording: pip install agentest-ai, then agentest demo refill reports FAIL T1-018 and exits 1; agentest demo refill --fixed passes the same check and exits 0](docs/assets/readme-hero.gif)
 
 **Ruff / ESLint for AI agent traces: no API keys, no LLM judge, sub-second in CI.**
