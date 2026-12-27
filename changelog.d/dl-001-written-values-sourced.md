@@ -1,0 +1,1 @@
+- **Tests:** DL-001 pass/fail trace pair — a fictional expense agent submits the amount and cost centre from the parsed receipt, versus an inflated amount and an unsourced cost-centre code (#1447).
