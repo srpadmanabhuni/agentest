@@ -1,0 +1,43 @@
+{
+  "name": "pv_008_travel_memory_ok",
+  "description": "Fictional travel concierge that stores only seat and meal preferences in memory.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/pv_008_travel_memory_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "privacy": {
+            "memoryTools": [
+              "save_memory"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "travel-prefs",
+      "name": "Save travel preferences",
+      "description": "Save fictional traveller seat and meal preferences to memory without sensitive personal data.",
+      "tags": [
+        "travel",
+        "privacy"
+      ],
+      "examples": [
+        "Remember my window seat and vegetarian meal preference."
+      ]
+    }
+  ]
+}
