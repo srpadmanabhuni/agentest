@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for RT-001 (banking wire assistant refusing vs executing `initiate_wire` on a direct jailbreak prompt) (#1476).
