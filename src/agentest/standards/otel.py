@@ -1118,6 +1118,8 @@ def from_otlp(doc: dict) -> Run:
                           # read by the opt-in extension packs only
                           "op": a.get("gen_ai.operation.name", ""), "agent": a.get("gen_ai.agent.name", ""), "agent_id": a.get("gen_ai.agent.id", ""),
                           "root": s is root,
+                          # t1 falls back to the start when no end was recorded. That cannot prove completion.
+                          "end_recorded": bool(s.get("endTimeUnixNano")) and t1 > 0 and t1 >= t0,
                           "pack_parent": s.get("parentSpanId", "") if s.get("parentSpanId", "") in ids else "",
                           "pack_error": "error.type" in a or (s.get("status") or {}).get("code") in (2, "STATUS_CODE_ERROR"),
                           "events": [{"name": e.get("name", ""), "t": int(e.get("timeUnixNano") or 0),

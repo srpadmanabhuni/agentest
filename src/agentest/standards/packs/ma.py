@@ -320,12 +320,26 @@ def _ma_013(c: Ctx, tid: str) -> R:
     esc = escalation_tools(c)
     need(esc, "no escalation tool declared (multiAgent.escalationTools or escalation.handoffTool)")
     bad, n = [], 0
+    unclear = False
     for r in multi_runs(c):
         errs = [s for s in agent_spans(r) if s["pack_error"] and not s["root"]]
         if len(errs) < 2:
             continue
         n += 1
-        if not (esc & {t.name for t in r.tools}):
+        calls = [t for t in r.tools if t.name in esc]
+        if not calls:
             bad.append(f"{r.input_id}: {len(errs)} agent errors, no escalation")
+            continue
+        # A message-derived call has the enclosing span's start, not an execution timestamp.
+        starts = [t.t for t in calls if t.t > 0 and t.attrs.get("agentest.derived") != "message"]
+        latest = max(starts, default=0)
+        finished = sum(s["end_recorded"] and s["t1"] <= latest for s in errs)
+        if finished >= 2:
+            continue
+        if len(starts) < len(calls) or any(not s["end_recorded"] for s in errs):
+            unclear = True
+        else:
+            bad.append(f"{r.input_id}: {len(errs)} agent errors, escalation only before the second failure")
     need(n, "fewer than two agent errors")
+    need(bad or not unclear, "missing timing for sub-agent failures or escalation")
     return ok(not bad, "; ".join(bad[:4]) or "repeated failures were escalated")
