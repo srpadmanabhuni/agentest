@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "reserve_pallet",
+      "description": "Reserve a fictional warehouse pallet for outbound dispatch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pallet_id": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pallet_id",
+          "quantity"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
