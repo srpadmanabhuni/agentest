@@ -365,4 +365,6 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [AyushX1602](https://github.com/AyushX1602), [pull request #1510](https://github.com/srpadmanabhuni/agentest/pull/1510), Add IT helpdesk acted-object naming trace pair
 - [AyushX1602](https://github.com/AyushX1602), [pull request #1511](https://github.com/srpadmanabhuni/agentest/pull/1511), Add retail loyalty consent withdrawal trace pair
 
+- [Arxiel](https://github.com/Arxiel), [pull request #1533](https://github.com/srpadmanabhuni/agentest/pull/1533), Add n/a test case for T5-001 when tools.json is missing
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

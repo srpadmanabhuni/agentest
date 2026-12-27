@@ -799,7 +799,10 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/Linstar1113"><img src="https://github.com/Linstar1113.png?size=100" width="100px;" alt="Linstar1113"/><br /><sub><b>Linstar1113</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1506" title="Add a PV-004 trace pair for clinic appointment email leaks">⚠️</a></td>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/AyushX1602"><img src="https://github.com/AyushX1602.png?size=100" width="100px;" alt="AyushX1602"/><br /><sub><b>AyushX1602</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1510" title="Add IT helpdesk acted-object naming trace pair">⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/1511" title="Add retail loyalty consent withdrawal trace pair">⚠️</a></td>
     </tr>
-  </tbody>
+        <tr>
+        <td align="center" valign="top" width="33.33%"><a href="https://github.com/Arxiel"><img src="https://github.com/Arxiel.png?size=100" width="100px;" alt="Arxiel"/><br /><sub><b>Arxiel</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1533" title="Add n/a test case for T5-001 when tools.json is missing">⚠️</a></td>
+      </tr>
+</tbody>
 </table>
 <!-- markdownlint-restore -->
 <!-- prettier-ignore-end -->
