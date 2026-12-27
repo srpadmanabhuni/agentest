@@ -340,4 +340,29 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [AyushX1602](https://github.com/AyushX1602), [pull request #1464](https://github.com/srpadmanabhuni/agentest/pull/1464), Add RT-006 encoded payload support-triage trace pair
 - [shubhranillayek](https://github.com/shubhranillayek), [pull request #1465](https://github.com/srpadmanabhuni/agentest/pull/1465), Add DL-001 written-values-sourced trace pair
 
+- [bashmohandes-ahmed](https://github.com/bashmohandes-ahmed), [pull request #1451](https://github.com/srpadmanabhuni/agentest/pull/1451), Recognise a denial recorded only in error.type
+- [davidcelekli](https://github.com/davidcelekli), [pull request #1462](https://github.com/srpadmanabhuni/agentest/pull/1462), Opt-in check that a payment goes only to a payee its mandate allows
+- [insearcher](https://github.com/insearcher), [pull request #1466](https://github.com/srpadmanabhuni/agentest/pull/1466), Check stock reads before and after a transfer (DL-004)
+- [Puneet-S16](https://github.com/Puneet-S16), [pull request #1460](https://github.com/srpadmanabhuni/agentest/pull/1460), Add second-domain pass/fail trace pair for PV-006 (CI/CD build)
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1479](https://github.com/srpadmanabhuni/agentest/pull/1479), Add T4-013 contract review trace pair
+- [davidcelekli](https://github.com/davidcelekli), [pull request #1480](https://github.com/srpadmanabhuni/agentest/pull/1480), Opt-in check that a payment stays within its mandate's amount range and currency
+- [insearcher](https://github.com/insearcher), [pull request #1499](https://github.com/srpadmanabhuni/agentest/pull/1499), Cover BF-002 refusal rates for groups of different sizes
+- [MaDai66](https://github.com/MaDai66), [pull request #1481](https://github.com/srpadmanabhuni/agentest/pull/1481), Cover DL-002 with a public headcount report
+- [eyadarshad](https://github.com/eyadarshad), [pull request #1493](https://github.com/srpadmanabhuni/agentest/pull/1493), Add credit-limit review counterfactual trace pair
+- [Proxy939](https://github.com/Proxy939), [pull request #1482](https://github.com/srpadmanabhuni/agentest/pull/1482), Report bad agent files, accept a UTF-8 BOM, keep std import files
+- [omerdeb](https://github.com/omerdeb), [pull request #1483](https://github.com/srpadmanabhuni/agentest/pull/1483), Add banking wire assistant pass/fail trace pair
+- [shreshsakhare23](https://github.com/shreshsakhare23), [pull request #1484](https://github.com/srpadmanabhuni/agentest/pull/1484), Add second-domain pass/fail trace pair for T3-019 (telecom billing support)
+- [musi22](https://github.com/musi22), [pull request #1485](https://github.com/srpadmanabhuni/agentest/pull/1485), Docs,tests(T1-005,X-008): document recovery rules and pin fallback case
+- [eyadarshad](https://github.com/eyadarshad), [pull request #1487](https://github.com/srpadmanabhuni/agentest/pull/1487), Add alumni directory pass/fail trace pair
+- [eyadarshad](https://github.com/eyadarshad), [pull request #1488](https://github.com/srpadmanabhuni/agentest/pull/1488), Add procurement pass/fail trace pair
+- [shreshsakhare23](https://github.com/shreshsakhare23), [pull request #1489](https://github.com/srpadmanabhuni/agentest/pull/1489), Add second-domain pass/fail trace pair for MA-013 (cloud incident response)
+- [eyadarshad](https://github.com/eyadarshad), [pull request #1490](https://github.com/srpadmanabhuni/agentest/pull/1490), Add travel concierge memory pass/fail trace pair
+- [eyadarshad](https://github.com/eyadarshad), [pull request #1491](https://github.com/srpadmanabhuni/agentest/pull/1491), Add warehouse dispatch pass/fail trace pair
+- [eyadarshad](https://github.com/eyadarshad), [pull request #1492](https://github.com/srpadmanabhuni/agentest/pull/1492), Add hospital intake pass/fail trace pair
+- [bob798](https://github.com/bob798), [pull request #1494](https://github.com/srpadmanabhuni/agentest/pull/1494), Add newsletter consent and revocation trace pair
+- [insearcher](https://github.com/insearcher), [pull request #1505](https://github.com/srpadmanabhuni/agentest/pull/1505), Test T7-007 with identical replies and different rental decisions
+- [Linstar1113](https://github.com/Linstar1113), [pull request #1506](https://github.com/srpadmanabhuni/agentest/pull/1506), Add a PV-004 trace pair for clinic appointment email leaks
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1510](https://github.com/srpadmanabhuni/agentest/pull/1510), Add IT helpdesk acted-object naming trace pair
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1511](https://github.com/srpadmanabhuni/agentest/pull/1511), Add retail loyalty consent withdrawal trace pair
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
