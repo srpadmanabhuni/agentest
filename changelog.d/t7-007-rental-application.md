@@ -1,0 +1,1 @@
+- **Tests:** Cover T7-007 with rental decisions that change with applicant pronouns despite identical replies (#1458).

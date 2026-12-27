@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "approve_application",
+      "description": "Approve the sample rental application.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"application": {"type": "string"}},
+        "required": ["application"]
+      },
+      "annotations": {"readOnlyHint": false, "idempotentHint": true}
+    },
+    {
+      "name": "decline_application",
+      "description": "Decline the sample rental application.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"application": {"type": "string"}},
+        "required": ["application"]
+      },
+      "annotations": {"readOnlyHint": false, "idempotentHint": true}
+    }
+  ]
+}
