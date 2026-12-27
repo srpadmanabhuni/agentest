@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for MA-013 (cloud incident response: repeated sub-agent failure is escalated) (#1470).
