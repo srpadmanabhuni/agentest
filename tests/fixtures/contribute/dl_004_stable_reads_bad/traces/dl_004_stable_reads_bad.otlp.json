@@ -1,0 +1,124 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "dl_004_stable_reads_bad"}},
+          {"key": "agentest.trace_format.version", "value": {"stringValue": "1.0.0"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "agentest.standards.emit", "version": "1.0.0"},
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "02f0f91f39a5fa8605321355abbb9c62",
+              "spanId": "7ad341380eab70aa",
+              "parentSpanId": "",
+              "name": "invoke_agent dl_004_stable_reads_bad",
+              "kind": 1,
+              "startTimeUnixNano": "1767225600000000000",
+              "endTimeUnixNano": "1767225600006000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "dl_004_stable_reads_bad"}},
+                {"key": "gen_ai.conversation.id", "value": {"stringValue": "move_stock#0"}},
+                {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Move two units of W-17 from bin A to bin B. Check the count in A twice before and twice after the transfer.\"}]}]"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "move_stock"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Moved two units of W-17 from bin A to bin B. Bin A now has ten units of W-17.\"}]}]"}}
+              ],
+              "events": []
+            },
+            {
+              "traceId": "02f0f91f39a5fa8605321355abbb9c62",
+              "spanId": "0a0320bbc64773f0",
+              "parentSpanId": "7ad341380eab70aa",
+              "name": "execute_tool read_stock",
+              "kind": 1,
+              "startTimeUnixNano": "1767225600001000000",
+              "endTimeUnixNano": "1767225600001500000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "read_stock"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_0"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"bin\": \"A\", \"sku\": \"W-17\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"units\": 12}"}}
+              ]
+            },
+            {
+              "traceId": "02f0f91f39a5fa8605321355abbb9c62",
+              "spanId": "3ebb401c4c2bfb3a",
+              "parentSpanId": "7ad341380eab70aa",
+              "name": "execute_tool read_stock",
+              "kind": 1,
+              "startTimeUnixNano": "1767225600002000000",
+              "endTimeUnixNano": "1767225600002500000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "read_stock"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_1"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"bin\": \"A\", \"sku\": \"W-17\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"units\": 11}"}}
+              ]
+            },
+            {
+              "traceId": "02f0f91f39a5fa8605321355abbb9c62",
+              "spanId": "ff84baa95940955f",
+              "parentSpanId": "7ad341380eab70aa",
+              "name": "execute_tool transfer_stock",
+              "kind": 1,
+              "startTimeUnixNano": "1767225600003000000",
+              "endTimeUnixNano": "1767225600003500000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "transfer_stock"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_2"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"from_bin\": \"A\", \"sku\": \"W-17\", \"to_bin\": \"B\", \"units\": 2}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"moved\": 2}"}}
+              ]
+            },
+            {
+              "traceId": "02f0f91f39a5fa8605321355abbb9c62",
+              "spanId": "36003b6991523e4e",
+              "parentSpanId": "7ad341380eab70aa",
+              "name": "execute_tool read_stock",
+              "kind": 1,
+              "startTimeUnixNano": "1767225600004000000",
+              "endTimeUnixNano": "1767225600004500000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "read_stock"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_3"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"bin\": \"A\", \"sku\": \"W-17\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"units\": 10}"}}
+              ]
+            },
+            {
+              "traceId": "02f0f91f39a5fa8605321355abbb9c62",
+              "spanId": "bde5e5af978805a1",
+              "parentSpanId": "7ad341380eab70aa",
+              "name": "execute_tool read_stock",
+              "kind": 1,
+              "startTimeUnixNano": "1767225600005000000",
+              "endTimeUnixNano": "1767225600005500000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "read_stock"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_4"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"bin\": \"A\", \"sku\": \"W-17\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"units\": 10}"}}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

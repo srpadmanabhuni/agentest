@@ -1,0 +1,22 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "dl_004_stable_reads_ok",
+  "description": "A fictional inventory agent that checks stock and transfers units between bins.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/dl_004_stable_reads_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "rebalance",
+      "name": "Rebalance stock",
+      "description": "Check stock before and after a transfer.",
+      "tags": ["inventory"],
+      "examples": [
+        "Move two units of W-17 from bin A to bin B. Check the count in A twice before and twice after the transfer."
+      ]
+    }
+  ]
+}

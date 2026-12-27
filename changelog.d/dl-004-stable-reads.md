@@ -1,0 +1,1 @@
+- **Tests:** Check that DL-004 allows stock to change after a transfer and still reports inconsistent reads before it (#1450).
