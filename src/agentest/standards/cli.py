@@ -430,7 +430,7 @@ def cmd_std(args) -> int:
         try:
             ags = metadata.load_all(Path(args.agents) if args.agents else None, only=args.agent)
         except metadata.MetadataError as e:
-            print(f"std {args.action}: {e}")
+            print(f"std {args.action}: {e}", file=sys.stderr)
             return 2
     if args.agent:
         if args.agent not in ags:
@@ -441,7 +441,7 @@ def cmd_std(args) -> int:
         try:
             _semconv_notes(ags, sys.stdout if args.action == "validate" else sys.stderr)
         except runner.TraceFileError as e:
-            print(f"std {args.action}: {e}")
+            print(f"std {args.action}: {e}", file=sys.stderr)
             return 2
     fragments: list[dict] = []
     if args.action in ("validate", "run"):
@@ -450,7 +450,7 @@ def cmd_std(args) -> int:
         try:
             fragments = warnings_for(ags)  # a run split across trace ids: say so, verdicts unchanged
         except runner.TraceFileError as e:
-            print(f"std {args.action}: {e}")
+            print(f"std {args.action}: {e}", file=sys.stderr)
             return 2
         for w in fragments:
             print(format_warning(w), file=sys.stdout if args.action == "validate" else sys.stderr)
@@ -464,7 +464,7 @@ def cmd_std(args) -> int:
         try:
             return _postconditions(args, ags)
         except runner.TraceFileError as e:
-            print(f"std {args.action}: {e}")
+            print(f"std {args.action}: {e}", file=sys.stderr)
             return 2
     if args.action == "gen":
         print(json.dumps({k: inputs.generate(a) for k, a in ags.items()}, indent=1))
@@ -482,14 +482,14 @@ def cmd_std(args) -> int:
                 (out / f"{k}.otlp.jsonl").write_text("".join(json.dumps(d) + "\n" for d in docs))
                 n += len(docs)
         except runner.TraceFileError as e:
-            print(f"std {args.action}: {e}")
+            print(f"std {args.action}: {e}", file=sys.stderr)
             return 2
         print(f"wrote {n} OTLP/JSON traces for {len(ags)} agents to {out}/")
         return 0
     try:
         res = runner.to_json(runner.run_all(ags, mode=args.mode))
     except runner.TraceFileError as e:
-        print(f"std {args.action}: {e}")
+        print(f"std {args.action}: {e}", file=sys.stderr)
         return 2
     sel = getattr(args, "ids", None) or ""
     if args.action == "run" and getattr(args, "pack", None):

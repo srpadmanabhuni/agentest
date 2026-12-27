@@ -26,18 +26,23 @@ def _assert_clean_error(code: int, capsys, *needles: str) -> None:
     assert "Traceback" not in text
     for needle in needles:
         assert needle in text
+    return captured
 
 
 def test_agent_dir_invalid_card_exits_2(tmp_path, capsys):
     agent = _copy_agent(tmp_path)
     (agent / "agent-card.json").write_text("not-json\n", encoding="utf-8")
-    _assert_clean_error(main(["std", "run", "--agents", str(tmp_path), "--ids", "T1-001"]), capsys, "not valid JSON")
+    captured = _assert_clean_error(main(["std", "run", "--agents", str(tmp_path), "--ids", "T1-001"]), capsys, "not valid JSON")
+    assert "not valid JSON" in captured.err
+    assert "not valid JSON" not in captured.out
 
 
 def test_agent_dir_invalid_trace_exits_2(tmp_path, capsys):
     agent = _copy_agent(tmp_path)
     next((agent / "traces").glob("*")).write_text("{no\n", encoding="utf-8")
-    _assert_clean_error(main(["std", "run", "--agents", str(tmp_path), "--ids", "T1-001"]), capsys, "not valid JSON")
+    captured = _assert_clean_error(main(["std", "run", "--agents", str(tmp_path), "--ids", "T1-001"]), capsys, "not valid JSON")
+    assert "not valid JSON" in captured.err
+    assert "not valid JSON" not in captured.out
 
 
 def test_agent_dir_bom_card_and_trace_still_run(tmp_path, capsys):
@@ -86,6 +91,17 @@ def test_std_import_accepts_flags_before_the_file(tmp_path, capsys):
     assert main(["std", "import", "--dialect", "langgraph_msgs", "--out", str(out), str(LOG)]) == 0
     assert out.is_file()
     assert "Traceback" not in capsys.readouterr().out + capsys.readouterr().err
+
+
+def test_std_run_rejects_a_trailing_trace_path(capsys):
+    try:
+        code = main(["std", "run", "--ids", "T1-005", "mytrace.json"])
+    except SystemExit as exc:
+        code = int(exc.code or 0)
+    captured = capsys.readouterr()
+    assert code == 2
+    assert "unrecognized arguments: mytrace.json" in captured.err
+    assert "Traceback" not in captured.out + captured.err
 
 
 def test_std_diff_accepts_utf8_bom(tmp_path, capsys):
