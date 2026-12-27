@@ -237,15 +237,23 @@ def main(argv: list[str] | None = None) -> int:
     _tolerate_unencodable_output()
     parser = build_parser()
     args, unknown = parser.parse_known_args(argv)
+    # argparse before 3.12.7 drops a std positional that follows a flag, so
+    # 'std import --dialect NAME FILE' leaves FILE unknown. Keep those files
+    # only for actions that take positional inputs. From 3.12.7 the same path
+    # is stored in args.inputs; std run must still reject it.
+    takes_std_inputs = args.cmd == "std" and (
+        getattr(args, "action", None) in ("import", "diff")
+        or (getattr(args, "from_source", None)
+            and getattr(args, "action", None) in ("run", "validate", "postconditions"))
+    )
     if unknown:
-        # argparse 3.11/3.12 drops std positionals that follow a flag, so
-        # 'std import --dialect NAME FILE' leaves FILE unknown. Keep those files
-        # only for import and diff, which take positional inputs.
-        if (args.cmd == "std" and getattr(args, "action", None) in ("import", "diff")
-                and not any(item.startswith("-") for item in unknown)):
+        if takes_std_inputs and not any(item.startswith("-") for item in unknown):
             args.inputs = list(args.inputs or []) + unknown
         else:
             parser.error("unrecognized arguments: " + " ".join(unknown))
+    leftover = list(getattr(args, "inputs", None) or [])
+    if args.cmd == "std" and leftover and not takes_std_inputs:
+        parser.error("unrecognized arguments: " + " ".join(leftover))
     from agentest import star_hint
 
     star_hint.reset()

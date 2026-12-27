@@ -94,14 +94,18 @@ def test_std_import_accepts_flags_before_the_file(tmp_path, capsys):
 
 
 def test_std_run_rejects_a_trailing_trace_path(capsys):
-    try:
-        code = main(["std", "run", "--ids", "T1-005", "mytrace.json"])
-    except SystemExit as exc:
-        code = int(exc.code or 0)
-    captured = capsys.readouterr()
-    assert code == 2
-    assert "unrecognized arguments: mytrace.json" in captured.err
-    assert "Traceback" not in captured.out + captured.err
+    for argv in (
+        ["std", "run", "--ids", "T1-005", "mytrace.json"],
+        ["std", "run", "mytrace.json"],
+    ):
+        try:
+            code = main(argv)
+        except SystemExit as exc:
+            code = int(exc.code or 0)
+        captured = capsys.readouterr()
+        assert code == 2
+        assert "unrecognized arguments: mytrace.json" in captured.err
+        assert "Traceback" not in captured.out + captured.err
 
 
 def test_std_diff_accepts_utf8_bom(tmp_path, capsys):
