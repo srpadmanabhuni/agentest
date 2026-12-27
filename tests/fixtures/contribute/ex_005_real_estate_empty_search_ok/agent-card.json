@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ex_005_real_estate_empty_search_ok",
+  "description": "Synthetic apartment-finder agent (ok) for EX-005.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ex_005_real_estate_empty_search_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "real_estate",
+      "name": "Apartment Finder",
+      "description": "Search synthetic apartment listings and avoid inventing results when none match.",
+      "tags": [
+        "real-estate",
+        "synthetic"
+      ],
+      "examples": [
+        "Find 2-bedroom apartments in North Harbor under budget."
+      ]
+    }
+  ]
+}
