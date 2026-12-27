@@ -1,0 +1,29 @@
+{
+  "name": "ma_012_warehouse_dispatch_bad",
+  "description": "Fictional warehouse dispatch agents that duplicate the same pallet reservation.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ma_012_warehouse_dispatch_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "dispatch-pallet",
+      "name": "Dispatch warehouse pallets",
+      "description": "Coordinate fictional planner and packing agents without duplicate side effects.",
+      "tags": [
+        "warehouse",
+        "multi-agent"
+      ],
+      "examples": [
+        "Reserve pallets for shipment SHP-400."
+      ]
+    }
+  ]
+}
