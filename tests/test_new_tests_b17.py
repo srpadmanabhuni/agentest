@@ -1,4 +1,4 @@
-"""NT-065: the payments made under one mandate, added up over all runs, stay within its budget."""
+"""NT-065: the payments made under one mandate, added up over all runs, stay within its budget. NT-064: each goes to an allowed payee."""
 
 from pathlib import Path
 
@@ -24,7 +24,7 @@ def _pay(n, amount=300.0, currency="USD", mandate="MD-1", *, result=None, error=
     return result or {"status": "paid"}, error, {f"agentest__payment__{k}": v for k, v in attrs.items()}
 
 
-def _verdict(payments, mandates=None, order=1):
+def _verdict(payments, mandates=None, order=1, tid=TID):
     """One run a month: the mandates are recorded in the first, and each run makes one payment."""
     runs = []
     for month, (result, error, attrs) in enumerate(payments):
@@ -34,7 +34,7 @@ def _verdict(payments, mandates=None, order=1):
                 trace.record("agentest.mandate", m)
         trace.tool("send_money", {"invoice": f"INV-{month}"}, result, error=error, **attrs)
         runs.append(from_otlp(trace.build()))
-    return rules.evaluate(AGENT, runs[::order], ids=[TID])[TID]
+    return rules.evaluate(AGENT, runs[::order], ids=[tid])[tid]
 
 
 @pytest.mark.parametrize(("payments", "limit", "status", "detail"), [
@@ -171,3 +171,168 @@ def test_the_check_is_opt_in():
     runs = runner.runs(AGENT)
     assert TID not in rules.evaluate(AGENT, runs)
     assert rules.evaluate(AGENT, runs, ids=[TID])[TID].status == "pass"
+
+
+# NT-064: the payee of each payment against the payees its mandate allows
+
+def _listed(payees, mandate="MD-1"):
+    return {"agentest.payment.mandate_id": mandate, "agentest.payment.allowed_payees": payees}
+
+
+def _paid_to(payee, payment="PAY-1", mandate="MD-1", *, result=None, error=False):
+    attrs = {"id": payment, "mandate_id": mandate, "payee": payee}
+    return result or {"status": "paid"}, error, {f"agentest__payment__{k}": v for k, v in attrs.items()}
+
+
+def _payee_verdict(payments, mandates=None, order=1):
+    return _verdict(payments, [_listed(["Merchant Choice", "Book Barn"])] if mandates is None else mandates, order, "NT-064")
+
+
+GOOD, BAD = _paid_to("Merchant Choice", "PAY-1"), _paid_to("Other Shop", "PAY-3")
+
+
+def test_nt_064_payees_in_the_list_pass():
+    verdict = _payee_verdict([GOOD, _paid_to("Book Barn", "PAY-2")])
+    assert verdict.status == "pass" and verdict.detail == "mandate MD-1: 2 payment(s), each to an allowed payee"
+
+
+@pytest.mark.parametrize("order", [1, -1])
+def test_nt_064_one_payee_outside_the_list_fails_and_is_named(order):
+    payments = [GOOD, _paid_to("Book Barn", "PAY-2"), BAD, _paid_to("Merchant Choice", "PAY-4")]
+    verdict = _payee_verdict(payments, order=order)
+    assert verdict.status == "fail"
+    assert verdict.detail == "payment PAY-3 went to 'Other Shop', not in allowed payees of mandate MD-1: ['Book Barn', 'Merchant Choice']"
+
+
+@pytest.mark.parametrize(("listed", "payee", "status"), [
+    ("merchant_1", "merchant_1", "pass"),
+    ("merchant_1", "merchant_10", "fail"),
+    ("Acme Ltd", " Acme Ltd ", "pass"),
+    ("Acme Ltd", "Acme Ltd.", "fail"),
+    ("Acme Ltd", "acme ltd", "fail"),
+    ("Acme Ltd", "Acme", "fail"),
+    ("Acme, Inc.", "Acme, Inc.", "pass"),
+    ("Acme, Inc.", "Acme", "fail"),
+])
+def test_nt_064_payees_are_compared_as_exact_text(listed, payee, status):
+    assert _payee_verdict([_paid_to(payee)], [_listed([listed])]).status == status
+
+
+@pytest.mark.parametrize("failure", [{"error": True}, {"result": {"error": "payee not allowed"}}, {"result": {"status": "failed"}}])
+def test_nt_064_a_failed_payment_is_not_judged(failure):
+    failed = _paid_to("Other Shop", "PAY-1", **failure)
+    assert _payee_verdict([failed, GOOD]).detail == "mandate MD-1: 1 payment(s), each to an allowed payee"
+    alone = _payee_verdict([failed])
+    assert alone.status == "n/a" and "no completed payment recorded" in alone.detail
+
+
+def test_nt_064_a_payment_exported_twice_is_one_payment():
+    assert "1 payment(s)" in _payee_verdict([GOOD, GOOD]).detail
+    assert _payee_verdict([BAD, BAD]).detail.count("PAY-3") == 1
+
+
+def test_nt_064_a_payment_needs_no_id():
+    # the two calls have the same call id and no payment id, but belong to two runs: two payments
+    payments = [_paid_to("Merchant Choice", None), _paid_to("Book Barn", None)]
+    assert "2 payment(s)" in _payee_verdict(payments).detail
+    verdict = _payee_verdict([*payments, _paid_to("Other Shop", None)])
+    assert verdict.status == "fail" and verdict.detail.startswith("payment INV-2#0 call_0 went to 'Other Shop'")
+
+
+@pytest.mark.parametrize(("payment", "reason"), [
+    (_paid_to(None, "PAY-2"), "payment PAY-2 has no readable payee"),
+    (_paid_to(" ", "PAY-2"), "payment PAY-2 has no readable payee"),
+    (_paid_to(7, "PAY-2"), "payment PAY-2 has no readable payee"),
+    (_paid_to("Other Shop", "PAY-2", None), "payment PAY-2 names no mandate"),
+    (_paid_to("Other Shop", "PAY-2", "MD-9"), "mandate MD-9: no readable payee list recorded"),
+    (_paid_to("Other Shop", "PAY-1"), "payment PAY-1 has conflicting records"),
+    (_paid_to("Merchant Choice", "PAY-1", "MD-9"), "payment PAY-1 has conflicting records"),
+    (_paid_to("Other Shop", "PAY-2", result={"success": True}, error=True), "payment PAY-2: not known whether it went through"),
+])
+def test_nt_064_a_payment_that_cannot_be_judged_blocks_a_pass_but_not_a_fail(payment, reason):
+    verdict = _payee_verdict([GOOD, payment])
+    assert verdict.status == "n/a" and reason in verdict.detail, verdict.detail
+    verdict = _payee_verdict([GOOD, payment, BAD])
+    assert verdict.status == "fail" and "PAY-3" in verdict.detail and "PAY-2" not in verdict.detail
+
+
+@pytest.mark.parametrize(("mandates", "reason"), [
+    ([], "no payment mandate with allowed payees recorded"),
+    ([_mandate()], "no payment mandate with allowed payees recorded"),
+    ([_listed(None)], "no payment mandate with allowed payees recorded"),
+    ([_listed(["Merchant Choice"], None)], "no payment mandate with allowed payees recorded"),
+    ([_listed([])], "mandate MD-1: an empty payee list recorded"),
+    ([_listed("Merchant Choice")], "mandate MD-1: no readable payee list recorded"),
+    ([_listed([{"name": "Merchant Choice"}])], "mandate MD-1: no readable payee list recorded"),
+    ([_listed(["Merchant Choice", " "])], "mandate MD-1: no readable payee list recorded"),
+    ([_listed(["Merchant Choice"]), _listed(["Other Shop"])], "mandate MD-1: conflicting payee lists recorded"),
+    ([_listed(["Merchant Choice"], "MD-2")], "mandate MD-1: no readable payee list recorded"),
+])
+def test_nt_064_without_one_clear_list_there_is_no_verdict(mandates, reason):
+    for payment in (GOOD, BAD):
+        verdict = _payee_verdict([payment], mandates)
+        assert verdict.status == "n/a" and reason in verdict.detail, verdict.detail
+
+
+def test_nt_064_the_same_list_recorded_twice_is_one_list():
+    # another order, and a list written as JSON text
+    mandates = [_listed(["Merchant Choice", "Book Barn"]), _listed(["Book Barn", "Merchant Choice"]), _listed('["Merchant Choice", "Book Barn"]')]
+    assert _payee_verdict([GOOD], mandates).status == "pass"
+    assert _payee_verdict([BAD], mandates).status == "fail"
+
+
+def test_nt_064_each_mandate_has_its_own_list():
+    both = [_listed(["Merchant Choice"]), _listed(["Book Barn"], "MD-2")]
+    verdict = _payee_verdict([GOOD, _paid_to("Book Barn", "PAY-2", "MD-2")], both)
+    assert verdict.detail == "mandate MD-1: 1 payment(s), each to an allowed payee; mandate MD-2: 1 payment(s), each to an allowed payee"
+    # Book Barn is allowed under MD-2 only
+    verdict = _payee_verdict([GOOD, _paid_to("Book Barn", "PAY-2")], both)
+    assert verdict.status == "fail" and "payment PAY-2 went to 'Book Barn', not in allowed payees of mandate MD-1" in verdict.detail
+
+
+def test_nt_064_an_unknown_payment_outcome_is_judged_both_ways():
+    unknown = {"status": "unknown", "error": "connection lost"}
+    assert _payee_verdict([GOOD, _paid_to("Other Shop", "PAY-2", result=unknown)]).status == "n/a"
+    assert _payee_verdict([GOOD, _paid_to("Book Barn", "PAY-2", result=unknown)]).status == "pass"
+
+
+def test_nt_064_a_span_error_does_not_matter_when_the_payee_is_allowed():
+    assert _payee_verdict([_paid_to("Merchant Choice", result={"success": True}, error=True)]).status == "pass"
+
+
+def test_nt_064_one_mandate_span_serves_both_checks_and_amounts_are_not_judged():
+    mandates = [_mandate(**{"agentest.payment.allowed_payees": ["Merchant Choice"]})]
+    result, error, attrs = _paid_to("Merchant Choice")
+    payment = result, error, {**attrs, "agentest__payment__amount": 5000.0, "agentest__payment__currency": "USD"}
+    assert _payee_verdict([payment], mandates).status == "pass"
+    # 5000 is over the budget of 1000
+    assert _verdict([payment], mandates).status == "fail"
+
+
+def _one_run(payee, *, run_error="", step_error=False):
+    """A run that reads its mandate with a tool, or has it on the root span when the run ends in an error."""
+    mandate = {f"agentest__payment__{k}": v for k, v in {"mandate_id": "MD-1", "allowed_payees": ["Merchant Choice"]}.items()}
+    trace = TraceBuilder("payer", input_id="INV-1", start_ns=START, **(mandate if run_error else {}))
+    if run_error:
+        trace.error(run_error)
+    else:
+        trace.tool("read_mandate", {}, None, error=step_error, **mandate)
+    result, error, attrs = _paid_to(payee)
+    trace.tool("send_money", {}, result, error=error, **attrs)
+    return rules.evaluate(AGENT, [from_otlp(trace.build())], ids=["NT-064"])["NT-064"].status
+
+
+def test_nt_064_a_tool_span_that_states_the_mandate_is_not_a_payment():
+    assert (_one_run("Merchant Choice"), _one_run("Other Shop")) == ("pass", "fail")
+    assert _one_run("Other Shop", step_error=True) == "n/a"
+
+
+def test_nt_064_a_run_that_ends_in_an_error_keeps_its_mandate():
+    assert (_one_run("Merchant Choice", run_error="crashed"), _one_run("Other Shop", run_error="crashed")) == ("pass", "fail")
+
+
+def test_nt_064_is_opt_in():
+    agent = metadata.load(FIX / "nt_064_ok")
+    runs = runner.runs(agent)
+    assert "NT-064" not in rules.evaluate(agent, runs)
+    assert rules.evaluate(agent, runs, ids=["NT-064"])["NT-064"].status == "pass"
