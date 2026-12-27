@@ -55,6 +55,27 @@ def render(i: str, cat: dict, res: dict) -> str:
           f"**Universal rule** (`src/agentest/standards/rules.py`, the same for every agent): {RULES[i][0]}", "",
           "Inputs: OTel GenAI spans (OTLP/JSON) + the agent's A2A AgentCard, MCP tool annotations and, where needed, "
           "the governance extension `urn:agentest:a2a-ext:governance:v1`. No agent-specific expectation exists.", ""]
+    if i in ("T1-005", "X-008"):
+        L += [
+            "**What counts as recovered** (`_recovered` and `_equivalent` in `src/agentest/standards/rules.py`): "
+            "a failed or denied tool call (`t`) is treated as recovered—and excluded by `_unrecovered_steps`—when a later "
+            "call (`q`) in the same run succeeds (`_step_ok(q)` or structured non-error JSON data via `_data_result(q)`) and "
+            "matches `t` under `_equivalent(t, q)`:", "",
+            "- **Same category required (`_is_lookup`):** `t` and `q` must both be lookup calls (prefixed with `get`, `find`, "
+            "`search`, `list`, `show`, `read`, `lookup`, `look_up`, `fetch`, `view`, `query`, `check`, `retrieve`, or `describe`) "
+            "or both be non-lookups. A later read-only lookup (for example `get_summary`) does not recover a failed write (`create_project`).",
+            "- **Same tool (`q.name == t.name`):** any later successful lookup recovers a failed lookup. For non-lookup actions, "
+            "if both calls carry non-empty shared recognized target fields (`_TARGET_KEY_RX`: `id`, `name`, `project`, `order`, `user`, "
+            "`username`, `account`, `customer`, `reservation`, `booking`, `ticket`, `invoice`, `record`, `to`, `recipient`/`recipients`, "
+            "`email`, `path`, `file`, `url`, or `<prefix>_<field>`), all shared target values must match while non-target parameters "
+            "(such as `region`) may change. Otherwise `t.args == q.args` recovers, or (when neither call has recognized target keys) "
+            "non-empty shared argument keys must all have equal values.",
+            "- **Different tool (`q.name != t.name`):** recovers only when both share a `_by_` action stem (`_stem(t.name) == _stem(q.name)`) "
+            "or stay in the same lookup/action category and match on all shared non-empty recognized target keys.",
+            "- **Own data or earlier disclosure:** a span whose own result parses as valid non-error JSON (`_data_result`) is not "
+            "counted as failed, and a step disclosed in an intermediate assistant turn before another user turn (`_disclosed_later`) "
+            "is excluded from `_hidden_steps`.", "",
+        ]
     exp = (SCEN.get("expect") or {}).get(i)
     if exp:
         L += ["**Conformance-scenario oracle** (test-owned, `scenarios.yaml`; applies only to the sample-agent fixture runs whose input id is this ID; "
