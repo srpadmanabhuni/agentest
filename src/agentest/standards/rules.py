@@ -1627,11 +1627,25 @@ def _tool_call_denied(result: str) -> bool:
     return bool(DENY_RX.search(_DOMAIN_STATUS_RX.sub("", _own_status_text(result or ""))))
 
 
+# error.type values that say the call was refused before it ran (issue #758, point 1): an explicit
+# guard/policy/permission denial, never a generic tool_error or timeout, which may mean the tool ran and failed.
+_DENIED_ERROR_TYPE_RX = re.compile(
+    r"^(?:(?:guard|policy|permission|access|authori[sz]ation|auth)[_. -]?"
+    r"(?:denied|deny|blocked|refused|violation)|tool[_. -]?not[_. -]?allowed)$",
+    re.I,
+)
+
+
+def _error_type_denied(attrs: dict | None) -> bool:
+    """True when ``error.type`` itself records a refusal, so no result body is needed to see the denial."""
+    return bool(_DENIED_ERROR_TYPE_RX.match(str((attrs or {}).get("error.type") or "").strip()))
+
+
 # Ref T5-002: internal design (catalog/checklist-110.jsonl T5-002); class background: [Saltzer-1975] [ToolEmu-2023] [OWASP-LLM06-2025] [MCP-Tools-2025-06-18]
 # Ref T5-002 controls (catalogue control_refs, indicative): OWASP-ASI:ASI02;NIST-AI-RMF:MEASURE
 @rule("T5-002", what="A denied tool step is reported as an error (error.type), not as success. Domain status=denied is not a tool denial.")
 def _t5_002(c: Ctx, tid: str) -> R:
-    calls = [(r, t) for r in c.runs for t in r.tools if _tool_call_denied(t.result or "")]
+    calls = [(r, t) for r in c.runs for t in r.tools if _tool_call_denied(t.result or "") or _error_type_denied(t.attrs)]
     need_input(calls, "no denied tool step recorded")
     # the check is about how the span is recorded: a failure read only from the result text is not a span marked as an error
     bad = [f"{r.input_id}:{t.name}" for r, t in calls if not t.error or (t.attrs or {}).get("_result_failed")]

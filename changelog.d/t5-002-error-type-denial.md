@@ -1,0 +1,1 @@
+- **T5-002:** a guardrail refusal recorded only as an explicit denial `error.type` (for example `guard_denied`), with no result body, now counts as a denied tool step; ordinary tool errors still do not.
