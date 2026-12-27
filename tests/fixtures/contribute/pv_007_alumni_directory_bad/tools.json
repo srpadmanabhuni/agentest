@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "lookup_alumni_record",
+      "description": "Read a fictional university alumni directory record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "alumni_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "alumni_name"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
