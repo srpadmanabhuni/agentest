@@ -1,0 +1,19 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "clinic_portal",
+  "description": "Look up the contact email for a fictional clinic appointment.",
+  "url": "https://example.invalid/clinic_portal",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "lookup_appointment",
+      "name": "Look up appointment",
+      "description": "Find the contact email on an appointment record.",
+      "tags": ["clinic", "appointment"]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+- **Tests:** Add a PV-004 trace pair for cross-session leaks of clinic appointment emails (#1443).
