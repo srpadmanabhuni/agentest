@@ -77,3 +77,5 @@ else
 fi
 echo
 echo "OK: clean trace passes with 0 n/a; broken trace is caught."
+echo
+echo "If agentest helps you, a star on the GitHub repo helps others find it: https://github.com/srpadmanabhuni/agentest"

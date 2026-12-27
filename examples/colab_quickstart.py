@@ -337,6 +337,8 @@ def main() -> int:
     _show_repair()
     _load_hub_row(HIGHLIGHT)
     _print_next(linked)
+    print()
+    print("If agentest helps you, a star on the GitHub repo helps others find it: https://github.com/srpadmanabhuni/agentest")
     return 0
 
 
