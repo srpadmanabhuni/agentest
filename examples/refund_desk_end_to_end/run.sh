@@ -24,3 +24,5 @@ if agentest std run \
 else
   echo "Expected failure caught (exit 1)."
 fi
+echo
+echo "If agentest helps you, a star on the GitHub repo helps others find it: https://github.com/srpadmanabhuni/agentest"

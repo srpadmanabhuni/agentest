@@ -69,3 +69,5 @@ No install, no API key. Choose **Runtime → Run all**.
 | agentest in pytest and CI | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/pytest_ci.ipynb) |
 
 Source: [github.com/srpadmanabhuni/agentest](https://github.com/srpadmanabhuni/agentest) · Landing page: [srpadmanabhuni.github.io/agentest](https://srpadmanabhuni.github.io/agentest/)
+
+If agentest helps you, a star on the GitHub repo helps others find it: https://github.com/srpadmanabhuni/agentest
