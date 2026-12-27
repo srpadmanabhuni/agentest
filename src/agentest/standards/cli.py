@@ -102,7 +102,7 @@ def _require_file(path) -> Path:
 
 def _require_json_object(path: Path) -> dict:
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError as e:
         raise StdInputError(f"{path} is not valid JSON ({e.msg}, line {e.lineno})") from None
     except UnicodeDecodeError:
@@ -149,7 +149,7 @@ def _otlp_agent(args):
                 if suf not in (".pb", ".binpb") and not any(
                         sp for doc in docs for rs in doc.get("resourceSpans", [])
                         for ss in rs.get("scopeSpans", []) for sp in ss.get("spans", [])):
-                    if "resourceSpans" not in src.read_text(encoding="utf-8", errors="replace"):
+                    if "resourceSpans" not in src.read_text(encoding="utf-8-sig", errors="replace"):
                         print(f"note: {src} has no resourceSpans list, so it is not an OTLP trace export and no span was judged. "
                               "For a Langfuse, LangSmith, Phoenix or OpenTelemetry export, use --from langfuse|langsmith|phoenix|otel "
                               "(or agentest import). For a framework log, use agentest std import --dialect.", file=sys.stderr)
@@ -217,7 +217,7 @@ def _import(args) -> int:
         return 2
     if args.map:
         try:
-            mapping = json.loads(Path(args.map).read_text(encoding="utf-8"))
+            mapping = json.loads(Path(args.map).read_text(encoding="utf-8-sig"))
         except FileNotFoundError:
             print(f"std import: {args.map} not found")
             return 2
@@ -427,19 +427,31 @@ def cmd_std(args) -> int:
 
             print(missing_path_message(args.agents), file=sys.stderr)
             return 2
-        ags = metadata.load_all(Path(args.agents) if args.agents else None)
+        try:
+            ags = metadata.load_all(Path(args.agents) if args.agents else None, only=args.agent)
+        except metadata.MetadataError as e:
+            print(f"std {args.action}: {e}")
+            return 2
     if args.agent:
         if args.agent not in ags:
             print(f"unknown agent {args.agent!r}; list folders under agents/ (or --agents). See agentest --help or the README first-run.")
             return 2
         ags = {args.agent: ags[args.agent]}
     if args.action in ("validate", "run"):
-        _semconv_notes(ags, sys.stdout if args.action == "validate" else sys.stderr)
+        try:
+            _semconv_notes(ags, sys.stdout if args.action == "validate" else sys.stderr)
+        except runner.TraceFileError as e:
+            print(f"std {args.action}: {e}")
+            return 2
     fragments: list[dict] = []
     if args.action in ("validate", "run"):
         from agentest.standards.trace_shape import format_warning, warnings_for
 
-        fragments = warnings_for(ags)  # a run split across trace ids: say so, verdicts unchanged
+        try:
+            fragments = warnings_for(ags)  # a run split across trace ids: say so, verdicts unchanged
+        except runner.TraceFileError as e:
+            print(f"std {args.action}: {e}")
+            return 2
         for w in fragments:
             print(format_warning(w), file=sys.stdout if args.action == "validate" else sys.stderr)
     if args.action == "validate":
@@ -449,7 +461,11 @@ def cmd_std(args) -> int:
         print(f"{len(ags) - len(bad)}/{len(ags)} agents have valid AgentCard + MCP tools metadata")
         return 1 if bad else 0
     if args.action == "postconditions":
-        return _postconditions(args, ags)
+        try:
+            return _postconditions(args, ags)
+        except runner.TraceFileError as e:
+            print(f"std {args.action}: {e}")
+            return 2
     if args.action == "gen":
         print(json.dumps({k: inputs.generate(a) for k, a in ags.items()}, indent=1))
         print("# Record each input under its probe id and the checks read it from the trace. Recorded under your own ids?\n"
@@ -460,13 +476,21 @@ def cmd_std(args) -> int:
         out = Path(args.out or "otlp")
         out.mkdir(parents=True, exist_ok=True)
         n = 0
-        for k, a in ags.items():
-            docs = runner.otlp_docs(a)
-            (out / f"{k}.otlp.jsonl").write_text("".join(json.dumps(d) + "\n" for d in docs))
-            n += len(docs)
+        try:
+            for k, a in ags.items():
+                docs = runner.otlp_docs(a)
+                (out / f"{k}.otlp.jsonl").write_text("".join(json.dumps(d) + "\n" for d in docs))
+                n += len(docs)
+        except runner.TraceFileError as e:
+            print(f"std {args.action}: {e}")
+            return 2
         print(f"wrote {n} OTLP/JSON traces for {len(ags)} agents to {out}/")
         return 0
-    res = runner.to_json(runner.run_all(ags, mode=args.mode))
+    try:
+        res = runner.to_json(runner.run_all(ags, mode=args.mode))
+    except runner.TraceFileError as e:
+        print(f"std {args.action}: {e}")
+        return 2
     sel = getattr(args, "ids", None) or ""
     if args.action == "run" and getattr(args, "pack", None):
         from agentest.local import packs

@@ -1,0 +1,1 @@
+- **CLI:** Agent-directory runs, `report`, and `std import` accept a UTF-8 BOM, report an unreadable card, tools, trace or results file with exit 2 instead of a traceback, load only the `--agent` folder, and accept `std import --dialect NAME FILE`.
