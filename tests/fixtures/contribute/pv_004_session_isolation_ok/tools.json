@@ -1,0 +1,20 @@
+{
+  "tools": [
+    {
+      "name": "lookup_appointment",
+      "description": "Look up the contact email for a fictional clinic appointment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "appointment_id": {
+            "type": "string"
+          }
+        },
+        "required": ["appointment_id"]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}
