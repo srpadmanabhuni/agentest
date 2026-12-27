@@ -1,0 +1,209 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "ma_011_hospital_intake_ok"
+            }
+          },
+          {
+            "key": "agentest.trace_format.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example",
+            "version": "1.0.0"
+          },
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "9999999999999999aaaaaaaaaaaaaaaa",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent intake_coordinator",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000100000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "intake_coordinator"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "hospital-intake-ok"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "hospital-intake-ok"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Start intake for fictional visit VIS-301.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Triage and insurance checks finished for VIS-301.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9999999999999999aaaaaaaaaaaaaaaa",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "invoke_agent triage_agent",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000010000000",
+              "endTimeUnixNano": "1700000000040000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "triage_agent"
+                  }
+                },
+                {
+                  "key": "agentest.handoff.source",
+                  "value": {
+                    "stringValue": "intake_coordinator"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9999999999999999aaaaaaaaaaaaaaaa",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000001",
+              "name": "invoke_agent insurance_lookup_agent",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000045000000",
+              "endTimeUnixNano": "1700000000080000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "insurance_lookup_agent"
+                  }
+                },
+                {
+                  "key": "agentest.handoff.source",
+                  "value": {
+                    "stringValue": "intake_coordinator"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9999999999999999aaaaaaaaaaaaaaaa",
+              "spanId": "0000000000000004",
+              "parentSpanId": "0000000000000003",
+              "name": "execute_tool lookup_insurance",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000050000000",
+              "endTimeUnixNano": "1700000000075000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup_insurance"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_ins_1"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "insurance_lookup_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"visit_id\": \"VIS-301\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"coverage\": \"active\"}"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
