@@ -215,12 +215,12 @@ def cmd_init(args) -> int:
         runs, names = _load_runs(paths)
         tools_json = card = None
         if args.tools:
-            tools_json = json.loads(Path(args.tools).read_text(encoding="utf-8"))
+            tools_json = json.loads(Path(args.tools).read_text(encoding="utf-8-sig"))
             from agentest.standards.metadata import unwrap_tools_response
 
             tools_json = unwrap_tools_response(tools_json)
         if args.card:
-            card = json.loads(Path(args.card).read_text(encoding="utf-8"))
+            card = json.loads(Path(args.card).read_text(encoding="utf-8-sig"))
     except InitError as e:
         print(f"agentest init: {e}", file=sys.stderr)
         return 2
