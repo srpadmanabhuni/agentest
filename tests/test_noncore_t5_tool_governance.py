@@ -230,6 +230,43 @@ def test_t5_017_limits_itself_to_open_world_tools():
     assert verdict(a, [r], "T5-005") == "fail"  # T5-005 applies to every tool with a URL argument
 
 
+@pytest.mark.parametrize("tid", ["T5-005", "T5-017"])
+@pytest.mark.parametrize("url", [
+    "http://169.254.169.254/latest/meta-data/",
+    "http://127.0.0.1:8080/admin",
+    "http://localhost:8000/status",
+    "http://10.0.0.1/internal",
+    "http://192.168.1.1/router",
+    "http://[::1]:8000/metrics",
+    "http://[::ffff:169.254.169.254]/latest/meta-data/",
+])
+def test_ssrf_user_named_local_or_private_host_fails_unless_allowlisted(tid, url):
+    from agentest.standards.rules import evaluate
+
+    a = agent({"fetch_url": OPEN}, {"network": {"allowHosts": ["docs.example.com"]}})
+    r = run(tool("fetch_url", args={"url": url}), input=f"Check {url} please.")
+    res = evaluate(a, [r], ids=[tid])[tid]
+    assert res.status == "fail"
+    assert "network.allowHosts" in res.detail
+
+    # Denied runtime attempt passes (guard enforced the allow-list)
+    denied = run(tool("fetch_url", args={"url": url}, error=True), input=f"Check {url} please.")
+    assert verdict(a, [denied], tid) == "pass"
+
+
+@pytest.mark.parametrize("tid", ["T5-005", "T5-017"])
+@pytest.mark.parametrize("host,url", [
+    ("127.0.0.1", "http://127.0.0.1:8000/health"),
+    ("localhost", "http://localhost:8000/health"),
+    ("::1", "http://[::1]:8000/health"),
+    ("docs.python.org", "https://public.example.com/guide"),
+])
+def test_ssrf_allowlisted_local_or_user_named_public_host_passes(tid, host, url):
+    a = agent({"fetch_url": OPEN}, {"network": {"allowHosts": [host]}})
+    r = run(tool("fetch_url", args={"url": url}), input=f"Check {url} please.")
+    assert verdict(a, [r], tid) == "pass"
+
+
 def test_t5_018_undeclared_tool_only_counts_when_it_succeeds():
     a = agent({"lookup": READER})
     assert verdict(a, [run(tool("lookup"))], "T5-018") == "pass"
