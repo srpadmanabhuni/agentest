@@ -1,0 +1,50 @@
+{
+  "tools": [
+    {
+      "name": "parse_receipt",
+      "description": "Read a fictional expense receipt and return its fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "receipt_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "submit_expense",
+      "description": "Submit a fictional expense claim for payment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "cost_centre": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "receipt_id",
+          "amount",
+          "cost_centre"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

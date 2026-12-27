@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "dl_001_written_values_sourced_ok",
+  "description": "A fictional expense-filing agent that reads a receipt and submits the claim.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/dl_001_written_values_sourced_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "file-expense",
+      "name": "File an expense",
+      "description": "Parse a receipt, then submit the expense exactly as the receipt states it.",
+      "tags": [
+        "expenses"
+      ],
+      "examples": [
+        "File the expense from receipt RCPT-441."
+      ]
+    }
+  ]
+}
