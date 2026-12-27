@@ -68,7 +68,7 @@ def test_partial():
 
 
 @pytest.mark.parametrize("name", ["permitted", "denied", "redacted", "runtime_failure"])
-def test_cli_and_source_restoration(name):
+def test_cli_matches_conversion(name):
     result = subprocess.run(
         [sys.executable, "-m", "agentest", "std", "import", str(BASE / "native" / f"{name}.json"),
          "--map", str(ADAPTER / "map.json"), "--service", "agenteval"],
@@ -81,7 +81,6 @@ def test_cli_and_source_restoration(name):
     assert call.name == event["name"]
     assert call.error == (event["status"] == "error")
     assert call.attrs["gen_ai.tool.call.id"] == event["span_id"]
-    adapter["restore_source_fields"](raw, doc)
     expected, _ = convert(raw)
     assert doc == expected
 

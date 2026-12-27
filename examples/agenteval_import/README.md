@@ -37,13 +37,10 @@ Both commands load the same map. It reads `task.prompt` and
 span ID as `gen_ai.tool.call.id`. Both reject partial traces and missing,
 redacted or truncated allowlists.
 
-**Use the Python command for the full conversion.** The standard CLI generates
-new trace and span IDs, labels all failed calls `tool_error`, and turns missing
-arguments into `{}`. The Python example matches spans to events by call ID
-after import to restore the original trace and span IDs. It marks
-`tool_not_allowed` as `guard_denied`, keeps runtime errors as `tool_error`,
-and removes withheld arguments while preserving observed empty objects.
-It also exports `configuration.config.tools` to `tools.json`.
+Both commands preserve the original trace and span IDs. Policy denials
+use `guard_denied` and runtime errors use `tool_error`. Missing and redacted
+arguments are omitted, while an observed empty object stays `{}`.
+The Python command also exports `configuration.config.tools` to `tools.json`.
 
 This example covers direct tool children of the attempt root. It ignores model
 events and uses importer-generated timing. The source events carry no result

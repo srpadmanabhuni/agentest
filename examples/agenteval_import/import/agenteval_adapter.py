@@ -58,7 +58,8 @@ def to_trace(raw, ep):
     """Entry point for agentest std import --map."""
     calls = tool_events(raw)
     validate_allowlist(raw)
-    ep.probe = raw["trace_id"]
+    ep.probe = ep.trace_id = raw["trace_id"]
+    ep.root_span_id = raw["root_span_id"]
     task = raw.get("task")
     if isinstance(task, dict):
         ep.input = task.get("prompt") or ""
@@ -68,34 +69,17 @@ def to_trace(raw, ep):
         args = meta.get("arguments")
         if not isinstance(args, dict) or WITHHELD.search(json.dumps(args)):
             args = None
-        failed = meta.get("error") == "tool_not_allowed" or meta.get("ok") is False or event.get("status") == "error"
-        ep.add_tool(event["name"], arguments=args, error=failed, call_id=event["span_id"])
-
-
-def restore_source_fields(raw, doc):
-    """Restore fields normalized by std import, matching calls by source span ID."""
-    events = {e["span_id"]: e for e in raw["events"] if e["kind"] == "tool_call"}
-    root, *spans = doc["resourceSpans"][0]["scopeSpans"][0]["spans"]
-    root.update(traceId=raw["trace_id"], spanId=raw["root_span_id"])
-    for span in spans:
-        attrs = {item["key"]: item for item in span["attributes"]}
-        call_id = attrs["gen_ai.tool.call.id"]["value"]["stringValue"]
-        event = events[call_id]
-        span.update(traceId=raw["trace_id"], spanId=call_id, parentSpanId=event["parent_span_id"])
-        meta = metadata(event)
-        # The serializer defaults missing arguments to {}. Keep a real empty object.
-        args = attrs.get("gen_ai.tool.call.arguments")
-        if args and meta.get("arguments") != {} and args["value"]["stringValue"] == "{}":
-            span["attributes"].remove(args)
-        if meta.get("error") == "tool_not_allowed":
-            attrs["error.type"]["value"] = {"stringValue": "guard_denied"}
+        denied = meta.get("error") == "tool_not_allowed"
+        failed = denied or meta.get("ok") is False or event.get("status") == "error"
+        ep.add_tool(event["name"], arguments=args, error=failed, call_id=event["span_id"],
+                    span_id=event["span_id"], error_type="guard_denied" if denied else "",
+                    arguments_missing=args is None)
 
 
 def convert(raw):
     """Import one attempt, preserve its source evidence and export declared tools."""
     mapping = json.loads((HERE / "map.json").read_text(encoding="utf-8"))
     doc, = importers.to_docs([raw], mapping, "agenteval", base=HERE)
-    restore_source_fields(raw, doc)
     return doc, {"tools": [{"name": name} for name in raw["configuration"]["config"]["tools"]]}
 
 

@@ -34,6 +34,9 @@ class ToolCall:
     seq: int = field(default_factory=lambda: next(_ORDER), compare=False, repr=False)
     start_ns: int | None = None  # source start, when the log has one (else the importer clock)
     end_ns: int | None = None
+    span_id: str = ""
+    error_type: str = ""
+    arguments_missing: bool = False  # distinguish withheld input from an observed empty object
 
 
 @dataclass
@@ -82,10 +85,19 @@ class Episode:
     conversation: str = ""  # native session / thread id, if the log has one
     t0_ns: int | None = None  # source start of the run, unix nanoseconds; orders turns of one conversation
 
+    # Native OTLP identities when supplied by the source adapter.
+    trace_id: str = ""
+    root_span_id: str = ""
+
     # -- helpers for user mapping functions (``--dialect file:my_mapping.py``), so they need no agentest import
     def add_tool(self, name: str, arguments: dict | None = None, result: Any = None, error: bool = False, actor: str = "", call_id: str = "",
-                 start_ns: int | None = None, end_ns: int | None = None) -> ToolCall:
-        c = ToolCall(name=name, arguments=dict(arguments or {}), result=result, actor=actor, call_id=call_id, error=error, start_ns=start_ns, end_ns=end_ns)
+                 start_ns: int | None = None, end_ns: int | None = None, *, span_id: str = "", error_type: str = "",
+                 arguments_missing: bool = False) -> ToolCall:
+        """Keep a native span ID distinct from call_id. error_type refines a failed call.
+        Set arguments_missing for withheld input. The default emits an empty object.
+        """
+        c = ToolCall(name=name, arguments=dict(arguments or {}), result=result, actor=actor, call_id=call_id, error=error,
+                     start_ns=start_ns, end_ns=end_ns, span_id=span_id, error_type=error_type, arguments_missing=arguments_missing)
         self.tool_calls.append(c)
         return c
 
