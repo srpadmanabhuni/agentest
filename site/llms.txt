@@ -2,6 +2,8 @@
 
 > agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
+agentest is pytest for AI Agents: offline tests of what your agent's tool calls and traces did.
+
 This file is published at https://srpadmanabhuni.github.io/agentest/llms.txt. The import and the CLI stay `agentest`. Apache-2.0, Python 3.11+, one runtime dependency (PyYAML). Standards output is test coverage mapping, never a compliance determination. DOI: 10.5281/zenodo.23597877. Repository: https://github.com/srpadmanabhuni/agentest
 
 ```
@@ -163,6 +165,16 @@ Use one trace id per run, with a root `invoke_agent` span and one child `execute
 - [MCP](https://srpadmanabhuni.github.io/agentest/how-to/mcp.html)
 - [Paper: Testing What Agents Do (arXiv)](https://srpadmanabhuni.github.io/agentest/paper.html)
 - [Import traces from Langfuse, LangSmith, Phoenix or OpenTelemetry](https://srpadmanabhuni.github.io/agentest/how-to/import-traces.html)
+
+## Question pages on the docs site
+
+- [Questions about testing AI agents](https://srpadmanabhuni.github.io/agentest/docs/faq/)
+- [How do I test an AI agent with pytest?](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-an-ai-agent-with-pytest/)
+- [How do I test tool calls in CI?](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-tool-calls-in-ci/)
+- [How do I catch agent regressions offline?](https://srpadmanabhuni.github.io/agentest/docs/how-to-catch-agent-regressions-offline/)
+- [How do I test a LangChain or LangGraph agent?](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-a-langchain-agent/)
+- [How do I test a CrewAI agent?](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-a-crewai-agent/)
+- [How do I test an OpenAI Agents SDK agent?](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-an-openai-agents-sdk-agent/)
 
 ## Optional
 

@@ -2,7 +2,7 @@
 # Built by scripts/build_docs_site.py into site/docs/, which the pages workflow
 # publishes next to the landing page: https://srpadmanabhuni.github.io/agentest/docs/
 site_name: agentest docs
-site_description: Offline, deterministic tests for what your AI agent actually did.
+site_description: "agentest is pytest for AI Agents: offline tests of what your agent's tool calls and traces did."
 site_url: https://srpadmanabhuni.github.io/agentest/docs/
 repo_url: https://github.com/srpadmanabhuni/agentest
 repo_name: srpadmanabhuni/agentest
@@ -51,4 +51,12 @@ nav:
       - General tutorials: tutorials/general.md
   - Integrations: integrations.md
   - CLI reference: cli-reference.md
+  - Questions about testing AI agents:
+      - Overview: faq.md
+      - Test an AI agent with pytest: how-to-test-an-ai-agent-with-pytest.md
+      - Test tool calls in CI: how-to-test-tool-calls-in-ci.md
+      - Catch agent regressions offline: how-to-catch-agent-regressions-offline.md
+      - Test a LangChain or LangGraph agent: how-to-test-a-langchain-agent.md
+      - Test a CrewAI agent: how-to-test-a-crewai-agent.md
+      - Test an OpenAI Agents SDK agent: how-to-test-an-openai-agents-sdk-agent.md
   - Contributing: contributing.md

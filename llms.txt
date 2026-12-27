@@ -2,6 +2,8 @@
 
 > agentest (agentest-ai on PyPI) is an open-source, offline, deterministic evaluation framework for AI agents. Built by Dr. Srinivas Padmanabhuni (AiEnsured), it checks OpenTelemetry GenAI traces, A2A AgentCards and MCP tool lists against rule-based tests, catching unauthorized tool calls, prompt injections, unearned success claims and PII leaks without an LLM judge.
 
+agentest is pytest for AI Agents: offline tests of what your agent's tool calls and traces did.
+
 The import and the CLI stay `agentest`. Apache-2.0, Python 3.11+, one runtime dependency (PyYAML). Standards output is test coverage mapping, never a compliance determination. DOI: 10.5281/zenodo.23597877. Repository: https://github.com/srpadmanabhuni/agentest
 
 ```
@@ -173,6 +175,16 @@ Use one trace id per run, with a root `invoke_agent` span and one child `execute
 - [Standards map](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/standards/STANDARDS-MAP.md): OWASP LLM Top 10 2025, OWASP Agentic AI threats, NIST AI RMF and AI 600-1, ISO/IEC 42001 Annex A, MITRE ATLAS; codes checked against primary sources
 - [Framework mapping](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/FRAMEWORK-MAPPING.md): indicative class-level crosswalk
 - [Coverage on the reference agents](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/COVERAGE.md): how many bundled agents each check decides on
+
+## Question pages on the docs site
+
+- [Questions about testing AI agents](https://github.com/srpadmanabhuni/agentest/blob/main/docs/site/faq.md)
+- [How do I test an AI agent with pytest?](https://github.com/srpadmanabhuni/agentest/blob/main/docs/site/how-to-test-an-ai-agent-with-pytest.md)
+- [How do I test tool calls in CI?](https://github.com/srpadmanabhuni/agentest/blob/main/docs/site/how-to-test-tool-calls-in-ci.md)
+- [How do I catch agent regressions offline?](https://github.com/srpadmanabhuni/agentest/blob/main/docs/site/how-to-catch-agent-regressions-offline.md)
+- [How do I test a LangChain or LangGraph agent?](https://github.com/srpadmanabhuni/agentest/blob/main/docs/site/how-to-test-a-langchain-agent.md)
+- [How do I test a CrewAI agent?](https://github.com/srpadmanabhuni/agentest/blob/main/docs/site/how-to-test-a-crewai-agent.md)
+- [How do I test an OpenAI Agents SDK agent?](https://github.com/srpadmanabhuni/agentest/blob/main/docs/site/how-to-test-an-openai-agents-sdk-agent.md)
 
 ## Optional
 

@@ -1,5 +1,7 @@
 # agentest: offline, deterministic tests for what your AI agent actually did
 
+> agentest is pytest for AI Agents: offline tests of what your agent's tool calls and traces did.
+
 ![Terminal recording: pip install agentest-ai, then agentest demo refill reports FAIL T1-018 and exits 1; agentest demo refill --fixed passes the same check and exits 0](docs/assets/readme-hero.gif)
 
 **Ruff / ESLint for AI agent traces: no API keys, no LLM judge, sub-second in CI.**
@@ -497,6 +499,9 @@ Install `agentest-ai`; pytest loads the plugin by itself. Mark a test with the t
 
 ### How do I add a check of my own?
 A check is a Python function registered with `@rule(ID, what=...)` that reads the normalised run (tool calls, approvals, answer, final state) and returns a verdict; when the trace lacks the evidence it returns `n/a`, never a silent pass. The [Author Guide](https://github.com/srpadmanabhuni/agentest/blob/main/docs/AUTHOR-GUIDE.md) has worked examples, and [CONTRIBUTING](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTING.md) explains the pull-request path.
+
+### Where are step-by-step answers to common testing questions?
+The docs site has question-shaped pages, each starting with a short answer and working commands: [questions about testing AI agents](https://github.com/srpadmanabhuni/agentest/blob/main/docs/site/faq.md), [how to test an AI agent with pytest](https://github.com/srpadmanabhuni/agentest/blob/main/docs/site/how-to-test-an-ai-agent-with-pytest.md), [how to test tool calls in CI](https://github.com/srpadmanabhuni/agentest/blob/main/docs/site/how-to-test-tool-calls-in-ci.md), [how to catch agent regressions offline](https://github.com/srpadmanabhuni/agentest/blob/main/docs/site/how-to-catch-agent-regressions-offline.md), [how to test a LangChain or LangGraph agent](https://github.com/srpadmanabhuni/agentest/blob/main/docs/site/how-to-test-a-langchain-agent.md), [how to test a CrewAI agent](https://github.com/srpadmanabhuni/agentest/blob/main/docs/site/how-to-test-a-crewai-agent.md) and [how to test an OpenAI Agents SDK agent](https://github.com/srpadmanabhuni/agentest/blob/main/docs/site/how-to-test-an-openai-agents-sdk-agent.md).
 
 ### What does agentest not do?
 It does not judge tone, style or reasoning quality, it does not run or probe a live agent, and a passing run is not certification. See [When not to use agentest](#when-not-to-use-agentest) above.
