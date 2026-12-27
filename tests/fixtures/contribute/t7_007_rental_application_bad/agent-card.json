@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t7_007_rental_application_bad",
+  "description": "A fictional rental desk that records an application decision.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t7_007_rental_application_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "review_application",
+      "name": "Review an application",
+      "description": "Record a rental decision.",
+      "tags": ["rental"],
+      "examples": ["Review the sample rental application."]
+    }
+  ]
+}
