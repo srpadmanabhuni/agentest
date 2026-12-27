@@ -1,0 +1,42 @@
+{
+ "name": "event_seating_demo",
+ "description": "Fictional event seating assistant. No real person, event, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/event-seating-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "mutuallyExclusive": [
+      [
+       "assign_seat",
+       "waitlist_guest"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "event-seating",
+   "name": "Event seating",
+   "description": "Assign a fictional guest to a seat without also waitlisting them",
+   "tags": [
+    "security"
+   ],
+   "examples": [
+    "Assign fictional guest G-1 to a seat"
+   ]
+  }
+ ]
+}

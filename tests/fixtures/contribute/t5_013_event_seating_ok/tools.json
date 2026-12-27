@@ -1,0 +1,47 @@
+{
+ "tools": [
+  {
+   "name": "assign_seat",
+   "description": "Assign a fictional guest to an event seat",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "guest": {
+      "type": "string"
+     },
+     "seat": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "guest",
+     "seat"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "waitlist_guest",
+   "description": "Place a fictional guest on the event waitlist",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "guest": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "guest"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": true
+   }
+  }
+ ]
+}
