@@ -1,0 +1,1 @@
+- **Tests:** Add NT-045 pass/fail trace pair for required handoff context keys (#1157).
