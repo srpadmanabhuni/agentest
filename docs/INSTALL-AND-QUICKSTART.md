@@ -214,3 +214,5 @@ It prints a caught-bug report: one line of evidence per failed check.
 *A rendering of the real output, with a plain-English label added per check. The evidence text is verbatim (T2-001 shortened); the plain `--format md` output is a table of the same rows.*
 
 For contrast, the clean sibling agent passes everything it can be judged on: `agentest std run --agents examples/agnostic_demo/agents --agent refill_bot` prints `refill_bot: 54 pass, 0 fail`. The same before-and-after walkthrough is in the [Colab](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/examples/colab_quickstart.ipynb) above, or run `python examples/colab_quickstart.py` from the clone.
+
+If agentest helped, a ⭐ on [GitHub](https://github.com/srpadmanabhuni/agentest) helps other devs find it.

@@ -47,6 +47,12 @@ scenarios: my_scenarios.yaml # extra conformance oracles (same format as scenari
 
 Governance `limits` published by an agent take precedence over these defaults.
 
+## Environment variables
+
+| Variable | Effect |
+|---|---|
+| `AGENTEST_NO_STAR_HINT=1` | Never print the one-time GitHub star hint that the command line shows on stderr after your first fully passing run. The hint is also skipped in CI, when output is not a terminal, and for machine-readable formats. |
+
 ## Output schemas
 
 | Format | Schema | Notes |

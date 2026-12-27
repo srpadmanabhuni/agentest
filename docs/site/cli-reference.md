@@ -293,3 +293,7 @@ options:
   --new-tests          List the opt-in New tests and, when present, T1-020 and
                        T1-021
 ```
+
+## Environment variables
+
+`AGENTEST_NO_STAR_HINT=1` turns off the one-time GitHub star hint that the command line prints on stderr after your first fully passing run. The hint is also skipped in CI, when output is not a terminal, and for machine-readable formats.
