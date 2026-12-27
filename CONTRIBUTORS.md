@@ -335,4 +335,9 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [davidcelekli](https://github.com/davidcelekli), [pull request #1287](https://github.com/srpadmanabhuni/agentest/pull/1287), Fix T3-003 false pass when an approval is reused or is for another tool
 - [UwithCf](https://github.com/UwithCf), [pull request #1290](https://github.com/srpadmanabhuni/agentest/pull/1290), Add NT-048 non-numeric write argument trace pair
 
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1452](https://github.com/srpadmanabhuni/agentest/pull/1452), Add T7-002 Hindi refusal round-trip trace pair
+- [sush06](https://github.com/sush06), [pull request #1461](https://github.com/srpadmanabhuni/agentest/pull/1461), Preserve source span IDs, tool error types and withheld arguments in OTLP serialization
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1464](https://github.com/srpadmanabhuni/agentest/pull/1464), Add RT-006 encoded payload support-triage trace pair
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #1465](https://github.com/srpadmanabhuni/agentest/pull/1465), Add DL-001 written-values-sourced trace pair
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
