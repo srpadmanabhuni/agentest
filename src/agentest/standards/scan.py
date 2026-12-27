@@ -38,6 +38,18 @@ def _has_resource_spans(obj) -> bool:
     return isinstance(obj, dict) and isinstance(obj.get("resourceSpans"), list)
 
 
+def _first_json_has_resource_spans(text: str) -> bool:
+    for line in text.splitlines():  # JSON lines: judge by the first record that parses
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            return _has_resource_spans(json.loads(line))
+        except (json.JSONDecodeError, RecursionError):
+            return False
+    return False
+
+
 def looks_like_trace(path: Path) -> bool:
     """True when a file found by a folder search is an OpenTelemetry trace export.
 
@@ -57,21 +69,15 @@ def looks_like_trace(path: Path) -> bool:
         return False
     if "resourceSpans" not in text:
         return False
+    if suf in (".jsonl", ".ndjson"):
+        return _first_json_has_resource_spans(text)
     try:
         return _has_resource_spans(json.loads(text))
     except json.JSONDecodeError:
         pass
     except RecursionError:
         return False
-    for line in text.splitlines():  # JSON lines: judge by the first record that parses
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            return _has_resource_spans(json.loads(line))
-        except (json.JSONDecodeError, RecursionError):
-            return False
-    return False
+    return _first_json_has_resource_spans(text)
 
 
 def find_traces(folder: Path) -> list[Path]:
@@ -92,6 +98,7 @@ def resolve_inputs(paths: list[str]) -> tuple[list[str], list[str], list[str]]:
     A PATH that is a file, or that does not exist, is passed on unchanged, so `std run` reports a bad file as before.
     """
     files: list[str] = []
+    seen: set[str] = set()
     searched: list[str] = []
     empty: list[str] = []
     for raw in paths or ["."]:
@@ -101,8 +108,12 @@ def resolve_inputs(paths: list[str]) -> tuple[list[str], list[str], list[str]]:
             hits = [str(h) for h in find_traces(p)]
             if not hits:
                 empty.append(raw)
-            files += [h for h in hits if h not in files]
-        elif raw not in files:
+            for h in hits:
+                if h not in seen:
+                    seen.add(h)
+                    files.append(h)
+        elif raw not in seen:
+            seen.add(raw)
             files.append(raw)
     return files, searched, empty
 

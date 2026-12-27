@@ -195,9 +195,15 @@ def _key(num: int, wt: int) -> bytes:
     return _enc_varint(num << 3 | wt)
 
 
+_BY_NAME: dict[str, dict[str, tuple[int, str, bool]]] = {
+    schema: {v[0]: (k, v[1], v[2]) for k, v in fields.items()}
+    for schema, fields in SCHEMAS.items()
+}
+
+
 def _encode(d: dict, schema: str) -> bytes:
     out = bytearray()
-    by_name = {v[0]: (k, v[1], v[2]) for k, v in SCHEMAS[schema].items()}
+    by_name = _BY_NAME[schema]
     oneof = schema == "AnyValue"  # oneof members are written even when they hold the default value
     # canonical form, as the official encoder writes it: fields in field-number order, proto3 defaults omitted
     for name, val in sorted(((n, v) for n, v in d.items() if n in by_name), key=lambda nv: by_name[nv[0]][0]):

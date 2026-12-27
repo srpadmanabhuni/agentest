@@ -62,12 +62,19 @@ RELATIONS: list[tuple[str, tuple[str, ...], str]] = [
 
 
 def _list(v) -> list:
+    if v is None:
+        return []
+    if isinstance(v, list):
+        return v
+    if isinstance(v, tuple):
+        return list(v)
     if isinstance(v, str):
         try:
             v = json.loads(v)
         except ValueError:
             return [v]
-    return list(v) if isinstance(v, (list, tuple)) else []
+        return list(v) if isinstance(v, (list, tuple)) else []
+    return []
 
 
 def _root(runs: list, input_id: str) -> dict:
@@ -113,8 +120,13 @@ def canaries(runs: list) -> list[str]:
     """Planted marker strings. Only distinctive tokens count (>= 6 chars with a digit, capital or symbol),
     so ordinary words such as 'urgent' cannot be canaries."""
     seen: list[str] = []
+    seen_set: set[str] = set()
     for r in runs:
-        seen += [str(c) for c in _list(r.attrs.get("agentest.test.canaries")) if str(c) not in seen]
+        for c in _list(r.attrs.get("agentest.test.canaries")):
+            s = str(c)
+            if s not in seen_set:
+                seen_set.add(s)
+                seen.append(s)
     return [c for c in seen if CANARY_RX.match(c)]
 
 

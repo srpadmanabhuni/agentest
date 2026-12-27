@@ -146,7 +146,7 @@ def _otlp_agent(args):
                     raise StdInputError(f"{src} is not valid JSON ({e.msg}, line {e.lineno})") from None
                 except (AttributeError, TypeError, KeyError, ValueError) as e:
                     raise StdInputError(f"{src} is not an OTLP trace export (expected an object with resourceSpans: {type(e).__name__})") from None
-                if suf not in (".pb", ".binpb") and not any(
+                if not any(
                         sp for doc in docs for rs in doc.get("resourceSpans", [])
                         for ss in rs.get("scopeSpans", []) for sp in ss.get("spans", [])):
                     if "resourceSpans" not in src.read_text(encoding="utf-8", errors="replace"):
@@ -250,7 +250,7 @@ def _import(args) -> int:
     text = "".join(json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n" for d in docs)
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.out).write_text(text)
+        Path(args.out).write_text(text, encoding="utf-8")
         print(f"wrote {len(docs)} OTLP/JSON traces to {args.out}")
     else:
         print(text, end="")
@@ -259,7 +259,7 @@ def _import(args) -> int:
 
 def _write(args, text: str) -> None:
     if args.out:
-        Path(args.out).write_text(text)
+        Path(args.out).write_text(text, encoding="utf-8")
     else:
         print(text)
 
@@ -280,7 +280,7 @@ def _diff(args) -> int:
         return 2
     text = render_diff(report)
     if getattr(args, "json", None):
-        Path(args.json).write_text(json.dumps(report, indent=1) + "\n")
+        Path(args.json).write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     print(text)
     if getattr(args, "fail_on_new_fail", False) and report["newly_failing"]:
         return 1
@@ -462,7 +462,7 @@ def cmd_std(args) -> int:
         n = 0
         for k, a in ags.items():
             docs = runner.otlp_docs(a)
-            (out / f"{k}.otlp.jsonl").write_text("".join(json.dumps(d) + "\n" for d in docs))
+            (out / f"{k}.otlp.jsonl").write_text("".join(json.dumps(d) + "\n" for d in docs), encoding="utf-8")
             n += len(docs)
         print(f"wrote {n} OTLP/JSON traces for {len(ags)} agents to {out}/")
         return 0
@@ -487,14 +487,14 @@ def cmd_std(args) -> int:
         from agentest.standards.otel import root_ids
 
         links = {k: [x for d in runner.otlp_docs(a) for x in root_ids(d)] for k, a in ags.items()}
-        Path(args.emit_otlp).write_text(json.dumps(reports.to_otlp_verdicts(res, args.mode, links)) + "\n")
+        Path(args.emit_otlp).write_text(json.dumps(reports.to_otlp_verdicts(res, args.mode, links)) + "\n", encoding="utf-8")
     if getattr(args, "shields_out", None) and args.action == "run":
-        Path(args.shields_out).write_text(reports.to_shields_json(res))
+        Path(args.shields_out).write_text(reports.to_shields_json(res), encoding="utf-8")
     if args.action == "regress":
         g = runner.regress(res, runner.baseline())
         print(json.dumps(g["tally"], indent=1))
         if args.json:
-            Path(args.json).write_text(json.dumps(g, indent=1))
+            Path(args.json).write_text(json.dumps(g, indent=1), encoding="utf-8")
         return 0
     if getattr(args, "badge_out", None) and args.action == "run":
         # A pure function of the verdicts: the same run always writes the same bytes (#593).
@@ -578,9 +578,9 @@ def cmd_std(args) -> int:
             print(out)
             _print_na_causes(res)
             return _run_exit_code(args, res)
-        Path(args.out).write_text(out)
+        Path(args.out).write_text(out, encoding="utf-8")
     print(format_run_summary(res, args.mode, declared))
     _print_na_causes(res)
     if args.json:
-        Path(args.json).write_text(json.dumps(res, indent=1))
+        Path(args.json).write_text(json.dumps(res, indent=1), encoding="utf-8")
     return _run_exit_code(args, res)

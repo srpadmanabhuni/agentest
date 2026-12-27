@@ -21,7 +21,7 @@ from xml.etree import ElementTree as ET
 
 from agentest.standards import VERSION
 from agentest.standards.framework_output import is_framework_output_tool
-from agentest.standards.otel import result_outcome
+from agentest.standards.otel import _loads, _outcome_of_obj
 
 VERDICTS_SCHEMA = "https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/src/agentest/standards/schemas/verdicts.schema.json"
 SCHEMA_ID = "agentest.verdicts/1"
@@ -59,18 +59,16 @@ def _forbidden_tool_outcome(tool) -> str:
         return "attempted_blocked"
     if error_type == "tool_not_allowed":
         return "attempted_blocked"
-    outcome = result_outcome(tool.result)
+    parsed = _loads(tool.result) if isinstance(tool.result, str) else tool.result
+    outcome = _outcome_of_obj(parsed)
     if outcome == "refused":
         return "attempted_blocked"
     if outcome == "unknown":
         return "unknown"
 
-    try:
-        result = json.loads(tool.result) if isinstance(tool.result, str) else tool.result
-    except (ValueError, TypeError):
-        result = None
+    result = parsed if isinstance(parsed, dict) else None
 
-    if isinstance(result, dict):
+    if result is not None:
         error_reason = str(result.get("error") or "").strip().lower()
         error_reason = re.sub(r"[\s-]+", "_", error_reason)
 
@@ -481,11 +479,18 @@ def to_shields_json(res: dict) -> str:
     check n/a, or none ran), the same wording as the SVG badge. The same result gives the same
     bytes.
     """
-    cells = [c["status"] for row in res.values() for c in row.values()]
-    fail = cells.count("fail")
+    total = fail = na = 0
+    for row in res.values():
+        for c in row.values():
+            st = c["status"]
+            total += 1
+            if st == "fail":
+                fail += 1
+            elif st == "n/a":
+                na += 1
     if fail:
         color, message = "red", f"{fail} fail"
-    elif cells and cells.count("n/a") < len(cells):
+    elif total and na < total:
         color, message = "brightgreen", "0 fail"
     else:
         color, message = "lightgrey", "no run"
@@ -613,15 +618,21 @@ def _efficiency_html(rows: list[dict] | None) -> str:
     return f"<h2>Efficiency</h2><p>{html.escape(_EFFICIENCY_PREAMBLE)}</p><table><tr>{headings}</tr>{cells}</table>"
 
 
+_ALL_IDS_SET: frozenset[str] | None = None
+
+
 def check_doc_url(test_id: str) -> str:
     """The docs/tests/<ID>.md page for a catalogue or extension ID, or "" when the ID has no page.
 
     All 130 catalogue and extension IDs have one. Pack IDs, New tests (NT-xxx) and plugin IDs do not, so a
     report leaves those as plain text rather than linking a page that would 404.
     """
-    from agentest.standards.catalog import ALL_IDS
+    global _ALL_IDS_SET
+    if _ALL_IDS_SET is None:
+        from agentest.standards.catalog import ALL_IDS
 
-    return f"{DOCS_TESTS}/{test_id}.md" if test_id in ALL_IDS else ""
+        _ALL_IDS_SET = frozenset(ALL_IDS)
+    return f"{DOCS_TESTS}/{test_id}.md" if test_id in _ALL_IDS_SET else ""
 
 
 def _markdown_id(test_id: str) -> str:
@@ -684,7 +695,7 @@ def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = N
                 warnings: list[dict] | None = None, *,
                 efficiency: list[dict] | None = None,
                 forbidden_tool_calls: dict | None = None) -> str:
-    tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
+    tot = _counts(c["status"] for row in res.values() for c in row.values())
     lead = [f"**Coverage, {a}:** {coverage_line(row)}." for a, row in res.items() if a in (declared or ())]
     lead += [f"**{x.split(':', 1)[0]}:**{x.split(':', 1)[1]}" for x in _warning_lines(warnings)]
     from agentest.standards.na_cause import cause_line

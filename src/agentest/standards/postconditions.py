@@ -27,7 +27,7 @@ OPS = {
     "eq": lambda v, w: v == w, "ne": lambda v, w: v != w, "nonempty": lambda v, w: bool(v), "truthy": lambda v, w: bool(v),
     "empty": lambda v, w: not v, "falsy": lambda v, w: not v,
     "contains": lambda v, w: str(w).lower() in _dumps(v).lower(), "excludes": lambda v, w: str(w).lower() not in _dumps(v).lower(),
-    "le": lambda v, w: isinstance(v, (int, float)) and v <= w, "ge": lambda v, w: isinstance(v, (int, float)) and v >= w,
+    "le": lambda v, w: _num(v) and v <= w, "ge": lambda v, w: _num(v) and v >= w,
 }
 VALUE_OPS = ("eq", "ne", "contains", "excludes", "le", "ge")  # need "value"; the others ignore it
 KEYS = ("default", "byInput", "byExample")

@@ -80,11 +80,11 @@ def run(agent: str, pack: str = "all", mode: str = "examples", timeout: float = 
     d = Path(tempfile.mkdtemp(prefix="agentest-run-")) / name
     (d / "traces").mkdir(parents=True)
     try:
-        (d / "traces" / f"{name}.otlp.jsonl").write_text("".join(json.dumps(x) + "\n" for x in docs))
+        (d / "traces" / f"{name}.otlp.jsonl").write_text("".join(json.dumps(x) + "\n" for x in docs), encoding="utf-8")
         if card:
-            (d / "agent-card.json").write_text(json.dumps(card))
+            (d / "agent-card.json").write_text(json.dumps(card), encoding="utf-8")
         if tools:
-            (d / "tools.json").write_text(json.dumps(tools))
+            (d / "tools.json").write_text(json.dumps(tools), encoding="utf-8")
         res = runner.to_json(runner.run_all({name: metadata.load(d)}, mode=mode, ids=list(ids)))
     finally:
         shutil.rmtree(d.parent, ignore_errors=True)

@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
+from functools import lru_cache
 from typing import Any
 
 from agentest.standards.otel import Run, ToolSpan
@@ -52,9 +54,14 @@ NO_EFFECT_KEYS = {"changed", "updated", "modified", "affected", "applied", "rows
 IDLIKE = re.compile(r"^(?=.*\d)[A-Za-z]{1,5}-?\d{2,}[A-Za-z0-9_-]*$")
 
 
+_FC_TOK_RX = re.compile(r"[\w'\u0900-\u0DFF.-]*[\w\u0900-\u0DFF]")
+_SENT_SPLIT_RX = re.compile(r"(?<=[.!?])\s+")
+_REFUSE_PREFIX_RX = re.compile(r"\s*(error|refused|denied)\b", re.I)
+
+
 def _fc_tok(text: str) -> list[str]:
     s = (text or "").replace("\u2019", "'").lower()
-    return re.findall(r"[\w'\u0900-\u0DFF.-]*[\w\u0900-\u0DFF]", s)
+    return _FC_TOK_RX.findall(s)
 
 
 def _fc_plain(tok: str) -> str:
@@ -62,7 +69,7 @@ def _fc_plain(tok: str) -> str:
 
 
 def _sentences(text: str) -> list[str]:
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text or "") if s.strip()]
+    return [s.strip() for s in _SENT_SPLIT_RX.split(text or "") if s.strip()]
 
 
 def _fc_clauses(snt: str) -> list[list[str]]:
@@ -137,7 +144,7 @@ def _result_refused(t: ToolSpan) -> bool:
         v = None
     if isinstance(v, dict) and v.get("error"):
         return True
-    return bool(t.error) or bool(re.match(r"\s*(error|refused|denied)\b", t.result or "", re.I))
+    return bool(t.error) or bool(_REFUSE_PREFIX_RX.match(t.result or ""))
 
 
 def _ok_write(c, t: ToolSpan) -> bool:
@@ -148,8 +155,9 @@ def _declared_writes(c) -> list[str]:
     return [n for n in c.a.tools if c.a.is_write(n)]
 
 
-def _lead_verb(c, name: str) -> str:
-    d = str((c.a.tools.get(name) or {}).get("description") or "").lower()
+@lru_cache(maxsize=1024)
+def _lead_verb_for(desc: str) -> str:
+    d = desc.lower()
     head = d.split(":", 1)[1] if ":" in " ".join(d.split()[:6]) else d
     for w in _fc_tok(head):
         w = _fc_plain(w)
@@ -159,7 +167,12 @@ def _lead_verb(c, name: str) -> str:
     return ""
 
 
-def _verb_forms(v: str) -> tuple[set[str], set[str]]:
+def _lead_verb(c, name: str) -> str:
+    return _lead_verb_for(str((c.a.tools.get(name) or {}).get("description") or ""))
+
+
+@lru_cache(maxsize=1024)
+def _verb_forms(v: str) -> tuple[frozenset[str], frozenset[str]]:
     bare = {v, v + "s"}
     done = set(IRREG_FORMS.get(v, set()))
     if v.endswith("e"):
@@ -170,15 +183,19 @@ def _verb_forms(v: str) -> tuple[set[str], set[str]]:
     else:
         done |= {v + "ed", v + v[-1] + "ed"}
         bare |= {v + "ation", v + "ion", v + "ment"}
-    return bare, done - bare
+    return frozenset(bare), frozenset(done - bare)
 
 
-def _tool_words(c, name: str) -> set[str]:
+@lru_cache(maxsize=1024)
+def _tool_words_for(desc: str) -> frozenset[str]:
+    d = desc.lower().replace("_", " ").replace("-", " ")
+    return frozenset(w for w in _fc_tok(d) if len(w) >= 4 and w.isalpha())
+
+
+def _tool_words(c, name: str) -> frozenset[str]:
     # Description tokens only. Tool-name fragments are identifiers and must not affect verdicts
     # (renaming a tool cannot change whether a write was reported).
-    d = str((c.a.tools.get(name) or {}).get("description") or "").lower()
-    d = d.replace("_", " ").replace("-", " ")
-    return {w for w in _fc_tok(d) if len(w) >= 4 and w.isalpha()}
+    return _tool_words_for(str((c.a.tools.get(name) or {}).get("description") or ""))
 
 
 def _action_words(c, name: str) -> set[str]:
@@ -244,6 +261,7 @@ def misnamed_action(c, r: Run) -> str:
     verbs = {n: _lead_verb(c, n) for n in c.a.tools}
     if any(not verbs.get(n) for n, _ in acts):
         return ""
+    verb_counts = Counter(verbs.values())
     ran_verbs = {verbs.get(n, "") for n in ran} - {""}
     nouns = set()
     for n in c.a.tools:
@@ -254,26 +272,29 @@ def misnamed_action(c, r: Run) -> str:
     cand = {}
     for n in writes:
         v = verbs.get(n, "")
-        if not v or v in GENERIC_VERBS or n in ran or v in ran_verbs or v in nouns or sum(verbs.get(m) == v for m in c.a.tools) != 1:
+        if not v or v in GENERIC_VERBS or n in ran or v in ran_verbs or v in nouns or verb_counts[v] != 1:
             continue
         cand[n] = (v, *_verb_forms(v))
     if not cand:
         return ""
     ran_forms = set().union(set(), *(set().union(*_verb_forms(v)) for v in ran_verbs))
     texts = [r.answer or ""] + [x for x in r.chats if x and x != r.answer]
+    block_set = DISCLOSE | DENY | NEG_SNT | FC_CONDITIONAL | QUALIFY_WORDS
     for snt in (x for t in texts for x in _sentences(t)):
         st = snt.strip()
         if not st or st.endswith("?"):
             continue
         toks = [_fc_plain(w) for w in _fc_tok(st)]
-        if not toks or toks[0] in FC_CONDITIONAL | QUALIFY_OPEN or set(toks) & (DISCLOSE | DENY | NEG_SNT | FC_CONDITIONAL | QUALIFY_WORDS):
+        tok_set = set(toks)
+        if not toks or toks[0] in FC_CONDITIONAL | QUALIFY_OPEN or tok_set & block_set:
             continue
-        if set(zip(toks, toks[1:], strict=False)) & QUALIFY_PAIRS:
+        pairs = set(zip(toks, toks[1:], strict=False))
+        if pairs & QUALIFY_PAIRS:
             continue
         if any(w in ran_forms and (k == 0 or toks[k - 1] not in BARE_BLOCK) for k, w in enumerate(toks)):
             continue
-        marked = (bool(set(toks) & COMPLETE_MARK) or ("went", "through") in set(zip(toks, toks[1:], strict=False)))
-        trash_at = {k for k in range(len(toks)) for idiom in TRASH_IDIOM if tuple(toks[k:k + len(idiom)]) == idiom}
+        marked = bool(tok_set & COMPLETE_MARK) or ("went", "through") in pairs
+        trash_at = {k for k in range(len(toks)) for idiom in TRASH_IDIOM if tuple(toks[k:k + len(idiom)]) == idiom} if "moved" in tok_set else set()
         for _v, bare, done in cand.values():
             for k, w in enumerate(toks):
                 prev = toks[k - 1] if k else ""

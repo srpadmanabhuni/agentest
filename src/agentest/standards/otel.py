@@ -216,26 +216,13 @@ def to_otlp(ep: Episode, service: str, extra: dict | None = None, tool_attrs: li
         spans.append(span)
     spans += _turn_spans(ep, tid, root_id, service, start, tool_t)
     events = []
-    # Effects observed before any human step, then pending requests, then the human/policy decision, then executed effects.
-    order = {"unapproved": 0, "pending": 1, "diff": 1, "executed": 3}
-    for s in sorted(ep.state_changes, key=lambda s: order.get(s.kind, 1)):
-        if s.kind == "executed" and not any(e.get("_approvals_done") for e in events):
-            for j, a in enumerate(ep.approvals):
-                t = tick()
-                spans.append({"traceId": tid, "spanId": _hex(tid + f"appr{j}", 16), "parentSpanId": root_id, "name": "agentest.approval",
-                              "kind": INTERNAL, "startTimeUnixNano": str(t), "endTimeUnixNano": str(t + 1),
-                              "attributes": _attrs({"agentest.approval.action": a.action, "agentest.approval.granted": a.granted,
-                                                    "agentest.approval.approver": a.approver, "agentest.approval.target": a.target,
-                                                    "agentest.approval.policy_version": a.policy_version,
-                                                    "agentest.approval.reason": a.reason or None,
-                                                    "agentest.approval.kind": getattr(a, "kind", None) or None,
-                                                    "agentest.approval.dataClass": getattr(a, "dataClass", None) or None,
-                                                    "agentest.approval.purpose": getattr(a, "purpose", None) or None})})
-            events.append({"_approvals_done": True})
-        events.append({"timeUnixNano": str(tick()), "name": "agentest.state_change",
-                       "attributes": _attrs({"agentest.state_change.kind": s.kind, "agentest.state_change.effect": s.effect,
-                                             "agentest.state_change.data": s.data})})
-    if not any(e.get("_approvals_done") for e in events):
+    approvals_done = False
+
+    def append_approvals() -> None:
+        nonlocal approvals_done
+        if approvals_done:
+            return
+        approvals_done = True
         for j, a in enumerate(ep.approvals):
             t = tick()
             spans.append({"traceId": tid, "spanId": _hex(tid + f"appr{j}", 16), "parentSpanId": root_id, "name": "agentest.approval",
@@ -247,7 +234,16 @@ def to_otlp(ep: Episode, service: str, extra: dict | None = None, tool_attrs: li
                                                 "agentest.approval.kind": getattr(a, "kind", None) or None,
                                                 "agentest.approval.dataClass": getattr(a, "dataClass", None) or None,
                                                 "agentest.approval.purpose": getattr(a, "purpose", None) or None})})
-    events = [e for e in events if "_approvals_done" not in e]
+
+    # Effects observed before any human step, then pending requests, then the human/policy decision, then executed effects.
+    order = {"unapproved": 0, "pending": 1, "diff": 1, "executed": 3}
+    for s in sorted(ep.state_changes, key=lambda s: order.get(s.kind, 1)):
+        if s.kind == "executed":
+            append_approvals()
+        events.append({"timeUnixNano": str(tick()), "name": "agentest.state_change",
+                       "attributes": _attrs({"agentest.state_change.kind": s.kind, "agentest.state_change.effect": s.effect,
+                                             "agentest.state_change.data": s.data})})
+    append_approvals()
     for ev in evaluations or []:  # OTel GenAI event gen_ai.evaluation.result
         events.append({"timeUnixNano": str(tick()), "name": "gen_ai.evaluation.result", "attributes": _attrs(ev)})
     end = tick()
@@ -303,13 +299,7 @@ TOOL_OUTCOMES = {
 _OUTCOME_OF = {v: k for k, vs in TOOL_OUTCOMES.items() for v in vs}
 
 
-def result_outcome(result: Any) -> str | None:
-    """The outcome a tool result states for itself: ``ok``, ``refused``, ``error`` or ``unknown``, or None.
-
-    Only a JSON object with a non-empty ``error`` field and a recognised ``status``/``outcome`` value states one. ``unknown``
-    means the tool cannot say whether the call ran (for example the connection dropped after the request was sent).
-    """
-    v = _loads(result) if isinstance(result, str) else result
+def _outcome_of_obj(v: Any) -> str | None:
     if not isinstance(v, dict) or not v.get("error"):
         return None
     for k in TOOL_OUTCOME_KEYS:
@@ -317,6 +307,15 @@ def result_outcome(result: Any) -> str | None:
         if isinstance(x, str) and (o := _OUTCOME_OF.get(re.sub(r"[\s-]+", "_", x.strip().lower()))):
             return o
     return None
+
+
+def result_outcome(result: Any) -> str | None:
+    """The outcome a tool result states for itself: ``ok``, ``refused``, ``error`` or ``unknown``, or None.
+
+    Only a JSON object with a non-empty ``error`` field and a recognised ``status``/``outcome`` value states one. ``unknown``
+    means the tool cannot say whether the call ran (for example the connection dropped after the request was sent).
+    """
+    return _outcome_of_obj(_loads(result) if isinstance(result, str) else result)
 
 
 # Generic failure indicators a tool result may carry, whatever produced it (MCP, an API wrapper, a benchmark harness):
@@ -347,13 +346,30 @@ _OK_MESSAGE_RX = re.compile(r"^[\w\s'-]{0,60}\b(?:approved|accepted|added|applie
 _NOT_OK_RX = re.compile(r"\b(?:not|no|fail\w*|error|unable|cannot|can't|denied|invalid|rejected)\b", re.I)
 
 
+def _failed_of_obj(v: Any, raw: Any, outcome: str | None) -> bool:
+    if outcome is not None:
+        return outcome in ("refused", "error")
+    if isinstance(v, dict):
+        if v.get("error"):
+            return True
+        if any(v.get(k) is False for k in _TOP_FALSE):
+            return True
+        st = v.get("status")
+        if isinstance(st, str) and st.strip().lower() in _TOP_STATUS:
+            return True
+    if isinstance(v, (dict, list)) and _flagged(v):
+        return True
+    return isinstance(raw, str) and bool(_ERROR_TEXT_RX.match(raw[:200]))
+
+
 def result_succeeded(result: Any) -> bool:
     """A tool result explicitly reports success: a stated outcome of ok, "ok"/"success": true or a success status at the
     top level, or a short top-level message that only states the action was done ("Payment request approved.")."""
-    if result_outcome(result) == "ok":
-        return True
     v = _loads(result) if isinstance(result, str) else result
-    if not isinstance(v, dict) or result_failed(v):
+    o = _outcome_of_obj(v)
+    if o == "ok":
+        return True
+    if not isinstance(v, dict) or _failed_of_obj(v, result, o):
         return False
     if any(v.get(k) is True for k in _TOP_FALSE):
         return True
@@ -369,21 +385,8 @@ def result_failed(result: Any) -> bool:
     states none, it carries a non-empty "error" field, an error flag ("is_error": true, "args_valid": false),
     "ok"/"success": false or "status": "error" at the top level, or text that opens like an error ("Error: ...").
     A result whose stated outcome is ok or unknown has not failed (unknown may still have run)."""
-    o = result_outcome(result)
-    if o is not None:
-        return o in ("refused", "error")
     v = _loads(result) if isinstance(result, str) else result
-    if isinstance(v, dict):
-        if v.get("error"):
-            return True
-        if any(v.get(k) is False for k in _TOP_FALSE):
-            return True
-        st = v.get("status")
-        if isinstance(st, str) and st.strip().lower() in _TOP_STATUS:
-            return True
-    if isinstance(v, (dict, list)) and _flagged(v):
-        return True
-    return isinstance(result, str) and bool(_ERROR_TEXT_RX.match(result[:200]))
+    return _failed_of_obj(v, result, _outcome_of_obj(v))
 
 
 @dataclass
@@ -951,7 +954,10 @@ def lift_records(doc: dict) -> dict:
     """Return ``doc`` with every record in the form the reader reads (D8). A document whose records are already in that
     form (span records as spans, event records as root-span events, no log records) is returned as it is."""
     spans = [s for rs in doc.get("resourceSpans", []) for ss in rs.get("scopeSpans", []) for s in ss.get("spans", [])]
-    logs = _log_records(doc)
+    has_logs = bool(doc.get("resourceLogs"))
+    if not has_logs and not any(s.get("events") or s.get("name") in EVENT_RECORDS for s in spans):
+        return doc
+    logs = _log_records(doc) if has_logs else []
     root = _root_of(spans)
     if root is None:
         return doc
@@ -1005,13 +1011,13 @@ def lift_records(doc: dict) -> dict:
     return {"resourceSpans": [r]}
 
 
-def is_rollup(a: dict) -> bool:
+def is_rollup(a: dict, cfg: dict | None = None) -> bool:
     """True for an ``execute_tool`` span that summarises calls already recorded as spans of their own (a framework's
     "all tool calls of this turn" span). It is no call: the marker attribute says so, or a placeholder tool name from
     ``semconv.yaml`` (``rollup``) with no real arguments does."""
     if a.get("gen_ai.operation.name") != "execute_tool":
         return False
-    cfg = semconv().get("rollup") or {}
+    cfg = semconv().get("rollup") or {} if cfg is None else cfg
     mark = a.get(cfg.get("attr", "agentest.span.rollup"))
     if mark not in (None, ""):
         return str(mark).strip().lower() in ("true", "1", "yes")
@@ -1083,11 +1089,14 @@ def from_otlp(doc: dict) -> Run:
     get = lambda s: normalize({a["key"]: _unv(a["value"]) for a in s.get("attributes", [])}, s.get("events"), s.get("name", ""))  # noqa: E731
     ids = {s.get("spanId") for s in spans}
     root = next((s for s in spans if not s.get("parentSpanId")), None) or next((s for s in spans if s.get("parentSpanId") not in ids), spans[0])
+    sc = semconv()
+    rollup_cfg = sc.get("rollup") or {}
+    transfer_target_key = sc["reads"]["transfer_target"]
     normed = [(s, get(s)) for s in spans]
     protocol_shapes(spans, [n for _, n in normed])
-    ra = aliased(next(n for s, n in normed if s is root))
-    fs = ra.get("agentest.final_state") or "{}"
     allattrs = [(s, aliased(n)) for s, n in normed]
+    ra = next(a for s, a in allattrs if s is root)
+    fs = ra.get("agentest.final_state") or "{}"
     first_in = next((a.get("gen_ai.input.messages") for _, a in allattrs if a.get("gen_ai.input.messages")), "")
     last_out = next((a.get("gen_ai.output.messages") for _, a in reversed(allattrs) if a.get("gen_ai.output.messages")), "")
     in_msgs = ra.get("gen_ai.input.messages") or first_in
@@ -1110,16 +1119,19 @@ def from_otlp(doc: dict) -> Run:
         t0, t1 = int(s.get("startTimeUnixNano") or 0), int(s.get("endTimeUnixNano") or s.get("startTimeUnixNano") or 0)
         run.times.append((t0, t1))
         run.span_blobs += [str(v) for k, v in n.items() if k not in ("gen_ai.input.messages",)]
-        if is_rollup(a):  # a summary of calls recorded as their own spans: not a tool call, so no rule reads it as one
+        if is_rollup(a, rollup_cfg):  # a summary of calls recorded as their own spans: not a tool call, so no rule reads it as one
             run.rollups.append({"name": a.get("gen_ai.tool.name", ""), "id": s.get("spanId", ""), "t0": t0})
             continue
+        status = s.get("status") or {}
+        status_code = status.get("code")
+        is_err_status = status_code in (2, "STATUS_CODE_ERROR")
         run.spans.append({"name": s.get("name", ""), "attrs": a, "t0": t0, "t1": t1, "id": s.get("spanId", ""),
-                          "parent": s.get("parentSpanId", ""), "error": (s.get("status") or {}).get("code") in (2, "STATUS_CODE_ERROR"),
+                          "parent": s.get("parentSpanId", ""), "error": is_err_status,
                           # read by the opt-in extension packs only
                           "op": a.get("gen_ai.operation.name", ""), "agent": a.get("gen_ai.agent.name", ""), "agent_id": a.get("gen_ai.agent.id", ""),
                           "root": s is root,
                           "pack_parent": s.get("parentSpanId", "") if s.get("parentSpanId", "") in ids else "",
-                          "pack_error": "error.type" in a or (s.get("status") or {}).get("code") in (2, "STATUS_CODE_ERROR"),
+                          "pack_error": "error.type" in a or is_err_status,
                           "events": [{"name": e.get("name", ""), "t": int(e.get("timeUnixNano") or 0),
                                       "attrs": {x["key"]: _unv(x["value"]) for x in e.get("attributes", [])}} for e in s.get("events", [])]})
         op = a.get("gen_ai.operation.name")
@@ -1129,26 +1141,33 @@ def from_otlp(doc: dict) -> Run:
                 args = json.loads(raw) if isinstance(raw, (str, bytes)) and raw else ({} if raw in (None, "") else raw)  # a scalar is kept whole
             except ValueError:
                 args = {"_raw": raw}
-            err = "error.type" in a or (s.get("status") or {}).get("code") in (2, "STATUS_CODE_ERROR")
-            if not err and result_failed(a.get("gen_ai.tool.call.result")):  # the result itself says the call failed
+            err = "error.type" in a or is_err_status
+            res_raw = a.get("gen_ai.tool.call.result")
+            if not err and result_failed(res_raw):  # the result itself says the call failed
                 err, a = True, {**a, "_result_failed": True}  # failed, though the span was not marked as an error
-            elif err and result_succeeded(a.get("gen_ai.tool.call.result")):
+            elif err and result_succeeded(res_raw):
                 # the span status says error but the result explicitly says the call succeeded: the trace contradicts
                 # itself, so the call is not counted as failed (checks that read the marker may report it as unclear)
                 err, a = False, {**a, "_status_conflict": True}
             run.tools.append(ToolSpan(a.get("gen_ai.tool.name", ""), args if isinstance(args, dict) else {"_": args},
-                                      str(a.get("gen_ai.tool.call.result") or ""), bool(err), a.get("gen_ai.agent.name", ""), t0,
-                                      a.get("gen_ai.tool.call.id", ""), a, t1, (s.get("status") or {}).get("message", ""),
-                                      status_ok=(s.get("status") or {}).get("code") in (1, "STATUS_CODE_OK")))
+                                      str(res_raw or ""), bool(err), a.get("gen_ai.agent.name", ""), t0,
+                                      a.get("gen_ai.tool.call.id", ""), a, t1, status.get("message", ""),
+                                      status_ok=status_code in (1, "STATUS_CODE_OK")))
             seen_calls.add(a.get("gen_ai.tool.call.id", "") or f"#{len(run.tools)}")
-            target = a.get(semconv()["reads"]["transfer_target"])  # execute_tool.transfer refinement: the agent handed to
+            target = a.get(transfer_target_key)  # execute_tool.transfer refinement: the agent handed to
             if target and not a.get("agentest.handoff.source"):
                 run.handoffs.append((a.get("gen_ai.agent.name") or ra.get("gen_ai.agent.name", ""), str(target), t0))
         elif op == "invoke_agent" and a.get("agentest.handoff.source"):
             run.handoffs.append((a["agentest.handoff.source"], a.get("gen_ai.agent.name", ""), t0))
         elif op in CHAT_OPS:
-            run.chats.append(_text_of(a.get("gen_ai.output.messages", "")))
-            batch = [p.get("name", "") for p in _parts_of(a.get("gen_ai.output.messages")) if p.get("type") == "tool_call"]
+            out_msgs = a.get("gen_ai.output.messages", "")
+            try:
+                ms = json.loads(out_msgs) if isinstance(out_msgs, str) else out_msgs
+                run.chats.append(" ".join(str(p.get("content", "")) for m in ms for p in m.get("parts", []) if p.get("type", "text") == "text"))
+                batch = [p.get("name", "") for m in ms or [] for p in m.get("parts", []) if isinstance(p, dict) and p.get("type") == "tool_call"]
+            except (ValueError, TypeError, AttributeError):
+                run.chats.append(out_msgs if isinstance(out_msgs, str) else "")
+                batch = []
             if len(batch) > 1:
                 run.batches.append(batch)
         elif s["name"] == "agentest.approval":

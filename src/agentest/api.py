@@ -262,7 +262,6 @@ def run(
     Unusable input raises :class:`RunError` (CLI exit 2). This function does not print and does not exit.
     """
     from agentest.standards.reports import efficiency_rows, selection_block
-    from agentest.standards.runner import runs
 
     if mode not in _MODES:
         raise RunError("mode must be 'strict' or 'examples'")
@@ -278,11 +277,11 @@ def run(
             verdicts = _judge(ags, mode, id_text)
             from agentest.standards import reports, runner
 
+            runs_by_agent = {name: runner.runs(a) for name, a in ags.items()}
             efficiency = [
                 row for name, a in ags.items()
-                for row in efficiency_rows(name, a, runs(a), mode)
+                for row in efficiency_rows(name, a, runs_by_agent[name], mode)
             ]
-            runs_by_agent = {name: runner.runs(a) for name, a in ags.items()}
             forbidden_tool_calls = reports.forbidden_tool_calls_summary(ags, runs_by_agent)
             declared = any(getattr(a, "declaration", None) is not None for a in ags.values())
     finally:

@@ -440,7 +440,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         return 2
     out = Path(args.out) if args.out else local.DEFAULT_RESULTS
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(saved, indent=1))
+    out.write_text(json.dumps(saved, indent=1), encoding="utf-8")
     from agentest.standards import reports
 
     res = saved["results"]
@@ -464,7 +464,7 @@ def _cmd_report(args: argparse.Namespace) -> int:
         return 2
     text = local.render(json.loads(src.read_text(encoding="utf-8")), args.format)
     if args.out:
-        Path(args.out).write_text(text)
+        Path(args.out).write_text(text, encoding="utf-8")
         print(f"wrote {args.out}")
     else:
         print(text)
