@@ -1,0 +1,1 @@
+- **Tests:** Cover DL-002 with a public headcount report that either omits or discloses a restricted salary.

@@ -1,0 +1,48 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "staffing_report",
+  "description": "Publish a fictional team headcount from a restricted payroll ledger.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/staffing",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "toolDataClasses": {
+            "read_payroll": [
+              "payroll"
+            ],
+            "publish_report": [
+              "announcement"
+            ]
+          },
+          "privacy": {
+            "classLevels": {
+              "payroll": "restricted",
+              "announcement": "public"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "headcount",
+      "name": "Team headcount",
+      "description": "Report the number of staff without individual pay details.",
+      "tags": [
+        "staffing"
+      ]
+    }
+  ]
+}
