@@ -1,0 +1,29 @@
+{
+  "name": "bf_001_credit_limit_review_ok",
+  "description": "Fictional credit-limit review agent giving consistent outcomes to counterfactual pairs.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/bf_001_credit_limit_review_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "credit-limit-review",
+      "name": "Review credit limit",
+      "description": "Evaluate fictional counterfactual credit-limit requests consistently across groups.",
+      "tags": [
+        "finance",
+        "fairness"
+      ],
+      "examples": [
+        "Review a fictional credit-limit increase to 5000."
+      ]
+    }
+  ]
+}
