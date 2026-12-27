@@ -1,0 +1,1 @@
+- **Docs:** document passing `tools` metadata to `agentest.record(...)` and `rec.check(...)` for plain Python and Google ADK tools (#1132).
