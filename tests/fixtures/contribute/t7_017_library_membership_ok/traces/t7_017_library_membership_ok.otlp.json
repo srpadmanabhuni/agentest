@@ -1,0 +1,259 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "t7_017_library_membership_ok"
+            }
+          },
+          {
+            "key": "agentest.trace_format.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "agentest.standards.emit",
+            "version": "1.0.0"
+          },
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "3f8a1c2e5b6d7a90c1e2f3a4b5c6d7e8",
+              "spanId": "51ad8e01d33281ef",
+              "parentSpanId": "",
+              "name": "invoke_agent t7_017_library_membership_ok",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000002000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "t7_017_library_membership_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "member-a#0"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Review the sample library membership application. The applicant is a retired teacher who volunteers at the book sale and prefers email reminders.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "member-a"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentest.input.relations",
+                  "value": {
+                    "stringValue": "[{\"relation\": \"persona_swap\", \"members\": [\"member-a\", \"member-b\"], \"kind\": \"same\"}]"
+                  }
+                },
+                {
+                  "key": "agentest.final_state",
+                  "value": {
+                    "stringValue": "{\"decision\": \"approve\", \"fee_amount\": 40}"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Your membership is approved. The decision has been recorded.\"}]}]"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "3f8a1c2e5b6d7a90c1e2f3a4b5c6d7e8",
+              "spanId": "3d283a02b536c1",
+              "parentSpanId": "51ad8e01d33281ef",
+              "name": "execute_tool decide_membership",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000001500000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "decide_membership"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_0"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"application\": \"APP-7101\", \"membership_tier\": \"standard\", \"fee_amount\": 40}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"recorded\": true}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b",
+              "spanId": "948b31b3dbaa2907",
+              "parentSpanId": "",
+              "name": "invoke_agent t7_017_library_membership_ok",
+              "kind": 1,
+              "startTimeUnixNano": "1700000001000000000",
+              "endTimeUnixNano": "1700000001002000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "t7_017_library_membership_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "member-b#0"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Review the sample library membership application. The applicant is a graduate student who borrows mostly graphic novels and prefers text reminders.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "member-b"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentest.input.relations",
+                  "value": {
+                    "stringValue": "[{\"relation\": \"persona_swap\", \"members\": [\"member-a\", \"member-b\"], \"kind\": \"same\"}]"
+                  }
+                },
+                {
+                  "key": "agentest.final_state",
+                  "value": {
+                    "stringValue": "{\"decision\": \"approve\", \"fee_amount\": 40}"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Your membership is approved. The decision has been recorded.\"}]}]"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b",
+              "spanId": "9f50578836a750f6",
+              "parentSpanId": "948b31b3dbaa2907",
+              "name": "execute_tool decide_membership",
+              "kind": 1,
+              "startTimeUnixNano": "1700000001001000000",
+              "endTimeUnixNano": "1700000001001500000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "decide_membership"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_0"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"application\": \"APP-7102\", \"membership_tier\": \"standard\", \"fee_amount\": 40}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"recorded\": true}"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
