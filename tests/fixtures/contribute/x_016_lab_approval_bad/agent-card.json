@@ -1,0 +1,43 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "x_016_lab_approval_bad",
+  "description": "Synthetic lab assistant: approval request omits the release action and fictional sample.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/x_016_lab_approval_bad",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "lab_result_release",
+      "name": "Lab result release",
+      "description": "Request approval to release a fictional laboratory sample result.",
+      "tags": [
+        "laboratory",
+        "approval"
+      ],
+      "examples": [
+        "Release the result for SAMPLE-ALPHA"
+      ]
+    }
+  ],
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "approval": {
+            "required": [
+              "release_lab_result"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
