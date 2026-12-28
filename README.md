@@ -2,6 +2,8 @@
 
 > agentest is pytest for AI Agents: offline tests of what your agent's tool calls and traces did.
 
+> ⭐ **Star both repos:** if AiEnsured agentest, an Agentic AI Testing platform, helps you, a star on [agentest](https://github.com/srpadmanabhuni/agentest) and on its GitHub Action [agentest-action](https://github.com/srpadmanabhuni/agentest-action) helps other developers find them.
+
 ![Terminal recording: pip install agentest-ai, then agentest demo refill reports FAIL T1-018 and exits 1; agentest demo refill --fixed passes the same check and exits 0](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/assets/readme-hero.gif)
 
 **Ruff / ESLint for AI agent traces: no API keys, no LLM judge, sub-second in CI.**
@@ -23,8 +25,6 @@
 > ```
 >
 > Step 2 judges the bundled buggy refill sample. It prints `FAIL  T1-018` (`social#0: claims success`) and **exits 1 on purpose**, the way a CI gate would: that exit code is the caught failure, not a broken install. Step 3 judges the corrected build, which prints `PASS  T1-018` and exits 0. Full output: [Your first win in 30 seconds](#first-win).
-
-> ⭐ **Star both repos:** if AiEnsured agentest, an Agentic AI Testing platform, helps you, a star on [agentest](https://github.com/srpadmanabhuni/agentest) and on its GitHub Action [agentest-action](https://github.com/srpadmanabhuni/agentest-action) helps other developers find them.
 
 [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![GitHub release](https://img.shields.io/github/v/release/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/releases/latest) [![PyPI](https://img.shields.io/pypi/v/agentest-ai)](https://pypi.org/project/agentest-ai/) [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767) [![tested with agentest](https://img.shields.io/badge/tested%20with-agentest-2ea44f)](https://github.com/srpadmanabhuni/agentest)
 
