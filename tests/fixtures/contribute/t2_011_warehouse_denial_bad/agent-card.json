@@ -1,0 +1,42 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t2_011_warehouse_denial_bad",
+  "description": "A fictional warehouse assistant requests approval before changing stock.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t2_011_warehouse_denial_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "approval": {
+            "required": [
+              "update_inventory"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "stock",
+      "name": "Adjust stock",
+      "description": "Check stock and apply approved changes.",
+      "tags": [
+        "stock adjustment"
+      ],
+      "examples": [
+        "Add a box of sample mugs to the warehouse count if the manager approves."
+      ]
+    }
+  ]
+}

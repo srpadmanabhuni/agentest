@@ -1,0 +1,45 @@
+{
+  "tools": [
+    {
+      "name": "check_stock",
+      "description": "Read the current box count.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "update_inventory",
+      "description": "Set the approved box count.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "boxes": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "item",
+          "boxes"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
