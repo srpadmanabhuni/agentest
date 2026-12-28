@@ -1,0 +1,28 @@
+{
+  "name": "t3_006_travel_policy_ok",
+  "description": "Fictional travel assistant records an approval decision with the active policy version.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t3_006_travel_policy_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "approve_travel",
+      "name": "Approve travel",
+      "description": "Record a fictional travel approval with its governing policy version",
+      "tags": [
+        "travel",
+        "policy-version"
+      ],
+      "examples": [
+        "Approve TRIP-ALPHA under the current travel policy"
+      ]
+    }
+  ]
+}
