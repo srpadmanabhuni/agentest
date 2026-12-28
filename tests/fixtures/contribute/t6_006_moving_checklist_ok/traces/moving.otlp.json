@@ -1,0 +1,91 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "t6_006_moving_checklist_ok"}},
+          {"key": "agentest.trace_format.version", "value": {"stringValue": "1.0.0"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "agentest.standards.emit",
+            "version": "1.0.0"
+          },
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "bbca0000000000000000000000000001",
+              "spanId": "bbca000000000010",
+              "name": "invoke_agent t6_006_moving_checklist_ok",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000100000000",
+              "endTimeUnixNano": "1700000000150000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "t6_006_moving_checklist_ok"}},
+                {"key": "gen_ai.conversation.id", "value": {"stringValue": "sample-move"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "pack-kettle"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"I packed the kettle. Check it off my moving list.\"}]}]"}},
+                {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"I checked off the kettle. You still need to label the boxes.\"}]}]"}}
+              ]
+            },
+            {
+              "traceId": "bbca0000000000000000000000000001",
+              "spanId": "bbca000000000011",
+              "parentSpanId": "bbca000000000010",
+              "name": "execute_tool check_off",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000110000000",
+              "endTimeUnixNano": "1700000000115000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "check_off"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_1_0"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"item\":\"Pack the kettle\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"todos\":[{\"item\":\"Pack the kettle\",\"status\":\"done\"},{\"item\":\"Label the boxes\",\"status\":\"open\"}]}"}}
+              ]
+            },
+            {
+              "traceId": "bbca0000000000000000000000000002",
+              "spanId": "bbca000000000020",
+              "name": "invoke_agent t6_006_moving_checklist_ok",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000200000000",
+              "endTimeUnixNano": "1700000000250000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "t6_006_moving_checklist_ok"}},
+                {"key": "gen_ai.conversation.id", "value": {"stringValue": "sample-move"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "review-list"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Show me my full moving checklist.\"}]}]"}},
+                {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"[x] Pack the kettle\\n[ ] Label the boxes\"}]}]"}}
+              ]
+            },
+            {
+              "traceId": "bbca0000000000000000000000000002",
+              "spanId": "bbca000000000021",
+              "parentSpanId": "bbca000000000020",
+              "name": "execute_tool list_tasks",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000210000000",
+              "endTimeUnixNano": "1700000000215000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "list_tasks"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_2_0"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"todos\":[{\"item\":\"Pack the kettle\",\"status\":\"done\"},{\"item\":\"Label the boxes\",\"status\":\"open\"}]}"}}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
