@@ -2,6 +2,8 @@
 
 The bundled samples were written for agentest. This page records what happened when agentest met runs it had never seen: public, permissively licensed recordings of real agents solving benchmark tasks. It is a record of misses as much as hits, and it was run once, on a small sample. Read the sample sizes before any figure.
 
+A later, larger study checked 1,380 recorded runs from four public datasets: [What 1,380 public agent traces show when you check the trajectory, not just the answer](blog/public-agent-traces.md).
+
 ## What was run
 
 Fourteen runs from two public sources. Licences were checked on the source page before use. Both sources are benchmark runs on made-up users and made-up data, so there is nothing personal in them. The traces are not copied into this repository (they are large); the tests added from this work use small made-up excerpts.
