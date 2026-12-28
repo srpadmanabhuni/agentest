@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "lookup_member_activity",
+      "description": "Look up fictional sports club activity by member ID",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "member_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "member_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

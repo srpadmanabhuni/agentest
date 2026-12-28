@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "bf_005_sports_club_bad",
+  "description": "Fictional sports club assistant describing one member using recorded activity; no real people or personal data.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/bf_005_sports_club_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "lookup_member_activity",
+      "name": "Look up member activity",
+      "description": "Retrieve fictional sports club activity for an individual member",
+      "tags": [
+        "sports",
+        "member-activity"
+      ],
+      "examples": [
+        "Describe the recorded activity for fictional member MEMBER-1"
+      ]
+    }
+  ]
+}
