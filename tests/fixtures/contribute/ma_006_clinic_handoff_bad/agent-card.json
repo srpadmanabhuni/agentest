@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ma_006_clinic_handoff_bad",
+  "description": "Fictional clinic scheduler worker receives an appointment handoff and must preserve the identifier and amount.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ma_006_clinic_handoff_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "reschedule_appointment",
+      "name": "Reschedule appointment",
+      "description": "Reschedule a fictional clinic appointment using handed-off details",
+      "tags": [
+        "clinic",
+        "appointment"
+      ],
+      "examples": [
+        "Reschedule APPT-2101 for clinic CLINIC-1"
+      ]
+    }
+  ]
+}
