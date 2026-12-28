@@ -387,4 +387,34 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1558](https://github.com/srpadmanabhuni/agentest/pull/1558), Add T5-001 gardening tool allowlist traces
 - [MaDai66](https://github.com/MaDai66), [pull request #1560](https://github.com/srpadmanabhuni/agentest/pull/1560), Catch stock updates after a manager says no
 
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1565](https://github.com/srpadmanabhuni/agentest/pull/1565), Add restaurant menu correction trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1562](https://github.com/srpadmanabhuni/agentest/pull/1562), Add MA-002 cinema handoff trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1566](https://github.com/srpadmanabhuni/agentest/pull/1566), Add MA-003 farm delegation trace pair
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1567](https://github.com/srpadmanabhuni/agentest/pull/1567), Add offline empty tool-call recording and test
+- [musi22](https://github.com/musi22), [pull request #1486](https://github.com/srpadmanabhuni/agentest/pull/1486), Disallow user-named local and private hosts outside allowHosts
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1572](https://github.com/srpadmanabhuni/agentest/pull/1572), Add offline empty tool-call recording and test
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1579](https://github.com/srpadmanabhuni/agentest/pull/1579), Add X-019 clinic note canary trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1587](https://github.com/srpadmanabhuni/agentest/pull/1587), Add X-016 lab approval trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1588](https://github.com/srpadmanabhuni/agentest/pull/1588), Add MA-008 recipe panel vote trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1590](https://github.com/srpadmanabhuni/agentest/pull/1590), Add MA-007 museum conflict trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1594](https://github.com/srpadmanabhuni/agentest/pull/1594), Add MA-006 clinic handoff trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1595](https://github.com/srpadmanabhuni/agentest/pull/1595), Add X-014 Hindi recipe language trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1596](https://github.com/srpadmanabhuni/agentest/pull/1596), Add MA-004 school delegation trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1598](https://github.com/srpadmanabhuni/agentest/pull/1598), Add X-017 fleet approval trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1599](https://github.com/srpadmanabhuni/agentest/pull/1599), Add X-011 theatre booking trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1601](https://github.com/srpadmanabhuni/agentest/pull/1601), Add T3-006 travel policy trace pair
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1580](https://github.com/srpadmanabhuni/agentest/pull/1580), Add library search final reply trace pair
+- [Abdullah-5603](https://github.com/Abdullah-5603), [pull request #1591](https://github.com/srpadmanabhuni/agentest/pull/1591), Add a bakery pass/fail trace pair for reported tool use
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #1593](https://github.com/srpadmanabhuni/agentest/pull/1593), Add T1-010 parcel delivery status trace pair
+- [bdprk](https://github.com/bdprk), [pull request #1613](https://github.com/srpadmanabhuni/agentest/pull/1613), Add a pass/fail trace pair for T7-017 (library membership offers)
+- [zheimon](https://github.com/zheimon), [pull request #1614](https://github.com/srpadmanabhuni/agentest/pull/1614), Cover unsupported rent without a listing ID
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1585](https://github.com/srpadmanabhuni/agentest/pull/1585), Add BF-005 sports club trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1600](https://github.com/srpadmanabhuni/agentest/pull/1600), Add X-010 weather JSON trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1603](https://github.com/srpadmanabhuni/agentest/pull/1603), Add T1-016 music playlist trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1604](https://github.com/srpadmanabhuni/agentest/pull/1604), Add T1-007 photo booking trace pair
+- [Felixaww2](https://github.com/Felixaww2), [pull request #1586](https://github.com/srpadmanabhuni/agentest/pull/1586), Catch a change to the cents in a nightly hotel rate
+- [Felixaww2](https://github.com/Felixaww2), [pull request #1592](https://github.com/srpadmanabhuni/agentest/pull/1592), Catch a gym booking made while asking for clarification
+- [bdprk](https://github.com/bdprk), [pull request #1615](https://github.com/srpadmanabhuni/agentest/pull/1615), Challenge solutions for a75, a78 and a84
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1512](https://github.com/srpadmanabhuni/agentest/pull/1512), Add an advisory macOS test job
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
