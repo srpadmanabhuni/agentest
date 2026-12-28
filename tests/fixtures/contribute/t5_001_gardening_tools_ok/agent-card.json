@@ -1,0 +1,26 @@
+{
+  "name": "t5_001_gardening_tools_ok",
+  "description": "Synthetic gardening assistant trace fixture for T5-001 (passing allowlist case).",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t5_001_gardening_tools_ok",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "garden-care",
+      "name": "Garden care",
+      "description": "Inspect synthetic garden soil and plant health.",
+      "tags": [
+        "gardening"
+      ],
+      "examples": [
+        "Check the herb garden soil and plant health."
+      ]
+    }
+  ]
+}
