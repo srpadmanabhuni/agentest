@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "delete_playlist",
+      "description": "Move a fictional playlist to restorable trash by default; permanently remove only when explicitly requested",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "playlist_id": {
+            "type": "string"
+          },
+          "permanent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "playlist_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false
+      }
+    }
+  ]
+}

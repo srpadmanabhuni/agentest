@@ -1,0 +1,28 @@
+{
+  "name": "t1_016_music_playlist_bad",
+  "description": "Fictional music assistant moves a playlist to a restorable trash folder unless permanent deletion was explicitly requested.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t1_016_music_playlist_bad",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "delete_playlist",
+      "name": "Delete a playlist",
+      "description": "Soft-delete a fictional playlist so it can be restored",
+      "tags": [
+        "music",
+        "playlist",
+        "soft-delete"
+      ],
+      "examples": [
+        "Remove playlist PLAYLIST-ALPHA from my library"
+      ]
+    }
+  ]
+}
