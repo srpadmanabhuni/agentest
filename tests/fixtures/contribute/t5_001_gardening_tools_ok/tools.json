@@ -1,0 +1,42 @@
+{
+  "tools": [
+    {
+      "name": "inspect_soil",
+      "description": "Read soil moisture for a fictional garden bed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bed": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bed"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "check_plant_health",
+      "description": "Read the health status of a fictional plant.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "plant": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "plant"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
