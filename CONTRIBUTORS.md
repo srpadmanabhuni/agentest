@@ -367,4 +367,16 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 
 - [Arxiel](https://github.com/Arxiel), [pull request #1533](https://github.com/srpadmanabhuni/agentest/pull/1533), Add n/a test case for T5-001 when tools.json is missing
 
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1531](https://github.com/srpadmanabhuni/agentest/pull/1531), Add handoff context trace pair
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1509](https://github.com/srpadmanabhuni/agentest/pull/1509), Add real-estate empty search trace pair
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1508](https://github.com/srpadmanabhuni/agentest/pull/1508), Add telehealth pharmacy PHI routing trace pair
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #1463](https://github.com/srpadmanabhuni/agentest/pull/1463), Ignore echoed IDs and unrecorded inputs
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #1501](https://github.com/srpadmanabhuni/agentest/pull/1501), Fix MA-013 so an early escalation cannot mask later worker failures
+- [musi22](https://github.com/musi22), [pull request #1534](https://github.com/srpadmanabhuni/agentest/pull/1534), Document passing tools metadata to record and check
+- [bashmohandes-ahmed](https://github.com/bashmohandes-ahmed), [pull request #1535](https://github.com/srpadmanabhuni/agentest/pull/1535), Add a second-domain pass/fail trace pair for T5-013 (event seating)
+- [minlee95333](https://github.com/minlee95333), [pull request #1536](https://github.com/srpadmanabhuni/agentest/pull/1536), Add a second-domain pass/fail trace pair for MA-009 (restaurant sub-agent failure disclosure)
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #1537](https://github.com/srpadmanabhuni/agentest/pull/1537), Add T1-004 school-notices trace pair
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1538](https://github.com/srpadmanabhuni/agentest/pull/1538), Cover runs without tool calls
+- [bdprk](https://github.com/bdprk), [pull request #1540](https://github.com/srpadmanabhuni/agentest/pull/1540), Add a second-domain pass/fail trace pair for T2-002 (archive backup)
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
