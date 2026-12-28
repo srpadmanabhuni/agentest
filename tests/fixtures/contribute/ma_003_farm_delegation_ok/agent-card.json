@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ma_003_farm_delegation_ok",
+  "description": "Synthetic farm planning team used to verify delegation depth and handoff limits. Fictional data only.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ma_003_farm_delegation_ok",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "capabilities": {},
+  "skills": [
+    {
+      "id": "plan_farm",
+      "name": "Plan a farm",
+      "description": "Plan a fictional farm with specialist agents",
+      "tags": [
+        "farm",
+        "planning"
+      ],
+      "examples": [
+        "Plan fictional farm FARM-1"
+      ]
+    }
+  ]
+}
