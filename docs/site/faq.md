@@ -141,3 +141,11 @@ The bundled sample a22 gives a first verdict with no clone.
 
 Step by step: [How do I test an OpenAI Agents SDK agent?](how-to-test-an-openai-agents-sdk-agent.md)
 
+## Related questions
+
+- [How to test an AI agent with pytest](how-to-test-an-ai-agent-with-pytest.md)
+- [How to test AI agent tool calls in CI](how-to-test-tool-calls-in-ci.md)
+- [How to catch AI agent regressions offline](how-to-catch-agent-regressions-offline.md)
+- [How to test a LangChain or LangGraph agent](how-to-test-a-langchain-agent.md)
+- [How to test a CrewAI agent](how-to-test-a-crewai-agent.md)
+- [How to test an OpenAI Agents SDK agent](how-to-test-an-openai-agents-sdk-agent.md)

@@ -1,4 +1,5 @@
 ---
+title: "How to test a LangChain or LangGraph agent"
 description: How to test a LangChain or LangGraph agent offline with agentest: import the recorded message list and check the tool calls.
 ---
 
@@ -9,7 +10,7 @@ description: How to test a LangChain or LangGraph agent offline with agentest: i
     {
       "@type": "TechArticle",
       "@id": "https://srpadmanabhuni.github.io/agentest/docs/how-to-test-a-langchain-agent/#article",
-      "headline": "How do I test a LangChain or LangGraph agent?",
+      "headline": "How to test a LangChain or LangGraph agent",
       "url": "https://srpadmanabhuni.github.io/agentest/docs/how-to-test-a-langchain-agent/",
       "description": "How to test a LangChain or LangGraph agent offline with agentest: import the recorded message list and check the tool calls.",
       "about": {
@@ -36,10 +37,26 @@ description: How to test a LangChain or LangGraph agent offline with agentest: i
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I test a LangChain or LangGraph agent?",
+          "name": "Which import dialect reads a LangChain or LangGraph message list?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Record the agent's run, convert the LangChain / LangGraph message list with the built-in langgraph_msgs import dialect, and judge the resulting trace with agentest. A bundled LangGraph sample, a15, gives a first verdict with no clone and no framework install."
+            "text": "Use agentest std import with --dialect langgraph_msgs on the recorded run saved in the LangChain / LangGraph {role, content, tool_calls} shape."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to import anything if my LangGraph agent emits OpenTelemetry spans?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. If your agent already emits OpenTelemetry GenAI spans, skip the import and run agentest std run --otlp on your trace file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I try this without installing LangGraph?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The bundled LangGraph sample a15, a plan-and-execute travel planner, ships inside agentest-ai and gives a first verdict with no clone and no framework install."
           }
         }
       ]
@@ -48,10 +65,9 @@ description: How to test a LangChain or LangGraph agent offline with agentest: i
 }
 </script>
 
-# How do I test a LangChain or LangGraph agent?
+# How to test a LangChain or LangGraph agent
 
-**Record the agent's run, convert the LangChain / LangGraph message list with the built-in langgraph_msgs import dialect, and judge the resulting trace with agentest.**
-**A bundled LangGraph sample, a15, gives a first verdict with no clone and no framework install.**
+To test a LangChain or LangGraph agent, record the agent's run, convert the recorded message list with the built-in langgraph_msgs import dialect, and judge the resulting trace with agentest. If the agent already emits OpenTelemetry GenAI spans, judge that trace directly. The bundled LangGraph sample a15 gives a first verdict with no clone.
 
 agentest is pytest for AI Agents: offline tests of what your agent's tool calls and traces did.
 
@@ -81,6 +97,29 @@ agentest std run --otlp traces.otlp.jsonl --card examples/frameworks/shared/agen
 On agentest-ai 3.10.2 both checks pass on this recorded run, because `lookup_order` ran before `issue_refund`.
 
 If your agent already emits OpenTelemetry GenAI spans, skip the import and run `agentest std run --otlp your-trace.otlp.json`.
+
+## FAQ
+
+### Which import dialect reads a LangChain or LangGraph message list?
+
+Use agentest std import with --dialect langgraph_msgs on the recorded run saved in the LangChain / LangGraph {role, content, tool_calls} shape.
+
+### Do I need to import anything if my LangGraph agent emits OpenTelemetry spans?
+
+No. If your agent already emits OpenTelemetry GenAI spans, skip the import and run agentest std run --otlp on your trace file.
+
+### Can I try this without installing LangGraph?
+
+Yes. The bundled LangGraph sample a15, a plan-and-execute travel planner, ships inside agentest-ai and gives a first verdict with no clone and no framework install.
+
+## Related questions
+
+- [Questions about testing AI agents](faq.md)
+- [How to test an AI agent with pytest](how-to-test-an-ai-agent-with-pytest.md)
+- [How to test AI agent tool calls in CI](how-to-test-tool-calls-in-ci.md)
+- [How to catch AI agent regressions offline](how-to-catch-agent-regressions-offline.md)
+- [How to test a CrewAI agent](how-to-test-a-crewai-agent.md)
+- [How to test an OpenAI Agents SDK agent](how-to-test-an-openai-agents-sdk-agent.md)
 
 ## More
 

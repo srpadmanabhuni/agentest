@@ -1,4 +1,5 @@
 ---
+title: "How to catch AI agent regressions offline"
 description: How to catch AI agent regressions offline with agentest. Keep the checks that pass on fixed traces and run them with --strict in CI.
 ---
 
@@ -9,7 +10,7 @@ description: How to catch AI agent regressions offline with agentest. Keep the c
     {
       "@type": "TechArticle",
       "@id": "https://srpadmanabhuni.github.io/agentest/docs/how-to-catch-agent-regressions-offline/#article",
-      "headline": "How do I catch agent regressions offline?",
+      "headline": "How to catch AI agent regressions offline",
       "url": "https://srpadmanabhuni.github.io/agentest/docs/how-to-catch-agent-regressions-offline/",
       "description": "Catch AI agent regressions offline with agentest regression suites.",
       "about": {
@@ -36,10 +37,34 @@ description: How to catch AI agent regressions offline with agentest. Keep the c
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I catch agent regressions offline?",
+          "name": "Which traces should an agent regression suite keep?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Keep the recorded traces of failures you fixed, list the check IDs that now pass on them, and run agentest std run with those IDs and --strict in CI. A later change that brings the failure back makes the check fail and the job exit 1, with no model call."
+            "text": "Keep the recorded trace of each failure you fixed, and note the check IDs that now pass on it. Run those IDs with --strict so a returning failure fails the job."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I see a regression on the bundled sample?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From a clone, run agentest std run on the fixed refill_bot with --ids T1-018,T2-001 --strict, which passes. Point the same command at refill_bot_buggy, and T1-018 fails and the command exits 1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can pytest keep a fixed agent run fixed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Mark a test with @pytest.mark.agentest, naming the fixed trace and the checks that must keep passing. If a later change breaks one of them, the test fails."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I compare two saved agentest runs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Save the agentest std run --json output before and after a change, then run agentest std diff old.json new.json --fail-on-new-fail. It exits 1 when a check that passed before now fails."
           }
         }
       ]
@@ -48,10 +73,9 @@ description: How to catch AI agent regressions offline with agentest. Keep the c
 }
 </script>
 
-# How do I catch agent regressions offline?
+# How to catch AI agent regressions offline
 
-**Keep the recorded trace of each failure you fixed, and run the checks that now pass on it with `--strict`.**
-**If a later change brings the failure back, the check fails and the CI job exits 1. The checks are fixed rules, so no model is called.**
+To catch AI agent regressions offline, keep the recorded trace of each failure you fixed and run the checks that now pass on it with --strict in CI. If a later change brings the failure back, the check fails and the job exits 1. Compare saved JSON results before and after a change with agentest std diff --fail-on-new-fail.
 
 agentest is pytest for AI Agents: offline tests of what your agent's tool calls and traces did.
 
@@ -88,6 +112,33 @@ Save `agentest std run --json` output before and after a change, then compare th
 ```bash
 agentest std diff old.json new.json --fail-on-new-fail
 ```
+
+## FAQ
+
+### Which traces should an agent regression suite keep?
+
+Keep the recorded trace of each failure you fixed, and note the check IDs that now pass on it. Run those IDs with --strict so a returning failure fails the job.
+
+### How can I see a regression on the bundled sample?
+
+From a clone, run agentest std run on the fixed refill_bot with --ids T1-018,T2-001 --strict, which passes. Point the same command at refill_bot_buggy, and T1-018 fails and the command exits 1.
+
+### Can pytest keep a fixed agent run fixed?
+
+Yes. Mark a test with @pytest.mark.agentest, naming the fixed trace and the checks that must keep passing. If a later change breaks one of them, the test fails.
+
+### How do I compare two saved agentest runs?
+
+Save the agentest std run --json output before and after a change, then run agentest std diff old.json new.json --fail-on-new-fail. It exits 1 when a check that passed before now fails.
+
+## Related questions
+
+- [Questions about testing AI agents](faq.md)
+- [How to test an AI agent with pytest](how-to-test-an-ai-agent-with-pytest.md)
+- [How to test AI agent tool calls in CI](how-to-test-tool-calls-in-ci.md)
+- [How to test a LangChain or LangGraph agent](how-to-test-a-langchain-agent.md)
+- [How to test a CrewAI agent](how-to-test-a-crewai-agent.md)
+- [How to test an OpenAI Agents SDK agent](how-to-test-an-openai-agents-sdk-agent.md)
 
 ## More
 

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{#- Open Graph and Twitter card tags, so shared and crawled docs pages carry the page title and description. -#}
+{% block extrahead %}
+  {% set aeo_title = page.meta.title if page.meta and page.meta.title else (page.title | striptags if page.title else config.site_name) %}
+  {% set aeo_desc = page.meta.description if page.meta and page.meta.description else config.site_description %}
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ aeo_title }}">
+  {% if aeo_desc %}<meta property="og:description" content="{{ aeo_desc }}">{% endif %}
+  {% if page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ aeo_title }}">
+  {% if aeo_desc %}<meta name="twitter:description" content="{{ aeo_desc }}">{% endif %}
+{% endblock %}

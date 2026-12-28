@@ -169,12 +169,12 @@ Use one trace id per run, with a root `invoke_agent` span and one child `execute
 ## Question pages on the docs site
 
 - [Questions about testing AI agents](https://srpadmanabhuni.github.io/agentest/docs/faq/)
-- [How do I test an AI agent with pytest?](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-an-ai-agent-with-pytest/)
-- [How do I test tool calls in CI?](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-tool-calls-in-ci/)
-- [How do I catch agent regressions offline?](https://srpadmanabhuni.github.io/agentest/docs/how-to-catch-agent-regressions-offline/)
-- [How do I test a LangChain or LangGraph agent?](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-a-langchain-agent/)
-- [How do I test a CrewAI agent?](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-a-crewai-agent/)
-- [How do I test an OpenAI Agents SDK agent?](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-an-openai-agents-sdk-agent/)
+- [How to test an AI agent with pytest](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-an-ai-agent-with-pytest/)
+- [How to test AI agent tool calls in CI](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-tool-calls-in-ci/)
+- [How to catch AI agent regressions offline](https://srpadmanabhuni.github.io/agentest/docs/how-to-catch-agent-regressions-offline/)
+- [How to test a LangChain or LangGraph agent](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-a-langchain-agent/)
+- [How to test a CrewAI agent](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-a-crewai-agent/)
+- [How to test an OpenAI Agents SDK agent](https://srpadmanabhuni.github.io/agentest/docs/how-to-test-an-openai-agents-sdk-agent/)
 
 ## Optional
 
