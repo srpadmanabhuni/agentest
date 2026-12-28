@@ -1,0 +1,1 @@
+- **Docs:** add a quickstart table for the terminal demo, framework examples, MCP server, GitHub Action and Colab, and fix the broken code block in the GitHub Action guide.
