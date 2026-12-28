@@ -10,6 +10,6 @@ Contributor week: 23 to 30 November 2026.
 | 2 | [tarekooooooo](https://github.com/tarekooooooo) | 1 (a71) | 0 | 1 | [tarekooooooo.md](solutions/tarekooooooo.md) |
 | 3 | [CyberKun](https://github.com/CyberKun) | 1 (a97) | 0 | 1 | [CyberKun.md](solutions/CyberKun.md) |
 | 4 | [AkilLabs](https://github.com/AkilLabs) | 1 (a95) | 0 | 1 | [AkilLabs.md](solutions/AkilLabs.md) |
-| | *your name here* | | | | |
+| | [bdprk](https://github.com/bdprk) | 3 (a75, a78, a84), pending confirmation | 0 | pending confirmation | [bdprk.md](solutions/bdprk.md) |
 
 Points: 1 for each confirmed root cause, 3 for each confirmed wrong verdict. Ties are ordered by the date the pull request opened.
