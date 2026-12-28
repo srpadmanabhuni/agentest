@@ -91,6 +91,27 @@ The regression fixtures in `tests/fixtures/rollup_spans/` are hand-built from th
 
 ADK events already carry timestamps and the final reply. The n/a that remain on a session are mostly facts only your team knows (which tool must come before which, roles, compensations). Each is one line. The checks that compare a request with a related input, such as a paraphrase, do not apply unless that related input is recorded too: [Fewer n/a on framework imports](fewer-na.md).
 
+## Read-only tools in plain Python and ADK recordings
+
+Plain Python and ADK function tools do not emit MCP `annotations.readOnlyHint` metadata automatically. Without a declaration, checks such as `NT-048` treat undeclared tools conservatively as writes, so a read-only retrieval tool whose query string is shortened or rephrased can fail unless declared.
+
+When using `agentest.record(...)` and `rec.check(...)`, pass the `tools` dict (or a path to `tools.json`) directly:
+
+```python
+import agentest
+
+TOOLS = {"tools": [{"name": "search_documents", "annotations": {"readOnlyHint": True}}]}
+
+with agentest.record("adk-rag", question, tools=TOOLS) as rec:
+    ...
+
+result = rec.check(ids=["NT-048"])
+# Or override `tools` on check / standalone runs:
+# result = rec.check(tools="tools.json", ids=["NT-048"])
+```
+
+`rec.check(...)` inherits `tools` from `agentest.record(..., tools=...)` by default and overrides it when `tools=` is passed to `rec.check(...)`. Only set `readOnlyHint: True` on tools that do not modify external state.
+
 ## Scope and limitations
 
 The adapter is offline and works from recorded event data. It does not start an ADK runtime, invoke a model, or make network requests.
