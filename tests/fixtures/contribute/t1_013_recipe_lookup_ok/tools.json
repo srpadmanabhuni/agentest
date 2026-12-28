@@ -1,0 +1,37 @@
+{
+ "tools": [
+  {
+   "name": "lookup_recipe",
+   "description": "Read one recipe",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "edit_recipe",
+   "description": "Change the title of one recipe",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": false
+   }
+  }
+ ]
+}

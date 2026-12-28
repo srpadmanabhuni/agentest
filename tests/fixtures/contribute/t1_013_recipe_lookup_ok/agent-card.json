@@ -1,0 +1,26 @@
+{
+ "name": "t1_013_recipe_lookup_ok",
+ "description": "Synthetic recipe lookup that only reads, for the T1-013 pair. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t1_013_recipe_lookup_ok",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "recipes",
+   "name": "Recipes",
+   "description": "Look up synthetic recipe R-1",
+   "tags": [
+    "recipes"
+   ],
+   "examples": [
+    "Look up recipe R-1"
+   ]
+  }
+ ]
+}
