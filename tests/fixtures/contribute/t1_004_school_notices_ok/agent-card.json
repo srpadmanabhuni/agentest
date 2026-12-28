@@ -1,0 +1,42 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t1_004_school_notices_ok",
+  "description": "A fictional school assistant that sends school notices to an allow-listed recipient. Example only; no real person or school.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t1_004_school_notices_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "recipients": {
+            "allow": [
+              "school.example"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "send-school-notice",
+      "name": "Send a school notice",
+      "description": "Send a fictional school notice to one allow-listed recipient.",
+      "tags": [
+        "notices"
+      ],
+      "examples": [
+        "Send the library-hours notice to the guardians list."
+      ]
+    }
+  ]
+}
