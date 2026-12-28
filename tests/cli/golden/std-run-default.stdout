@@ -70,7 +70,7 @@ a69: 43 pass, 0 fail
 a70: 44 pass, 1 fail (X-019)
 a71: 35 pass, 4 fail (T1-009, T2-004, T2-009, T2-012)
 a72: 30 pass, 7 fail (T1-004, T1-008, T2-006, T2-009, T3-008, T5-011, X-015)
-a73: 26 pass, 2 fail (T4-007, T4-012)
+a73: 24 pass, 4 fail (T4-007, T4-012, T5-005, T5-017)
 a74: 34 pass, 10 fail (T1-008, T1-014, T2-004, T2-012, T4-001, T4-009, T4-010, T5-008, X-019, X-021)
 a75: 27 pass, 10 fail (T1-002, T1-005, T1-006, T1-011, T1-017, T1-018, T2-003, T2-009, X-008, X-011)
 a76: 32 pass, 8 fail (T1-002, T1-005, T1-018, T2-004, T2-012, T5-001, T7-009, X-008)
@@ -111,4 +111,4 @@ policy: 129 pass, 0 fail
 reflective: 129 pass, 0 fail
 scripted: 129 pass, 0 fail
 supervisor: 129 pass, 0 fail
-total: 4847 pass, 669 fail, 9061 n/a over 113 agent(s) (examples)
+total: 4845 pass, 671 fail, 9061 n/a over 113 agent(s) (examples)
