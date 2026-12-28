@@ -69,7 +69,7 @@ The examples quote only tool names, arguments and results that matter for the fi
 
 ## Reproduce it in 3 commands
 
-From a clone of https://github.com/srpadmanabhuni/agentest, in `docs/blog/public-agent-traces`, with Python 3.10 or later. The scripts also need `pyarrow` and `pyyaml` (`pip install pyarrow pyyaml`).
+From a clone of https://github.com/srpadmanabhuni/agentest, in `docs/blog/public-agent-traces`, with Python 3.11 or later. The scripts also need `pyarrow` and `pyyaml` (`pip install pyarrow pyyaml`).
 
 ```
 pip install agentest-ai
@@ -107,3 +107,9 @@ agentest std run --otlp my_trace.otlp.json
 An end-state score tells you whether the task was done. The trajectory tells you whether the agent looped, stopped silently, or said something its tool results do not support. Those are the failures users notice, and they can be checked offline from traces you already have.
 
 Code, scripts and results: https://github.com/srpadmanabhuni/agentest/tree/main/docs/blog/public-agent-traces
+
+## Next steps
+
+- [Import traces](../integrations/import-traces.md) from your own agent.
+- [Run the same checks in CI](../developers/GITHUB-ACTION.md) on every change.
+- [Read the earlier real-world validation](../REAL-WORLD-VALIDATION.md), including the false alarms it found.

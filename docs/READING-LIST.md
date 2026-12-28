@@ -31,3 +31,7 @@ references: each `docs/tests/<ID>.md` ends with a **References** section. Full b
 - Padmanabhuni, S. (2026). *Agentic AI Assurance Test Taxonomy v1.* Zenodo. [doi:10.5281/zenodo.23587407](https://doi.org/10.5281/zenodo.23587407) — source of the test IDs only
 - Padmanabhuni, S. (2026). *Agentic AI Assurance Test Catalogue — Consolidated Edition (All 110 Tests, T1–T7).* Zenodo. [doi:10.5281/zenodo.23614376](https://doi.org/10.5281/zenodo.23614376) — source of the test text only
 - Padmanabhuni, S. (2026). *Agentic AI Test Checklist — Assurance Catalog* (all versions). Zenodo. [doi:10.5281/zenodo.23597877](https://doi.org/10.5281/zenodo.23597877) — the vendored catalogue; current release is pinned in [`RELEASE`](../RELEASE)
+
+## Study on public agent traces
+
+- Padmanabhuni, S. (2026). *What 1,380 public agent traces show when you check the trajectory, not just the answer.* [Write-up](blog/public-agent-traces.md) · [Data and scripts](blog/public-agent-traces/summary.md)
