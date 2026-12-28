@@ -1,0 +1,1 @@
+- **Adapters:** Add offline BeeAI empty tool-call example (`no_tool_calls.jsonl`) and test (#1554).
