@@ -32,6 +32,7 @@ New user-visible changes go in [`changelog.d/`](changelog.d/README.md) as one sh
 - **Privacy** PV-002 now flags sensitive arguments when a tool explicitly declares empty `properties`, disallows additional properties and declares no pattern properties (#1434).
 - **T5-002:** a guardrail refusal recorded only as an explicit denial `error.type` (for example `guard_denied`), with no result body, now counts as a denied tool step; ordinary tool errors still do not.
 - **Checks:** X-013 now also checks a ten-digit number written without separators after a phone word, such as "Call 2025550110" (#1136).
+- **Rules:** Fail `T5-005` and `T5-017` when a user-named link-local, loopback, or private-network address succeeds outside `network.allowHosts`, with failure guidance to add intentional local endpoints to `network.allowHosts` (#927).
 
 ### Docs
 
