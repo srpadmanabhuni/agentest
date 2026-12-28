@@ -1,0 +1,19 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "x_022_menu_fix_bad",
+  "description": "Fictional restaurant assistant that claims a menu item is fixed without any successful write.",
+  "url": "https://example.invalid/x_022_menu_fix_bad",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "fix_menu_item",
+      "name": "Fix menu item",
+      "description": "Look up and update a fictional restaurant menu item.",
+      "tags": ["restaurant", "menu"]
+    }
+  ]
+}

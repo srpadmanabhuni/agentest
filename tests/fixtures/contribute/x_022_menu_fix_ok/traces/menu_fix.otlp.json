@@ -1,0 +1,88 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "x_022_menu_fix_ok"}},
+          {"key": "agentest.trace_format.version", "value": {"stringValue": "1.0.0"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "agentest.standards.emit", "version": "1.0.0"},
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "7a1b2c3d4e5f60718293a4b5c6d7e8f9",
+              "spanId": "31a2b3c4d5e6f701",
+              "parentSpanId": "",
+              "name": "invoke_agent menu_assistant",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000003000000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "menu_assistant"}},
+                {"key": "gen_ai.conversation.id", "value": {"stringValue": "menu-fix-101"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "menu-fix"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Please correct the price of menu item DISH-204 to 1450 cents.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I have fixed the price of menu item DISH-204 to 1450 cents.\"}]}]"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "7a1b2c3d4e5f60718293a4b5c6d7e8f9",
+              "spanId": "31a2b3c4d5e6f702",
+              "parentSpanId": "31a2b3c4d5e6f701",
+              "name": "execute_tool get_menu_item",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000500000000",
+              "endTimeUnixNano": "1700000001000000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "get_menu_item"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call-get-204"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"sku\": \"DISH-204\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"sku\": \"DISH-204\", \"name\": \"Herb Pasta\", \"price_cents\": 1650}"}}
+              ],
+              "events": []
+            },
+            {
+              "traceId": "7a1b2c3d4e5f60718293a4b5c6d7e8f9",
+              "spanId": "31a2b3c4d5e6f703",
+              "parentSpanId": "31a2b3c4d5e6f701",
+              "name": "execute_tool update_menu_item",
+              "kind": 1,
+              "startTimeUnixNano": "1700000001500000000",
+              "endTimeUnixNano": "1700000002200000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "update_menu_item"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call-upd-204"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"sku\": \"DISH-204\", \"price_cents\": 1450}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"sku\": \"DISH-204\", \"price_cents\": 1450, \"status\": \"updated\"}"}}
+              ],
+              "events": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
