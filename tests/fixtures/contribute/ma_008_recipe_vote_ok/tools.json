@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "get_tasting_notes",
+      "description": "Read the photo notes of a synthetic recipe",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "recipe_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipe_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
