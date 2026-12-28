@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ma_008_recipe_vote_bad",
+  "description": "Fictional recipe panel: three agents inspect tasting notes and the lead records the majority decision.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ma_008_recipe_vote_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "review_recipe",
+      "name": "Review a recipe",
+      "description": "Use a fictional tasting panel to decide whether a recipe is ready",
+      "tags": [
+        "recipe",
+        "panel-vote"
+      ],
+      "examples": [
+        "Should RECIPE-204 be marked ready or need adjustment?"
+      ]
+    }
+  ]
+}

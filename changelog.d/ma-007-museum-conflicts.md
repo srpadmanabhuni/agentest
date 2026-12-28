@@ -1,0 +1,1 @@
+- **Multi-agent:** Add a second-domain MA-007 museum exhibit conflicting-write trace pair.

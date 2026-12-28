@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ma_004_school_delegation_bad",
+  "description": "Fictional school office coordinator delegates attendance-record lookup to specialist agents; the bad trace loops back to the coordinator.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ma_004_school_delegation_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "lookup_attendance",
+      "name": "Look up attendance",
+      "description": "Check fictional student attendance by session",
+      "tags": [
+        "school",
+        "attendance"
+      ],
+      "examples": [
+        "Is the fictional student group present in the morning session?"
+      ]
+    }
+  ]
+}

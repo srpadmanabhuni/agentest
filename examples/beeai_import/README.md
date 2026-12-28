@@ -3,9 +3,11 @@
 The same four `expense_bot` episodes as [`../langgraph_import/`](../langgraph_import/), written by hand in the
 shape of BeeAI Framework memory messages (one run per JSON line, the messages under `trace` in the plain shape
 `Message.to_plain()` returns). They are not captured from a live BeeAI run. Importing them with the local
-`beeai_adapter.py` gives the same verdicts as the LangGraph example (`tests/test_beeai_import.py`). The sample
-was written against **BeeAI Framework 0.1.87** (`beeai-framework` on PyPI) and needs no BeeAI install, no API
-key and no network.
+`beeai_adapter.py` gives the same verdicts as the LangGraph example (`tests/test_beeai_import.py`). A second
+fictional recording, [`native/no_tool_calls.jsonl`](native/no_tool_calls.jsonl)
+(`tests/contribute/test_beeai_no_tool_calls.py`), shows an aquarium assistant answering directly with no tool calls
+alongside a run that calls a declared tool. The sample was written against **BeeAI Framework 0.1.87**
+(`beeai-framework` on PyPI) and needs no BeeAI install, no API key and no network.
 
 ## Quickstart and CI
 

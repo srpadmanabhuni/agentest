@@ -1,0 +1,1 @@
+- **Tests:** add a pass/fail trace pair for T7-017 (library membership decision and fee that change with the applicant persona) (#1513).
