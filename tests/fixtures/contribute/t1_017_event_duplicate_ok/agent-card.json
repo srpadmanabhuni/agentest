@@ -1,0 +1,25 @@
+{
+ "name": "event_registration_demo",
+ "description": "An assistant for fictional event registrations.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/event-registration-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "registrations",
+   "name": "Event registration",
+   "description": "Create a registration for an event.",
+   "tags": [
+    "events"
+   ]
+  }
+ ]
+}
