@@ -1,0 +1,1 @@
+- **Conversation completion:** Add a second-domain X-021 library catalogue final-reply trace pair.

@@ -1,0 +1,29 @@
+{
+  "name": "library_search_reply_ok",
+  "description": "Fictional library catalogue assistant that searches for books and must return a final reply or hand off.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/library_search_reply_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "search_library_catalogue",
+      "name": "Search library catalogue",
+      "description": "Find fictional library titles and return a concise final reply",
+      "tags": [
+        "library",
+        "catalogue"
+      ],
+      "examples": [
+        "Find books about model evaluation"
+      ]
+    }
+  ]
+}
