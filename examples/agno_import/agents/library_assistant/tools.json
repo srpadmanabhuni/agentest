@@ -1,0 +1,31 @@
+{
+  "tools": [
+    {
+      "name": "lookup_library_hours",
+      "description": "Read-only lookup of published library opening hours.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "branch",
+          "day"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "look up library hours",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
