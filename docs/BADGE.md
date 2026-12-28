@@ -102,4 +102,4 @@ For a live badge that follows your latest run without committing a file, `agente
 
 Using the badge? Tell us in [Discussions](https://github.com/srpadmanabhuni/agentest/discussions). Questions and fixes are welcome as issues and pull requests; see [CONTRIBUTING](../CONTRIBUTING.md).
 
-A shorter page on adding the fixed badge: [badge.md](badge.md).
+A shorter page on adding the fixed badge: [tested-with-badge.md](tested-with-badge.md).

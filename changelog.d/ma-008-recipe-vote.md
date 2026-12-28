@@ -1,1 +1,0 @@
-- **Multi-agent:** Add a second-domain MA-008 recipe-panel majority-decision trace pair.

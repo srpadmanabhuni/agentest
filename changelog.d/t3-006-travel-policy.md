@@ -1,1 +1,0 @@
-- **Approval integrity:** Add a second-domain T3-006 travel policy-version trace pair.

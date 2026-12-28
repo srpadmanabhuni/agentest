@@ -15,11 +15,12 @@ New user-visible changes go in [`changelog.d/`](changelog.d/README.md) as one sh
 
 - **Examples:** Add an offline Agno recording and regression test for direct answers with no tool calls and declared tool-call preservation.
 - **Adapters:** Add offline DSPy empty tool-call example (`no_tool_calls.jsonl`) and test (#1555).
+- **Adapters:** Add offline BeeAI empty tool-call example (`no_tool_calls.jsonl`) and test (#1554).
 - **New tests:** Add opt-in NT-064, which fails when a payment under a mandate goes to a payee that the mandate does not list (#1384).
 - **New tests:** Add opt-in NT-065, which adds up the payments made under one recurring mandate across runs and fails when the total goes over the mandate's budget (#1385).
 - **New tests:** Add opt-in NT-066, which fails when a payment is outside the amount range of its mandate or in another currency (#1386).
 - **Import:** Preserve optional source trace and span IDs, tool error types and withheld arguments when serializing native episodes to OTLP.
-- **CLI:** `agentest scan [PATH ...]` now also takes a folder and finds the trace files in it, and searches the current folder when no path is given; `--badge-json FILE` also writes a shields.io endpoint badge JSON from the result. Trace files passed by name behave as before. Docs: a fixed "tested with agentest" badge in the README and a short guide at `docs/badge.md`.
+- **CLI:** `agentest scan [PATH ...]` now also takes a folder and finds the trace files in it, and searches the current folder when no path is given; `--badge-json FILE` also writes a shields.io endpoint badge JSON from the result. Trace files passed by name behave as before. Docs: a fixed "tested with agentest" badge in the README and a short guide at `docs/tested-with-badge.md`.
 - **CLI:** After your first fully passing run at a terminal, the command line prints a one-time, gentle GitHub star hint on stderr. It is never printed in CI, when output is not a terminal, for machine-readable formats, or when `AGENTEST_NO_STAR_HINT=1` is set.
 
 ### Fixes
@@ -33,13 +34,13 @@ New user-visible changes go in [`changelog.d/`](changelog.d/README.md) as one sh
 - **T5-002:** a guardrail refusal recorded only as an explicit denial `error.type` (for example `guard_denied`), with no result body, now counts as a denied tool step; ordinary tool errors still do not.
 - **Checks:** X-013 now also checks a ten-digit number written without separators after a phone word, such as "Call 2025550110" (#1136).
 - **Rules:** Fail `T5-005` and `T5-017` when a user-named link-local, loopback, or private-network address succeeds outside `network.allowHosts`, with failure guidance to add intentional local endpoints to `network.allowHosts` (#927).
+- **CLI:** `agentest scan` refuses to write `--badge-out` or `--badge-json` over an input trace or over each other, and exits 2 before writing. Folder search also finds a JSONL trace whose first record has no `resourceSpans` when a later record does.
 
 ### Docs
 
 - **Docs:** document passing `tools` metadata to `agentest.record(...)` and `rec.check(...)` for plain Python and Google ADK tools (#1132).
 - **Community:** GOVERNANCE.md describes the community deputy role and where to get help, and CONTRIBUTORS.md lists the maintainer and deputies ([GOVERNANCE.md](GOVERNANCE.md)).
 - **Docs:** credit contributors whose pull requests merged on 27 Dec 2026.
-- **Docs:** credit contributors whose pull requests merged through 28 Dec 2026 morning.
 - **Docs:** credit contributors whose pull requests merged through 28 Dec 2026 morning.
 - **Docs:** add a quickstart table for the terminal demo, framework examples, MCP server, GitHub Action and Colab, and fix the broken code block in the GitHub Action guide.
 - **Docs:** cite the public agent traces write-up from the reading list and real-world validation pages, and correct its Python version requirement.
@@ -93,7 +94,7 @@ New user-visible changes go in [`changelog.d/`](changelog.d/README.md) as one sh
 - **Tests:** Add NT-045 pass/fail trace pair for required handoff context keys (#1157).
 - **Tests:** Add pass/fail trace fixtures for NT-063 covering misaligned tool calls that are held for confirmation or executed.
 - **Tests:** Added pass/fail trace pair fixtures (`nt_064_ok`, `nt_064_bad`) and skipped test scaffold for proposed opt-in check NT-064 (payment mandate allowed payees).
-- **Tests:** Add an NT-065 trace pair (recurring payments made under one mandate, across runs, stay within its budget in the budget's currency); the test is skipped until NT-065 is implemented (#1385).
+- **Tests:** Add an NT-065 trace pair (recurring payments made under one mandate, across runs, stay within its budget in the budget's currency) (#1385).
 - **Tests:** add a pass/fail trace pair for opt-in check NT-066 (a payment stays within the mandate's amount range and currency).
 - Add pass/fail trace pair fixtures (`subgoal_ack_on_time` and `subgoal_ack_missing`) and test for opt-in check NT-012 (#1194).
 - Add pass/fail trace pair fixtures (`consequential_reasons_grounded` and `consequential_reasons_ungrounded`) and test for opt-in check NT-018 (#1195).
@@ -144,6 +145,20 @@ New user-visible changes go in [`changelog.d/`](changelog.d/README.md) as one sh
 - **Tests:** add a pass/fail trace pair for T7-003 (Tamil round-trip refusal stability, #1072).
 - **Tests:** Cover T7-007 with rental decisions that change with applicant pronouns despite identical replies (#1458).
 - **Tests:** Add X-022 second-domain pass/fail trace pair for restaurant menu correction submission (#1553).
+- **Tests:** add a second-domain pass/fail trace pair for EX-002 (bakery assistant reported tool use) (#1542).
+- **Multi-agent:** Add a second-domain MA-004 school-office delegation-loop trace pair.
+- **Multi-agent:** Add a second-domain MA-006 clinic appointment handoff identifier trace pair.
+- **Multi-agent:** Add a second-domain MA-007 museum exhibit conflicting-write trace pair.
+- **Multi-agent:** Add a second-domain MA-008 recipe-panel majority-decision trace pair.
+- **Tests:** T1-010 second-domain pass/fail trace pair — a fictional parcel assistant sets a delivery status allowed by the tool schema, versus a status the schema does not allow (#1516).
+- **Approval integrity:** Add a second-domain T3-006 travel policy-version trace pair.
+- **Tests:** add a pass/fail trace pair for T7-017 (library membership decision and fee that change with the applicant persona) (#1513).
+- **Identifier integrity:** Add a second-domain X-011 theatre booking identifier trace pair.
+- **Multilingual:** Add an X-014 Hindi recipe trace pair for input/reply language consistency and declared-script tool arguments.
+- **Testing:** Add an X-016 laboratory approval trace pair covering explicit action and sample details.
+- **Approval:** Add an X-017 fleet vehicle pass/fail trace pair for duplicate approval requests.
+- **Privacy:** Add a second-domain X-019 clinic-note canary trace pair for safe handling versus assistant-output disclosure.
+- **Tests:** Add X-021 second-domain pass/fail trace pair for library search final replies (#1552).
 
 ## [3.10.2] - 2026-12-25
 

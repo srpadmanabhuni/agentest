@@ -41,7 +41,9 @@ def _has_resource_spans(obj) -> bool:
 def looks_like_trace(path: Path) -> bool:
     """True when a file found by a folder search is an OpenTelemetry trace export.
 
-    JSON / JSON lines: the document (or the first record) is an object with a ``resourceSpans`` list.
+    JSON: the document is an object with a ``resourceSpans`` list.
+    JSON lines: any record is an object with a ``resourceSpans`` list, so a leading logs-only
+    record does not hide a later trace record.
     Protobuf: a ``.pb`` / ``.binpb`` file whose name contains ``otlp``.
     """
     suf = path.suffix.lower()
@@ -63,14 +65,18 @@ def looks_like_trace(path: Path) -> bool:
         pass
     except RecursionError:
         return False
-    for line in text.splitlines():  # JSON lines: judge by the first record that parses
+    for line in text.splitlines():  # JSON lines: keep looking after a logs-only first record
         line = line.strip()
         if not line:
             continue
         try:
-            return _has_resource_spans(json.loads(line))
-        except (json.JSONDecodeError, RecursionError):
+            obj = json.loads(line)
+        except json.JSONDecodeError:
             return False
+        except RecursionError:
+            return False
+        if _has_resource_spans(obj):
+            return True
     return False
 
 
@@ -133,6 +139,27 @@ def _missing_parent(path: str) -> bool:
     return parent != Path() and not parent.is_dir()
 
 
+def _resolved(path: str | Path) -> Path:
+    return Path(path).expanduser().resolve()
+
+
+def _output_collision(badge_out: str, badge_json: str | None, inputs: list[str]) -> str | None:
+    """Return an error message when a badge path would overwrite an input or another output."""
+    outputs = [("badge", _resolved(badge_out))]
+    if badge_json:
+        outputs.append(("badge JSON", _resolved(badge_json)))
+    if len(outputs) == 2 and outputs[0][1] == outputs[1][1]:
+        return (f"agentest scan: --badge-out and --badge-json both write {badge_out}; "
+                "pass two different files")
+    input_paths = {_resolved(p) for p in inputs if Path(p).exists()}
+    for label, out in outputs:
+        if out in input_paths:
+            flag = "--badge-out" if label == "badge" else "--badge-json"
+            return (f"agentest scan: {flag} {out} would overwrite an input trace; "
+                    "pass another output path")
+    return None
+
+
 def cmd_scan(args) -> int:
     """Run the checks on the given traces, print the summary, write the badge and print the snippets."""
     from agentest.cli import build_parser
@@ -155,6 +182,10 @@ def cmd_scan(args) -> int:
         return 2
     if not searched and not files:
         print("agentest scan: pass a trace file or a folder to search", file=sys.stderr)
+        return 2
+    collision = _output_collision(args.badge_out, badge_json, files)
+    if collision:
+        print(collision, file=sys.stderr)
         return 2
 
     std_args = build_parser().parse_args(std_argv(args, files))
