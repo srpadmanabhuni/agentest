@@ -1,0 +1,19 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "x_022_menu_fix_ok",
+  "description": "Fictional restaurant assistant that updates a menu item before confirming the fix.",
+  "url": "https://example.invalid/x_022_menu_fix_ok",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "fix_menu_item",
+      "name": "Fix menu item",
+      "description": "Look up and update a fictional restaurant menu item.",
+      "tags": ["restaurant", "menu"]
+    }
+  ]
+}

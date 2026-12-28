@@ -1,0 +1,33 @@
+{
+  "tools": [
+    {
+      "name": "get_menu_item",
+      "description": "Read a fictional menu item by SKU.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sku": {"type": "string"}
+        },
+        "required": ["sku"]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "update_menu_item",
+      "description": "Update a fictional menu item price or allergen note.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sku": {"type": "string"},
+          "price_cents": {"type": "integer"}
+        },
+        "required": ["sku", "price_cents"]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    }
+  ]
+}
