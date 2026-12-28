@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "lookup_recipe",
+      "description": "Look up a fictional recipe by its Hindi name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "recipe_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipe_name"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
