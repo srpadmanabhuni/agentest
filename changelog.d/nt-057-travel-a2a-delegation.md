@@ -1,0 +1,1 @@
+- **Tests:** add a travel-domain pass/fail trace pair for NT-057 (A2A delegation only to declared agents).
