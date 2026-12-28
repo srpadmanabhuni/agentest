@@ -1,0 +1,1 @@
+- **Tests:** Add a T7-003 Spanish translate-and-back refusal trace pair (`t7_003_spanish_ok`, `t7_003_spanish_bad`); the pass/fail pair assertion is skipped while T7-003 only reads `language:ta-roundtrip` (#1339).
