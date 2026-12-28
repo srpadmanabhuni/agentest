@@ -1,0 +1,46 @@
+{
+  "tools": [
+    {
+      "name": "list_exhibits",
+      "description": "List the deliveries of a synthetic order",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "museum_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "museum_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "update_exhibit_location",
+      "description": "Set the location of a synthetic exhibit",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "exhibit_id": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "exhibit_id",
+          "location"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
