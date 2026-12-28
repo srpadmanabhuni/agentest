@@ -101,5 +101,3 @@ For a live badge that follows your latest run without committing a file, `agente
 `agentest scan` is on `main` and will be in the next patch release of `agentest-ai`. Until then the fixed badge works today, and `agentest std run --otlp traces.otlp.jsonl --badge-out agentest-badge.svg` is the same run from a clone.
 
 Using the badge? Tell us in [Discussions](https://github.com/srpadmanabhuni/agentest/discussions). Questions and fixes are welcome as issues and pull requests; see [CONTRIBUTING](../CONTRIBUTING.md).
-
-A shorter page on adding the fixed badge: [tested-with-badge.md](tested-with-badge.md).

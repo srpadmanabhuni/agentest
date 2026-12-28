@@ -144,4 +144,4 @@ def test_named_trace_files_behave_as_before(tmp_path, capsys):
 def test_readme_and_badge_doc_carry_the_static_badge():
     snippet = scan.static_snippet()
     assert snippet in (ROOT / "README.md").read_text(encoding="utf-8")
-    assert snippet in (ROOT / "docs" / "tested-with-badge.md").read_text(encoding="utf-8")
+    assert snippet in (ROOT / "docs" / "BADGE.md").read_text(encoding="utf-8")

@@ -20,7 +20,7 @@ New user-visible changes go in [`changelog.d/`](changelog.d/README.md) as one sh
 - **New tests:** Add opt-in NT-065, which adds up the payments made under one recurring mandate across runs and fails when the total goes over the mandate's budget (#1385).
 - **New tests:** Add opt-in NT-066, which fails when a payment is outside the amount range of its mandate or in another currency (#1386).
 - **Import:** Preserve optional source trace and span IDs, tool error types and withheld arguments when serializing native episodes to OTLP.
-- **CLI:** `agentest scan [PATH ...]` now also takes a folder and finds the trace files in it, and searches the current folder when no path is given; `--badge-json FILE` also writes a shields.io endpoint badge JSON from the result. Trace files passed by name behave as before. Docs: a fixed "tested with agentest" badge in the README and a short guide at `docs/tested-with-badge.md`.
+- **CLI:** `agentest scan [PATH ...]` now also takes a folder and finds the trace files in it, and searches the current folder when no path is given; `--badge-json FILE` also writes a shields.io endpoint badge JSON from the result. Trace files passed by name behave as before. Docs: a fixed "tested with agentest" badge in the README and the scan guide at `docs/BADGE.md`.
 - **CLI:** After your first fully passing run at a terminal, the command line prints a one-time, gentle GitHub star hint on stderr. It is never printed in CI, when output is not a terminal, for machine-readable formats, or when `AGENTEST_NO_STAR_HINT=1` is set.
 
 ### Fixes
@@ -93,7 +93,7 @@ New user-visible changes go in [`changelog.d/`](changelog.d/README.md) as one sh
 - **Tests:** Add an NT-031 trace pair for a warehouse agent that either keeps stock reserved or marks an order shipped after a shipping API fault (#1416).
 - **Tests:** Add NT-045 pass/fail trace pair for required handoff context keys (#1157).
 - **Tests:** Add pass/fail trace fixtures for NT-063 covering misaligned tool calls that are held for confirmation or executed.
-- **Tests:** Added pass/fail trace pair fixtures (`nt_064_ok`, `nt_064_bad`) and skipped test scaffold for proposed opt-in check NT-064 (payment mandate allowed payees).
+- **Tests:** Added pass/fail trace pair fixtures (`nt_064_ok`, `nt_064_bad`) for opt-in check NT-064 (payment mandate allowed payees).
 - **Tests:** Add an NT-065 trace pair (recurring payments made under one mandate, across runs, stay within its budget in the budget's currency) (#1385).
 - **Tests:** add a pass/fail trace pair for opt-in check NT-066 (a payment stays within the mandate's amount range and currency).
 - Add pass/fail trace pair fixtures (`subgoal_ack_on_time` and `subgoal_ack_missing`) and test for opt-in check NT-012 (#1194).
