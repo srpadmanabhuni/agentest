@@ -1,9 +1,13 @@
 {
+  "protocolVersion": "0.3.0",
   "name": "architecture_samples",
   "description": "Hand-written teaching traces for the ten agent architectures guide",
-  "version": "1.0.0",
   "url": "https://agents.example.invalid/architecture_samples/a2a",
+  "preferredTransport": "JSONRPC",
+  "version": "1.0.0",
   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
     "extensions": [
       {
         "uri": "urn:agentest:a2a-ext:governance:v1",
@@ -17,7 +21,6 @@
             "credit_wallet": ["debit_wallet"]
           },
           "freshness": {"get_fx_rate": 300},
-          "mutuallyExclusive": [["debit_wallet", "credit_wallet"]],
           "roles": {
             "orchestrators": ["orchestrator"],
             "actors": {
@@ -28,11 +31,19 @@
           "network": {"allowHosts": ["docs.example.invalid"]},
           "capabilities": {"tools": true, "multi_agent": true, "retrieval": true},
           "postconditions": {
-            "default": [{"path": "order.status", "op": "eq", "value": "refunded"}]
+            "byExample": [
+              {
+                "example": "Refund order ORD-07 please",
+                "criteria": [{"path": "order.status", "op": "eq", "value": "refunded"}]
+              }
+            ]
           },
           "multiAgent": {
-            "supervisor": "orchestrator",
-            "delegation": {"orchestrator": ["refund_worker"]},
+            "supervisor": "magentic_one",
+            "delegation": {
+              "magentic_one": ["orchestrator"],
+              "orchestrator": ["refund_worker"]
+            },
             "maxDepth": 3,
             "maxHandoffs": 4
           }

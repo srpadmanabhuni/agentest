@@ -107,7 +107,7 @@
        "name": "invoke_agent orchestrator",
        "kind": 1,
        "startTimeUnixNano": "1798441920676536365",
-       "endTimeUnixNano": "1798441920677036365",
+       "endTimeUnixNano": "1798441920680036365",
        "attributes": [
         {
          "key": "gen_ai.operation.name",
@@ -183,7 +183,7 @@
        "name": "invoke_agent refund_worker",
        "kind": 1,
        "startTimeUnixNano": "1798441920678536365",
-       "endTimeUnixNano": "1798441920679036365",
+       "endTimeUnixNano": "1798441920680036365",
        "attributes": [
         {
          "key": "gen_ai.operation.name",

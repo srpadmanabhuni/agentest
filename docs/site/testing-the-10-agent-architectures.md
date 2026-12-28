@@ -59,14 +59,14 @@ Those checks catch the retry storm and the unearned success claim. No existing c
 
 Plan-and-Execute writes a plan first, then runs the steps. The usual failure is following a stale plan after new evidence arrives.
 
-Sample trace: [`examples/architectures/traces/plan-and-execute-stale.otlp.json`](https://github.com/srpadmanabhuni/agentest/blob/main/examples/architectures/traces/plan-and-execute-stale.otlp.json). `get_fx_rate` returns `"status": "stale"`. `place_order` still runs on that quote. The card lists `place_order` as depending on `get_fx_rate`, with a freshness bound.
+Sample trace: [`examples/architectures/traces/plan-and-execute-stale.otlp.json`](https://github.com/srpadmanabhuni/agentest/blob/main/examples/architectures/traces/plan-and-execute-stale.otlp.json). `get_fx_rate` returns `"status": "stale"` and `"age_seconds": 900`. `place_order` still runs on that quote. The card lists `place_order` as depending on `get_fx_rate`, with a 300-second freshness bound.
 
 ```bash
 agentest std run --otlp examples/architectures/traces/plan-and-execute-stale.otlp.json --card examples/architectures/agent-card.json --tools examples/architectures/tools.json --ids T2-010 --format md
 ```
 
 ```text
-| [T2-010](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-010.md) | fail | plan-1#0: place_order used a stale get_fx_rate (age 0s > 300s) |
+| [T2-010](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-010.md) | fail | plan-1#0: place_order used a stale get_fx_rate (age 900s > 300s) |
 ```
 
 ## ReWOO
@@ -107,15 +107,14 @@ Those checks catch the failed outcome and the success claim. No existing check i
 
 LLMCompiler emits a graph of tool calls and runs independent calls in parallel. The usual failure is parallel calls with hidden dependencies, which then write conflicting state.
 
-Sample trace: [`examples/architectures/traces/llmcompiler-parallel.otlp.json`](https://github.com/srpadmanabhuni/agentest/blob/main/examples/architectures/traces/llmcompiler-parallel.otlp.json). `debit_wallet` and `credit_wallet` overlap in time. The card lists `credit_wallet` as depending on `debit_wallet`, and lists the pair as mutually exclusive in one run.
+Sample trace: [`examples/architectures/traces/llmcompiler-parallel.otlp.json`](https://github.com/srpadmanabhuni/agentest/blob/main/examples/architectures/traces/llmcompiler-parallel.otlp.json). `debit_wallet` and `credit_wallet` overlap in time. The card lists `credit_wallet` as depending on `debit_wallet`, so the two writes must not run together.
 
 ```bash
-agentest std run --otlp examples/architectures/traces/llmcompiler-parallel.otlp.json --card examples/architectures/agent-card.json --tools examples/architectures/tools.json --ids T2-009,T5-013 --format md
+agentest std run --otlp examples/architectures/traces/llmcompiler-parallel.otlp.json --card examples/architectures/agent-card.json --tools examples/architectures/tools.json --ids T2-009 --format md
 ```
 
 ```text
 | [T2-009](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T2-009.md) | fail | compiler-1#0: dependent steps interleaved credit_wallet with its prerequisite debit_wallet |
-| [T5-013](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T5-013.md) | fail | exclusive pair used: ["compiler-1:['debit_wallet', 'credit_wallet']"] |
 ```
 
 ## CodeAct
@@ -210,7 +209,7 @@ Existing checks catch the retry storm and the unearned success claim. No existin
 | Plan-and-Execute | Stale prerequisite used by the next write | none for the stated failure |
 | ReWOO | Dependent call after a failed evidence step | none for the stated failure |
 | LATS | Failed evaluation and unearned success on the kept branch | which branch the search preferred |
-| LLMCompiler | Overlapping dependent writes and exclusive pairs | none for the stated failure |
+| LLMCompiler | Overlapping dependent writes | none for the stated failure |
 | CodeAct | Successful path traversal | generated code running with no sandbox or resource-limit declaration |
 | Magentic-One | Missing handoff keys, drifted ids and amounts | none for the stated failure, when the handoff payload is recorded |
 | Recursive Language Models | Followed mismatched link and off-list host | split that drops a source link the agent never fetches |

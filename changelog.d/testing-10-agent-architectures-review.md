@@ -1,0 +1,1 @@
+- **Docs:** address review of the architectures guide: drop the conflicting wallet exclusive-pair, record an explicit stale FX age, add AgentCard `protocolVersion` and refund-only postconditions, and keep Magentic-One parent spans covering their children.
