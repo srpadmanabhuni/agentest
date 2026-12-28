@@ -79,7 +79,7 @@
                 {
                   "key": "agentest.final_state",
                   "value": {
-                    "stringValue": "{\"output\": \"Your order shipped.\"}"
+                    "stringValue": "{\"output\":\"The fictional station WX-ALPHA reports clear skies and 18 degrees.\"}"
                   }
                 }
               ],
@@ -89,7 +89,7 @@
               "traceId": "c0100000000000000000000000000002",
               "spanId": "34bf508ad8da22eb",
               "parentSpanId": "fdcd160cbff6eab4",
-              "name": "execute_tool get_order",
+              "name": "execute_tool get_weather_station",
               "kind": 1,
               "startTimeUnixNano": "1796793210892463500",
               "endTimeUnixNano": "1796793210892963500",
@@ -103,7 +103,7 @@
                 {
                   "key": "gen_ai.tool.name",
                   "value": {
-                    "stringValue": "get_order"
+                    "stringValue": "get_weather_station"
                   }
                 },
                 {
@@ -121,13 +121,13 @@
                 {
                   "key": "gen_ai.tool.call.arguments",
                   "value": {
-                    "stringValue": "{\"order\": \"ORD-1\"}"
+                    "stringValue": "{\"station_id\": \"WX-ALPHA\"}"
                   }
                 },
                 {
                   "key": "gen_ai.tool.call.result",
                   "value": {
-                    "stringValue": "{\"status\": \"shipped\"}"
+                    "stringValue": "{\"station_id\":\"WX-ALPHA\",\"temperature_c\":18.4,\"conditions\":\"clear\"}"
                   }
                 }
               ]
