@@ -1,0 +1,16 @@
+{
+ "tools": [
+  {
+   "name": "get_order",
+   "description": "Read a synthetic order",
+   "inputSchema": {"type": "object", "properties": {"order_id": {"type": "string"}}, "required": ["order_id"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}
+  },
+  {
+   "name": "charge_card",
+   "description": "Charge the card on a synthetic order",
+   "inputSchema": {"type": "object", "properties": {"order_id": {"type": "string"}, "amount": {"type": "number"}}, "required": ["order_id", "amount"]},
+   "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": false}
+  }
+ ]
+}

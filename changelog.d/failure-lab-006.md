@@ -1,0 +1,1 @@
+- **Failure Lab:** add case 006 (a payment agent repeats a charge that already succeeded; NT-061 fails the original trace and passes the fixed one) and registry entry AFR-0006.
