@@ -1,0 +1,1 @@
+- **Tests:** Check that EX-005 flags invented rent after an empty search even when the answer contains no listing ID.
