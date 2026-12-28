@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "lookup_attendance_records",
+      "description": "Read the stock of a synthetic student_group",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "student_group": {
+            "type": "string"
+          },
+          "session": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "student_group",
+          "session"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
