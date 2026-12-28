@@ -1,0 +1,25 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "recipe_assistant",
+  "description": "Answer a recipe question without delegating the task.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/recipe-assistant",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "recipe_lookup",
+      "name": "Recipe lookup",
+      "description": "Answer a recipe question without delegating the task.",
+      "tags": [
+        "dish"
+      ]
+    }
+  ]
+}
