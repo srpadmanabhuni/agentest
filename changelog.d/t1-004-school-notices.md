@@ -1,0 +1,1 @@
+- **Tests:** T1-004 second-domain pass/fail trace pair — a fictional school assistant sends a notice to an allow-listed recipient, versus the same notice sent outside the recipient fence (#1514).
