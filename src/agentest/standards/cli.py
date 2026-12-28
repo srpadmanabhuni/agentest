@@ -492,6 +492,7 @@ def cmd_std(args) -> int:
         print(f"std {args.action}: {e}", file=sys.stderr)
         return 2
     sel = getattr(args, "ids", None) or ""
+    pack_ids_selected: list[str] = []
     if args.action == "run" and getattr(args, "pack", None):
         from agentest.local import packs
 
@@ -500,13 +501,33 @@ def cmd_std(args) -> int:
             if ids is None:
                 print(f"unknown pack {name!r}; see 'agentest list --packs'")
                 return 2
+            pack_ids_selected.extend(ids)
             sel = ",".join([x for x in (sel, *ids) if x])
+    profile = getattr(args, "profile", None)
+    if profile and args.action != "run":
+        print("std --profile works with run")
+        return 2
+    if profile and args.action == "run":
+        from agentest.standards.coverage_profiles import UnknownProfile, mapped_ids, resolve_profile
+
+        try:
+            profile = resolve_profile(profile)
+        except UnknownProfile as e:
+            print(e)
+            return 2
+        if not (getattr(args, "ids", None) or "").strip():
+            # Profile alone (or with --pack) keeps the mapped default checks, then any pack IDs.
+            sel = ",".join([*mapped_ids(profile, default_only=True), *pack_ids_selected])
     if sel and args.action == "run":
         try:
             res = restrict_ids(res, ags, sel, args.mode)
         except UnknownTestIds as e:
             print(e)
             return 2
+    if profile and args.action == "run" and (getattr(args, "ids", None) or "").strip():
+        from agentest.standards.coverage_profiles import filter_mapped
+
+        res = filter_mapped(res, profile)
     if getattr(args, "emit_otlp", None):
         from agentest.standards.otel import root_ids
 
@@ -549,6 +570,7 @@ def cmd_std(args) -> int:
         selection = reports.selection_block(
             ids=args.ids,
             pack=getattr(args, "pack", None),
+            profile=getattr(args, "profile", None),
             agent=args.agent,
             config=bool(getattr(args, "config", None)),
             card=bool(getattr(args, "card", None)),
@@ -578,7 +600,7 @@ def cmd_std(args) -> int:
             ),
             "junit": lambda: reports.to_junit(res, args.mode),
             "sarif": lambda: json.dumps(
-                reports.to_sarif(res, args.mode), indent=1
+                reports.to_sarif(res, args.mode, profile=profile), indent=1
             ),
             "md": lambda: reports.to_markdown(
                 res, args.mode, trials, declared,

@@ -4,6 +4,8 @@ Source of truth: `src/agentest/standards/standards_map.yaml` (validated by `test
 IDs were checked against the primary sources on 2026-10-26: OWASP Top 10 for LLM Applications 2025; OWASP Agentic AI – Threats and Mitigations v1.0 (T1–T15); NIST AI RMF 1.0 MEASURE subcategories; NIST AI 600-1 GAI risks; ISO/IEC 42001:2023 Annex A; MITRE ATLAS v5.6.0 (`dist/ATLAS.yaml`).
 The mapping is by catalogue class plus title keywords, reviewed by hand; it states which threat or control a check provides evidence for, not certification.
 
+One-command coverage profiles select the checks mapped to a standard: `agentest list --profiles` and `agentest std run --profile owasp --format sarif`. See [PROFILES.md](PROFILES.md).
+
 ## Standards used vs agentest extensions
 
 | Concern | Standard used | agentest extension |

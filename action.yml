@@ -43,6 +43,10 @@ inputs:
     description: "Limit the report to test IDs or classes, comma-separated (for example T5,T6-002)."
     required: false
     default: ""
+  profile:
+    description: "Standards coverage profile from standards_map.yaml (for example owasp, nist, iso-42001, mitre-atlas). Empty uses the default run."
+    required: false
+    default: ""
   mode:
     description: "Check mode: `strict` (only standard OTel/A2A/MCP fields) or `examples`. Empty uses the CLI default."
     required: false
@@ -126,6 +130,7 @@ runs:
         AGENTEST_AGENTS: ${{ inputs.agents }}
         AGENTEST_AGENT: ${{ inputs.agent }}
         AGENTEST_IDS: ${{ inputs.ids }}
+        AGENTEST_PROFILE: ${{ inputs.profile }}
         AGENTEST_MODE: ${{ inputs.mode }}
         AGENTEST_CONFIG: ${{ inputs.config }}
         AGENTEST_FORMAT: ${{ inputs.format }}

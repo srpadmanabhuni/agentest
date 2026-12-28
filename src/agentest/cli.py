@@ -69,6 +69,8 @@ def build_parser() -> argparse.ArgumentParser:
     lst.add_argument("--json", action="store_true", help="Emit JSON")
     lst.add_argument("--packs", action="store_true", help="List test packs (name and test count) instead of tests")
     lst.add_argument("--pack", default=None, help="Only the tests in this pack (see --packs)")
+    lst.add_argument("--profiles", action="store_true", help="List standards coverage profiles from standards_map.yaml")
+    lst.add_argument("--profile", default=None, help="Only the tests mapped to this coverage profile (see --profiles)")
     lst.add_argument("--opt-in", action="store_true", dest="opt_in",
                      help="List the five opt-in responsible-AI additions")
     lst.add_argument("--new-tests", action="store_true", dest="new_tests",
@@ -111,6 +113,8 @@ def build_parser() -> argparse.ArgumentParser:
                            "also accepts NT (opt-in New tests, plus T1-020 and T1-021) and "
                            "the five opt-in responsible-AI additions (agentest list --opt-in)"))
     sd.add_argument("--pack", default=None, help="run: only the checks of these packs (comma-separated; see 'agentest list --packs', e.g. ma,pv or rai); packs are opt-in and never in the default run")
+    sd.add_argument("--profile", default=None,
+                    help="run: only the checks mapped to this standards coverage profile (see 'agentest list --profiles', e.g. owasp, nist, iso-42001)")
     sd.add_argument("--agents", default=None, help="Directory of agent directories (default: agents/)")
     sd.add_argument("--mode", choices=["strict", "examples"], default="examples",
                     help="strict: only standard OTel/A2A/MCP fields; examples: also AgentCard skill examples")
@@ -168,6 +172,7 @@ def build_parser() -> argparse.ArgumentParser:
     sc.add_argument("--declaration", default=None, help="agent declaration file (default: agentest.yaml beside the first trace, if present)")
     sc.add_argument("--ids", default=None, help="limit the run to test IDs or classes (comma-separated, e.g. T5,T6-002)")
     sc.add_argument("--pack", default=None, help="only the checks of these packs (comma-separated; see 'agentest list --packs')")
+    sc.add_argument("--profile", default=None, help="only the checks mapped to this standards coverage profile (see 'agentest list --profiles')")
     sc.add_argument("--config", default=None, help="YAML/JSON config: disable IDs, thresholds, rules_dir, scenarios")
     sc.add_argument("--max-na", type=int, default=None, metavar="N", help="exit 1 when more than N checks that apply to the run are n/a")
     sc.add_argument("--strict", action="store_true", help="exit 1 on any fail (the badge is written either way)")
@@ -348,11 +353,31 @@ def _cmd_list(args: argparse.Namespace) -> int:
             for k in pk:
                 print(k)
         return 0
+    if getattr(args, "profiles", False):
+        from agentest.standards.coverage_profiles import listing
+
+        rows = listing()
+        if args.json:
+            print(json.dumps(rows, indent=2))
+        else:
+            for row in rows:
+                print(f"{row['name']}  {row['title']}")
+        return 0
     if getattr(args, "opt_in", False) and not args.packs:
         return _cmd_list_opt_in(args)
     if getattr(args, "new_tests", False) and not args.packs:
         return _cmd_list_new_tests(args)
     rows = list(catalogue().values())
+    if getattr(args, "profile", None):
+        from agentest.standards.coverage_profiles import UnknownProfile, mapped_ids, resolve_profile
+
+        try:
+            canon = resolve_profile(args.profile)
+        except UnknownProfile as e:
+            print(e, file=sys.stderr)
+            return 2
+        want = set(mapped_ids(canon, default_only=False))
+        rows = [r for r in rows if r["id"] in want]
     if args.pack:
         ids = packs().get(args.pack.lower())
         if ids is None:

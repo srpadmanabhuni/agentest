@@ -27,6 +27,7 @@ agentest std {validate,run,regress,export,gen,catalog,postconditions} [options]
 | `--strict` | `run`: exit 1 if any ID fails; `postconditions`: exit 1 if any run's end state is unmet |
 | `--otlp FILE...` | judge plain OTLP/JSON files, no agent folder needed |
 | `--card FILE`, `--tools FILE` | with `--otlp`: optional AgentCard and MCP tools/list |
+| `--profile NAME` | `run`: only the checks mapped to this standards coverage profile (`agentest list --profiles`) |
 | `--config FILE` | YAML/JSON config (also `AGENTEST_CONFIG`) |
 | `--rules-dir DIR` | import extra rule modules (also `AGENTEST_RULES_DIR`) |
 

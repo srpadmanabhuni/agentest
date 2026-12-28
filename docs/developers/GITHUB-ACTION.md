@@ -50,6 +50,7 @@ If you already judge traces from pytest (the plugin in [Judge an agent trace fro
 | `agents` | `agents` | Without `otlp`: the folder of agent folders (`agent-card.json`, `tools.json`, `traces/`). |
 | `agent` | empty | Without `otlp`: judge one agent folder only. |
 | `ids` | empty | Limit the report to IDs or classes, for example `T5,T6-002`. |
+| `profile` | empty | Standards coverage profile from `standards_map.yaml`, for example `owasp`, `nist` or `iso-42001`. Empty uses the default run. |
 | `mode` | CLI default | `strict` (standard OTel/A2A/MCP fields only) or `examples`. |
 | `config` | empty | YAML/JSON config (disable IDs, thresholds, `rules_dir`, scenarios). |
 | `format` | `md` | Report format: `md`, `json`, `junit`, `sarif`, `html` or `csv`. |
@@ -79,6 +80,7 @@ Inputs reach the shell only as environment variables and are never run as code. 
       - uses: srpadmanabhuni/agentest@<sha>
         with:
           otlp: traces/*.otlp.jsonl
+          profile: owasp
           format: sarif
           report: agentest.sarif
       - uses: github/codeql-action/upload-sarif@v3

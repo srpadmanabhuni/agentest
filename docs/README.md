@@ -248,6 +248,7 @@ Test with pytest: [the agentest pytest plugin](integrations/pytest.md) asserts t
 
 * [Design](standards/DESIGN.md)
 * [Standards map](standards/STANDARDS-MAP.md)
+* [Standards coverage profiles](standards/PROFILES.md)
 * [Governance extension](standards/EXTENSION.md)
 * [Trace format 1.0.0: every attribute the checks read](TRACE-FORMAT.md)
 * [Converting your own dataset](TRACE-FORMAT.md#converting-your-own-dataset)

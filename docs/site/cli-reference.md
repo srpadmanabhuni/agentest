@@ -87,7 +87,8 @@ options:
 
 ```text
 usage: agentest std [-h] [--hub-catalogue] [--agent AGENT] [--ids IDS]
-                    [--pack PACK] [--agents AGENTS] [--mode {strict,examples}]
+                    [--pack PACK] [--profile PROFILE] [--agents AGENTS]
+                    [--mode {strict,examples}]
                     [--json JSON] [--out OUT] [--strict] [--max-na N]
                     [--fail-on-new-fail]
                     [--format {json,junit,sarif,md,html,csv}] [--run-id ID]
@@ -124,6 +125,9 @@ options:
   --pack PACK           run: only the checks of these packs (comma-separated;
                         see 'agentest list --packs', e.g. ma,pv or rai); packs
                         are opt-in and never in the default run
+  --profile PROFILE     run: only the checks mapped to this standards coverage
+                        profile (see 'agentest list --profiles', e.g. owasp,
+                        nist, iso-42001)
   --agents AGENTS       Directory of agent directories (default: agents/)
   --mode {strict,examples}
                         strict: only standard OTel/A2A/MCP fields; examples:
@@ -198,7 +202,8 @@ options:
 ```text
 usage: agentest scan [-h] [--hub-catalogue] [--from SOURCE] [--badge-out FILE]
                      [--card CARD] [--tools TOOLS] [--declaration DECLARATION]
-                     [--ids IDS] [--pack PACK] [--config CONFIG] [--max-na N]
+                     [--ids IDS] [--pack PACK] [--profile PROFILE]
+                     [--config CONFIG] [--max-na N]
                      [--strict]
                      trace [trace ...]
 
@@ -226,6 +231,8 @@ options:
                         e.g. T5,T6-002)
   --pack PACK           only the checks of these packs (comma-separated; see
                         'agentest list --packs')
+  --profile PROFILE     only the checks mapped to this standards coverage
+                        profile (see 'agentest list --profiles')
   --config CONFIG       YAML/JSON config: disable IDs, thresholds, rules_dir,
                         scenarios
   --max-na N            exit 1 when more than N checks that apply to the run
@@ -273,7 +280,8 @@ options:
 ```text
 usage: agentest list [-h] [--hub-catalogue] [--class CLASS_ID]
                      [--severity SEVERITY] [--group GROUP] [--json] [--packs]
-                     [--pack PACK] [--opt-in] [--new-tests]
+                     [--pack PACK] [--profiles] [--profile PROFILE] [--opt-in]
+                     [--new-tests]
 
 options:
   -h, --help           show this help message and exit
@@ -289,6 +297,10 @@ options:
   --json               Emit JSON
   --packs              List test packs (name and test count) instead of tests
   --pack PACK          Only the tests in this pack (see --packs)
+  --profiles           List standards coverage profiles from
+                       standards_map.yaml
+  --profile PROFILE    Only the tests mapped to this coverage profile (see
+                       --profiles)
   --opt-in             List the five opt-in responsible-AI additions
   --new-tests          List the opt-in New tests and, when present, T1-020 and
                        T1-021

@@ -457,6 +457,19 @@ Some checks need a fact that no trace carries, such as which tools need approval
 
 Agentic evals are tests of an AI agent's actual behaviour — the tools it called, the order it called them, and the state it left behind — rather than only the text it produced. A reply can say the item was added to the cart while the cart is empty; agentic evals read the recorded trace and grade that gap. agentest runs these tests, offline and without an LLM judge. The longer, citable page is [What are agentic evals?](https://github.com/srpadmanabhuni/agentest/blob/main/docs/what-are-agentic-evals.md). Developer questions (Python, pytest, CI, OpenTelemetry) are answered in [Evals for agentic AI](https://github.com/srpadmanabhuni/agentest/blob/main/docs/guides/EVALS-FOR-AGENTIC-AI.md).
 
+## Standards coverage profiles
+
+`--profile` selects the checks that [`standards_map.yaml`](https://github.com/srpadmanabhuni/agentest/blob/main/src/agentest/standards/standards_map.yaml) maps to a named standard. The mapping is coverage evidence. It is not a certification.
+
+```bash
+agentest list --profiles
+agentest std run --otlp your-trace.otlp.jsonl --profile owasp --format sarif
+agentest std run --otlp your-trace.otlp.jsonl --profile nist --format sarif
+agentest std run --otlp your-trace.otlp.jsonl --profile iso-42001 --format md
+```
+
+Available names come from the map: `owasp`, `owasp-llm`, `owasp-agentic`, `nist`, `nist-ai-rmf`, `nist-ai-600-1`, `iso-42001`, `mitre-atlas`. Combine a profile with `--format sarif`, `md`, `html` or `json`. Details: [Standards coverage profiles](https://github.com/srpadmanabhuni/agentest/blob/main/docs/standards/PROFILES.md).
+
 ## Run it in CI
 
 The [agentest GitHub Action](https://github.com/srpadmanabhuni/agentest/blob/main/docs/developers/GITHUB-ACTION.md) fails the job when any check fails:
