@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "x_012_hotel_price_bad",
+  "description": "Look up nightly rates at a fictional inn.",
+  "url": "https://example.invalid/x_012_hotel_price_bad",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "nightly_rate",
+      "name": "Room rate lookup",
+      "description": "Quote the nightly rate for a room.",
+      "tags": ["hotel", "rates"],
+      "examples": ["What is the nightly rate for the Lantern Room at Cloudberry Quay Inn?"]
+    }
+  ]
+}
