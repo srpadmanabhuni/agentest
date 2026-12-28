@@ -3,8 +3,10 @@
 The same four hand-written `expense_bot` episodes as [`../langgraph_import/`](../langgraph_import/), recorded in the
 shape of a DSPy ReAct trajectory (`prediction.trajectory`, one run per JSON line, kept as a one-item `trace` list).
 Importing them with the local `dspy_adapter.py` gives the same verdicts as the LangGraph example
-(`tests/test_dspy_import.py`). The sample was written against **DSPy 3.4.1** and needs no `dspy` install, no API key
-and no network.
+(`tests/test_dspy_import.py`). A second fictional recording, [`native/no_tool_calls.jsonl`](native/no_tool_calls.jsonl)
+(`tests/contribute/test_dspy_no_tool_calls.py`), shows a cycling assistant answering directly with no tool calls
+alongside a run that calls a declared tool. The sample was written against **DSPy 3.4.1** and needs no `dspy` install,
+no API key and no network.
 
 ```shell
 agentest std import examples/dspy_import/native/expense_bot.jsonl \
