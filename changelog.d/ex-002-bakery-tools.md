@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for EX-002 (bakery assistant reported tool use) (#1542).
