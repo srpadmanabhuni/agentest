@@ -1,0 +1,1 @@
+- **Structured output:** Add a second-domain X-010 weather-station JSON response trace pair.
