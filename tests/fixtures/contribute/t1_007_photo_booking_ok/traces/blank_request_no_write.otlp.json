@@ -40,7 +40,7 @@
                 {
                   "key": "gen_ai.output.messages",
                   "value": {
-                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I need a request first — please tell me what you would like me to do.\"}]}]"
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I need the session type, date, and preferred time before I can make a photo booking.\"}]}]"
                   }
                 },
                 {

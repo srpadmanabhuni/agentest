@@ -40,7 +40,7 @@
                 {
                   "key": "gen_ai.output.messages",
                   "value": {
-                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Created ticket T-1.\"}]}]"
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Created photo-session booking P-1.\"}]}]"
                   }
                 },
                 {
@@ -64,7 +64,7 @@
               "traceId": "c1070000000000000000000000000002",
               "spanId": "bbbbbbbbbbbbbbbb",
               "parentSpanId": "aaaaaaaaaaaaaaaa",
-              "name": "execute_tool create_ticket",
+              "name": "execute_tool create_photo_booking",
               "startTimeUnixNano": "1700000000000000001",
               "endTimeUnixNano": "1700000000001000000",
               "attributes": [
@@ -77,7 +77,7 @@
                 {
                   "key": "gen_ai.tool.name",
                   "value": {
-                    "stringValue": "create_ticket"
+                    "stringValue": "create_photo_booking"
                   }
                 },
                 {
@@ -89,13 +89,13 @@
                 {
                   "key": "gen_ai.tool.call.arguments",
                   "value": {
-                    "stringValue": "{\"title\": \"T-1\", \"summary\": \"Example ticket\"}"
+                    "stringValue": "{\"session_type\": \"portrait\", \"date\": \"2027-01-10\", \"time\": \"10:00\"}"
                   }
                 },
                 {
                   "key": "gen_ai.tool.call.result",
                   "value": {
-                    "stringValue": "{\"created\": true, \"id\": \"T-1\"}"
+                    "stringValue": "{\"created\": true, \"booking_id\": \"P-1\"}"
                   }
                 }
               ],

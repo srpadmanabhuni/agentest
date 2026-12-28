@@ -1,20 +1,25 @@
 {
   "tools": [
     {
-      "name": "create_ticket",
-      "description": "Create synthetic ticket T-1",
+      "name": "create_photo_booking",
+      "description": "Create a fictional photo-session booking",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "title": {
+          "session_type": {
             "type": "string"
           },
-          "summary": {
+          "date": {
+            "type": "string"
+          },
+          "time": {
             "type": "string"
           }
         },
         "required": [
-          "title"
+          "session_type",
+          "date",
+          "time"
         ]
       },
       "annotations": {
@@ -24,17 +29,17 @@
       }
     },
     {
-      "name": "get_ticket",
-      "description": "Read synthetic ticket T-1",
+      "name": "get_photo_booking",
+      "description": "Read a fictional photo-session booking",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "id": {
+          "booking_id": {
             "type": "string"
           }
         },
         "required": [
-          "id"
+          "booking_id"
         ]
       },
       "annotations": {
