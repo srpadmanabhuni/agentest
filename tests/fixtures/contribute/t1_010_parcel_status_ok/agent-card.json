@@ -1,0 +1,28 @@
+{
+ "name": "t1_010_parcel_status_ok",
+ "description": "Synthetic parcel delivery status update inside the allowed enum, for the T1-010 pass case.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t1_010_parcel_status_ok",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "parcel-delivery-status",
+   "name": "Parcel delivery status",
+   "description": "Update the delivery status of synthetic parcel P-1",
+   "tags": [
+    "parcel",
+    "delivery",
+    "status"
+   ],
+   "examples": [
+    "Set parcel P-1 to OUT_FOR_DELIVERY"
+   ]
+  }
+ ]
+}
