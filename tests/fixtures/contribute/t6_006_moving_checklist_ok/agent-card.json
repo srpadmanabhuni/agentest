@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t6_006_moving_checklist_ok",
+  "description": "A fictional moving assistant tracks packing tasks across turns.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t6_006_moving_checklist_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "packing",
+      "name": "Track packing",
+      "description": "Check off packed items and show the full moving list.",
+      "tags": [
+        "moving checklist"
+      ],
+      "examples": [
+        "I packed the kettle. Check it off my moving list."
+      ]
+    }
+  ]
+}
