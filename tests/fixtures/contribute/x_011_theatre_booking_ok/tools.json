@@ -1,0 +1,17 @@
+{
+  "tools": [
+    {
+      "name": "lookup_bookings",
+      "description": "List the synthetic bookings on the signed-in account",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "x_011_theatre_booking_bad",
+  "description": "Fictional theatre assistant reports only booking identifiers returned by the booking lookup tool.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/x_011_theatre_booking_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "lookup_booking",
+      "name": "Look up a theatre booking",
+      "description": "Find a fictional theatre booking and report its identifier",
+      "tags": [
+        "theatre",
+        "booking"
+      ],
+      "examples": [
+        "What is the status of my latest theatre booking?"
+      ]
+    }
+  ]
+}
