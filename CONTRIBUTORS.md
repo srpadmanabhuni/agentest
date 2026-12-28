@@ -389,4 +389,6 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 
 - [AyushX1602](https://github.com/AyushX1602), [pull request #1565](https://github.com/srpadmanabhuni/agentest/pull/1565), Add restaurant menu correction trace pair
 
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1562](https://github.com/srpadmanabhuni/agentest/pull/1562), Add MA-002 cinema handoff trace pair
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
