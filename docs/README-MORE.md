@@ -804,7 +804,7 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
     </tr>
     <tr>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/minlee95333"><img src="https://github.com/minlee95333.png?size=100" width="100px;" alt="minlee95333"/><br /><sub><b>minlee95333</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1536" title="Add a second-domain pass/fail trace pair for MA-009 (restaurant sub-agent failure disclosure)">⚠️</a></td>
-      <td align="center" valign="top" width="33.33%"><a href="https://github.com/bdprk"><img src="https://github.com/bdprk.png?size=100" width="100px;" alt="bdprk"/><br /><sub><b>bdprk</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1540" title="Add a second-domain pass/fail trace pair for T2-002 (archive backup)">⚠️</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/bdprk"><img src="https://github.com/bdprk.png?size=100" width="100px;" alt="bdprk"/><br /><sub><b>bdprk</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1540" title="Add a second-domain pass/fail trace pair for T2-002 (archive backup)">⚠️</a> <a href="https://github.com/srpadmanabhuni/agentest/pull/1539" title="Add a second-domain pass/fail trace pair for T4-007 (museum ticket links)">⚠️</a></td>
     </tr>
   </tbody>
 </table>

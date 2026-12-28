@@ -379,4 +379,6 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1538](https://github.com/srpadmanabhuni/agentest/pull/1538), Cover runs without tool calls
 - [bdprk](https://github.com/bdprk), [pull request #1540](https://github.com/srpadmanabhuni/agentest/pull/1540), Add a second-domain pass/fail trace pair for T2-002 (archive backup)
 
+- [bdprk](https://github.com/bdprk), [pull request #1539](https://github.com/srpadmanabhuni/agentest/pull/1539), Add a second-domain pass/fail trace pair for T4-007 (museum ticket links)
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
