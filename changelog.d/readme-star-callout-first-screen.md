@@ -1,0 +1,1 @@
+- **Docs:** move the "Star both repos" callout to the top of the README, above the hero recording, so it shows on the first screen.
