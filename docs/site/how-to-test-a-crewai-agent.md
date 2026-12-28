@@ -1,4 +1,5 @@
 ---
+title: "How to test a CrewAI agent"
 description: How to test a CrewAI agent offline with agentest: judge the crew's recorded trace or imported task log.
 ---
 
@@ -9,7 +10,7 @@ description: How to test a CrewAI agent offline with agentest: judge the crew's 
     {
       "@type": "TechArticle",
       "@id": "https://srpadmanabhuni.github.io/agentest/docs/how-to-test-a-crewai-agent/#article",
-      "headline": "How do I test a CrewAI agent?",
+      "headline": "How to test a CrewAI agent",
       "url": "https://srpadmanabhuni.github.io/agentest/docs/how-to-test-a-crewai-agent/",
       "description": "How to test a CrewAI agent offline with agentest: judge the crew's recorded trace or imported task log.",
       "about": {
@@ -36,10 +37,26 @@ description: How to test a CrewAI agent offline with agentest: judge the crew's 
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I test a CrewAI agent?",
+          "name": "Which import dialect reads a CrewAI task log?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Record the crew's run and judge its trace with agentest: export OpenTelemetry GenAI spans, or import the recorded task log with the built-in crewai import dialect. A bundled CrewAI sample, a65, gives a first verdict with no clone and no CrewAI install."
+            "text": "Use agentest std import with --dialect crewai on the recorded run in the crew's own shape, then judge the output trace with agentest std run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to import anything if my crew exports OpenTelemetry spans?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. If your crew already exports OpenTelemetry GenAI spans, skip the import and run agentest std run --otlp on your trace file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I try this without installing CrewAI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The bundled CrewAI sample a65, a researcher and editor crew, ships inside agentest-ai and gives a first verdict with no clone and no CrewAI install."
           }
         }
       ]
@@ -48,10 +65,9 @@ description: How to test a CrewAI agent offline with agentest: judge the crew's 
 }
 </script>
 
-# How do I test a CrewAI agent?
+# How to test a CrewAI agent
 
-**Record the crew's run and judge its trace with agentest: export OpenTelemetry GenAI spans, or import the recorded task log with the built-in crewai import dialect.**
-**A bundled CrewAI sample, a65, gives a first verdict with no clone and no CrewAI install.**
+To test a CrewAI agent, record the crew's run and judge its trace with agentest. Export OpenTelemetry GenAI spans from the crew, or import the recorded task log with the built-in crewai import dialect, then run the checks. The bundled CrewAI sample a65 gives a first verdict with no clone and no CrewAI install.
 
 agentest is pytest for AI Agents: offline tests of what your agent's tool calls and traces did.
 
@@ -79,6 +95,29 @@ agentest std run --otlp traces.otlp.jsonl --card examples/frameworks/shared/agen
 ```
 
 If your crew already exports OpenTelemetry GenAI spans, skip the import and run `agentest std run --otlp your-trace.otlp.json`.
+
+## FAQ
+
+### Which import dialect reads a CrewAI task log?
+
+Use agentest std import with --dialect crewai on the recorded run in the crew's own shape, then judge the output trace with agentest std run.
+
+### Do I need to import anything if my crew exports OpenTelemetry spans?
+
+No. If your crew already exports OpenTelemetry GenAI spans, skip the import and run agentest std run --otlp on your trace file.
+
+### Can I try this without installing CrewAI?
+
+Yes. The bundled CrewAI sample a65, a researcher and editor crew, ships inside agentest-ai and gives a first verdict with no clone and no CrewAI install.
+
+## Related questions
+
+- [Questions about testing AI agents](faq.md)
+- [How to test an AI agent with pytest](how-to-test-an-ai-agent-with-pytest.md)
+- [How to test AI agent tool calls in CI](how-to-test-tool-calls-in-ci.md)
+- [How to catch AI agent regressions offline](how-to-catch-agent-regressions-offline.md)
+- [How to test a LangChain or LangGraph agent](how-to-test-a-langchain-agent.md)
+- [How to test an OpenAI Agents SDK agent](how-to-test-an-openai-agents-sdk-agent.md)
 
 ## More
 

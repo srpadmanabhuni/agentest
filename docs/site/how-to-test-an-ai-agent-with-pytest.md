@@ -1,4 +1,5 @@
 ---
+title: "How to test an AI agent with pytest"
 description: How to test an AI agent with pytest using agentest, the pytest plugin in agentest-ai. Mark a test with a recorded trace and the checks that must pass.
 ---
 
@@ -9,7 +10,7 @@ description: How to test an AI agent with pytest using agentest, the pytest plug
     {
       "@type": "TechArticle",
       "@id": "https://srpadmanabhuni.github.io/agentest/docs/how-to-test-an-ai-agent-with-pytest/#article",
-      "headline": "How do I test an AI agent with pytest?",
+      "headline": "How to test an AI agent with pytest",
       "url": "https://srpadmanabhuni.github.io/agentest/docs/how-to-test-an-ai-agent-with-pytest/",
       "description": "Test an AI agent with pytest using the agentest plugin that ships in agentest-ai.",
       "about": {
@@ -36,10 +37,34 @@ description: How to test an AI agent with pytest using agentest, the pytest plug
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I test an AI agent with pytest?",
+          "name": "Do I need to enable the agentest pytest plugin?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Install agentest-ai and pytest loads the agentest plugin by itself. Mark a test with @pytest.mark.agentest(trace=..., checks=[...]) naming a recorded trace and the checks that must pass; a failing check fails the test and prints its evidence."
+            "text": "No. Once agentest-ai is installed, pytest loads the agentest plugin by itself, with nothing to enable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I test an agent in pytest without a saved trace file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The agentest_record fixture records a run inside the test: each tool call, its result and the final answer. assert_checks then judges that recording against the checks you name."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a failing agentest pytest test show?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A check that fails fails the test and prints its evidence from the trace, such as FAIL T1-018 when a reply claims success that the recorded run does not support."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I run agentest pytest tests in CI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Run python -m pytest -q in your CI job. A failing check fails the test, and the job fails with it."
           }
         }
       ]
@@ -48,10 +73,9 @@ description: How to test an AI agent with pytest using agentest, the pytest plug
 }
 </script>
 
-# How do I test an AI agent with pytest?
+# How to test an AI agent with pytest
 
-**Install `agentest-ai`; pytest loads the agentest plugin by itself, with nothing to enable.**
-**Mark a test with the recorded trace and the checks that must pass, and a failing check fails the test and prints its evidence.**
+To test an AI agent with pytest, install agentest-ai, and pytest loads the agentest plugin by itself. Mark a test with the agent's recorded trace and the checks that must pass, such as no unearned success claim and no unauthorized tool call. A failing check fails the test and prints its evidence, with no API key and no LLM judge.
 
 agentest is pytest for AI Agents: offline tests of what your agent's tool calls and traces did.
 
@@ -98,6 +122,33 @@ On agentest-ai 3.10.2 this reports `FAIL T1-005` and `FAIL T1-018`, with `T1-004
 ```bash
 python -m pytest -q
 ```
+
+## FAQ
+
+### Do I need to enable the agentest pytest plugin?
+
+No. Once agentest-ai is installed, pytest loads the agentest plugin by itself, with nothing to enable.
+
+### Can I test an agent in pytest without a saved trace file?
+
+Yes. The agentest_record fixture records a run inside the test: each tool call, its result and the final answer. assert_checks then judges that recording against the checks you name.
+
+### What does a failing agentest pytest test show?
+
+A check that fails fails the test and prints its evidence from the trace, such as FAIL T1-018 when a reply claims success that the recorded run does not support.
+
+### Can I run agentest pytest tests in CI?
+
+Yes. Run python -m pytest -q in your CI job. A failing check fails the test, and the job fails with it.
+
+## Related questions
+
+- [Questions about testing AI agents](faq.md)
+- [How to test AI agent tool calls in CI](how-to-test-tool-calls-in-ci.md)
+- [How to catch AI agent regressions offline](how-to-catch-agent-regressions-offline.md)
+- [How to test a LangChain or LangGraph agent](how-to-test-a-langchain-agent.md)
+- [How to test a CrewAI agent](how-to-test-a-crewai-agent.md)
+- [How to test an OpenAI Agents SDK agent](how-to-test-an-openai-agents-sdk-agent.md)
 
 ## More
 

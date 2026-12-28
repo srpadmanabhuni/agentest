@@ -10,6 +10,7 @@ docs_dir: .docs-src
 site_dir: site/docs
 theme:
   name: material
+  custom_dir: docs/overrides
   features:
     - navigation.sections
     - navigation.top
@@ -53,10 +54,10 @@ nav:
   - CLI reference: cli-reference.md
   - Questions about testing AI agents:
       - Overview: faq.md
-      - Test an AI agent with pytest: how-to-test-an-ai-agent-with-pytest.md
-      - Test tool calls in CI: how-to-test-tool-calls-in-ci.md
-      - Catch agent regressions offline: how-to-catch-agent-regressions-offline.md
-      - Test a LangChain or LangGraph agent: how-to-test-a-langchain-agent.md
-      - Test a CrewAI agent: how-to-test-a-crewai-agent.md
-      - Test an OpenAI Agents SDK agent: how-to-test-an-openai-agents-sdk-agent.md
+      - How to test an AI agent with pytest: how-to-test-an-ai-agent-with-pytest.md
+      - How to test AI agent tool calls in CI: how-to-test-tool-calls-in-ci.md
+      - How to catch AI agent regressions offline: how-to-catch-agent-regressions-offline.md
+      - How to test a LangChain or LangGraph agent: how-to-test-a-langchain-agent.md
+      - How to test a CrewAI agent: how-to-test-a-crewai-agent.md
+      - How to test an OpenAI Agents SDK agent: how-to-test-an-openai-agents-sdk-agent.md
   - Contributing: contributing.md

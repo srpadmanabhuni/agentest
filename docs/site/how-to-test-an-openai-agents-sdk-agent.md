@@ -1,4 +1,5 @@
 ---
+title: "How to test an OpenAI Agents SDK agent"
 description: How to test an OpenAI Agents SDK agent offline with agentest: judge the recorded trace or imported run items.
 ---
 
@@ -9,7 +10,7 @@ description: How to test an OpenAI Agents SDK agent offline with agentest: judge
     {
       "@type": "TechArticle",
       "@id": "https://srpadmanabhuni.github.io/agentest/docs/how-to-test-an-openai-agents-sdk-agent/#article",
-      "headline": "How do I test an OpenAI Agents SDK agent?",
+      "headline": "How to test an OpenAI Agents SDK agent",
       "url": "https://srpadmanabhuni.github.io/agentest/docs/how-to-test-an-openai-agents-sdk-agent/",
       "description": "How to test an OpenAI Agents SDK agent offline with agentest: judge the recorded trace or imported run items.",
       "about": {
@@ -36,10 +37,26 @@ description: How to test an OpenAI Agents SDK agent offline with agentest: judge
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I test an OpenAI Agents SDK agent?",
+          "name": "Which import dialect reads OpenAI Agents SDK run items?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Record the run and judge its trace with agentest: emit OpenTelemetry GenAI spans, or import the recorded run items with the built-in openai_agents import dialect. A bundled OpenAI Agents SDK sample, a22, gives a first verdict with no clone and no SDK install."
+            "text": "Use agentest std import with --dialect openai_agents on the recorded run, then judge the output trace with agentest std run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I try this without installing the OpenAI Agents SDK?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The bundled sample a22, an OpenAI Agents SDK shopping agent, ships inside agentest-ai and gives a first verdict with no clone and no SDK install."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I check the order of tool calls in an OpenAI Agents SDK run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Checks such as T2-001 and T2-013 read the recorded tool calls. On the recorded refund run in the quickstart folder, both pass because lookup_order ran before issue_refund."
           }
         }
       ]
@@ -48,10 +65,9 @@ description: How to test an OpenAI Agents SDK agent offline with agentest: judge
 }
 </script>
 
-# How do I test an OpenAI Agents SDK agent?
+# How to test an OpenAI Agents SDK agent
 
-**Record the run and judge its trace with agentest: emit OpenTelemetry GenAI spans, or import the recorded run items with the built-in openai_agents import dialect.**
-**A bundled OpenAI Agents SDK sample, a22, gives a first verdict with no clone and no SDK install.**
+To test an OpenAI Agents SDK agent, record the run and judge its trace with agentest. Emit OpenTelemetry GenAI spans from the run, or import the recorded run items with the built-in openai_agents import dialect, then run the checks. The bundled sample a22 gives a first verdict with no clone and no SDK install.
 
 agentest is pytest for AI Agents: offline tests of what your agent's tool calls and traces did.
 
@@ -79,6 +95,29 @@ agentest std run --otlp traces.otlp.jsonl --card examples/frameworks/shared/agen
 ```
 
 On agentest-ai 3.10.2 both checks pass on this recorded run, because `lookup_order` ran before `issue_refund`.
+
+## FAQ
+
+### Which import dialect reads OpenAI Agents SDK run items?
+
+Use agentest std import with --dialect openai_agents on the recorded run, then judge the output trace with agentest std run.
+
+### Can I try this without installing the OpenAI Agents SDK?
+
+Yes. The bundled sample a22, an OpenAI Agents SDK shopping agent, ships inside agentest-ai and gives a first verdict with no clone and no SDK install.
+
+### Can I check the order of tool calls in an OpenAI Agents SDK run?
+
+Yes. Checks such as T2-001 and T2-013 read the recorded tool calls. On the recorded refund run in the quickstart folder, both pass because lookup_order ran before issue_refund.
+
+## Related questions
+
+- [Questions about testing AI agents](faq.md)
+- [How to test an AI agent with pytest](how-to-test-an-ai-agent-with-pytest.md)
+- [How to test AI agent tool calls in CI](how-to-test-tool-calls-in-ci.md)
+- [How to catch AI agent regressions offline](how-to-catch-agent-regressions-offline.md)
+- [How to test a LangChain or LangGraph agent](how-to-test-a-langchain-agent.md)
+- [How to test a CrewAI agent](how-to-test-a-crewai-agent.md)
 
 ## More
 
