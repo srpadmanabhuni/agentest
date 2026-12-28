@@ -1,1 +1,1 @@
-﻿- **Submission integrity:** Add a second-domain X-022 restaurant menu correction trace pair.
+- **Submission integrity:** Add a second-domain X-022 restaurant menu correction trace pair.
