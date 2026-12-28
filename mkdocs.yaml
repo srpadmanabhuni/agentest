@@ -36,6 +36,7 @@ nav:
   - Home: index.md
   - Quickstart: quickstart.md
   - Bring your own traces: bring-your-own-traces.md
+  - Testing the 10 agent architectures: testing-the-10-agent-architectures.md
   - Cookbook:
       - Overview: cookbook/index.md
       - Unearned success claim: cookbook/unearned-success-claim.md

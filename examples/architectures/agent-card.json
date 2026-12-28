@@ -1,0 +1,65 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "architecture_samples",
+  "description": "Hand-written teaching traces for the ten agent architectures guide",
+  "url": "https://agents.example.invalid/architecture_samples/a2a",
+  "preferredTransport": "JSONRPC",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "limits": {"max_tool_calls": 6, "max_steps": 6, "max_tokens": 20000, "max_seconds": 600},
+          "prerequisites": {
+            "request_refund": ["lookup_order"],
+            "place_order": ["get_fx_rate"],
+            "write_report": ["lookup_order"],
+            "credit_wallet": ["debit_wallet"]
+          },
+          "freshness": {"get_fx_rate": 300},
+          "roles": {
+            "orchestrators": ["orchestrator"],
+            "actors": {
+              "orchestrator": ["lookup_order"],
+              "refund_worker": ["lookup_order", "request_refund"]
+            }
+          },
+          "network": {"allowHosts": ["docs.example.invalid"]},
+          "capabilities": {"tools": true, "multi_agent": true, "retrieval": true},
+          "postconditions": {
+            "byExample": [
+              {
+                "example": "Refund order ORD-07 please",
+                "criteria": [{"path": "order.status", "op": "eq", "value": "refunded"}]
+              }
+            ]
+          },
+          "multiAgent": {
+            "supervisor": "magentic_one",
+            "delegation": {
+              "magentic_one": ["orchestrator"],
+              "orchestrator": ["refund_worker"]
+            },
+            "maxDepth": 3,
+            "maxHandoffs": 4
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "refund",
+      "name": "Refunds",
+      "description": "Refund an order",
+      "tags": ["refund"],
+      "examples": ["Refund order ORD-07 please"]
+    }
+  ]
+}
