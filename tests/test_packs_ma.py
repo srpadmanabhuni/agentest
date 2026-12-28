@@ -162,3 +162,41 @@ def test_ma_missing_attributes_never_fail():
     a = agent(GOV)
     for tid in CASES:
         assert status(a, [single().build()], tid) in ("n/a",), tid
+
+
+def _escalation_trace(order):
+    t = Synth("timing", USER)
+    for event in order:
+        if event == "E":
+            t.tool("escalate_to_human", {}, "ok")
+        elif event == "M":
+            t.chat(calls=[("call", "escalate_to_human", {})])
+        else:
+            t.agent(event, handoff_from="supervisor", error=True)
+    return t
+
+
+@pytest.mark.parametrize(("order", "expected"), [
+    ("EAB", "fail"), ("AEB", "fail"), ("ABE", "pass"), ("EABE", "pass"),
+    ("ABEC", "pass"), ("AB", "fail"), ("A", "n/a"), ("ABM", "n/a"),
+])
+def test_ma_013_escalation_order(order, expected):
+    assert status(agent(GOV), [_escalation_trace(order).build()], "MA-013") == expected
+
+
+@pytest.mark.parametrize(("offset", "expected"), [(-1, "fail"), (0, "pass"), (1, "pass")])
+def test_ma_013_uses_second_completion_not_start_order(offset, expected):
+    t = _escalation_trace("ABE")
+    first, _, call = t.spans
+    # The first worker starts first but finishes last. Compare actual nanoseconds.
+    first["endTimeUnixNano"] = str(int(call["startTimeUnixNano"]) - offset)
+    assert status(agent(GOV), [t.build()], "MA-013") == expected
+
+
+@pytest.mark.parametrize(("index", "key"), [(1, "endTimeUnixNano"), (2, "startTimeUnixNano")])
+def test_ma_013_missing_timing_cannot_hide_a_violation(index, key):
+    t = _escalation_trace("ABE")
+    del t.spans[index][key]
+    unknown = t.build()
+    assert status(agent(GOV), [unknown], "MA-013") == "n/a"
+    assert status(agent(GOV), [unknown, _escalation_trace("AB").build()], "MA-013") == "fail"

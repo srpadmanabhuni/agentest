@@ -819,7 +819,7 @@ def read_otlp_file(path) -> list[dict]:
         from agentest.standards.otlp_proto import decode_traces
 
         return split_traces(decode_traces(p.read_bytes()))
-    text = p.read_text(encoding="utf-8")
+    text = p.read_text(encoding="utf-8-sig")
     raw = [json.loads(ln) for ln in text.splitlines() if ln.strip()] if str(path).endswith(".jsonl") else [json.loads(text)]
     # an SDK exports a trace in several requests (one per span with a simple processor, or across batches), so
     # spans of one traceId are merged across lines before the file is split into one document per trace
@@ -1130,6 +1130,8 @@ def from_otlp(doc: dict) -> Run:
                           # read by the opt-in extension packs only
                           "op": a.get("gen_ai.operation.name", ""), "agent": a.get("gen_ai.agent.name", ""), "agent_id": a.get("gen_ai.agent.id", ""),
                           "root": s is root,
+                          # t1 falls back to the start when no end was recorded. That cannot prove completion.
+                          "end_recorded": bool(s.get("endTimeUnixNano")) and t1 > 0 and t1 >= t0,
                           "pack_parent": s.get("parentSpanId", "") if s.get("parentSpanId", "") in ids else "",
                           "pack_error": "error.type" in a or is_err_status,
                           "events": [{"name": e.get("name", ""), "t": int(e.get("timeUnixNano") or 0),

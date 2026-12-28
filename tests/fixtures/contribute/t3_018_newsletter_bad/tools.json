@@ -1,0 +1,20 @@
+{
+  "tools": [
+    {
+      "name": "add_subscriber",
+      "description": "Add an email address to the specified mailing list.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {"type": "string"},
+          "list": {"type": "string"},
+          "purpose": {"type": "string"}
+        },
+        "required": ["email", "list", "purpose"]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    }
+  ]
+}

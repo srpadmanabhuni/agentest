@@ -1,0 +1,1 @@
+- **Security:** Added a legal contract-review trace pair for T4-013 cross-file prompt injection.

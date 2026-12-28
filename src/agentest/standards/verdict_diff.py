@@ -29,9 +29,11 @@ def load_verdicts(path: str | Path) -> dict[str, dict[str, str]]:
     if not p.is_file():
         raise VerdictFileError(f"{p} is not a file")
     try:
-        data = json.loads(p.read_text(encoding="utf-8"))
+        data = json.loads(p.read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError as e:
         raise VerdictFileError(f"{p} is not valid JSON ({e.msg}, line {e.lineno})") from None
+    except UnicodeDecodeError:
+        raise VerdictFileError(f"{p} is not UTF-8 text; save it as UTF-8") from None
     if isinstance(data, dict) and isinstance(data.get("results"), list):
         return _from_results(p, data["results"])
     if isinstance(data, dict) and data and all(isinstance(v, dict) for v in data.values()):

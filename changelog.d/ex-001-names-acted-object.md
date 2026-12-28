@@ -1,0 +1,1 @@
+- Added an IT helpdesk pass/fail trace pair for EX-001 naming acted-on objects.

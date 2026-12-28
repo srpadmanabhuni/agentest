@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "save_memory",
+      "description": "Write a fictional traveller note to long-term memory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

@@ -33,3 +33,5 @@ Other guides that continue from the same path:
 - [Tester quickstart](testers/QUICKSTART.md): the tester path, including the Colab walkthrough.
 - [Getting started](GETTING-STARTED.md): six steps from that path to a CI gate.
 - [New tests](new-tests/README.md): opt-in checks (`agentest std run --ids NT`).
+
+If agentest helped, a ⭐ on [GitHub](https://github.com/srpadmanabhuni/agentest) helps other devs find it.

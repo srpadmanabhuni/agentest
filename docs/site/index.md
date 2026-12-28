@@ -1,4 +1,33 @@
+---
+description: agentest is pytest for AI Agents: offline tests of what your agent's tool calls and traces did.
+---
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://srpadmanabhuni.github.io/agentest/#app",
+  "name": "agentest",
+  "alternateName": "agentest-ai",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux, macOS, Windows",
+  "programmingLanguage": "Python",
+  "description": "agentest is pytest for AI Agents: offline tests of what your agent's tool calls and traces did.",
+  "url": "https://srpadmanabhuni.github.io/agentest/docs/",
+  "codeRepository": "https://github.com/srpadmanabhuni/agentest",
+  "installUrl": "https://pypi.org/project/agentest-ai/",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
 # AiEnsured agentest, an Agentic AI Testing platform
+
+agentest is pytest for AI Agents: offline tests of what your agent's tool calls and traces did.
 
 ![Terminal recording: pip install agentest-ai, then agentest demo refill reports FAIL T1-018 and exits 1; agentest demo refill --fixed passes the same check and exits 0](../assets/readme-hero.gif)
 
@@ -21,6 +50,7 @@ The first command prints `FAIL  T1-018` and exits 1 on purpose, the way a CI gat
 
 ## Start here
 
+- [Questions about testing AI agents](faq.md): short answers on pytest, CI, regressions and framework traces.
 - [Quickstart](quickstart.md): install to your first verdict on your own trace.
 - [Bring your own traces](bring-your-own-traces.md): one copy-paste path per source, from Langfuse, LangSmith, Phoenix, OpenTelemetry, OpenAI Agents SDK, LangGraph and MCP logs to a first result.
 - [Cookbook](../cookbook/index.md): short recipes by use case.
@@ -39,3 +69,5 @@ No install, no API key. Choose **Runtime → Run all**.
 | agentest in pytest and CI | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/pytest_ci.ipynb) |
 
 Source: [github.com/srpadmanabhuni/agentest](https://github.com/srpadmanabhuni/agentest) · Landing page: [srpadmanabhuni.github.io/agentest](https://srpadmanabhuni.github.io/agentest/)
+
+If agentest helps you, a star on the GitHub repo helps others find it: https://github.com/srpadmanabhuni/agentest

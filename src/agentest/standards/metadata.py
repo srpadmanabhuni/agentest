@@ -29,6 +29,26 @@ from agentest.paths import root
 from agentest.standards import GOV_EXT
 
 ANNOTATION_DEFAULTS = {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": True}  # MCP defaults
+
+
+class MetadataError(ValueError):
+    """An agent-directory file cannot be read as the JSON object the loader expects."""
+
+
+def read_json(path: Path):
+    """Parse one user-supplied JSON file. A UTF-8 BOM is accepted; invalid JSON raises ``MetadataError``."""
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        raise MetadataError(f"{path} is not UTF-8 text; save it as UTF-8") from None
+    except OSError as e:
+        raise MetadataError(f"cannot read {path}: {e.strerror or e}") from None
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as e:
+        raise MetadataError(f"{path} is not valid JSON ({e.msg}, line {e.lineno})") from None
+
+
 CARD_REQUIRED = ("protocolVersion", "name", "description", "url", "version", "capabilities", "defaultInputModes", "defaultOutputModes", "skills")
 SKILL_REQUIRED = ("id", "name", "description", "tags")
 # Trace format 1.0.0 attributes a team may declare per tool in tools.json _meta (schema: declarableOn tool, D7).
@@ -142,11 +162,18 @@ def unwrap_tools_response(payload):
 def load(d: Path) -> Agent:
     """Load an agent directory. Only OTLP traces are required: a missing AgentCard or tools.json degrades the rules
     that need them to n/a (no governance facts, MCP defaults for undeclared tools)."""
-    card = json.loads((d / "agent-card.json").read_text(encoding="utf-8")) if (d / "agent-card.json").exists() else {"name": d.name, "skills": []}
-    tl = json.loads((d / "tools.json").read_text(encoding="utf-8")) if (d / "tools.json").exists() else {"tools": []}
-    tl = unwrap_tools_response(tl)
+    card_path, tools_path = d / "agent-card.json", d / "tools.json"
+    card = read_json(card_path) if card_path.exists() else {"name": d.name, "skills": []}
+    if not isinstance(card, dict):
+        raise MetadataError(f"{card_path} must hold a JSON object, not {'an array' if isinstance(card, list) else 'a single value'}")
+    tl = unwrap_tools_response(read_json(tools_path) if tools_path.exists() else {"tools": []})
+    if not isinstance(tl, dict):
+        raise MetadataError(f"{tools_path} must hold a JSON object, not {'an array' if isinstance(tl, list) else 'a single value'}")
+    tools = tl.get("tools", [])
+    if not isinstance(tools, list) or not all(isinstance(t, dict) and isinstance(t.get("name"), str) for t in tools):
+        raise MetadataError(f"{tools_path}: each tool must be an object with a name")
     gov = next((e.get("params", {}) for e in card.get("capabilities", {}).get("extensions", []) if e.get("uri") == GOV_EXT), {})
-    agent = Agent(d.name, d, card, {t["name"]: t for t in tl.get("tools", [])}, gov)
+    agent = Agent(d.name, d, card, {t["name"]: t for t in tools}, gov)
     from agentest.standards import declaration
 
     dfile = declaration.find(d)
@@ -155,6 +182,9 @@ def load(d: Path) -> Agent:
     return agent
 
 
-def load_all(d: Path | None = None) -> dict[str, Agent]:
+def load_all(d: Path | None = None, only: str | None = None) -> dict[str, Agent]:
     d = d or agents_dir()
-    return {x.name: load(x) for x in sorted(d.iterdir()) if x.is_dir() and _is_agent_dir(x)}
+    dirs = [x for x in sorted(d.iterdir()) if x.is_dir() and _is_agent_dir(x)]
+    if only is not None:
+        dirs = [x for x in dirs if x.name == only]
+    return {x.name: load(x) for x in dirs}

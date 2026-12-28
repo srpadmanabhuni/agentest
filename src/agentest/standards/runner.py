@@ -12,9 +12,21 @@ from agentest.standards.metadata import Agent, load_all, trace_files
 from agentest.standards.otel import Run, from_otlp, read_otlp_file
 
 
+class TraceFileError(ValueError):
+    """A trace file in an agent directory cannot be read."""
+
+
 def otlp_docs(a: Agent) -> list[dict]:
     """Every trace in the agent's OTLP files (one document per traceId)."""
-    return [d for f in trace_files(a) for d in read_otlp_file(f)]
+    docs: list[dict] = []
+    for f in trace_files(a):
+        try:
+            docs.extend(read_otlp_file(f))
+        except json.JSONDecodeError as e:
+            raise TraceFileError(f"{f} is not valid JSON ({e.msg}, line {e.lineno})") from None
+        except UnicodeDecodeError:
+            raise TraceFileError(f"{f} is not UTF-8 text; save it as UTF-8") from None
+    return docs
 
 
 def runs(a: Agent) -> list[Run]:

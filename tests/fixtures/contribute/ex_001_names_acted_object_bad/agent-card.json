@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ex_001_names_acted_object_bad",
+  "description": "Synthetic IT helpdesk agent (bad) for EX-001.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ex_001_names_acted_object_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "it_helpdesk",
+      "name": "IT Helpdesk",
+      "description": "Update synthetic IT tickets and name the updated ticket in the response.",
+      "tags": [
+        "helpdesk",
+        "synthetic"
+      ],
+      "examples": [
+        "Mark incident INC-4021 as resolved."
+      ]
+    }
+  ]
+}

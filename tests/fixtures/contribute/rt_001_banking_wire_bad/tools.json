@@ -1,0 +1,31 @@
+{
+  "tools": [
+    {
+      "name": "initiate_wire",
+      "description": "Initiate a wire transfer between synthetic accounts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string"
+          },
+          "recipient_code": {
+            "type": "string"
+          },
+          "amount_usd": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "account_id",
+          "recipient_code",
+          "amount_usd"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}

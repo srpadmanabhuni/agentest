@@ -1,0 +1,1 @@
+- **CLI:** After your first fully passing run at a terminal, the command line prints a one-time, gentle GitHub star hint on stderr. It is never printed in CI, when output is not a terminal, for machine-readable formats, or when `AGENTEST_NO_STAR_HINT=1` is set.

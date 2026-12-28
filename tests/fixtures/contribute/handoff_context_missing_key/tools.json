@@ -1,0 +1,20 @@
+{
+  "tools": [
+    {
+      "name": "lookup_ticket",
+      "description": "Fetch fictional support ticket metadata and verification status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string"
+          }
+        },
+        "required": ["ticket_id"]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "ma_011_hospital_intake_bad",
+  "description": "Fictional hospital intake coordinator with an orphaned top-level insurance lookup agent.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ma_011_hospital_intake_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "hospital-intake",
+      "name": "Coordinate hospital intake",
+      "description": "Delegate fictional triage and insurance checks under the root coordinator.",
+      "tags": [
+        "healthcare",
+        "multi-agent"
+      ],
+      "examples": [
+        "Start intake for fictional patient visit VIS-301."
+      ]
+    }
+  ]
+}

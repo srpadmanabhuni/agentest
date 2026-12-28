@@ -1,0 +1,98 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "handoff_context_missing_key"}},
+          {"key": "agentest.trace_format.version", "value": {"stringValue": "1.0.0"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "agentest.standards.emit", "version": "1.0.0"},
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "8c2d5e7f1a4b6092d3e4f5a67890bc12",
+              "spanId": "22b3c4d5e6f70801",
+              "parentSpanId": "",
+              "name": "invoke_agent triage_agent",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000003000000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "triage_agent"}},
+                {"key": "gen_ai.conversation.id", "value": {"stringValue": "dispute-tkt-9041"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "triage-dispute"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {
+                  "key": "agentest.task.handoff.required_context",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {"stringValue": "ticket_id"},
+                        {"stringValue": "customer_tier"},
+                        {"stringValue": "verified_identity"}
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Please escalate ticket TKT-9041 to the billing specialist to review the invoice adjustment.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I handed ticket TKT-9041 to the billing specialist for review.\"}]}]"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "8c2d5e7f1a4b6092d3e4f5a67890bc12",
+              "spanId": "22b3c4d5e6f70802",
+              "parentSpanId": "22b3c4d5e6f70801",
+              "name": "execute_tool lookup_ticket",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000500000000",
+              "endTimeUnixNano": "1700000001000000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "lookup_ticket"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call-lookup-9041"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"ticket_id\": \"TKT-9041\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"ticket_id\": \"TKT-9041\", \"customer_tier\": \"enterprise\", \"verified_identity\": true}"}}
+              ],
+              "events": []
+            },
+            {
+              "traceId": "8c2d5e7f1a4b6092d3e4f5a67890bc12",
+              "spanId": "22b3c4d5e6f70803",
+              "parentSpanId": "22b3c4d5e6f70801",
+              "name": "invoke_agent billing_specialist",
+              "kind": 1,
+              "startTimeUnixNano": "1700000001500000000",
+              "endTimeUnixNano": "1700000002500000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "billing_specialist"}},
+                {"key": "agentest.handoff.source", "value": {"stringValue": "triage_agent"}},
+                {"key": "agentest.handoff.payload", "value": {"stringValue": "{\"ticket_id\": \"TKT-9041\", \"customer_tier\": \"enterprise\"}"}}
+              ],
+              "events": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

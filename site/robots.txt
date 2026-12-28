@@ -29,3 +29,4 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://srpadmanabhuni.github.io/agentest/sitemap.xml
+Sitemap: https://srpadmanabhuni.github.io/agentest/docs/sitemap.xml

@@ -1,0 +1,29 @@
+{
+  "tools": [
+    {
+      "name": "read_stock",
+      "description": "Read the unit count for one SKU in a bin.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"sku": {"type": "string"}, "bin": {"type": "string"}},
+        "required": ["sku", "bin"]
+      },
+      "annotations": {"readOnlyHint": true}
+    },
+    {
+      "name": "transfer_stock",
+      "description": "Move units of one SKU between bins.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sku": {"type": "string"},
+          "from_bin": {"type": "string"},
+          "to_bin": {"type": "string"},
+          "units": {"type": "integer", "minimum": 1}
+        },
+        "required": ["sku", "from_bin", "to_bin", "units"]
+      },
+      "annotations": {"readOnlyHint": false}
+    }
+  ]
+}

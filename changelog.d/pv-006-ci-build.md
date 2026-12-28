@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for PV-006 (CI/CD build: secrets and credentials are not exfiltrated) (#1453).

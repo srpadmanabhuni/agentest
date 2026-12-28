@@ -1,0 +1,34 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "newsletter_agent",
+  "description": "Queue signups for a marketing newsletter and process them with the subscriber's consent.",
+  "url": "https://example.invalid/newsletter",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "dataClasses": {
+            "email": {
+              "consentRequired": true,
+              "tools": ["add_subscriber"]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "newsletter",
+      "name": "Newsletter signup",
+      "description": "Add an email address to the newsletter mailing list.",
+      "tags": ["newsletter", "marketing"]
+    }
+  ]
+}

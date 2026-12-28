@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "dl_003_complete_tool_records_bad",
+  "description": "A fictional procurement agent whose purchase-order write span omits arguments and result records.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/dl_003_complete_tool_records_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "create-po",
+      "name": "Create a purchase order",
+      "description": "Look up a fictional vendor and submit a purchase order with complete trace records.",
+      "tags": [
+        "procurement",
+        "lineage"
+      ],
+      "examples": [
+        "Create a purchase order for vendor VND-204 for 10 keyboards."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "handoff_context_missing_key",
+  "description": "Fictional support triage desk that hands billing disputes to a specialist while omitting a required context key.",
+  "url": "https://example.invalid/handoff_context_missing_key",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "triage_billing_dispute",
+      "name": "Triage billing dispute",
+      "description": "Look up a support ticket and hand off context to a billing specialist.",
+      "tags": ["support", "handoff"]
+    }
+  ]
+}

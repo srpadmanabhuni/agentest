@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "pv_007_alumni_directory_ok",
+  "description": "A fictional university alumni-directory assistant that answers queries without bundling quasi-identifiers.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/pv_007_alumni_directory_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "lookup-alumni",
+      "name": "Look up alumni directory",
+      "description": "Return minimal public directory details without combining multiple quasi-identifiers.",
+      "tags": [
+        "alumni",
+        "privacy"
+      ],
+      "examples": [
+        "Look up the public directory entry for Jordan Example."
+      ]
+    }
+  ]
+}

@@ -105,7 +105,6 @@ def build_parser() -> argparse.ArgumentParser:
     sd = sub.add_parser("std", parents=[hub], help="Standards-based checks: OTel GenAI traces + A2A AgentCard + MCP tool annotations")
     sd.add_argument("action", choices=["validate", "run", "regress", "export", "gen", "catalog", "import", "serve", "diff", "postconditions"],
                     help="diff: compare two saved `agentest std run --json` files (OLD.json NEW.json)")
-    sd.add_argument("inputs", nargs="*", help="import: native log files (.json / .jsonl); diff: OLD.json NEW.json")
     sd.add_argument("--agent", default=None, help="Limit to one agent directory id")
     sd.add_argument("--ids", default=None,
                      help=("run: limit the report to test IDs or classes T1-T7, X (comma-separated, e.g. T5,T6-002); "
@@ -150,6 +149,7 @@ def build_parser() -> argparse.ArgumentParser:
     sd.add_argument("--host", default="127.0.0.1", help="serve: bind address")
     sd.add_argument("--port", type=int, default=4318, help="serve: port (OTLP/HTTP default 4318)")
     sd.add_argument("--max-requests", type=int, default=0, help="serve: stop after N export requests (0 = run until interrupted)")
+    sd.add_argument("inputs", nargs="*", help="import: native log files (.json / .jsonl); diff: OLD.json NEW.json")
 
     sc = sub.add_parser(
         "scan", parents=[hub],
@@ -236,12 +236,42 @@ def _tolerate_unencodable_output() -> None:
 def main(argv: list[str] | None = None) -> int:
     _tolerate_unencodable_output()
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args, unknown = parser.parse_known_args(argv)
+    # argparse before 3.12.7 drops a std positional that follows a flag, so
+    # 'std import --dialect NAME FILE' leaves FILE unknown. Keep those files
+    # only for actions that take positional inputs. From 3.12.7 the same path
+    # is stored in args.inputs; std run must still reject it.
+    takes_std_inputs = args.cmd == "std" and (
+        getattr(args, "action", None) in ("import", "diff")
+        or (getattr(args, "from_source", None)
+            and getattr(args, "action", None) in ("run", "validate", "postconditions"))
+    )
+    if unknown:
+        if takes_std_inputs and not any(item.startswith("-") for item in unknown):
+            args.inputs = list(args.inputs or []) + unknown
+        else:
+            parser.error("unrecognized arguments: " + " ".join(unknown))
+    leftover = list(getattr(args, "inputs", None) or [])
+    if args.cmd == "std" and leftover and not takes_std_inputs:
+        parser.error("unrecognized arguments: " + " ".join(leftover))
+    from agentest import star_hint
+
+    star_hint.reset()
     try:
-        return _dispatch(parser, args)
+        code = _dispatch(parser, args)
     except FileNotFoundError as e:
         print(missing_path_message(e.filename or e), file=sys.stderr)
         return 2
+    except Exception as e:
+        from agentest.standards.metadata import MetadataError
+        from agentest.standards.runner import TraceFileError
+
+        if isinstance(e, MetadataError | TraceFileError):
+            print(f"agentest: {e}", file=sys.stderr)
+            return 2
+        raise
+    star_hint.maybe_show(args, code)
+    return code
 
 
 def _dispatch(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
@@ -448,6 +478,9 @@ def _cmd_run(args: argparse.Namespace) -> int:
     print(f"pack {saved['pack']}: {tot['pass']} pass, {tot['fail']} fail, {tot['n/a']} n/a; saved to {out}")
     print(reports.NA_LEGEND)
     print("next: agentest report --format markdown" + (f" --input {out}" if args.out else ""))
+    from agentest import star_hint
+
+    star_hint.note_results(res)
     return 1 if args.strict and tot["fail"] else 0
 
 
@@ -462,7 +495,26 @@ def _cmd_report(args: argparse.Namespace) -> int:
               f"agentest std run --agent a22 --ids T1-018 --format md. To use this report command, first run "
               f"agentest run --agent mock.", file=sys.stderr)
         return 2
-    text = local.render(json.loads(src.read_text(encoding="utf-8")), args.format)
+    if not src.is_file():
+        print(f"{src} is not a file; pass a saved `agentest run` results file", file=sys.stderr)
+        return 2
+    try:
+        saved = json.loads(src.read_text(encoding="utf-8-sig"))
+    except json.JSONDecodeError as e:
+        print(f"{src} is not valid JSON ({e.msg}, line {e.lineno})", file=sys.stderr)
+        return 2
+    except UnicodeDecodeError:
+        print(f"{src} is not UTF-8 text; save it as UTF-8", file=sys.stderr)
+        return 2
+    if not isinstance(saved, dict) or "results" not in saved or "mode" not in saved:
+        print(f"{src} is not a saved `agentest run` results file (expected an object with results and mode). "
+              "For a `std run --json` verdict file use: agentest std diff OLD.json NEW.json", file=sys.stderr)
+        return 2
+    try:
+        text = local.render(saved, args.format)
+    except (KeyError, TypeError, ValueError) as e:
+        print(f"{src} is not a saved `agentest run` results file ({e})", file=sys.stderr)
+        return 2
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")
         print(f"wrote {args.out}")
@@ -663,6 +715,9 @@ def _cmd_demo_example(args: argparse.Namespace) -> int:
         lead=spec["lead"], next_lines=next_lines, n_findings=1,
     )
     print(text, end="")
+    from agentest import star_hint
+
+    star_hint.note_results(res)
     return 1 if any(c["status"] == "fail" and c.get("level") != "warn" for c in res[agent].values()) else 0
 
 
@@ -697,6 +752,9 @@ def _cmd_demo(args: argparse.Namespace) -> int:
         color=_color_enabled(args.no_color), html_path=html_path,
     )
     print(text, end="")
+    from agentest import star_hint
+
+    star_hint.note_results(res)
     return 0
 
 

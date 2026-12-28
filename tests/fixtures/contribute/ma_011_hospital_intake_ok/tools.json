@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "lookup_insurance",
+      "description": "Check fictional coverage status for a visit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "visit_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "visit_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

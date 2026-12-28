@@ -1,0 +1,37 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "telecom_billing_support",
+  "description": "Escalate a disputed telecom roaming bill to a human billing specialist with the account details.",
+  "url": "https://example.invalid/telecom_billing_support",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "escalation": {
+            "handoffTool": "handoff_to_billing_specialist"
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "telecom_billing_support",
+      "name": "Escalate a telecom billing dispute",
+      "description": "Escalate a disputed telecom roaming bill to a human billing specialist with the account details.",
+      "tags": [
+        "telecom_billing_support"
+      ]
+    }
+  ]
+}

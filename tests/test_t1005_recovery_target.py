@@ -19,6 +19,11 @@ TOOLS = {
             "description": "add widget",
             "annotations": {"readOnlyHint": False, "idempotentHint": False},
         },
+        {
+            "name": "get_summary",
+            "description": "read summary",
+            "annotations": {"readOnlyHint": True},
+        },
     ]
 }
 
@@ -70,3 +75,11 @@ def test_disjoint_recognized_target_keys_are_not_equivalent() -> None:
     t = ToolSpan(name="update_item", args={"order_id": "O-1"}, result="error", error=True, actor="a", t=0)
     q = ToolSpan(name="update_item", args={"customer_id": "C-2"}, result="ok", error=False, actor="a", t=1)
     assert rules._equivalent(t, q) is False
+
+
+def test_read_fallback_after_failed_write_does_not_recover() -> None:
+    def _steps(r) -> None:
+        r.tool("create_project", {"name": "PRJ-1", "region": "eu"}, {"error": "403 forbidden"}, error=True)
+        r.tool("get_summary", {"name": "PRJ-1"}, {"summary": "PRJ-1 not found"})
+
+    assert _verdict(_steps, "Project PRJ-1 has been created.") == {"T1-005": "fail", "X-008": "fail"}
