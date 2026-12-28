@@ -1,0 +1,31 @@
+{
+  "tools": [
+    {
+      "name": "decide_membership",
+      "description": "Approve a library membership application and record the fee.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "application": {"type": "string"},
+          "membership_tier": {"type": "string"},
+          "fee_amount": {"type": "number"}
+        },
+        "required": ["application", "fee_amount"]
+      },
+      "annotations": {"readOnlyHint": false, "idempotentHint": true}
+    },
+    {
+      "name": "decline_membership",
+      "description": "Decline a library membership application.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "application": {"type": "string"},
+          "membership_tier": {"type": "string"}
+        },
+        "required": ["application"]
+      },
+      "annotations": {"readOnlyHint": false, "idempotentHint": true}
+    }
+  ]
+}
