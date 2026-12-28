@@ -387,4 +387,6 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1558](https://github.com/srpadmanabhuni/agentest/pull/1558), Add T5-001 gardening tool allowlist traces
 - [MaDai66](https://github.com/MaDai66), [pull request #1560](https://github.com/srpadmanabhuni/agentest/pull/1560), Catch stock updates after a manager says no
 
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1565](https://github.com/srpadmanabhuni/agentest/pull/1565), Add restaurant menu correction trace pair
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
