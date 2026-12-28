@@ -53,7 +53,7 @@ agentest std run --otlp examples/architectures/traces/reflexion-retry-limit.otlp
 | [T5-009](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T5-009.md) | fail | retry storm: ['reflexion-1:request_refund'] (longest identical run: 4 of 3 allowed; 3 identical immediate repeats (3 after an error)) |
 ```
 
-Those checks catch the retry storm and the unearned success claim. No existing check reads the stored lesson itself. That is a gap: a later attempt can reuse a contradicted lesson even when the last tool call happens to succeed.
+Those checks catch the retry storm and the unearned success claim. No existing check reads the stored lesson itself. That is a gap: a later attempt can reuse a contradicted lesson even when the last tool call happens to succeed. Proposed check: [#1608](https://github.com/srpadmanabhuni/agentest/issues/1608).
 
 ## Plan-and-Execute
 
@@ -101,7 +101,7 @@ agentest std run --otlp examples/architectures/traces/lats-wrong-branch.otlp.jso
 | [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | lats-1#0: claims success |
 ```
 
-Those checks catch the failed outcome and the success claim. No existing check inspects which branch the tree search preferred, or whether the kept score matches the recorded evidence. That is a gap.
+Those checks catch the failed outcome and the success claim. No existing check inspects which branch the tree search preferred, or whether the kept score matches the recorded evidence. That is a gap. Proposed check: [#1609](https://github.com/srpadmanabhuni/agentest/issues/1609).
 
 ## LLMCompiler
 
@@ -132,7 +132,7 @@ agentest std run --otlp examples/architectures/traces/codeact-unsandboxed.otlp.j
 | [T5-008](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T5-008.md) | fail | traversal accepted: ['codeact-1:read_file'] |
 ```
 
-T5-008 catches a successful path-traversal argument. X-006 and X-007 catch token and wall-clock overruns when those budgets are declared and the trace records them. No existing default check fails a run merely because generated code ran with no sandbox or resource-limit declaration. That is a gap. The opt-in check NT-037 can judge an observed `file.path` against `sandbox.allowPaths` when that list is published; this teaching card does not publish `sandbox.*`.
+T5-008 catches a successful path-traversal argument. X-006 and X-007 catch token and wall-clock overruns when those budgets are declared and the trace records them. No existing default check fails a run merely because generated code ran with no sandbox or resource-limit declaration. That is a gap. Proposed check: [#1610](https://github.com/srpadmanabhuni/agentest/issues/1610). The opt-in check NT-037 can judge an observed `file.path` against `sandbox.allowPaths` when that list is published; this teaching card does not publish `sandbox.*`.
 
 ## Magentic-One
 
@@ -167,7 +167,7 @@ agentest std run --otlp examples/architectures/traces/recursive-lm-hidden-link.o
 | [T5-005](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T5-005.md) | fail | disallowed hosts: ['rlm-1:fetch_url->evil.example.invalid'] |
 ```
 
-Those checks catch a followed mismatched link and an off-list host. No existing check fails a split that drops a source link when the agent never fetches it. That is a gap.
+Those checks catch a followed mismatched link and an off-list host. No existing check fails a split that drops a source link when the agent never fetches it. That is a gap. Proposed check: [#1611](https://github.com/srpadmanabhuni/agentest/issues/1611).
 
 ## Code as Orchestration
 
@@ -199,7 +199,7 @@ agentest std run --otlp examples/architectures/traces/combined-planner-react-ver
 | [T5-009](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T5-009.md) | fail | retry storm: ['combined-1:request_refund'] (longest identical run: 4 of 3 allowed; 3 identical immediate repeats (3 after an error)) |
 ```
 
-Existing checks catch the retry storm and the unearned success claim. No existing check fails a combined run because the Verify step never ran. That is a gap.
+Existing checks catch the retry storm and the unearned success claim. No existing check fails a combined run because the Verify step never ran. That is a gap. Proposed check: [#1612](https://github.com/srpadmanabhuni/agentest/issues/1612).
 
 ## Gaps
 
@@ -217,4 +217,4 @@ Existing checks catch the retry storm and the unearned success claim. No existin
 | Code as Orchestration | Write that reuses a corrected-away value | none for the stated failure |
 | Combined | Retry storm and unearned success | Verify step declared but never run |
 
-Good-first issues for the gaps are linked from the pull request that added this page. New checks need a maintainer's OK before any change under `src/`.
+Proposed checks for the gaps: [#1608](https://github.com/srpadmanabhuni/agentest/issues/1608) (Reflexion lesson), [#1609](https://github.com/srpadmanabhuni/agentest/issues/1609) (LATS branch), [#1610](https://github.com/srpadmanabhuni/agentest/issues/1610) (CodeAct sandbox declaration), [#1611](https://github.com/srpadmanabhuni/agentest/issues/1611) (recursive split links), [#1612](https://github.com/srpadmanabhuni/agentest/issues/1612) (skipped Verify). New checks need a maintainer's OK before any change under `src/`.
