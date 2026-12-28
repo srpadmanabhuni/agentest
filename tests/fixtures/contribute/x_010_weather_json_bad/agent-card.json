@@ -1,0 +1,27 @@
+{
+  "name": "x_010_weather_json_bad",
+  "description": "Fictional weather station assistant that declares application/json output.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/x_010_weather_json_bad",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "read_weather_station",
+      "name": "Read weather station",
+      "description": "Return a structured fictional weather observation",
+      "tags": [
+        "weather",
+        "json"
+      ],
+      "examples": [
+        "Report the current fictional weather at WX-ALPHA"
+      ]
+    }
+  ]
+}
