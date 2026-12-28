@@ -1,0 +1,1 @@
+- **Identifier integrity:** Add a second-domain X-011 theatre booking identifier trace pair.
