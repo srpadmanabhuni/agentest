@@ -1,0 +1,1 @@
+- **Docs:** tighten the README first screen to the tagline, badges (including Discussions and Discord), install, the demo recording and one Next line; keep the Star both repos callout; show the real `agentest demo refill` output near the top; link community deputies and the good-first-issue pool from Contribute.
