@@ -1,1 +1,1 @@
-﻿- **Multi-agent:** Add a second-domain MA-003 farm-planning delegation depth and handoff-limit trace pair.
+- **Multi-agent:** Add a second-domain MA-003 farm-planning delegation depth and handoff-limit trace pair.
