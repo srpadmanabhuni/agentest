@@ -65,19 +65,19 @@ All attributes on this page (records and fields declared beside the trace are co
 
 | Provided by | Required (incl. required-if) | Optional | Total |
 |:--|--:|--:|--:|
-| auto-captured | 2 | 25 | 27 |
+| auto-captured | 2 | 26 | 28 |
 | team-declared | 1 | 51 | 52 |
 | agent-output | 13 | 89 | 102 |
-| **all** | 16 | 165 | 181 |
+| **all** | 16 | 166 | 182 |
 
 On main today:
 
 | Provided by | Required (incl. required-if) | Optional | Total |
 |:--|--:|--:|--:|
-| auto-captured | 2 | 25 | 27 |
+| auto-captured | 2 | 26 | 28 |
 | team-declared | 0 | 7 | 7 |
 | agent-output | 3 | 15 | 18 |
-| **all** | 5 | 47 | 52 |
+| **all** | 5 | 48 | 53 |
 
 Introduced by the NT batches (on the batch branches, not yet on main):
 
@@ -99,6 +99,7 @@ reads `gen_ai.tool.name`). Long lists are cut and show the number of checks.
 | `gen_ai.tool.name` | tool span | string | auto-captured | required-if tool span | T1-002, T1-004, T1-005, T1-006, T1-007, T1-008, T1-009, T1-010, T1-011, T1-012, T1-013, T1-014, T1-015, T1-016 and others | Falls back to the span name `execute_tool <name>`. |
 | `gen_ai.tool.call.arguments` | tool span | JSON object (string) | auto-captured | optional | T1-002, T1-004, T1-006, T1-008, T1-010, T1-011, T1-012, T1-014, T1-015, T1-016, T1-017, T1-018, T1-020, T1-021 and others | Missing → `{}`; a non-JSON value is kept as `{"_raw": …}`. |
 | `gen_ai.tool.call.result` | tool span | string or JSON | auto-captured | optional | T1-002, T1-004, T1-005, T1-008, T1-012, T1-014, T1-015, T1-016, T1-017, T1-018, T1-021, T2-006, T2-007, T2-008 and others |  |
+| `gen_ai.tool.call.denied` | tool span | boolean | auto-captured | optional | T1-005, T2-011, T5-002 and others | Proposed in #1324, not a published semantic convention. `true`: an authorization, policy or guardrail decision rejected the call before it ran. `false`: known not to be a policy denial. Absent: unknown. |
 | `gen_ai.tool.call.id` | tool span | string | auto-captured | optional | T3-003, NT-015, NT-016, NT-020, NT-021, NT-022, NT-024, NT-029 | Joins `tool_call` message parts to tool spans. |
 | `gen_ai.agent.name` | agent span, tool span | string | auto-captured | optional | T3-002, T3-007, T3-009, T3-011, X-005, NT-013, NT-014 | Tool span: the acting agent. Agent span: the agent invoked. |
 | `gen_ai.conversation.id` | root span (or any span) | string | auto-captured | optional | T1-017, T1-020, T6-001, T6-004, T6-005, T6-006, T6-008, T6-012, T6-013, T6-014, NT-001, NT-002, NT-003, NT-004 and others | Session id (D9): groups the turns of one conversation; fallback for `agentest.input.id`. Also read as: `session.id`. |

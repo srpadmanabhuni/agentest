@@ -34,6 +34,13 @@
    "where": "tool span",
    "introducedBy": "main"
   },
+  "gen_ai.tool.call.denied": {
+   "provider": "auto-captured",
+   "requirement": "optional",
+   "type": "boolean",
+   "where": "tool span",
+   "introducedBy": "main"
+  },
   "gen_ai.tool.call.id": {
    "provider": "auto-captured",
    "requirement": "optional",
@@ -1562,6 +1569,26 @@
            "$ref": "#/$defs/arrayValue"
           }
          ]
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "type": "object",
+       "required": [
+        "key"
+       ],
+       "properties": {
+        "key": {
+         "const": "gen_ai.tool.call.denied"
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "value": {
+         "$ref": "#/$defs/boolValue"
         }
        }
       }
