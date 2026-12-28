@@ -26,6 +26,17 @@ A checkout that includes the examples folder: [Install and quickstart](INSTALL-A
 
 No-install options: the [Assurance Report Card](CATALOGUE-AND-HF.md) (paste or upload a trace) or the [Colab notebook](../examples/colab_quickstart.ipynb).
 
+## Choose where to run agentest next
+
+| Where you work | First step |
+|---|---|
+| Terminal | `agentest demo refill --fixed` runs the corrected bundled sample and exits 0. |
+| LangGraph, CrewAI, OpenAI Agents SDK, AutoGen, Google ADK | Run `python -m pytest -q examples/integrations/langgraph` from a clone, or change the folder name to another [framework quickstart](../examples/integrations/README.md#framework-quickstarts). |
+| LlamaIndex, Pydantic AI, Semantic Kernel, Haystack and others | Follow the guide for [LlamaIndex](integrations/llamaindex.md), [Pydantic AI](integrations/pydantic-ai-import.md), [Semantic Kernel](integrations/semantic-kernel.md) or [Haystack](integrations/haystack.md). |
+| Coding agent over MCP | `claude mcp add agentest -- uvx --from "agentest-ai[mcp]" agentest mcp` adds the [MCP server](MCP.md) to Claude Code; the same page covers other clients. |
+| GitHub Actions | Add `uses: srpadmanabhuni/agentest-action@v1` to a workflow, as shown in the [GitHub Action guide](developers/GITHUB-ACTION.md). |
+| Browser, no local install | Open the [two-minute Colab notebook](https://colab.research.google.com/github/srpadmanabhuni/agentest/blob/main/notebooks/quickstart_2_minutes.ipynb) or choose another [notebook](../notebooks/README.md). |
+
 Other guides that continue from the same path:
 
 - [Start here](START_HERE.md#the-path): install, run the demo, judge your own trace, then [Use from Python](START_HERE.md#use-from-python).
