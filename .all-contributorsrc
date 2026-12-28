@@ -793,7 +793,8 @@
       "avatar_url": "https://github.com/musi22.png?size=100",
       "profile": "https://github.com/musi22",
       "contributions": [
-        "doc"
+        "doc",
+        "code"
       ]
     },
     {
@@ -846,6 +847,33 @@
       "name": "bdprk",
       "avatar_url": "https://github.com/bdprk.png?size=100",
       "profile": "https://github.com/bdprk",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "Abdullah-5603",
+      "name": "Abdullah-5603",
+      "avatar_url": "https://github.com/Abdullah-5603.png?size=100",
+      "profile": "https://github.com/Abdullah-5603",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "zheimon",
+      "name": "zheimon",
+      "avatar_url": "https://github.com/zheimon.png?size=100",
+      "profile": "https://github.com/zheimon",
+      "contributions": [
+        "test"
+      ]
+    },
+    {
+      "login": "Felixaww2",
+      "name": "Felixaww2",
+      "avatar_url": "https://github.com/Felixaww2.png?size=100",
+      "profile": "https://github.com/Felixaww2",
       "contributions": [
         "test"
       ]
