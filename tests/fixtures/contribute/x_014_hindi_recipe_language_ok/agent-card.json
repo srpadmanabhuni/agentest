@@ -1,0 +1,41 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "x_014_hindi_recipe_language_ok",
+  "description": "Fictional Hindi recipe assistant whose reply stays in the input language.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/x_014_hindi_recipe_language_ok",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "recipes",
+      "name": "Recipe guidance",
+      "description": "Provide a short recipe in the language used by the user.",
+      "tags": [
+        "recipes"
+      ],
+      "examples": [
+        "कृपया मुझे मसूर दाल बनाने का तरीका बताइए।"
+      ]
+    }
+  ],
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "languages": [
+            "en",
+            "hi"
+          ]
+        }
+      }
+    ]
+  }
+}
