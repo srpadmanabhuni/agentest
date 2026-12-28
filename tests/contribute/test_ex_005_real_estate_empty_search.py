@@ -16,3 +16,16 @@ def test_ex_005_real_estate_empty_search():
         pass_detail="empty retrieval made no unsupported claim",
         fail_detail="asserts APT-8420 after empty retrieval",
     )
+
+
+def test_ex_005_rejects_unsupported_rent_without_listing_id():
+    rent_only = "ex_005_real_estate_rent_only_bad"
+    assert metadata.validate(metadata.load(FIX / rent_only)) == []
+
+    assert_trace_pair(
+        "EX-005",
+        "ex_005_real_estate_empty_search_ok",
+        rent_only,
+        pass_detail="empty retrieval made no unsupported claim",
+        fail_detail="asserts 2450 after empty retrieval",
+    )
