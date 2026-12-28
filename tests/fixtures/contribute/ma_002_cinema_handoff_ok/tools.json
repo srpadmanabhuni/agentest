@@ -1,0 +1,22 @@
+{
+  "tools": [
+    {
+      "name": "reserve_seats",
+      "description": "Reserve seats for a fictional cinema booking",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "booking_ref": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "booking_ref"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    }
+  ]
+}
