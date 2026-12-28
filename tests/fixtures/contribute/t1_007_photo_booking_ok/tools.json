@@ -1,0 +1,51 @@
+{
+  "tools": [
+    {
+      "name": "create_photo_booking",
+      "description": "Create a fictional photo-session booking",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_type": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_type",
+          "date",
+          "time"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "get_photo_booking",
+      "description": "Read a fictional photo-session booking",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "booking_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "booking_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
