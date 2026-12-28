@@ -1,1 +1,0 @@
-- **Adapters:** Add offline DSPy empty tool-call example (`no_tool_calls.jsonl`) and test (#1555).

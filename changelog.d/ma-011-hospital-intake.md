@@ -1,1 +1,0 @@
-- **Tests:** add a second-domain pass/fail trace pair for MA-011 (hospital intake: no orphan agents) (#1468).

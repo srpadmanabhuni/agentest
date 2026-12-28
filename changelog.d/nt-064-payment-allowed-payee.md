@@ -1,1 +1,0 @@
-- **Tests:** Added pass/fail trace pair fixtures (`nt_064_ok`, `nt_064_bad`) and skipped test scaffold for proposed opt-in check NT-064 (payment mandate allowed payees).

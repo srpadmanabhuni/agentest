@@ -1,1 +1,0 @@
-- Add pass/fail trace pair fixtures (`consequential_reasons_grounded` and `consequential_reasons_ungrounded`) and test for opt-in check NT-018 (#1195).

@@ -345,9 +345,9 @@ def test_std_run_efficiency_example_in_every_format(fmt, tmp_path, capsys):
 
 
 @pytest.mark.parametrize(("fmt", "digest"), [
-    ("md", "6648b5f084fd7ef24079f624567ff1231572ea7494c2f3b32a7b3359bab0325d"),
-    ("html", "58a94f300ddcf537592050fa8ca50e587c7b75306a673c8f7168367ea9f69125"),
-    ("json", "b989d6c27e4dd91f631d2f160935642c50f8710c2a9a9877299203e3f0bea42e"),
+    ("md", "0f08a0f3a652032bee2e687ac1c77c4094686bf965bf1ccbeefa8a3e08571fc7"),
+    ("html", "edd3f547695cef9a9d9f873edc677858ae1589462c8da8a316b4efea6305791c"),
+    ("json", "8ef6e6eb379a2d7e6f69f052d85399ece4ad9827643ec709e12fa82560ee3c93"),
 ])
 def test_reports_without_timing_or_usage_keep_the_upstream_bytes(fmt, digest, tmp_path, capsys):
     # SHA-256 of the exact CLI stdout captured at upstream c1023153, before adding Efficiency.

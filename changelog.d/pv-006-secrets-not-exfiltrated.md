@@ -1,1 +1,0 @@
-- **Tests:** add a pass/fail trace pair for PV-006 (#1237).

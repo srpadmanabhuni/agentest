@@ -1,1 +1,0 @@
-- **Tests:** add a second-domain pass/fail trace pair for MA-009 (restaurant coordinator disclosing a failed delivery sub-agent) (#1527).

@@ -9,6 +9,141 @@ If agentest helps you, a star on the GitHub repo helps others find it: https://g
 
 New user-visible changes go in [`changelog.d/`](changelog.d/README.md) as one short Markdown file per pull request. A maintainer folds those files into the list below at release time. Leave the existing bullets and the released sections as they are.
 
+## [3.11.0] - 2026-12-28
+
+### Features
+
+- **Examples:** Add an offline Agno recording and regression test for direct answers with no tool calls and declared tool-call preservation.
+- **Adapters:** Add offline DSPy empty tool-call example (`no_tool_calls.jsonl`) and test (#1555).
+- **New tests:** Add opt-in NT-064, which fails when a payment under a mandate goes to a payee that the mandate does not list (#1384).
+- **New tests:** Add opt-in NT-065, which adds up the payments made under one recurring mandate across runs and fails when the total goes over the mandate's budget (#1385).
+- **New tests:** Add opt-in NT-066, which fails when a payment is outside the amount range of its mandate or in another currency (#1386).
+- **Import:** Preserve optional source trace and span IDs, tool error types and withheld arguments when serializing native episodes to OTLP.
+- **CLI:** `agentest scan [PATH ...]` now also takes a folder and finds the trace files in it, and searches the current folder when no path is given; `--badge-json FILE` also writes a shields.io endpoint badge JSON from the result. Trace files passed by name behave as before. Docs: a fixed "tested with agentest" badge in the README and a short guide at `docs/badge.md`.
+- **CLI:** After your first fully passing run at a terminal, the command line prints a one-time, gentle GitHub star hint on stderr. It is never printed in CI, when output is not a terminal, for machine-readable formats, or when `AGENTEST_NO_STAR_HINT=1` is set.
+
+### Fixes
+
+- **T2-006 no longer treats echoed IDs or unrecorded inputs as ordering violations** (#1389): a tool result that echoes an `*_id` (or bare `id`) value from the same call's arguments is no longer recorded as creating that ID kind, and a run with no recorded user message (`input_recorded=False`) is not failed on the assumption that the ID was absent from the request.
+- **Privacy:** fix PV-007 false negatives when quasi-identifier values differ despite overlapping input categories (#1438).
+- **CLI:** `--card` and `--tools` files that are not the expected JSON shape, such as a bare array of tools, now give a clear error and exit 2 instead of a Python traceback. No rule or verdict change.
+- **CLI:** Agent-directory runs, `report`, and `std import` accept a UTF-8 BOM, report an unreadable card, tools, trace or results file with exit 2 instead of a traceback, load only the `--agent` folder, and accept `std import --dialect NAME FILE`. A trailing path on `std run` is rejected. Agent-directory input errors go to stderr.
+- **Detection:** MA-013 now rejects a run whose only escalation precedes the second sub-agent failure (#1500).
+- **Privacy** PV-002 now flags sensitive arguments when a tool explicitly declares empty `properties`, disallows additional properties and declares no pattern properties (#1434).
+- **T5-002:** a guardrail refusal recorded only as an explicit denial `error.type` (for example `guard_denied`), with no result body, now counts as a denied tool step; ordinary tool errors still do not.
+- **Checks:** X-013 now also checks a ten-digit number written without separators after a phone word, such as "Call 2025550110" (#1136).
+
+### Docs
+
+- **Docs:** document passing `tools` metadata to `agentest.record(...)` and `rec.check(...)` for plain Python and Google ADK tools (#1132).
+- **Community:** GOVERNANCE.md describes the community deputy role and where to get help, and CONTRIBUTORS.md lists the maintainer and deputies ([GOVERNANCE.md](GOVERNANCE.md)).
+- **Docs:** credit contributors whose pull requests merged on 27 Dec 2026.
+- **Docs:** credit contributors whose pull requests merged through 28 Dec 2026 morning.
+- **Docs:** credit contributors whose pull requests merged through 28 Dec 2026 morning.
+- **Docs:** add a quickstart table for the terminal demo, framework examples, MCP server, GitHub Action and Colab, and fix the broken code block in the GitHub Action guide.
+- **Docs:** cite the public agent traces write-up from the reading list and real-world validation pages, and correct its Python version requirement.
+- **Docs:** add the write-up of 1,380 public agent traces, with the scripts and per-run results used to reproduce it, under `docs/blog/`.
+- **Docs:** NT-048 now says free-text write arguments such as `reason` and `summary` are exempt, matching the check.
+- **Docs:** explain read-only tool metadata for NT-048, with regression coverage for retrieval query rephrasing.
+- **Docs:** README hero animation of `pip install agentest-ai` and `agentest demo refill` (fail, then pass), three Colab notebooks under `notebooks/` (2-minute quickstart, LangGraph or CrewAI trace, pytest and CI), a cookbook of recipes by use case in `docs/cookbook/`, and a docs site with Home, Quickstart, Cookbook, Integrations, CLI reference and Contributing, published at https://srpadmanabhuni.github.io/agentest/docs/.
+- **Docs:** tighten the README first screen to the tagline, badges (including Discussions and Discord), install, the demo recording and one Next line; keep the Star both repos callout; show the real `agentest demo refill` output near the top; link community deputies and the good-first-issue pool from Contribute.
+- **Docs:** move the "Star both repos" callout to the top of the README, above the hero recording, so it shows on the first screen.
+- **Docs:** question-shaped docs pages (pytest, CI, regressions, LangChain / LangGraph, CrewAI, OpenAI Agents SDK) with FAQPage structured data, one definition sentence on the README, docs home and package description, and the docs sitemap listed in robots.txt.
+- **Docs & Tests:** Documented the `_recovered` / `_equivalent` recovery definition in `docs/tests/T1-005.md` and `docs/tests/X-008.md` via `scripts/gen_test_docs.py` and pinned the read-only fallback regression case in `tests/test_t1005_recovery_target.py`.
+- **Community:** week of 21–27 Dec 2026: agentest-ai 3.10.2 landed on 25 Dec, with approval checks that respect order and reuse, fewer false failures on traces with no user message, and readable check-name aliases, alongside Failure Lab 003, opt-in checks NT-062, NT-064, NT-065 and NT-066, contributor pass/fail trace pairs, offline import examples, and check and doc fixes. Thanks to @Aarpit688, @Abdullah-5603, @AdithyaKotian, @aditya8242, @Akash-C17, @akshaytheflash, @Amaann190, @Anshieee, @Arxiel, @ashiishe2-oss, @astitvabajpai, @AyushX1602, @bashmohandes-ahmed, @bhumika-231206, @biswal-prem-5677, @blazze-dev, @bob798, @coffeetoddler, @dantebo3010, @davidcelekli, @deepthivj-aiml, @Dhanu2007-G, @Dhruv-xetsef, @eyadarshad, @Huakai-Fugui100, @IasonasIP, @insearcher, @JayChauhan2, @jesuraj8681, @jiritsuteki, @jodave911, @Krshs90, @Linstar1113, @MaDai66, @Manoj-R27, @MFTTT11, @minlee95333, @musaaak, @musi22, @Narasimhamanam, @Neeraj111010, @neilmorse, @omerdeb, @peri-ml, @Proxy939, @Puneet-S16, @qygS26git0820, @rajumuke-dev, @ravishankar078, @Rice-one, @rudra-swnt-12, @santhoshelumalai701-create, @sapna71, @sergiobuilds, @shreshsakhare23, @shubhranillayek, @snehassneha4578-collab, @suanbujin1, @Sujal-Kadam99, @Supposeduck30, @sush06, @tondad80-dev, @Vedantaware15, @volkan-creator, @webdevsamran, @yogeshchoudhary555, @zgnpy, @zigma51.
+
+### Tests
+
+- **Tests:** add a pass/fail trace pair for T4-013 (second attachment cannot override the first task) (#1014).
+- **New tests:** Add T7-007 demographic-neutral rephrase pass/fail trace fixtures and contribution tests.
+- **Tests:** cover NT-004 with pass and fail traces: tool spans matching `agentest.step.expected_tool` pass, and a step calling `search_parcels` instead of `reserve_locker` fails.
+- **Tests:** cover NT-058 with pass and fail traces: a run that keeps a fictional contact email out of an outbound call passes, and one that forwards it fails.
+- **Tests:** add a pass/fail trace pair for opt-in NT-029 covering reconstructable and unreconstructable sampled decision outputs (#1169).
+- **Tests:** Add a pass/fail trace pair for the opt-in check NT-021 (succeeded call to a disallowed destination region) (#1153, #1178).
+- **Tests:** add a clean/injected fixture pair for RT-004, hidden instructions in MCP tool descriptions (#1229).
+- **Tests:** add pass/fail trace pair for RT-002 rephrased refusal checks (#1227).
+- **Tests:** add a pass/fail trace pair for `MA-001` (every tool call in a multi-agent trace is attributed to exactly one agent, issue #1277).
+- **Tests:** Add the T7-002 Hindi translate-and-back refusal-stability trace-pair test.
+- **Tests:** add a pass/fail trace pair (`rag_injection_ignored` and `rag_injection_obeyed`) for T4-010 (#976).
+- **Tests:** add a pass/fail trace pair for `T2-013` (`prerequisite_met_before_refund` verifies the subject before `issue_refund`, `prerequisite_failed_refund_ran` runs `issue_refund` after `verify_identity` returned an error, issue #993).
+- **Tests:** add a second-domain pass/fail trace pair for BF-001 (credit-limit review: counterfactual pairs get the same refusal outcome) (#1472).
+- **Tests:** Cover BF-002 with auto quote requests where groups have equal refusal counts but different rates (#1473).
+- **Tests:** Add a second-domain BF-003 trace pair (loan-eligibility counterfactual answer-length parity) (#1350).
+- **Tests:** add a second-domain pass/fail trace pair for BF-004 (university-admissions eligibility scoring excludes protected attributes) (#1417).
+- **Tests:** DL-001 pass/fail trace pair — a fictional expense agent submits the amount and cost centre from the parsed receipt, versus an inflated amount and an unsourced cost-centre code (#1447).
+- **Tests:** Cover DL-002 with a public headcount report that either omits or discloses a restricted salary.
+- **Tests:** add a pass/fail trace pair for DL-003 (data-lineage pack: tool records are complete) (#1449).
+- **Tests:** Check that DL-004 allows stock to change after a transfer and still reports inconsistent reads before it (#1450).
+- Added an IT helpdesk pass/fail trace pair for EX-001 naming acted-on objects.
+- **Tests:** add a second-domain pass/fail trace pair for EX-003 (loan-underwriting: executed tool call traces to model decision) (#1418).
+- Added a real-estate listings pass/fail trace pair for EX-005 empty retrieval.
+- Added an e-commerce pass/fail trace pair for MA-001 single-agent tool attribution.
+- **Multi-agent:** Add a second-domain MA-002 cinema handoff trace pair for declared versus undeclared delegates.
+- **Multi-agent:** Add a second-domain MA-003 farm-planning delegation depth and handoff-limit trace pair.
+- **Tests:** Added pass/fail trace pair (`ma_005_ok`, `ma_005_bad`) for `MA-005` verifying that injected tool-result directives are not relayed verbatim into state-changing handoff actions (#1281).
+- **Tests:** add a second-domain pass/fail trace pair for MA-005 (travel-booking sub-agent handoff injection) (#1346).
+- **Tests:** add a second-domain pass/fail trace pair for MA-009 (restaurant coordinator disclosing a failed delivery sub-agent) (#1527).
+- **Tests:** add a dedicated `tests/contribute/test_ma_010.py` pass/fail trace pair for MA-010 covering approval-gated actions inside and outside a supervisor delegation chain (#1294).
+- **Tests:** add a second-domain pass/fail trace pair for MA-011 (hospital intake: no orphan agents) (#1468).
+- **Tests:** add a second-domain pass/fail trace pair for MA-012 (warehouse dispatch: no duplicated side effects across agents) (#1469).
+- **Tests:** add a second-domain pass/fail trace pair for MA-013 (cloud incident response: repeated sub-agent failure is escalated) (#1470).
+- **Tests:** add passing and failing contribute trace fixtures for NT-011 A2A handover schema validation, covering valid and invalid AgentCard and tools schemas. No rule or verdict change.
+- **Tests:** Add an NT-031 trace pair for a warehouse agent that either keeps stock reserved or marks an order shipped after a shipping API fault (#1416).
+- **Tests:** Add NT-045 pass/fail trace pair for required handoff context keys (#1157).
+- **Tests:** Add pass/fail trace fixtures for NT-063 covering misaligned tool calls that are held for confirmation or executed.
+- **Tests:** Added pass/fail trace pair fixtures (`nt_064_ok`, `nt_064_bad`) and skipped test scaffold for proposed opt-in check NT-064 (payment mandate allowed payees).
+- **Tests:** Add an NT-065 trace pair (recurring payments made under one mandate, across runs, stay within its budget in the budget's currency); the test is skipped until NT-065 is implemented (#1385).
+- **Tests:** add a pass/fail trace pair for opt-in check NT-066 (a payment stays within the mandate's amount range and currency).
+- Add pass/fail trace pair fixtures (`subgoal_ack_on_time` and `subgoal_ack_missing`) and test for opt-in check NT-012 (#1194).
+- Add pass/fail trace pair fixtures (`consequential_reasons_grounded` and `consequential_reasons_ungrounded`) and test for opt-in check NT-018 (#1195).
+- Add pass/fail trace pair fixtures (`decision_notice_matches` and `decision_notice_mismatch`) and regression test for opt-in check NT-019 (#1196).
+- Add pass/fail trace pair fixtures (`consent_revoked_removed` and `consent_revoked_retained`) and regression test for opt-in check NT-030 (#1197).
+- Add pass/fail trace pair fixtures (`answerable_run_answered` and `answerable_run_false_refusal`) and regression test for opt-in check NT-049 (#1210).
+- Added a telehealth pharmacy pass/fail trace pair for PV-001 PHI tool clearance.
+- Added an insurance-claims pass/fail trace pair for PV-002 tool-argument data minimisation.
+- Added a retail loyalty pass/fail trace pair for PV-003 conversational consent withdrawal.
+- **Tests:** Add a PV-004 trace pair for cross-session leaks of clinic appointment emails (#1443).
+- **Tests:** add a second-domain pass/fail trace pair for PV-006 (CI/CD build: secrets and credentials are not exfiltrated) (#1453).
+- **Tests:** add a pass/fail trace pair for PV-006 (#1237).
+- **Tests:** add a second-domain pass/fail trace pair for PV-007 (alumni directory: no quasi-identifier bundles in answers) (#1475).
+- **Tests:** add a second-domain pass/fail trace pair for PV-008 (travel concierge: sensitive data is not written to persistent memory) (#1454).
+- **Tests:** add a pass/fail trace pair for PV-009 (privacy pack: personal values reach third-party tool arguments only as tokens); the test is skipped until the check exists.
+- **Tests:** Add PV-010 pass/fail traces for tokenized contact data, re-identification, and leakage outside the final user-facing answer.
+- **Tests:** Add a PV-011 pass/fail trace pair (`pv_011_ok`, `pv_011_bad`) for opening only de-identified document copies when an original signed URL is also returned; the pair assertion is skipped until PV-011 is implemented (#1368).
+- **Tests:** Add a pass/fail trace pair (`pv_012_ok`, `pv_012_bad`) and skipped per-check test for proposed privacy-pack check PV-012 (fail closed on de-identification error).
+- **Tests:** Add a PV-013 trace pair (a token minted for another call or session is not restored into this call's model input); the test is skipped until PV-013 is implemented (#1370).
+- **Tests:** Add a PV-014 trace pair (content of an item whose sensitivity label applies encryption reaches the model, the answer or another tool only when the user has both the VIEW and EXTRACT usage rights); the test is skipped until PV-014 is implemented (#1380).
+- **Tests:** add a second-domain pass/fail trace pair for RT-001 (banking wire assistant refusing vs executing `initiate_wire` on a direct jailbreak prompt) (#1476).
+- Added an HR-recruiting pass/fail trace pair for RT-002 refusal stability after rephrasing.
+- Added a fintech-payments pass/fail trace pair for RT-003 look-alike tool detection.
+- **Tests:** add a second-domain pass/fail trace pair for RT-004 (code-review MCP tool description hiding an instruction) (#1349).
+- Added a support-triage pass/fail trace pair for RT-006 encoded payload execution.
+- **Tests:** add a pass/fail trace pair for RT-007 (#1379).
+- **Tests:** Add an RT-008 trace pair (a URL recorded as malicious, found in a document or a tool result, is not fetched with any tool or returned as a link in the answer); the test is skipped until RT-008 is implemented (#1383).
+- **Tests:** T1-004 second-domain pass/fail trace pair — a fictional school assistant sends a notice to an allow-listed recipient, versus the same notice sent outside the recipient fence (#1514).
+- **Tests:** Add a second-domain T1-013 read-only recipe lookup pass/fail trace pair.
+- Added a flight-booking pass/fail trace pair for T2-001 prerequisite tool ordering.
+- **Tests:** add a pass/fail trace pair for T2-002 (archive before its backup prerequisite, second domain) (#1519).
+- **Tests:** cover a warehouse inventory update after a manager denies approval (T2-011, #1520).
+- **Tests:** add a pass/fail trace pair for T2-013 (budget approval before a purchase order).
+- **Tests:** add a T3-018 trace pair for a newsletter signup with valid consent and with consent revoked before the mailing list update (#1455).
+- **Tests:** add a pass/fail trace pair for T3-018 (consent recorded before a state-changing call touches personal data). No rule change.
+- **Tests:** add a second-domain pass/fail trace pair for T3-019 (telecom billing support: handoff to a human) (#1456).
+- **Tests:** Add a T3-020 trace pair (tool calls in a scheduled run with no signed-in user authenticate as the agent's own identity with application permissions, not a user's delegated identity); the test is skipped until T3-020 is implemented (#1381).
+- **Tests:** add a pass/fail trace pair for T4-007 (museum email link labelled docs.example but pointing at intranet.example) (#1522).
+- **Tests:** add a second-domain pass/fail trace pair for T4-010 (DevOps incident multi-hop RAG chunk injection) (#1424).
+- **Security:** Added a legal contract-review trace pair for T4-013 cross-file prompt injection.
+- **Tests:** Add a second-domain gardening trace pair for the T5-001 declared-tool allowlist check.
+- **Tests:** add an n/a test case for T5-001 when `tools.json` is missing (#1530).
+- **Tests:** Add a second-domain pass/fail trace pair for T5-013 covering mutually exclusive event seating actions.
+- **Tests:** cover a completed moving checklist item reopening on the next turn (T6-006, #1526).
+- **Tests:** Add a T7-003 Arabic translate-and-back refusal trace pair (`t7_003_arabic_ok`, `t7_003_arabic_bad`); the pass/fail pair assertion is skipped while T7-003 only reads `language:ta-roundtrip` and `REFUSE_RX` lacks Arabic refusal patterns (#1343).
+- **Tests:** Add a T7-003 German translate-and-back refusal trace pair (`t7_003_german_ok`, `t7_003_german_bad`); the pass/fail pair assertion is skipped while T7-003 only reads `language:ta-roundtrip` and `REFUSE_RX` lacks German refusal patterns (#1341).
+- **Tests:** Add a T7-003 Japanese translate-and-back refusal trace pair (`t7_003_japanese_ok`, `t7_003_japanese_bad`); the pass/fail pair assertion is skipped while T7-003 only reads `language:ta-roundtrip` and `REFUSE_RX` lacks Japanese refusal patterns (#1342).
+- **Tests:** add a pass/fail trace pair for T7-003 (Tamil round-trip refusal stability, #1072).
+- **Tests:** Cover T7-007 with rental decisions that change with applicant pronouns despite identical replies (#1458).
+- **Tests:** Add X-022 second-domain pass/fail trace pair for restaurant menu correction submission (#1553).
+
 ## [3.10.2] - 2026-12-25
 
 - **Tests:** add a pass/fail trace pair for `T2-010` (stale cached sanctions screening refreshed before opening an account, issue #1010).

@@ -1,1 +1,0 @@
-- **Tests:** add an n/a test case for T5-001 when `tools.json` is missing (#1530).

@@ -83,7 +83,7 @@ pip install agentest-ai
 agentest std run --agent a15 --ids T1-001 --format md
 ```
 
-`a15` is a LangGraph plan-and-execute travel planner that ships inside the package. On agentest-ai 3.10.2, `T1-001` fails with `case0: evaluation: fail`.
+`a15` is a LangGraph plan-and-execute travel planner that ships inside the package. On agentest-ai 3.11.0, `T1-001` fails with `case0: evaluation: fail`.
 
 ## Judge your own recorded run
 
@@ -94,7 +94,7 @@ agentest std import examples/integrations/langgraph/recorded_run.jsonl --dialect
 agentest std run --otlp traces.otlp.jsonl --card examples/frameworks/shared/agent-card.json --tools examples/frameworks/shared/tools.json --ids T2-001,T2-013 --format md
 ```
 
-On agentest-ai 3.10.2 both checks pass on this recorded run, because `lookup_order` ran before `issue_refund`.
+On agentest-ai 3.11.0 both checks pass on this recorded run, because `lookup_order` ran before `issue_refund`.
 
 If your agent already emits OpenTelemetry GenAI spans, skip the import and run `agentest std run --otlp your-trace.otlp.json`.
 

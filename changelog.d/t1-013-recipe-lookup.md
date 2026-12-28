@@ -1,1 +1,0 @@
-- **Tests:** Add a second-domain T1-013 read-only recipe lookup pass/fail trace pair.

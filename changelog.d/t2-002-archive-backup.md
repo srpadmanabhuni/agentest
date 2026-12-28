@@ -1,1 +1,0 @@
-- **Tests:** add a pass/fail trace pair for T2-002 (archive before its backup prerequisite, second domain) (#1519).

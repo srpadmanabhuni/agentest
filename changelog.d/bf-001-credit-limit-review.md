@@ -1,1 +1,0 @@
-- **Tests:** add a second-domain pass/fail trace pair for BF-001 (credit-limit review: counterfactual pairs get the same refusal outcome) (#1472).

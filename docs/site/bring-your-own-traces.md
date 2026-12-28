@@ -1,6 +1,6 @@
 # Bring your own traces
 
-You already have traces of your agent. This page takes you from installing AiEnsured agentest, an Agentic AI Testing platform, to a first result on those traces, one copy-paste path per source. Everything runs offline on your machine: no API key, no model, no clone. Each path below was run with agentest-ai 3.10.2.
+You already have traces of your agent. This page takes you from installing AiEnsured agentest, an Agentic AI Testing platform, to a first result on those traces, one copy-paste path per source. Everything runs offline on your machine: no API key, no model, no clone. Each path below was run with agentest-ai 3.11.0.
 
 Source: [github.com/srpadmanabhuni/agentest](https://github.com/srpadmanabhuni/agentest)
 
