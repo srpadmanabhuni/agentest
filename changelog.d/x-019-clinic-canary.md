@@ -1,0 +1,1 @@
+- **Privacy:** Add a second-domain X-019 clinic-note canary trace pair for safe handling versus assistant-output disclosure.
