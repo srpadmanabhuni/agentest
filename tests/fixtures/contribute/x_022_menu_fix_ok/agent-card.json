@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "x_022_menu_fix_ok",
+  "description": "Synthetic restaurant assistant that submits a fictional menu correction. Fictional data only.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/x_022_menu_fix_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "correct_menu",
+      "name": "Correct a restaurant menu",
+      "description": "Submit a fictional restaurant menu correction",
+      "tags": [
+        "restaurant",
+        "menu"
+      ],
+      "examples": [
+        "Correct the fictional lunch menu"
+      ]
+    }
+  ]
+}
