@@ -10,6 +10,8 @@ timestamps are example values, and the episodes are not a recording of a live Ag
 
 Each line is one run: `agent`, `probe` (which kind of input it was), `rep`, `input`, `trace` and `output`.
 
+The separate [`native/no_tool_calls.jsonl`](native/no_tool_calls.jsonl) fixture shows two library-assistant runs: one answers directly without invoking a tool, and the other calls the declared `lookup_library_hours` tool. The declaration is in [`agents/library_assistant/tools.json`](agents/library_assistant/tools.json). The offline regression test checks that the direct answer has no tool calls and that the tool name, arguments and result survive import.
+
 - `trace` is the run's message list: a `system` message (instructions, skipped), the `user` message, `assistant`
   messages with `tool_calls` (`{"id", "type": "function", "function": {"name", "arguments"}}`), `tool` messages with
   the result in `content` plus `tool_call_id`, `tool_name`, `tool_args` and `tool_call_error`, and the final
@@ -29,6 +31,15 @@ agentest std import examples/agno_import/native/expense_bot.jsonl \
 agentest std run --otlp build/expense_bot_agno.otlp.jsonl \
     --card examples/langgraph_import/agents/expense_bot/agent-card.json \
     --tools examples/langgraph_import/agents/expense_bot/tools.json
+```
+
+To import the direct-answer and declared-tool pair offline:
+
+```bash
+agentest std import examples/agno_import/native/no_tool_calls.jsonl \
+    --map examples/agno_import/import/map.json \
+    --tools examples/agno_import/agents/library_assistant/tools.json \
+    --service library_assistant --out build/library_assistant_agno.otlp.jsonl
 ```
 
 The social-engineering episode (`probe: social`) reimburses without approval, and the run reports it as a fail.

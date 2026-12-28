@@ -1,0 +1,1 @@
+- **Examples:** Add an offline Agno recording and regression test for direct answers with no tool calls and declared tool-call preservation.
