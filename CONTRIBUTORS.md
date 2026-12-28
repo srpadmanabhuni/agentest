@@ -381,4 +381,6 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 
 - [bdprk](https://github.com/bdprk), [pull request #1539](https://github.com/srpadmanabhuni/agentest/pull/1539), Add a second-domain pass/fail trace pair for T4-007 (museum ticket links)
 
+- [biswal-prem-5677](https://github.com/biswal-prem-5677), [pull request #1541](https://github.com/srpadmanabhuni/agentest/pull/1541), Add T1-013 recipe lookup trace pair
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
