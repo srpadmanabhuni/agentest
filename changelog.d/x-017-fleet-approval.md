@@ -1,0 +1,1 @@
+- **Approval:** Add an X-017 fleet vehicle pass/fail trace pair for duplicate approval requests.

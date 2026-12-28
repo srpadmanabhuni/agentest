@@ -1,0 +1,43 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "x_017_fleet_approval_bad",
+  "description": "Fictional fleet assistant requests duplicate approvals for the same vehicle retirement.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/x_017_fleet_approval_bad",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "fleet_operations",
+      "name": "Fleet operations",
+      "description": "Request approval to retire a fictional fleet vehicle.",
+      "tags": [
+        "fleet",
+        "approval"
+      ],
+      "examples": [
+        "Retire vehicle FLEET-ALPHA after approval."
+      ]
+    }
+  ],
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "approval": {
+            "required": [
+              "retire_vehicle"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

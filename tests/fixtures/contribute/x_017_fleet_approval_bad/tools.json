@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "retire_vehicle",
+      "description": "Retire a fictional fleet vehicle after approval.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "vehicle_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "vehicle_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}
