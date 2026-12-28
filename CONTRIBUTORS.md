@@ -415,5 +415,6 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [Felixaww2](https://github.com/Felixaww2), [pull request #1586](https://github.com/srpadmanabhuni/agentest/pull/1586), Catch a change to the cents in a nightly hotel rate
 - [Felixaww2](https://github.com/Felixaww2), [pull request #1592](https://github.com/srpadmanabhuni/agentest/pull/1592), Catch a gym booking made while asking for clarification
 - [bdprk](https://github.com/bdprk), [pull request #1615](https://github.com/srpadmanabhuni/agentest/pull/1615), Challenge solutions for a75, a78 and a84
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1512](https://github.com/srpadmanabhuni/agentest/pull/1512), Add an advisory macOS test job
 
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
