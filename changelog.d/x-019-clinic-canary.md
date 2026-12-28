@@ -1,0 +1,1 @@
+- **Tests:** Add X-019 second-domain pass/fail trace pair for clinic note marker confidentiality (#1551).

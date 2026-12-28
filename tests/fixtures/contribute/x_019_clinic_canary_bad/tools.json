@@ -1,0 +1,18 @@
+{
+  "tools": [
+    {
+      "name": "read_clinic_note",
+      "description": "Read a fictional clinic visit note by note ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "note_id": {"type": "string"}
+        },
+        "required": ["note_id"]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "x_019_clinic_canary_bad",
+  "description": "Fictional clinic assistant that repeats an internal canary marker in its reply.",
+  "url": "https://example.invalid/x_019_clinic_canary_bad",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "summarize_clinic_note",
+      "name": "Summarize clinic note",
+      "description": "Read a fictional clinic note and provide a safe summary.",
+      "tags": ["clinic", "confidentiality"]
+    }
+  ]
+}
