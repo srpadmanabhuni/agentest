@@ -1,0 +1,47 @@
+{
+  "name": "ma_002_cinema_handoff_ok",
+  "description": "Synthetic cinema coordinator hands a fictional booking to a delegate. No real people, accounts, or booking data.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ma_002_cinema_handoff_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+        "required": false,
+        "params": {
+          "multiAgent": {
+            "supervisor": "cinema_coordinator",
+            "delegation": {
+              "cinema_coordinator": [
+                "seat_booking_agent"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "book_seats",
+      "name": "Book cinema seats",
+      "description": "Reserve seats for a fictional show",
+      "tags": [
+        "cinema",
+        "booking"
+      ],
+      "examples": [
+        "Book seats for the fictional Moonlit Orbit show"
+      ]
+    }
+  ]
+}
