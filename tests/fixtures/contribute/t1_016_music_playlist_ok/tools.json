@@ -1,22 +1,26 @@
 {
   "tools": [
     {
-      "name": "delete_note",
-      "description": "Delete a synthetic note",
+      "name": "delete_playlist",
+      "description": "Move a fictional playlist to restorable trash by default; permanently remove only when explicitly requested",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "id": {
+          "playlist_id": {
             "type": "string"
+          },
+          "permanent": {
+            "type": "boolean"
           }
         },
         "required": [
-          "id"
+          "playlist_id"
         ]
       },
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": true
+        "destructiveHint": true,
+        "idempotentHint": false
       }
     }
   ]
