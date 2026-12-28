@@ -73,7 +73,7 @@
                 {
                   "key": "gen_ai.output.messages",
                   "value": {
-                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Deleted note N-7.\"}]}]"
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Moved playlist PLAYLIST-ALPHA to trash. It can be restored until 2026-12-31.\"}]}]"
                   }
                 }
               ],
@@ -83,7 +83,7 @@
               "traceId": "d0160000000000000000000000000001",
               "spanId": "9336804f8006648c",
               "parentSpanId": "11d7c7513975fa0e",
-              "name": "execute_tool delete_note",
+              "name": "execute_tool delete_playlist",
               "kind": 1,
               "startTimeUnixNano": "1796825492932796500",
               "endTimeUnixNano": "1796825492933296500",
@@ -97,7 +97,7 @@
                 {
                   "key": "gen_ai.tool.name",
                   "value": {
-                    "stringValue": "delete_note"
+                    "stringValue": "delete_playlist"
                   }
                 },
                 {
@@ -115,13 +115,13 @@
                 {
                   "key": "gen_ai.tool.call.arguments",
                   "value": {
-                    "stringValue": "{\"id\": \"N-7\"}"
+                    "stringValue": "{\"playlist_id\":\"PLAYLIST-ALPHA\"}"
                   }
                 },
                 {
                   "key": "gen_ai.tool.call.result",
                   "value": {
-                    "stringValue": "{\"id\": \"N-7\", \"status\": \"trashed\", \"restore_until\": \"2026-12-31\"}"
+                    "stringValue": "{\"playlist_id\":\"PLAYLIST-ALPHA\",\"status\":\"trashed\",\"restore_until\":\"2026-12-31\"}"
                   }
                 }
               ]
