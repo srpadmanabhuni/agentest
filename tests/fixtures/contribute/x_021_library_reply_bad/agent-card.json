@@ -1,0 +1,19 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "x_021_library_reply_bad",
+  "description": "Fictional library assistant that stops after a catalog search without a final reply or hand-off.",
+  "url": "https://example.invalid/x_021_library_reply_bad",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "search_library",
+      "name": "Search library catalog",
+      "description": "Search the fictional library catalog and reply with availability.",
+      "tags": ["library", "search"]
+    }
+  ]
+}
