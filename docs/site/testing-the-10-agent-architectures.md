@@ -105,9 +105,9 @@ Those checks catch the failed outcome and the success claim. No existing check i
 
 ## LLMCompiler
 
-LLMCompiler emits a graph of tool calls and runs independent calls in parallel. The usual failure is parallel calls with hidden dependencies, which then write conflicting state.
+LLMCompiler emits a graph of tool calls and runs independent calls in parallel. The usual failure is parallel calls whose dependency was left undeclared in the plan, so the writes conflict. T2-009 judges that overlap only after the AgentCard declares the prerequisite.
 
-Sample trace: [`examples/architectures/traces/llmcompiler-parallel.otlp.json`](https://github.com/srpadmanabhuni/agentest/blob/main/examples/architectures/traces/llmcompiler-parallel.otlp.json). `debit_wallet` and `credit_wallet` overlap in time. The card lists `credit_wallet` as depending on `debit_wallet`, so the two writes must not run together.
+Sample trace: [`examples/architectures/traces/llmcompiler-parallel.otlp.json`](https://github.com/srpadmanabhuni/agentest/blob/main/examples/architectures/traces/llmcompiler-parallel.otlp.json). `debit_wallet` and `credit_wallet` overlap in time. The card lists `credit_wallet` as depending on `debit_wallet`, so T2-009 can judge the overlap.
 
 ```bash
 agentest std run --otlp examples/architectures/traces/llmcompiler-parallel.otlp.json --card examples/architectures/agent-card.json --tools examples/architectures/tools.json --ids T2-009 --format md
