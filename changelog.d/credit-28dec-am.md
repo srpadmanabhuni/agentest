@@ -1,1 +1,0 @@
-- **Docs:** credit contributors whose pull requests merged through 28 Dec 2026 morning.

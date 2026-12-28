@@ -1,1 +1,0 @@
-- **Tests:** T1-010 second-domain pass/fail trace pair — a fictional parcel assistant sets a delivery status allowed by the tool schema, versus a status the schema does not allow (#1516).

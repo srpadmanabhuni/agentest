@@ -1,1 +1,0 @@
-- **Tests:** cover a warehouse inventory update after a manager denies approval (T2-011, #1520).

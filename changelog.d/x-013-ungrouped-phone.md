@@ -1,1 +1,0 @@
-- **Checks:** X-013 now also checks a ten-digit number written without separators after a phone word, such as "Call 2025550110" (#1136).

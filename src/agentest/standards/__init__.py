@@ -1,4 +1,4 @@
-"""Standards-based, agent-agnostic checks (v3.10.2).
+"""Standards-based, agent-agnostic checks (v3.11.0).
 
 Agents are described only by standard, agent-published metadata:
 

@@ -1,1 +1,0 @@
-- **Multi-agent:** Add a second-domain MA-004 school-office delegation-loop trace pair.

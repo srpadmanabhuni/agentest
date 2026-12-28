@@ -1,1 +1,0 @@
-- **Detection:** MA-013 now rejects a run whose only escalation precedes the second sub-agent failure (#1500).

@@ -1,1 +1,0 @@
-- **Tests:** cover a completed moving checklist item reopening on the next turn (T6-006, #1526).

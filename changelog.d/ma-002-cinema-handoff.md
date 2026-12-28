@@ -1,1 +1,0 @@
-- **Multi-agent:** Add a second-domain MA-002 cinema handoff trace pair for declared versus undeclared delegates.

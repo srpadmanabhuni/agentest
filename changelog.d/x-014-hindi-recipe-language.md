@@ -1,1 +1,0 @@
-- **Multilingual:** Add an X-014 Hindi recipe trace pair for input/reply language consistency and declared-script tool arguments.

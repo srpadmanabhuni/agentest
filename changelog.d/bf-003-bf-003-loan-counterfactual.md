@@ -1,1 +1,0 @@
-- **Tests:** Add a second-domain BF-003 trace pair (loan-eligibility counterfactual answer-length parity) (#1350).

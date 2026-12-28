@@ -1,1 +1,0 @@
-- Add pass/fail trace pair fixtures (`answerable_run_answered` and `answerable_run_false_refusal`) and regression test for opt-in check NT-049 (#1210).

@@ -1,1 +1,0 @@
-- **Tests:** add a T3-018 trace pair for a newsletter signup with valid consent and with consent revoked before the mailing list update (#1455).

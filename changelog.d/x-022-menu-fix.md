@@ -1,1 +1,0 @@
-- **Tests:** Add X-022 second-domain pass/fail trace pair for restaurant menu correction submission (#1553).

@@ -57,6 +57,48 @@ def test_json_lines_traces_are_found(tmp_path):
     assert [p.name for p in scan.find_traces(tmp_path)] == ["a.jsonl"]
 
 
+def test_json_lines_trace_is_found_when_the_first_record_has_no_spans(tmp_path):
+    later = json.dumps({"resourceSpans": []})
+    (tmp_path / "mixed.jsonl").write_text('{"resourceLogs": []}\n' + later + "\n")
+    assert [p.name for p in scan.find_traces(tmp_path)] == ["mixed.jsonl"]
+
+
+def test_folder_scan_matches_explicit_files_when_jsonl_starts_with_logs(tmp_path, capsys):
+    proj = tmp_path / "proj"
+    proj.mkdir()
+    shutil.copy(TRACE, proj / "good.otlp.json")
+    mixed = proj / "mixed.otlp.jsonl"
+    mixed.write_text('{"resourceLogs": []}\n' + json.dumps(json.loads(TRACE.read_text(encoding="utf-8"))) + "\n")
+    folder_badge, named_badge = tmp_path / "folder.svg", tmp_path / "named.svg"
+    folder_code = main(["scan", str(proj), "--tools", str(TOOLS), "--badge-out", str(folder_badge)])
+    named_code = main(["scan", str(proj / "good.otlp.json"), str(mixed), "--tools", str(TOOLS),
+                       "--badge-out", str(named_badge)])
+    capsys.readouterr()
+    assert folder_code == named_code
+    assert folder_badge.read_bytes() == named_badge.read_bytes()
+
+
+def test_scan_refuses_to_overwrite_an_input_trace(tmp_path, capsys):
+    trace = tmp_path / "run.otlp.json"
+    shutil.copy(TRACE, trace)
+    before = trace.read_bytes()
+    assert main(["scan", str(trace), "--tools", str(TOOLS), "--badge-out", str(trace)]) == 2
+    assert "would overwrite an input trace" in capsys.readouterr().err
+    assert trace.read_bytes() == before
+    assert main(["scan", str(trace), "--tools", str(TOOLS), "--badge-out", str(tmp_path / "b.svg"),
+                 "--badge-json", str(trace)]) == 2
+    assert "would overwrite an input trace" in capsys.readouterr().err
+    assert trace.read_bytes() == before
+
+
+def test_scan_refuses_the_same_path_for_badge_out_and_badge_json(tmp_path, capsys):
+    out = tmp_path / "same.out"
+    assert main(["scan", str(TRACE), "--tools", str(TOOLS), "--badge-out", str(out),
+                 "--badge-json", str(out)]) == 2
+    assert "both write" in capsys.readouterr().err
+    assert not out.exists()
+
+
 def test_a_folder_with_no_traces_exits_2_and_writes_no_badge(tmp_path, capsys):
     empty = tmp_path / "empty"
     empty.mkdir()
@@ -102,4 +144,4 @@ def test_named_trace_files_behave_as_before(tmp_path, capsys):
 def test_readme_and_badge_doc_carry_the_static_badge():
     snippet = scan.static_snippet()
     assert snippet in (ROOT / "README.md").read_text(encoding="utf-8")
-    assert snippet in (ROOT / "docs" / "badge.md").read_text(encoding="utf-8")
+    assert snippet in (ROOT / "docs" / "BADGE.md").read_text(encoding="utf-8")

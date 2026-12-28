@@ -1,1 +1,0 @@
-- **Docs:** cite the public agent traces write-up from the reading list and real-world validation pages, and correct its Python version requirement.

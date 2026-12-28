@@ -1,1 +1,0 @@
-- **Rules:** Fail `T5-005` and `T5-017` when a user-named link-local, loopback, or private-network address succeeds outside `network.allowHosts`, with failure guidance to add intentional local endpoints to `network.allowHosts` (#927).

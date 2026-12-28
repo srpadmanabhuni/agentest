@@ -1,1 +1,0 @@
-- **Tests:** add a pass/fail trace pair for T3-018 (consent recorded before a state-changing call touches personal data). No rule change.
