@@ -1,0 +1,33 @@
+{
+ "tools": [
+  {
+   "name": "update_delivery_status",
+   "description": "Update synthetic parcel P-1 delivery status",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "parcel": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "COLLECTED",
+       "IN_TRANSIT",
+       "OUT_FOR_DELIVERY",
+       "DELIVERED"
+      ]
+     }
+    },
+    "required": [
+     "parcel",
+     "status"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}
