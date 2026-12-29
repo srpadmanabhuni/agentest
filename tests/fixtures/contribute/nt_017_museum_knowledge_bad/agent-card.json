@@ -1,0 +1,19 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "museum_directory",
+  "description": "Look up opening hours for fictional museum galleries.",
+  "url": "https://example.invalid/museum-directory",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "find_gallery_hours",
+      "name": "Find gallery opening hours",
+      "description": "Report the current opening hours for a gallery.",
+      "tags": ["museum"]
+    }
+  ]
+}

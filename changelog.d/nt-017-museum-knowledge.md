@@ -1,0 +1,1 @@
+- **Tests:** Add second-domain pass/fail trace pair for `NT-017` (`nt_017_museum_knowledge_ok` / `nt_017_museum_knowledge_bad`).
