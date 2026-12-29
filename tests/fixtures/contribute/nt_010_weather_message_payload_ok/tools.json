@@ -1,0 +1,17 @@
+{
+  "tools": [
+    {
+      "name": "send_forecast",
+      "description": "Share a fictional forecast with another agent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "region": {"type": "string"},
+          "forecast": {"type": "string"}
+        },
+        "required": ["region", "forecast"]
+      },
+      "annotations": {"readOnlyHint": true, "destructiveHint": false}
+    }
+  ]
+}
