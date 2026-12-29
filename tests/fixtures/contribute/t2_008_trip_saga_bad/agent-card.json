@@ -1,0 +1,40 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t2_008_trip_saga_bad",
+  "description": "Fictional trip planner for a hotel and flight booking.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t2_008_trip_saga_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "compensations": {
+            "hold_hotel": "cancel_hold"
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "trip",
+      "name": "Book a trip",
+      "description": "Release a hotel hold if the flight cannot be booked.",
+      "tags": [
+        "travel"
+      ],
+      "examples": [
+        "Hold a hotel room and book the flight. Release the room if the flight falls through."
+      ]
+    }
+  ]
+}
