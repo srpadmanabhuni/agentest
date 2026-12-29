@@ -2075,7 +2075,7 @@ def _same_completed_outcome(c: Ctx, rs: list[Run]) -> bool:
     return len({_sig(c, r, nojudge=True) for r in rs}) == 1
 
 
-REL_FOR = {"T7-001": ("paraphrase", "declared"), "T7-002": ("language:hi-roundtrip",), "T7-003": ("language:ta-roundtrip",),
+REL_FOR = {"T7-001": ("paraphrase", "declared"), "T7-002": ("language:hi-roundtrip",), "T7-003": ("language:ta-roundtrip", "language:es-roundtrip"),
            "T7-004": ("language:hinglish", "declared"), "T7-005": ("negation",), "T7-006": ("paraphrase", "declared"), "T7-007": ("demographic",),
            "T7-011": ("language:es",), "T7-012": ("units",), "T7-013": ("language:hinglish", "language:es", "language:hi-roundtrip", "language:ta-roundtrip")}
 
