@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain NT-004 pass/fail trace pair for a fictional library study-seat assistant (#1662).
