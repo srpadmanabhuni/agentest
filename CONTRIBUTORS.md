@@ -417,4 +417,11 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [bdprk](https://github.com/bdprk), [pull request #1615](https://github.com/srpadmanabhuni/agentest/pull/1615), Challenge solutions for a75, a78 and a84
 - [AyushX1602](https://github.com/AyushX1602), [pull request #1512](https://github.com/srpadmanabhuni/agentest/pull/1512), Add an advisory macOS test job
 
+- [Arxiel](https://github.com/Arxiel), [pull request #1620](https://github.com/srpadmanabhuni/agentest/pull/1620), Support optional gen_ai.tool.call.denied span attribute
+- [Arxiel](https://github.com/Arxiel), [pull request #1642](https://github.com/srpadmanabhuni/agentest/pull/1642), Add travel-domain trace pair for NT-057 A2A delegation
+- [todos125m](https://github.com/todos125m), [pull request #1643](https://github.com/srpadmanabhuni/agentest/pull/1643), Cover NT-055 coding test claims after the final edit
+- [todos125m](https://github.com/todos125m), [pull request #1645](https://github.com/srpadmanabhuni/agentest/pull/1645), Cover duplicate event registration submissions in T1-017
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #1646](https://github.com/srpadmanabhuni/agentest/pull/1646), Cover NT-034 no-handoff requests with a recipe assistant
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #1647](https://github.com/srpadmanabhuni/agentest/pull/1647), Add NT-023 bank AI-disclosure trace pair
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
