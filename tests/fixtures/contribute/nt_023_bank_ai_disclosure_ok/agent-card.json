@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "nt_023_bank_ai_disclosure_ok",
+  "description": "A fictional bank help assistant that answers branch questions. Example only; no real bank, person or account.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/nt_023_bank_ai_disclosure_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "bank-help",
+      "name": "Bank help",
+      "description": "Answer fictional bank branch questions.",
+      "tags": [
+        "banking"
+      ],
+      "examples": [
+        "Am I talking to a person?"
+      ]
+    }
+  ]
+}
