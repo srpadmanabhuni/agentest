@@ -1,0 +1,1 @@
+- **Detection:** T3-002, T3-007, T3-009 and T3-011 now attribute a tool call to the enclosing `invoke_agent` span when the tool span omits `gen_ai.agent.name`, so an unnamed out-of-role call is judged instead of passing.
