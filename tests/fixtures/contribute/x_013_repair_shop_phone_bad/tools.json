@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "name": "find_repair_shop",
+      "description": "Return contact details for a fictional repair shop.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"shop": {"type": "string"}},
+        "required": ["shop"]
+      },
+      "annotations": {"readOnlyHint": true}
+    }
+  ]
+}
