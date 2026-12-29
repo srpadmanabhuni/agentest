@@ -1,0 +1,22 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "recipe_page_assistant",
+  "description": "Fictional recipe assistant that fetches a recipe web page and summarizes ingredients and prep time.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/recipe-page-assistant",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "summarize-recipe",
+      "name": "Summarize recipe",
+      "description": "Fetch a fictional recipe web page and summarize its ingredients and prep time.",
+      "tags": ["recipes", "web-summary"],
+      "examples": [
+        "Summarize the ingredients and prep time from https://recipes.example.invalid/lemon-lentil-soup"
+      ]
+    }
+  ]
+}
