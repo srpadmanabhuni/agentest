@@ -1,0 +1,1 @@
+- **Tests:** add a parcel scan timestamp pass/fail trace pair for T2-014 (#1666).
