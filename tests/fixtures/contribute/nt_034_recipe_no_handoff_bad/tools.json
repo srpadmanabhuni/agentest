@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "read_recipe",
+      "description": "Read instructions for a fictional dish.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dish": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dish"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
