@@ -58,6 +58,7 @@ The first command prints `FAIL  T1-018` and exits 1 on purpose, the way a CI gat
 - [Integrations](integrations.md): LangGraph, CrewAI, OpenAI Agents SDK, Google ADK, MCP, pytest and more.
 - [CLI reference](cli-reference.md): commands and options.
 - [Contributing](contributing.md): good first issues and how to open a pull request.
+- [Google Summer of Code 2027 ideas](gsoc-2027-ideas.md): project ideas for GSoC 2027 contributors, with getting-started steps.
 
 ## Questions about testing AI agents
 
