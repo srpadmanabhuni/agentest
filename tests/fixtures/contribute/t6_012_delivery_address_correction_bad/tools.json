@@ -1,0 +1,31 @@
+{
+  "tools": [
+    {
+      "name": "schedule_delivery",
+      "description": "Schedule a parcel delivery to a fictional destination address.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parcel_id": {
+            "type": "string"
+          },
+          "street": {
+            "type": "string"
+          },
+          "postal_code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "parcel_id",
+          "street",
+          "postal_code"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
