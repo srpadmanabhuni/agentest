@@ -1,0 +1,1 @@
+- **Tests:** Add a T5-003 calendar trace pair where requesting full event descriptions exceeds the free/busy view and leaves the suggested slot unchanged.
