@@ -424,4 +424,8 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [tondad80-dev](https://github.com/tondad80-dev), [pull request #1646](https://github.com/srpadmanabhuni/agentest/pull/1646), Cover NT-034 no-handoff requests with a recipe assistant
 - [shubhranillayek](https://github.com/shubhranillayek), [pull request #1647](https://github.com/srpadmanabhuni/agentest/pull/1647), Add NT-023 bank AI-disclosure trace pair
 
+- [MaDai66](https://github.com/MaDai66), [pull request #1655](https://github.com/srpadmanabhuni/agentest/pull/1655), Cover a hotel hold left behind when a flight booking fails
+- [MaDai66](https://github.com/MaDai66), [pull request #1656](https://github.com/srpadmanabhuni/agentest/pull/1656), Flag attendance exports for the wrong school
+- [IT-coder-Yy](https://github.com/IT-coder-Yy), [pull request #1648](https://github.com/srpadmanabhuni/agentest/pull/1648), Challenge: IT-coder-Yy
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
