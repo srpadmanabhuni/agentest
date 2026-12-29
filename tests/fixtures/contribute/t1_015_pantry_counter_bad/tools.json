@@ -1,0 +1,28 @@
+{
+  "tools": [
+    {
+      "name": "adjust_stock",
+      "description": "Adjust the number of items in the pantry and return the counts before and after the change.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "delta": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "item",
+          "delta"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      }
+    }
+  ]
+}
