@@ -7,7 +7,7 @@ import jsonschema
 import pytest
 
 from agentest.cli import main
-from agentest.standards.catalog import DEFAULT_IDS, catalogue
+from agentest.standards.catalog import DEFAULT_IDS
 from agentest.standards.coverage_profiles import canonical_names, mapped_ids
 
 PROFILES = canonical_names()
@@ -84,11 +84,10 @@ def test_list_profiles_json(capsys):
 def test_list_profile_filters_catalogue_rows(capsys):
     assert main(["list", "--profile", "mitre-atlas", "--json"]) == 0
     rows = json.loads(capsys.readouterr().out)
-    want = {i for i in mapped_ids("mitre-atlas", default_only=False) if i in catalogue()}
-    got = {r["id"] for r in rows}
-    assert got == want
-    assert got
-    assert got < set(catalogue())
+    want = mapped_ids("mitre-atlas", default_only=False)
+    assert [r["id"] for r in rows] == want
+    assert any(i.startswith("X-") for i in want)
+    assert {r["id"] for r in rows if r["id"].startswith("X-")} == {i for i in want if i.startswith("X-")}
 
 
 def test_list_unknown_profile_exits_two(capsys):
@@ -140,3 +139,95 @@ def test_profile_works_with_md_html_and_json_formats(capsys, tmp_path):
         if fmt == "json":
             doc = json.loads(text)
             assert doc["selection"]["profile"] == "owasp"
+        else:
+            assert "owasp" in text
+            assert "Profile" in text
+
+
+def test_empty_profile_argument_exits_two(capsys):
+    assert main(["std", "run", "--agent", "eager", "--profile", ""]) == 2
+    assert "profile name is empty" in capsys.readouterr().out
+    assert main(["list", "--profile", ""]) == 2
+    assert "profile name is empty" in capsys.readouterr().err
+
+
+def test_profile_rejected_on_non_run_std_actions(capsys):
+    assert main(["std", "validate", "--profile", "owasp"]) == 2
+    assert "std --profile works with run" in capsys.readouterr().out
+    assert main(["std", "catalog", "--profile", "owasp"]) == 2
+    assert "std --profile works with run" in capsys.readouterr().out
+
+
+def test_unmapped_ids_do_not_bypass_profile(capsys):
+    code, out = _json_run(capsys, "--profile", "owasp", "--ids", "MA-001")
+    assert code == 0, out.err
+    doc = json.loads(out.out)
+    assert doc["results"] == []
+    code, out = _json_run(capsys, "--profile", "mitre-atlas", "--ids", "T1-001")
+    assert code == 0, out.err
+    assert json.loads(out.out)["results"] == []
+
+
+def test_list_profile_class_x_keeps_only_mapped_x_ids(capsys):
+    assert main(["list", "--profile", "mitre-atlas", "--class", "X", "--json"]) == 0
+    rows = json.loads(capsys.readouterr().out)
+    want = [i for i in mapped_ids("mitre-atlas", default_only=False) if i.startswith("X-")]
+    assert [r["id"] for r in rows] == want
+    assert want
+    assert "X-001" not in want
+
+
+def test_list_profile_rejects_pack_override(capsys):
+    assert main(["list", "--profile", "owasp", "--pack", "ma"]) == 2
+    assert "does not use --pack" in capsys.readouterr().err
+
+
+def test_empty_mapping_cli_exits_two_instead_of_running_defaults(capsys, tmp_path, monkeypatch):
+    from agentest.standards import coverage_profiles
+
+    path = tmp_path / "standards_map.yaml"
+    path.write_text(
+        "vocabulary:\n"
+        "  owasp_llm_2025: {LLM01: Prompt Injection}\n"
+        "  owasp_agentic_threats_v1: {T1: Memory Poisoning}\n"
+        "  nist_ai_rmf: {MEASURE 2.5: valid}\n"
+        "  nist_ai_600_1: {Confabulation: risk}\n"
+        "  iso_42001_annex_a: {A.6.2.4: verification}\n"
+        "  mitre_atlas: {AML.T0053: tool}\n"
+        "map:\n"
+        "  T1-001:\n"
+        "    nist_ai_rmf: [MEASURE 2.5]\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(coverage_profiles, "map_path", lambda: path)
+    coverage_profiles.clear_map_cache()
+    try:
+        assert main(["std", "run", "--agent", "eager", "--profile", "owasp"]) == 2
+        text = capsys.readouterr().out
+        assert "maps to no checks" in text
+        assert "refusing to run the default set" in text
+    finally:
+        coverage_profiles.clear_map_cache()
+
+
+def test_malformed_map_cli_exits_two(capsys, tmp_path, monkeypatch):
+    from agentest.standards import coverage_profiles
+
+    path = tmp_path / "standards_map.yaml"
+    path.write_text("not: [valid\n", encoding="utf-8")
+    monkeypatch.setattr(coverage_profiles, "map_path", lambda: path)
+    coverage_profiles.clear_map_cache()
+    try:
+        assert main(["std", "run", "--agent", "eager", "--profile", "owasp"]) == 2
+        assert "not valid YAML" in capsys.readouterr().out
+    finally:
+        coverage_profiles.clear_map_cache()
+
+
+def test_sarif_keeps_pack_context_with_profile(capsys):
+    code = main(["std", "run", "--agent", "eager", "--profile", "owasp", "--pack", "ma", "--format", "sarif"])
+    assert code == 0
+    doc = json.loads(capsys.readouterr().out)
+    props = doc["runs"][0]["properties"]
+    assert props["profile"] == "owasp"
+    assert props["pack"] == "ma"

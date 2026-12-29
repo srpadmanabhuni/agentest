@@ -227,24 +227,31 @@ def _load(trace: Any, card: str | None, tools: str | None, agent: str | None, tm
 def _judge(ags: dict, mode: str, ids: str | None, profile: str | None = None) -> dict:
     from agentest.standards import runner
     from agentest.standards.cli import UnknownTestIds, restrict_ids
-    from agentest.standards.coverage_profiles import UnknownProfile, filter_mapped, mapped_ids, resolve_profile
+    from agentest.standards.coverage_profiles import (
+        EmptyProfile,
+        EmptyProfileArgument,
+        StandardsMapError,
+        UnknownProfile,
+        filter_mapped,
+        mapped_ids,
+        prepare_profile,
+    )
 
-    res = runner.to_json(runner.run_all(ags, mode=mode))
-    user_ids = ids
     canon = None
-    if profile:
+    if profile is not None:
         try:
-            canon = resolve_profile(profile)
-        except UnknownProfile as e:
+            canon = prepare_profile(profile)
+        except (UnknownProfile, EmptyProfile, EmptyProfileArgument, StandardsMapError) as e:
             raise RunError(str(e)) from e
-        if not user_ids:
+        if not ids:
             ids = ",".join(mapped_ids(canon, default_only=True))
+    res = runner.to_json(runner.run_all(ags, mode=mode))
     if ids:
         try:
             res = restrict_ids(res, ags, ids, mode)
         except UnknownTestIds as e:
             raise RunError(str(e)) from e
-    if canon and user_ids:
+    if canon:
         res = filter_mapped(res, canon)
     return res
 

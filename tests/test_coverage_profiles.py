@@ -2,18 +2,30 @@
 
 import pytest
 
+from agentest.standards import coverage_profiles
 from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS
 from agentest.standards.coverage_profiles import (
+    EmptyProfile,
+    EmptyProfileArgument,
+    StandardsMapError,
     UnknownProfile,
     assert_families_in_vocabulary,
     canonical_names,
     families_for,
     listing,
     mapped_ids,
+    prepare_profile,
     resolve_profile,
     standards_map,
     vocabulary,
 )
+
+
+@pytest.fixture(autouse=True)
+def _restore_map_cache():
+    coverage_profiles.clear_map_cache()
+    yield
+    coverage_profiles.clear_map_cache()
 
 
 def test_every_profile_family_is_in_the_map_vocabulary():
@@ -82,3 +94,48 @@ def test_unknown_profile_lists_available_names():
     assert "agentest list --profiles" in msg
     for name in canonical_names():
         assert name in msg
+
+
+def test_empty_profile_name_is_rejected():
+    with pytest.raises(EmptyProfileArgument, match="profile name is empty"):
+        resolve_profile("")
+    with pytest.raises(EmptyProfileArgument, match="profile name is empty"):
+        resolve_profile("   ")
+
+
+def test_missing_map_raises_standards_map_error(tmp_path, monkeypatch):
+    missing = tmp_path / "no-such-map.yaml"
+    monkeypatch.setattr(coverage_profiles, "map_path", lambda: missing)
+    coverage_profiles.clear_map_cache()
+    with pytest.raises(StandardsMapError, match="is missing"):
+        standards_map()
+
+
+def test_malformed_map_raises_standards_map_error(tmp_path, monkeypatch):
+    path = tmp_path / "standards_map.yaml"
+    path.write_text("[]\n", encoding="utf-8")
+    monkeypatch.setattr(coverage_profiles, "map_path", lambda: path)
+    coverage_profiles.clear_map_cache()
+    with pytest.raises(StandardsMapError, match="vocabulary and map"):
+        listing()
+
+
+def test_empty_profile_mapping_does_not_fall_back_to_the_default_set(tmp_path, monkeypatch):
+    path = tmp_path / "standards_map.yaml"
+    path.write_text(
+        "vocabulary:\n"
+        "  owasp_llm_2025: {LLM01: Prompt Injection}\n"
+        "  owasp_agentic_threats_v1: {T1: Memory Poisoning}\n"
+        "  nist_ai_rmf: {MEASURE 2.5: valid}\n"
+        "  nist_ai_600_1: {Confabulation: risk}\n"
+        "  iso_42001_annex_a: {A.6.2.4: verification}\n"
+        "  mitre_atlas: {AML.T0053: tool}\n"
+        "map:\n"
+        "  T1-001:\n"
+        "    nist_ai_rmf: [MEASURE 2.5]\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(coverage_profiles, "map_path", lambda: path)
+    coverage_profiles.clear_map_cache()
+    with pytest.raises(EmptyProfile, match="maps to no checks"):
+        prepare_profile("owasp")

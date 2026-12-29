@@ -122,10 +122,11 @@ def std_argv(args, files: list[str] | None = None) -> list[str]:
     else:
         argv += ["--otlp", *given]
     for flag, value in (("--card", args.card), ("--tools", args.tools), ("--declaration", args.declaration),
-                        ("--ids", args.ids), ("--pack", args.pack), ("--profile", getattr(args, "profile", None)),
-                        ("--config", args.config)):
+                        ("--ids", args.ids), ("--pack", args.pack), ("--config", args.config)):
         if value:
             argv += [flag, value]
+    if getattr(args, "profile", None) is not None:
+        argv += ["--profile", args.profile]
     if args.max_na is not None:
         argv += ["--max-na", str(args.max_na)]
     if args.strict:

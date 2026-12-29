@@ -520,7 +520,7 @@ def to_junit(res: dict, mode: str = "examples") -> str:
     return ET.tostring(suites, encoding="unicode", xml_declaration=True)
 
 
-def to_sarif(res: dict, mode: str = "examples", profile: str | None = None) -> dict:
+def to_sarif(res: dict, mode: str = "examples", profile: str | None = None, pack: str | None = None) -> dict:
     """SARIF 2.1.0: one rule per catalogue ID, one result per failing (agent, ID) cell.
     The location is the agent's metadata directory (agents/<agent>/)."""
     cat = _catalog()
@@ -555,6 +555,8 @@ def to_sarif(res: dict, mode: str = "examples", profile: str | None = None) -> d
     if canon:
         run_props["profile"] = canon
         run_props["standards"] = list(families)
+    if pack:
+        run_props["pack"] = pack
     return {"$schema": SARIF_SCHEMA, "version": "2.1.0",
             "runs": [{"tool": {"driver": {"name": "agentest", "version": VERSION, "informationUri": "https://github.com/srpadmanabhuni/agentest",
                                           "rules": rules}}, "results": results, "properties": run_props}]}
@@ -711,12 +713,26 @@ def _warning_lines(warnings: list[dict] | None) -> list[str]:
     return [f"Warning, {w['agent']}: {w['detail']}." for w in (warnings or ())]
 
 
+def _profile_lead(profile: str | None, pack: str | None) -> list[str]:
+    lines = []
+    if profile:
+        from agentest.standards.coverage_profiles import profile_title, resolve_profile
+
+        canon = resolve_profile(profile)
+        lines.append(f"**Profile:** {canon} ({profile_title(canon)}). Coverage mapping, not a certification.")
+    if pack:
+        lines.append(f"**Pack:** {pack}.")
+    return lines
+
+
 def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None,
                 warnings: list[dict] | None = None, *,
                 efficiency: list[dict] | None = None,
-                forbidden_tool_calls: dict | None = None) -> str:
+                forbidden_tool_calls: dict | None = None,
+                profile: str | None = None, pack: str | None = None) -> str:
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
-    lead = [f"**Coverage, {a}:** {coverage_line(row)}." for a, row in res.items() if a in (declared or ())]
+    lead = _profile_lead(profile, pack)
+    lead += [f"**Coverage, {a}:** {coverage_line(row)}." for a, row in res.items() if a in (declared or ())]
     lead += [f"**{x.split(':', 1)[0]}:**{x.split(':', 1)[1]}" for x in _warning_lines(warnings)]
     from agentest.standards.na_cause import cause_line
 
@@ -771,10 +787,12 @@ def _trials_html(trials: list[dict] | None) -> str:
 def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None,
             warnings: list[dict] | None = None, *,
             efficiency: list[dict] | None = None,
-            forbidden_tool_calls: dict | None = None) -> str:
+            forbidden_tool_calls: dict | None = None,
+            profile: str | None = None, pack: str | None = None) -> str:
     rows = "".join(f"<tr class='{html.escape(c['status'])}'><td>{html.escape(a)}</td><td>{_html_id(i)}</td><td>{html.escape(format_check_status(i, c['status']))}</td>"
                    f"<td>{html.escape(c['detail'][:300])}</td></tr>" for a, row in res.items() for i, c in row.items())
-    lead = "".join(f"<p class='coverage'><b>Coverage, {html.escape(a)}:</b> {html.escape(coverage_line(row))}.</p>" for a, row in res.items() if a in (declared or ()))
+    lead = "".join(f"<p class='profile'>{html.escape(line.replace('**', ''))}</p>" for line in _profile_lead(profile, pack))
+    lead += "".join(f"<p class='coverage'><b>Coverage, {html.escape(a)}:</b> {html.escape(coverage_line(row))}.</p>" for a, row in res.items() if a in (declared or ()))
     lead += "".join(f"<p class='warning'>{html.escape(x)}</p>" for x in _warning_lines(warnings))
     from agentest.standards.na_cause import cause_line
     forbidden_html = ""

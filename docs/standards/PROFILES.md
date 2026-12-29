@@ -23,9 +23,9 @@ agentest std run --otlp your-trace.otlp.jsonl --profile mitre-atlas --format htm
 | `iso-42001` | `iso_42001_annex_a` |
 | `mitre-atlas` | `mitre_atlas` |
 
-Vocabulary keys and hyphenated forms of those keys also work, for example `--profile nist_ai_rmf`. An unknown name exits 2 and lists the available profiles.
+Vocabulary keys and hyphenated forms of those keys also work, for example `--profile nist_ai_rmf`. An unknown or empty name exits 2 and lists the available profiles. `--profile` works with `std run` only.
 
-A profile keeps the default-run checks whose map row names at least one of its families. `--ids` intersects with that set. `--pack` still adds the named pack checks. The default run, `--pack` and `--ids` are unchanged when `--profile` is omitted.
+A profile keeps the default-run checks whose map row names at least one of its families. `--ids` intersects with that set. `--pack` still adds the named pack checks. If the map is missing, malformed, or a profile maps to no checks, the command exits 2 and does not fall back to the default run. The default run, `--pack` and `--ids` are unchanged when `--profile` is omitted. Markdown, HTML and SARIF reports name the profile when one was used.
 
 The GitHub Action takes the same name as the `profile` input, and can write SARIF:
 

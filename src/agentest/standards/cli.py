@@ -392,6 +392,18 @@ def cmd_std(args) -> int:
     ext.configure(ext.read_config(getattr(args, "config", None)), Path(args.config).parent if getattr(args, "config", None) else None)
     if getattr(args, "rules_dir", None):
         ext.load_plugins(args.rules_dir)
+    raw_profile = getattr(args, "profile", None)
+    if raw_profile is not None:
+        if args.action != "run":
+            print("std --profile works with run")
+            return 2
+        from agentest.standards.coverage_profiles import EmptyProfile, EmptyProfileArgument, StandardsMapError, UnknownProfile, prepare_profile
+
+        try:
+            args.profile = prepare_profile(raw_profile)
+        except (UnknownProfile, EmptyProfile, EmptyProfileArgument, StandardsMapError) as e:
+            print(e)
+            return 2
     if args.action == "diff":
         return _diff(args)
     if args.action == "serve":
@@ -504,30 +516,24 @@ def cmd_std(args) -> int:
             pack_ids_selected.extend(ids)
             sel = ",".join([x for x in (sel, *ids) if x])
     profile = getattr(args, "profile", None)
-    if profile and args.action != "run":
-        print("std --profile works with run")
-        return 2
     if profile and args.action == "run":
-        from agentest.standards.coverage_profiles import UnknownProfile, mapped_ids, resolve_profile
+        from agentest.standards.coverage_profiles import mapped_ids
 
-        try:
-            profile = resolve_profile(profile)
-        except UnknownProfile as e:
-            print(e)
-            return 2
         if not (getattr(args, "ids", None) or "").strip():
             # Profile alone (or with --pack) keeps the mapped default checks, then any pack IDs.
             sel = ",".join([*mapped_ids(profile, default_only=True), *pack_ids_selected])
+        elif pack_ids_selected:
+            sel = ",".join([x for x in (sel, *pack_ids_selected) if x])
     if sel and args.action == "run":
         try:
             res = restrict_ids(res, ags, sel, args.mode)
         except UnknownTestIds as e:
             print(e)
             return 2
-    if profile and args.action == "run" and (getattr(args, "ids", None) or "").strip():
+    if profile and args.action == "run":
         from agentest.standards.coverage_profiles import filter_mapped
 
-        res = filter_mapped(res, profile)
+        res = filter_mapped(res, profile, keep_ids=set(pack_ids_selected))
     if getattr(args, "emit_otlp", None):
         from agentest.standards.otel import root_ids
 
@@ -600,19 +606,23 @@ def cmd_std(args) -> int:
             ),
             "junit": lambda: reports.to_junit(res, args.mode),
             "sarif": lambda: json.dumps(
-                reports.to_sarif(res, args.mode, profile=profile), indent=1
+                reports.to_sarif(res, args.mode, profile=profile, pack=getattr(args, "pack", None)), indent=1
             ),
             "md": lambda: reports.to_markdown(
                 res, args.mode, trials, declared,
                 warnings=fragments,
                 efficiency=efficiency,
                 forbidden_tool_calls=forbidden_tool_calls,
+                profile=profile,
+                pack=getattr(args, "pack", None),
             ),
             "html": lambda: reports.to_html(
                 res, args.mode, trials, declared,
                 warnings=fragments,
                 efficiency=efficiency,
                 forbidden_tool_calls=forbidden_tool_calls,
+                profile=profile,
+                pack=getattr(args, "pack", None),
             ),
             "csv": lambda: "agent,id,status,detail\n" + "".join(
                 f'{a},{i},{c["status"]},"{c["detail"].replace(chr(34), chr(39))}"\n'

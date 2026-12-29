@@ -346,6 +346,9 @@ def _cmd_list(args: argparse.Namespace) -> int:
     from agentest.standards.catalog import catalogue
 
     if args.packs:
+        if getattr(args, "profile", None) is not None:
+            print("agentest list --packs does not use --profile; drop --profile or drop --packs", file=sys.stderr)
+            return 2
         pk = packs()
         if args.json:
             print(json.dumps({k: len(v) for k, v in pk.items()}, indent=2))
@@ -354,9 +357,16 @@ def _cmd_list(args: argparse.Namespace) -> int:
                 print(k)
         return 0
     if getattr(args, "profiles", False):
-        from agentest.standards.coverage_profiles import listing
+        from agentest.standards.coverage_profiles import StandardsMapError, listing
 
-        rows = listing()
+        if getattr(args, "profile", None) is not None:
+            print("agentest list --profiles does not use --profile; drop one of them", file=sys.stderr)
+            return 2
+        try:
+            rows = listing()
+        except StandardsMapError as e:
+            print(e, file=sys.stderr)
+            return 2
         if args.json:
             print(json.dumps(rows, indent=2))
         else:
@@ -364,20 +374,39 @@ def _cmd_list(args: argparse.Namespace) -> int:
                 print(f"{row['name']}  {row['title']}")
         return 0
     if getattr(args, "opt_in", False) and not args.packs:
+        if getattr(args, "profile", None) is not None:
+            print("agentest list --opt-in does not use --profile; drop --profile or drop --opt-in", file=sys.stderr)
+            return 2
         return _cmd_list_opt_in(args)
     if getattr(args, "new_tests", False) and not args.packs:
+        if getattr(args, "profile", None) is not None:
+            print("agentest list --new-tests does not use --profile; drop --profile or drop --new-tests", file=sys.stderr)
+            return 2
         return _cmd_list_new_tests(args)
     rows = list(catalogue().values())
-    if getattr(args, "profile", None):
-        from agentest.standards.coverage_profiles import UnknownProfile, mapped_ids, resolve_profile
+    profile_canon = None
+    if getattr(args, "profile", None) is not None:
+        from agentest.standards.catalog import what
+        from agentest.standards.coverage_profiles import (
+            EmptyProfile,
+            EmptyProfileArgument,
+            StandardsMapError,
+            UnknownProfile,
+            prepare_profile,
+            require_mapped_ids,
+        )
 
+        if args.pack:
+            print("agentest list --profile does not use --pack; drop --pack or drop --profile", file=sys.stderr)
+            return 2
         try:
-            canon = resolve_profile(args.profile)
-        except UnknownProfile as e:
+            profile_canon = prepare_profile(args.profile)
+            want = require_mapped_ids(profile_canon, default_only=False)
+        except (UnknownProfile, EmptyProfile, EmptyProfileArgument, StandardsMapError) as e:
             print(e, file=sys.stderr)
             return 2
-        want = set(mapped_ids(canon, default_only=False))
-        rows = [r for r in rows if r["id"] in want]
+        cat = catalogue()
+        rows = [cat.get(i) or {"id": i, "class_id": i.split("-")[0], "title": what(i), "severity": None} for i in want]
     if args.pack:
         ids = packs().get(args.pack.lower())
         if ids is None:
@@ -392,7 +421,7 @@ def _cmd_list(args: argparse.Namespace) -> int:
                                else {"id": i, "class_id": "X", "title": what(i), "severity": None}) for i in ids]
     if args.class_id:
         cid = args.class_id.upper()
-        if cid == "X" and not args.pack:
+        if cid == "X" and not args.pack and profile_canon is None:
             from agentest.standards.catalog import what
             from agentest.standards.rules import RULES
 
