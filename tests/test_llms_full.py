@@ -152,7 +152,7 @@ def test_canonical_definition_is_verbatim_on_primary_surfaces():
     readme_blocks = (ROOT / "README.md").read_text(encoding="utf-8").split("\n\n")
     # H1, then the hero (tagline, badges, install fences, demo GIF, star callout, one Next line),
     # then the canonical definition paragraph.
-    hero = ("![", "**Ruff / ESLint", "> ", "```", "**Next:**")
+    hero = ("![", "**The linter for AI agent traces", "> ", "```", "**Next:**")
     readme_first = next(
         block for block in readme_blocks[1:] if not block.startswith("[![") and not block.startswith(hero)
     )
