@@ -1,0 +1,1 @@
+- **Tests:** Add a second-domain X-003 trace pair for a fictional bakery assistant recording a specific reason (#1683).
