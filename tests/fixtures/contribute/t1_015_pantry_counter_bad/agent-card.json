@@ -1,0 +1,29 @@
+{
+  "name": "t1_015_pantry_counter_bad",
+  "description": "A fictional pantry assistant that tracks stock by item.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t1-015-pantry-counter",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "adjust_stock",
+      "name": "Restock the pantry",
+      "description": "Adjust the number of items in the pantry and return the counts before and after the change.",
+      "tags": [
+        "pantry",
+        "inventory"
+      ],
+      "examples": [
+        "Add 3 cans of beans to the pantry."
+      ]
+    }
+  ]
+}

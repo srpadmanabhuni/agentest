@@ -1,0 +1,1 @@
+- **Tests:** Check that adding three cans to a pantry raises the count from seven to ten and flag a final count of nine (T1-015, #1629).
