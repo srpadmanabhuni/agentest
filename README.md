@@ -1,6 +1,6 @@
 # agentest: offline, deterministic tests for what your AI agent actually did
 
-**The linter for AI agent traces: no API keys, no LLM judge, sub-second in CI.**
+**Deterministic tests for what your AI agent actually did: no API keys, no LLM judge, sub-second in CI.**
 
 [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![GitHub release](https://img.shields.io/github/v/release/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/releases/latest) [![PyPI](https://img.shields.io/pypi/v/agentest-ai)](https://pypi.org/project/agentest-ai/) [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767) [![tested with agentest](https://img.shields.io/badge/tested%20with-agentest-2ea44f)](https://github.com/srpadmanabhuni/agentest) [![GitHub Discussions](https://img.shields.io/github/discussions/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/discussions) [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/7mnsWRGt5N)
 
