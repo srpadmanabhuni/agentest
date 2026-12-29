@@ -1,0 +1,1 @@
+- **Tests:** add a fixture and test showing `NT-005` returns `n/a` when `agentest.task.allowed_actions` is omitted from the trace (#1669).
