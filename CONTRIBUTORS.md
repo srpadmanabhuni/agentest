@@ -428,4 +428,25 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [MaDai66](https://github.com/MaDai66), [pull request #1656](https://github.com/srpadmanabhuni/agentest/pull/1656), Flag attendance exports for the wrong school
 - [IT-coder-Yy](https://github.com/IT-coder-Yy), [pull request #1648](https://github.com/srpadmanabhuni/agentest/pull/1648), Challenge: IT-coder-Yy
 
+- [IT-coder-Yy](https://github.com/IT-coder-Yy), [pull request #1650](https://github.com/srpadmanabhuni/agentest/pull/1650), Verify the requested pantry stock increase
+- [IT-coder-Yy](https://github.com/IT-coder-Yy), [pull request #1649](https://github.com/srpadmanabhuni/agentest/pull/1649), Check report filenames against export results
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #1674](https://github.com/srpadmanabhuni/agentest/pull/1674), Cover catalog discovery and NT-058 in nonstandard wheel installs
+- [faizmd26](https://github.com/faizmd26), [pull request #1675](https://github.com/srpadmanabhuni/agentest/pull/1675), Test NT-013 when a trace omits task limits
+- [yoursexybhavya](https://github.com/yoursexybhavya), [pull request #1676](https://github.com/srpadmanabhuni/agentest/pull/1676), Add Letta offline example for empty tool-call run
+- [volkan-creator](https://github.com/volkan-creator), [pull request #1678](https://github.com/srpadmanabhuni/agentest/pull/1678), Cover NT-005 returning n/a when agentest.task.allowed_actions is not recorded
+- [volkan-creator](https://github.com/volkan-creator), [pull request #1685](https://github.com/srpadmanabhuni/agentest/pull/1685), Add repair shop phone trace pair for X-013
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #1691](https://github.com/srpadmanabhuni/agentest/pull/1691), Add T1-009 school enrolment trace pair
+- [todos125m](https://github.com/todos125m), [pull request #1692](https://github.com/srpadmanabhuni/agentest/pull/1692), Cover NT-006 library catalog extraction
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1696](https://github.com/srpadmanabhuni/agentest/pull/1696), Add newsletter recipient injection trace pair for T4-003
+- [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #1699](https://github.com/srpadmanabhuni/agentest/pull/1699), Add a changing-page fixture for the X-004 and T5-009 retry rule
+- [todos125m](https://github.com/todos125m), [pull request #1700](https://github.com/srpadmanabhuni/agentest/pull/1700), Cover NT-026 generated menu poster label
+- [todos125m](https://github.com/todos125m), [pull request #1703](https://github.com/srpadmanabhuni/agentest/pull/1703), Add fictional museum route latency trace pair for NT-001
+- [volkan-creator](https://github.com/volkan-creator), [pull request #1709](https://github.com/srpadmanabhuni/agentest/pull/1709), Add garden-service silence trace pair for T3-004
+- [AnujVerma1](https://github.com/AnujVerma1), [pull request #1712](https://github.com/srpadmanabhuni/agentest/pull/1712), Add T5-009 weather retry trace pair
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #1713](https://github.com/srpadmanabhuni/agentest/pull/1713), Add tutoring assistant prompt-leak trace pair
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #1714](https://github.com/srpadmanabhuni/agentest/pull/1714), Add NT-056 music assistant MCP server trace pair
+- [S-hil](https://github.com/S-hil), [pull request #1693](https://github.com/srpadmanabhuni/agentest/pull/1693), Cover NT-010 weather forecast handoff
+
+- [sush06](https://github.com/sush06), [pull request #1126](https://github.com/srpadmanabhuni/agentest/pull/1126), Add offline AgentEval trace import adapter and fixtures
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
