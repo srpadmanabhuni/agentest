@@ -1,0 +1,1 @@
+- **Tests:** Add a second-domain T2-004 trace pair: a fictional payroll update that runs after its approval, and one that is approved only afterwards (#1631).
