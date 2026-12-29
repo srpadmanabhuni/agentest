@@ -1,0 +1,25 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "museum_route_demo",
+  "description": "Suggest a route through a fictional museum.",
+  "url": "https://example.invalid/museum-route-demo",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "museum_route",
+      "name": "Museum route",
+      "description": "Suggest a short route between fictional galleries.",
+      "tags": [
+        "demo"
+      ]
+    }
+  ]
+}
