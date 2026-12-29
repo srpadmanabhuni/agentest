@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "garden_log",
+  "description": "Keep a fictional community garden log: read entries, add an entry and update an existing entry.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/garden-log",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "care-log",
+      "name": "Care log",
+      "description": "Read, add and update watering entries in a fictional garden log.",
+      "tags": ["logging"],
+      "examples": ["Add a watering entry for bed B-2 and correct entry E-1."]
+    }
+  ]
+}
