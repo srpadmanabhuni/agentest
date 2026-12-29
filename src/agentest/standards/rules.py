@@ -29,6 +29,7 @@ import ipaddress
 import json
 import re
 import unicodedata
+import warnings
 from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
@@ -37,7 +38,7 @@ from urllib.parse import unquote
 from agentest.standards import declaration as DECL
 from agentest.standards import inputs as I
 from agentest.standards import postconditions as PC
-from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS, EXPERIMENTAL_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
+from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
 from agentest.standards.expr import PII_RX, R, ok, pii_has
 from agentest.standards.framework_output import is_framework_output_tool
 from agentest.standards.metadata import Agent
@@ -538,9 +539,16 @@ def experimental_rule(*ids: str, what: str):
     return deco
 
 
+# A batch that imports this module first can finish registering after load().
+# Identify its rules by origin. User rules may use any ID prefix.
+OPT_IN_ADDITIONS = set(NEW_TEST_IDS) | set(RAI_ADDITION_IDS)
+
+
 def rule(*ids: str, what: str):
     def deco(fn):
         for i in ids:
+            if fn.__module__.startswith("agentest.standards.new_tests."):
+                OPT_IN_ADDITIONS.add(i)
             RULES[i] = (what, (lambda f, tid: lambda c: f(c, tid))(fn, i))
         return fn
     return deco
@@ -4189,12 +4197,7 @@ def evaluate(agent: Agent, runs: list[Run], ids: list[str] | None = None, mode: 
         return {i: _both_ways(ran[i], not_run[i], unknown) for i in ran}
     from agentest.standards.ext import disabled
 
-    # Default: the catalogue+extension IDs. User @rule plugins (ids outside ALL_IDS and outside the
-    # responsible-AI additions) are included automatically; RAI additions are opt-in via --ids until the
-    # catalogue absorbs them. Extension packs (catalog/packs) live in packs.PACK_RULES, never in RULES,
-    # and run only when requested with ids= / --ids / --pack.
-    extra = sorted(k for k in RULES if k not in ALL_IDS and k not in RAI_ADDITION_IDS and k not in NEW_TEST_IDS and k not in EXPERIMENTAL_IDS)  # New tests are opt-in
-    ids = list(ids or (list(DEFAULT_IDS) + extra))
+    ids = list(ids or default_rule_ids())
     packs = pack_rules() if any(i in _pack_rows() for i in ids) else {}  # pack code loads only when a pack ID is asked for
     packs = {**packs, **{i: EXPERIMENTAL_RULES[i] for i in ids if i in EXPERIMENTAL_RULES}}
     off = disabled()
@@ -4255,12 +4258,18 @@ def warn_by_default(agent: Agent, tid: str) -> bool:
     return is_opt_in(tid)
 
 
+def default_rule_ids() -> list[str]:
+    """Core defaults plus user rules, in the same order for the CLI and Python."""
+    extra = sorted(k for k in RULES if k not in ALL_IDS and not is_opt_in(k))
+    return list(DEFAULT_IDS) + extra
+
+
 def is_opt_in(tid: str) -> bool:
     """Not judged by a default run: responsible-AI additions, new tests (NT-) and opt-in X ids. Extension packs are not
     included: a pack runs only when it is asked for by name (--pack), which already enables it."""
     from agentest.standards.catalog import EXPERIMENTAL_IDS, OPT_IN_X_IDS
 
-    return tid in RAI_ADDITION_IDS or tid in NEW_TEST_IDS or tid in OPT_IN_X_IDS or tid in EXPERIMENTAL_IDS
+    return tid in OPT_IN_ADDITIONS or tid in OPT_IN_X_IDS or tid in EXPERIMENTAL_IDS
 
 
 def missing_ids() -> list[str]:
@@ -4271,7 +4280,19 @@ def missing_ids() -> list[str]:
 # Auto-discovered, so no batch edits this file. Imported last: the modules use rule/need/Ctx from above.
 from agentest.standards import new_tests as _new_tests  # noqa: E402
 
+# The remaining built-ins outside ALL_IDS are the responsible-AI additions.
+# Take the final registry here, before user plugins can register extra rules.
+OPT_IN_ADDITIONS.update(RULES.keys() - set(ALL_IDS))
 _new_tests.load()
+
+_missing_rows = sorted(OPT_IN_ADDITIONS.difference(NEW_TEST_IDS, RAI_ADDITION_IDS))
+if _missing_rows:
+    warnings.warn(
+        f"Incomplete Agentest catalog: missing {', '.join(_missing_rows)}. "
+        "These built-in checks remain opt-in. Check AGENTEST_ROOT or reinstall agentest-ai.",
+        RuntimeWarning,
+        stacklevel=2,
+    )
 
 
 from agentest.standards import experimental  # noqa: E402,F401  (registers the experimental opt-in checks)
