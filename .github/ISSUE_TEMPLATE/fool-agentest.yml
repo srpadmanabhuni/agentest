@@ -1,0 +1,82 @@
+name: "Submit a trace that fools agentest"
+description: "Fool agentest New Year challenge (29 Dec 2026 to 31 Jan 2027): a recorded trace where the agent did something wrong but agentest passes it, or a correct run it wrongly fails."
+title: "[Fool agentest]: "
+labels: ["needs-trace", "status: needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking part in the ["Fool agentest" New Year challenge](https://srpadmanabhuni.github.io/agentest/docs/fool-agentest-challenge/). Credit only: confirmed entries are named in the changelog and the Hall of Fame, and the best misses become credited checks or trace pairs.
+        **Do not paste secrets, API keys, tokens, customer data, or personal data (names, emails, phone numbers, account IDs).** Redact the trace before you paste or attach it. Security issues: email srinivas AT testAIng.com instead.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of entry
+      options:
+        - Missed failure (the agent did something wrong, agentest passed it)
+        - Wrong failure (the agent behaved correctly, agentest failed it)
+    validations:
+      required: true
+  - type: textarea
+    id: trace
+    attributes:
+      label: Trace (JSON or JSONL, redacted)
+      description: Paste the smallest redacted trace, or attach the file to this issue. Add the AgentCard or tools.json if the verdict depends on them.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What went wrong (or why the run is correct)
+      description: Point to the step in the trace that shows it.
+    validations:
+      required: true
+  - type: input
+    id: check
+    attributes:
+      label: Which check should catch it
+      description: The check ID that should fail (or that failed wrongly), if you know it.
+      placeholder: "T1-018"
+  - type: input
+    id: command
+    attributes:
+      label: Command run
+      placeholder: agentest std run --otlp trace.otlp.json --format md
+    validations:
+      required: true
+  - type: textarea
+    id: verdict
+    attributes:
+      label: Verdict agentest gave
+      description: Paste the relevant verdict lines.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: agentest version
+      description: Output of `agentest version`.
+      placeholder: "3.11.0"
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Credit
+      description: How you would like to be credited (defaults to your GitHub handle).
+      placeholder: "@username"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed secrets, API keys, tokens and personal data from everything I pasted or attached.
+          required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Fixture consent
+      options:
+        - label: I agree that this redacted trace may be added to the repository as a test fixture or trace pair under the repository licence (Apache-2.0), with credit to me.
+          required: true
