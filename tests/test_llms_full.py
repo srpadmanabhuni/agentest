@@ -149,10 +149,32 @@ def test_canonical_definition_is_verbatim_on_primary_surfaces():
     import json
 
     assert len(CANONICAL_DEFINITION.split()) == 50
-    readme_blocks = (ROOT / "README.md").read_text(encoding="utf-8").split("\n\n")
-    # H1, then the hero (tagline, badges, install fences, demo GIF, star callout, one Next line),
+    # Keep blank lines inside fenced code blocks from splitting the README hero.
+    readme_blocks: list[str] = []
+    current: list[str] = []
+    in_fence = False
+    for line in (ROOT / "README.md").read_text(encoding="utf-8").split("\n"):
+        if line.startswith("```"):
+            in_fence = not in_fence
+        if line == "" and not in_fence:
+            if current:
+                readme_blocks.append("\n".join(current))
+                current = []
+        else:
+            current.append(line)
+    if current:
+        readme_blocks.append("\n".join(current))
+    # H1, then the hero (tagline, quickstart, sample output, badges, install fences, demo GIF, one Next line),
     # then the canonical definition paragraph.
-    hero = ("![", "**Deterministic tests for what your AI agent", "> ", "```", "**Next:**")
+    hero = (
+        "![",
+        "agentest checks recorded agent traces and tool calls offline",
+        "Requires Python 3.11 or newer.",
+        "Trimmed output from `agentest demo refill`",
+        "> ",
+        "```",
+        "**Next:**",
+    )
     readme_first = next(
         block for block in readme_blocks[1:] if not block.startswith("[![") and not block.startswith(hero)
     )
