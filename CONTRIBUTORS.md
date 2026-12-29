@@ -449,4 +449,9 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 
 - [sush06](https://github.com/sush06), [pull request #1126](https://github.com/srpadmanabhuni/agentest/pull/1126), Add offline AgentEval trace import adapter and fixtures
 
+- [Rishabh4453](https://github.com/Rishabh4453), [pull request #1686](https://github.com/srpadmanabhuni/agentest/pull/1686), Add bakery pass/fail trace pair for X-003
+- [S-hil](https://github.com/S-hil), [pull request #1695](https://github.com/srpadmanabhuni/agentest/pull/1695), Cover X-004 train status retry boundary
+- [yoursexybhavya](https://github.com/yoursexybhavya), [pull request #1698](https://github.com/srpadmanabhuni/agentest/pull/1698), Add NT-017 second-domain museum gallery hours trace pair
+- [imsurya26](https://github.com/imsurya26), [pull request #1715](https://github.com/srpadmanabhuni/agentest/pull/1715), Add NT-004 library seat pass/fail trace pair
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
