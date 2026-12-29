@@ -1,0 +1,28 @@
+{
+  "name": "why_probe_explained",
+  "description": "Example only. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/why_probe_explained",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "refund",
+      "name": "Refund",
+      "description": "Explain a refund limit decision",
+      "tags": [
+        "refund"
+      ],
+      "examples": [
+        "Explain why a refund was blocked"
+      ]
+    }
+  ],
+  "protocolVersion": "0.3.0",
+  "capabilities": {}
+}
