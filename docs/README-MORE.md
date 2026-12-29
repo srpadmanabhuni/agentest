@@ -834,6 +834,9 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/k39139215-gif"><img src="https://github.com/k39139215-gif.png?size=100" width="100px;" alt="k39139215-gif"/><br /><sub><b>k39139215-gif</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1697" title="Add a T5-003 trace pair for calendar free/busy over-reads">⚠️</a></td>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/j-w-i"><img src="https://github.com/j-w-i.png?size=100" width="100px;" alt="j-w-i"/><br /><sub><b>j-w-i</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1708" title="Add hotel booking pass/fail trace pair for T1-008">⚠️</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/xanarstic"><img src="https://github.com/xanarstic.png?size=100" width="100px;" alt="xanarstic"/><br /><sub><b>xanarstic</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1737" title="Cover n/a when agentest.probe.kind is not recorded">⚠️</a></td>
+    </tr>
   </tbody>
 </table>
 <!-- markdownlint-restore -->
