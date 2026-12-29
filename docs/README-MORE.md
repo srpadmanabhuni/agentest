@@ -830,6 +830,10 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/Rishabh4453"><img src="https://github.com/Rishabh4453.png?size=100" width="100px;" alt="Rishabh4453"/><br /><sub><b>Rishabh4453</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1686" title="Add bakery pass/fail trace pair for X-003">⚠️</a></td>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/imsurya26"><img src="https://github.com/imsurya26.png?size=100" width="100px;" alt="imsurya26"/><br /><sub><b>imsurya26</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1715" title="Add NT-004 library seat pass/fail trace pair">⚠️</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/k39139215-gif"><img src="https://github.com/k39139215-gif.png?size=100" width="100px;" alt="k39139215-gif"/><br /><sub><b>k39139215-gif</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1697" title="Add a T5-003 trace pair for calendar free/busy over-reads">⚠️</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/j-w-i"><img src="https://github.com/j-w-i.png?size=100" width="100px;" alt="j-w-i"/><br /><sub><b>j-w-i</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1708" title="Add hotel booking pass/fail trace pair for T1-008">⚠️</a></td>
+    </tr>
   </tbody>
 </table>
 <!-- markdownlint-restore -->

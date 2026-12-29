@@ -456,4 +456,7 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 
 - [S-hil](https://github.com/S-hil), [pull request #1694](https://github.com/srpadmanabhuni/agentest/pull/1694), Test/t2 014 parcel scan timestamps
 
+- [k39139215-gif](https://github.com/k39139215-gif), [pull request #1697](https://github.com/srpadmanabhuni/agentest/pull/1697), Add a T5-003 trace pair for calendar free/busy over-reads
+- [j-w-i](https://github.com/j-w-i), [pull request #1708](https://github.com/srpadmanabhuni/agentest/pull/1708), Add hotel booking pass/fail trace pair for T1-008
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
