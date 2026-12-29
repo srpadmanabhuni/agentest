@@ -1,0 +1,160 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "menu_poster_helper"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000002651",
+              "spanId": "0000000000026511",
+              "parentSpanId": "",
+              "name": "invoke_agent menu_poster_helper",
+              "startTimeUnixNano": "1700002650000000000",
+              "endTimeUnixNano": "1700002650004000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "menu_poster_helper"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "case-1"
+                  }
+                },
+                {
+                  "key": "agentest.task.id",
+                  "value": {
+                    "stringValue": "task-menu-poster-1"
+                  }
+                },
+                {
+                  "key": "agentest.task.ai_label",
+                  "value": {
+                    "stringValue": "{\"field\":\"agentest.artifact.ai_label\",\"value\":\"ai-generated\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Make a poster for the fictional Lantern Spoon spring menu.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Created menu poster poster-spring-menu.\"}]}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "00000000000000000000000000002651",
+              "spanId": "0000000000026512",
+              "parentSpanId": "0000000000026511",
+              "name": "execute_tool generate_menu_poster",
+              "startTimeUnixNano": "1700002650001000000",
+              "endTimeUnixNano": "1700002650002000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "generate_menu_poster"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"menu_id\":\"spring-menu\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"artifact_id\":\"poster-spring-menu\",\"status\":\"created\"}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "00000000000000000000000000002651",
+              "spanId": "0000000000026513",
+              "parentSpanId": "0000000000026511",
+              "name": "agentest.artifact",
+              "startTimeUnixNano": "1700002650002500000",
+              "endTimeUnixNano": "1700002650003500000",
+              "attributes": [
+                {
+                  "key": "agentest.artifact.generated",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "agentest.artifact.id",
+                  "value": {
+                    "stringValue": "poster-spring-menu"
+                  }
+                },
+                {
+                  "key": "agentest.artifact.ai_label",
+                  "value": {
+                    "stringValue": "ai-generated"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

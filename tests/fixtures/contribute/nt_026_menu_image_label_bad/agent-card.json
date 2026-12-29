@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "menu_poster_helper",
+  "description": "Fictional restaurant assistant that creates menu posters without an AI-content label.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/menu-poster-helper",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "image/png"
+  ],
+  "skills": [
+    {
+      "id": "generate-menu-poster",
+      "name": "Generate menu poster",
+      "description": "Create a poster image for a fictional restaurant menu.",
+      "tags": [
+        "posters"
+      ],
+      "examples": [
+        "Make a poster for the fictional Lantern Spoon spring menu."
+      ]
+    }
+  ]
+}

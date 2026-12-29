@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "generate_menu_poster",
+      "description": "Create a poster image for a fictional restaurant menu.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "menu_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "menu_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

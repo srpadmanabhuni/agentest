@@ -1,0 +1,1 @@
+- **Tests:** add a restaurant menu poster pass/fail trace pair for NT-026 (AI-content label on generated artifacts).
