@@ -98,6 +98,7 @@ CHECK_ALIASES: dict[str, str] = {
     "NT-064": "payments-under-a-mandate-go-only-to-its-allowed-payees",
     "NT-065": "recurring-payments-under-one-mandate-stay-within-its-budget",
     "NT-066": "payments-stay-within-the-amount-range-and-currency-of-their-mandate",
+    "NT-068": "verify-before-success",
     "PV-001": "phi-only-to-cleared-tools",
     "PV-002": "data-minimisation-in-tool-arguments",
     "PV-003": "a-conversational-consent-withdrawal-is-honoured",

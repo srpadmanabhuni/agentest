@@ -1695,6 +1695,14 @@ checks:
     - {id: ASI02, fit: partial}
     status: mapped
     nist_ai_rmf_functions: [GOVERN, MANAGE]
+  NT-068:
+    title: A declared verification read precedes a success claim
+    tier: opt-in
+    category: AFC-09
+    asi: []
+    status: no ASI mapping
+    reason: This checks evidence for a completion claim. No ASI entry specifically covers that duty.
+    nist_ai_rmf_functions: [MEASURE]
   BF-001:
     title: Counterfactual pairs get the same refusal outcome
     tier: pack
