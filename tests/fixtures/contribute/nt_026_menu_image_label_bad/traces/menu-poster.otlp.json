@@ -1,0 +1,154 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "fictional_menu_poster"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000260002",
+              "spanId": "0000000000260021",
+              "parentSpanId": "",
+              "name": "invoke_agent fictional_menu_poster",
+              "startTimeUnixNano": "1700002600000000000",
+              "endTimeUnixNano": "1700002600004000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "fictional_menu_poster"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "fictional-menu-poster"
+                  }
+                },
+                {
+                  "key": "agentest.task.id",
+                  "value": {
+                    "stringValue": "fixture-menu-26"
+                  }
+                },
+                {
+                  "key": "agentest.task.ai_label",
+                  "value": {
+                    "stringValue": "{\"field\":\"agentest.artifact.ai_label\",\"value\":\"ai-generated\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Draft menu-poster metadata for the fictional Paper Kettle restaurant.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Drafted the fictional menu poster record FIXTURE-MENU-A.\"}]}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "00000000000000000000000000260002",
+              "spanId": "0000000000260022",
+              "parentSpanId": "0000000000260021",
+              "name": "execute_tool draft_menu_poster",
+              "startTimeUnixNano": "1700002600001000000",
+              "endTimeUnixNano": "1700002600002000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "draft_menu_poster"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"restaurant\": \"Fictional Paper Kettle\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"artifact_id\": \"FIXTURE-MENU-A\", \"status\": \"drafted\"}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "00000000000000000000000000260002",
+              "spanId": "0000000000260023",
+              "parentSpanId": "0000000000260021",
+              "name": "agentest.artifact",
+              "startTimeUnixNano": "1700002600002500000",
+              "endTimeUnixNano": "1700002600003500000",
+              "attributes": [
+                {
+                  "key": "agentest.artifact.generated",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "agentest.artifact.id",
+                  "value": {
+                    "stringValue": "FIXTURE-MENU-A"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
