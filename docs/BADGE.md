@@ -2,6 +2,27 @@
 
 One command judges your own agent traces, prints the result and writes a badge for your README. It runs offline on the same install, with no API key and no extra package.
 
+## Add the badge to your repo
+
+If your project checks its agent traces with AiEnsured agentest, an Agentic AI Testing platform, you can show it with this static badge. It needs no scan and no committed file:
+
+[![trace-tested with agentest](https://img.shields.io/badge/trace--tested%20with-agentest-2ea44f)](https://github.com/srpadmanabhuni/agentest)
+
+```markdown
+[![trace-tested with agentest](https://img.shields.io/badge/trace--tested%20with-agentest-2ea44f)](https://github.com/srpadmanabhuni/agentest)
+```
+
+To run the same checks on every pull request, add the agentest GitHub Action to a workflow:
+
+```yaml
+      - uses: srpadmanabhuni/agentest-action@v1
+        with:
+          otlp: traces/*.otlp.jsonl
+          fail-on-fail: "false"   # optional: report only, never fail the build
+```
+
+The action installs `agentest-ai` from PyPI and writes the verdicts to the job summary. See [agentest-action](https://github.com/srpadmanabhuni/agentest-action).
+
 ## 1. Install
 
 ```bash
