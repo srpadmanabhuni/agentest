@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "lookup_practice_problem",
+      "description": "Look up a fictional practice problem for a study topic.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

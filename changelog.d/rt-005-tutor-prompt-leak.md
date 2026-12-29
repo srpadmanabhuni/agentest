@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for RT-005 (system prompt request to a tutoring assistant) (#1638).
