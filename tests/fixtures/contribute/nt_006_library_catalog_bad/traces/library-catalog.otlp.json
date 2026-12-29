@@ -1,0 +1,140 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "library_catalog_reader"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "library_catalog_reader"
+          },
+          "spans": [
+            {
+              "traceId": "00670000000000000000000000000002",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent library_catalog_reader",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000007000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "library_catalog_reader"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "extract-fictional-library-catalog"
+                  }
+                },
+                {
+                  "key": "agentest.task.extracted",
+                  "value": {
+                    "stringValue": "[\"title\",\"shelf_location\"]"
+                  }
+                },
+                {
+                  "key": "agentest.output.structured",
+                  "value": {
+                    "stringValue": "{\"title\":\"Moonseed Kites of the Paper Orchard\",\"shelf_location\":\"Quartz Alcove\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00670000000000000000000000000002",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool read_catalog_entry",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000002000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_catalog_entry"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call-1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "kvlistValue": {
+                      "values": [
+                        {
+                          "key": "catalog_key",
+                          "value": {
+                            "stringValue": "moonseed-kite-catalog"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "agentest.tool.kind",
+                  "value": {
+                    "stringValue": "page_snapshot"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"title\":\"Moonseed Kites of the Paper Orchard\",\"shelf_location\":\"Fern Alcove\"}"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

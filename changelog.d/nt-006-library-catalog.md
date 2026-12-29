@@ -1,0 +1,1 @@
+- **Tests:** Add a second-domain NT-006 trace pair for fictional library catalog extraction.

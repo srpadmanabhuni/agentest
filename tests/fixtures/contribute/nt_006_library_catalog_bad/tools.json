@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "read_catalog_entry",
+      "description": "Read a fictional book catalog entry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "catalog_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "catalog_key"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
