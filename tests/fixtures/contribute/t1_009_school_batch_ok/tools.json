@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "enroll_student",
+      "description": "Enrol one fictional student",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "student_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "student_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
