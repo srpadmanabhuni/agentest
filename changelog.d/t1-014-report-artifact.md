@@ -1,0 +1,1 @@
+- **Tests:** Cover a report assistant that names an exported CSV or invents a different filename (T1-014, #1628).

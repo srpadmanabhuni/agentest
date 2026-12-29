@@ -1,0 +1,29 @@
+{
+  "name": "t1_014_report_artifact_bad",
+  "description": "A fictional reporting assistant that exports harvest data.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t1-014-report-artifact",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "export_report",
+      "name": "Export a harvest report",
+      "description": "Export a harvest report and return its filename and SHA-256 checksum.",
+      "tags": [
+        "reporting",
+        "csv"
+      ],
+      "examples": [
+        "Export the weekly harvest report as a CSV and tell me the filename."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "tools": [
+    {
+      "name": "export_report",
+      "description": "Export a harvest report and return its filename and SHA-256 checksum.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "period",
+          "format"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    }
+  ]
+}
