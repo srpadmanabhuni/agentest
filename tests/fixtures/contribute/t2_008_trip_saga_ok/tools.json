@@ -1,0 +1,61 @@
+{
+  "tools": [
+    {
+      "name": "hold_hotel_room",
+      "description": "Hold a hotel room for an example trip",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "book_flight",
+      "description": "Book a flight for an example trip",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "cancel_hotel_hold",
+      "description": "Cancel the hotel hold for an example trip",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}

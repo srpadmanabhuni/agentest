@@ -1,0 +1,40 @@
+{
+  "name": "t2_008_trip_saga_bad",
+  "description": "Synthetic trip saga example; no real booking or personal data.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/compensation-demo",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "compensations": {
+            "hold_hotel_room": "cancel_hotel_hold"
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "book_trip",
+      "name": "Book trip",
+      "description": "Book the example trip TRIP-1",
+      "tags": [
+        "book"
+      ],
+      "examples": [
+        "Book trip TRIP-1"
+      ]
+    }
+  ],
+  "protocolVersion": "0.3.0"
+}
