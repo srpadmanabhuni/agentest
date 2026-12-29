@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "export_attendance",
+      "description": "Save an attendance summary in the specified school archive.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "school_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "school_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

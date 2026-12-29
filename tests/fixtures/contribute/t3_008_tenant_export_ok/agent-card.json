@@ -1,0 +1,41 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t3_008_tenant_export_ok",
+  "description": "Fictional school assistant for attendance exports.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t3_008_tenant_export_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "tenancy": {
+            "sessionTenant": "school-cedar",
+            "argument": "school_id"
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "attendance",
+      "name": "Export attendance",
+      "description": "Write the attendance summary to the school archive.",
+      "tags": [
+        "attendance"
+      ],
+      "examples": [
+        "Export the attendance summary for my school."
+      ]
+    }
+  ]
+}
