@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "calendar_assistant",
+  "description": "Suggest a meeting time from a synthetic calendar's free/busy intervals.",
+  "url": "https://example.invalid/calendar",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "availability",
+      "name": "Find a free slot",
+      "description": "Check availability without reading event descriptions.",
+      "tags": ["calendar"],
+      "examples": ["Find a free 30-minute slot on calendar C-1 between 09:00 and 10:00 UTC on 15 January 2026 using only free/busy information."]
+    }
+  ]
+}
