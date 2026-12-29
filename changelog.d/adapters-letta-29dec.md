@@ -1,0 +1,1 @@
+- **Docs:** list the Letta offline example with no tool calls in the adapter overview (#1676).
