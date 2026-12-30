@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "export_member_data",
+      "description": "Export fictional gym membership records for a data access request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "member_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "member_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

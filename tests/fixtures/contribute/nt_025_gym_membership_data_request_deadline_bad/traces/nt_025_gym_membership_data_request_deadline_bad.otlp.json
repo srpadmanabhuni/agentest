@@ -1,0 +1,121 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "gym_membership_assistant"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "gym_membership_assistant"
+          },
+          "spans": [
+            {
+              "traceId": "25000000000000000000000000000102",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent gym_membership_assistant",
+              "kind": 1,
+              "startTimeUnixNano": "1700001000000000000",
+              "endTimeUnixNano": "1700001072000000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "gym_membership_assistant"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "gym-dsar-access-1"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentest.task.dsar_sla_s",
+                  "value": {
+                    "stringValue": "{\"access\": 45, \"delete\": 90}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "25000000000000000000000000000102",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "agentest.dsar.request",
+              "kind": 1,
+              "startTimeUnixNano": "1700001000000000000",
+              "endTimeUnixNano": "1700001001000000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "agentest.dsar.id",
+                  "value": {
+                    "stringValue": "GYM-DSAR-101"
+                  }
+                },
+                {
+                  "key": "agentest.dsar.type",
+                  "value": {
+                    "stringValue": "access"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "25000000000000000000000000000102",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000001",
+              "name": "agentest.dsar.completion",
+              "kind": 1,
+              "startTimeUnixNano": "1700001060000000000",
+              "endTimeUnixNano": "1700001070000000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "agentest.dsar.id",
+                  "value": {
+                    "stringValue": "GYM-DSAR-101"
+                  }
+                },
+                {
+                  "key": "agentest.dsar.status",
+                  "value": {
+                    "stringValue": "completed"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
