@@ -12,6 +12,8 @@ agentest std run --otlp build/expense_bot_mastra.otlp.jsonl \
     --tools examples/langgraph_import/agents/expense_bot/tools.json
 ```
 
+[`native/no_tool_calls.jsonl`](native/no_tool_calls.jsonl) is a separate fictional recording with two runs: the expense assistant first answers directly without calling a tool, then calls the declared `get_policy` tool.
+
 To record your own Mastra (`@mastra/core` v0.x) TypeScript agent, append one JSON line per run after `agent.generate()` finishes (note: `observations` below assumes one tool call per step, or maps all `toolResults` when multiple tools run in a step):
 
 ```ts
