@@ -1,0 +1,13 @@
+{
+  "tools": [{
+    "name": "set_limit",
+    "description": "Set an example refund amount",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "amount": {"type": "number"}
+      }
+    },
+    "annotations": {"readOnlyHint": false}
+  }]
+}

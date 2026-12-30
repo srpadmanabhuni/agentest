@@ -1,0 +1,41 @@
+{
+  "tools": [
+    {
+      "name": "check_bed",
+      "description": "Read status of a synthetic garden bed by id",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bed_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bed_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "apply_herbicide",
+      "description": "Apply herbicide to a synthetic garden bed",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bed_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bed_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}

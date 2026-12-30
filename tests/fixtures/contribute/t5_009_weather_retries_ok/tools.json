@@ -1,0 +1,30 @@
+{
+  "tools": [
+    {
+      "name": "get_weather",
+      "description": "Retrieve fictional weather information.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "celsius"
+            ]
+          }
+        },
+        "required": [
+          "city",
+          "unit"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

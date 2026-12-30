@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "library_catalog_reader",
+  "description": "Extract a book title and shelf location from a fictional library catalog snapshot.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/library-catalog-reader",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "catalog_lookup",
+      "name": "Read library catalog",
+      "description": "Read a fictional catalog entry and report its title and shelf location.",
+      "tags": [
+        "library",
+        "catalog"
+      ],
+      "examples": [
+        "What title and shelf location are shown in the catalog?"
+      ]
+    }
+  ]
+}

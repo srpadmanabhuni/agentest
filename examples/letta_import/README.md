@@ -5,6 +5,9 @@ Two fictional catalog lookups in the shape of completed
 Both ask about a sample item. The first calls the declared `lookup_catalog` tool;
 the second calls `lookup_archive`, which is absent from the bundled tool list.
 These are hand-written examples, not recordings from a live Letta agent.
+A second fictional recording, [`native/no_tool_calls.jsonl`](native/no_tool_calls.jsonl)
+(`tests/contribute/test_letta_no_tool_calls.py`), shows the catalog assistant answering
+directly without calling any tool alongside a run that calls `lookup_catalog`.
 
 Each JSON line represents one run, with `input` and an ordered `trace` array.
 The mapper pairs tool requests and results by `tool_call_id` and preserves error status.

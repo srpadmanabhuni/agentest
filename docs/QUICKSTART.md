@@ -26,6 +26,16 @@ A checkout that includes the examples folder: [Install and quickstart](INSTALL-A
 
 No-install options: the [Assurance Report Card](CATALOGUE-AND-HF.md) (paste or upload a trace) or the [Colab notebook](../examples/colab_quickstart.ipynb).
 
+## Scan a folder of your own traces
+
+Save the OpenTelemetry traces your agent records as `.otlp.json` or `.otlp.jsonl` files in one folder, then scan the whole folder (agentest-ai 3.11.0 and later):
+
+```bash
+agentest scan ./traces --badge-out agentest-badge.svg
+```
+
+The scan prints the results and writes a badge image. Add `--card`, `--tools` or `--declaration` to supply your agent's metadata, or `--strict` to exit 1 when a check fails. See [Add a badge to your README](BADGE.md). If your framework writes its own log format, convert it first as shown in [Scan your agent in 2 minutes](SCAN-IN-2-MINUTES.md).
+
 ## Choose where to run agentest next
 
 | Where you work | First step |

@@ -1,0 +1,1 @@
+- **Docs:** add folder scanning to the public agent traces write-up, clarify which version produced its results, and link it from the guide to fewer n/a results.

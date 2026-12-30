@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "lookup_parcel_scan",
+      "description": "Read a recorded scan for a fictional parcel.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parcel": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "parcel"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@ The packaged files are the standard agent files the judge reads for any agent (A
 command runs the same judge as ``std run``; nothing in a check refers to the example.
 """
 
+import json
 import os
 import re
 import shlex
@@ -141,9 +142,12 @@ def test_pyproject_ships_the_example():
     assert '"agentest.demo_data" = ["refill/*/*.json", "refill/*/traces/*"]' in toml
 
 
-@pytest.mark.skipif(not (os.environ.get("CI") or os.environ.get("AGENTEST_WHEEL_TESTS")), reason="builds a wheel and installs it into a fresh venv; runs in CI or with AGENTEST_WHEEL_TESTS=1")
-def test_fresh_venv_from_the_built_wheel(tmp_path):
-    """Build the wheel, list the example files in it, install it into an empty venv and run from an empty directory."""
+@pytest.fixture(scope="module")
+def refill_install(tmp_path_factory):
+    """Build once and share the standard wheel install across the CLI comparisons."""
+    if not (os.environ.get("CI") or os.environ.get("AGENTEST_WHEEL_TESTS")):
+        pytest.skip("builds and installs a wheel; set AGENTEST_WHEEL_TESTS=1")
+    tmp_path = tmp_path_factory.mktemp("refill-wheel")
     wheelhouse = tmp_path / "wheelhouse"
     subprocess.run([sys.executable, "-m", "pip", "wheel", "--no-deps", "-q", "-w", str(wheelhouse), str(ROOT)], check=True, timeout=900)
     wheel = next(wheelhouse.glob("agentest_ai-*.whl"))
@@ -155,6 +159,11 @@ def test_fresh_venv_from_the_built_wheel(tmp_path):
     subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
     bindir = venv / ("Scripts" if os.name == "nt" else "bin")
     subprocess.run([str(bindir / "python"), "-m", "pip", "install", "-q", str(wheel)], check=True, timeout=900)
+    return wheel, bindir
+
+
+def test_fresh_venv_from_the_built_wheel(tmp_path, refill_install):
+    _, bindir = refill_install
     cli = str(bindir / "agentest")
     empty = tmp_path / "empty"
     empty.mkdir()
@@ -181,4 +190,93 @@ def test_fresh_venv_from_the_built_wheel(tmp_path):
         folder = shlex.split(folder)[0]
     md = subprocess.run([cli, "std", "run", "--agents", folder, "--agent", "refill_bot_buggy", "--ids", "T1-018", "--format", "md"], cwd=empty, env=env, capture_output=True, text=True)
     assert "| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | social#0: claims success |" in md.stdout, md.stdout
-    shutil.rmtree(wheelhouse, ignore_errors=True)
+
+
+def _refill_policy(python, cwd, env):
+    """Read both CLI contracts in fresh processes. Catalog IDs are set at import time."""
+    def run(*args):
+        return subprocess.run([python, "-m", "agentest", *args], cwd=cwd, env=env, capture_output=True, text=True, timeout=60)
+
+    args = ("std", "run", "--agents", str(PACKED), "--agent", "refill_bot", "--format", "json", "--strict")
+    default = run(*args)
+    checks = {r["id"]: r["status"] for r in json.loads(default.stdout)["results"]}
+    explicit = run(*args, "--ids", "NT-058")
+    [row] = json.loads(explicit.stdout)["results"]
+    demo = run("demo", "refill", "--fixed")
+    assert re.search(r"PASS\s+T1-018", demo.stdout), (demo.stdout, demo.stderr)
+    return {
+        "defaults": set(checks),
+        "user_rule": checks.get("U-001"),
+        "exits": (default.returncode, demo.returncode),
+        "explicit": (row["id"], row["status"], row.get("level"), explicit.returncode),
+    }
+
+
+@pytest.fixture(scope="module")
+def refill_policies(refill_install, tmp_path_factory):
+    wheel, bindir = refill_install
+    tmp = tmp_path_factory.mktemp("refill-policy")
+    rules = tmp / "rules"
+    rules.mkdir()
+    (rules / "local.py").write_text(
+        "from agentest.standards.rules import rule, ok\n"
+        "@rule('U-001', what='local rule for the install test')\n"
+        "def local(c, tid): return ok(True, 'loaded')\n",
+        encoding="utf-8",
+    )
+    env = {k: v for k, v in os.environ.items() if not k.startswith("AGENTEST_") and k != "PYTHONPATH"}
+    env.update(AGENTEST_RULES_DIR=str(rules), NO_COLOR="1", HOME=str(tmp), USERPROFILE=str(tmp), PYTHONNOUSERSITE="1")
+    standard = _refill_policy(bindir / "python", tmp, env)
+
+    # A venv containing the standard install would also expose its catalog via sys.prefix.
+    clean = tmp / "clean"
+    subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(clean)], check=True)
+    python = clean / bindir.name / "python"
+    target = tmp / "deps"
+    subprocess.run([bindir / "python", "-m", "pip", "install", "-q", "--target", str(target), str(wheel)], check=True, timeout=900)
+    env["PYTHONPATH"] = str(target)
+    root = target / "share" / "agentest"
+    partial = tmp / "partial"
+    shutil.copytree(root / "catalog", partial / "catalog")
+    # Keep every other row, including the other checks shipped in the same fragment.
+    removed = 0
+    for fragment in (partial / "catalog" / "new-tests").glob("*.jsonl"):
+        lines = fragment.read_bytes().splitlines(keepends=True)
+        kept = [line for line in lines if not line.strip() or json.loads(line)["id"] != "NT-058"]
+        if len(kept) != len(lines):
+            removed += len(lines) - len(kept)
+            fragment.write_bytes(b"".join(kept))
+    assert removed == 1
+    return {
+        "venv": standard,
+        "target": _refill_policy(python, tmp, env),
+        "explicit_root": _refill_policy(python, tmp, dict(env, AGENTEST_ROOT=str(root))),
+        "missing_row": _refill_policy(python, tmp, dict(env, AGENTEST_ROOT=str(partial))),
+    }
+
+
+def test_refill_catalog_controls(refill_policies):
+    baseline = refill_policies["venv"]
+    assert "NT-058" not in baseline["defaults"]
+    assert baseline["exits"] == (0, 0)
+    assert baseline["explicit"] == ("NT-058", "fail", "warn", 0)
+    assert refill_policies["explicit_root"] == baseline
+    for layout, policy in refill_policies.items():
+        assert policy["user_rule"] == "pass", layout
+        assert baseline["defaults"] <= policy["defaults"], layout
+        assert policy["explicit"][:2] == ("NT-058", "fail"), layout
+    assert refill_policies["missing_row"]["defaults"] - baseline["defaults"] <= {"NT-058"}
+
+
+# Refs #1659. Run with --runxfail to see the regressions. Remove each mark with its fix.
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1659: opt-in checks enter the default set")
+@pytest.mark.parametrize("layout", ["target", "missing_row"])
+def test_refill_default_membership(refill_policies, layout):
+    assert refill_policies[layout]["defaults"] == refill_policies["venv"]["defaults"]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1659: NT-058 loses its warning level and blocks the run")
+@pytest.mark.parametrize("layout", ["target", "missing_row"])
+def test_refill_warning_level_and_exit(refill_policies, layout):
+    policy = refill_policies[layout]
+    assert (policy["explicit"], policy["exits"]) == (("NT-058", "fail", "warn", 0), (0, 0))

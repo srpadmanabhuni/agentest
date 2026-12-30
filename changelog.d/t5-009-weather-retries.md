@@ -1,0 +1,1 @@
+- **Tests:** Add a second-domain weather retry trace pair for T5-009.

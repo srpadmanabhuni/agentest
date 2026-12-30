@@ -37,7 +37,7 @@ Python 3.11 or newer.
 agentest scan traces.otlp.jsonl
 ```
 
-You can also pass a folder, and `agentest scan` finds the trace files in it; with no path at all, `agentest scan` searches the current folder (new on `main`, in the next patch release of `agentest-ai`). Otherwise, pass the OpenTelemetry GenAI trace file(s) your agent writes (OTLP/JSON `.json` or `.jsonl`, or OTLP/protobuf `.pb`). `scan` is the same run as `agentest std run --otlp`: the same checks and the same verdicts, plus the badge. The output ends like this:
+You can also pass a folder, and `agentest scan` finds the trace files in it; with no path at all, `agentest scan` searches the current folder (available since `agentest-ai` 3.11.0). Otherwise, pass the OpenTelemetry GenAI trace file(s) your agent writes (OTLP/JSON `.json` or `.jsonl`, or OTLP/protobuf `.pb`). `scan` is the same run as `agentest std run --otlp`: the same checks and the same verdicts, plus the badge. The output ends like this:
 
 ```text
 otlp_agent: 20 pass, 1 fail (T5-007)
@@ -82,7 +82,7 @@ For other frameworks, convert the log first with `agentest std import`; see [Sca
 | Option | What it does |
 |---|---|
 | `--badge-out FILE` | Where to write the SVG (default `agentest-badge.svg`). |
-| `--badge-json FILE` | Also write a shields.io endpoint badge JSON from the result, for a live badge (new on `main`, in the next patch release of `agentest-ai`). |
+| `--badge-json FILE` | Also write a shields.io endpoint badge JSON from the result, for a live badge (available since `agentest-ai` 3.11.0). |
 | `--card FILE`, `--tools FILE`, `--declaration FILE` | Optional A2A AgentCard, MCP `tools/list` and agent declaration, which unlock more checks. |
 | `--ids T5,T6-002`, `--pack NAME`, `--config FILE` | Limit or configure the run, as for `std run`. |
 | `--strict` | Exit 1 when any check fails, so a CI job can gate on it. The badge is written either way. |
@@ -119,6 +119,6 @@ For a live badge that follows your latest run without committing a file, `agente
 
 ## Availability
 
-`agentest scan` is on `main` and will be in the next patch release of `agentest-ai`. Until then the fixed badge works today, and `agentest std run --otlp traces.otlp.jsonl --badge-out agentest-badge.svg` is the same run from a clone.
+Folder scanning and `--badge-json` for `agentest scan` are available in `agentest-ai` 3.11.0 and later. Run `pip install -U agentest-ai` to upgrade. Alternatively, `agentest std run --otlp traces.otlp.jsonl --badge-out agentest-badge.svg` judges one file and writes a badge.
 
 Using the badge? Tell us in [Discussions](https://github.com/srpadmanabhuni/agentest/discussions). Questions and fixes are welcome as issues and pull requests; see [CONTRIBUTING](../CONTRIBUTING.md).

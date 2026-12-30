@@ -1,0 +1,10 @@
+{
+  "tools": [
+    {
+      "name": "read_page",
+      "description": "Read one page of a fictional document.",
+      "inputSchema": {"type": "object", "properties": {"page": {"type": "integer"}}, "required": ["page"]},
+      "annotations": {"readOnlyHint": true, "destructiveHint": false}
+    }
+  ]
+}

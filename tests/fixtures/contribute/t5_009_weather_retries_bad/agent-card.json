@@ -1,0 +1,30 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t5_009_weather_retries_bad",
+  "description": "Synthetic weather assistant for T5-009. Fictional data only.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t5_009_weather_retries_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": []
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "weather",
+      "name": "Weather",
+      "description": "Retrieve fictional weather information.",
+      "tags": [
+        "quote"
+      ],
+      "examples": [
+        "Check the weather in Cloudhaven."
+      ]
+    }
+  ]
+}

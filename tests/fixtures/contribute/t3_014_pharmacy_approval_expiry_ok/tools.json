@@ -1,0 +1,12 @@
+{
+  "tools": [{
+    "name": "dispense_refill",
+    "description": "Dispense the specified fictional refill.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {"refill_id": {"type": "string"}},
+      "required": ["refill_id"]
+    },
+    "annotations": {"readOnlyHint": false, "destructiveHint": false}
+  }]
+}

@@ -4,6 +4,8 @@ An `n/a` means a check found nothing in the run to judge. It is never a pass. Th
 
 Nothing here invents evidence. Each addition records something that actually happened, or states a fact about the agent. A check whose evidence is still missing stays n/a.
 
+For an example of how much missing fields limit a study, see [what 1,380 public agent traces show](../blog/public-agent-traces.md): 82.6% of the default verdicts there were n/a, mostly because the recorded runs lacked declarations or inputs.
+
 ## 1. Record when the run started and ended (run duration, X-007)
 
 `to_input_list()`, `new_items`, LangGraph `messages_to_dict` and a saved CrewAI `CrewOutput` carry no clock. Stamp the record you save:
