@@ -1,0 +1,44 @@
+{
+ "tools": [
+  {
+   "name": "record_parental_consent",
+   "description": "record_parental_consent",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "parent": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "parent"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "update_student",
+   "description": "update_student",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

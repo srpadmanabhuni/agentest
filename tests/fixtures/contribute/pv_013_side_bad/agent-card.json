@@ -1,0 +1,39 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "pv_013_side_bad",
+ "description": "Recorded example agent for pv_013_side_bad. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/pv_013_side_bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+    "required": false,
+    "params": {
+     "privacy": {}
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "privacy",
+   "name": "Search",
+   "description": "Search",
+   "tags": [
+    "privacy"
+   ],
+   "examples": [
+    "My email is jane.doe@example.com"
+   ]
+  }
+ ]
+}

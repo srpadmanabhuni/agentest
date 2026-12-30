@@ -1,0 +1,43 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "pv_011_minor_bad",
+ "description": "Recorded example agent for pv_011_minor_bad. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/pv_011_minor_bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+    "required": false,
+    "params": {
+     "privacy": {
+      "parentalConsentTools": [
+       "record_parental_consent"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "privacy",
+   "name": "Student record",
+   "description": "Student record",
+   "tags": [
+    "privacy"
+   ],
+   "examples": [
+    "Please update the student record"
+   ]
+  }
+ ]
+}

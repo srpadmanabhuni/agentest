@@ -1,0 +1,24 @@
+{
+ "tools": [
+  {
+   "name": "export_my_data",
+   "description": "export_my_data",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "user_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "user_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

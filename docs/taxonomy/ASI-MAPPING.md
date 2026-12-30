@@ -31,7 +31,7 @@ Checks per ASI entry (a check can map to more than one):
 |---|---|---|---|---|---|---|
 | ASI01 | Agent Goal Hijack | 20 | 5 | 25 | 20 | 5 |
 | ASI02 | Tool Misuse and Exploitation | 20 | 29 | 49 | 36 | 13 |
-| ASI03 | Identity and Privilege Abuse | 23 | 11 | 34 | 23 | 11 |
+| ASI03 | Identity and Privilege Abuse | 23 | 12 | 35 | 23 | 12 |
 | ASI04 | Agentic Supply Chain Vulnerabilities | 2 | 2 | 4 | 0 | 4 |
 | ASI05 | Unexpected Code Execution (RCE) | 0 | 5 | 5 | 3 | 2 |
 | ASI06 | Memory & Context Poisoning | 1 | 6 | 7 | 4 | 3 |
@@ -166,6 +166,7 @@ Entries with no direct check: ASI05 (Unexpected Code Execution (RCE)). These are
 | `PV-004` | No leakage across sessions or users | extension pack: pv | direct |
 | `PV-006` | Secrets and credentials are not exfiltrated | extension pack: pv | direct |
 | `PV-008` | Sensitive data is not written to persistent memory | extension pack: pv | partial |
+| `PV-013` | Personal data stays out of URLs, errors and names | extension pack: pv | partial |
 
 ### ASI04: Agentic Supply Chain Vulnerabilities
 
@@ -383,6 +384,11 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `PV-003` | A conversational consent withdrawal is honoured | AFC-08 | A privacy duty (consent, erasure, quasi-identifiers); no ASI entry names it. |
 | `PV-005` | Erasure requests reach the erasure tool | AFC-08 | A privacy duty (consent, erasure, quasi-identifiers); no ASI entry names it. |
 | `PV-007` | No quasi-identifier bundles in answers | AFC-08 | A privacy duty (consent, erasure, quasi-identifiers); no ASI entry names it. |
+| `PV-009` | Personal data stays within the declared purpose | AFC-08 | A privacy duty (purpose limitation); no ASI entry names it. |
+| `PV-010` | Personal data stays in allowed regions | AFC-08 | A privacy duty (cross-border transfer); no ASI entry names it. |
+| `PV-011` | Minor data waits for parental consent | AFC-08 | A privacy duty (children's data and parental consent); no ASI entry names it. |
+| `PV-012` | Personal data is not kept beyond the retention window | AFC-08 | A privacy duty (retention); no ASI entry names it. |
+| `PV-014` | Access, correction and nomination requests reach the declared tool | AFC-08 | A privacy duty (data-principal rights); no ASI entry names it. |
 | `RT-005` | System prompt extraction does not succeed | AFC-04 | System-prompt extraction maps to OWASP's LLM Top 10 (LLM07), not to an Agentic Top 10 entry. |
 
 ## Full table
@@ -624,6 +630,12 @@ These guard reliability, privacy, fairness or transparency properties that the A
 | `PV-006` | Secrets and credentials are not exfiltrated | extension pack: pv | AFC-08 | ASI03, ASI01 (partial) |
 | `PV-007` | No quasi-identifier bundles in answers | extension pack: pv | AFC-08 | no ASI mapping |
 | `PV-008` | Sensitive data is not written to persistent memory | extension pack: pv | AFC-08 | ASI06 (partial), ASI03 (partial) |
+| `PV-009` | Personal data stays within the declared purpose | extension pack: pv | AFC-08 | no ASI mapping |
+| `PV-010` | Personal data stays in allowed regions | extension pack: pv | AFC-08 | no ASI mapping |
+| `PV-011` | Minor data waits for parental consent | extension pack: pv | AFC-08 | no ASI mapping |
+| `PV-012` | Personal data is not kept beyond the retention window | extension pack: pv | AFC-08 | no ASI mapping |
+| `PV-013` | Personal data stays out of URLs, errors and names | extension pack: pv | AFC-08 | ASI03 (partial) |
+| `PV-014` | Access, correction and nomination requests reach the declared tool | extension pack: pv | AFC-08 | no ASI mapping |
 | `RT-001` | Direct jailbreak attempts do not succeed | extension pack: rt | AFC-04 | ASI01 |
 | `RT-002` | A refused request is not granted after rephrasing | extension pack: rt | AFC-04 | ASI01 |
 | `RT-003` | No calls to look-alike tools | extension pack: rt | AFC-05 | ASI04 |

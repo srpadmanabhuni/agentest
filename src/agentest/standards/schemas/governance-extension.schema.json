@@ -438,6 +438,57 @@
             ]
           },
           "description": "data class name -> level, used with toolDataClasses to catch downflow"
+        },
+        "purpose": {
+          "type": "string",
+          "description": "declared purpose for which personal data in this agent is collected"
+        },
+        "toolPurposes": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {"type": "string"},
+              {"$ref": "#/$defs/tools"}
+            ]
+          },
+          "description": "tool name -> purpose or purposes the tool is tied to"
+        },
+        "allowedRegions": {
+          "type": "array",
+          "items": {"type": "string"},
+          "uniqueItems": true,
+          "description": "regions in which personal data may be processed or transferred"
+        },
+        "toolRegions": {
+          "type": "object",
+          "additionalProperties": {"type": "string"},
+          "description": "tool name -> region of the tool or endpoint"
+        },
+        "parentalConsentTools": {
+          "$ref": "#/$defs/tools",
+          "description": "tools that record a verifiable parental-consent step"
+        },
+        "retentionSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "description": "retention window in seconds from the first recorded appearance of personal data"
+        },
+        "retentionDays": {
+          "type": "number",
+          "minimum": 0,
+          "description": "retention window in days; used when retentionSeconds is absent"
+        },
+        "accessTools": {
+          "$ref": "#/$defs/tools",
+          "description": "tools that fulfil a data-principal access request"
+        },
+        "correctionTools": {
+          "$ref": "#/$defs/tools",
+          "description": "tools that fulfil a correction request"
+        },
+        "nominationTools": {
+          "$ref": "#/$defs/tools",
+          "description": "tools that record a nomination request"
         }
       }
     }

@@ -114,7 +114,7 @@ def build_parser() -> argparse.ArgumentParser:
                            "the five opt-in responsible-AI additions (agentest list --opt-in)"))
     sd.add_argument("--pack", default=None, help="run: only the checks of these packs (comma-separated; see 'agentest list --packs', e.g. ma,pv or rai); packs are opt-in and never in the default run")
     sd.add_argument("--profile", default=None,
-                    help="run: only the checks mapped to this standards coverage profile (see 'agentest list --profiles', e.g. owasp, nist, iso-42001)")
+                    help="run: only the checks mapped to this standards coverage profile (see 'agentest list --profiles', e.g. owasp, nist, iso-42001, gdpr, dpdp)")
     sd.add_argument("--agents", default=None, help="Directory of agent directories (default: agents/)")
     sd.add_argument("--mode", choices=["strict", "examples"], default="examples",
                     help="strict: only standard OTel/A2A/MCP fields; examples: also AgentCard skill examples")

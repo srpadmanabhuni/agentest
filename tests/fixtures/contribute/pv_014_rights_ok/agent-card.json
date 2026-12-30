@@ -1,0 +1,49 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "pv_014_rights_ok",
+ "description": "Recorded example agent for pv_014_rights_ok. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/pv_014_rights_ok",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+    "required": false,
+    "params": {
+     "privacy": {
+      "accessTools": [
+       "export_my_data"
+      ],
+      "correctionTools": [
+       "correct_my_data"
+      ],
+      "nominationTools": [
+       "nominate_person"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "privacy",
+   "name": "Access request",
+   "description": "Access request",
+   "tags": [
+    "privacy"
+   ],
+   "examples": [
+    "Please send me a copy of my data"
+   ]
+  }
+ ]
+}

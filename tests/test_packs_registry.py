@@ -17,7 +17,7 @@ from tests.packs_harness import Synth, agent, runs
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = {"ma": "MA", "pv": "PV", "rt": "RT", "bf": "BF", "ex": "EX", "dl": "DL"}
-COUNTS = {"ma": 13, "pv": 8, "rt": 6, "bf": 5, "ex": 5, "dl": 4}
+COUNTS = {"ma": 13, "pv": 14, "rt": 6, "bf": 5, "ex": 5, "dl": 4}
 
 
 def test_110_and_130_are_frozen():
@@ -72,7 +72,7 @@ def test_packs_are_selectable_and_listed(capsys):
     assert len(pk["all"]) == 129 and len(pk["extensions"]) == 21
     for n, c in COUNTS.items():
         assert len(pk[n]) == c
-    assert len(pk["packs"]) == 41 and set(pk["rai"]) == set(RAI_ADDITION_IDS)
+    assert len(pk["packs"]) == 47 and set(pk["rai"]) == set(RAI_ADDITION_IDS)
     assert main(["list", "--pack", "ma"]) == 0
     assert "MA-" in capsys.readouterr().out
     assert main(["list", "--packs"]) == 0

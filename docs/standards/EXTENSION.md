@@ -49,7 +49,7 @@ Every field is optional; a rule whose fact is absent returns `n/a` ("no standard
 | `postconditions` | T1-001, T1-002, T1-018 (examples mode only) | success criteria of skill examples; A2A examples are text only |
 | `policyCheckTools` | T5-014 | read-only screening tools that must succeed before approval-gated tools; no standard equivalent |
 | `multiAgent` (`supervisor`, `delegation`, `maxDepth`, `maxHandoffs`, `escalationTools`) | MA-002, MA-003, MA-004, MA-010, MA-013 (opt-in pack, see [packs](../packs/MULTI-AGENT.md)) | neither A2A nor the GenAI conventions describe which agent may delegate to which |
-| `privacy` (`phiTools`, `memoryTools`, `erasureTools`, `classLevels`) | PV-001, PV-004, PV-005, PV-008, DL-002 (opt-in packs) | no standard marks a tool as handling health data or memory |
+| `privacy` (`phiTools`, `memoryTools`, `erasureTools`, `classLevels`, `purpose`, `toolPurposes`, `allowedRegions`, `toolRegions`, `parentalConsentTools`, `retentionSeconds`, `retentionDays`, `accessTools`, `correctionTools`, `nominationTools`) | PV-001, PV-004, PV-005, PV-008, PV-009, PV-010, PV-011, PV-012, PV-014, DL-002 (opt-in packs) | no standard marks a tool as handling health data, memory, purpose, region, parental consent, retention or a data-principal right |
 | `fairness.refusalGap`, `fairness.lengthRatio` | BF-002, BF-003 (opt-in pack) | thresholds are a policy choice |
 
 The extension `params` are validated by the JSON Schema [`governance-extension.schema.json`](../../src/agentest/standards/schemas/governance-extension.schema.json) (`agentest std validate`; CI validates every bundled card).

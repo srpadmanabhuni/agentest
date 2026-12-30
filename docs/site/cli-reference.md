@@ -127,7 +127,7 @@ options:
                         are opt-in and never in the default run
   --profile PROFILE     run: only the checks mapped to this standards coverage
                         profile (see 'agentest list --profiles', e.g. owasp,
-                        nist, iso-42001)
+                        nist, iso-42001, gdpr, dpdp)
   --agents AGENTS       Directory of agent directories (default: agents/)
   --mode {strict,examples}
                         strict: only standard OTel/A2A/MCP fields; examples:

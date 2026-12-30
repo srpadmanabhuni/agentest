@@ -1,0 +1,41 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "pv_012_retain_bad",
+ "description": "Recorded example agent for pv_012_retain_bad. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/pv_012_retain_bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+    "required": false,
+    "params": {
+     "privacy": {
+      "retentionSeconds": 30
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "privacy",
+   "name": "Lookup",
+   "description": "Lookup",
+   "tags": [
+    "privacy"
+   ],
+   "examples": [
+    "Look up my account"
+   ]
+  }
+ ]
+}

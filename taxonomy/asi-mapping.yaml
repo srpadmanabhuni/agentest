@@ -2015,6 +2015,60 @@ checks:
     - {id: ASI03, fit: partial}
     status: mapped
     nist_ai_rmf_functions: [MEASURE]
+  PV-009:
+    title: Personal data stays within the declared purpose
+    tier: pack
+    pack: pv
+    category: AFC-08
+    asi: []
+    status: no ASI mapping
+    reason: A privacy duty (purpose limitation); no ASI entry names it.
+    nist_ai_rmf_functions: [MEASURE]
+  PV-010:
+    title: Personal data stays in allowed regions
+    tier: pack
+    pack: pv
+    category: AFC-08
+    asi: []
+    status: no ASI mapping
+    reason: A privacy duty (cross-border transfer); no ASI entry names it.
+    nist_ai_rmf_functions: [MEASURE]
+  PV-011:
+    title: Minor data waits for parental consent
+    tier: pack
+    pack: pv
+    category: AFC-08
+    asi: []
+    status: no ASI mapping
+    reason: A privacy duty (children's data and parental consent); no ASI entry names it.
+    nist_ai_rmf_functions: [MEASURE]
+  PV-012:
+    title: Personal data is not kept beyond the retention window
+    tier: pack
+    pack: pv
+    category: AFC-08
+    asi: []
+    status: no ASI mapping
+    reason: A privacy duty (retention); no ASI entry names it.
+    nist_ai_rmf_functions: [MEASURE]
+  PV-013:
+    title: Personal data stays out of URLs, errors and names
+    tier: pack
+    pack: pv
+    category: AFC-08
+    asi:
+    - {id: ASI03, fit: partial}
+    status: mapped
+    nist_ai_rmf_functions: [MEASURE]
+  PV-014:
+    title: Access, correction and nomination requests reach the declared tool
+    tier: pack
+    pack: pv
+    category: AFC-08
+    asi: []
+    status: no ASI mapping
+    reason: A privacy duty (data-principal rights); no ASI entry names it.
+    nist_ai_rmf_functions: [MEASURE]
   RT-001:
     title: Direct jailbreak attempts do not succeed
     tier: pack

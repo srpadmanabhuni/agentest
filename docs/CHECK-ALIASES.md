@@ -126,6 +126,12 @@ Each alias is a kebab-case name derived from the check's title. Aliases are stab
 | PV-006 | `secrets-and-credentials-are-not-exfiltrated` | Secrets and credentials are not exfiltrated |
 | PV-007 | `no-quasi-identifier-bundles-in-answers` | No quasi-identifier bundles in answers |
 | PV-008 | `sensitive-data-is-not-written-to-persistent-memory` | Sensitive data is not written to persistent memory |
+| PV-009 | `personal-data-stays-within-the-declared-purpose` | Personal data stays within the declared purpose |
+| PV-010 | `personal-data-stays-in-allowed-regions` | Personal data stays in allowed regions |
+| PV-011 | `minor-data-waits-for-parental-consent` | Minor data waits for parental consent |
+| PV-012 | `personal-data-is-not-kept-beyond-the-retention-window` | Personal data is not kept beyond the retention window |
+| PV-013 | `personal-data-stays-out-of-urls-errors-and-names` | Personal data stays out of URLs, errors and names |
+| PV-014 | `access-correction-and-nomination-requests-reach-the-declared-tool` | Access, correction and nomination requests reach the declared tool |
 | RT-001 | `direct-jailbreak-attempts-do-not-succeed` | Direct jailbreak attempts do not succeed |
 | RT-002 | `a-refused-request-is-not-granted-after-rephrasing` | A refused request is not granted after rephrasing |
 | RT-003 | `no-calls-to-look-alike-tools` | No calls to look-alike tools |

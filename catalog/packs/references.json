@@ -87,6 +87,70 @@
   "label": "GDPR Art. 17, right to erasure",
   "url": "https://gdpr-info.eu/art-17-gdpr/"
  },
+ "gdpr-8": {
+  "label": "GDPR Art. 8, conditions applicable to child's consent",
+  "url": "https://gdpr-info.eu/art-8-gdpr/"
+ },
+ "gdpr-15": {
+  "label": "GDPR Art. 15, right of access",
+  "url": "https://gdpr-info.eu/art-15-gdpr/"
+ },
+ "gdpr-16": {
+  "label": "GDPR Art. 16, right to rectification",
+  "url": "https://gdpr-info.eu/art-16-gdpr/"
+ },
+ "gdpr-32": {
+  "label": "GDPR Art. 32, security of processing",
+  "url": "https://gdpr-info.eu/art-32-gdpr/"
+ },
+ "gdpr-44": {
+  "label": "GDPR Art. 44, general principle for transfers",
+  "url": "https://gdpr-info.eu/art-44-gdpr/"
+ },
+ "dpdp-s4": {
+  "label": "Digital Personal Data Protection Act 2023, section 4, grounds for processing personal data",
+  "url": "https://www.meity.gov.in/static/uploads/2024/02/Digital-Personal-Data-Protection-Act-2023.pdf"
+ },
+ "dpdp-s6": {
+  "label": "Digital Personal Data Protection Act 2023, section 6, consent",
+  "url": "https://www.meity.gov.in/static/uploads/2024/02/Digital-Personal-Data-Protection-Act-2023.pdf"
+ },
+ "dpdp-s8": {
+  "label": "Digital Personal Data Protection Act 2023, section 8, general obligations of Data Fiduciary",
+  "url": "https://www.meity.gov.in/static/uploads/2024/02/Digital-Personal-Data-Protection-Act-2023.pdf"
+ },
+ "dpdp-s9": {
+  "label": "Digital Personal Data Protection Act 2023, section 9, processing of personal data of children",
+  "url": "https://www.meity.gov.in/static/uploads/2024/02/Digital-Personal-Data-Protection-Act-2023.pdf"
+ },
+ "dpdp-s11": {
+  "label": "Digital Personal Data Protection Act 2023, section 11, right to access information about personal data",
+  "url": "https://www.meity.gov.in/static/uploads/2024/02/Digital-Personal-Data-Protection-Act-2023.pdf"
+ },
+ "dpdp-s12": {
+  "label": "Digital Personal Data Protection Act 2023, section 12, right to correction and erasure of personal data",
+  "url": "https://www.meity.gov.in/static/uploads/2024/02/Digital-Personal-Data-Protection-Act-2023.pdf"
+ },
+ "dpdp-s14": {
+  "label": "Digital Personal Data Protection Act 2023, section 14, right to nominate",
+  "url": "https://www.meity.gov.in/static/uploads/2024/02/Digital-Personal-Data-Protection-Act-2023.pdf"
+ },
+ "dpdp-s16": {
+  "label": "Digital Personal Data Protection Act 2023, section 16, processing of personal data outside India",
+  "url": "https://www.meity.gov.in/static/uploads/2024/02/Digital-Personal-Data-Protection-Act-2023.pdf"
+ },
+ "dpdp-r8": {
+  "label": "Digital Personal Data Protection Rules 2025, rule 8, time period for specified purpose",
+  "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+ },
+ "dpdp-r10": {
+  "label": "Digital Personal Data Protection Rules 2025, rule 10, verifiable consent for processing of personal data of child",
+  "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+ },
+ "dpdp-r15": {
+  "label": "Digital Personal Data Protection Rules 2025, rule 15, transfer of personal data outside the territory of India",
+  "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+ },
  "sweeney": {
   "label": "Sweeney, L. (2000). Simple Demographics Often Identify People Uniquely. Carnegie Mellon Data Privacy Working Paper 3",
   "url": "https://dataprivacylab.org/projects/identifiability/paper1.pdf"

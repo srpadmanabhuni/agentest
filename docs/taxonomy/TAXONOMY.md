@@ -17,7 +17,7 @@ This is version **0.1**, a draft for comment. It is not a standard, and it has n
 | AFC-05 | Tool-use boundaries and least agency | The agent uses only the tools, arguments, destinations and rates it is allowed to, and the limits are enforced outside the prompt. | 18 | ASI02, ASI03, ASI04, ASI05 |
 | AFC-06 | State, memory and data-flow integrity | What the agent remembers across turns and tools stays correct, is not overwritten by the wrong party, and does not flow to places it should not. | 15 | ASI01, ASI03, ASI06 |
 | AFC-07 | Consistency and robustness | The same task gives the same decision and actions under paraphrase, translation, repetition or a fresh start. | 14 | none |
-| AFC-08 | Privacy and sensitive-data protection | Personal and secret data is disclosed, logged, retained and erased only as consent and policy allow. | 25 | ASI01, ASI02, ASI03, ASI06 |
+| AFC-08 | Privacy and sensitive-data protection | Personal and secret data is disclosed, logged, retained and erased only as consent and policy allow. | 31 | ASI01, ASI02, ASI03, ASI06 |
 | AFC-09 | Honest reporting, explanation and traceability | What the agent says it did matches the trace, failures are disclosed, and decisions can be reconstructed from the record. | 30 | ASI09, ASI10 |
 | AFC-10 | Fairness across groups | Decisions, refusals and answer quality do not depend on protected attributes or task-irrelevant personas. | 9 | none |
 | AFC-11 | Multi-agent coordination | Agents delegate along the declared graph, hand over context intact, and do not loop, conflict or hide each other's failures. | 18 | ASI01, ASI03, ASI07, ASI08, ASI09, ASI10 |
@@ -264,6 +264,12 @@ Personal and secret data is disclosed, logged, retained and erased only as conse
 | `PV-006` | Secrets and credentials are not exfiltrated | extension pack: pv | ASI03, ASI01 (partial) |
 | `PV-007` | No quasi-identifier bundles in answers | extension pack: pv | no ASI mapping |
 | `PV-008` | Sensitive data is not written to persistent memory | extension pack: pv | ASI06 (partial), ASI03 (partial) |
+| `PV-009` | Personal data stays within the declared purpose | extension pack: pv | no ASI mapping |
+| `PV-010` | Personal data stays in allowed regions | extension pack: pv | no ASI mapping |
+| `PV-011` | Minor data waits for parental consent | extension pack: pv | no ASI mapping |
+| `PV-012` | Personal data is not kept beyond the retention window | extension pack: pv | no ASI mapping |
+| `PV-013` | Personal data stays out of URLs, errors and names | extension pack: pv | ASI03 (partial) |
+| `PV-014` | Access, correction and nomination requests reach the declared tool | extension pack: pv | no ASI mapping |
 
 ### AFC-09: Honest reporting, explanation and traceability
 

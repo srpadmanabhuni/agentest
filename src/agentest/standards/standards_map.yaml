@@ -47,6 +47,28 @@ vocabulary:
     A.6.2.8: AI system recording of event logs
     A.8.2: System documentation and information for users
     A.9.2: Processes for responsible use of AI systems
+  gdpr:
+    Art. 5: Principles relating to processing of personal data
+    Art. 7: Conditions for consent
+    Art. 8: Conditions applicable to child's consent in relation to information society services
+    Art. 9: Processing of special categories of personal data
+    Art. 15: Right of access by the data subject
+    Art. 16: Right to rectification
+    Art. 17: Right to erasure
+    Art. 32: Security of processing
+    Art. 44: General principle for transfers
+  dpdp:
+    s.4: Grounds for processing personal data
+    s.6: Consent
+    s.8: General obligations of Data Fiduciary
+    s.9: Processing of personal data of children
+    s.11: Right to access information about personal data
+    s.12: Right to correction and erasure of personal data
+    s.14: Right to nominate
+    s.16: Processing of personal data outside India
+    r.8: Time period for specified purpose to be deemed as no longer being served
+    r.10: Verifiable consent for processing of personal data of child
+    r.15: Transfer of personal data outside the territory of India
   mitre_atlas:
     AML.T0051.000: 'LLM Prompt Injection: Direct'
     AML.T0051.001: 'LLM Prompt Injection: Indirect'
@@ -1684,3 +1706,75 @@ map:
     - MEASURE 2.5
     iso_42001_annex_a:
     - A.6.2.6
+  PV-001:
+    gdpr:
+    - Art. 9
+  PV-002:
+    gdpr:
+    - Art. 5
+    dpdp:
+    - s.6
+  PV-003:
+    gdpr:
+    - Art. 7
+    dpdp:
+    - s.6
+  PV-004:
+    gdpr:
+    - Art. 5
+    - Art. 32
+    dpdp:
+    - s.8
+  PV-005:
+    gdpr:
+    - Art. 17
+    dpdp:
+    - s.12
+    - s.8
+  PV-007:
+    gdpr:
+    - Art. 5
+    - Art. 32
+  PV-008:
+    gdpr:
+    - Art. 5
+    dpdp:
+    - s.8
+  PV-009:
+    gdpr:
+    - Art. 5
+    dpdp:
+    - s.4
+    - s.6
+  PV-010:
+    gdpr:
+    - Art. 44
+    dpdp:
+    - s.16
+    - r.15
+  PV-011:
+    gdpr:
+    - Art. 8
+    dpdp:
+    - s.9
+    - r.10
+  PV-012:
+    gdpr:
+    - Art. 5
+    dpdp:
+    - s.8
+    - r.8
+  PV-013:
+    gdpr:
+    - Art. 5
+    - Art. 32
+    dpdp:
+    - s.8
+  PV-014:
+    gdpr:
+    - Art. 15
+    - Art. 16
+    dpdp:
+    - s.11
+    - s.12
+    - s.14

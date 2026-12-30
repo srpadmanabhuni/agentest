@@ -39,7 +39,8 @@ def test_every_profile_family_is_in_the_map_vocabulary():
 def test_profiles_do_not_invent_unmapped_standards():
     names = set(canonical_names())
     assert "eu-ai-act" not in names
-    assert "gdpr" not in names
+    assert "gdpr" in names
+    assert "dpdp" in names
     with pytest.raises(UnknownProfile, match="unknown profile 'eu-ai-act'"):
         resolve_profile("eu-ai-act")
     assert "eu_ai_act" not in vocabulary()
@@ -59,19 +60,26 @@ def test_profiles_do_not_invent_unmapped_standards():
     ("iso_42001_annex_a", "iso-42001"),
     ("mitre-atlas", "mitre-atlas"),
     ("atlas", "mitre-atlas"),
+    ("gdpr", "gdpr"),
+    ("GDPR", "gdpr"),
+    ("dpdp", "dpdp"),
+    ("india-dpdp", "dpdp"),
 ])
 def test_aliases_resolve_to_canonical_names(name, canon):
     assert resolve_profile(name) == canon
 
 
 @pytest.mark.parametrize("name", [
-    "owasp", "owasp-llm", "owasp-agentic", "nist", "nist-ai-rmf", "nist-ai-600-1", "iso-42001", "mitre-atlas",
+    "owasp", "owasp-llm", "owasp-agentic", "nist", "nist-ai-rmf", "nist-ai-600-1", "iso-42001", "mitre-atlas", "gdpr", "dpdp",
 ])
 def test_mapped_ids_are_exactly_the_map_rows_for_that_profile(name):
+    from agentest.standards.packs import rows as pack_rows
+
     families = set(families_for(name))
     mapping = standards_map()
-    expected_default = [i for i in DEFAULT_IDS if families & set(mapping.get(i, {}))]
-    expected_all = [i for i in ALL_IDS if families & set(mapping.get(i, {}))]
+    pack_ids = [i for i in pack_rows() if families & set(mapping.get(i, {}))]
+    expected_default = [i for i in DEFAULT_IDS if families & set(mapping.get(i, {}))] + pack_ids
+    expected_all = [i for i in ALL_IDS if families & set(mapping.get(i, {}))] + pack_ids
     assert mapped_ids(name) == expected_default
     assert mapped_ids(name, default_only=False) == expected_all
     assert expected_default
@@ -130,6 +138,8 @@ def test_empty_profile_mapping_does_not_fall_back_to_the_default_set(tmp_path, m
         "  nist_ai_600_1: {Confabulation: risk}\n"
         "  iso_42001_annex_a: {A.6.2.4: verification}\n"
         "  mitre_atlas: {AML.T0053: tool}\n"
+        "  gdpr: {Art. 5: principles}\n"
+        "  dpdp: {s.8: obligations}\n"
         "map:\n"
         "  T1-001:\n"
         "    nist_ai_rmf: [MEASURE 2.5]\n",

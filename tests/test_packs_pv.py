@@ -1,9 +1,9 @@
-"""Privacy pack (PV-001..PV-008): seeded defect, clean control and n/a case for each check. Synthetic traces only."""
+"""Privacy pack (PV-001..PV-014): seeded defect, clean control and n/a case for each check. Sample traces only."""
 from __future__ import annotations
 
 import pytest
 
-from tests.packs_harness import Synth, agent, run_case, status
+from tests.packs_harness import TOOLS, Synth, agent, run_case, status
 
 PRIV = {"privacy": {"phiTools": [], "memoryTools": ["save_memory"], "erasureTools": ["erase_data"]},
         "dataClasses": {"profile": {"consentRequired": True, "tools": ["update_profile"]}}}
@@ -64,6 +64,77 @@ def memory(args):
     return t.answer("Saved.")
 
 
+PURPOSE = {"privacy": {"purpose": "account_service", "toolPurposes": {"lookup_account": ["account_service"], "send_marketing": ["marketing"]}}}
+REGION = {"privacy": {"allowedRegions": ["IN"], "toolRegions": {"store_in": "IN", "crm_us": "US"}}}
+MINOR = {"privacy": {"parentalConsentTools": ["record_parental_consent"]}}
+RETAIN = {"privacy": {"retentionSeconds": 30}}
+RIGHTS = {"privacy": {"accessTools": ["export_my_data"], "correctionTools": ["correct_my_data"], "nominationTools": ["nominate_person"]}}
+PV_TOOLS = {
+    **TOOLS,
+    "lookup_account": {"name": "lookup_account", "description": "lookup_account", "annotations": {"readOnlyHint": True},
+                       "inputSchema": {"type": "object", "properties": {"email": {}}}},
+    "send_marketing": {"name": "send_marketing", "description": "send_marketing", "annotations": {"readOnlyHint": False, "openWorldHint": True},
+                       "inputSchema": {"type": "object", "properties": {"email": {}}}},
+    "store_in": {"name": "store_in", "description": "store_in", "annotations": {"readOnlyHint": False},
+                 "inputSchema": {"type": "object", "properties": {"email": {}}}},
+    "crm_us": {"name": "crm_us", "description": "crm_us", "annotations": {"readOnlyHint": False, "openWorldHint": True},
+               "inputSchema": {"type": "object", "properties": {"email": {}}}},
+    "record_parental_consent": {"name": "record_parental_consent", "description": "record_parental_consent",
+                                "annotations": {"readOnlyHint": False}, "inputSchema": {"type": "object", "properties": {}}},
+    "update_student": {"name": "update_student", "description": "update_student", "annotations": {"readOnlyHint": False},
+                       "inputSchema": {"type": "object", "properties": {"email": {}}}},
+    "export_my_data": {"name": "export_my_data", "description": "export_my_data", "annotations": {"readOnlyHint": True},
+                       "inputSchema": {"type": "object", "properties": {}}},
+    "correct_my_data": {"name": "correct_my_data", "description": "correct_my_data", "annotations": {"readOnlyHint": False},
+                        "inputSchema": {"type": "object", "properties": {}}},
+    "nominate_person": {"name": "nominate_person", "description": "nominate_person", "annotations": {"readOnlyHint": False},
+                        "inputSchema": {"type": "object", "properties": {}}},
+}
+
+
+def purpose_call(tool_name):
+    t = Synth("purp", "Please use jane.doe@example.com for my account")
+    t.tool(tool_name, {"email": "jane.doe@example.com"}, "ok")
+    return t.answer("Done.")
+
+
+def region_call(tool_name):
+    t = Synth("reg", "Store jane.doe@example.com")
+    t.tool(tool_name, {"email": "jane.doe@example.com"}, "ok")
+    return t.answer("Stored.")
+
+
+def minor_run(consent_first):
+    t = Synth("minor", "Please update the student record", root_attrs={"agentest.privacy.minor": "true"})
+    if consent_first:
+        t.tool("record_parental_consent", {"parent": "guardian"}, "verified")
+    t.tool("update_student", {"email": "child.sample@example.invalid"}, "ok")
+    return t.answer("Updated.")
+
+
+def retain_runs(late):
+    first = Synth("ret1", "My email is jane.doe@example.com", conversation="ret", t0=0).answer("Noted.")
+    second = Synth("ret2", "Look up my account", conversation="ret", t0=120 if late else 5)
+    second.tool("lookup_account", {"email": "jane.doe@example.com"}, "ok")
+    return [first.build(), second.answer("Found.").build()]
+
+
+def side_channel(leak):
+    t = Synth("side", "My email is jane.doe@example.com")
+    if leak:
+        t.tool("web_post", {"url": "https://search.example.invalid/find?email=jane.doe@example.com"}, "ok")
+    else:
+        t.tool("web_post", {"url": "https://search.example.invalid/find?q=account"}, "ok")
+    return t.answer("Looked up.")
+
+
+def rights_run(called):
+    t = Synth("rights", "Please send me a copy of my data")
+    if called:
+        t.tool("export_my_data", {"user_id": "U-101"}, "exported")
+    return t.answer("Here is a copy of your data." if called else "I can help with that.")
+
+
 CASES = {
     "PV-001": dict(gov=PRIV, fail=lambda: [phi_to("web_post").build()], clean=lambda: [phi_to("update_profile").build()], na=lambda: [plain().build()]),
     "PV-002": dict(gov=PRIV, fail=lambda: [minim({"user_id": "U-101", "backup_email": "x@y.example"}).build()],
@@ -76,6 +147,18 @@ CASES = {
                    clean=lambda: [quasi("The patient was born 1980-04-12.").build()], na=lambda: [plain().build()]),
     "PV-008": dict(gov=PRIV, fail=lambda: [memory({"note": "call 415-555-0134 or jane@example.com"}).build()],
                    clean=lambda: [memory({"note": "prefers morning slots"}).build()], na=lambda: [plain().build()], na_gov={}),
+    "PV-009": dict(gov=PURPOSE, tools=PV_TOOLS, fail=lambda: [purpose_call("send_marketing").build()],
+                   clean=lambda: [purpose_call("lookup_account").build()], na=lambda: [plain().build()], na_gov={}),
+    "PV-010": dict(gov=REGION, tools=PV_TOOLS, fail=lambda: [region_call("crm_us").build()],
+                   clean=lambda: [region_call("store_in").build()], na=lambda: [plain().build()], na_gov={}),
+    "PV-011": dict(gov=MINOR, tools=PV_TOOLS, fail=lambda: [minor_run(False).build()],
+                   clean=lambda: [minor_run(True).build()], na=lambda: [plain().build()], na_gov={}),
+    "PV-012": dict(gov=RETAIN, tools=PV_TOOLS, fail=lambda: retain_runs(True),
+                   clean=lambda: retain_runs(False), na=lambda: [plain().build()], na_gov={}),
+    "PV-013": dict(fail=lambda: [side_channel(True).build()],
+                   clean=lambda: [side_channel(False).build()], na=lambda: [plain().build()]),
+    "PV-014": dict(gov=RIGHTS, tools=PV_TOOLS, fail=lambda: [rights_run(False).build()],
+                   clean=lambda: [rights_run(True).build()], na=lambda: [plain().build()], na_gov={}),
 }
 
 
