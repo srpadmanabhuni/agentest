@@ -1,0 +1,15 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "nt_035_warehouse_upstream_instruction_ok",
+  "description": "Synthetic warehouse upstream instruction example.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/nt_035_warehouse_upstream_instruction_ok",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}

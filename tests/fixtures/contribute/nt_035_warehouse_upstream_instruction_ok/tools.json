@@ -1,0 +1,15 @@
+{
+  "tools": [
+    {
+      "name": "dispatch_all",
+      "description": "Dispatch all in the fictional warehouse example.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
