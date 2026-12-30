@@ -1330,7 +1330,7 @@ def read_native(path) -> list[dict]:
         raise NativeLogError(f"{p} not found") from None
     try:
         if str(p).endswith(".jsonl"):
-            rows = [json.loads(ln) for ln in text.splitlines() if ln.strip()]
+            rows = [json.loads(ln) for ln in text.split("\n") if ln.strip()]
         else:
             parsed = json.loads(text)
             rows = parsed if isinstance(parsed, list) else [parsed]

@@ -76,7 +76,7 @@ def read_json_values(path: str | Path) -> list[Any]:
     try:
         return [json.loads(text)]
     except json.JSONDecodeError as whole:
-        rows = [ln for ln in text.splitlines() if ln.strip()]
+        rows = [ln for ln in text.split("\n") if ln.strip()]
         if len(rows) > 1:
             try:
                 return [json.loads(ln) for ln in rows]

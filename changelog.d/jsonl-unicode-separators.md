@@ -1,0 +1,1 @@
+- **Fixes:** JSON Lines trace readers, importers, folder scanning and MCP input now accept and preserve U+0085, U+2028 and U+2029 inside strings, including traces written by ``TraceBuilder``.
