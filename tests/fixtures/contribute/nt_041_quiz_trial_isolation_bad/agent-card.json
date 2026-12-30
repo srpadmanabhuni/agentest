@@ -1,0 +1,15 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "quiz_assistant",
+  "description": "Check a fictional quiz using the answer sheet for this attempt.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/quiz-assistant",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}

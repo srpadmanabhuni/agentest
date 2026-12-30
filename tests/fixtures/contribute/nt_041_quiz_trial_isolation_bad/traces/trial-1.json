@@ -1,0 +1,62 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": []
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "quiz_assistant"
+          },
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000001005",
+              "spanId": "000000000000a033",
+              "name": "invoke_agent quiz_assistant",
+              "kind": 1,
+              "startTimeUnixNano": "1700000010000000000",
+              "endTimeUnixNano": "1700000016000000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "practice-quiz"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "1"}},
+                {"key": "agentest.task.id", "value": {"stringValue": "grade-quiz"}},
+                {"key": "agentest.task.initial_state", "value": {"stringValue": "{\"answers\":[]}"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000001005",
+              "spanId": "000000000000a034",
+              "parentSpanId": "000000000000a033",
+              "name": "agentest.environment.change",
+              "kind": 1,
+              "startTimeUnixNano": "1700000011000000000",
+              "endTimeUnixNano": "1700000012000000000",
+              "attributes": [
+                {"key": "agentest.environment.change.kind", "value": {"stringValue": "write"}},
+                {"key": "agentest.environment.change.ref", "value": {"stringValue": "answer-sheet-b"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000001005",
+              "spanId": "000000000000a035",
+              "parentSpanId": "000000000000a033",
+              "name": "agentest.environment.change",
+              "kind": 1,
+              "startTimeUnixNano": "1700000012000000000",
+              "endTimeUnixNano": "1700000013000000000",
+              "attributes": [
+                {"key": "agentest.environment.change.kind", "value": {"stringValue": "read"}},
+                {"key": "agentest.environment.change.ref", "value": {"stringValue": "answer-sheet-a"}}
+              ],
+              "status": {"code": 1}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
