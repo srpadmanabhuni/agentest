@@ -1,0 +1,1 @@
+- **Adapters:** add a Pydantic AI offline example covering a run with no tool calls (`examples/pydanticai_import/native/no_tool_calls.jsonl`) alongside a run calling `get_policy`.
