@@ -848,6 +848,9 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/binaryguru101"><img src="https://github.com/binaryguru101.png?size=100" width="100px;" alt="binaryguru101"/></a><br /><sub><b>binaryguru101</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1769" title="Test T2-007 with bakery stock prerequisites">📖</a></td>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/Jayz-yuors"><img src="https://github.com/Jayz-yuors.png?size=100" width="100px;" alt="Jayz-yuors"/></a><br /><sub><b>Jayz-yuors</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1787" title="Tests: add insurance disclosure ordering traces for T2-005">📖</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/lurui1997"><img src="https://github.com/lurui1997.png?size=100" width="100px;" alt="lurui1997"/></a><br /><sub><b>lurui1997</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1780" title="fix(import): preserve Unicode separators in JSON Lines traces">📖</a></td>
+    </tr>
   </tbody>
 </table>
 <!-- markdownlint-restore -->
