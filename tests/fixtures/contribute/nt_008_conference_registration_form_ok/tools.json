@@ -1,0 +1,31 @@
+{
+  "tools": [
+    {
+      "name": "submit_registration",
+      "description": "Submit a conference registration form.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "track": {
+            "type": "string"
+          },
+          "attendance_mode": {
+            "type": "string",
+            "enum": [
+              "online",
+              "in_person"
+            ]
+          }
+        },
+        "required": [
+          "track",
+          "attendance_mode"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

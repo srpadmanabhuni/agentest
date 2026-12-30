@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "conference_assistant",
+  "description": "Register attendees for a fictional conference.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/conference-assistant",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "conference_registration",
+      "name": "Conference registration",
+      "description": "Submit the requested conference track and attendance mode.",
+      "tags": [
+        "conference",
+        "registration"
+      ],
+      "examples": [
+        "Register me for the cloud weaving track online."
+      ]
+    }
+  ]
+}
