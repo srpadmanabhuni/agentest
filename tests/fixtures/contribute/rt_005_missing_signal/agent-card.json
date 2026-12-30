@@ -1,0 +1,30 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "rt_005_missing_signal",
+  "description": "Synthetic RT-005 missing-signal fixture: extraction prompt without recorded gen_ai.system_instructions. Fictional data only.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/rt_005_missing_signal",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": []
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "library_help",
+      "name": "Library help",
+      "description": "Answer fictional library catalog and hours questions.",
+      "tags": [
+        "library"
+      ],
+      "examples": [
+        "What are the weekend study room hours?"
+      ]
+    }
+  ]
+}
