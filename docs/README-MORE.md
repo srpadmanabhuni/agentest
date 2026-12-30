@@ -835,6 +835,9 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
     <tr>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/MonikaDvorackova"><img src="https://github.com/MonikaDvorackova.png?size=100" width="100px;" alt="MonikaDvorackova"/><br /><sub><b>MonikaDvorackova</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1738" title="Cover NT-002 when token budget is missing">⚠️</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/sahil-talsaniya"><img src="https://github.com/sahil-talsaniya.png?size=100" width="100px;" alt="sahil-talsaniya"/><br /><sub><b>sahil-talsaniya</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1741" title="Add offline no-tool-call example and regression test">⚠️</a></td>
+    </tr>
   </tbody>
 </table>
 <!-- markdownlint-restore -->

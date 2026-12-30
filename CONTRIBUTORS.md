@@ -463,4 +463,6 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 
 - [xanarstic](https://github.com/xanarstic), [pull request #1740](https://github.com/srpadmanabhuni/agentest/pull/1740), Add delivery address correction pass/fail trace pair
 
+- [sahil-talsaniya](https://github.com/sahil-talsaniya), [pull request #1741](https://github.com/srpadmanabhuni/agentest/pull/1741), Add offline no-tool-call example and regression test
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
