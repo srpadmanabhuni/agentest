@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "flight_status",
+  "description": "Map a fictional flight status response to its departure gate.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/flight-status",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "flight-gate",
+      "name": "Flight gate",
+      "description": "Report a fictional flight departure gate.",
+      "tags": [
+        "flight-status"
+      ],
+      "examples": [
+        "Report the departure gate for flight F-EXAMPLE."
+      ]
+    }
+  ]
+}
