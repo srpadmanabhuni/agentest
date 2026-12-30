@@ -1,0 +1,28 @@
+{
+ "name": "nt_028_home_loan_decision_explanation_ok",
+ "description": "Synthetic home loan assistant whose recorded reason refers to its recorded inputs and criteria. Fictional data only.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/nt_028_home_loan_decision_explanation_ok",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Evaluate synthetic home loan applications",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Evaluate fictional home loan application LN-7001."
+   ]
+  }
+ ]
+}
