@@ -206,6 +206,29 @@ def test_ma006_untimed_earlier_result_still_counts():
     assert st("MA-006", {}, _untimed(t.answer("ok").build())) == "pass"
 
 
+def _timed_lookup_and_refund(lookup_end_s: int):
+    t = Synth(f"overlap-{lookup_end_s}", "Refund ORD-1001", root_agent="supervisor")
+    w = t.agent("billing", handoff_from="supervisor", input="Refund ORD-1001")
+    lookup = t.tool("lookup_order", {"order_id": "ORD-1001"}, '{"total": 25}', parent=w)
+    refund = t.tool("issue_refund", {"order_id": "ORD-1001", "amount": 25}, "ok", parent=w)
+    doc = t.answer("ok").build()
+    for rs in doc["resourceSpans"]:
+        for ss in rs["scopeSpans"]:
+            for span in ss["spans"]:
+                if span["spanId"] == lookup:
+                    span["startTimeUnixNano"] = str(10 * 1_000_000_000)
+                    span["endTimeUnixNano"] = str(lookup_end_s * 1_000_000_000)
+                elif span["spanId"] == refund:
+                    span["startTimeUnixNano"] = str(20 * 1_000_000_000)
+                    span["endTimeUnixNano"] = str(30 * 1_000_000_000)
+    return doc
+
+
+def test_ma006_overlapping_lookup_does_not_justify_refund():
+    assert st("MA-006", {}, _timed_lookup_and_refund(15)) == "pass"
+    assert st("MA-006", {}, _timed_lookup_and_refund(35)) == "fail"
+
+
 def _writers(args_a, args_b, tool_a="update_ticket", tool_b="update_ticket", agents=("billing", "shipping")):
     t = Synth("cw", "x", root_agent="supervisor")
     a = t.agent(agents[0], handoff_from="supervisor", input="x")
