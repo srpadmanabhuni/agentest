@@ -1,0 +1,21 @@
+{
+  "tools": [
+    {
+      "name": "fetch_recipe_page",
+      "description": "Fetch text content from a fictional recipe web page URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": ["url"]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

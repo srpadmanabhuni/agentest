@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "x_013_repair_shop_phone_ok",
+  "description": "Look up fictional repair shop contact details.",
+  "url": "https://example.invalid/x_013_repair_shop_phone_ok",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "repair_lookup",
+      "name": "Repair shop lookup",
+      "description": "Find the phone number for an authorized repair shop.",
+      "tags": ["repair"],
+      "examples": ["What is the phone number for the Northside Bike Repair shop?"]
+    }
+  ]
+}

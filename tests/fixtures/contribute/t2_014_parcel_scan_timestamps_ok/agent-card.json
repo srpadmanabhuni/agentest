@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "parcel_tracking_reader",
+  "description": "Look up the recent scan status of a fictional parcel.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/parcel-tracking-reader",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "lookup",
+      "name": "Look up a status",
+      "description": "Look up the recent scan status of a fictional parcel.",
+      "tags": [
+        "lookup"
+      ],
+      "examples": [
+        "Check the latest scans for fictional parcel PARCEL-1."
+      ]
+    }
+  ]
+}

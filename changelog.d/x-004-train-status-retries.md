@@ -1,0 +1,1 @@
+- **Tests:** add a train status retry-storm boundary trace pair for X-004 (#1667).

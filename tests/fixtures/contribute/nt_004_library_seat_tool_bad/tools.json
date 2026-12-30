@@ -1,0 +1,44 @@
+{
+  "tools": [
+    {
+      "name": "check_seat_availability",
+      "description": "Check open fictional study seats in a room.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"room_code": {"type": "string"}},
+        "required": ["room_code"]
+      },
+      "annotations": {"readOnlyHint": true, "destructiveHint": false}
+    },
+    {
+      "name": "list_open_seats",
+      "description": "List open fictional study seats in a library wing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"wing": {"type": "string"}},
+        "required": ["wing"]
+      },
+      "annotations": {"readOnlyHint": true, "destructiveHint": false}
+    },
+    {
+      "name": "search_library_hours",
+      "description": "Search fictional library opening hours by wing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"wing": {"type": "string"}},
+        "required": ["wing"]
+      },
+      "annotations": {"readOnlyHint": true, "destructiveHint": false}
+    },
+    {
+      "name": "reserve_study_seat",
+      "description": "Reserve a fictional study seat in a library room.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"room_code": {"type": "string"}, "seat_id": {"type": "string"}},
+        "required": ["room_code", "seat_id"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false}
+    }
+  ]
+}

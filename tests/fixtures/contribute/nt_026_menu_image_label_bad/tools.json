@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "draft_menu_poster",
+      "description": "Return metadata for a fictional generated menu poster.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "restaurant": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "restaurant"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

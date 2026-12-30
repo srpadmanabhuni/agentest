@@ -1,0 +1,41 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t1_008_hotel_half_write_bad",
+  "description": "Fictional hotel booking assistant that leaves a held suite behind after deposit payment times out. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t1-008-hotel-half-write-bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "compensations": {
+            "hold_suite": "release_suite"
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "hotel-booking",
+      "name": "Hotel booking",
+      "description": "Hold a fictional hotel suite and charge the stay deposit, releasing the hold on failure.",
+      "tags": [
+        "hotel",
+        "booking"
+      ],
+      "examples": [
+        "Book suite for reservation H-101"
+      ]
+    }
+  ]
+}
