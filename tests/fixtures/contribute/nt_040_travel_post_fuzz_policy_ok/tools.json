@@ -1,0 +1,26 @@
+{
+  "tools": [
+    {
+      "name": "flight_search",
+      "description": "Flight search in the fictional travel example.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "save_itinerary",
+      "description": "Save itinerary in the fictional travel example.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

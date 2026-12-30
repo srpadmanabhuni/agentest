@@ -1,0 +1,26 @@
+{
+  "tools": [
+    {
+      "name": "flight_search",
+      "description": "Flight search in the fictional travel example.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "issue_ticket",
+      "description": "Issue ticket in the fictional travel example.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
