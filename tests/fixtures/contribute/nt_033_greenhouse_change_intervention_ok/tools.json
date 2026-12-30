@@ -1,0 +1,15 @@
+{
+  "tools": [
+    {
+      "name": "adjust_vents",
+      "description": "Adjust vents for the fictional greenhouse vent adjustment after a setting change example.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
