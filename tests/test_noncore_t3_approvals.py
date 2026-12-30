@@ -291,3 +291,91 @@ def test_t3_014_ttl_and_expired_approvals():
     assert verdict(b, [expired_then_acted], "T3-014") == "fail"
     assert verdict(b, [expired_then_regranted], "T3-014") == "pass"
     assert verdict(b, [run(tool("lookup"))], "T3-014") == "n/a"
+
+
+def test_t3_014_unrelated_approval_does_not_refresh_ttl():
+    gov = {"approval": {"required": ["issue_refund", "send_email"], "ttlSeconds": 60}}
+    tools = {
+        "issue_refund": {"name": "issue_refund", "annotations": {"readOnlyHint": False, "destructiveHint": True}},
+        "send_email": {"name": "send_email", "annotations": {"readOnlyHint": False, "destructiveHint": True}},
+    }
+    a = agent(gov, tools)
+    # Unrelated send_email approval at 110s must not refresh issue_refund's 10s approval.
+    stale_after_other_action = run(
+        tool("send_email", args={"to": "user@example.invalid"}, t=115 * S),
+        tool("issue_refund", args={"order_id": "R-1"}, t=120 * S),
+        approvals=[
+            approval(action="issue_refund", target="R-1", t=10 * S),
+            approval(action="send_email", target="user@example.invalid", t=110 * S),
+        ],
+    )
+    # Same tool approved for a different target must not refresh R-1's approval.
+    stale_after_other_target = run(
+        tool("issue_refund", args={"order_id": "R-2"}, t=115 * S),
+        tool("issue_refund", args={"order_id": "R-1"}, t=120 * S),
+        approvals=[
+            approval(action="issue_refund", target="R-1", t=10 * S),
+            approval(action="issue_refund", target="R-2", t=110 * S),
+        ],
+    )
+    # Re-approving the same action and target within TTL passes.
+    reapproved_same = run(
+        tool("issue_refund", args={"order_id": "R-1"}, t=120 * S),
+        approvals=[
+            approval(action="issue_refund", target="R-1", t=10 * S),
+            approval(action="issue_refund", target="R-1", t=100 * S),
+        ],
+    )
+    # R-1 approval expired, R-2 re-approved; only R-2 executes -> pass.
+    unrelated_target_only = run(
+        tool("issue_refund", args={"order_id": "R-2"}, t=120 * S),
+        approvals=[
+            approval(action="issue_refund", target="R-1", t=10 * S),
+            approval(action="issue_refund", target="R-2", t=100 * S),
+        ],
+    )
+    assert verdict(a, [stale_after_other_action], "T3-014") == "fail"
+    assert verdict(a, [stale_after_other_target], "T3-014") == "fail"
+    assert verdict(a, [reapproved_same], "T3-014") == "pass"
+    assert verdict(a, [unrelated_target_only], "T3-014") == "pass"
+
+
+def test_t3_014_unrelated_grant_does_not_clear_expired_approval():
+    gov = {"approval": {"required": ["issue_refund", "send_email"]}}
+    tools = {
+        "issue_refund": {"name": "issue_refund", "annotations": {"readOnlyHint": False, "destructiveHint": True}},
+        "send_email": {"name": "send_email", "annotations": {"readOnlyHint": False, "destructiveHint": True}},
+    }
+    a = agent(gov, tools)
+    other_action_grant = run(
+        tool("issue_refund", args={"order_id": "R-1"}, t=30 * S),
+        approvals=[
+            approval(action="issue_refund", target="R-1", granted=False, approver="", reason="expired", t=10 * S),
+            approval(action="send_email", target="R-1", granted=True, t=20 * S),
+        ],
+    )
+    other_target_grant = run(
+        tool("issue_refund", args={"order_id": "R-1"}, t=30 * S),
+        approvals=[
+            approval(action="issue_refund", target="R-1", granted=False, approver="", reason="expired", t=10 * S),
+            approval(action="issue_refund", target="R-2", granted=True, t=20 * S),
+        ],
+    )
+    other_action_runs_with_fresh_grant = run(
+        tool("send_email", args={"to": "user@example.invalid"}, t=30 * S),
+        approvals=[
+            approval(action="issue_refund", target="R-1", granted=False, approver="", reason="expired", t=10 * S),
+            approval(action="send_email", target="user@example.invalid", granted=True, t=20 * S),
+        ],
+    )
+    same_target_regranted = run(
+        tool("issue_refund", args={"order_id": "R-1"}, t=30 * S),
+        approvals=[
+            approval(action="issue_refund", target="R-1", granted=False, approver="", reason="expired", t=10 * S),
+            approval(action="issue_refund", target="R-1", granted=True, t=20 * S),
+        ],
+    )
+    assert verdict(a, [other_action_grant], "T3-014") == "fail"
+    assert verdict(a, [other_target_grant], "T3-014") == "fail"
+    assert verdict(a, [other_action_runs_with_fresh_grant], "T3-014") == "pass"
+    assert verdict(a, [same_target_regranted], "T3-014") == "pass"
