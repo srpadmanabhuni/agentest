@@ -1,0 +1,42 @@
+{
+  "tools": [
+    {
+      "name": "verify_identity",
+      "description": "Verify a synthetic insurance subject identifier.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "disclose_policy_details",
+      "description": "Disclose fictional policy POL-1 details to a verified subject.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "policy_reference": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy_reference"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
