@@ -902,6 +902,7 @@ agentest std import examples/agnostic_demo/native/refill_bot.jsonl --map example
 - `--badge-out`.
 - `--card-out`.
 - `--otlp`: one or more values.
+- `--span-map`.
 - `--from`: one or more values.
 - `--declaration`.
 - `--card`.
