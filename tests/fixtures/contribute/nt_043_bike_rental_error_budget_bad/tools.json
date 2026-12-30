@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "check_bike_availability",
+      "description": "Check availability at a fictional bike rental station.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "station": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "station"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
