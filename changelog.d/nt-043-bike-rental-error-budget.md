@@ -1,0 +1,1 @@
+- **Tests:** add a bike-rental pass/fail trace pair for NT-043 (#1723).
