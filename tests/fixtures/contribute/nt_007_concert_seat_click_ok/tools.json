@@ -1,0 +1,34 @@
+{
+  "tools": [
+    {
+      "name": "list_available_seats",
+      "description": "List open fictional seats for a concert section.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"section": {"type": "string"}},
+        "required": ["section"]
+      },
+      "annotations": {"readOnlyHint": true, "destructiveHint": false}
+    },
+    {
+      "name": "click_seat_element",
+      "description": "Click a fictional seat element on the venue seating map.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"element_id": {"type": "string"}},
+        "required": ["element_id"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false}
+    },
+    {
+      "name": "hold_selected_seat",
+      "description": "Place a temporary fictional hold on the currently selected seat.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"seat_id": {"type": "string"}},
+        "required": ["seat_id"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false}
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "concert_seat_assistant",
+  "description": "Fictional concert booking assistant: look up open seats, click a seat on the venue map and hold a selected seat.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/concert-seat-assistant",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "concert-seat-selection",
+      "name": "Concert seat selection",
+      "description": "Look up fictional concert seats and click the requested seat element on the venue map.",
+      "tags": ["concerts", "seat-selection", "ui"],
+      "examples": ["Select seat A-12 for the fictional evening concert."]
+    }
+  ]
+}
