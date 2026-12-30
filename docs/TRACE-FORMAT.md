@@ -65,10 +65,10 @@ All attributes on this page (records and fields declared beside the trace are co
 
 | Provided by | Required (incl. required-if) | Optional | Total |
 |:--|--:|--:|--:|
-| auto-captured | 2 | 26 | 28 |
-| team-declared | 1 | 51 | 52 |
+| auto-captured | 2 | 27 | 29 |
+| team-declared | 1 | 52 | 53 |
 | agent-output | 13 | 89 | 102 |
-| **all** | 16 | 166 | 182 |
+| **all** | 16 | 168 | 184 |
 
 On main today:
 
@@ -83,10 +83,10 @@ Introduced by the NT batches (on the batch branches, not yet on main):
 
 | Provided by | Required (incl. required-if) | Optional | Total |
 |:--|--:|--:|--:|
-| auto-captured | 0 | 0 | 0 |
-| team-declared | 1 | 43 | 44 |
+| auto-captured | 0 | 1 | 1 |
+| team-declared | 1 | 44 | 45 |
 | agent-output | 9 | 66 | 75 |
-| **all** | 10 | 109 | 119 |
+| **all** | 10 | 111 | 121 |
 
 ## Attributes on main
 
@@ -337,6 +337,15 @@ These names are read by the opt-in checks on [docs/new-tests/b7.md](new-tests/b7
 |:--|:--|:--|:--|:--|:--|:--|
 | `agentest.replan.new_tool_call_id` | replan span | string | agent-output | optional | NT-047 | The tool-call id the replan mints instead. |
 | `agentest.replan.original_tool_call_id` | replan span | string | agent-output | optional | NT-047 | The tool-call id the replan replaces. |
+
+### NT batch 19 (#1612) · NT-068
+
+Both attributes are optional. See the [verification examples](new-tests/b19.md).
+
+| Attribute | Where | Type | Provided by | Required | Read by | Notes |
+|:--|:--|:--|:--|:--|:--|:--|
+| `agentest.verify.required_tool` | write tool span | string | team-declared | optional | NT-068 | Read-only tool required by policy. |
+| `agentest.verify.capture_complete` | root span | boolean | auto-captured | optional | NT-068 | Recorder confirms complete coverage through the success claim. False or absent gives n/a. |
 
 ## Records
 

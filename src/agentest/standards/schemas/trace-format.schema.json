@@ -1321,6 +1321,20 @@
    "where": "replan span",
    "introducedBy": "NT batch 7 (#412)"
   },
+  "agentest.verify.required_tool": {
+   "provider": "team-declared",
+   "requirement": "optional",
+   "type": "string",
+   "where": "write tool span",
+   "introducedBy": "NT batch 19 (#1612)"
+  },
+  "agentest.verify.capture_complete": {
+   "provider": "auto-captured",
+   "requirement": "optional",
+   "type": "boolean",
+   "where": "root span",
+   "introducedBy": "NT batch 19 (#1612)"
+  },
   "agentest.replan.original_tool_call_id": {
    "provider": "agent-output",
    "requirement": "optional",
