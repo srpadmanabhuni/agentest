@@ -1,0 +1,15 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "bike_rental",
+  "description": "Fictional bike rental assistant checking bike availability.",
+  "version": "1.0.0",
+  "url": "https://bike-rental.example.invalid",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}
