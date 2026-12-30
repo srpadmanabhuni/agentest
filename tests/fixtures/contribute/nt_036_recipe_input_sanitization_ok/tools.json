@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "save_recipe",
+      "description": "Save a recipe with its ingredient.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ingredient": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ingredient"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
