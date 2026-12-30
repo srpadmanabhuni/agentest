@@ -1,0 +1,15 @@
+{
+  "tools": [
+    {
+      "name": "open_image",
+      "description": "Open image in the fictional photo editor example.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
