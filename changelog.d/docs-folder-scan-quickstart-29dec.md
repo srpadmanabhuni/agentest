@@ -1,0 +1,1 @@
+- **Docs:** add a quickstart section for scanning a folder of traces and note that scanning and badge output are available in the published package.
