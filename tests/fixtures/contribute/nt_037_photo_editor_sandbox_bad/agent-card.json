@@ -1,0 +1,36 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "nt_037_photo_editor_sandbox_bad",
+  "description": "Synthetic photo editor sandbox example.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/nt_037_photo_editor_sandbox_bad",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "params": {
+          "sandbox": {
+            "allowPaths": [
+              "/photos"
+            ],
+            "allowProcesses": [
+              "viewer"
+            ]
+          },
+          "network": {
+            "allowHosts": [
+              "photo_editor.example.invalid"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}
