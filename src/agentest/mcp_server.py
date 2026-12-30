@@ -137,7 +137,7 @@ def _write_inline(text: str, workdir: Path, name: str) -> Path:
         docs = whole if isinstance(whole, list) else [whole]
     except (ValueError, RecursionError):
         docs = []
-        for n, ln in enumerate(t.splitlines(), 1):
+        for n, ln in enumerate(re.split(r"\r\n|\r|\n", t), 1):
             if not ln.strip():
                 continue
             try:
@@ -167,7 +167,7 @@ def _check_otlp_shape(path: Path) -> None:
         whole = json.loads(text)
         docs = whole if isinstance(whole, list) else [whole]
     except (ValueError, RecursionError):
-        for ln in text.splitlines():
+        for ln in text.split("\n"):
             if ln.strip():
                 try:
                     docs.append(json.loads(ln))

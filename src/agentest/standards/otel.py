@@ -817,7 +817,8 @@ def read_otlp_file(path) -> list[dict]:
 
         return split_traces(decode_traces(p.read_bytes()))
     text = p.read_text(encoding="utf-8-sig")
-    raw = [json.loads(ln) for ln in text.splitlines() if ln.strip()] if str(path).endswith(".jsonl") else [json.loads(text)]
+    # JSON Lines records are delimited by newlines; U+0085, U+2028 and U+2029 may occur unescaped inside JSON strings (RFC 8259)
+    raw = [json.loads(ln) for ln in text.split("\n") if ln.strip()] if str(path).endswith(".jsonl") else [json.loads(text)]
     # an SDK exports a trace in several requests (one per span with a simple processor, or across batches), so
     # spans of one traceId are merged across lines before the file is split into one document per trace
     return split_traces({"resourceSpans": [rs for d in raw for rs in d.get("resourceSpans", [])],

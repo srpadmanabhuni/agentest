@@ -65,7 +65,7 @@ def looks_like_trace(path: Path) -> bool:
         pass
     except RecursionError:
         return False
-    for line in text.splitlines():  # JSON lines: keep looking after a logs-only first record
+    for line in text.split("\n"):  # JSON lines: keep looking after a logs-only first record
         line = line.strip()
         if not line:
             continue
