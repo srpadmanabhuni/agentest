@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "get_flight_status",
+      "description": "Read the status of a fictional flight.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "flightId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "flightId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
