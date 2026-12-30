@@ -1,0 +1,15 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "nt_033_greenhouse_change_intervention_ok",
+  "description": "Fictional example of greenhouse vent adjustment after a setting change.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/nt_033_greenhouse_change_intervention_ok",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}
