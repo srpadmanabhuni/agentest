@@ -112,8 +112,13 @@ if __name__ == "__main__":
            "# Only IDs in the `vocabulary` block are allowed; tests/test_standards_map.py enforces it.\n")
     previous = yaml.safe_load(OUT.read_text(encoding="utf-8")) if OUT.is_file() else {}
     mapping = build()
+    extra_families = ("gdpr", "dpdp")
     for cid, refs in (previous.get("map") or {}).items():
         if cid not in mapping:
             mapping[cid] = refs
+            continue
+        kept = {fam: refs[fam] for fam in extra_families if fam in refs}
+        if kept:
+            mapping[cid] = {**mapping[cid], **kept}
     OUT.write_text(hdr + yaml.safe_dump({"vocabulary": VOCAB, "map": mapping}, sort_keys=False, allow_unicode=True, width=200))
     print(f"wrote {OUT}")

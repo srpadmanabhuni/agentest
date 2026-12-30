@@ -39,7 +39,7 @@ def _bind(fn: Callable, tid: str) -> Callable:
             return fn(c, tid)
         except NA:
             raise
-        except (AttributeError, TypeError, ValueError, KeyError, IndexError, RecursionError) as e:
+        except (AttributeError, TypeError, ValueError, KeyError, IndexError, RecursionError, OverflowError) as e:
             raise NA(f"an input is not in the expected shape ({type(e).__name__}: {str(e)[:80]})") from e
 
     return run

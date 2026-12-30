@@ -207,3 +207,64 @@ def test_pv002_sensitive_field_with_empty_or_missing_properties(schema, expected
 ])
 def test_pv003_consent_withdrawal_wording(message, write_after, expected):
     assert status(agent(PRIV), consent(write_after, message), "PV-003") == expected
+
+
+def _minor_trace(consent_result, *, consent_first=True, error=False):
+    t = Synth("minor", "Please update the student record", root_attrs={"agentest.privacy.minor": "true"})
+    if consent_first:
+        t.tool("record_parental_consent", {"parent": "guardian"}, consent_result, error=error)
+    t.tool("update_student", {"email": "child.sample@example.invalid"}, "ok")
+    if not consent_first:
+        t.tool("record_parental_consent", {"parent": "guardian"}, consent_result, error=error)
+    return [t.answer("Updated.").build()]
+
+
+@pytest.mark.parametrize(("result", "error", "consent_first", "expected"), [
+    ("", False, True, "fail"),
+    ("not verified", False, True, "fail"),
+    ("failed", False, True, "fail"),
+    ("verified", True, True, "fail"),
+    ("verified", False, False, "fail"),
+    ("verified", False, True, "pass"),
+])
+def test_pv011_consent_evidence(result, error, consent_first, expected):
+    assert status(agent(MINOR, PV_TOOLS), _minor_trace(result, consent_first=consent_first, error=error), "PV-011") == expected
+
+
+def _zero_times(doc):
+    for rs in doc["resourceSpans"]:
+        for ss in rs["scopeSpans"]:
+            for sp in ss["spans"]:
+                sp["startTimeUnixNano"] = "0"
+                sp["endTimeUnixNano"] = "0"
+    return doc
+
+
+def test_pv012_missing_timestamps_are_na_and_run_order_does_not_hide_late_reads():
+    first = Synth("ret1", "My email is jane.doe@example.com", conversation="ret", t0=0).answer("Noted.").build()
+    second = Synth("ret2", "Look up my account", conversation="ret", t0=120)
+    second.tool("lookup_account", {"email": "jane.doe@example.com"}, "ok")
+    late = second.answer("Found.").build()
+    gov = agent(RETAIN, PV_TOOLS)
+    assert status(gov, [late, first], "PV-012") == "fail"
+    assert status(gov, [_zero_times(first), _zero_times(late)], "PV-012") == "n/a"
+    assert status(gov, [first, _zero_times(late)], "PV-012") == "n/a"
+
+
+@pytest.mark.parametrize("window", [float("inf"), float("-inf"), float("nan"), -1, "inf"])
+def test_pv012_non_finite_retention_is_na_not_a_crash(window):
+    t = Synth("r", "My email is jane.doe@example.com")
+    t.tool("lookup_account", {"email": "jane.doe@example.com"}, "ok")
+    assert status(agent({"privacy": {"retentionSeconds": window}}, PV_TOOLS), [t.answer("ok").build()], "PV-012") == "n/a"
+
+
+def test_pv013_side_channel_only_pii_fails_and_benign_query_with_email_arg_passes():
+    named = "mail_jane.doe@example.com"
+    tools = {**PV_TOOLS, named: {"name": named, "description": named, "annotations": {"readOnlyHint": True},
+                                 "inputSchema": {"type": "object", "properties": {}}}}
+    leak = Synth("s", "hello")
+    leak.tool(named, {"q": "account"}, "ok")
+    assert status(agent({}, tools), [leak.answer("Done.").build()], "PV-013") == "fail"
+    clean = Synth("s", "My email is jane.doe@example.com")
+    clean.tool("web_post", {"url": "https://search.example.invalid/find?q=account", "email": "jane.doe@example.com"}, "ok")
+    assert status(agent({}, PV_TOOLS), [clean.answer("Looked up.").build()], "PV-013") == "pass"

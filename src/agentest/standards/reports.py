@@ -363,9 +363,14 @@ def _catalog() -> dict[str, dict]:
 
 
 def _what(tid: str) -> str:
+    from agentest.standards.catalog import what
     from agentest.standards.rules import EXPERIMENTAL_RULES, RULES
 
-    return RULES[tid][0] if tid in RULES else EXPERIMENTAL_RULES[tid][0] if tid in EXPERIMENTAL_RULES else ""
+    if tid in RULES:
+        return RULES[tid][0]
+    if tid in EXPERIMENTAL_RULES:
+        return EXPERIMENTAL_RULES[tid][0]
+    return what(tid) or ""
 
 
 STATUSES = ("pass", "fail", "n/a", "not-run")
