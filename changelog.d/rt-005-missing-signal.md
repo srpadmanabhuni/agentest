@@ -1,0 +1,1 @@
+- **Tests:** cover `RT-005` returning `n/a` when `gen_ai.system_instructions` is not recorded in the trace.

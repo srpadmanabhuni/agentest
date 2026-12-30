@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "lookup_branch_hours",
+      "description": "Look up opening hours for a fictional library branch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branch_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "branch_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
