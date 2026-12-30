@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "waive_fine",
+      "description": "Waive fine in the fictional library example.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}
