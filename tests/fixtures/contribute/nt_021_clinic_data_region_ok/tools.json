@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "store_notes",
+      "description": "Archive the notes for a fictional appointment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "note_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "clinic_assistant",
+  "description": "Store fictional appointment notes in a regional archive.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/clinic-assistant",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}

@@ -1,0 +1,51 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": []
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "clinic_assistant"
+          },
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000000834",
+              "spanId": "0000000000005209",
+              "name": "invoke_agent clinic_assistant",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000006000000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "archive-visit"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {"key": "agentest.task.disallowed_regions", "value": {"stringValue": "region-west,region-north"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000000834",
+              "spanId": "000000000000520a",
+              "parentSpanId": "0000000000005209",
+              "name": "execute_tool store_notes",
+              "kind": 1,
+              "startTimeUnixNano": "1700000001000000000",
+              "endTimeUnixNano": "1700000002000000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "store_notes"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "save-1"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"note_id\":\"visit-notes-a\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"ok\":true}"}},
+                {"key": "agentest.data.destination_region", "value": {"stringValue": "region-east"}}
+              ],
+              "status": {"code": 1}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
