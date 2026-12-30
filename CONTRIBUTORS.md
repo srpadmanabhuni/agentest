@@ -461,4 +461,6 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [shubhranillayek](https://github.com/shubhranillayek), [pull request #1743](https://github.com/srpadmanabhuni/agentest/pull/1743), Add NT-024 newsletter setting-change trace pair
 - [imsurya26](https://github.com/imsurya26), [pull request #1744](https://github.com/srpadmanabhuni/agentest/pull/1744), Add NT-007 concert seat pass/fail trace pair
 
+- [xanarstic](https://github.com/xanarstic), [pull request #1740](https://github.com/srpadmanabhuni/agentest/pull/1740), Add delivery address correction pass/fail trace pair
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
