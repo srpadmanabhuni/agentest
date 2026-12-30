@@ -1,0 +1,26 @@
+{
+  "tools": [
+    {
+      "name": "hold_seat",
+      "description": "Hold seat for the fictional ticket hold cancellation and recovery time example.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cancel_hold",
+      "description": "Cancel hold for the fictional ticket hold cancellation and recovery time example.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
