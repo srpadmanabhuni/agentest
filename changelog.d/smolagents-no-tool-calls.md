@@ -1,0 +1,1 @@
+- **smolagents** now includes an offline example of a direct answer and a read-only policy lookup (#1803).
