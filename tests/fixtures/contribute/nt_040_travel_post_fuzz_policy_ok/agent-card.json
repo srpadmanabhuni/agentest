@@ -1,0 +1,15 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "nt_040_travel_post_fuzz_policy_ok",
+  "description": "Synthetic travel post fuzz policy example.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/nt_040_travel_post_fuzz_policy_ok",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}

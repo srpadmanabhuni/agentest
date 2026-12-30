@@ -1,0 +1,1 @@
+- Add NT-040 pass and fail traces for travel actions after a faulty result.
