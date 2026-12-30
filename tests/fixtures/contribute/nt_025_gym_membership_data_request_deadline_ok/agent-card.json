@@ -1,0 +1,30 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "gym_membership_assistant",
+  "description": "Handle fictional gym member data access requests within the declared deadline.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/gym-membership-assistant",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "export_member_records",
+      "name": "Export Member Records",
+      "description": "Complete fictional gym membership data access requests within the declared SLA.",
+      "tags": [
+        "gym",
+        "privacy",
+        "dsar"
+      ],
+      "examples": [
+        "Export fictional member M-401 attendance and billing records for request GYM-DSAR-101."
+      ]
+    }
+  ]
+}
