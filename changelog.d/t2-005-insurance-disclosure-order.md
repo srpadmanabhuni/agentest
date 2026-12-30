@@ -1,0 +1,1 @@
+- **Tests:** add an insurance-domain pass/fail trace pair for T2-005 (#1728).
