@@ -494,4 +494,6 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [Arxiel](https://github.com/Arxiel), [pull request #1785](https://github.com/srpadmanabhuni/agentest/pull/1785), Add Mastra offline example for empty tool-call run
 - [Jayz-yuors](https://github.com/Jayz-yuors), [pull request #1787](https://github.com/srpadmanabhuni/agentest/pull/1787), Add insurance disclosure ordering traces for T2-005
 
+- [lurui1997](https://github.com/lurui1997), [pull request #1780](https://github.com/srpadmanabhuni/agentest/pull/1780), Preserve Unicode separators in JSON Lines traces
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
