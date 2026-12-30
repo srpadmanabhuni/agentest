@@ -1,0 +1,30 @@
+{
+  "name": "t3_003_library_single_use_bad",
+  "description": "Synthetic library single use example.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t3_003_library_single_use_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "approval": {
+            "required": [
+              "waive_fine"
+            ],
+            "hostGated": false
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}
