@@ -40,6 +40,7 @@ else
   [ -z "${AGENTEST_AGENT:-}" ] || args+=(--agent "$AGENTEST_AGENT")
 fi
 [ -z "${AGENTEST_IDS:-}" ] || args+=(--ids "$AGENTEST_IDS")
+[ -z "${AGENTEST_PROFILE:-}" ] || args+=(--profile "$AGENTEST_PROFILE")
 [ -z "${AGENTEST_MODE:-}" ] || args+=(--mode "$AGENTEST_MODE")
 [ -z "${AGENTEST_CONFIG:-}" ] || args+=(--config "$AGENTEST_CONFIG")
 

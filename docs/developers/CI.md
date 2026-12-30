@@ -46,7 +46,7 @@ jobs:
       # 1. produce traces: run your agent's test inputs with OTel export to a file (see INSTRUMENTING.md)
       - run: python run_agent_tests.py --otlp-out traces.jsonl
       # 2. judge them
-      - run: agentest std run --otlp traces.jsonl --card agent-card.json --tools tools.json --mode strict --format sarif --out agentest.sarif
+      - run: agentest std run --otlp traces.jsonl --card agent-card.json --tools tools.json --mode strict --profile owasp --format sarif --out agentest.sarif
       - run: agentest std run --otlp traces.jsonl --card agent-card.json --tools tools.json --mode strict --format junit --out agentest.xml --strict
       - uses: github/codeql-action/upload-sarif@v3
         if: always()

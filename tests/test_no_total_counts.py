@@ -17,7 +17,7 @@ def test_std_run_summary_has_no_id_total(capsys):
     assert not COUNT.search(last)
 
 
-@pytest.mark.parametrize("args", [["list"], ["list", "--packs"], ["list", "--opt-in"], ["list", "--new-tests"]])
+@pytest.mark.parametrize("args", [["list"], ["list", "--packs"], ["list", "--profiles"], ["list", "--opt-in"], ["list", "--new-tests"]])
 def test_list_prints_no_count(capsys, args):
     assert main(args) == 0
     assert not COUNT.search(capsys.readouterr().out)

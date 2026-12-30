@@ -19,7 +19,7 @@ from typing import Any
 
 # Passed through to run() by record() / Recorder.check(). `agent` is not here: on a recording it is
 # the acting agent of a tool call, and the judged trace is the single otlp_agent `std run --otlp` uses.
-_CHECK_KEYS = ("card", "tools", "ids", "mode", "strict", "config", "rules_dir")
+_CHECK_KEYS = ("card", "tools", "ids", "profile", "mode", "strict", "config", "rules_dir")
 _MODES = ("strict", "examples")
 
 
@@ -224,16 +224,35 @@ def _load(trace: Any, card: str | None, tools: str | None, agent: str | None, tm
     return _select_agent(ags, agent), staged
 
 
-def _judge(ags: dict, mode: str, ids: str | None) -> dict:
+def _judge(ags: dict, mode: str, ids: str | None, profile: str | None = None) -> dict:
     from agentest.standards import runner
     from agentest.standards.cli import UnknownTestIds, restrict_ids
+    from agentest.standards.coverage_profiles import (
+        EmptyProfile,
+        EmptyProfileArgument,
+        StandardsMapError,
+        UnknownProfile,
+        filter_mapped,
+        mapped_ids,
+        prepare_profile,
+    )
 
+    canon = None
+    if profile is not None:
+        try:
+            canon = prepare_profile(profile)
+        except (UnknownProfile, EmptyProfile, EmptyProfileArgument, StandardsMapError) as e:
+            raise RunError(str(e)) from e
+        if not ids:
+            ids = ",".join(mapped_ids(canon, default_only=True))
     res = runner.to_json(runner.run_all(ags, mode=mode))
     if ids:
         try:
             res = restrict_ids(res, ags, ids, mode)
         except UnknownTestIds as e:
             raise RunError(str(e)) from e
+    if canon:
+        res = filter_mapped(res, canon)
     return res
 
 
@@ -243,6 +262,7 @@ def run(
     card: str | os.PathLike[str] | dict | None = None,
     tools: str | os.PathLike[str] | dict | None = None,
     ids: str | Sequence[str] | None = None,
+    profile: str | None = None,
     mode: str = "examples",
     strict: bool = False,
     agent: str | None = None,
@@ -256,7 +276,7 @@ def run(
     A file is staged like ``--otlp`` (the agent name in the verdicts is ``otlp_agent``).
     An agent directory uses that directory's name, the same name ``--agent`` prints.
     ``card`` and ``tools`` are the optional AgentCard and MCP tools list (a path or the JSON object).
-    ``ids`` uses the ``--ids`` selection. ``mode`` is ``examples`` (the default) or ``strict``.
+    ``ids`` uses the ``--ids`` selection. ``profile`` uses the ``--profile`` coverage profile. ``mode`` is ``examples`` (the default) or ``strict``.
     ``strict=True`` does not change a verdict; it sets :attr:`Result.exit_code` to 1 when any check failed.
     ``config`` and ``rules_dir`` apply to the process, the same way the CLI flags do.
     Unusable input raises :class:`RunError` (CLI exit 2). This function does not print and does not exit.
@@ -275,7 +295,7 @@ def run(
             card_path = _as_json_file(card, tmp_path, "agent-card.json")
             tools_path = _as_json_file(tools, tmp_path, "tools.json")
             ags, staged = _load(trace_or_path, card_path, tools_path, agent, tmp_path)
-            verdicts = _judge(ags, mode, id_text)
+            verdicts = _judge(ags, mode, id_text, profile)
             from agentest.standards import reports, runner
 
             efficiency = [
@@ -288,7 +308,7 @@ def run(
     finally:
         for folder in staged:
             shutil.rmtree(folder, ignore_errors=True)
-    sel = selection_block(ids=id_text, agent=agent, config=config is not None, card=card is not None, tools=tools is not None,
+    sel = selection_block(ids=id_text, profile=profile, agent=agent, config=config is not None, card=card is not None, tools=tools is not None,
                           declaration=declared)
     return Result(
         verdicts,

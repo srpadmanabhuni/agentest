@@ -125,6 +125,8 @@ def std_argv(args, files: list[str] | None = None) -> list[str]:
                         ("--ids", args.ids), ("--pack", args.pack), ("--config", args.config)):
         if value:
             argv += [flag, value]
+    if getattr(args, "profile", None) is not None:
+        argv += ["--profile", args.profile]
     if args.max_na is not None:
         argv += ["--max-na", str(args.max_na)]
     if args.strict:

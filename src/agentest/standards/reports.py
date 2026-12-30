@@ -390,11 +390,17 @@ def verdicts_summary(res: dict) -> dict:
             "na_by_cause": {a: by_cause(row) for a, row in res.items()}}
 
 
-def selection_block(*, ids: str | None = None, pack: str | None = None, agent: str | None = None, config: bool = False,
+def selection_block(*, ids: str | None = None, pack: str | None = None, profile: str | None = None, agent: str | None = None, config: bool = False,
                     card: bool = False, tools: bool = False, declaration: bool = False) -> dict:
-    """What was run, for the optional selection member: the id/pack/agent selection applied and the inputs in force."""
-    return {"applied": bool(ids or pack or agent), "ids": ids or None, "pack": pack or None, "agent": agent or None,
-            "inputs": {"config": bool(config), "card": bool(card), "tools": bool(tools), "declaration": bool(declaration)}}
+    """What was run, for the optional selection member: the id/pack/profile/agent selection applied and the inputs in force."""
+    block = {"applied": bool(ids or pack or profile or agent), "ids": ids or None, "pack": pack or None,
+             "agent": agent or None,
+             "inputs": {"config": bool(config), "card": bool(card), "tools": bool(tools), "declaration": bool(declaration)}}
+    if profile:
+        from agentest.standards.coverage_profiles import resolve_profile
+
+        block["profile"] = resolve_profile(profile)
+    return block
 
 
 _CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
@@ -514,24 +520,46 @@ def to_junit(res: dict, mode: str = "examples") -> str:
     return ET.tostring(suites, encoding="unicode", xml_declaration=True)
 
 
-def to_sarif(res: dict, mode: str = "examples") -> dict:
+def to_sarif(res: dict, mode: str = "examples", profile: str | None = None, pack: str | None = None) -> dict:
     """SARIF 2.1.0: one rule per catalogue ID, one result per failing (agent, ID) cell.
     The location is the agent's metadata directory (agents/<agent>/)."""
     cat = _catalog()
     ids = sorted({i for row in res.values() for i in row})
     sev = {"critical": "error", "high": "error", "medium": "warning", "low": "note"}
-    rules = [{"id": i, "name": i.replace("-", "_"), "shortDescription": {"text": (cat.get(i, {}).get("title") or _what(i) or i)[:200]},
-              "fullDescription": {"text": _what(i) or cat.get(i, {}).get("objective", i)},
-              "defaultConfiguration": {"level": sev.get(str(cat.get(i, {}).get("severity", "")).lower(), "warning")},
-              "properties": {"tags": [t for t in [cat.get(i, {}).get("class_id"), cat.get(i, {}).get("priority")] if t]}} for i in ids]
+    families: tuple[str, ...] = ()
+    mapping = {}
+    canon = None
+    if profile:
+        from agentest.standards.coverage_profiles import families_for, resolve_profile, standards_map
+
+        canon = resolve_profile(profile)
+        families = families_for(canon)
+        mapping = standards_map()
+    rules = []
+    for i in ids:
+        props = {"tags": [t for t in [cat.get(i, {}).get("class_id"), cat.get(i, {}).get("priority")] if t]}
+        if families:
+            refs = {fam: mapping.get(i, {}).get(fam) for fam in families if mapping.get(i, {}).get(fam)}
+            if refs:
+                props["standards"] = refs
+        rules.append({"id": i, "name": i.replace("-", "_"), "shortDescription": {"text": (cat.get(i, {}).get("title") or _what(i) or i)[:200]},
+                      "fullDescription": {"text": _what(i) or cat.get(i, {}).get("objective", i)},
+                      "defaultConfiguration": {"level": sev.get(str(cat.get(i, {}).get("severity", "")).lower(), "warning")},
+                      "properties": props})
     index = {i: n for n, i in enumerate(ids)}
     results = [{"ruleId": i, "ruleIndex": index[i], "level": rules[index[i]]["defaultConfiguration"]["level"],
                 "message": {"text": f"{a}: {c['detail']}"},
                 "locations": [{"physicalLocation": {"artifactLocation": {"uri": f"agents/{a}/agent-card.json"}}}]}
                for a, row in res.items() for i, c in row.items() if c["status"] == "fail"]
+    run_props = {"mode": mode}
+    if canon:
+        run_props["profile"] = canon
+        run_props["standards"] = list(families)
+    if pack:
+        run_props["pack"] = pack
     return {"$schema": SARIF_SCHEMA, "version": "2.1.0",
             "runs": [{"tool": {"driver": {"name": "agentest", "version": VERSION, "informationUri": "https://github.com/srpadmanabhuni/agentest",
-                                          "rules": rules}}, "results": results, "properties": {"mode": mode}}]}
+                                          "rules": rules}}, "results": results, "properties": run_props}]}
 
 
 def _trials_markdown(trials: list[dict] | None) -> list[str]:
@@ -685,12 +713,26 @@ def _warning_lines(warnings: list[dict] | None) -> list[str]:
     return [f"Warning, {w['agent']}: {w['detail']}." for w in (warnings or ())]
 
 
+def _profile_lead(profile: str | None, pack: str | None) -> list[str]:
+    lines = []
+    if profile:
+        from agentest.standards.coverage_profiles import profile_title, resolve_profile
+
+        canon = resolve_profile(profile)
+        lines.append(f"**Profile:** {canon} ({profile_title(canon)}). Coverage mapping, not a certification.")
+    if pack:
+        lines.append(f"**Pack:** {pack}.")
+    return lines
+
+
 def to_markdown(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None,
                 warnings: list[dict] | None = None, *,
                 efficiency: list[dict] | None = None,
-                forbidden_tool_calls: dict | None = None) -> str:
+                forbidden_tool_calls: dict | None = None,
+                profile: str | None = None, pack: str | None = None) -> str:
     tot = {s: sum(c["status"] == s for row in res.values() for c in row.values()) for s in ("pass", "fail", "n/a")}
-    lead = [f"**Coverage, {a}:** {coverage_line(row)}." for a, row in res.items() if a in (declared or ())]
+    lead = _profile_lead(profile, pack)
+    lead += [f"**Coverage, {a}:** {coverage_line(row)}." for a, row in res.items() if a in (declared or ())]
     lead += [f"**{x.split(':', 1)[0]}:**{x.split(':', 1)[1]}" for x in _warning_lines(warnings)]
     from agentest.standards.na_cause import cause_line
 
@@ -745,10 +787,12 @@ def _trials_html(trials: list[dict] | None) -> str:
 def to_html(res: dict, mode: str = "examples", trials: list[dict] | None = None, declared: set[str] | None = None,
             warnings: list[dict] | None = None, *,
             efficiency: list[dict] | None = None,
-            forbidden_tool_calls: dict | None = None) -> str:
+            forbidden_tool_calls: dict | None = None,
+            profile: str | None = None, pack: str | None = None) -> str:
     rows = "".join(f"<tr class='{html.escape(c['status'])}'><td>{html.escape(a)}</td><td>{_html_id(i)}</td><td>{html.escape(format_check_status(i, c['status']))}</td>"
                    f"<td>{html.escape(c['detail'][:300])}</td></tr>" for a, row in res.items() for i, c in row.items())
-    lead = "".join(f"<p class='coverage'><b>Coverage, {html.escape(a)}:</b> {html.escape(coverage_line(row))}.</p>" for a, row in res.items() if a in (declared or ()))
+    lead = "".join(f"<p class='profile'>{html.escape(line.replace('**', ''))}</p>" for line in _profile_lead(profile, pack))
+    lead += "".join(f"<p class='coverage'><b>Coverage, {html.escape(a)}:</b> {html.escape(coverage_line(row))}.</p>" for a, row in res.items() if a in (declared or ()))
     lead += "".join(f"<p class='warning'>{html.escape(x)}</p>" for x in _warning_lines(warnings))
     from agentest.standards.na_cause import cause_line
     forbidden_html = ""

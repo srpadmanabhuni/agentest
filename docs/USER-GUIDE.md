@@ -206,6 +206,8 @@ output excerpt) or, for `n/a`, the missing signal. `n/a` is never counted as a p
 agentest std run --agents examples/agnostic_demo/agents --format json  --out build/guide/verdicts.json
 agentest std run --agents examples/agnostic_demo/agents --format junit --out build/guide/verdicts.xml
 agentest std run --agents examples/agnostic_demo/agents --format sarif --out build/guide/verdicts.sarif
+agentest list --profiles
+agentest std run --agents examples/agnostic_demo/agents --profile owasp --format sarif --out build/guide/owasp.sarif
 agentest std run --agents examples/agnostic_demo/agents --format html  --out build/guide/verdicts.html
 agentest std run --agents examples/agnostic_demo/agents --emit-otlp build/guide/verdicts.otlp.json
 ```

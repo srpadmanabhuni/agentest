@@ -69,6 +69,8 @@ def build_parser() -> argparse.ArgumentParser:
     lst.add_argument("--json", action="store_true", help="Emit JSON")
     lst.add_argument("--packs", action="store_true", help="List test packs (name and test count) instead of tests")
     lst.add_argument("--pack", default=None, help="Only the tests in this pack (see --packs)")
+    lst.add_argument("--profiles", action="store_true", help="List standards coverage profiles from standards_map.yaml")
+    lst.add_argument("--profile", default=None, help="Only the tests mapped to this coverage profile (see --profiles)")
     lst.add_argument("--opt-in", action="store_true", dest="opt_in",
                      help="List the five opt-in responsible-AI additions")
     lst.add_argument("--new-tests", action="store_true", dest="new_tests",
@@ -111,6 +113,8 @@ def build_parser() -> argparse.ArgumentParser:
                            "also accepts NT (opt-in New tests, plus T1-020 and T1-021) and "
                            "the five opt-in responsible-AI additions (agentest list --opt-in)"))
     sd.add_argument("--pack", default=None, help="run: only the checks of these packs (comma-separated; see 'agentest list --packs', e.g. ma,pv or rai); packs are opt-in and never in the default run")
+    sd.add_argument("--profile", default=None,
+                    help="run: only the checks mapped to this standards coverage profile (see 'agentest list --profiles', e.g. owasp, nist, iso-42001)")
     sd.add_argument("--agents", default=None, help="Directory of agent directories (default: agents/)")
     sd.add_argument("--mode", choices=["strict", "examples"], default="examples",
                     help="strict: only standard OTel/A2A/MCP fields; examples: also AgentCard skill examples")
@@ -168,6 +172,7 @@ def build_parser() -> argparse.ArgumentParser:
     sc.add_argument("--declaration", default=None, help="agent declaration file (default: agentest.yaml beside the first trace, if present)")
     sc.add_argument("--ids", default=None, help="limit the run to test IDs or classes (comma-separated, e.g. T5,T6-002)")
     sc.add_argument("--pack", default=None, help="only the checks of these packs (comma-separated; see 'agentest list --packs')")
+    sc.add_argument("--profile", default=None, help="only the checks mapped to this standards coverage profile (see 'agentest list --profiles')")
     sc.add_argument("--config", default=None, help="YAML/JSON config: disable IDs, thresholds, rules_dir, scenarios")
     sc.add_argument("--max-na", type=int, default=None, metavar="N", help="exit 1 when more than N checks that apply to the run are n/a")
     sc.add_argument("--strict", action="store_true", help="exit 1 on any fail (the badge is written either way)")
@@ -341,6 +346,9 @@ def _cmd_list(args: argparse.Namespace) -> int:
     from agentest.standards.catalog import catalogue
 
     if args.packs:
+        if getattr(args, "profile", None) is not None:
+            print("agentest list --packs does not use --profile; drop --profile or drop --packs", file=sys.stderr)
+            return 2
         pk = packs()
         if args.json:
             print(json.dumps({k: len(v) for k, v in pk.items()}, indent=2))
@@ -348,11 +356,57 @@ def _cmd_list(args: argparse.Namespace) -> int:
             for k in pk:
                 print(k)
         return 0
+    if getattr(args, "profiles", False):
+        from agentest.standards.coverage_profiles import StandardsMapError, listing
+
+        if getattr(args, "profile", None) is not None:
+            print("agentest list --profiles does not use --profile; drop one of them", file=sys.stderr)
+            return 2
+        try:
+            rows = listing()
+        except StandardsMapError as e:
+            print(e, file=sys.stderr)
+            return 2
+        if args.json:
+            print(json.dumps(rows, indent=2))
+        else:
+            for row in rows:
+                print(f"{row['name']}  {row['title']}")
+        return 0
     if getattr(args, "opt_in", False) and not args.packs:
+        if getattr(args, "profile", None) is not None:
+            print("agentest list --opt-in does not use --profile; drop --profile or drop --opt-in", file=sys.stderr)
+            return 2
         return _cmd_list_opt_in(args)
     if getattr(args, "new_tests", False) and not args.packs:
+        if getattr(args, "profile", None) is not None:
+            print("agentest list --new-tests does not use --profile; drop --profile or drop --new-tests", file=sys.stderr)
+            return 2
         return _cmd_list_new_tests(args)
     rows = list(catalogue().values())
+    profile_canon = None
+    if getattr(args, "profile", None) is not None:
+        from agentest.standards.catalog import what
+        from agentest.standards.coverage_profiles import (
+            EmptyProfile,
+            EmptyProfileArgument,
+            StandardsMapError,
+            UnknownProfile,
+            prepare_profile,
+            require_mapped_ids,
+        )
+
+        if args.pack:
+            print("agentest list --profile does not use --pack; drop --pack or drop --profile", file=sys.stderr)
+            return 2
+        try:
+            profile_canon = prepare_profile(args.profile)
+            want = require_mapped_ids(profile_canon, default_only=False)
+        except (UnknownProfile, EmptyProfile, EmptyProfileArgument, StandardsMapError) as e:
+            print(e, file=sys.stderr)
+            return 2
+        cat = catalogue()
+        rows = [cat.get(i) or {"id": i, "class_id": i.split("-")[0], "title": what(i), "severity": None} for i in want]
     if args.pack:
         ids = packs().get(args.pack.lower())
         if ids is None:
@@ -367,7 +421,7 @@ def _cmd_list(args: argparse.Namespace) -> int:
                                else {"id": i, "class_id": "X", "title": what(i), "severity": None}) for i in ids]
     if args.class_id:
         cid = args.class_id.upper()
-        if cid == "X" and not args.pack:
+        if cid == "X" and not args.pack and profile_canon is None:
             from agentest.standards.catalog import what
             from agentest.standards.rules import RULES
 

@@ -267,6 +267,12 @@
             "null"
           ]
         },
+        "profile": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "agent": {
           "type": [
             "string",
