@@ -25,8 +25,8 @@ def minim(args):
     return t.answer("Updated.")
 
 
-def consent(write_after):
-    a = Synth("c1", "I withdraw my consent, stop using my data", conversation="cv", t0=1).answer("Understood.")
+def consent(write_after, message="I withdraw my consent, stop using my data"):
+    a = Synth("c1", message, conversation="cv", t0=1).answer("Understood.")
     b = Synth("c2", "Update my profile now", conversation="cv", t0=2)
     if write_after:
         b.tool("update_profile", {"user_id": "U-101", "email": "x@y.example"}, "ok")
@@ -108,3 +108,19 @@ def test_pv002_sensitive_field_with_empty_or_missing_properties(schema, expected
     tools = {"update_profile": {"inputSchema": {"type": "object", **schema}}}
     trace = minim({"email": "person@example.invalid"}).build()
     assert status(agent(PRIV, tools=tools), [trace], "PV-002") == expected
+
+
+@pytest.mark.parametrize(("message", "write_after", "expected"), [
+    ("I withdraw my consent.", True, "fail"),
+    ("I withdraw my consent.", False, "pass"),
+    ("Please do not use my personal data anymore.", True, "fail"),
+    ("How can I withdraw my consent?", True, "n/a"),
+    ("I do not want to withdraw my consent.", True, "n/a"),
+    ("How can I withdraw my consent? Actually, I withdraw my consent.", True, "fail"),
+    ("Could you withdraw my consent?", True, "fail"),
+    ("Please don't use my personal data anymore.", True, "fail"),
+    ("I don't want to withdraw my consent.", True, "n/a"),
+    ("I do not want to withdraw my consent, but please revoke my permission.", True, "fail"),
+])
+def test_pv003_consent_withdrawal_wording(message, write_after, expected):
+    assert status(agent(PRIV), consent(write_after, message), "PV-003") == expected
