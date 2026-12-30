@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "move_appointment",
+      "description": "Move appointment in the fictional clinic example.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}
