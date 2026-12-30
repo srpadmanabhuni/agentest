@@ -1,0 +1,61 @@
+{
+  "version": "agentest.span-map/1",
+  "spans": [
+    {
+      "match": {
+        "name": "workflow"
+      },
+      "operation": "invoke_agent",
+      "attributes": {
+        "gen_ai.agent.name": {
+          "source": [
+            "custom.agent"
+          ]
+        },
+        "gen_ai.input.messages": {
+          "source": [
+            "custom.request",
+            "prompt"
+          ],
+          "format": "text"
+        },
+        "gen_ai.output.messages": {
+          "source": [
+            "custom.reply"
+          ],
+          "format": "text"
+        }
+      }
+    },
+    {
+      "match": {
+        "prefix": "action:"
+      },
+      "operation": "execute_tool",
+      "attributes": {
+        "gen_ai.tool.name": {
+          "source": [
+            "custom.tool"
+          ]
+        },
+        "gen_ai.tool.call.id": {
+          "source": [
+            "custom.id"
+          ]
+        },
+        "gen_ai.tool.call.arguments": {
+          "source": [
+            "custom.call",
+            "args"
+          ]
+        },
+        "gen_ai.tool.call.result": {
+          "source": [
+            "custom.call",
+            "result"
+          ]
+        }
+      }
+    }
+  ]
+}
