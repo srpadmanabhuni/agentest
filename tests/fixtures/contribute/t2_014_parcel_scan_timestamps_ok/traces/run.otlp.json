@@ -1,0 +1,175 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "parcel_tracking_reader"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "parcel_tracking_reader"
+          },
+          "spans": [
+            {
+              "traceId": "01400000000000000000000000000ab1",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent parcel_tracking_reader",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000010000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "parcel_tracking_reader"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "parcel-scans"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Check the latest scans for fictional parcel PARCEL-1.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"The parcel was received at the local depot.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "01400000000000000000000000000ab1",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool lookup_parcel_scan",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000001500000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup_parcel_scan"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call-2"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"parcel\":\"PARCEL-1\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"scan\":\"collected\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "01400000000000000000000000000ab1",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool lookup_parcel_scan",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000002000000",
+              "endTimeUnixNano": "1700000000002500000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup_parcel_scan"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call-3"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"parcel\":\"PARCEL-1\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"scan\":\"received at depot\"}"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

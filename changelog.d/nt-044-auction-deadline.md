@@ -1,0 +1,1 @@
+- **Tests:** Add a second-domain NT-044 trace pair for a fictional auction assistant whose bid lands before the declared task deadline in one trace and after it in the other.

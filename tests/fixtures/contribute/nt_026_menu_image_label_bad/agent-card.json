@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "fictional_menu_poster",
+  "description": "Fictional restaurant helper for drafting menu-poster metadata.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/fictional-menu-poster",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "draft-menu-poster",
+      "name": "Draft menu-poster metadata",
+      "description": "Describe a fictional generated restaurant menu poster.",
+      "tags": [
+        "menu"
+      ],
+      "examples": [
+        "Draft a fictional Paper Kettle menu-poster record."
+      ]
+    }
+  ]
+}

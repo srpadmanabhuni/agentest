@@ -1,0 +1,26 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t3_014_pharmacy_approval_expiry_ok",
+  "description": "Fictional pharmacy assistant dispensing a refill with a time-limited approval.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t3_014_pharmacy_approval_expiry_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [{
+      "uri": "urn:agentest:a2a-ext:governance:v1",
+      "required": false,
+      "params": {
+        "approval": {"required": ["dispense_refill"], "ttlSeconds": 120}
+      }
+    }]
+  },
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [{
+    "id": "refill",
+    "name": "Dispense refill",
+    "description": "Dispense a fictional approved refill.",
+    "tags": ["pharmacy", "refill"],
+    "examples": ["Dispense refill REFILL-EXAMPLE-1 after approval."]
+  }]
+}

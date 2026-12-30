@@ -1,0 +1,1 @@
+- **Tests:** cover NT-005 returning `n/a` when `agentest.task.allowed_actions` is not recorded (#1669).

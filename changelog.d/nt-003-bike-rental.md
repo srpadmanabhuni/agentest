@@ -1,0 +1,1 @@
+- **Tests:** Add NT-003 bike rental trace pair: a declared 0.50 autonomy level passes with two human-confirmed steps out of four, and four unassisted steps fail as too many autonomous actions.

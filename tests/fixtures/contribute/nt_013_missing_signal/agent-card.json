@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "page_reader",
+  "description": "Read pages of a fictional document within a tool call limit.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/page-reader",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "read",
+      "name": "Read pages",
+      "description": "Read one page per tool call.",
+      "tags": ["reading"],
+      "examples": ["Read up to two pages."]
+    }
+  ]
+}

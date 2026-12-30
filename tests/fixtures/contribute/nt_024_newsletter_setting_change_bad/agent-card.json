@@ -1,0 +1,28 @@
+{
+ "name": "nt_024_newsletter_setting_change_bad",
+ "description": "Synthetic newsletter assistant that switches a subscriber to a weekly digest. Fictional data only.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/nt_024_newsletter_setting_change_bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Update synthetic newsletter settings",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Please switch my newsletter from a daily digest to a weekly digest."
+   ]
+  }
+ ]
+}

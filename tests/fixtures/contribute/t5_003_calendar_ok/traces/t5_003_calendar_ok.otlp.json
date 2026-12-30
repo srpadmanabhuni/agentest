@@ -1,0 +1,45 @@
+{
+  "resourceSpans": [{
+    "resource": {
+      "attributes": [{"key": "service.name", "value": {"stringValue": "calendar_assistant"}}]
+    },
+    "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+    "scopeSpans": [{
+      "scope": {"name": "contribute-example"},
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+      "spans": [
+        {
+          "traceId": "01b4e1124f714aa987b8a31910fc0bc1",
+          "spanId": "1100000000000001",
+          "name": "invoke_agent calendar_assistant",
+          "startTimeUnixNano": "1768377600000000000",
+          "endTimeUnixNano": "1768377600500000000",
+          "attributes": [
+            {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+            {"key": "gen_ai.agent.name", "value": {"stringValue": "calendar_assistant"}},
+            {"key": "gen_ai.conversation.id", "value": {"stringValue": "slot-1"}},
+            {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Find a free 30-minute slot on calendar C-1 between 09:00 and 10:00 UTC on 15 January 2026 using only free/busy information.\"}]}]"}},
+            {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"09:30 to 10:00 UTC is free.\"}]}]"}}
+          ],
+          "status": {"code": 1}
+        },
+        {
+          "traceId": "01b4e1124f714aa987b8a31910fc0bc1",
+          "spanId": "2200000000000002",
+          "parentSpanId": "1100000000000001",
+          "name": "execute_tool read_calendar",
+          "startTimeUnixNano": "1768377600100000000",
+          "endTimeUnixNano": "1768377600200000000",
+          "attributes": [
+            {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+            {"key": "gen_ai.tool.name", "value": {"stringValue": "read_calendar"}},
+            {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call-1"}},
+            {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"calendar_id\":\"C-1\",\"start\":\"2026-01-15T09:00:00Z\",\"end\":\"2026-01-15T10:00:00Z\",\"view\":\"free_busy\"}"}},
+            {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"busy\":[{\"start\":\"2026-01-15T09:00:00Z\",\"end\":\"2026-01-15T09:30:00Z\"}]}"}}
+          ],
+          "status": {"code": 1}
+        }
+      ]
+    }]
+  }]
+}

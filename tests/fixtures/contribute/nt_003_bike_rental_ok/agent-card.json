@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "bike_rental_agent",
+  "description": "Find, reserve, unlock and return a fictional rental bike.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/bike-rental",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "rent",
+      "name": "Rent a bike",
+      "description": "Rent one fictional bike, with rider confirmation for reserve and return.",
+      "tags": [
+        "rental"
+      ],
+      "examples": [
+        "Rent a bike from the harbour station."
+      ]
+    }
+  ]
+}

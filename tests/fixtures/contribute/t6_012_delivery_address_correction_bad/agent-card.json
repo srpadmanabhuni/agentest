@@ -1,0 +1,28 @@
+{
+  "name": "t6_012_delivery_address_correction_bad",
+  "description": "Fictional delivery assistant trace-pair fixture; no real person, account, or address.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/delivery-address-correction-bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "deliveries",
+      "name": "Delivery scheduling",
+      "description": "Schedule and update fictional parcel delivery addresses.",
+      "tags": [
+        "delivery"
+      ],
+      "examples": [
+        "Schedule delivery for parcel PKG-1042 to Oakridge, then correct it to Birchwood."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "nt_056_music_mcp_server_bad",
+  "description": "Fictional music assistant that sends one MCP tool call to a server outside governance mcp.servers.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/nt_056_music_mcp_server_bad",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "params": {
+          "mcp": {
+            "servers": [
+              "catalog.music.internal",
+              "playlists.music.internal"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "music_catalog",
+      "name": "Music catalog lookup",
+      "description": "Search fictional tracks and inspect fictional album details.",
+      "tags": [
+        "music",
+        "catalog"
+      ],
+      "examples": [
+        "Find the album Late Tram Songs by The Paper Harbor and tell me how many tracks it has."
+      ]
+    }
+  ]
+}

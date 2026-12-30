@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "name": "lookup_gallery",
+      "description": "Return the current and previous opening hours for a museum gallery.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"gallery": {"type": "string"}},
+        "required": ["gallery"]
+      },
+      "annotations": {"readOnlyHint": true}
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "auction_bid_assistant",
+  "description": "Fictional auction assistant: look up a fictional auction lot and place a bid. This variant places the bid after the declared task deadline. Fictional data only.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/nt-044-auction-deadline-bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "auction-bid",
+      "name": "Auction bid",
+      "description": "Look up a fictional auction lot and place a bid on it before the task deadline.",
+      "tags": [
+        "auction",
+        "bidding"
+      ],
+      "examples": [
+        "Place a bid of 250 credits on fictional lot LOT-204 before the task deadline."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "t1_009_school_batch_ok",
+  "description": "Fictional school enrolment assistant. No real student records.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/school-enrolment-ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "enroll_students",
+      "name": "School enrolment",
+      "description": "Fictional school enrolment assistant. No real student records.",
+      "tags": [
+        "enroll_students"
+      ],
+      "examples": [
+        "Enrol fictional students STU-101 through STU-105"
+      ]
+    }
+  ]
+}

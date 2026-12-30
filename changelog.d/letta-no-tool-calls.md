@@ -1,0 +1,1 @@
+- **Adapters:** add a Letta offline example covering a run with no tool calls (`examples/letta_import/native/no_tool_calls.jsonl`) alongside a run calling `lookup_catalog`.

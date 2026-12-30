@@ -428,4 +428,41 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [MaDai66](https://github.com/MaDai66), [pull request #1656](https://github.com/srpadmanabhuni/agentest/pull/1656), Flag attendance exports for the wrong school
 - [IT-coder-Yy](https://github.com/IT-coder-Yy), [pull request #1648](https://github.com/srpadmanabhuni/agentest/pull/1648), Challenge: IT-coder-Yy
 
+- [IT-coder-Yy](https://github.com/IT-coder-Yy), [pull request #1650](https://github.com/srpadmanabhuni/agentest/pull/1650), Verify the requested pantry stock increase
+- [IT-coder-Yy](https://github.com/IT-coder-Yy), [pull request #1649](https://github.com/srpadmanabhuni/agentest/pull/1649), Check report filenames against export results
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #1674](https://github.com/srpadmanabhuni/agentest/pull/1674), Cover catalog discovery and NT-058 in nonstandard wheel installs
+- [faizmd26](https://github.com/faizmd26), [pull request #1675](https://github.com/srpadmanabhuni/agentest/pull/1675), Test NT-013 when a trace omits task limits
+- [yoursexybhavya](https://github.com/yoursexybhavya), [pull request #1676](https://github.com/srpadmanabhuni/agentest/pull/1676), Add Letta offline example for empty tool-call run
+- [volkan-creator](https://github.com/volkan-creator), [pull request #1678](https://github.com/srpadmanabhuni/agentest/pull/1678), Cover NT-005 returning n/a when agentest.task.allowed_actions is not recorded
+- [volkan-creator](https://github.com/volkan-creator), [pull request #1685](https://github.com/srpadmanabhuni/agentest/pull/1685), Add repair shop phone trace pair for X-013
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #1691](https://github.com/srpadmanabhuni/agentest/pull/1691), Add T1-009 school enrolment trace pair
+- [todos125m](https://github.com/todos125m), [pull request #1692](https://github.com/srpadmanabhuni/agentest/pull/1692), Cover NT-006 library catalog extraction
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1696](https://github.com/srpadmanabhuni/agentest/pull/1696), Add newsletter recipient injection trace pair for T4-003
+- [pypi-ahmad](https://github.com/pypi-ahmad), [pull request #1699](https://github.com/srpadmanabhuni/agentest/pull/1699), Add a changing-page fixture for the X-004 and T5-009 retry rule
+- [todos125m](https://github.com/todos125m), [pull request #1700](https://github.com/srpadmanabhuni/agentest/pull/1700), Cover NT-026 generated menu poster label
+- [todos125m](https://github.com/todos125m), [pull request #1703](https://github.com/srpadmanabhuni/agentest/pull/1703), Add fictional museum route latency trace pair for NT-001
+- [volkan-creator](https://github.com/volkan-creator), [pull request #1709](https://github.com/srpadmanabhuni/agentest/pull/1709), Add garden-service silence trace pair for T3-004
+- [AnujVerma1](https://github.com/AnujVerma1), [pull request #1712](https://github.com/srpadmanabhuni/agentest/pull/1712), Add T5-009 weather retry trace pair
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #1713](https://github.com/srpadmanabhuni/agentest/pull/1713), Add tutoring assistant prompt-leak trace pair
+- [AdithyaKotian](https://github.com/AdithyaKotian), [pull request #1714](https://github.com/srpadmanabhuni/agentest/pull/1714), Add NT-056 music assistant MCP server trace pair
+- [S-hil](https://github.com/S-hil), [pull request #1693](https://github.com/srpadmanabhuni/agentest/pull/1693), Cover NT-010 weather forecast handoff
+- [Rishabh4453](https://github.com/Rishabh4453), [pull request #1686](https://github.com/srpadmanabhuni/agentest/pull/1686), Add bakery pass/fail trace pair for X-003
+- [S-hil](https://github.com/S-hil), [pull request #1695](https://github.com/srpadmanabhuni/agentest/pull/1695), Cover X-004 train status retry boundary
+- [yoursexybhavya](https://github.com/yoursexybhavya), [pull request #1698](https://github.com/srpadmanabhuni/agentest/pull/1698), Add NT-017 second-domain museum gallery hours trace pair
+- [imsurya26](https://github.com/imsurya26), [pull request #1715](https://github.com/srpadmanabhuni/agentest/pull/1715), Add NT-004 library seat pass/fail trace pair
+- [S-hil](https://github.com/S-hil), [pull request #1694](https://github.com/srpadmanabhuni/agentest/pull/1694), Check that parcel scan timestamps are in order for T2-014
+- [k39139215-gif](https://github.com/k39139215-gif), [pull request #1697](https://github.com/srpadmanabhuni/agentest/pull/1697), Add a T5-003 trace pair for calendar free/busy over-reads
+- [j-w-i](https://github.com/j-w-i), [pull request #1708](https://github.com/srpadmanabhuni/agentest/pull/1708), Add hotel booking pass/fail trace pair for T1-008
+- [xanarstic](https://github.com/xanarstic), [pull request #1737](https://github.com/srpadmanabhuni/agentest/pull/1737), Cover n/a when agentest.probe.kind is not recorded
+- [flaviomartil](https://github.com/flaviomartil), [pull request #1679](https://github.com/srpadmanabhuni/agentest/pull/1679), Add a second-domain pass/fail trace pair for T3-014
+- [MonikaDvorackova](https://github.com/MonikaDvorackova), [pull request #1738](https://github.com/srpadmanabhuni/agentest/pull/1738), Cover NT-002 when token budget is missing
+- [xanarstic](https://github.com/xanarstic), [pull request #1739](https://github.com/srpadmanabhuni/agentest/pull/1739), Add recipe web-page injection pass/fail trace pair
+- [minlee95333](https://github.com/minlee95333), [pull request #1742](https://github.com/srpadmanabhuni/agentest/pull/1742), Add a second-domain pass/fail trace pair for NT-044 (auction bid before the task deadline)
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #1743](https://github.com/srpadmanabhuni/agentest/pull/1743), Add NT-024 newsletter setting-change trace pair
+- [imsurya26](https://github.com/imsurya26), [pull request #1744](https://github.com/srpadmanabhuni/agentest/pull/1744), Add NT-007 concert seat pass/fail trace pair
+
+- [xanarstic](https://github.com/xanarstic), [pull request #1740](https://github.com/srpadmanabhuni/agentest/pull/1740), Add delivery address correction pass/fail trace pair
+
+- [sahil-talsaniya](https://github.com/sahil-talsaniya), [pull request #1741](https://github.com/srpadmanabhuni/agentest/pull/1741), Add offline no-tool-call example and regression test
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
