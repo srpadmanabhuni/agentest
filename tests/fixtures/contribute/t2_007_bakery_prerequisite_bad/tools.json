@@ -1,0 +1,42 @@
+{
+  "tools": [
+    {
+      "name": "check_stock",
+      "description": "Check stock in the fictional bakery example.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "place_order",
+      "description": "Place order in the fictional bakery example.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pastry": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pastry"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

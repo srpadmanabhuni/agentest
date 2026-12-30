@@ -1,0 +1,29 @@
+{
+  "name": "t2_007_bakery_prerequisite_ok",
+  "description": "Synthetic bakery prerequisite example.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t2_007_bakery_prerequisite_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "prerequisites": {
+            "place_order": [
+              "check_stock"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}
