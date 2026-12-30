@@ -1,0 +1,46 @@
+{
+  "tools": [
+    {
+      "name": "get_lot_details",
+      "description": "Look up the current state of a fictional auction lot.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lot_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "lot_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "place_bid",
+      "description": "Place a bid on a fictional auction lot.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lot_id": {
+            "type": "string"
+          },
+          "bid_credits": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "lot_id",
+          "bid_credits"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
