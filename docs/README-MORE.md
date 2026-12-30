@@ -838,6 +838,9 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
     <tr>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/sahil-talsaniya"><img src="https://github.com/sahil-talsaniya.png?size=100" width="100px;" alt="sahil-talsaniya"/><br /><sub><b>sahil-talsaniya</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1741" title="Add offline no-tool-call example and regression test">⚠️</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/decollibus10"><img src="https://github.com/decollibus10.png?size=100" width="100px;" alt="decollibus10"/><br /><sub><b>decollibus10</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1688" title="Add NT-003 bike-rental autonomy trace pair">⚠️</a></td>
+    </tr>
   </tbody>
 </table>
 <!-- markdownlint-restore -->
