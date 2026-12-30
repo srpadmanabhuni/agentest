@@ -126,7 +126,12 @@ def _otlp_agent(args):
 
     from agentest.standards import metadata
     from agentest.standards.otel import from_otlp, read_otlp_file
+    from agentest.standards.span_mapping import SpanMappingError, load_mapping
 
+    try:
+        span_map = load_mapping(args.span_map) if getattr(args, "span_map", None) is not None else None
+    except SpanMappingError as e:
+        raise StdInputError(str(e)) from None
     root = Path(tempfile.mkdtemp(prefix="agentest-otlp-"))
     d = root / "otlp_agent"
     d.mkdir()
@@ -152,7 +157,7 @@ def _otlp_agent(args):
                               "(or agentest import). For a framework log, use agentest std import --dialect.", file=sys.stderr)
                 for doc in docs:
                     try:
-                        from_otlp(doc)
+                        from_otlp(doc, span_map)
                     except (AttributeError, TypeError, KeyError, ValueError, IndexError) as e:
                         raise StdInputError(f"{src} holds a span this reader cannot read ({type(e).__name__}: {str(e)[:120]})") from None
         if args.card:
@@ -173,7 +178,9 @@ def _otlp_agent(args):
             except declaration.DeclarationError as e:
                 raise StdInputError(str(e)) from None
             shutil.copy(src, d / declaration.FILENAME)
-        return {"otlp_agent": metadata.load(d)}
+        agent = metadata.load(d)
+        agent.span_map = span_map
+        return {"otlp_agent": agent}
     except Exception:
         shutil.rmtree(root, ignore_errors=True)
         raise
@@ -383,6 +390,11 @@ def _run_exit_code(args, res) -> int:
 def cmd_std(args) -> int:
     from agentest.standards import ext, inputs, metadata, reports, runner
 
+    if getattr(args, "span_map", None) is not None and (
+        args.action != "run" or not getattr(args, "otlp", None) or getattr(args, "from_source", None)
+    ):
+        print("std --span-map works only with run --otlp FILES")
+        return 2
     global _RUN_ID, _STARTED_AT
     _RUN_ID, _STARTED_AT = reports.new_run_id(), reports.iso_now()
 

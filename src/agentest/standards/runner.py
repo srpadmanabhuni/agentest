@@ -31,7 +31,7 @@ def otlp_docs(a: Agent) -> list[dict]:
 
 def runs(a: Agent) -> list[Run]:
     # Round-trip through OTLP/JSON text: rules only ever see what an OTel collector would see.
-    return [from_otlp(json.loads(json.dumps(d))) for d in otlp_docs(a)]
+    return [from_otlp(json.loads(json.dumps(d)), getattr(a, "span_map", None)) for d in otlp_docs(a)]
 
 
 def run_all(agents: dict[str, Agent] | None = None, mode: str = "examples", ids: list[str] | None = None) -> dict[str, dict[str, R]]:
