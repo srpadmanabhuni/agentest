@@ -192,13 +192,17 @@ def test_fresh_venv_from_the_built_wheel(tmp_path, refill_install):
     assert "| [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | social#0: claims success |" in md.stdout, md.stdout
 
 
-def _refill_policy(python, cwd, env):
+def _refill_policy(python, cwd, env, *, missing_row=False):
     """Read both CLI contracts in fresh processes. Catalog IDs are set at import time."""
     def run(*args):
         return subprocess.run([python, "-m", "agentest", *args], cwd=cwd, env=env, capture_output=True, text=True, timeout=60)
 
     args = ("std", "run", "--agents", str(PACKED), "--agent", "refill_bot", "--format", "json", "--strict")
     default = run(*args)
+    if missing_row:
+        assert "Incomplete Agentest catalog: missing NT-058" in default.stderr
+    else:
+        assert "Incomplete Agentest catalog" not in default.stderr
     checks = {r["id"]: r["status"] for r in json.loads(default.stdout)["results"]}
     explicit = run(*args, "--ids", "NT-058")
     [row] = json.loads(explicit.stdout)["results"]
@@ -247,11 +251,17 @@ def refill_policies(refill_install, tmp_path_factory):
             removed += len(lines) - len(kept)
             fragment.write_bytes(b"".join(kept))
     assert removed == 1
+    # Policy recovery alone could hide a missed --target install.
+    probe = subprocess.run(
+        [python, "-c", "from agentest.paths import root; print(root())"],
+        cwd=tmp, env=env, capture_output=True, text=True, check=True, timeout=60,
+    )
+    assert Path(probe.stdout.strip()).resolve() == root.resolve()
     return {
         "venv": standard,
         "target": _refill_policy(python, tmp, env),
         "explicit_root": _refill_policy(python, tmp, dict(env, AGENTEST_ROOT=str(root))),
-        "missing_row": _refill_policy(python, tmp, dict(env, AGENTEST_ROOT=str(partial))),
+        "missing_row": _refill_policy(python, tmp, dict(env, AGENTEST_ROOT=str(partial)), missing_row=True),
     }
 
 
@@ -265,17 +275,13 @@ def test_refill_catalog_controls(refill_policies):
         assert policy["user_rule"] == "pass", layout
         assert baseline["defaults"] <= policy["defaults"], layout
         assert policy["explicit"][:2] == ("NT-058", "fail"), layout
-    assert refill_policies["missing_row"]["defaults"] - baseline["defaults"] <= {"NT-058"}
 
 
-# Refs #1659. Run with --runxfail to see the regressions. Remove each mark with its fix.
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1659: opt-in checks enter the default set")
 @pytest.mark.parametrize("layout", ["target", "missing_row"])
 def test_refill_default_membership(refill_policies, layout):
     assert refill_policies[layout]["defaults"] == refill_policies["venv"]["defaults"]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1659: NT-058 loses its warning level and blocks the run")
 @pytest.mark.parametrize("layout", ["target", "missing_row"])
 def test_refill_warning_level_and_exit(refill_policies, layout):
     policy = refill_policies[layout]

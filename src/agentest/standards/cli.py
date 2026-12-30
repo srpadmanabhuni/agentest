@@ -34,16 +34,13 @@ def restrict_ids(res: dict, ags: dict, ids: str, mode: str) -> dict:
     check outside the selection is dropped. Unknown ids raise ``UnknownTestIds``.
     """
     from agentest.standards import runner
-    from agentest.standards.catalog import ALL_IDS, ANNOTATION_IDS, DEFAULT_IDS, EXPERIMENTAL_IDS, NEW_TEST_IDS, RAI_ADDITION_IDS
-    from agentest.standards.rules import RULES
-
-    default_ids = set(DEFAULT_IDS) | {k for k in RULES if k not in ALL_IDS and k not in RAI_ADDITION_IDS and k not in NEW_TEST_IDS and k not in EXPERIMENTAL_IDS}
+    from agentest.standards.catalog import ANNOTATION_IDS, EXPERIMENTAL_IDS, OPT_IN_X_IDS
     from agentest.standards.packs import pack_rules
+    from agentest.standards.rules import OPT_IN_ADDITIONS, default_rule_ids
 
-    pack_ids = set(pack_rules())  # opt-in extension packs (MA, PV, RT, BF, EX, DL): never in the default run
-    from agentest.standards.catalog import OPT_IN_X_IDS
-
-    known = default_ids | set(EXPERIMENTAL_IDS) | set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | set(ANNOTATION_IDS) | set(OPT_IN_X_IDS) | pack_ids
+    default_ids = set(default_rule_ids())
+    opt_in = OPT_IN_ADDITIONS.union(ANNOTATION_IDS, OPT_IN_X_IDS, EXPERIMENTAL_IDS, pack_rules())
+    known = default_ids | opt_in
     classes = {f"T{i}" for i in range(1, 8)} | {"X"}
     from agentest.standards.aliases import resolve_selection
 
@@ -51,7 +48,7 @@ def restrict_ids(res: dict, ags: dict, ids: str, mode: str) -> dict:
     want, unknown = set(), []
     for item in (x.strip() for x in ids.split(",") if x.strip()):
         if item == "NT":
-            want.update(NEW_TEST_IDS)  # every opt-in New test
+            want.update(i for i in OPT_IN_ADDITIONS if i.startswith("NT-"))
             try:
                 from agentest.standards.new_tests.b3 import PHASE1_SHIPPED
             except ImportError:
@@ -67,9 +64,9 @@ def restrict_ids(res: dict, ags: dict, ids: str, mode: str) -> dict:
     unknown = sorted(set(unknown))
     if unknown:
         raise UnknownTestIds(unknown)
-    rai_want = sorted(want & (set(RAI_ADDITION_IDS) | set(NEW_TEST_IDS) | set(ANNOTATION_IDS) | set(OPT_IN_X_IDS) | set(EXPERIMENTAL_IDS) | pack_ids))
-    if rai_want:
-        extra = runner.to_json(runner.run_all(ags, mode=mode, ids=rai_want))
+    selected = sorted(want & opt_in)
+    if selected:
+        extra = runner.to_json(runner.run_all(ags, mode=mode, ids=selected))
         for k, row in extra.items():
             res.setdefault(k, {}).update(row)
     return {k: {i: c for i, c in row.items() if i in want} for k, row in res.items()}
