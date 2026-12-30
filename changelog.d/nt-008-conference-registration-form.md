@@ -1,0 +1,1 @@
+- **Tests:** Add a pass/fail trace pair for `NT-008` covering the requested attendance mode on a conference registration form (#1724).
