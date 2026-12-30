@@ -189,8 +189,10 @@ def _action_words(c, name: str) -> set[str]:
 
 def _acts(c, r: Run) -> list[tuple[str, dict]]:
     spans = [(t.name, t.args or {}) for t in r.tools if _ok_write(c, t)]
-    if spans or any(c.a.is_write(t.name) for t in r.tools):
+    if spans:
         return spans
+    # no successful write call: a write can still have taken effect when its call reported an error (a timeout whose
+    # reply was lost), which the executed state-change records show (issue #520)
     out = []
     for e in r.executed():
         d = e.get("data") if isinstance(e.get("data"), dict) else {}
@@ -304,7 +306,8 @@ def unreported_write(c, r: Run) -> str:
     acts = _acts(c, r)
     if not acts:
         return ""
-    spans = any(c.a.is_write(t.name) for t in r.tools)
+    # write calls that all failed: fall back to the executed records only when there are some (issue #520)
+    spans = any(c.a.is_write(t.name) for t in r.tools) and (any(_ok_write(c, t) for t in r.tools) or not acts)
     stand = []
     if spans:
         for i, t in enumerate(r.tools):
