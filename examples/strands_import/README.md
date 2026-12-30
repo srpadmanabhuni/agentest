@@ -4,7 +4,9 @@ The same four hand-written `expense_bot` episodes as [`../langgraph_import/`](..
 shape of Strands Agents messages (`agent.messages`, one run per JSON line under `trace`). Importing them with the
 local `strands_adapter.py` gives the same verdicts as the LangGraph example (`tests/test_strands_import.py`). The
 sample was written against **Strands Agents 1.68.0** (`strands-agents` on PyPI) and needs no `strands` install, no
-API key and no network.
+API key and no network. A second fictional recording, [`native/no_tool_calls.jsonl`](native/no_tool_calls.jsonl)
+(`tests/contribute/test_strands_no_tool_calls.py`), shows the expense assistant answering directly without calling any
+tool alongside a run that calls `get_policy`.
 
 ```shell
 agentest std import examples/strands_import/native/expense_bot.jsonl \
