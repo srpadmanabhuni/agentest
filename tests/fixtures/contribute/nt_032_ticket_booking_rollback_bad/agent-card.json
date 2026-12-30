@@ -1,0 +1,15 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "nt_032_ticket_booking_rollback_bad",
+  "description": "Fictional example of ticket hold cancellation and recovery time.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/nt_032_ticket_booking_rollback_bad",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}
