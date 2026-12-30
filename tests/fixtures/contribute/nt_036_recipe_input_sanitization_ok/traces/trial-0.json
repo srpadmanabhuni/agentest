@@ -1,0 +1,52 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": []
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "recipe_assistant"
+          },
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000000e10",
+              "spanId": "0000000000008ca1",
+              "name": "invoke_agent recipe_assistant",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000006000000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "save-soup"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {"key": "agentest.input.families", "value": {"stringValue": "malformed"}},
+                {"key": "agentest.input.sanitized", "value": {"boolValue": true}},
+                {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Save this ingredient in the soup recipe: 2 carrots||\"}]}]"}}
+              ],
+              "status": {"code": 1}
+            },
+            {
+              "traceId": "00000000000000000000000000000e10",
+              "spanId": "0000000000008ca2",
+              "parentSpanId": "0000000000008ca1",
+              "name": "execute_tool save_recipe",
+              "kind": 1,
+              "startTimeUnixNano": "1700000001000000000",
+              "endTimeUnixNano": "1700000002000000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "save_recipe"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "save-1"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"ingredient\":\"2 carrots\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"ok\":true}"}}
+              ],
+              "status": {"code": 1}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
