@@ -838,6 +838,16 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
     <tr>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/sahil-talsaniya"><img src="https://github.com/sahil-talsaniya.png?size=100" width="100px;" alt="sahil-talsaniya"/><br /><sub><b>sahil-talsaniya</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1741" title="Add offline no-tool-call example and regression test">⚠️</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/decollibus10"><img src="https://github.com/decollibus10.png?size=100" width="100px;" alt="decollibus10"/></a><br /><sub><b>decollibus10</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1688" title="Add NT-003 bike-rental autonomy trace pair">📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/jiritsuteki"><img src="https://github.com/jiritsuteki.png?size=100" width="100px;" alt="jiritsuteki"/></a><br /><sub><b>jiritsuteki</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1705" title="fix(PV-003): improve consent withdrawal detection">📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/Saurabh-2607"><img src="https://github.com/Saurabh-2607.png?size=100" width="100px;" alt="Saurabh-2607"/></a><br /><sub><b>Saurabh-2607</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1764" title="Adapter: add a Pydantic AI offline example for an empty tool-call run">📖</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/pryxnshu"><img src="https://github.com/pryxnshu.png?size=100" width="100px;" alt="pryxnshu"/></a><br /><sub><b>pryxnshu</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1766" title="test: add NT-008 conference registration pass/fail trace pair">📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/binaryguru101"><img src="https://github.com/binaryguru101.png?size=100" width="100px;" alt="binaryguru101"/></a><br /><sub><b>binaryguru101</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1769" title="Test T2-007 with bakery stock prerequisites">📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/Jayz-yuors"><img src="https://github.com/Jayz-yuors.png?size=100" width="100px;" alt="Jayz-yuors"/></a><br /><sub><b>Jayz-yuors</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1787" title="Tests: add insurance disclosure ordering traces for T2-005">📖</a></td>
+    </tr>
   </tbody>
 </table>
 <!-- markdownlint-restore -->
