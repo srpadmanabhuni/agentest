@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "train_status_reader",
+  "description": "Check a fictional train's status.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/train-status-reader",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "lookup",
+      "name": "Look up a status",
+      "description": "Check a fictional train's status.",
+      "tags": [
+        "lookup"
+      ],
+      "examples": [
+        "Check the status of the fictional Cedar Express."
+      ]
+    }
+  ]
+}

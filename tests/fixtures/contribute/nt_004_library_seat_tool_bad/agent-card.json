@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "library_seat_assistant",
+  "description": "Fictional library assistant: check open study seats, list rooms, look up opening hours and reserve a study seat.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/library-seat-assistant",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "study-seat-reservation",
+      "name": "Study seat reservation",
+      "description": "Check open fictional study seats and reserve a fictional study seat.",
+      "tags": ["library", "study-seats"],
+      "examples": ["Check open seats in room R-102 and reserve seat S-12."]
+    }
+  ]
+}

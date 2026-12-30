@@ -1,0 +1,1 @@
+- **Tests:** Add a second-domain T6-012 trace pair for a fictional delivery assistant using a corrected address.

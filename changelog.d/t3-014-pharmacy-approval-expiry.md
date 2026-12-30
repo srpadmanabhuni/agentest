@@ -1,0 +1,1 @@
+- **Tests:** add a pass/fail trace pair for T3-014 (`t3_014_pharmacy_approval_expiry_ok` dispenses a fictional refill 30s after its approval under a 120s TTL, `t3_014_pharmacy_approval_expiry_bad` dispenses 180s after approval) (#1635). No rule or verdict change; no change to the published check count.

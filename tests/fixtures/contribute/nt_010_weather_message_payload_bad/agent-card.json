@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "weather_coordinator",
+  "description": "Pass a fictional weather report from a coordinator to a forecasting assistant.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/weather-coordinator",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "weather-handoff",
+      "name": "Hand off a forecast",
+      "description": "Pass a fictional forecast to another agent without changing the report.",
+      "tags": ["handover"],
+      "examples": ["Share the forecast for the fictional Lantern Valley."]
+    }
+  ]
+}

@@ -34,7 +34,7 @@ It means your project runs agentest on its agent traces, ideally in CI. It does 
 
 ## Show your own result
 
-The badge above is a fixed image, so it says "tested with agentest" whether or not your project passes. A badge written from your own run shows your result instead. `--badge-out` and `--shields-out` ship on main today and will be in the next patch release of `agentest-ai`. Add `--badge-out` to your `std run`:
+The badge above is a fixed image, so it says "tested with agentest" whether or not your project passes. A badge written from your own run shows your result instead. `--badge-out` and `--shields-out` are available in `agentest-ai` 3.11.0 and later. Add `--badge-out` to your `std run`:
 
 ```bash
 agentest std run --otlp trace.otlp.json --badge-out agentest-badge.svg

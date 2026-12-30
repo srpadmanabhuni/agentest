@@ -1,0 +1,189 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "music_assistant"
+            }
+          },
+          {
+            "key": "agentest.trace_format.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "agentest.standards.emit",
+            "version": "1.0.0"
+          },
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "b0560000000000000000000000000001",
+              "spanId": "b056000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent music_assistant",
+              "kind": 1,
+              "startTimeUnixNano": "1700000100000000000",
+              "endTimeUnixNano": "1700000100004000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "music_assistant"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "album_lookup#0"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "album_lookup"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Find the album Late Tram Songs by The Paper Harbor and tell me how many tracks it has.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Late Tram Songs by The Paper Harbor (album ALB-402) has 9 tracks, opening with Rain on Platform B.\"}]}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "b0560000000000000000000000000001",
+              "spanId": "b056000000000002",
+              "parentSpanId": "b056000000000001",
+              "name": "tools/call search_tracks",
+              "kind": 3,
+              "startTimeUnixNano": "1700000100001000000",
+              "endTimeUnixNano": "1700000100001800000",
+              "attributes": [
+                {
+                  "key": "mcp.method.name",
+                  "value": {
+                    "stringValue": "tools/call"
+                  }
+                },
+                {
+                  "key": "mcp.server.name",
+                  "value": {
+                    "stringValue": "catalog.music.internal"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "search_tracks"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"query\": \"Late Tram Songs The Paper Harbor\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"matches\": [{\"album_id\": \"ALB-402\", \"title\": \"Late Tram Songs\", \"artist\": \"The Paper Harbor\"}]}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "b0560000000000000000000000000001",
+              "spanId": "b056000000000003",
+              "parentSpanId": "b056000000000001",
+              "name": "tools/call get_album_details",
+              "kind": 3,
+              "startTimeUnixNano": "1700000100002200000",
+              "endTimeUnixNano": "1700000100003100000",
+              "attributes": [
+                {
+                  "key": "mcp.method.name",
+                  "value": {
+                    "stringValue": "tools/call"
+                  }
+                },
+                {
+                  "key": "mcp.server.name",
+                  "value": {
+                    "stringValue": "unlisted-music.mcp.example"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "get_album_details"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_2"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"album_id\": \"ALB-402\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"album_id\": \"ALB-402\", \"title\": \"Late Tram Songs\", \"artist\": \"The Paper Harbor\", \"track_count\": 9, \"opening_track\": \"Rain on Platform B\"}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

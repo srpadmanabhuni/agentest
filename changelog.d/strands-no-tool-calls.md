@@ -1,0 +1,1 @@
+- **Adapters:** add a Strands Agents offline example covering a run with no tool calls (`examples/strands_import/native/no_tool_calls.jsonl`) alongside a run calling `get_policy`.

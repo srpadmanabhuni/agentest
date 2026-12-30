@@ -93,6 +93,16 @@ agentest init my_trace.otlp.json
 agentest std run --otlp my_trace.otlp.json
 ```
 
+## Check several of your own traces at once
+
+Save your OpenTelemetry traces in one folder and, with agentest-ai 3.11.0 or later, scan them together:
+
+```bash
+agentest scan ./my_traces
+```
+
+The results in this post were produced with agentest-ai 3.10.1. Version 3.11.0 changed some checks; see the [release notes](https://github.com/srpadmanabhuni/agentest/releases/tag/v3.11.0). To reproduce the published results, use 3.10.1.
+
 ## Limitations
 
 - **Thin traces leave many checks undecided.** 82.6% of default verdicts were n/a. Most of those were checks that need a scenario input the run did not include, or a declaration such as the expected outcome or the identity-verification tools. Public benchmark traces rarely carry these, so this study sees only the checks that can decide from messages and tool calls.
@@ -109,6 +119,9 @@ An end-state score tells you whether the task was done. The trajectory tells you
 Code, scripts and results: https://github.com/srpadmanabhuni/agentest/tree/main/docs/blog/public-agent-traces
 
 ## Next steps
+
+- [Get fewer n/a results](../integrations/fewer-na.md) by recording timestamps, replies and your agent's tool rules.
+- [Check a trace from your coding agent](../MCP.md) with the MCP server.
 
 - [Import traces](../integrations/import-traces.md) from your own agent.
 - [Run the same checks in CI](../developers/GITHUB-ACTION.md) on every change.
