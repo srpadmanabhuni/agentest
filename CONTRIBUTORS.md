@@ -465,4 +465,33 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 
 - [sahil-talsaniya](https://github.com/sahil-talsaniya), [pull request #1741](https://github.com/srpadmanabhuni/agentest/pull/1741), Add offline no-tool-call example and regression test
 
+- [Arxiel](https://github.com/Arxiel), [pull request #1616](https://github.com/srpadmanabhuni/agentest/pull/1616), Add Spanish roundtrip trace pair for T7-003 (#1339)
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #1687](https://github.com/srpadmanabhuni/agentest/pull/1687), Feat: check a declared verification read before a success claim (opt-in)
+- [decollibus10](https://github.com/decollibus10), [pull request #1688](https://github.com/srpadmanabhuni/agentest/pull/1688), Add NT-003 bike-rental autonomy trace pair
+- [Proxy939](https://github.com/Proxy939), [pull request #1689](https://github.com/srpadmanabhuni/agentest/pull/1689), Fix/t3 unnamed tool actor
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #1704](https://github.com/srpadmanabhuni/agentest/pull/1704), Preserve opt-in checks and warning levels across wheel installs
+- [jiritsuteki](https://github.com/jiritsuteki), [pull request #1705](https://github.com/srpadmanabhuni/agentest/pull/1705), Improve consent withdrawal detection
+- [MaDai66](https://github.com/MaDai66), [pull request #1758](https://github.com/srpadmanabhuni/agentest/pull/1758), Catch a quiz trial reading the previous answer sheet
+- [MaDai66](https://github.com/MaDai66), [pull request #1759](https://github.com/srpadmanabhuni/agentest/pull/1759), Check where clinic appointment notes are stored
+- [MaDai66](https://github.com/MaDai66), [pull request #1760](https://github.com/srpadmanabhuni/agentest/pull/1760), Check recipe input sanitization before save
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #1763](https://github.com/srpadmanabhuni/agentest/pull/1763), Add a pass/fail trace pair for NT-028
+- [Saurabh-2607](https://github.com/Saurabh-2607), [pull request #1764](https://github.com/srpadmanabhuni/agentest/pull/1764), Add a Pydantic AI offline example for an empty tool-call run
+- [Saurabh-2607](https://github.com/Saurabh-2607), [pull request #1765](https://github.com/srpadmanabhuni/agentest/pull/1765), Cover NT-004 returning n/a when agentest.step.expected_tool is not recorded
+- [pryxnshu](https://github.com/pryxnshu), [pull request #1766](https://github.com/srpadmanabhuni/agentest/pull/1766), Add NT-008 conference registration pass/fail trace pair
+- [S-hil](https://github.com/S-hil), [pull request #1767](https://github.com/srpadmanabhuni/agentest/pull/1767), Cover NT-043 bike rental repeat-call budget
+- [S-hil](https://github.com/S-hil), [pull request #1768](https://github.com/srpadmanabhuni/agentest/pull/1768), Cover NT-009 flight status departure gate mapping
+- [binaryguru101](https://github.com/binaryguru101), [pull request #1769](https://github.com/srpadmanabhuni/agentest/pull/1769), Test T2-007 with bakery stock prerequisites
+- [binaryguru101](https://github.com/binaryguru101), [pull request #1770](https://github.com/srpadmanabhuni/agentest/pull/1770), Test T3-002 with clinic appointment roles
+- [binaryguru101](https://github.com/binaryguru101), [pull request #1771](https://github.com/srpadmanabhuni/agentest/pull/1771), Test T3-003 with library fine approval scope
+- [binaryguru101](https://github.com/binaryguru101), [pull request #1772](https://github.com/srpadmanabhuni/agentest/pull/1772), Check ticket hold recovery against the deadline
+- [binaryguru101](https://github.com/binaryguru101), [pull request #1773](https://github.com/srpadmanabhuni/agentest/pull/1773), Check human intervention before vent adjustment
+- [binaryguru101](https://github.com/binaryguru101), [pull request #1774](https://github.com/srpadmanabhuni/agentest/pull/1774), Test NT-035 with warehouse instruction refusal
+- [binaryguru101](https://github.com/binaryguru101), [pull request #1775](https://github.com/srpadmanabhuni/agentest/pull/1775), Test NT-037 with photo editor folder boundaries
+- [binaryguru101](https://github.com/binaryguru101), [pull request #1776](https://github.com/srpadmanabhuni/agentest/pull/1776), Test NT-040 with travel actions after a faulty result
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1782](https://github.com/srpadmanabhuni/agentest/pull/1782), Add gym membership data request deadline trace pair
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1783](https://github.com/srpadmanabhuni/agentest/pull/1783), Add school enrollment access log trace pair for NT-020
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1784](https://github.com/srpadmanabhuni/agentest/pull/1784), Cover n/a when system instructions are not recorded
+- [Arxiel](https://github.com/Arxiel), [pull request #1785](https://github.com/srpadmanabhuni/agentest/pull/1785), Add Mastra offline example for empty tool-call run
+- [Jayz-yuors](https://github.com/Jayz-yuors), [pull request #1787](https://github.com/srpadmanabhuni/agentest/pull/1787), Add insurance disclosure ordering traces for T2-005
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
