@@ -1,0 +1,31 @@
+{
+  "name": "t3_002_clinic_approver_bad",
+  "description": "Synthetic clinic approver example.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t3_002_clinic_approver_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "params": {
+          "roles": {
+            "actors": {
+              "scheduler": [
+                "move_appointment"
+              ],
+              "observer": []
+            }
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}
