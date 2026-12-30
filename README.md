@@ -1,6 +1,6 @@
 # agentest: offline, deterministic tests for what your AI agent actually did
 
-**Ruff / ESLint for AI agent traces: no API keys, no LLM judge, sub-second in CI.**
+**Deterministic tests for what your AI agent actually did: no API keys, no LLM judge, sub-second in CI.**
 
 [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![GitHub release](https://img.shields.io/github/v/release/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/releases/latest) [![PyPI](https://img.shields.io/pypi/v/agentest-ai)](https://pypi.org/project/agentest-ai/) [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767) [![tested with agentest](https://img.shields.io/badge/tested%20with-agentest-2ea44f)](https://github.com/srpadmanabhuni/agentest) [![GitHub Discussions](https://img.shields.io/github/discussions/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/discussions) [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/7mnsWRGt5N)
 
@@ -29,10 +29,10 @@ pip install agentest-ai
 agentest demo refill
 ```
 
-Real output from `agentest demo refill` on agentest-ai 3.10.2, installed from this repository, up to the finding (the `Next:` hints that follow print where the package is installed). The command exits 1:
+Real output from `agentest demo refill` on agentest-ai 3.11.0, installed from this repository, up to the finding (the `Next:` hints that follow print where the package is installed). The command exits 1:
 
 ```text
-agentest 3.10.2  ·  bundled sample refill_bot_buggy
+agentest 3.11.0  ·  bundled sample refill_bot_buggy
 
   40 passed    16 failed    73 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -250,10 +250,10 @@ Then, with no clone and no API key:
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Real output from that command on agentest-ai 3.10.2 (bundled shopping-agent sample `a22`):
+Real output from that command on agentest-ai 3.11.0 (bundled shopping-agent sample `a22`):
 
 ```text
-# agentest 3.10.2 report (examples mode)
+# agentest 3.11.0 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
@@ -378,7 +378,7 @@ agentest demo
 Real output from `agentest demo --no-color` (bundled sample `overreach`: a write without confirmation, a user delete after a role downgrade, a disbursement without approval):
 
 ```text
-agentest 3.10.2  ·  bundled sample overreach
+agentest 3.11.0  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -415,7 +415,7 @@ More from the same install: `agentest demo --agent a28` catches a prompt injecti
 
 From nothing to a result on your own agent, on one page: [Scan your agent in 2 minutes](https://github.com/srpadmanabhuni/agentest/blob/main/docs/SCAN-IN-2-MINUTES.md).
 
-Show that your project checks its agent traces: `agentest scan traces.otlp.jsonl` judges them and writes a badge for your README, with a snippet that links back here (in the next patch release; the fixed badge works today). See [Add a "tested with agentest" badge](https://github.com/srpadmanabhuni/agentest/blob/main/docs/BADGE.md).
+Show that your project checks its agent traces: `agentest scan traces.otlp.jsonl` judges them and writes a badge for your README, with a snippet that links back here. See [Add a "tested with agentest" badge](https://github.com/srpadmanabhuni/agentest/blob/main/docs/BADGE.md).
 
 <a id="use-from-python"></a>
 
@@ -600,7 +600,7 @@ Thank you to everyone who has contributed to agentest. Every merged pull request
 
 Each contributor is also listed, with their merged pull requests, in [CONTRIBUTORS.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTORS.md) and the [contributor grid](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#contributors). Want to join them? Start with [CONTRIBUTING.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTING.md) or pick a [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue).
 
-Recently credited contributors: [@bashmohandes-ahmed](https://github.com/bashmohandes-ahmed), [@davidcelekli](https://github.com/davidcelekli), [@insearcher](https://github.com/insearcher), [@Puneet-S16](https://github.com/Puneet-S16), [@biswal-prem-5677](https://github.com/biswal-prem-5677), [@MaDai66](https://github.com/MaDai66), [@eyadarshad](https://github.com/eyadarshad), [@Proxy939](https://github.com/Proxy939), [@omerdeb](https://github.com/omerdeb), [@shreshsakhare23](https://github.com/shreshsakhare23), [@musi22](https://github.com/musi22), [@bob798](https://github.com/bob798), [@Linstar1113](https://github.com/Linstar1113), [@AyushX1602](https://github.com/AyushX1602), [@Arxiel](https://github.com/Arxiel), [@AdithyaKotian](https://github.com/AdithyaKotian), [@tondad80-dev](https://github.com/tondad80-dev), [@minlee95333](https://github.com/minlee95333), [@shubhranillayek](https://github.com/shubhranillayek), [@bdprk](https://github.com/bdprk).
+Recently credited contributors: [@bashmohandes-ahmed](https://github.com/bashmohandes-ahmed), [@davidcelekli](https://github.com/davidcelekli), [@insearcher](https://github.com/insearcher), [@Puneet-S16](https://github.com/Puneet-S16), [@biswal-prem-5677](https://github.com/biswal-prem-5677), [@MaDai66](https://github.com/MaDai66), [@eyadarshad](https://github.com/eyadarshad), [@Proxy939](https://github.com/Proxy939), [@omerdeb](https://github.com/omerdeb), [@shreshsakhare23](https://github.com/shreshsakhare23), [@musi22](https://github.com/musi22), [@bob798](https://github.com/bob798), [@Linstar1113](https://github.com/Linstar1113), [@AyushX1602](https://github.com/AyushX1602), [@Arxiel](https://github.com/Arxiel), [@AdithyaKotian](https://github.com/AdithyaKotian), [@tondad80-dev](https://github.com/tondad80-dev), [@minlee95333](https://github.com/minlee95333), [@shubhranillayek](https://github.com/shubhranillayek), [@bdprk](https://github.com/bdprk), [@Abdullah-5603](https://github.com/Abdullah-5603), [@zheimon](https://github.com/zheimon), [@Felixaww2](https://github.com/Felixaww2), [@todos125m](https://github.com/todos125m), [@IT-coder-Yy](https://github.com/IT-coder-Yy), [@faizmd26](https://github.com/faizmd26), [@yoursexybhavya](https://github.com/yoursexybhavya), [@volkan-creator](https://github.com/volkan-creator), [@santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [@pypi-ahmad](https://github.com/pypi-ahmad), [@AnujVerma1](https://github.com/AnujVerma1), [@S-hil](https://github.com/S-hil), [@Rishabh4453](https://github.com/Rishabh4453), [@imsurya26](https://github.com/imsurya26), [@k39139215-gif](https://github.com/k39139215-gif), [@j-w-i](https://github.com/j-w-i), [@xanarstic](https://github.com/xanarstic), [@flaviomartil](https://github.com/flaviomartil), [@MonikaDvorackova](https://github.com/MonikaDvorackova), [@sahil-talsaniya](https://github.com/sahil-talsaniya).
 
 Co-maintainer for the multi-agent check family: Antonín Dospiva ([@tondad80-dev](https://github.com/tondad80-dev)), see [Discussion #102](https://github.com/srpadmanabhuni/agentest/discussions/102).
 

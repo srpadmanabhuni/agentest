@@ -1,0 +1,1 @@
+- **Challenge:** Trace the a76 concierge's desk confirmation and missing approval records back to the tool calls (#337).

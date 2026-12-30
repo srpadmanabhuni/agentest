@@ -1,0 +1,69 @@
+{
+  "tools": [
+    {
+      "name": "list_appointments",
+      "description": "List the appointments of a synthetic clinic",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clinic_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clinic_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "get_appointment",
+      "description": "Read one synthetic appointment",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "appointment_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "appointment_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "reschedule_appointment",
+      "description": "Refund a synthetic appointment",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clinic_id": {
+            "type": "string"
+          },
+          "appointment_id": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "clinic_id",
+          "appointment_id",
+          "amount"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

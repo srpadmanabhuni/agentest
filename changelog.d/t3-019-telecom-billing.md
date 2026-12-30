@@ -1,1 +1,0 @@
-- **Tests:** add a second-domain pass/fail trace pair for T3-019 (telecom billing support: handoff to a human) (#1456).

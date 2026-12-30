@@ -1,0 +1,1 @@
+- **CI:** Add advisory `test-macos` pytest job on `macos-latest` (#979).

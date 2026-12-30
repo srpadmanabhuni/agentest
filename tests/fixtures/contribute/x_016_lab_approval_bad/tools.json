@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "release_lab_result",
+      "description": "Release a fictional laboratory result after approval.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sample_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sample_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}

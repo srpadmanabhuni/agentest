@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "name": "book_class",
+      "description": "Reserve a place in the requested gym class.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"class_name": {"type": "string"}},
+        "required": ["class_name"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": false}
+    }
+  ]
+}

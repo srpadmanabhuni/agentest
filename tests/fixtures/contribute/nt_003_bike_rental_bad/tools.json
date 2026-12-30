@@ -1,0 +1,80 @@
+{
+  "tools": [
+    {
+      "name": "find_bike",
+      "description": "List free fictional bikes at a station.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "station": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "station"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "reserve_bike",
+      "description": "Reserve one fictional bike.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bike": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bike"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "unlock_bike",
+      "description": "Unlock a reserved fictional bike.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bike": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bike"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "return_bike",
+      "description": "Return a fictional bike to a station.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "station": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "station"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

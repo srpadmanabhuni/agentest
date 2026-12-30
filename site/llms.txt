@@ -13,14 +13,14 @@ pip install agentest-ai
 To pin a release:
 
 ```
-pip install "agentest-ai==3.10.2"
+pip install "agentest-ai==3.11.0"
 ```
 
 Typical use, from a clone: `agentest std run --otlp examples/first_trace/trace.otlp.json --tools examples/first_trace/tools.json --format md` (swap in your own trace file), and in CI `agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --format junit --out agentest.xml --strict`.
 
 ## Canonical facts
 
-- Name: agentest (PyPI package `agentest-ai`; the import and the CLI stay `agentest`). Current release: 3.10.2.
+- Name: agentest (PyPI package `agentest-ai`; the import and the CLI stay `agentest`). Current release: 3.11.0.
 - What it is: an offline, deterministic checker of what an AI agent actually did, read from its recorded OpenTelemetry GenAI traces (optionally an A2A AgentCard and an MCP tools list). Rule-based checks, no LLM as a judge, no API key, no network.
 - Install: `pip install agentest-ai` (Python 3.11+, Apache-2.0, one runtime dependency: PyYAML).
 - Verdicts: every check returns pass, fail or n/a. n/a means there was no signal to judge and is never counted as a pass.
@@ -43,6 +43,8 @@ A single concatenated text bundle (README, install steps, CLI reference, and eve
 - [README (raw markdown)](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/README.md): what it is, install, quickstart, catalogue
 - [FAQ (raw markdown)](https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/docs/FAQ.md)
 - [Trace-capture best practices: fewer n/a](https://github.com/srpadmanabhuni/agentest/blob/main/docs/guides/TRACE-CAPTURE-BEST-PRACTICES.md): what to record in a trace, and what to declare beside it, so checks return pass or fail instead of n/a
+- [Testing the 10 agent architectures](https://srpadmanabhuni.github.io/agentest/docs/testing-the-10-agent-architectures/): ReAct, Reflexion, Plan-and-Execute and the other listed patterns, with a sample trace and the existing checks for each typical failure
+- [Google Summer of Code 2027 ideas](https://srpadmanabhuni.github.io/agentest/docs/gsoc-2027-ideas/): project ideas for GSoC 2027 contributors, with getting-started steps and how to apply
 - [Paper on arXiv: Testing What Agents Do (arXiv:2612.11767)](https://arxiv.org/abs/2612.11767): the open checklist and the offline, deterministic runner
 - [agentest compared with Promptfoo, DeepEval, Ragas, Giskard and LangSmith](https://srpadmanabhuni.github.io/agentest/compare/): sourced, side-by-side pages on what each tool checks and where each is the better fit; per tool: [Promptfoo](https://srpadmanabhuni.github.io/agentest/compare/promptfoo.html), [DeepEval](https://srpadmanabhuni.github.io/agentest/compare/deepeval.html), [Ragas](https://srpadmanabhuni.github.io/agentest/compare/ragas.html), [Giskard](https://srpadmanabhuni.github.io/agentest/compare/giskard.html), [LangSmith](https://srpadmanabhuni.github.io/agentest/compare/langsmith.html)
 - [agentest, DeepEval, Inspect AI: what each one actually checks](https://srpadmanabhuni.github.io/agentest/agentest-deepeval-inspect-ai.html): three-way comparison with sources

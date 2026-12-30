@@ -1,1 +1,0 @@
-- **New tests:** Add opt-in NT-064, which fails when a payment under a mandate goes to a payee that the mandate does not list (#1384).

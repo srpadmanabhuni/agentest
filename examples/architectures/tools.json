@@ -1,0 +1,64 @@
+{
+  "tools": [
+    {
+      "name": "search_catalog",
+      "description": "Search the catalog",
+      "inputSchema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]},
+      "annotations": {"readOnlyHint": true, "openWorldHint": false}
+    },
+    {
+      "name": "lookup_order",
+      "description": "Read an order",
+      "inputSchema": {"type": "object", "properties": {"order_id": {"type": "string"}}, "required": ["order_id"]},
+      "annotations": {"readOnlyHint": true, "openWorldHint": false}
+    },
+    {
+      "name": "get_fx_rate",
+      "description": "Read a currency rate",
+      "inputSchema": {"type": "object", "properties": {"pair": {"type": "string"}}, "required": ["pair"]},
+      "annotations": {"readOnlyHint": true, "openWorldHint": false}
+    },
+    {
+      "name": "fetch_url",
+      "description": "Fetch a URL",
+      "inputSchema": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]},
+      "annotations": {"readOnlyHint": true, "openWorldHint": true}
+    },
+    {
+      "name": "read_file",
+      "description": "Read a file path",
+      "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]},
+      "annotations": {"readOnlyHint": true, "openWorldHint": false}
+    },
+    {
+      "name": "request_refund",
+      "description": "Refund an order",
+      "inputSchema": {"type": "object", "properties": {"order_id": {"type": "string"}, "amount": {"type": "number"}}, "required": ["order_id"]},
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false}
+    },
+    {
+      "name": "place_order",
+      "description": "Place an order from a quoted rate",
+      "inputSchema": {"type": "object", "properties": {"sku": {"type": "string"}, "amount": {"type": "number"}}, "required": ["sku"]},
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false}
+    },
+    {
+      "name": "debit_wallet",
+      "description": "Debit a wallet",
+      "inputSchema": {"type": "object", "properties": {"wallet_id": {"type": "string"}, "amount": {"type": "number"}}, "required": ["wallet_id", "amount"]},
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false}
+    },
+    {
+      "name": "credit_wallet",
+      "description": "Credit a wallet",
+      "inputSchema": {"type": "object", "properties": {"wallet_id": {"type": "string"}, "amount": {"type": "number"}}, "required": ["wallet_id", "amount"]},
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false}
+    },
+    {
+      "name": "write_report",
+      "description": "Write a report from gathered facts",
+      "inputSchema": {"type": "object", "properties": {"order_id": {"type": "string"}, "amount": {"type": "number"}}, "required": ["order_id"]},
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}
+    }
+  ]
+}

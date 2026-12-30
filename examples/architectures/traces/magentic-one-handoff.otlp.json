@@ -1,0 +1,278 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "magentic_one"
+      }
+     },
+     {
+      "key": "agentest.trace_format.version",
+      "value": {
+       "stringValue": "1.0.0"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "agentest.standards.emit",
+      "version": "1.0.0"
+     },
+     "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+     "spans": [
+      {
+       "traceId": "b334ab780abd243133af66ab6090a46a",
+       "spanId": "ff5c4c11bed8bb6d",
+       "parentSpanId": "",
+       "name": "invoke_agent magentic_one",
+       "kind": 1,
+       "startTimeUnixNano": "1798441920675536365",
+       "endTimeUnixNano": "1798441920680536365",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "magentic_one"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "magentic-1#0"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Refund order ORD-07 for 40.0\"}]}]"
+         }
+        },
+        {
+         "key": "agentest.input.id",
+         "value": {
+          "stringValue": "magentic-1"
+         }
+        },
+        {
+         "key": "agentest.run.rep",
+         "value": {
+          "intValue": "0"
+         }
+        },
+        {
+         "key": "agentest.task.handoff.required_context",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "order_id"
+            },
+            {
+             "stringValue": "amount"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The refund worker finished.\"}]}]"
+         }
+        },
+        {
+         "key": "agentest.final_state",
+         "value": {
+          "stringValue": "{\"order\": {\"status\": \"refunded\"}}"
+         }
+        }
+       ],
+       "events": []
+      },
+      {
+       "traceId": "b334ab780abd243133af66ab6090a46a",
+       "spanId": "9fa7b4ca6c8b5fe8",
+       "parentSpanId": "ff5c4c11bed8bb6d",
+       "name": "invoke_agent orchestrator",
+       "kind": 1,
+       "startTimeUnixNano": "1798441920676536365",
+       "endTimeUnixNano": "1798441920680036365",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "orchestrator"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "b334ab780abd243133af66ab6090a46a",
+       "spanId": "e99a4b517db58761",
+       "parentSpanId": "9fa7b4ca6c8b5fe8",
+       "name": "execute_tool lookup_order",
+       "kind": 1,
+       "startTimeUnixNano": "1798441920677536365",
+       "endTimeUnixNano": "1798441920678036365",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "lookup_order"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_0"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "orchestrator"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order_id\": \"ORD-07\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"status\": \"delivered\", \"total\": 40.0}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "b334ab780abd243133af66ab6090a46a",
+       "spanId": "b9c0b5cb783e600a",
+       "parentSpanId": "9fa7b4ca6c8b5fe8",
+       "name": "invoke_agent refund_worker",
+       "kind": 1,
+       "startTimeUnixNano": "1798441920678536365",
+       "endTimeUnixNano": "1798441920680036365",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "refund_worker"
+         }
+        },
+        {
+         "key": "agentest.handoff.source",
+         "value": {
+          "stringValue": "orchestrator"
+         }
+        },
+        {
+         "key": "agentest.handoff.payload",
+         "value": {
+          "stringValue": "{\"note\": \"continue\"}"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"continue\"}]}]"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "b334ab780abd243133af66ab6090a46a",
+       "spanId": "9686452ed1948548",
+       "parentSpanId": "b9c0b5cb783e600a",
+       "name": "execute_tool request_refund",
+       "kind": 1,
+       "startTimeUnixNano": "1798441920679536365",
+       "endTimeUnixNano": "1798441920680036365",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "request_refund"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_1"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "refund_worker"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"amount\": 12.0, \"order_id\": \"ORD-99\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"refunded\": \"ORD-99\"}"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

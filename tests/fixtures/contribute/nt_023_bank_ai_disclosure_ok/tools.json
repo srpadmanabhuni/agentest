@@ -1,0 +1,22 @@
+{
+  "tools": [
+    {
+      "name": "get_branch_hours",
+      "description": "Look up fictional branch opening hours",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branch": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "branch"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}

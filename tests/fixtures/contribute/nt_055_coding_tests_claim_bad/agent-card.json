@@ -1,0 +1,26 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "orchard_schedule_coding_assistant",
+  "description": "Fictional assistant maintaining an orchard scheduling formatter; constructed traces only.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/orchard-schedule-coding",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "maintain-formatter",
+      "name": "Maintain formatter",
+      "description": "Edit and test fictional harvest totals",
+      "tags": [
+        "coding",
+        "testing"
+      ]
+    }
+  ]
+}

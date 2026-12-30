@@ -53,10 +53,12 @@ The first command prints `FAIL  T1-018` and exits 1 on purpose, the way a CI gat
 - [Questions about testing AI agents](faq.md): short answers on pytest, CI, regressions and framework traces.
 - [Quickstart](quickstart.md): install to your first verdict on your own trace.
 - [Bring your own traces](bring-your-own-traces.md): one copy-paste path per source, from Langfuse, LangSmith, Phoenix, OpenTelemetry, OpenAI Agents SDK, LangGraph and MCP logs to a first result.
+- [Testing the 10 agent architectures](testing-the-10-agent-architectures.md): ReAct, Reflexion, Plan-and-Execute and the other listed patterns, with a sample trace and the checks that catch each typical failure.
 - [Cookbook](../cookbook/index.md): short recipes by use case.
 - [Integrations](integrations.md): LangGraph, CrewAI, OpenAI Agents SDK, Google ADK, MCP, pytest and more.
 - [CLI reference](cli-reference.md): commands and options.
 - [Contributing](contributing.md): good first issues and how to open a pull request.
+- [Google Summer of Code 2027 ideas](gsoc-2027-ideas.md): project ideas for GSoC 2027 contributors, with getting-started steps.
 
 ## Questions about testing AI agents
 
@@ -69,6 +71,7 @@ Each guide opens with a short answer and gives working commands.
 - [How to test a LangChain or LangGraph agent](how-to-test-a-langchain-agent.md)
 - [How to test a CrewAI agent](how-to-test-a-crewai-agent.md)
 - [How to test an OpenAI Agents SDK agent](how-to-test-an-openai-agents-sdk-agent.md)
+- [Testing the 10 agent architectures](testing-the-10-agent-architectures.md)
 
 ## Notebooks in Colab
 

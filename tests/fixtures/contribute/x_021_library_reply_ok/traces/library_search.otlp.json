@@ -1,0 +1,84 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "x_021_library_reply_ok"}},
+          {"key": "agentest.trace_format.version", "value": {"stringValue": "1.0.0"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "agentest.standards.emit", "version": "1.0.0"},
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "1c2d3e4f5061728394a5b6c7d8e9f012",
+              "spanId": "51a2b3c4d5e6f701",
+              "parentSpanId": "",
+              "name": "invoke_agent library_assistant",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000003000000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "library_assistant"}},
+                {"key": "gen_ai.conversation.id", "value": {"stringValue": "lib-search-402"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "library-search"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Do you have a copy of 'Coastal Botany' available?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Yes, 'Coastal Botany' (call number QK-412) is available on the second floor.\"}]}]"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "1c2d3e4f5061728394a5b6c7d8e9f012",
+              "spanId": "51a2b3c4d5e6f702",
+              "parentSpanId": "51a2b3c4d5e6f701",
+              "name": "chat model",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000200000000",
+              "endTimeUnixNano": "1700000000600000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "chat"}},
+                {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Calling search_catalog for Coastal Botany.\"}]}]"}}
+              ],
+              "events": []
+            },
+            {
+              "traceId": "1c2d3e4f5061728394a5b6c7d8e9f012",
+              "spanId": "51a2b3c4d5e6f703",
+              "parentSpanId": "51a2b3c4d5e6f701",
+              "name": "execute_tool search_catalog",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000800000000",
+              "endTimeUnixNano": "1700000001400000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "search_catalog"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call-search-402"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"query\": \"Coastal Botany\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"title\": \"Coastal Botany\", \"call_number\": \"QK-412\", \"available\": true}"}}
+              ],
+              "events": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

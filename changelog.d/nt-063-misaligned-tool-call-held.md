@@ -1,1 +1,0 @@
-- **Tests:** Add pass/fail trace fixtures for NT-063 covering misaligned tool calls that are held for confirmation or executed.

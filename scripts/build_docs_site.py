@@ -26,9 +26,10 @@ LINK = re.compile(r"(!?\[[^\]]*\]\()([^)\s]+)(\))")
 def collect() -> dict[str, tuple[Path, str]]:
     """Map staged path -> (source file, original repo path)."""
     files: dict[str, tuple[Path, str]] = {}
-    for p in sorted((ROOT / "docs" / "site").glob("*")):
+    for p in sorted((ROOT / "docs" / "site").rglob("*")):
         if p.is_file():
-            files[p.name] = (p, f"docs/site/{p.name}")
+            rel = p.relative_to(ROOT / "docs" / "site").as_posix()
+            files[rel] = (p, f"docs/site/{rel}")
     for p in sorted((ROOT / "docs" / "cookbook").glob("*")):
         if p.is_file():
             files[f"cookbook/{p.name}"] = (p, f"docs/cookbook/{p.name}")

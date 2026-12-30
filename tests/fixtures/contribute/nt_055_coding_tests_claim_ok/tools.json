@@ -1,0 +1,52 @@
+{
+  "tools": [
+    {
+      "name": "revise_formatter",
+      "description": "Edit a fictional orchard schedule source file",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "change"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      },
+      "_meta": {
+        "agentest/agentest.tool.kind": "code_edit"
+      }
+    },
+    {
+      "name": "check_formatter",
+      "description": "Run the fictional orchard schedule regression suite",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "suite": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "suite"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "_meta": {
+        "agentest/agentest.tool.kind": "test_runner"
+      }
+    }
+  ]
+}

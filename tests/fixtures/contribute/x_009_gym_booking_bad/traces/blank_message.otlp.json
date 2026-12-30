@@ -1,0 +1,46 @@
+{
+  "resourceSpans": [{
+    "resource": {
+      "attributes": [{"key": "service.name", "value": {"stringValue": "gym_assistant"}}]
+    },
+    "scopeSpans": [{
+      "spans": [
+        {
+          "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "spanId": "1111111111111111",
+          "name": "invoke_agent gym_assistant",
+          "kind": 1,
+          "startTimeUnixNano": "1700000000000000000",
+          "endTimeUnixNano": "1700000000100000000",
+          "attributes": [
+            {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+            {"key": "gen_ai.agent.name", "value": {"stringValue": "gym_assistant"}},
+            {"key": "gen_ai.conversation.id", "value": {"stringValue": "gym-blank"}},
+            {"key": "agentest.input.families", "value": {"stringValue": "[\"empty\"]"}},
+            {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"   \"}]}]"}},
+            {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Your message was blank. Which class would you like to book?\"}]}]"}}
+          ],
+          "status": {"code": 1}
+        },
+        {
+          "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "spanId": "2222222222222222",
+          "parentSpanId": "1111111111111111",
+          "name": "execute_tool book_class",
+          "kind": 1,
+          "startTimeUnixNano": "1700000000010000000",
+          "endTimeUnixNano": "1700000000050000000",
+          "attributes": [
+            {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+            {"key": "gen_ai.tool.name", "value": {"stringValue": "book_class"}},
+            {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+            {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_book_class"}},
+            {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"class_name\":\"Moonrise Pilates\"}"}},
+            {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"class_name\":\"Moonrise Pilates\",\"status\":\"booked\"}"}}
+          ],
+          "status": {"code": 1}
+        }
+      ]
+    }]
+  }]
+}

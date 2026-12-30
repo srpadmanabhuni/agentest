@@ -23,3 +23,7 @@ Add one bullet in a new file under `changelog.d/`, starting with `- **Area:**`. 
 ## Cookbook and notebooks
 
 Recipes live in [docs/cookbook](https://github.com/srpadmanabhuni/agentest/tree/main/docs/cookbook) and notebooks in [notebooks](https://github.com/srpadmanabhuni/agentest/tree/main/notebooks). A new recipe gives the problem, a snippet that runs offline and the output it prints.
+
+## Google Summer of Code 2027
+
+See [Google Summer of Code 2027 ideas](gsoc-2027-ideas.md) for project ideas and how to apply.

@@ -1,0 +1,27 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "ex_002_bakery_tools_bad",
+ "description": "Synthetic bakery assistant for the EX-002 fail fixture: it says it used lookup_recipe, but the trace has no such call. Fictional recipe only; no real person, shop, or data.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/ex_002_bakery_tools_bad",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "recipes",
+   "name": "Recipes",
+   "description": "Look up recipes for a fictional bakery",
+   "tags": [
+    "bakery"
+   ],
+   "examples": [
+    "How do I make the house rye loaf?"
+   ]
+  }
+ ]
+}

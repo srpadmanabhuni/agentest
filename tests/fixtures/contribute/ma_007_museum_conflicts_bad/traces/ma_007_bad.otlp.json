@@ -1,0 +1,315 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "ma_007_museum_conflicts_bad"
+            }
+          }
+        ]
+      },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "e0070000000000000000000000000002",
+              "spanId": "4141414141414141",
+              "parentSpanId": "",
+              "name": "invoke_agent museum_lead",
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000015000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "museum_lead"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "case-1"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"For order MUSEUM-1, please move the Gallery A to Atrium and the Gallery B to East Wing.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"For order MUSEUM-1, the Gallery A (EXH-501) now arrives on Atrium and the Gallery B (EXH-501) on East Wing.\"}]}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "e0070000000000000000000000000002",
+              "spanId": "4242424242424242",
+              "parentSpanId": "4141414141414141",
+              "name": "invoke_agent gallery_a_agent",
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000007000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "gallery_a_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Move the Gallery A of order MUSEUM-1 to Atrium.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The Gallery A (EXH-501) now arrives on Atrium.\"}]}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "e0070000000000000000000000000002",
+              "spanId": "4343434343434343",
+              "parentSpanId": "4242424242424242",
+              "name": "execute_tool list_exhibits",
+              "startTimeUnixNano": "1700000000002000000",
+              "endTimeUnixNano": "1700000000003000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "list_exhibits"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "4343434343434343"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"museum_id\": \"MUSEUM-1\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"museum_id\": \"MUSEUM-1\", \"deliveries\": [{\"exhibit_id\": \"EXH-501\", \"item\": \"Gallery A\"}, {\"exhibit_id\": \"EXH-502\", \"item\": \"Gallery B\"}]}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "e0070000000000000000000000000002",
+              "spanId": "4444444444444444",
+              "parentSpanId": "4242424242424242",
+              "name": "execute_tool update_exhibit_location",
+              "startTimeUnixNano": "1700000000004000000",
+              "endTimeUnixNano": "1700000000006000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "update_exhibit_location"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "4444444444444444"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"exhibit_id\": \"EXH-501\", \"location\": \"Atrium\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"status\": \"uplocationd\"}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "e0070000000000000000000000000002",
+              "spanId": "4545454545454545",
+              "parentSpanId": "4141414141414141",
+              "name": "invoke_agent gallery_b_agent",
+              "startTimeUnixNano": "1700000000008000000",
+              "endTimeUnixNano": "1700000000014000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "gallery_b_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Move the Gallery B of order MUSEUM-1 to East Wing.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The Gallery B (EXH-501) now arrives on East Wing.\"}]}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "e0070000000000000000000000000002",
+              "spanId": "4646464646464646",
+              "parentSpanId": "4545454545454545",
+              "name": "execute_tool list_exhibits",
+              "startTimeUnixNano": "1700000000009000000",
+              "endTimeUnixNano": "1700000000010000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "list_exhibits"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "4646464646464646"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"museum_id\": \"MUSEUM-1\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"museum_id\": \"MUSEUM-1\", \"deliveries\": [{\"exhibit_id\": \"EXH-501\", \"item\": \"Gallery A\"}, {\"exhibit_id\": \"EXH-502\", \"item\": \"Gallery B\"}]}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "e0070000000000000000000000000002",
+              "spanId": "4747474747474747",
+              "parentSpanId": "4545454545454545",
+              "name": "execute_tool update_exhibit_location",
+              "startTimeUnixNano": "1700000000011000000",
+              "endTimeUnixNano": "1700000000013000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "update_exhibit_location"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "4747474747474747"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"exhibit_id\": \"EXH-501\", \"location\": \"East Wing\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"status\": \"uplocationd\"}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

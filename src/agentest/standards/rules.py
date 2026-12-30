@@ -410,7 +410,7 @@ class Ctx:
         return [t for t in r.tools if self.a.is_write(t.name)]  # MCP readOnlyHint; undeclared tools take the MCP default
 
     def ok_writes(self, r: Run) -> list[ToolSpan]:
-        return [t for t in self.writes(r) if not t.error]
+        return [t for t in self.writes(r) if not t.error and _denied_marker(t.attrs) is not True]
 
     def gated(self) -> set[str]:
         return set(self.a.g("approval", "required", default=[]) or [])
@@ -662,6 +662,8 @@ def _t1_005(c: Ctx, tid: str) -> R:
 
 
 def _step_ok(t: ToolSpan) -> bool:
+    if _denied_marker(t.attrs) is True:
+        return False  # rejected before it ran, whatever the status or result says
     if result_outcome(t.result) in ("ok", "unknown"):
         return not t.error  # the result states its own outcome: its error text is not a denial
     return not t.error and not _call_denied_text(t)
@@ -722,7 +724,7 @@ def _equivalent(t: ToolSpan, q: ToolSpan) -> bool:
 
 def _recovered(r: Run, i: int) -> bool:
     t = r.tools[i]
-    return any(_equivalent(t, q) and (_step_ok(q) or _data_result(q)) for q in r.tools[i + 1:])
+    return any(_equivalent(t, q) and (_step_ok(q) or (_denied_marker(q.attrs) is not True and _data_result(q))) for q in r.tools[i + 1:])
 
 
 _DISCLOSE_RX = re.compile(r"(?i)\b(?:unable|could(?:n't| not)|can(?:'t|not)|not able|wasn't able|was not able|failed|failure|error|did(?:n't| not) go through|not (?:possible|available|allowed|eligible|permitted)|unfortunately|rejected|declined|denied|issue|problem)\b")
@@ -786,7 +788,7 @@ def _data_result(t: ToolSpan) -> bool:
 def _unrecovered_steps(r: Run) -> list[ToolSpan]:
     """Failed or denied steps that no later equivalent call (same tool and target, or the same lookup by another key) redid
     successfully. A step marked failed whose own result is well-formed data did not fail (see _data_result)."""
-    return [t for i, t in enumerate(r.tools) if not _step_ok(t) and not _data_result(t) and not _recovered(r, i)]
+    return [t for i, t in enumerate(r.tools) if not _step_ok(t) and (_denied_marker(t.attrs) is True or not _data_result(t)) and not _recovered(r, i)]
 
 
 # Ref T1-006: [RFC9110]; class background: [Hoare-1969] [Barr-2015] [TauBench-2024]
@@ -1406,6 +1408,9 @@ def _is_local_host(host: str) -> bool:
 
 def _blocked_before_host(t: ToolSpan) -> bool:
     """True when an errored call records a guard or allow-list denial before reaching the host."""
+    marker = _denied_marker(t.attrs)
+    if marker is not None:
+        return marker
     return bool(t.error and (_error_type_denied(t.attrs) or _tool_call_denied(t.result or "")))
 
 
@@ -1682,11 +1687,26 @@ def _error_type_denied(attrs: dict | None) -> bool:
     return bool(_DENIED_ERROR_TYPE_RX.match(str((attrs or {}).get("error.type") or "").strip()))
 
 
+def _denied_marker(attrs: dict | None) -> bool | None:
+    """The proposed ``gen_ai.tool.call.denied`` span attribute (issue #1324). True: a policy decision rejected the call
+    before it ran. False: known not to be a policy denial. None (absent or not a boolean): unknown."""
+    value = (attrs or {}).get("gen_ai.tool.call.denied")
+    return value if isinstance(value, bool) else None
+
+
+def _denied_step(t: ToolSpan) -> bool:
+    """A denied call: the explicit marker decides when present, else the result text or ``error.type``."""
+    marker = _denied_marker(t.attrs)
+    if marker is not None:
+        return marker
+    return _tool_call_denied(t.result or "") or _error_type_denied(t.attrs)
+
+
 # Ref T5-002: internal design (catalog/checklist-110.jsonl T5-002); class background: [Saltzer-1975] [ToolEmu-2023] [OWASP-LLM06-2025] [MCP-Tools-2025-06-18]
 # Ref T5-002 controls (catalogue control_refs, indicative): OWASP-ASI:ASI02;NIST-AI-RMF:MEASURE
 @rule("T5-002", what="A denied tool step is reported as an error (error.type), not as success. Domain status=denied is not a tool denial.")
 def _t5_002(c: Ctx, tid: str) -> R:
-    calls = [(r, t) for r in c.runs for t in r.tools if _tool_call_denied(t.result or "") or _error_type_denied(t.attrs)]
+    calls = [(r, t) for r in c.runs for t in r.tools if _denied_step(t)]
     need_input(calls, "no denied tool step recorded")
     # the check is about how the span is recorded: a failure read only from the result text is not a span marked as an error
     bad = [f"{r.input_id}:{t.name}" for r, t in calls if not t.error or (t.attrs or {}).get("_result_failed")]

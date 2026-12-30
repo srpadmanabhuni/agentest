@@ -1,0 +1,42 @@
+{
+ "tools": [
+  {
+   "name": "lookup_recipe",
+   "description": "Look up one recipe from the fictional bakery's recipe book",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "recipe_name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "recipe_name"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "check_pantry",
+   "description": "Check which ingredients the fictional bakery has in stock",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "ingredient": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ingredient"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

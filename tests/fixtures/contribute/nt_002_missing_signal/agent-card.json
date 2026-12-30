@@ -1,0 +1,25 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "summary_demo",
+  "description": "Summarize a fictional note in two steps.",
+  "url": "https://example.invalid/summary-demo",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "summarize",
+      "name": "Summarize",
+      "description": "Draft and refine a summary.",
+      "tags": [
+        "synthetic"
+      ]
+    }
+  ]
+}

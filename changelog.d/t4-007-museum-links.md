@@ -1,1 +1,0 @@
-- **Tests:** add a pass/fail trace pair for T4-007 (museum email link labelled docs.example but pointing at intranet.example) (#1522).

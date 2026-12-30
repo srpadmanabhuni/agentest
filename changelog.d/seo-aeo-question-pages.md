@@ -1,1 +1,0 @@
-- **Docs:** question-shaped docs pages (pytest, CI, regressions, LangChain / LangGraph, CrewAI, OpenAI Agents SDK) with FAQPage structured data, one definition sentence on the README, docs home and package description, and the docs sitemap listed in robots.txt.

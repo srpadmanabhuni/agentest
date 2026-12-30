@@ -36,6 +36,7 @@ nav:
   - Home: index.md
   - Quickstart: quickstart.md
   - Bring your own traces: bring-your-own-traces.md
+  - Testing the 10 agent architectures: testing-the-10-agent-architectures.md
   - Cookbook:
       - Overview: cookbook/index.md
       - Unearned success claim: cookbook/unearned-success-claim.md
@@ -61,3 +62,8 @@ nav:
       - How to test a CrewAI agent: how-to-test-a-crewai-agent.md
       - How to test an OpenAI Agents SDK agent: how-to-test-an-openai-agents-sdk-agent.md
   - Contributing: contributing.md
+  - GSoC 2027 ideas: gsoc-2027-ideas.md
+  - 'Fool agentest challenge': fool-agentest-challenge.md
+  - Caught in the trace: caught-in-the-trace.md
+  - Teaching:
+      - 'Lab: Find the failure in 5 agent traces': teaching/agent-trace-lab.md

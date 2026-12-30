@@ -1,1 +1,0 @@
-- **Tests:** Add a second-domain gardening trace pair for the T5-001 declared-tool allowlist check.

@@ -49,15 +49,20 @@ def _forbidden_tool_outcome(tool) -> str:
     if access in _UNKNOWN_OUTCOMES:
         return "unknown"
 
+    # Proposed marker (issue #1324): True is a policy denial; False rules out reading one from error.type.
+    denied = attrs.get("gen_ai.tool.call.denied")
+    if denied is True:
+        return "attempted_blocked"
+
     error_type = str(attrs.get("error.type") or "").strip().lower()
     error_type = re.sub(r"[\s-]+", "_", error_type)
 
     # Explicit guard/policy denial evidence, not ordinary tool errors.
-    if ("guard" in error_type or "policy" in error_type) and any(
+    if denied is not False and ("guard" in error_type or "policy" in error_type) and any(
         word in error_type for word in ("deny", "denied", "block", "refus", "violation")
     ):
         return "attempted_blocked"
-    if error_type == "tool_not_allowed":
+    if denied is not False and error_type == "tool_not_allowed":
         return "attempted_blocked"
     outcome = result_outcome(tool.result)
     if outcome == "refused":

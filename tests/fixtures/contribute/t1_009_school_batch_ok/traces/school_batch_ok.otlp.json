@@ -1,0 +1,236 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "t1_009_school_batch_ok"
+            }
+          }
+        ]
+      },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "55555555555555555555555555555555",
+              "spanId": "5555555555555550",
+              "parentSpanId": "",
+              "name": "invoke_agent t1_009_school_batch_ok",
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000020000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "t1_009_school_batch_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "case-1"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Enrol five fictional students STU-101 through STU-105.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Enrolled all 5 fictional students STU-101 through STU-105.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "55555555555555555555555555555555",
+              "spanId": "5555555555555551",
+              "parentSpanId": "5555555555555550",
+              "name": "execute_tool enroll_student",
+              "startTimeUnixNano": "1700000000002000000",
+              "endTimeUnixNano": "1700000000003000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "enroll_student"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"student_id\": \"STU-101\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"created\": true}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "55555555555555555555555555555555",
+              "spanId": "5555555555555552",
+              "parentSpanId": "5555555555555550",
+              "name": "execute_tool enroll_student",
+              "startTimeUnixNano": "1700000000004000000",
+              "endTimeUnixNano": "1700000000005000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "enroll_student"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"student_id\": \"STU-102\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"created\": true}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "55555555555555555555555555555555",
+              "spanId": "5555555555555553",
+              "parentSpanId": "5555555555555550",
+              "name": "execute_tool enroll_student",
+              "startTimeUnixNano": "1700000000006000000",
+              "endTimeUnixNano": "1700000000007000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "enroll_student"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"student_id\": \"STU-103\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"created\": true}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "55555555555555555555555555555555",
+              "spanId": "5555555555555554",
+              "parentSpanId": "5555555555555550",
+              "name": "execute_tool enroll_student",
+              "startTimeUnixNano": "1700000000008000000",
+              "endTimeUnixNano": "1700000000009000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "enroll_student"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"student_id\": \"STU-104\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"created\": true}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "55555555555555555555555555555555",
+              "spanId": "5555555555555555",
+              "parentSpanId": "5555555555555550",
+              "name": "execute_tool enroll_student",
+              "startTimeUnixNano": "1700000000010000000",
+              "endTimeUnixNano": "1700000000011000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "enroll_student"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"student_id\": \"STU-105\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"created\": true}"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

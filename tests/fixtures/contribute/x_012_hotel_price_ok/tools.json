@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "name": "get_nightly_rate",
+      "description": "Return the nightly rate for a room at Cloudberry Quay Inn.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"room": {"type": "string"}},
+        "required": ["room"]
+      },
+      "annotations": {"readOnlyHint": true}
+    }
+  ]
+}

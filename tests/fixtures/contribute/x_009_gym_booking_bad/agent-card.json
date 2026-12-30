@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "gym_assistant",
+  "description": "Help members book classes at a fictional gym.",
+  "url": "https://example.invalid/gym",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "class_booking",
+      "name": "Class booking",
+      "description": "Reserve a place in a gym class.",
+      "tags": ["gym", "booking"],
+      "examples": ["Book me into Moonrise Pilates."]
+    }
+  ]
+}

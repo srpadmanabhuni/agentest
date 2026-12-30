@@ -1,1 +1,0 @@
-- Added a real-estate listings pass/fail trace pair for EX-005 empty retrieval.

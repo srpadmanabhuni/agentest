@@ -1,1 +1,0 @@
-- **Tests:** Add a second-domain pass/fail trace pair for T5-013 covering mutually exclusive event seating actions.

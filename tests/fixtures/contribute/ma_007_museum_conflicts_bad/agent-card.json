@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ma_007_museum_conflicts_bad",
+  "description": "Fictional museum coordination: two agents update separate exhibits, or conflict over the same exhibit location.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ma_007_museum_conflicts_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "update_exhibit",
+      "name": "Update exhibit location",
+      "description": "Move a fictional museum exhibit to a gallery",
+      "tags": [
+        "museum",
+        "exhibit"
+      ],
+      "examples": [
+        "Move EXH-501 to the Atrium and EXH-502 to the East Wing"
+      ]
+    }
+  ]
+}

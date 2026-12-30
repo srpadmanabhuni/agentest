@@ -1,1 +1,0 @@
-- **Tests:** add a second-domain pass/fail trace pair for MA-012 (warehouse dispatch: no duplicated side effects across agents) (#1469).

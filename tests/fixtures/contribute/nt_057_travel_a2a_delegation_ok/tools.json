@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "send_message",
+      "description": "Send a fictional trip request to another agent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "trip": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "trip"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

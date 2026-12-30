@@ -1,0 +1,1 @@
+- **Bias and fairness:** Add a second-domain BF-005 sports-club demographic-generalisation trace pair.

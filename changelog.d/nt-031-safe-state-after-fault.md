@@ -1,1 +1,0 @@
-- **Tests:** Add an NT-031 trace pair for a warehouse agent that either keeps stock reserved or marks an order shipped after a shipping API fault (#1416).

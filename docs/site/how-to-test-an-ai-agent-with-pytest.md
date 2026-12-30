@@ -115,7 +115,7 @@ def test_refund_desk(agentest_record):
     assert_checks(rec, ["T1-005", "T1-018", "T1-004"])
 ```
 
-On agentest-ai 3.10.2 this reports `FAIL T1-005` and `FAIL T1-018`, with `T1-004` passed.
+On agentest-ai 3.11.0 this reports `FAIL T1-005` and `FAIL T1-018`, with `T1-004` passed.
 
 ## Run it in CI
 

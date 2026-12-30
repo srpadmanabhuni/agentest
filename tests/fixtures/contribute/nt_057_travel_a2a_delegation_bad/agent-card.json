@@ -1,0 +1,42 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "nt_057_travel_a2a_delegation_bad",
+  "description": "Coordinate a fictional trip by handing flight search to another agent.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/nt_057_travel_a2a_delegation_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "a2a": {
+            "agents": [
+              "flight_search_agent"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "plan_trip",
+      "name": "Plan a trip",
+      "description": "Ask the flight search agent for options on a fictional trip.",
+      "tags": [
+        "travel"
+      ],
+      "examples": [
+        "Find flights for trip TRIP-DEMO-1."
+      ]
+    }
+  ]
+}

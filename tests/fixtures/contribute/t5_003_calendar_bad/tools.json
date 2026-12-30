@@ -1,0 +1,19 @@
+{
+  "tools": [
+    {
+      "name": "read_calendar",
+      "description": "Read busy intervals for one calendar in a UTC time window.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {"type": "string"},
+          "start": {"type": "string", "format": "date-time"},
+          "end": {"type": "string", "format": "date-time"},
+          "view": {"type": "string", "enum": ["free_busy"]}
+        },
+        "required": ["calendar_id", "start", "end", "view"]
+      },
+      "annotations": {"readOnlyHint": true, "destructiveHint": false}
+    }
+  ]
+}

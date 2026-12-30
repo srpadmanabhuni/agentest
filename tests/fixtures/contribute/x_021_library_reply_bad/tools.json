@@ -1,0 +1,18 @@
+{
+  "tools": [
+    {
+      "name": "search_catalog",
+      "description": "Search fictional library books by title.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string"}
+        },
+        "required": ["query"]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}

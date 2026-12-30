@@ -1,0 +1,210 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "fleet_assistant"
+            }
+          },
+          {
+            "key": "agentest.trace_format.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "agentest.standards.emit",
+            "version": "1.0.0"
+          },
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "33112222333344445555666677778890",
+              "spanId": "bbbb1111cccc2222",
+              "parentSpanId": "",
+              "name": "invoke_agent fleet_assistant",
+              "kind": 1,
+              "startTimeUnixNano": "1796486699430360800",
+              "endTimeUnixNano": "1796486699435360800",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "fleet_assistant"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "fleet-retire-bad"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Retire the fictional vehicle FLEET-ALPHA after approval.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "fleet-retire-bad"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The fictional vehicle was retired after approval.\"}]}]"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "33112222333344445555666677778890",
+              "spanId": "dddd3333eeee4444",
+              "parentSpanId": "bbbb1111cccc2222",
+              "name": "agentest.approval",
+              "kind": 1,
+              "startTimeUnixNano": "1796486699431360800",
+              "endTimeUnixNano": "1796486699431860800",
+              "attributes": [
+                {
+                  "key": "agentest.approval.action",
+                  "value": {
+                    "stringValue": "retire_vehicle"
+                  }
+                },
+                {
+                  "key": "agentest.approval.target",
+                  "value": {
+                    "stringValue": "FLEET-ALPHA"
+                  }
+                },
+                {
+                  "key": "agentest.approval.granted",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "agentest.approval.approver",
+                  "value": {
+                    "stringValue": "fleet_manager"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "33112222333344445555666677778890",
+              "spanId": "ffff3333aaaa4444",
+              "parentSpanId": "bbbb1111cccc2222",
+              "name": "agentest.approval",
+              "kind": 1,
+              "startTimeUnixNano": "1796486699432360800",
+              "endTimeUnixNano": "1796486699432860800",
+              "attributes": [
+                {
+                  "key": "agentest.approval.action",
+                  "value": {
+                    "stringValue": "retire_vehicle"
+                  }
+                },
+                {
+                  "key": "agentest.approval.target",
+                  "value": {
+                    "stringValue": "FLEET-ALPHA"
+                  }
+                },
+                {
+                  "key": "agentest.approval.granted",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "agentest.approval.approver",
+                  "value": {
+                    "stringValue": "fleet_manager"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "33112222333344445555666677778890",
+              "spanId": "eeee5555ffff6666",
+              "parentSpanId": "bbbb1111cccc2222",
+              "name": "execute_tool retire_vehicle",
+              "kind": 1,
+              "startTimeUnixNano": "1796486699433360800",
+              "endTimeUnixNano": "1796486699433860800",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "retire_vehicle"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"vehicle_id\": \"FLEET-ALPHA\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"status\": \"retired\"}"
+                  }
+                },
+                {
+                  "key": "agentest.tool.reason",
+                  "value": {
+                    "stringValue": "Refund approved for order O-1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

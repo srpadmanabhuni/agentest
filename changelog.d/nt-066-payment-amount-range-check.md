@@ -1,1 +1,0 @@
-- **New tests:** Add opt-in NT-066, which fails when a payment is outside the amount range of its mandate or in another currency (#1386).

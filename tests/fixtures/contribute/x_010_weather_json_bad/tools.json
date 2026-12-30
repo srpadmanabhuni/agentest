@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "get_weather_station",
+      "description": "Look up a fictional weather observation by station ID",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "station_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "station_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

@@ -1,1 +1,0 @@
-- **Tests:** add a second-domain pass/fail trace pair for PV-008 (travel concierge: sensitive data is not written to persistent memory) (#1454).

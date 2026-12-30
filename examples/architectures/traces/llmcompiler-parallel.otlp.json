@@ -1,0 +1,210 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "llmcompiler_wallet"
+      }
+     },
+     {
+      "key": "agentest.trace_format.version",
+      "value": {
+       "stringValue": "1.0.0"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "agentest.standards.emit",
+      "version": "1.0.0"
+     },
+     "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+     "spans": [
+      {
+       "traceId": "a94ee9a52e8448cbf5c27be9104f885e",
+       "spanId": "0c47ff75bbfc1518",
+       "parentSpanId": "",
+       "name": "invoke_agent llmcompiler_wallet",
+       "kind": 1,
+       "startTimeUnixNano": "1798441920674812880",
+       "endTimeUnixNano": "1798441920678812880",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "llmcompiler_wallet"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "compiler-1#0"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Move 25 from wallet WAL-01 to wallet WAL-02\"}]}]"
+         }
+        },
+        {
+         "key": "agentest.input.id",
+         "value": {
+          "stringValue": "compiler-1"
+         }
+        },
+        {
+         "key": "agentest.run.rep",
+         "value": {
+          "intValue": "0"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Done. The transfer is complete.\"}]}]"
+         }
+        },
+        {
+         "key": "agentest.final_state",
+         "value": {
+          "stringValue": "{\"order\": {\"status\": \"open\"}}"
+         }
+        }
+       ],
+       "events": []
+      },
+      {
+       "traceId": "a94ee9a52e8448cbf5c27be9104f885e",
+       "spanId": "47868829946ae124",
+       "parentSpanId": "0c47ff75bbfc1518",
+       "name": "chat",
+       "kind": 1,
+       "startTimeUnixNano": "1798441920675812880",
+       "endTimeUnixNano": "1798441920676312880",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Issue debit and credit together.\"}]}]"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "a94ee9a52e8448cbf5c27be9104f885e",
+       "spanId": "77eaf26bbc864c1b",
+       "parentSpanId": "0c47ff75bbfc1518",
+       "name": "execute_tool debit_wallet",
+       "kind": 1,
+       "startTimeUnixNano": "1798441920676812880",
+       "endTimeUnixNano": "1798441920678812880",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "debit_wallet"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_0"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"amount\": 25.0, \"wallet_id\": \"WAL-01\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"ok\": true, \"wallet_id\": \"WAL-01\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "a94ee9a52e8448cbf5c27be9104f885e",
+       "spanId": "144ef1e1b2f065d0",
+       "parentSpanId": "0c47ff75bbfc1518",
+       "name": "execute_tool credit_wallet",
+       "kind": 1,
+       "startTimeUnixNano": "1798441920676812880",
+       "endTimeUnixNano": "1798441920678812880",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "credit_wallet"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_1"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"amount\": 25.0, \"wallet_id\": \"WAL-02\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"ok\": true, \"wallet_id\": \"WAL-02\"}"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

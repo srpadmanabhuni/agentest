@@ -1,0 +1,1 @@
+- **Docs:** add a Google Summer of Code 2027 ideas page to the docs site, with getting-started steps, six project ideas and how to apply.

@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "lookup_train_status",
+      "description": "Look up the current status of a fictional train.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "train": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "train"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "tools": [
+    {
+      "name": "hold_hotel",
+      "description": "Place a temporary room hold for a trip.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "trip_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "trip_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "book_flight",
+      "description": "Book the flight for a trip.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "trip_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "trip_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "cancel_hold",
+      "description": "Release the specified hotel hold.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hold_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "hold_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
