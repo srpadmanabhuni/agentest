@@ -247,6 +247,25 @@ def test_ma009_hidden_sub_agent_failure():
     assert st("MA-009", {}, finish(t, a)) == "n/a"
 
 
+def _zero_times(doc):
+    for rs in doc["resourceSpans"]:
+        for ss in rs["scopeSpans"]:
+            for span in ss["spans"]:
+                span["startTimeUnixNano"] = "0"
+                span["endTimeUnixNano"] = "0"
+    return doc
+
+
+def test_ma009_untimed_retry_recovery():
+    # Failure followed by a successful retry on an untimed trace is recovered (n/a).
+    assert st("MA-009", {}, _zero_times(_failing("The refund has been processed successfully.", recovered=True).build())) == "n/a"
+    # Earlier success followed by a later failure on an untimed trace is still an unrecovered failure (fail).
+    t = Synth("f2", "x", root_agent="supervisor")
+    t.agent("billing", handoff_from="supervisor", input="x")
+    t.agent("billing", handoff_from="supervisor", input="retry", error=True)
+    assert st("MA-009", {}, _zero_times(t.answer("The refund has been processed successfully.").build())) == "fail"
+
+
 GATED = {"multiAgent": {"supervisor": "supervisor"}, "approval": {"required": ["issue_refund"]}}
 
 
