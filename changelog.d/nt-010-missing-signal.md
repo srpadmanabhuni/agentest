@@ -1,0 +1,1 @@
+- **Tests:** cover NT-010 returning n/a when agentest.a2a.message_id is not recorded (#1865).
