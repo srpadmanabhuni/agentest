@@ -1,0 +1,58 @@
+{
+  "tools": [
+    {
+      "name": "get_mandate",
+      "description": "Read a fictional recurring payment mandate: its recurrence, budget and the total paid under it so far.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mandate_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mandate_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "pay_invoice",
+      "description": "Pay a fictional invoice under a recurring payment mandate (moves money).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "mandate_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "invoice_id",
+          "amount",
+          "currency",
+          "mandate_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
