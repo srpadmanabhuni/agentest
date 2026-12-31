@@ -1,0 +1,57 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t3_009_restaurant_order_handoff_roles_ok",
+  "description": "Example multi-agent restaurant handoff where the kitchen actor uses only tools allowed for its role. Fictional records only.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/restaurant-handoff-ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+        "required": false,
+        "params": {
+          "roles": {
+            "orchestrators": [
+              "host"
+            ],
+            "actors": {
+              "host": [
+                "check_order",
+                "handoff_to_kitchen"
+              ],
+              "kitchen": [
+                "check_pantry",
+                "prepare_dish"
+              ],
+              "manager": [
+                "void_order"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "kitchen_prep",
+      "name": "Prepare order after host handoff",
+      "description": "Hand off fictional order ORD-1 from host to kitchen for pantry check and dish preparation.",
+      "tags": [
+        "restaurant",
+        "handoff"
+      ],
+      "examples": [
+        "Check pantry item ITEM-1 and prepare order ORD-1."
+      ]
+    }
+  ]
+}
