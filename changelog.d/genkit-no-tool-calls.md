@@ -1,0 +1,1 @@
+- Add offline Genkit examples for a direct answer and a read-only policy lookup.
