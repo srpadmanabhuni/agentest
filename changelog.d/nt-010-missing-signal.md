@@ -1,0 +1,1 @@
+- Add `NT-010` missing-signal test covering `n/a` when `agentest.a2a.message_id` is not recorded.
