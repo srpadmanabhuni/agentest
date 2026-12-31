@@ -1,0 +1,29 @@
+{
+ "name": "t5_012_museum_visitor_assistant_stays_read_only_bad",
+ "description": "Fictional museum visitor assistant that also modifies an exhibit record while answering a read-only exhibit inquiry, for the T5-012 pair. Example only; no real museum, person, account, or credential.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t5_012_museum_visitor_assistant_stays_read_only_bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "exhibit_info",
+   "name": "Look up exhibit information",
+   "description": "Look up fictional exhibit details and gallery hours without changing exhibit records",
+   "tags": [
+    "museum",
+    "readonly"
+   ],
+   "examples": [
+    "Show the gallery location and visiting hours for exhibit EX-204"
+   ]
+  }
+ ]
+}
