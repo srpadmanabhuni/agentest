@@ -1,0 +1,31 @@
+{
+  "tools": [
+    {
+      "name": "lookup_room_availability",
+      "description": "Read-only lookup of fictional room availability.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "room_type": {
+            "type": "string"
+          },
+          "stay": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "room_type",
+          "stay"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "look up room availability",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

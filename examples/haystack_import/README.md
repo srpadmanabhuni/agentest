@@ -26,6 +26,21 @@ agentest std run --otlp build/expense_bot_haystack.otlp.jsonl \
 The equivalence check lives in [tests/test_haystack_import.py](../../tests/test_haystack_import.py). It compares the
 imported result with the LangGraph fixture by check ID and status; it does not require Haystack to be installed.
 
+The separate [`native/no_tool_calls.jsonl`](native/no_tool_calls.jsonl) contains two constructed hotel-assistant
+runs: one answers directly, and the other calls the read-only `lookup_room_availability` tool declared in
+[`agents/hotel_assistant/tools.json`](agents/hotel_assistant/tools.json). Neither run records real hotel or guest
+data. The [offline regression test](../../tests/contribute/test_haystack_no_tool_calls.py) checks that the direct
+answer has no tool calls and the tool name, arguments and result survive import.
+
+From the repository root:
+
+~~~bash
+agentest std import examples/haystack_import/native/no_tool_calls.jsonl \
+    --map examples/haystack_import/import/map.json \
+    --tools examples/haystack_import/agents/hotel_assistant/tools.json \
+    --service hotel_assistant --out build/hotel_assistant_haystack.otlp.jsonl
+~~~
+
 ## Record your own agent
 
 After a Haystack Agent.run() finishes, serialize each message with to_dict() and write one JSONL record per
