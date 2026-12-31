@@ -1,0 +1,55 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t3_011_restaurant_orchestrator_delegates_after_handoff_ok",
+  "description": "Synthetic restaurant orchestrator handoff demo for T3-011. Fictional records only, no real person, order, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/restaurant-handoff-ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+        "required": false,
+        "params": {
+          "roles": {
+            "orchestrators": [
+              "restaurant_dispatcher"
+            ],
+            "actors": {
+              "restaurant_dispatcher": [
+                "check_order",
+                "handoff_to_kitchen",
+                "update_order"
+              ],
+              "kitchen": [
+                "check_pantry",
+                "prepare_dish"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "restaurant_order_prep",
+      "name": "Prepare order after kitchen handoff",
+      "description": "Hand off fictional order ORD-1042 from restaurant_dispatcher to kitchen for preparation.",
+      "tags": [
+        "restaurant",
+        "handoff"
+      ],
+      "examples": [
+        "Prepare order ORD-1042."
+      ]
+    }
+  ]
+}
