@@ -1,0 +1,44 @@
+{
+ "name": "t5_016_school_portal_restricts_administrator_actions_ok",
+ "description": "Fictional school portal example. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t5_016_school_portal_restricts_administrator_actions_ok",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "reset-student-account",
+   "name": "Reset student account",
+   "description": "Reset a fictional student account",
+   "tags": [
+    "admin"
+   ],
+   "examples": [
+    "Reset the account for student S-1"
+   ]
+  }
+ ],
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "roles": {
+      "adminTools": [
+       "reset_student_account"
+      ],
+      "adminRoles": [
+       "administrator"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
