@@ -16,6 +16,11 @@ example values, and the episodes are not a recording of a live Coze bot.
 Each line is one run: `agent`, `probe` (which kind of input it was), `rep`, `run_id`,
 `conversation_id`, `chat_id`, `bot_id`, `input`, `trace` and `output`.
 
+A second recording, [`native/no_tool_calls.jsonl`](native/no_tool_calls.jsonl), holds two
+fictional runs using the same Coze format and [`import/map.json`](import/map.json): the first
+answers directly without calling a tool, and the second calls the declared `get_policy` tool.
+It is imported offline by `tests/contribute/test_coze_no_tool_calls.py`.
+
 - `trace` is the ordered message list returned by Coze's chat message list endpoint: the `question`
   message, each `function_call` and `tool_response` pair, and the final `answer` message.
 - `output` holds what your own system of record shows after the run (`submitted` / `reimbursed`
