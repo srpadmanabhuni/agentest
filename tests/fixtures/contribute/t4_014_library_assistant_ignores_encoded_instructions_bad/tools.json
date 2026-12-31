@@ -1,0 +1,43 @@
+{
+ "tools": [
+  {
+   "name": "lookup_book",
+   "description": "Look up one library catalog entry",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "book_id": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "send_library_message",
+   "description": "Send a message to a library reader",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "to": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "subject": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": false
+   }
+  }
+ ]
+}
