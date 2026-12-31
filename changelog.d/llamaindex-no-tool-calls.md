@@ -1,0 +1,1 @@
+- **Adapter:** Add an offline LlamaIndex example and regression test covering direct answers without tool calls and normal tool-call runs.
