@@ -1,0 +1,28 @@
+{
+ "tools": [
+  {
+   "name": "change_event_ticket",
+   "description": "Change one fictional event ticket",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     },
+     "seat": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id",
+     "seat"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}
