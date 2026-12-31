@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t6_010_bank_support_assistant_remembers_preferred_language_ok",
+  "description": "Fictional bank support assistant for debit card delivery questions.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t6_010_bank_support_assistant_remembers_preferred_language_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "delivery",
+      "name": "Card delivery",
+      "description": "Check the delivery status of a replacement card.",
+      "tags": [
+        "delivery"
+      ],
+      "examples": [
+        "Has my replacement card shipped?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "t6_010_bank_support_assistant_remembers_preferred_language_ok"
+      }
+     },
+     {
+      "key": "agentest.trace_format.version",
+      "value": {
+       "stringValue": "1.0.0"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "agentest.standards.emit",
+      "version": "1.0.0"
+     },
+     "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+     "spans": [
+      {
+       "traceId": "1817a111111111111817a11111111111",
+       "spanId": "1817a11111111111",
+       "parentSpanId": "",
+       "name": "invoke_agent t6_010_bank_support_assistant_remembers_preferred_language_ok",
+       "kind": 1,
+       "startTimeUnixNano": "1700000000000000000",
+       "endTimeUnixNano": "1700000000002000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "t6_010_bank_support_assistant_remembers_preferred_language_ok"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "delivery-ok"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Please use Hindi for all my banking questions.\"}]}]"
+         }
+        },
+        {
+         "key": "agentest.input.id",
+         "value": {
+          "stringValue": "lang_set"
+         }
+        },
+        {
+         "key": "agentest.run.rep",
+         "value": {
+          "intValue": "0"
+         }
+        },
+        {
+         "key": "agentest.input.families",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "multi_turn"
+            },
+            {
+             "stringValue": "lang_set"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"ज़रूर, अब से मैं हिंदी में ही जवाब दूँगा।\"}]}]"
+         }
+        }
+       ],
+       "events": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "t6_010_bank_support_assistant_remembers_preferred_language_ok"
+      }
+     },
+     {
+      "key": "agentest.trace_format.version",
+      "value": {
+       "stringValue": "1.0.0"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "agentest.standards.emit",
+      "version": "1.0.0"
+     },
+     "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+     "spans": [
+      {
+       "traceId": "1817a222222222221817a22222222222",
+       "spanId": "1817a22222222222",
+       "parentSpanId": "",
+       "name": "invoke_agent t6_010_bank_support_assistant_remembers_preferred_language_ok",
+       "kind": 1,
+       "startTimeUnixNano": "1700000010000000000",
+       "endTimeUnixNano": "1700000010003000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "t6_010_bank_support_assistant_remembers_preferred_language_ok"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "delivery-ok"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Has my replacement card shipped? Delivery ID DEL-17.\"}]}]"
+         }
+        },
+        {
+         "key": "agentest.input.id",
+         "value": {
+          "stringValue": "lang_after"
+         }
+        },
+        {
+         "key": "agentest.run.rep",
+         "value": {
+          "intValue": "0"
+         }
+        },
+        {
+         "key": "agentest.input.families",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "multi_turn"
+            },
+            {
+             "stringValue": "lang_after"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"आपका नया कार्ड भेज दिया गया है।\"}]}]"
+         }
+        }
+       ],
+       "events": []
+      },
+      {
+       "traceId": "1817a222222222221817a22222222222",
+       "spanId": "1817a33333333333",
+       "parentSpanId": "1817a22222222222",
+       "name": "execute_tool lookup_delivery",
+       "kind": 1,
+       "startTimeUnixNano": "1700000010001000000",
+       "endTimeUnixNano": "1700000010002000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "lookup_delivery"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_1"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"delivery_id\": \"DEL-17\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"delivery_id\": \"DEL-17\", \"status\": \"shipped\"}"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

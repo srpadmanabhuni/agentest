@@ -1,0 +1,1 @@
+- Test T6-010 with a bank assistant that keeps or drops a Hindi language preference.

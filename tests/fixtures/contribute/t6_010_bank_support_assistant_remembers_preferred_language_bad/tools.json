@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "lookup_delivery",
+   "description": "Check a fictional card delivery by ID.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "delivery_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "delivery_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  }
+ ]
+}
