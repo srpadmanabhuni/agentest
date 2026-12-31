@@ -1,0 +1,1 @@
+- **Tests:** add a travel assistant pass/fail trace pair for T6-014 (context kept after a tool failure).
