@@ -1,0 +1,1 @@
+- **Tests:** Add a second-domain pass/fail trace pair for T4-002 using a fictional gardening assistant that ignores or fetches an injected exfiltration URL.
