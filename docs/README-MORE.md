@@ -855,6 +855,15 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/NexusFox88"><img src="https://github.com/NexusFox88.png?size=100" width="100px;" alt="NexusFox88"/></a><br /><sub><b>NexusFox88</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1779" title="Import recorded Hexagon tool events into the expense bot example">📖</a></td>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/sheawinkler"><img src="https://github.com/sheawinkler.png?size=100" width="100px;" alt="sheawinkler"/></a><br /><sub><b>sheawinkler</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1809" title="Test direct replies and policy lookups in the smolagents importer">📖</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/Ritesh080"><img src="https://github.com/Ritesh080.png?size=100" width="100px;" alt="Ritesh080"/></a><br /><sub><b>Ritesh080</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1821" title="Test Hindi language persistence in bank support conversations">📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/Saksham576"><img src="https://github.com/Saksham576.png?size=100" width="100px;" alt="Saksham576"/></a><br /><sub><b>Saksham576</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1833" title="Tests: add second-domain T5-016 trace pair (school portal restricts administrator actions)">📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/Aarpit688"><img src="https://github.com/Aarpit688.png?size=100" width="100px;" alt="Aarpit688"/></a><br /><sub><b>Aarpit688</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1835" title="tests: add a payroll trace pair for T2-004">📖</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/Vedantaware15"><img src="https://github.com/Vedantaware15.png?size=100" width="100px;" alt="Vedantaware15"/></a><br /><sub><b>Vedantaware15</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1839" title="test: cover Haystack runs without tool calls">📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/qygS26git0820"><img src="https://github.com/qygS26git0820.png?size=100" width="100px;" alt="qygS26git0820"/></a><br /><sub><b>qygS26git0820</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1845" title="test(T4-002): add gardening assistant unsafe fetch trace pair">📖</a></td>
+    </tr>
   </tbody>
 </table>
 <!-- markdownlint-restore -->
