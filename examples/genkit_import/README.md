@@ -6,6 +6,8 @@ shape of Google Genkit trace spans (the values of the `spans` map of a Genkit `T
 (`tests/test_genkit_import.py`). The sample was written against **Genkit 1.45.0** (`genkit` on npm) and needs no
 Genkit install, no API key and no network.
 
+[Two more offline runs](native/no_tool_calls.jsonl) contrast a direct answer about a receipt total with a read-only `get_policy` call for a travel limit.
+
 ## Quickstart and CI
 
 Two commands, no clone needed (Python 3.11 or newer). `a14` is a recorded run that ships inside the package:
