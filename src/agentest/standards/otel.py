@@ -32,6 +32,7 @@ from typing import Any
 from agentest.standards import VERSION
 from agentest.standards.episode import Episode, Message
 from agentest.standards.framework_output import annotate_framework_output_tools
+from agentest.standards.span_mapping import SpanMapping
 
 INTERNAL = 1  # SPAN_KIND_INTERNAL
 # gen_ai.operation.name values of a model call. ``realtime_inference`` is one server-side generation of a realtime session.
@@ -1097,7 +1098,7 @@ def _tool_actor(span: dict, attrs: dict, span_by_id: dict, attrs_by_id: dict) ->
     return ""
 
 
-def from_otlp(doc: dict) -> Run:
+def from_otlp(doc: dict, span_map: SpanMapping | None = None) -> Run:
     doc = lift_records(doc)
     scope_spans = [ss for rs in doc["resourceSpans"] for ss in rs["scopeSpans"]]
     spans = [s for ss in scope_spans for s in ss["spans"]]
@@ -1108,6 +1109,16 @@ def from_otlp(doc: dict) -> Run:
     root = next((s for s in spans if not s.get("parentSpanId")), None) or next((s for s in spans if s.get("parentSpanId") not in ids), spans[0])
     normed = [(s, get(s)) for s in spans]
     protocol_shapes(spans, [n for _, n in normed])
+    # Keep the baseline blobs, not copies of the source values added by a
+    # user mapping, so size-based checks still see the recorded payload once.
+    blob_attrs = normed
+    if span_map is not None:
+        normed = [(s, dict(span_map.attributes_for(
+            str(s.get("name") or ""), {a["key"]: _unv(a["value"]) for a in s.get("attributes", [])}, n)))
+                  for s, n in normed]
+        # A mapped tool may be the parent of a protocol transport span. Use
+        # the same idempotent roll-up logic now that both operations are known.
+        protocol_shapes(spans, [n for _, n in normed])
     ra = aliased(next(n for s, n in normed if s is root))
     fs = ra.get("agentest.final_state") or "{}"
     allattrs = [(s, aliased(n)) for s, n in normed]
@@ -1131,7 +1142,7 @@ def from_otlp(doc: dict) -> Run:
     seen_calls: set[str] = set()
     span_by_id = {s.get("spanId"): s for s in spans}
     attrs_by_id = {s.get("spanId"): a for s, a in allattrs}
-    for (s, a), (_, n) in zip(allattrs, normed, strict=True):
+    for (s, a), (_, n) in zip(allattrs, blob_attrs, strict=True):
         t0, t1 = int(s.get("startTimeUnixNano") or 0), int(s.get("endTimeUnixNano") or s.get("startTimeUnixNano") or 0)
         run.times.append((t0, t1))
         run.span_blobs += [str(v) for k, v in n.items() if k not in ("gen_ai.input.messages",)]

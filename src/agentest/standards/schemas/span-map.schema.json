@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agentest:span-map:1",
+  "title": "agentest.span-map/1",
+  "description": "Data-only native OTLP span mapping, supplied explicitly to agentest std run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "spans"],
+  "properties": {
+    "version": {"const": "agentest.span-map/1"},
+    "spans": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["match", "operation"],
+        "properties": {
+          "match": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "maxProperties": 1,
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "prefix": {"type": "string", "minLength": 1}
+            }
+          },
+          "operation": {"enum": ["invoke_agent", "execute_tool", "chat", "text_completion", "generate_content", "realtime_inference"]},
+          "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "gen_ai.agent.name": {"$ref": "#/$defs/field"},
+              "gen_ai.agent.id": {"$ref": "#/$defs/field"},
+              "gen_ai.conversation.id": {"$ref": "#/$defs/field"},
+              "gen_ai.tool.name": {"$ref": "#/$defs/field"},
+              "gen_ai.tool.type": {"$ref": "#/$defs/field"},
+              "gen_ai.tool.call.id": {"$ref": "#/$defs/field"},
+              "gen_ai.tool.call.arguments": {"$ref": "#/$defs/field"},
+              "gen_ai.tool.call.result": {"$ref": "#/$defs/field"},
+              "error.type": {"$ref": "#/$defs/field"},
+              "gen_ai.input.messages": {"$ref": "#/$defs/message"},
+              "gen_ai.output.messages": {"$ref": "#/$defs/message"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "array",
+      "minItems": 1,
+      "prefixItems": [{"type": "string", "minLength": 1}],
+      "items": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "integer", "minimum": 0}]}
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source"],
+      "properties": {
+        "source": {"$ref": "#/$defs/source"},
+        "format": {"const": "value"}
+      }
+    },
+    "message": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source"],
+      "properties": {
+        "source": {"$ref": "#/$defs/source"},
+        "format": {"enum": ["value", "text"]}
+      }
+    }
+  }
+}

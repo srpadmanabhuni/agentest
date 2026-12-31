@@ -27,6 +27,7 @@ from pathlib import Path
 
 from agentest.paths import root
 from agentest.standards import GOV_EXT
+from agentest.standards.span_mapping import SpanMapping
 
 ANNOTATION_DEFAULTS = {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": True}  # MCP defaults
 
@@ -65,6 +66,7 @@ class Agent:
     gov: dict = field(default_factory=dict)
     declaration: dict | None = None  # parsed agentest.yaml, when one sits beside the agent (standards/declaration.py)
     decl_fields: set = field(default_factory=set)  # declaration fields that file states
+    span_map: SpanMapping | None = None  # explicit --span-map option only; never loaded from the agent directory
 
     def ann(self, tool: str, key: str) -> bool:
         t = self.tools.get(tool)

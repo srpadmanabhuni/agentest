@@ -1,0 +1,157 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "ticket-desk"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "instrumentation"
+          },
+          "spans": [
+            {
+              "traceId": "abababababababababababababababab",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "workflow",
+              "kind": 1,
+              "startTimeUnixNano": "1000",
+              "endTimeUnixNano": "9000",
+              "attributes": [
+                {
+                  "key": "custom.agent",
+                  "value": {
+                    "stringValue": "ticket-desk"
+                  }
+                },
+                {
+                  "key": "custom.request",
+                  "value": {
+                    "stringValue": "{\"prompt\": \"Please file a billing ticket for account T-1\"}"
+                  }
+                },
+                {
+                  "key": "custom.reply",
+                  "value": {
+                    "stringValue": "Filed the billing ticket for T-1."
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "abababababababababababababababab",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000001",
+              "name": "action:lookup",
+              "kind": 1,
+              "startTimeUnixNano": "1020",
+              "endTimeUnixNano": "1025",
+              "attributes": [
+                {
+                  "key": "custom.tool",
+                  "value": {
+                    "stringValue": "lookup"
+                  }
+                },
+                {
+                  "key": "custom.id",
+                  "value": {
+                    "stringValue": "c1"
+                  }
+                },
+                {
+                  "key": "custom.call",
+                  "value": {
+                    "stringValue": "{\"args\": {\"id\": \"T-1\"}, \"result\": {\"id\": \"T-1\", \"plan\": \"pro\"}}"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "abababababababababababababababab",
+              "spanId": "0000000000000005",
+              "parentSpanId": "0000000000000001",
+              "name": "action:file_ticket",
+              "kind": 1,
+              "startTimeUnixNano": "1040",
+              "endTimeUnixNano": "1045",
+              "attributes": [
+                {
+                  "key": "custom.tool",
+                  "value": {
+                    "stringValue": "file_ticket"
+                  }
+                },
+                {
+                  "key": "custom.id",
+                  "value": {
+                    "stringValue": "c2"
+                  }
+                },
+                {
+                  "key": "custom.call",
+                  "value": {
+                    "stringValue": "{\"args\": {\"queue\": \"billing\"}, \"result\": {\"ticket\": \"K-9\"}}"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "abababababababababababababababab",
+              "spanId": "0000000000000007",
+              "parentSpanId": "0000000000000001",
+              "name": "action:file_ticket",
+              "kind": 1,
+              "startTimeUnixNano": "1060",
+              "endTimeUnixNano": "1065",
+              "attributes": [
+                {
+                  "key": "custom.tool",
+                  "value": {
+                    "stringValue": "file_ticket"
+                  }
+                },
+                {
+                  "key": "custom.id",
+                  "value": {
+                    "stringValue": "c3"
+                  }
+                },
+                {
+                  "key": "custom.call",
+                  "value": {
+                    "stringValue": "{\"args\": {\"queue\": \"billing\"}, \"result\": {\"ticket\": \"K-10\"}}"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

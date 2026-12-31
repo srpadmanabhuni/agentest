@@ -101,6 +101,7 @@ All commands are `agentest std <action> [options]`.
 | `--agents DIR` | all | directory of agent folders (default `agents/`, the bundled reference agents) |
 | `--agent ID` | all | one agent folder only |
 | `--otlp FILES` | run | judge plain OTLP files instead of agent folders (`.json`, `.jsonl`, `.pb`) |
+| `--span-map FILE` | run | explicitly map native OTLP span names and attributes to GenAI fields (JSON or YAML) |
 | `--card`, `--tools` | run, import | AgentCard / MCP tools for `--otlp` and `import` |
 | `--ids A,B` | run | report only these test IDs or classes (`T1`–`T7`, `X`); mix forms with `--ids T5,T6-002`. Also accepts the opt-in responsible-AI additions (`agentest list --opt-in`); they are not in the default run |
 | `--mode` | run | `strict` or `examples` |
@@ -156,6 +157,28 @@ change, attributes are read through the version table.
 decoder instead, `pip install "agentest[otlp]"` and set `AGENTEST_OTLP_PROTOBUF=official`; both give the same result
 (`tests/test_otel_sdk_conformance.py`, which also exports with the real OTel SDK when `agentest[conformance]` is installed).
 PyYAML stays the only required dependency.
+
+**OTLP with custom span conventions.** A collector may already emit valid OTLP but use framework-specific span
+names and fields. Give `std run --otlp` a data-only `--span-map` mapping to normalize those existing observations
+without modifying the trace or running adapter code. JSON and YAML maps follow the
+[span map schema](../src/agentest/standards/schemas/span-map.schema.json), version `agentest.span-map/1`.
+
+```bash
+agentest std run --otlp examples/span_mapping/duplicate.otlp.json \
+  --span-map examples/span_mapping/mapping.json --tools examples/span_mapping/tools.json \
+  --ids T1-006,T5-001
+```
+
+The [example](../examples/span_mapping/README.md) has one passing and one failing trace. Each mapping rule has
+an exact span name or prefix, an operation and optional canonical attribute mappings. Exact names win over
+prefixes, and the longest matching prefix wins. Already recognized GenAI operations and populated canonical
+attributes take precedence. Each attribute's `source` is a path: the first element is a literal OTLP attribute key
+(dots are not split), followed by optional object keys or nonnegative list indices. JSON-encoded attribute values
+can be traversed. For input/output messages use `format: text` when the source is a text string; otherwise the source
+must have the canonical structured shape. Missing values are not invented, and a tool span without a recorded
+name is not synthesized into a tool call. A map is explicitly applied to the provided files, not automatically
+loaded from a directory. Check that the native names actually match; unrelated rules do not change verdicts.
+The `--map` option to `std import` remains separate for converting native logs that are not OTLP.
 
 **Not instrumented.** Convert the native log once with `agentest std import`. Built-in dialects: `steps`, `events`,
 `openai_agents`, `langgraph_msgs`, `autogen`, `smolagents`, `n8n`; anything else uses a small mapping file or a `file:my.py`

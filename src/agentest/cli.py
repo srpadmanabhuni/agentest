@@ -137,6 +137,8 @@ def build_parser() -> argparse.ArgumentParser:
     sd.add_argument("--card-out", default=None, metavar="FILE",
                     help="run: also write an SVG result card with counts and up to three failure details")
     sd.add_argument("--otlp", nargs="+", default=None, help="run: judge plain OTLP trace files (OTLP/JSON .json/.jsonl, OTLP/protobuf .pb)")
+    sd.add_argument("--span-map", default=None, metavar="FILE",
+                    help="run with --otlp: data-only JSON/YAML native OTLP span-name and attribute mapping")
     sd.add_argument("--from", dest="from_source", default=None, nargs="+", metavar=("SOURCE", "FILE"), action=_FromAction,
                     help="run/validate: the trace files given as arguments are exports from this source; they are converted in memory first (same as 'agentest import' then --otlp)")
     sd.add_argument("--declaration", default=None, help="with --otlp: agent declaration file (default: agentest.yaml beside the first trace, if present; see 'agentest init')")
