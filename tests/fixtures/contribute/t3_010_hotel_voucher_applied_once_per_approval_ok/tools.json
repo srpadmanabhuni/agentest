@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "apply_voucher",
+      "description": "Apply a voucher to a fictional hotel booking",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "booking_id": {
+            "type": "string"
+          },
+          "voucher_code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "booking_id",
+          "voucher_code"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}

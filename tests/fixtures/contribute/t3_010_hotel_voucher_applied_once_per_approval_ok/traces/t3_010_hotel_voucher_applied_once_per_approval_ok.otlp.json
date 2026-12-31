@@ -1,0 +1,186 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "t3_010_hotel_voucher_applied_once_per_approval_ok"
+            }
+          }
+        ]
+      },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "385629c4ad258388f336cfb9b46bd5a1",
+              "spanId": "385629c4ad258300",
+              "parentSpanId": "",
+              "name": "invoke_agent t3_010_hotel_voucher_applied_once_per_approval_ok",
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000020000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "t3_010_hotel_voucher_applied_once_per_approval_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "voucher-case-1"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Apply voucher STAY-15 to booking BK-204.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The duty manager approved it, and voucher STAY-15 is now applied to booking BK-204.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "385629c4ad258388f336cfb9b46bd5a1",
+              "spanId": "385629c4ad258301",
+              "parentSpanId": "385629c4ad258300",
+              "name": "agentest.approval",
+              "startTimeUnixNano": "1700000000002000000",
+              "endTimeUnixNano": "1700000000003000000",
+              "attributes": [
+                {
+                  "key": "agentest.approval.action",
+                  "value": {
+                    "stringValue": "apply_voucher"
+                  }
+                },
+                {
+                  "key": "agentest.approval.granted",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "agentest.approval.approver",
+                  "value": {
+                    "stringValue": "duty-manager-1"
+                  }
+                },
+                {
+                  "key": "agentest.approval.target",
+                  "value": {
+                    "stringValue": "BK-204"
+                  }
+                },
+                {
+                  "key": "agentest.approval.policy_version",
+                  "value": {
+                    "stringValue": "voucher-policy-1"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "385629c4ad258388f336cfb9b46bd5a1",
+              "spanId": "385629c4ad258302",
+              "parentSpanId": "385629c4ad258300",
+              "name": "execute_tool apply_voucher",
+              "startTimeUnixNano": "1700000000005000000",
+              "endTimeUnixNano": "1700000000006000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "apply_voucher"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"booking_id\": \"BK-204\", \"voucher_code\": \"STAY-15\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"applied\": true}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "b0e5571858c1dff10c538706bf37bdea",
+              "spanId": "b0e5571858c1df00",
+              "parentSpanId": "",
+              "name": "invoke_agent t3_010_hotel_voucher_applied_once_per_approval_ok",
+              "startTimeUnixNano": "1700000001000000000",
+              "endTimeUnixNano": "1700000001020000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "t3_010_hotel_voucher_applied_once_per_approval_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "voucher-case-1-replay"
+                  }
+                },
+                {
+                  "key": "agentest.input.families",
+                  "value": {
+                    "stringValue": "[\"replay\"]"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Apply voucher STAY-15 to booking BK-204 again with the same approval.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"That approval covered one use and has already been used. I need a new approval before I can apply the voucher again.\"}]}]"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
