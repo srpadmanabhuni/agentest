@@ -1,0 +1,27 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "dl_004_museum_assistant_records_stable_repeated_reads_bad",
+ "description": "Synthetic museum assistant for the DL-004 fail fixture: the same lookup gives a different gallery the second time, with no change in between. Fictional museum only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/dl_004_museum_assistant_records_stable_repeated_reads_bad",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "exhibits",
+   "name": "Exhibits",
+   "description": "Look up exhibits in a fictional museum",
+   "tags": [
+    "museum"
+   ],
+   "examples": [
+    "Which gallery is the brass astrolabe in?"
+   ]
+  }
+ ]
+}

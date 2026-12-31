@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "lookup_exhibit",
+   "description": "Look up the gallery of one exhibit in the fictional museum",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "exhibit_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "exhibit_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+- **Tests:** Add a DL-004 trace pair in which a museum assistant repeats a lookup and gets the same result, or a different one.
