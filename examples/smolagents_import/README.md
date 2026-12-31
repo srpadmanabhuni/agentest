@@ -15,6 +15,10 @@ agentest std run --otlp build/expense_bot_smol.otlp.jsonl \
     --tools examples/langgraph_import/agents/expense_bot/tools.json
 ```
 
+[Two more runs](native/no_tool_calls.jsonl) show when the expense bot needs a tool. It calculates a tip directly
+from the two amounts in the question, then looks up the travel limit with `get_policy` in a separate run.
+Both finish with an empty `tool_calls` list on the final step. Only the second run has an earlier tool call.
+
 To record your own agent, write one line per run after it finishes, for example:
 
 ```python
