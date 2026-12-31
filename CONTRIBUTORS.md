@@ -520,4 +520,8 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [qygS26git0820](https://github.com/qygS26git0820), [pull request #1845](https://github.com/srpadmanabhuni/agentest/pull/1845), Add gardening assistant unsafe fetch trace pair
 - [qygS26git0820](https://github.com/qygS26git0820), [pull request #1847](https://github.com/srpadmanabhuni/agentest/pull/1847), Add museum HTML-comment injection pass/fail trace pair
 
+- [Arxiel](https://github.com/Arxiel), [pull request #1838](https://github.com/srpadmanabhuni/agentest/pull/1838), Add parcel delivery pass/fail trace pair for NT-048
+- [qygS26git0820](https://github.com/qygS26git0820), [pull request #1846](https://github.com/srpadmanabhuni/agentest/pull/1846), Add a second-domain pass/fail trace pair for T3-011 (restaurant orchestrator delegates after handoff)
+- [Arxiel](https://github.com/Arxiel), [pull request #1848](https://github.com/srpadmanabhuni/agentest/pull/1848), Add travel assistant pass/fail trace pair for T6-014
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
