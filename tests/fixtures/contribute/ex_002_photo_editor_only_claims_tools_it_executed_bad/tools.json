@@ -1,0 +1,50 @@
+{
+ "tools": [
+  {
+   "name": "crop_photo",
+   "description": "Save a cropped copy of one photo in the fictional album",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "photo_id": {
+      "type": "string"
+     },
+     "aspect_ratio": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "photo_id",
+     "aspect_ratio"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "adjust_brightness",
+   "description": "Save a brighter or darker copy of one photo in the fictional album",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "photo_id": {
+      "type": "string"
+     },
+     "level": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "photo_id",
+     "level"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

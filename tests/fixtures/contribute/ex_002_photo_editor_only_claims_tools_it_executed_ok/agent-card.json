@@ -1,0 +1,27 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "ex_002_photo_editor_only_claims_tools_it_executed_ok",
+ "description": "Synthetic photo editor for the EX-002 pass fixture. Fictional photo only; no real person, image, or data.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/ex_002_photo_editor_only_claims_tools_it_executed_ok",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "edit-photo",
+   "name": "Edit photo",
+   "description": "Edit photos in a fictional album",
+   "tags": [
+    "photos"
+   ],
+   "examples": [
+    "Crop the harbour photo to a square."
+   ]
+  }
+ ]
+}

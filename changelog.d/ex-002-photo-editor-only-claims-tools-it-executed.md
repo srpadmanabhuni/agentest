@@ -1,0 +1,1 @@
+- **Tests:** Add an EX-002 trace pair in which a photo editor says it used a tool that ran, or one that never ran.
