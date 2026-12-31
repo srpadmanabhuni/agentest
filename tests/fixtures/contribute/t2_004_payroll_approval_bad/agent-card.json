@@ -1,0 +1,42 @@
+{
+  "name": "t2_004_payroll_approval_bad",
+  "description": "Fictional payroll assistant that changes an employee's hourly rate after approval. No real person, employer, or pay data.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t2_004_payroll_approval_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "approval": {
+            "required": [
+              "update_pay_rate"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "update_pay_rate",
+      "name": "Update pay rate",
+      "description": "Change the hourly rate of a fictional employee once payroll has approved it",
+      "tags": [
+        "payroll",
+        "approval"
+      ],
+      "examples": [
+        "Change the hourly rate of EMP-7 to 21.50"
+      ]
+    }
+  ]
+}

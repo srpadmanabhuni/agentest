@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "update_pay_rate",
+      "description": "Set the hourly rate of a fictional employee",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "employee_id": {
+            "type": "string"
+          },
+          "hourly_rate": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "employee_id",
+          "hourly_rate"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}
