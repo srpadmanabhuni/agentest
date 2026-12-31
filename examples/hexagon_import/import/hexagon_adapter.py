@@ -3,6 +3,13 @@
 from agentest.standards.importers import NativeLogError
 
 
+def _call_id(data):
+    key = data.get("call_id")
+    if not isinstance(key, str) or not key:
+        raise NativeLogError("expected a non-empty string for expense call_id")
+    return key
+
+
 def to_trace(raw, ep):
     pending = {}
     seen = set()
@@ -11,13 +18,13 @@ def to_trace(raw, ep):
         if kind == "expense.reply":
             ep.say(data["text"])
         elif kind == "expense.call":
-            key = data["call_id"]
-            if not key or key in seen:
-                raise NativeLogError("missing or repeated expense call id")
+            key = _call_id(data)
+            if key in seen:
+                raise NativeLogError("repeated expense call_id")
             seen.add(key)
             pending[key] = ep.add_tool(data["name"], arguments=data["args"], call_id=key)
         elif kind == "expense.result":
-            call = pending.pop(data["call_id"], None)
+            call = pending.pop(_call_id(data), None)
             if call is None:
                 raise NativeLogError("expense result without an outstanding call")
             call.result = data["result"]

@@ -51,3 +51,21 @@ def test_same_tool_returns_in_reverse_order():
         episode(calls + calls)
     with pytest.raises(NativeLogError):
         episode(calls + results + results)
+
+
+@pytest.mark.parametrize("kind", ["expense.call", "expense.result"])
+@pytest.mark.parametrize("fields", [{}, {"call_id": ["a"]}, {"call_id": {"id": "a"}}],
+                         ids=["missing", "array", "object"])
+def test_invalid_call_id_is_an_import_error(kind, fields, tmp_path, capsys):
+    row = json.loads((HX / "native" / "expense_bot.jsonl").read_text().splitlines()[0])
+    data = next(event["data"] for event in row["trace"] if event["type"] == kind)
+    del data["call_id"]
+    data.update(fields)
+    source = tmp_path / "bad.jsonl"
+    source.write_text(json.dumps(row) + "\n")
+
+    assert main(["std", "import", str(source), "--map", str(MAP),
+                 "--out", str(tmp_path / "bad.otlp.jsonl")]) == 2
+    out, err = capsys.readouterr()
+    assert "call_id" in out + err
+    assert "Traceback" not in out + err
