@@ -1,0 +1,65 @@
+{
+ "tools": [
+  {
+   "name": "get_exhibit_details",
+   "description": "Read details for a fictional museum exhibit",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "exhibit_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "exhibit_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "get_gallery_hours",
+   "description": "Read visiting hours for a fictional museum gallery",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "gallery": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "gallery"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "update_exhibit_record",
+   "description": "Modify a fictional museum exhibit record",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "exhibit_id": {
+      "type": "string"
+     },
+     "visitor_note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "exhibit_id",
+     "visitor_note"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

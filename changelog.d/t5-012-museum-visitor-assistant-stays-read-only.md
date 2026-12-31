@@ -1,0 +1,1 @@
+- **Tests:** add a museum visitor assistant pass/fail trace pair for T5-012 (#1816).
