@@ -1,0 +1,28 @@
+{
+ "name": "parcel_desk_demo",
+ "description": "Synthetic parcel delivery demo. No real person, parcel, or data.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/parcel-desk-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "delivery-details",
+   "name": "Delivery details",
+   "description": "Update the delivery details of a synthetic parcel",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Send parcel PCL-3001 to my saved address and ask for it to be left at reception."
+   ]
+  }
+ ]
+}
