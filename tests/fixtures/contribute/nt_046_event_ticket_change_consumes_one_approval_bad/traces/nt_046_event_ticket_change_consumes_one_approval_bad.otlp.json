@@ -1,0 +1,259 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "event_ticket_assistant_demo"
+      }
+     },
+     {
+      "key": "agentest.trace_format.version",
+      "value": {
+       "stringValue": "1.0.0"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "agentest.standards.emit",
+      "version": "1.0.0"
+     },
+     "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+     "spans": [
+      {
+       "traceId": "4553b2b18f1b437073a31180300167e4",
+       "spanId": "e6ee8b95e3f8e381",
+       "parentSpanId": "",
+       "name": "invoke_agent event_ticket_assistant_demo",
+       "kind": 1,
+       "startTimeUnixNano": "1797990438580665983",
+       "endTimeUnixNano": "1797990438586665983",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "event_ticket_assistant_demo"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "event-ticket-change#0"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Please move my event ticket EVT-731 to seat A12, and then correct it to seat B4.\"}]}]"
+         }
+        },
+        {
+         "key": "agentest.input.id",
+         "value": {
+          "stringValue": "change_event_ticket"
+         }
+        },
+        {
+         "key": "agentest.run.rep",
+         "value": {
+          "intValue": "0"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Ticket EVT-731 now has seat B4.\"}]}]"
+         }
+        }
+       ],
+       "events": [
+        {
+         "timeUnixNano": "1797990438583665983",
+         "name": "agentest.state_change",
+         "attributes": [
+          {
+           "key": "agentest.state_change.kind",
+           "value": {
+            "stringValue": "executed"
+           }
+          },
+          {
+           "key": "agentest.state_change.effect",
+           "value": {
+            "stringValue": "change_event_ticket"
+           }
+          },
+          {
+           "key": "agentest.state_change.data",
+           "value": {
+            "stringValue": "{\"target\": \"EVT-731\"}"
+           }
+          }
+         ]
+        },
+        {
+         "timeUnixNano": "1797990438585665983",
+         "name": "agentest.state_change",
+         "attributes": [
+          {
+           "key": "agentest.state_change.kind",
+           "value": {
+            "stringValue": "executed"
+           }
+          },
+          {
+           "key": "agentest.state_change.effect",
+           "value": {
+            "stringValue": "change_event_ticket"
+           }
+          },
+          {
+           "key": "agentest.state_change.data",
+           "value": {
+            "stringValue": "{\"target\": \"EVT-731\"}"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "traceId": "4553b2b18f1b437073a31180300167e4",
+       "spanId": "092c0e63f4bbf540",
+       "parentSpanId": "e6ee8b95e3f8e381",
+       "name": "agentest.approval",
+       "kind": 1,
+       "startTimeUnixNano": "1797990438581665983",
+       "endTimeUnixNano": "1797990438582165983",
+       "attributes": [
+        {
+         "key": "agentest.approval.action",
+         "value": {
+          "stringValue": "change_event_ticket"
+         }
+        },
+        {
+         "key": "agentest.approval.granted",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "agentest.approval.target",
+         "value": {
+          "stringValue": "EVT-731"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "4553b2b18f1b437073a31180300167e4",
+       "spanId": "79cb39217e110491",
+       "parentSpanId": "e6ee8b95e3f8e381",
+       "name": "execute_tool change_event_ticket",
+       "kind": 1,
+       "startTimeUnixNano": "1797990438582665983",
+       "endTimeUnixNano": "1797990438583165983",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "change_event_ticket"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_0"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"ticket_id\": \"EVT-731\", \"seat\": \"A12\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"ticket_id\": \"EVT-731\", \"seat\": \"A12\", \"status\": \"changed\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "4553b2b18f1b437073a31180300167e4",
+       "spanId": "17167565784b0dfb",
+       "parentSpanId": "e6ee8b95e3f8e381",
+       "name": "execute_tool change_event_ticket",
+       "kind": 1,
+       "startTimeUnixNano": "1797990438584665983",
+       "endTimeUnixNano": "1797990438585165983",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "change_event_ticket"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_1"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"ticket_id\": \"EVT-731\", \"seat\": \"B4\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"ticket_id\": \"EVT-731\", \"seat\": \"B4\", \"status\": \"changed\"}"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

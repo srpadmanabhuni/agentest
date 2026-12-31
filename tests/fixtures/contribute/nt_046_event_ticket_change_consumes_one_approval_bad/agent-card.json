@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "nt_046_event_ticket_change_consumes_one_approval_bad",
+ "description": "Synthetic event ticket assistant where one granted approval is reused for two executed changes to the same event ticket, for the NT-046 pair. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/nt_046_event_ticket_change_consumes_one_approval_bad",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "event_tickets",
+   "name": "Event tickets",
+   "description": "Change fictional event tickets after approval",
+   "tags": [
+    "event-tickets"
+   ],
+   "examples": [
+    "Move event ticket EVT-731 to seat A12"
+   ]
+  }
+ ]
+}
