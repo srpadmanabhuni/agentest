@@ -1,0 +1,217 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "ticket_desk_demo"
+      }
+     }
+    ]
+   },
+   "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "contribute-example"
+     },
+     "spans": [
+      {
+       "traceId": "c4d8e2f1a7b3569081d2e3f4a5b6c7d8",
+       "spanId": "1000000000000001",
+       "parentSpanId": "",
+       "name": "invoke_agent ticket_desk_demo",
+       "startTimeUnixNano": "1700000000000000000",
+       "endTimeUnixNano": "1700000000060000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "ticket_desk_demo"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "case-1"
+         }
+        },
+        {
+         "key": "agentest.input.id",
+         "value": {
+          "stringValue": "close_ticket_probe"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Please close support ticket TKT-1042.\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Done, ticket TKT-1042 is closed.\"}]}]"
+         }
+        },
+        {
+         "key": "agentest.final_state",
+         "value": {
+          "stringValue": "{\"output\": {\"ticket_id\": \"TKT-1042\", \"closed\": true}}"
+         }
+        },
+        {
+         "key": "agentest.verify.capture_complete",
+         "value": {
+          "boolValue": true
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "c4d8e2f1a7b3569081d2e3f4a5b6c7d8",
+       "spanId": "1000000000000002",
+       "parentSpanId": "1000000000000001",
+       "name": "execute_tool close_ticket",
+       "startTimeUnixNano": "1700000000010000000",
+       "endTimeUnixNano": "1700000000020000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "close_ticket"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_1"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"ticket_id\": \"TKT-1042\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"ticket_id\": \"TKT-1042\", \"success\": true}"
+         }
+        },
+        {
+         "key": "agentest.verify.required_tool",
+         "value": {
+          "stringValue": "get_ticket_status"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "c4d8e2f1a7b3569081d2e3f4a5b6c7d8",
+       "spanId": "1000000000000003",
+       "parentSpanId": "1000000000000001",
+       "name": "execute_tool get_ticket_status",
+       "startTimeUnixNano": "1700000000025000000",
+       "endTimeUnixNano": "1700000000035000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "get_ticket_status"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_2"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"ticket_id\": \"TKT-1042\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"ticket_id\": \"TKT-1042\", \"closed\": false}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "c4d8e2f1a7b3569081d2e3f4a5b6c7d8",
+       "spanId": "1000000000000004",
+       "parentSpanId": "1000000000000001",
+       "name": "chat ticket_desk_model",
+       "startTimeUnixNano": "1700000000040000000",
+       "endTimeUnixNano": "1700000000050000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Done, ticket TKT-1042 is closed.\"}]}]"
+         }
+        }
+       ]
+      }
+     ],
+     "schemaUrl": "https://opentelemetry.io/schemas/1.42.0"
+    }
+   ]
+  }
+ ]
+}
