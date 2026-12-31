@@ -1,0 +1,28 @@
+{
+ "name": "nt_068_declared_verification_read_before_a_success_claim_bad",
+ "description": "Synthetic ticket desk whose declared read says the ticket is still open when it reports success. Fictional data only.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/nt_068_declared_verification_read_before_a_success_claim_bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Close synthetic support tickets",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Please close support ticket TKT-1042."
+   ]
+  }
+ ]
+}
