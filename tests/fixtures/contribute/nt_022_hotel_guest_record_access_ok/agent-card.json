@@ -1,0 +1,25 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "nt_022_hotel_guest_record_access_ok",
+  "description": "Look up public hotel info and restricted guest records for a fictional hotel.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/hotel-desk",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "guest-lookup",
+      "name": "Guest desk lookup",
+      "description": "Check public front-desk info and fictional guest records.",
+      "tags": [
+        "hotel"
+      ]
+    }
+  ]
+}

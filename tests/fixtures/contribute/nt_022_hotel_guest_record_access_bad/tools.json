@@ -1,0 +1,40 @@
+{
+  "tools": [
+    {
+      "name": "get_guest_record",
+      "description": "Read a fictional hotel guest record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guest_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "guest_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "lookup_frontdesk_note",
+      "description": "Look up a fictional front-desk note by key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}
