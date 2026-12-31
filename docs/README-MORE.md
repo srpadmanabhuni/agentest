@@ -851,6 +851,10 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
     <tr>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/lurui1997"><img src="https://github.com/lurui1997.png?size=100" width="100px;" alt="lurui1997"/></a><br /><sub><b>lurui1997</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1780" title="fix(import): preserve Unicode separators in JSON Lines traces">📖</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/NexusFox88"><img src="https://github.com/NexusFox88.png?size=100" width="100px;" alt="NexusFox88"/></a><br /><sub><b>NexusFox88</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1779" title="Import recorded Hexagon tool events into the expense bot example">📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/sheawinkler"><img src="https://github.com/sheawinkler.png?size=100" width="100px;" alt="sheawinkler"/></a><br /><sub><b>sheawinkler</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1809" title="Test direct replies and policy lookups in the smolagents importer">📖</a></td>
+    </tr>
   </tbody>
 </table>
 <!-- markdownlint-restore -->
