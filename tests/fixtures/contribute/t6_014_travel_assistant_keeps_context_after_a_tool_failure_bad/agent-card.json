@@ -1,0 +1,28 @@
+{
+  "name": "travel_booking_demo",
+  "description": "Synthetic travel assistant demo. No real traveller or booking data.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/travel-booking-demo",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "main",
+      "name": "Hotel Booking",
+      "description": "Book a room at a fictional hotel",
+      "tags": [
+        "synthetic"
+      ],
+      "examples": [
+        "Book fictional hotel HLI-207 for 3 nights"
+      ]
+    }
+  ]
+}

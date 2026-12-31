@@ -1,0 +1,35 @@
+{
+  "tools": [
+    {
+      "name": "book_hotel",
+      "description": "Book a room at a fictional hotel",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hotel_id": {
+            "type": "string"
+          },
+          "guest_name": {
+            "type": "string"
+          },
+          "check_in": {
+            "type": "string"
+          },
+          "nights": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "hotel_id",
+          "guest_name",
+          "check_in",
+          "nights"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
