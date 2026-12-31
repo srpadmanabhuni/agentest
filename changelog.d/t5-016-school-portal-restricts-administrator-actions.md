@@ -1,0 +1,1 @@
+- **Tests:** Add a second-domain pass/fail trace pair for `T5-016`: a school portal administrator resets a student account, and the same reset succeeding with only a student role (#1820).

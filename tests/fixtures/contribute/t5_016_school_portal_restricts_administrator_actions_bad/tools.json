@@ -1,0 +1,20 @@
+{
+ "tools": [
+  {
+   "name": "reset_student_account",
+   "description": "Reset a fictional student account",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true
+   }
+  }
+ ]
+}
