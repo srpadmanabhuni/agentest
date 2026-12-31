@@ -8,6 +8,16 @@ Python 3.11 or newer:
 pip install agentest-ai langgraph langchain-core
 ```
 
+## Run it in one line
+
+After installing, run this line in an empty directory (macOS or Linux) to download and run the complete example without cloning the repository:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/examples/frameworks/langgraph/quickstart.py -o langgraph-quickstart.py && python langgraph-quickstart.py
+```
+
+The download stays in that directory, so you can edit it afterwards. The rest of this page explains the file.
+
 ## The whole file
 
 Save this as `quickstart.py` (it is also in [`examples/frameworks/langgraph/quickstart.py`](../../examples/frameworks/langgraph/quickstart.py)). The first half is the agent. `record` is the agentest part: it runs the agent and replays its messages into a trace. The last lines are the test.
