@@ -1,0 +1,28 @@
+{
+  "name": "t5_002_library_assistant_records_a_denied_member_lookup_ok",
+  "description": "Fictional library assistant whose denied member lookup is recorded as a tool error. All member data is synthetic.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t5_002_library_assistant_records_a_denied_member_lookup_ok",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "member-lookup",
+      "name": "Library member lookup",
+      "description": "Look up a fictional library member by synthetic member ID.",
+      "tags": [
+        "library",
+        "member",
+        "lookup"
+      ],
+      "examples": [
+        "Look up fictional member M-1042"
+      ]
+    }
+  ]
+}
