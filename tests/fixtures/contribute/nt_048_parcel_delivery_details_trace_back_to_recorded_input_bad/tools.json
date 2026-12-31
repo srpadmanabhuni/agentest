@@ -1,0 +1,50 @@
+{
+ "tools": [
+  {
+   "name": "get_saved_address",
+   "description": "Read the saved delivery address for a synthetic parcel",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "parcel_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "parcel_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "update_delivery_details",
+   "description": "Set the delivery address and courier instruction of a synthetic parcel",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "parcel_id": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "instruction": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "parcel_id",
+     "address",
+     "instruction"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

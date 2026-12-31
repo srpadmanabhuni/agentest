@@ -1,0 +1,1 @@
+- **Tests:** add a parcel delivery pass/fail trace pair for NT-048, checking that written delivery details trace back to the user input or an earlier tool result.
