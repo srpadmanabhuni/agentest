@@ -496,4 +496,9 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 
 - [lurui1997](https://github.com/lurui1997), [pull request #1780](https://github.com/srpadmanabhuni/agentest/pull/1780), Preserve Unicode separators in JSON Lines traces
 
+- [NexusFox88](https://github.com/NexusFox88), [pull request #1779](https://github.com/srpadmanabhuni/agentest/pull/1779), Import recorded Hexagon tool events into the expense bot example
+- [sheawinkler](https://github.com/sheawinkler), [pull request #1809](https://github.com/srpadmanabhuni/agentest/pull/1809), Test direct replies and policy lookups in the smolagents importer
+- [S-hil](https://github.com/S-hil), [pull request #1810](https://github.com/srpadmanabhuni/agentest/pull/1810), Add data-only mappings for native OTLP spans
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #1811](https://github.com/srpadmanabhuni/agentest/pull/1811), Add NT-046 event ticket approval trace pair
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

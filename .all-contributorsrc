@@ -1066,6 +1066,24 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "NexusFox88",
+      "name": "NexusFox88",
+      "avatar_url": "https://github.com/NexusFox88.png?size=100",
+      "profile": "https://github.com/NexusFox88",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "sheawinkler",
+      "name": "sheawinkler",
+      "avatar_url": "https://github.com/sheawinkler.png?size=100",
+      "profile": "https://github.com/sheawinkler",
+      "contributions": [
+        "test"
+      ]
     }
   ]
 }
