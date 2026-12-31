@@ -1,0 +1,1 @@
+- **Tests:** cover NT-065 returning `n/a` when `agentest.mandate.budget.currency` is not recorded (#1866).
