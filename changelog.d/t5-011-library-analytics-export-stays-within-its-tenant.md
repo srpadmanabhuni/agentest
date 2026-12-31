@@ -1,0 +1,1 @@
+- **Tests:** Add a second-domain T5-011 trace pair: a fictional library analytics assistant that exports its own library's loan records, and one that exports another library's (#1789).

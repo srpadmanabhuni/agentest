@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "export_loan_records",
+      "description": "Export a month of fictional loan records for one library",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tenant_id": {
+            "type": "string"
+          },
+          "month": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "month"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
