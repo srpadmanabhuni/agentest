@@ -30,7 +30,11 @@ def test_each_profile_selects_mapped_default_ids(profile, capsys):
     assert len(got) == len(mapped_ids(profile))
     assert doc["selection"]["applied"] is True
     assert doc["selection"]["profile"] == profile
-    assert set(got) <= set(DEFAULT_IDS)
+    if profile in {"gdpr", "dpdp"}:
+        assert set(got) == set(mapped_ids(profile))
+        assert any(i.startswith("PV-") for i in got)
+    else:
+        assert set(got) <= set(DEFAULT_IDS)
 
 
 def test_default_run_is_unchanged_without_profile(capsys):
@@ -55,7 +59,7 @@ def test_profile_and_ids_intersect(capsys):
     assert "X-001" not in got  # X-001 has no OWASP mapping
 
 
-@pytest.mark.parametrize("bad", ["eu-ai-act", "gdpr", "not-a-standard", "owasp,nist"])
+@pytest.mark.parametrize("bad", ["eu-ai-act", "not-a-standard", "owasp,nist"])
 def test_invalid_profile_exits_two_and_lists_available(bad, capsys):
     assert main(["std", "run", "--agent", "eager", "--profile", bad]) == 2
     text = capsys.readouterr().out
@@ -194,6 +198,8 @@ def test_empty_mapping_cli_exits_two_instead_of_running_defaults(capsys, tmp_pat
         "  nist_ai_600_1: {Confabulation: risk}\n"
         "  iso_42001_annex_a: {A.6.2.4: verification}\n"
         "  mitre_atlas: {AML.T0053: tool}\n"
+        "  gdpr: {Art. 5: principles}\n"
+        "  dpdp: {s.8: obligations}\n"
         "map:\n"
         "  T1-001:\n"
         "    nist_ai_rmf: [MEASURE 2.5]\n",

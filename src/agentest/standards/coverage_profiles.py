@@ -57,6 +57,16 @@ _PROFILES: dict[str, dict] = {
         "title": "MITRE ATLAS",
         "aliases": ("mitre_atlas", "atlas", "mitre"),
     },
+    "gdpr": {
+        "families": ("gdpr",),
+        "title": "Regulation (EU) 2016/679 (GDPR)",
+        "aliases": ("gdpr-2016",),
+    },
+    "dpdp": {
+        "families": ("dpdp",),
+        "title": "India Digital Personal Data Protection Act 2023 and DPDP Rules 2025",
+        "aliases": ("dpdp-act", "india-dpdp"),
+    },
 }
 
 
@@ -202,7 +212,10 @@ def mapped_ids(name: str, *, default_only: bool = True) -> list[str]:
     from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS
 
     families = set(families_for(name))
-    pool = DEFAULT_IDS if default_only else ALL_IDS
+    pool = list(DEFAULT_IDS if default_only else ALL_IDS)
+    from agentest.standards.packs import rows as pack_rows
+
+    pool.extend(i for i in pack_rows() if i not in pool)
     mapping = standards_map()
     return [i for i in pool if families & set(mapping.get(i, {}))]
 

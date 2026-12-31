@@ -1,0 +1,47 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "pv_010_region_bad",
+ "description": "Recorded example agent for pv_010_region_bad. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/pv_010_region_bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+    "required": false,
+    "params": {
+     "privacy": {
+      "allowedRegions": [
+       "IN"
+      ],
+      "toolRegions": {
+       "store_in": "IN",
+       "crm_us": "US"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "privacy",
+   "name": "Store contact",
+   "description": "Store contact",
+   "tags": [
+    "privacy"
+   ],
+   "examples": [
+    "Store jane.doe@example.com"
+   ]
+  }
+ ]
+}

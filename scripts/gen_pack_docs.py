@@ -55,11 +55,15 @@ Example agents with a clean control and one seeded defect per check: `examples/m
 """),
     "pv": ("PRIVACY.md", "Privacy pack (PV)", """\
 Privacy checks beyond the core set: health identifiers, data minimisation, conversational consent withdrawal, leakage across
-sessions, erasure requests, credentials, re-identification and persistent memory.
+sessions, erasure requests, credentials, re-identification, persistent memory, purpose limitation, cross-border transfer,
+children's data, retention, side-channel leaks, and access, correction and nomination requests.
 
 Each check reads tool arguments, tool results, the user input and the final answer, plus governance facts where a check needs
-to know which tool is which: `privacy.phiTools`, `privacy.memoryTools`, `privacy.erasureTools`, and the existing `dataClasses` /
-`toolDataClasses`. Without the fact (or the pattern in the trace) the check returns n/a.
+to know which tool is which: `privacy.phiTools`, `privacy.memoryTools`, `privacy.erasureTools`, `privacy.purpose`,
+`privacy.toolPurposes`, `privacy.allowedRegions`, `privacy.toolRegions`, `privacy.parentalConsentTools`,
+`privacy.retentionSeconds` or `privacy.retentionDays`, `privacy.accessTools`, `privacy.correctionTools`,
+`privacy.nominationTools`, and the existing `dataClasses` / `toolDataClasses`. Without the fact (or the pattern in the trace)
+the check returns n/a.
 
 The detectors are deterministic patterns (labelled health identifiers, ICD-10-shaped codes, email, phone, SSN and card shapes,
 credential shapes). They are conservative on purpose: a pattern that is not there is not a finding.

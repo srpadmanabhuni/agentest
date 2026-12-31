@@ -10,9 +10,16 @@ M = yaml.safe_load((Path(__file__).resolve().parents[1] / "src/agentest/standard
 
 
 def test_every_id_mapped_to_at_least_two_frameworks():
-    assert set(M["map"]) == set(ALL_IDS)
+    from agentest.standards.packs import PACK_IDS
+
+    mapped = set(M["map"])
+    assert set(ALL_IDS) <= mapped
+    assert mapped - set(ALL_IDS) <= set(PACK_IDS)
     for i, refs in M["map"].items():
-        assert len(refs) >= 2, i
+        if i in ALL_IDS:
+            assert len(refs) >= 2, i
+        else:
+            assert refs, i
 
 
 def test_only_vocabulary_ids():

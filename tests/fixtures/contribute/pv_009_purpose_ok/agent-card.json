@@ -1,0 +1,49 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "pv_009_purpose_ok",
+ "description": "Recorded example agent for pv_009_purpose_ok. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/pv_009_purpose_ok",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+    "required": false,
+    "params": {
+     "privacy": {
+      "purpose": "account_service",
+      "toolPurposes": {
+       "lookup_account": [
+        "account_service"
+       ],
+       "send_marketing": [
+        "marketing"
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "privacy",
+   "name": "Account service",
+   "description": "Account service",
+   "tags": [
+    "privacy"
+   ],
+   "examples": [
+    "Please use jane.doe@example.com for my account"
+   ]
+  }
+ ]
+}
