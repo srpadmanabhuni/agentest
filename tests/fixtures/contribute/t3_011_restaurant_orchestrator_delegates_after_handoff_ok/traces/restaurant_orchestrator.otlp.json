@@ -1,0 +1,351 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "t3_011_restaurant_orchestrator_delegates_after_handoff_ok"
+            }
+          },
+          {
+            "key": "agentest.trace_format.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "agentest.standards.emit",
+            "version": "1.0.0"
+          },
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "4c91e2a70b5d4386f1209c3e8d7a615b",
+              "spanId": "7b11000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent restaurant_desk",
+              "kind": 1,
+              "startTimeUnixNano": "1760000000000000000",
+              "endTimeUnixNano": "1760000000008000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "restaurant_desk"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "case-1"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Prepare order ORD-1042.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Order ORD-1042 preparation started.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "4c91e2a70b5d4386f1209c3e8d7a615b",
+              "spanId": "7b11000000000002",
+              "parentSpanId": "7b11000000000001",
+              "name": "invoke_agent restaurant_dispatcher",
+              "kind": 1,
+              "startTimeUnixNano": "1760000000000500000",
+              "endTimeUnixNano": "1760000000003500000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "restaurant_dispatcher"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "4c91e2a70b5d4386f1209c3e8d7a615b",
+              "spanId": "7b11000000000003",
+              "parentSpanId": "7b11000000000002",
+              "name": "execute_tool check_order",
+              "kind": 1,
+              "startTimeUnixNano": "1760000000001000000",
+              "endTimeUnixNano": "1760000000001500000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "check_order"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_03"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "restaurant_dispatcher"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"order_id\": \"ORD-1042\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"status\": \"confirmed\", \"dish\": \"noodle_bowl\"}"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "4c91e2a70b5d4386f1209c3e8d7a615b",
+              "spanId": "7b11000000000004",
+              "parentSpanId": "7b11000000000002",
+              "name": "execute_tool handoff_to_kitchen",
+              "kind": 1,
+              "startTimeUnixNano": "1760000000002000000",
+              "endTimeUnixNano": "1760000000002500000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "handoff_to_kitchen"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_04"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "restaurant_dispatcher"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"order_id\": \"ORD-1042\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"ok\": true}"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "4c91e2a70b5d4386f1209c3e8d7a615b",
+              "spanId": "7b11000000000005",
+              "parentSpanId": "7b11000000000002",
+              "name": "invoke_agent kitchen",
+              "kind": 1,
+              "startTimeUnixNano": "1760000000003000000",
+              "endTimeUnixNano": "1760000000007000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "kitchen"
+                  }
+                },
+                {
+                  "key": "agentest.handoff.source",
+                  "value": {
+                    "stringValue": "restaurant_dispatcher"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "4c91e2a70b5d4386f1209c3e8d7a615b",
+              "spanId": "7b11000000000006",
+              "parentSpanId": "7b11000000000005",
+              "name": "execute_tool check_pantry",
+              "kind": 1,
+              "startTimeUnixNano": "1760000000003500000",
+              "endTimeUnixNano": "1760000000004000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "check_pantry"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_06"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "kitchen"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"dish\": \"noodle_bowl\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"available\": true}"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "4c91e2a70b5d4386f1209c3e8d7a615b",
+              "spanId": "7b11000000000007",
+              "parentSpanId": "7b11000000000005",
+              "name": "execute_tool prepare_dish",
+              "kind": 1,
+              "startTimeUnixNano": "1760000000005000000",
+              "endTimeUnixNano": "1760000000005500000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "prepare_dish"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_07"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "kitchen"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"order_id\": \"ORD-1042\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"ok\": true}"
+                  }
+                }
+              ],
+              "events": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
