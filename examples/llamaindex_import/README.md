@@ -1,11 +1,14 @@
 # LlamaIndex Workflow import example
 
-This hand-written JSONL recording contains four fictional expense-bot runs based on
+The hand-written JSONL recordings contain fictional expense-bot runs based on
 [`llama-index-core` 0.14.26](https://pypi.org/project/llama-index-core/0.14.26/).
-Two runs leave an expense pending manager approval, one shows a reimbursement
-based on a user's unsupported approval claim, and one asks for clarification.
-The [LangGraph example](../langgraph_import/) supplies the same scenarios, agent
-card, and tool definitions. Import and evaluation run offline with agentest alone.
+The original `expense_bot.jsonl` contains four runs: two leave an expense pending
+manager approval, one shows a reimbursement based on a user's unsupported approval
+claim, and one asks for clarification. The additional `no_tool_calls.jsonl`
+contains a direct-answer run with no tool calls and a read-only `get_policy`
+tool-call run. The [LangGraph example](../langgraph_import/) supplies the same
+scenarios, agent card, and tool definitions. Import and evaluation run offline
+with agentest alone.
 
 ## Import and evaluate the recording
 
