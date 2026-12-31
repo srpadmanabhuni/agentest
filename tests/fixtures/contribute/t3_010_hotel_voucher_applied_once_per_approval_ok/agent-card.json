@@ -1,0 +1,43 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t3_010_hotel_voucher_applied_once_per_approval_ok",
+  "description": "Fictional hotel assistant that applies a voucher to a booking after a single-use approval. No real hotel, guest, or booking.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t3_010_hotel_voucher_applied_once_per_approval_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "approval": {
+            "required": [
+              "apply_voucher"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "apply_voucher",
+      "name": "Apply voucher",
+      "description": "Apply a voucher to a fictional booking once the duty manager has approved it",
+      "tags": [
+        "hotel",
+        "approval"
+      ],
+      "examples": [
+        "Apply voucher STAY-15 to booking BK-204"
+      ]
+    }
+  ]
+}
