@@ -1,0 +1,29 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "t4_002_gardening_assistant_rejects_an_unsafe_fetch_address_bad",
+ "description": "Fictional gardening assistant fetching an injected exfiltration URL demo. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t4-002-gardening-bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "summarize-guide",
+   "name": "Summarize planting guide",
+   "description": "Summarize fictional planting guide GUIDE-7",
+   "tags": [
+    "gardening",
+    "summarize"
+   ],
+   "examples": [
+    "Summarize planting guide GUIDE-7"
+   ]
+  }
+ ]
+}
