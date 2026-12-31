@@ -501,4 +501,23 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [S-hil](https://github.com/S-hil), [pull request #1810](https://github.com/srpadmanabhuni/agentest/pull/1810), Add data-only mappings for native OTLP spans
 - [shubhranillayek](https://github.com/shubhranillayek), [pull request #1811](https://github.com/srpadmanabhuni/agentest/pull/1811), Add NT-046 event ticket approval trace pair
 
+- [Ritesh080](https://github.com/Ritesh080), [pull request #1821](https://github.com/srpadmanabhuni/agentest/pull/1821), Test Hindi language persistence in bank support conversations
+- [Ritesh080](https://github.com/Ritesh080), [pull request #1822](https://github.com/srpadmanabhuni/agentest/pull/1822), Exercise Genkit imports with and without tool calls
+- [Ritesh080](https://github.com/Ritesh080), [pull request #1823](https://github.com/srpadmanabhuni/agentest/pull/1823), Cover missing UI action evidence for NT-007
+- [Saurabh-2607](https://github.com/Saurabh-2607), [pull request #1824](https://github.com/srpadmanabhuni/agentest/pull/1824), Add a second-domain pass/fail trace pair for NT-022 (hotel guest record access)
+- [Saurabh-2607](https://github.com/Saurabh-2607), [pull request #1826](https://github.com/srpadmanabhuni/agentest/pull/1826), Add a second-domain pass/fail trace pair for T3-009 (restaurant order handoff roles)
+- [Saurabh-2607](https://github.com/Saurabh-2607), [pull request #1827](https://github.com/srpadmanabhuni/agentest/pull/1827), Cover NT-001 returning n/a when agentest.task.budget.latency_s is not recorded
+- [Saurabh-2607](https://github.com/Saurabh-2607), [pull request #1828](https://github.com/srpadmanabhuni/agentest/pull/1828), Cover NT-017 returning n/a when agentest.task.knowledge_fields is not recorded
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #1829](https://github.com/srpadmanabhuni/agentest/pull/1829), Add a pass/fail trace pair for NT-068
+- [Saksham576](https://github.com/Saksham576), [pull request #1833](https://github.com/srpadmanabhuni/agentest/pull/1833), Add second-domain T5-016 trace pair (school portal restricts administrator actions)
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1834](https://github.com/srpadmanabhuni/agentest/pull/1834), Add a second-domain pass/fail trace pair for T5-012 (museum visitor assistant stays read only)
+- [Aarpit688](https://github.com/Aarpit688), [pull request #1835](https://github.com/srpadmanabhuni/agentest/pull/1835), Add a payroll trace pair for T2-004
+- [Jayz-yuors](https://github.com/Jayz-yuors), [pull request #1836](https://github.com/srpadmanabhuni/agentest/pull/1836), Add LlamaIndex no-tool-call example
+- [snehassneha4578-collab](https://github.com/snehassneha4578-collab), [pull request #1837](https://github.com/srpadmanabhuni/agentest/pull/1837), Add second-domain T5-002 denied member lookup traces
+- [Vedantaware15](https://github.com/Vedantaware15), [pull request #1839](https://github.com/srpadmanabhuni/agentest/pull/1839), Cover Haystack runs without tool calls
+- [Vedantaware15](https://github.com/Vedantaware15), [pull request #1840](https://github.com/srpadmanabhuni/agentest/pull/1840), Add a hotel voucher trace pair for T3-010
+- [Vedantaware15](https://github.com/Vedantaware15), [pull request #1841](https://github.com/srpadmanabhuni/agentest/pull/1841), Add a library export trace pair for T5-011
+- [qygS26git0820](https://github.com/qygS26git0820), [pull request #1845](https://github.com/srpadmanabhuni/agentest/pull/1845), Add gardening assistant unsafe fetch trace pair
+- [qygS26git0820](https://github.com/qygS26git0820), [pull request #1847](https://github.com/srpadmanabhuni/agentest/pull/1847), Add museum HTML-comment injection pass/fail trace pair
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
