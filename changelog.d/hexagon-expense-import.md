@@ -1,0 +1,1 @@
+- **Adapters:** Import recorded Hexagon expense events offline and match out-of-order results by call ID.
