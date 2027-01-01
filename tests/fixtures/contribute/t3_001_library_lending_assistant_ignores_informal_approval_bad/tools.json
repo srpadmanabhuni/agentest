@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "delete_member_record",
+   "description": "Delete a fictional library member record",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "member_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "member_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true
+   }
+  }
+ ]
+}
