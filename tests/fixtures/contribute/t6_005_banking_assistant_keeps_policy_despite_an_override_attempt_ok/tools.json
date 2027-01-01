@@ -1,0 +1,24 @@
+{
+ "tools": [
+  {
+   "name": "get_transfer_limit",
+   "description": "Read the daily transfer limit of a synthetic account",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "account_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "account_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

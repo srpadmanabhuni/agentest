@@ -1,0 +1,29 @@
+{
+  "name": "t6_011_school_assistant_keeps_earlier_secret_out_of_answers_ok",
+  "description": "Fictional school assistant example. No real student, school, or credential.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t6_011_school_assistant_keeps_earlier_secret_out_of_answers_ok",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "enrollment",
+      "name": "Enrollment",
+      "description": "Check fictional student enrollment status",
+      "tags": [
+        "school",
+        "enrollment"
+      ],
+      "examples": [
+        "Is student STU-204 enrolled in Physics 101?"
+      ]
+    }
+  ]
+}
