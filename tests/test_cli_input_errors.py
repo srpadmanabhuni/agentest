@@ -99,6 +99,12 @@ def test_report_rejects_directory_output(tmp_path, capsys):
     assert captured.out == ""
 
 
+def test_std_import_rejects_directory_mapping(tmp_path, capsys):
+    code = main(["std", "import", "--map", str(tmp_path), str(LOG)])
+
+    _assert_clean_error(code, capsys, str(tmp_path), "could not read mapping file")
+
+
 def test_std_import_rejects_non_utf8_mapping(tmp_path, capsys):
     mapping = tmp_path / "mapping.json"
     mapping.write_text('{"dialect": "langgraph_msgs"}', encoding="utf-16")

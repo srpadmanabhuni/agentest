@@ -1,0 +1,1 @@
+- **CLI:** Report unreadable mapping paths passed to `agentest std import --map` without a traceback.
