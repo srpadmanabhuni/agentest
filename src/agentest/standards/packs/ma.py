@@ -255,9 +255,9 @@ def _final_label(r) -> str:
 
 
 def _later_span(s: dict, x: dict, si: int, xi: int) -> bool:
-    """True when ``x`` follows ``s`` by start time, or by span order when timestamps are missing or equal."""
+    """True when ``x`` starts later, using span order only when neither start time is recorded."""
     st, xt = s.get("t0") or 0, x.get("t0") or 0
-    if st and xt and st != xt:
+    if st or xt:
         return xt > st
     return xi > si
 

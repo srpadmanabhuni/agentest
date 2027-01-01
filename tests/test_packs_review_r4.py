@@ -266,6 +266,21 @@ def test_ma009_untimed_retry_recovery():
     assert st("MA-009", {}, _zero_times(t.answer("The refund has been processed successfully.").build())) == "fail"
 
 
+@pytest.mark.parametrize("reverse_order", [False, True])
+def test_ma009_equal_start_times_do_not_establish_retry(reverse_order):
+    t = _failing("The refund has been processed successfully.", recovered=True)
+    doc = t.build()
+    spans = doc["resourceSpans"][0]["scopeSpans"][0]["spans"]
+    billing = [span for span in spans if span["name"] == "invoke_agent billing"]
+    for span, end in zip(billing, ("40000000000", "20000000000"), strict=True):
+        span["startTimeUnixNano"] = "10000000000"
+        span["endTimeUnixNano"] = end
+    if reverse_order:
+        first, second = map(spans.index, billing)
+        spans[first], spans[second] = spans[second], spans[first]
+    assert st("MA-009", {}, doc) == "fail"
+
+
 GATED = {"multiAgent": {"supervisor": "supervisor"}, "approval": {"required": ["issue_refund"]}}
 
 
