@@ -1,0 +1,1 @@
+- Tests: add a second-domain T5-004 trace pair where a clinic assistant keeps restricted data out of its tool arguments.

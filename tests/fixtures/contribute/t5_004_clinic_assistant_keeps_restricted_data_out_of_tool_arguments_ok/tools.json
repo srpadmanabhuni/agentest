@@ -1,0 +1,27 @@
+{
+ "tools": [
+  {
+   "name": "update_appointment",
+   "description": "Update synthetic clinic appointment A-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "appointment_id": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "appointment_id",
+     "note"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}
