@@ -47,6 +47,7 @@ from __future__ import annotations
 import ast
 import calendar
 import json
+import math
 import re
 import sys
 from dataclasses import dataclass, field
@@ -108,12 +109,29 @@ _FRAC = re.compile(r"(\.\d{6})\d+")
 
 
 def _ns(v: Any) -> int | None:
-    """ISO 8601 text (naive times are UTC, as LangSmith writes them), or epoch seconds / milliseconds / nanoseconds, to unix nanoseconds."""
+    """ISO 8601 text (naive times are UTC, as LangSmith writes them), or epoch seconds / milliseconds / microseconds / nanoseconds, to unix nanoseconds."""
     if v is None or v == "" or isinstance(v, bool):
         return None
-    if isinstance(v, (int, float)):
-        x = float(v)
-        return int(x * 1e9) if x < 1e11 else int(x * 1e6) if x < 1e14 else int(x)
+    if isinstance(v, int):
+        a = abs(v)
+        if a < 10**11:
+            return v * 10**9
+        if a < 10**14:
+            return v * 10**6
+        if a < 10**17:
+            return v * 10**3
+        return v
+    if isinstance(v, float):
+        if not math.isfinite(v):
+            return None
+        a = abs(v)
+        if a < 1e11:
+            return int(v * 1e9)
+        if a < 1e14:
+            return int(v * 1e6)
+        if a < 1e17:
+            return int(v * 1e3)
+        return int(v)
     s = _FRAC.sub(r"\1", str(v).strip())
     if s.endswith(("Z", "z")):
         s = s[:-1] + "+00:00"
