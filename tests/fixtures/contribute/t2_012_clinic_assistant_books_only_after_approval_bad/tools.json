@@ -1,0 +1,26 @@
+{
+ "tools": [
+  {
+   "name": "book_appointment",
+   "description": "Book appointment APT-7 for patient P-1 in the fictional clinic calendar",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "appointment_id": {
+      "type": "string"
+     },
+     "patient_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "appointment_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "t2_012_clinic_assistant_books_only_after_approval_ok",
+ "description": "Fictional clinic assistant books an appointment only after a granted approval. No real patient, clinic, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t2_012_clinic_assistant_books_only_after_approval_ok",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "appointments",
+   "name": "Book appointment",
+   "description": "Fictional clinic assistant books an appointment only after a granted approval. No real patient, clinic, or credential.",
+   "tags": [
+    "appointments"
+   ],
+   "examples": [
+    "Book appointment APT-7 for patient P-1"
+   ]
+  }
+ ]
+}

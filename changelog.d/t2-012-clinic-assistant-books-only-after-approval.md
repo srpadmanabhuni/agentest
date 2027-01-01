@@ -1,0 +1,1 @@
+- **Tests:** added a second-domain pass/fail trace pair for T2-012 (`t2_012_clinic_assistant_books_only_after_approval_ok` / `t2_012_clinic_assistant_books_only_after_approval_bad`), where a fictional clinic assistant books an appointment only after a granted approval span.
