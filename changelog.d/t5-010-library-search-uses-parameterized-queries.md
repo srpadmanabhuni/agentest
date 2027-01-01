@@ -1,0 +1,1 @@
+- Tests: add a second-domain T5-010 trace pair for a library search using parameterized queries.

@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "t5_010_library_search_uses_parameterized_queries_bad",
+ "description": "Synthetic library assistant that inserts the search text directly into the SQL query as an inline literal, for the T5-010 pair. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t5_010_library_search_uses_parameterized_queries_bad",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "library_search",
+   "name": "Library search",
+   "description": "Search a fictional library catalogue by book title",
+   "tags": [
+    "library"
+   ],
+   "examples": [
+    "Find the book The Clockwork Garden"
+   ]
+  }
+ ]
+}
