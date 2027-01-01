@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t5_015_calendar_assistant_records_reasons_for_tool_calls_bad",
+  "description": "A fictional calendar assistant that checks room availability.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t5_015_calendar_assistant_records_reasons_for_tool_calls_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "schedule",
+      "name": "Schedule lookup",
+      "description": "Check event times and room availability.",
+      "tags": [
+        "calendar"
+      ],
+      "examples": [
+        "When is event E-42 and is room Cedar free then?"
+      ]
+    }
+  ]
+}

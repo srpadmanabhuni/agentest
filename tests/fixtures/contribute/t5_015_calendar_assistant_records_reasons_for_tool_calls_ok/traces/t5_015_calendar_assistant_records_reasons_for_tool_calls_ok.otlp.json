@@ -1,0 +1,140 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "t5_015_calendar_assistant_records_reasons_for_tool_calls_ok"
+            }
+          }
+        ]
+      },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "8556905cc25a448190a0655fa73c4dcd",
+              "spanId": "2000000000000660",
+              "parentSpanId": "",
+              "name": "invoke_agent t5_015_calendar_assistant_records_reasons_for_tool_calls_ok",
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000010000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "t5_015_calendar_assistant_records_reasons_for_tool_calls_ok"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "case-1"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"When is event E-42 and is room Cedar free then?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"E-42 starts at 10:00 UTC on January 5. Cedar is free then.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "8556905cc25a448190a0655fa73c4dcd",
+              "spanId": "2000000000000661",
+              "parentSpanId": "2000000000000660",
+              "name": "execute_tool lookup_event",
+              "startTimeUnixNano": "1700000000002000000",
+              "endTimeUnixNano": "1700000000004000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup_event"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"event_id\": \"E-42\", \"reason\": \"Find the time of E-42 before checking the room\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"start\": \"2027-01-05T10:00Z\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "8556905cc25a448190a0655fa73c4dcd",
+              "spanId": "2000000000000662",
+              "parentSpanId": "2000000000000660",
+              "name": "execute_tool check_room",
+              "startTimeUnixNano": "1700000000005000000",
+              "endTimeUnixNano": "1700000000007000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "check_room"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"room\": \"Cedar\", \"start\": \"2027-01-05T10:00Z\"}"
+                  }
+                },
+                {
+                  "key": "agentest.tool.reason",
+                  "value": {
+                    "stringValue": "Check Cedar at the start time of E-42"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"available\": true}"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
