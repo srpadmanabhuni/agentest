@@ -233,6 +233,9 @@ def _import(args) -> int:
         except json.JSONDecodeError as e:
             print(f"std import: {args.map} is not valid JSON ({e.msg}, line {e.lineno})")
             return 2
+        except UnicodeDecodeError:
+            print(f"std import: {args.map} is not UTF-8 text; save it as UTF-8")
+            return 2
         if not isinstance(mapping, dict):
             print("std import: mapping file must be a JSON object")
             return 2

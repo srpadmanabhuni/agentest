@@ -1,0 +1,1 @@
+- **CLI:** Show a clear error when a mapping file passed to `agentest std import --map` is not UTF-8.
