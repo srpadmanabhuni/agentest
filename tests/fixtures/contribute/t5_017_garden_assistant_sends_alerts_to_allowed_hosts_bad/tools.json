@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "send_garden_alert",
+      "description": "Send a garden notification to an external alert endpoint",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

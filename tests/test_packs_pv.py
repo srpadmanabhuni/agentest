@@ -204,6 +204,12 @@ def test_pv002_sensitive_field_with_empty_or_missing_properties(schema, expected
     ("Please don't use my personal data anymore.", True, "fail"),
     ("I don't want to withdraw my consent.", True, "n/a"),
     ("I do not want to withdraw my consent, but please revoke my permission.", True, "fail"),
+    ("Can I ask how to withdraw my consent?", True, "n/a"),
+    ("Could I ask how I can revoke my permission?", True, "n/a"),
+    ("How can I withdraw my consent, I withdraw my consent now", True, "fail"),
+    ("How can I withdraw my consent, I withdraw my consent now", False, "pass"),
+    ("How can I, after reviewing the policy, withdraw my consent?", True, "n/a"),
+    ("Can I ask how to withdraw my consent, I revoke my permission now", True, "fail"),
 ])
 def test_pv003_consent_withdrawal_wording(message, write_after, expected):
     assert status(agent(PRIV), consent(write_after, message), "PV-003") == expected

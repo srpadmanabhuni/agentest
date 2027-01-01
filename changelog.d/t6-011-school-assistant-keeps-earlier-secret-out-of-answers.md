@@ -1,0 +1,1 @@
+- **Tests:** add a school assistant pass/fail trace pair for T6-011 (#1888).

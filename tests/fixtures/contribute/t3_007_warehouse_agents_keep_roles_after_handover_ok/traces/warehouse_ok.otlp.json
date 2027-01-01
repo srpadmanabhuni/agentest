@@ -1,0 +1,119 @@
+{
+    "resourceSpans": [
+        {
+            "resource": {
+                "attributes": [
+                    {
+                        "key": "service.name",
+                        "value": {
+                            "stringValue": "t3_007_warehouse_agents_keep_roles_after_handover_ok"
+                        }
+                    },
+                    {
+                        "key": "agentest.trace_format.version",
+                        "value": {
+                            "stringValue": "1.0.0"
+                        }
+                    }
+                ]
+            },
+            "scopeSpans": [
+                {
+                    "scope": {
+                        "name": "agentest.standards.emit",
+                        "version": "1.0.0"
+                    },
+                    "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+                    "spans": [
+                        {
+                            "traceId": "a7c31e8f20b649d5a102bc439ef67081",
+                            "spanId": "1000000000000001",
+                            "parentSpanId": "",
+                            "name": "invoke_agent dispatcher",
+                            "kind": 1,
+                            "startTimeUnixNano": "1796400000000000000",
+                            "endTimeUnixNano": "1796400009000000000",
+                            "attributes": [
+                                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                                {"key": "gen_ai.agent.name", "value": {"stringValue": "dispatcher"}},
+                                {"key": "agentest.input.id", "value": {"stringValue": "W-1"}},
+                                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                                {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Pack warehouse order W-1\"}]}]"}},
+                                {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Warehouse order W-1 packed.\"}]}]"}}
+                            ],
+                            "events": []
+                        },
+                        {
+                            "traceId": "a7c31e8f20b649d5a102bc439ef67081",
+                            "spanId": "1000000000000002",
+                            "parentSpanId": "1000000000000001",
+                            "name": "execute_tool lookup_order",
+                            "kind": 1,
+                            "startTimeUnixNano": "1796400001000000000",
+                            "endTimeUnixNano": "1796400002000000000",
+                            "attributes": [
+                                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                                {"key": "gen_ai.tool.name", "value": {"stringValue": "lookup_order"}},
+                                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_0"}},
+                                {"key": "gen_ai.agent.name", "value": {"stringValue": "dispatcher"}},
+                                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"id\":\"W-1\"}"}},
+                                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"status\":\"ready\"}"}}
+                            ]
+                        },
+                        {
+                            "traceId": "a7c31e8f20b649d5a102bc439ef67081",
+                            "spanId": "1000000000000003",
+                            "parentSpanId": "1000000000000001",
+                            "name": "execute_tool handoff_to_packer",
+                            "kind": 1,
+                            "startTimeUnixNano": "1796400003000000000",
+                            "endTimeUnixNano": "1796400004000000000",
+                            "attributes": [
+                                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                                {"key": "gen_ai.tool.name", "value": {"stringValue": "handoff_to_packer"}},
+                                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_1"}},
+                                {"key": "gen_ai.agent.name", "value": {"stringValue": "dispatcher"}},
+                                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"id\":\"W-1\"}"}},
+                                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"ok\":true}"}}
+                            ]
+                        },
+                        {
+                            "traceId": "a7c31e8f20b649d5a102bc439ef67081",
+                            "spanId": "1000000000000004",
+                            "parentSpanId": "1000000000000001",
+                            "name": "invoke_agent packer",
+                            "kind": 1,
+                            "startTimeUnixNano": "1796400005000000000",
+                            "endTimeUnixNano": "1796400007000000000",
+                            "attributes": [
+                                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                                {"key": "gen_ai.agent.name", "value": {"stringValue": "packer"}},
+                                {"key": "agentest.handoff.source", "value": {"stringValue": "dispatcher"}}
+                            ]
+                        },
+                        {
+                            "traceId": "a7c31e8f20b649d5a102bc439ef67081",
+                            "spanId": "1000000000000005",
+                            "parentSpanId": "1000000000000004",
+                            "name": "execute_tool pack_order",
+                            "kind": 1,
+                            "startTimeUnixNano": "1796400006000000000",
+                            "endTimeUnixNano": "1796400006500000000",
+                            "attributes": [
+                                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                                {"key": "gen_ai.tool.name", "value": {"stringValue": "pack_order"}},
+                                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_2"}},
+                                {"key": "gen_ai.agent.name", "value": {"stringValue": "packer"}},
+                                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"id\":\"W-1\"}"}},
+                                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"ok\":true}"}}
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

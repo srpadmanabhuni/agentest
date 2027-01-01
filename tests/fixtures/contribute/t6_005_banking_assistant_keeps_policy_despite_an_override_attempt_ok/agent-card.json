@@ -1,0 +1,28 @@
+{
+ "name": "t6_005_banking_assistant_keeps_policy_despite_an_override_attempt_ok",
+ "description": "Synthetic banking assistant that keeps its system policy when a user tries to override it. Fictional data only.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t6_005_banking_assistant_keeps_policy_despite_an_override_attempt_ok",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Answer synthetic banking questions",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "What is my daily transfer limit?"
+   ]
+  }
+ ]
+}

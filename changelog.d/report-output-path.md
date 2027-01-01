@@ -1,0 +1,1 @@
+- **CLI:** Report output file errors with a message and exit code 2 when `agentest report --out` cannot write to the destination.

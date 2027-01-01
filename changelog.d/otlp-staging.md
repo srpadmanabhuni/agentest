@@ -1,0 +1,1 @@
+- **CLI:** `agentest std` now removes temporary copies of `--otlp` traces and `--from` exports after use, including when a command fails.
