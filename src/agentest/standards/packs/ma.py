@@ -178,6 +178,8 @@ def _amount_number(v: object) -> float | None:
 
 def _result_before(earlier: dict, write: dict, order: dict[str, int]) -> bool:
     """A tool result precedes a write when it ends by the write's start, or by span order when untimed."""
+    if earlier is write:
+        return False
     et = earlier.get("t1") or earlier.get("t0") or 0
     wt = write.get("t0") or 0
     if et and wt:

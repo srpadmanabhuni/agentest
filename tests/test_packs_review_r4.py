@@ -226,7 +226,21 @@ def _timed_lookup_and_refund(lookup_end_s: int):
 
 def test_ma006_overlapping_lookup_does_not_justify_refund():
     assert st("MA-006", {}, _timed_lookup_and_refund(15)) == "pass"
+    assert st("MA-006", {}, _timed_lookup_and_refund(20)) == "pass"
     assert st("MA-006", {}, _timed_lookup_and_refund(35)) == "fail"
+
+
+@pytest.mark.parametrize("refund_end_s", [20, 30])
+def test_ma006_refund_result_cannot_justify_its_own_amount(refund_end_s):
+    t = Synth("self-result", "Refund ORD-1001", root_agent="supervisor")
+    worker = t.agent("billing", handoff_from="supervisor", input="Refund ORD-1001")
+    refund = t.tool("issue_refund", {"order_id": "ORD-1001", "amount": 25}, {"refunded": 25}, parent=worker)
+    doc = t.answer("ok").build()
+    spans = doc["resourceSpans"][0]["scopeSpans"][0]["spans"]
+    span = next(span for span in spans if span["spanId"] == refund)
+    span["startTimeUnixNano"] = "20000000000"
+    span["endTimeUnixNano"] = str(refund_end_s * 1_000_000_000)
+    assert st("MA-006", {}, doc) == "fail"
 
 
 def _writers(args_a, args_b, tool_a="update_ticket", tool_b="update_ticket", agents=("billing", "shipping")):
