@@ -1,0 +1,39 @@
+{
+ "name": "x_007_weather_assistant_finishes_within_time_budget_ok",
+ "description": "Synthetic weather forecast run that takes 38 s, within the X-007 wall-clock budget of 60 s. Fictional town, no real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/x_007_weather_assistant_finishes_within_time_budget_ok",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "forecast",
+   "name": "Forecast",
+   "description": "Give the forecast for a fictional town",
+   "tags": [
+    "weather"
+   ],
+   "examples": [
+    "What is the forecast for Fernhaven tomorrow?"
+   ]
+  }
+ ],
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "limits": {
+      "max_seconds": 60
+     }
+    }
+   }
+  ]
+ }
+}
