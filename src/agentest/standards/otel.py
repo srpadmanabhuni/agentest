@@ -731,6 +731,7 @@ def protocol_shapes(spans: list[dict], normed: list[dict]) -> None:
     cfg = semconv().get("reads") or {}
     mcp, a2a = cfg.get("mcp") or {}, cfg.get("a2a") or {}
     by_id = {s.get("spanId"): a for s, a in zip(spans, normed, strict=True)}
+    transports = []
     for s, a in zip(spans, normed, strict=True):
         name = str(s.get("name") or "")
         if "gen_ai.operation.name" not in a and not any(k.startswith(("mcp.", "a2a.", "rpc.")) for k in a):
@@ -747,14 +748,7 @@ def protocol_shapes(spans: list[dict], normed: list[dict]) -> None:
             server = _first(a, mcp.get("server_attrs"))
             if server:
                 a.setdefault("agentest.mcp.server", server)
-            parent = by_id.get(s.get("parentSpanId"))
-            if parent is not None and parent.get("gen_ai.operation.name") == "execute_tool" and parent.get("gen_ai.tool.name") == tool:
-                a["agentest.span.rollup"] = "true"
-                if server:
-                    parent.setdefault("agentest.mcp.server", server)
-                for k in ("gen_ai.tool.call.arguments", "gen_ai.tool.call.result"):
-                    if a.get(k) not in (None, "") and parent.get(k) in (None, ""):
-                        parent[k] = a[k]
+            transports.append((s, a, tool, server))
             continue
         a2a_method = _first(a, a2a.get("method_attrs")) or name.split(" ", 1)[0]
         if a2a_method in (a2a.get("send_methods") or ()) and a.get("gen_ai.operation.name") in (None, "") and _a2a_context(a, a2a_method, a2a):
@@ -769,6 +763,18 @@ def protocol_shapes(spans: list[dict], normed: list[dict]) -> None:
                 a.setdefault("agentest.a2a.task_id", task)
             if ctx:
                 a.setdefault("agentest.a2a.context_id", ctx)
+
+    # Resolve transport parents after classifying every span. A child may precede
+    # a parent with the same start time in the export.
+    for s, a, tool, server in transports:
+        parent = by_id.get(s.get("parentSpanId"))
+        if parent is not None and parent.get("gen_ai.operation.name") == "execute_tool" and parent.get("gen_ai.tool.name") == tool:
+            a["agentest.span.rollup"] = "true"
+            if server:
+                parent.setdefault("agentest.mcp.server", server)
+            for k in ("gen_ai.tool.call.arguments", "gen_ai.tool.call.result"):
+                if a.get(k) not in (None, "") and parent.get(k) in (None, ""):
+                    parent[k] = a[k]
 
 
 def split_traces(doc: dict) -> list[dict]:

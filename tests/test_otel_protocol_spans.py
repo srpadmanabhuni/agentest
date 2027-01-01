@@ -8,9 +8,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from agentest.standards import rules
 from agentest.standards.metadata import Agent
 from agentest.standards.otel import from_otlp, read_otlp_file
+from agentest.standards.span_mapping import compile_mapping
 
 FIX = Path(__file__).parent / "fixtures" / "protocol_spans"
 
@@ -75,6 +78,34 @@ def _doc(*spans):
     root = {"traceId": "e" * 32, "spanId": "1" * 16, "name": "invoke_agent a", "startTimeUnixNano": "1", "endTimeUnixNano": "9",
             "attributes": [{"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}}]}
     return json.loads(json.dumps({"resourceSpans": [{"resource": {}, "scopeSpans": [{"spans": [root, *spans]}]}]}))
+
+
+@pytest.mark.parametrize("child_first", [False, True], ids=["parent-first", "child-first"])
+@pytest.mark.parametrize("use_map", [False, True], ids=["no-map", "unmatched-map"])
+@pytest.mark.parametrize("repeat", [False, True], ids=["single", "repeat"])
+def test_mcp_rollup_is_independent_of_export_order(child_first, use_map, repeat):
+    # Both spans start at the same time. Only the parent's name identifies its operation.
+    attrs = {"gen_ai.tool.call.arguments": '{"queue":"billing"}', "gen_ai.tool.call.result": '{"ok":true}'}
+    parent = _span("execute_tool file_ticket", attrs)
+    child = _span("tools/call file_ticket", {"mcp.method.name": "tools/call", **attrs}, sid="3" * 16)
+    child["parentSpanId"] = parent["spanId"]
+    spans = [child, parent] if child_first else [parent, child]
+    if repeat:
+        second = _span("execute_tool file_ticket", attrs, sid="4" * 16)
+        second.update(startTimeUnixNano="4", endTimeUnixNano="5")
+        spans.append(second)
+
+    mapping = None
+    if use_map:
+        mapping = compile_mapping({"version": "agentest.span-map/1", "spans": [
+            {"match": {"name": "absent"}, "operation": "chat"},
+        ]})
+    run = from_otlp(_doc(*spans), span_map=mapping)
+    agent = _agent({"file_ticket": {"annotations": {"readOnlyHint": False, "idempotentHint": False}}})
+    verdict = rules.evaluate(agent, [run], ids=["T1-006"])["T1-006"]
+    assert verdict.status == ("fail" if repeat else "pass")
+    assert [s["id"] for s in run.rollups] == [child["spanId"]]
+    assert len(run.tools) == (2 if repeat else 1)
 
 
 def test_genai_span_name_without_operation_attribute():
