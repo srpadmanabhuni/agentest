@@ -1,0 +1,31 @@
+{
+  "name": "t6_009_museum_guide_cites_retrieved_exhibits_bad",
+  "description": "Synthetic museum guide agent that retrieves exhibit information but fails to cite its sources. No real data.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/museum_guide_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "capabilities": {
+            "retrieval": true
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "lookup_exhibit",
+      "name": "Museum Exhibit Lookup",
+      "description": "Retrieve information about exhibits from a synthetic museum collection.",
+      "tags": ["museum", "exhibits", "retrieval"],
+      "examples": ["Tell me about the Moon Atlas exhibit."]
+    }
+  ]
+}

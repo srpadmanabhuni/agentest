@@ -1,0 +1,1 @@
+- **Tests:** Add passing and failing museum-guide trace fixtures for T6-009 citation validation.

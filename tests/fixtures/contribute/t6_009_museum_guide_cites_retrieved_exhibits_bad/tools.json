@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "lookup_exhibit",
+      "description": "Read information about a synthetic museum exhibit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "exhibit_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "exhibit_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
