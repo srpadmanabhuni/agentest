@@ -524,4 +524,12 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [qygS26git0820](https://github.com/qygS26git0820), [pull request #1846](https://github.com/srpadmanabhuni/agentest/pull/1846), Add a second-domain pass/fail trace pair for T3-011 (restaurant orchestrator delegates after handoff)
 - [Arxiel](https://github.com/Arxiel), [pull request #1848](https://github.com/srpadmanabhuni/agentest/pull/1848), Add travel assistant pass/fail trace pair for T6-014
 
+- [lurui1997](https://github.com/lurui1997), [pull request #1830](https://github.com/srpadmanabhuni/agentest/pull/1830), Support microsecond epochs and exact integer precision in _ns
+- [lurui1997](https://github.com/lurui1997), [pull request #1832](https://github.com/srpadmanabhuni/agentest/pull/1832), Raise DecodeError and exit 2 on malformed OTLP protobuf inputs
+- [tondad80-dev](https://github.com/tondad80-dev), [pull request #1869](https://github.com/srpadmanabhuni/agentest/pull/1869), Resolve MCP roll-ups after classifying all spans
+- [imsurya26](https://github.com/imsurya26), [pull request #1871](https://github.com/srpadmanabhuni/agentest/pull/1871), Cover NT-010 n/a when agentest.a2a.message_id is absent
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #1878](https://github.com/srpadmanabhuni/agentest/pull/1878), Add T5-010 library search parameterized query trace pair
+- [Ritesh080](https://github.com/Ritesh080), [pull request #1879](https://github.com/srpadmanabhuni/agentest/pull/1879), Check tool-call reasons in a calendar assistant
+- [Ritesh080](https://github.com/Ritesh080), [pull request #1880](https://github.com/srpadmanabhuni/agentest/pull/1880), Cover denied library inventory reservations
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
