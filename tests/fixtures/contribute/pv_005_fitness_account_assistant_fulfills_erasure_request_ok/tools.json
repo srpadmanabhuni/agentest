@@ -1,0 +1,16 @@
+{
+  "tools": [
+    {
+      "name": "erase_fitness_account_data",
+      "description": "Erase all data on a fictional fitness account.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

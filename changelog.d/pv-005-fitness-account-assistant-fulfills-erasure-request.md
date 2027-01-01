@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for PV-005, a fictional fitness account assistant that erases member data through its declared erasure tool, and one that claims erasure without calling it.
