@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "fitness-account-assistant",
+  "description": "Manages fictional fitness member accounts and data erasure requests.",
+  "version": "1.0.0",
+  "url": "https://fitness.example.invalid",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "params": {
+          "privacy": {
+            "erasureTools": [
+              "delete_fitness_profile"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": []
+}

@@ -1,0 +1,16 @@
+{
+  "tools": [
+    {
+      "name": "delete_fitness_profile",
+      "description": "Permanently delete a member's fitness account and workout history.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
