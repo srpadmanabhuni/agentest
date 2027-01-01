@@ -1,0 +1,1 @@
+- **Tests:** added a museum-domain pass/fail trace pair and its own test file for T3-012 (break-glass access is audited after a named approval and carries a justification).
