@@ -75,6 +75,17 @@ def _lats_branch_result(r: Run) -> tuple[str | None, str]:
     if len(roots) != 1:
         return None, "run root cannot be uniquely resolved"
     root = roots[0]
+    # from_otlp marks only one root. Prefer parentless spans; in a partial
+    # trace, fall back to spans whose parent was not recorded. Its choice
+    # must not decide which branch evidence X-024 consumes.
+    candidates = [s for s in r.spans if not s.get("parent")]
+    if not candidates:
+        # The importer retains rollup IDs separately, so their children
+        # must not be mistaken for spans with an unrecorded parent.
+        ids = {s["id"] for s in (*r.spans, *r.rollups) if isinstance(s.get("id"), str)}
+        candidates = [s for s in r.spans if isinstance(s.get("parent"), str) and s["parent"] not in ids]
+    if len(candidates) != 1 or candidates[0] is not root:
+        return None, "run root cannot be uniquely resolved"
     root_id = root.get("id")
     root_attrs = root.get("attrs")
     selected = root_attrs.get(_LATS_SELECTION) if isinstance(root_attrs, dict) else None

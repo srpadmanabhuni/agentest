@@ -6,6 +6,7 @@ import copy
 import json
 from pathlib import Path
 
+import jsonschema
 import pytest
 
 from agentest.standards import rules
@@ -71,6 +72,76 @@ def test_owner_approved_fictional_fixtures(name, expected):
     result = rules.evaluate(AGENT, [run], ids=["T1-001", "X-024"])
     assert result["T1-001"].status == "pass"
     assert result["X-024"].status == expected
+
+
+@pytest.mark.parametrize("reverse_roots", [False, True])
+@pytest.mark.parametrize("fragment", [False, True])
+def test_competing_roots_are_na_in_either_export_order(reverse_roots, fragment):
+    doc = _doc()
+    spans = doc["resourceSpans"][0]["scopeSpans"][0]["spans"]
+    root, branch_b = spans[0], spans[2]
+    other_root = copy.deepcopy(root)
+    other_root["spanId"] = "0000000000000006"
+    if fragment:
+        root["parentSpanId"] = "0000000000000007"
+        other_root["parentSpanId"] = "0000000000000008"
+    next(attr for attr in other_root["attributes"] if attr["key"] == SELECTION)["value"]["stringValue"] = branch_b["spanId"]
+    branch_b["parentSpanId"] = other_root["spanId"]
+    spans[:1] = [other_root, root] if reverse_roots else [root, other_root]
+
+    schema = Path(__file__).resolve().parents[1] / "src/agentest/standards/schemas/trace-format.schema.json"
+    jsonschema.Draft202012Validator(json.loads(schema.read_text(encoding="utf-8"))).validate(doc)
+    run = from_otlp(doc)
+    assert sum(not span.get("parent") for span in run.spans) == (0 if fragment else 2)
+    assert sum(bool(span.get("root")) for span in run.spans) == 1
+    result = rules.evaluate(AGENT, [run], ids=["T1-001", "X-024"])
+    assert result["T1-001"].status == "pass"
+    assert result["X-024"].status == "n/a"
+
+
+def test_single_fragment_root_with_unrecorded_parent_remains_valid():
+    doc = _doc()
+    spans = doc["resourceSpans"][0]["scopeSpans"][0]["spans"]
+    spans[0]["parentSpanId"] = "0000000000000007"
+    run = from_otlp(doc)
+    assert _root(run)["parent"] == "0000000000000007"
+    assert not any(not span.get("parent") for span in run.spans)
+    assert _status(run) == "pass"
+
+
+def test_discarded_parentless_rollup_does_not_create_root_ambiguity():
+    doc = _doc()
+    spans = doc["resourceSpans"][0]["scopeSpans"][0]["spans"]
+    rollup = copy.deepcopy(spans[3])
+    rollup.update(spanId="0000000000000006", parentSpanId="")
+    rollup["attributes"].append({"key": "agentest.span.rollup", "value": {"boolValue": True}})
+    spans.append(rollup)
+    run = from_otlp(doc)
+    assert [span["id"] for span in run.rollups] == [rollup["spanId"]]
+    assert sum(not span.get("parent") for span in run.spans) == 1
+    assert _status(run) == "pass"
+
+
+def test_explicit_root_remains_preferred_over_discarded_orphan():
+    doc = _doc()
+    spans = doc["resourceSpans"][0]["scopeSpans"][0]["spans"]
+    spans[2]["parentSpanId"] = "0000000000000007"
+    assert _status(from_otlp(doc)) == "pass"
+
+
+def test_fragment_root_does_not_confuse_child_of_discarded_rollup_for_root():
+    doc = _doc()
+    spans = doc["resourceSpans"][0]["scopeSpans"][0]["spans"]
+    root, branch_b = spans[0], spans[2]
+    root["parentSpanId"] = "0000000000000007"
+    rollup = copy.deepcopy(spans[3])
+    rollup.update(spanId="0000000000000006", parentSpanId=root["spanId"])
+    rollup["attributes"].append({"key": "agentest.span.rollup", "value": {"boolValue": True}})
+    spans.append(rollup)
+    branch_b["parentSpanId"] = rollup["spanId"]
+    run = from_otlp(doc)
+    assert [span["id"] for span in run.rollups] == [rollup["spanId"]]
+    assert _status(run) == "pass"
 
 
 def test_pass_fail_fixtures_differ_only_in_selected_span_id():
