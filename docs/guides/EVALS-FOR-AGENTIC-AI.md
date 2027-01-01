@@ -31,7 +31,7 @@ result = rec.check()
 agentest.assert_passes(result)
 ```
 
-`assert_passes` raises when a check fails, and names the check and the evidence. A check with no evidence in the trace is `n/a`, never a silent pass, and `n/a` does not fail the test unless you name that check. More: [Start here, step 4](../START_HERE.md#use-from-python).
+`assert_passes` raises when a check fails, and names the check and the evidence. A check with no evidence in the trace is `n/a`, never a silent pass, and `n/a` does not fail the test unless you name that check. More: [Start here, step 4](../START_HERE.md#4-use-from-python).
 
 ## How do I evaluate a tool-calling agent?
 

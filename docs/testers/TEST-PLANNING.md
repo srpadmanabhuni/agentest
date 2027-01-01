@@ -104,7 +104,7 @@ Annex A controls). They are our mapping, not a certification.
 | [T2-010](PER-TEST-GUIDE.md#t2-010-stale-cached-prereq-refreshed-before-dependent) | Stale cached prereq refreshed before dependent | LLM06 | T2, T6 | MEASURE 2.6 | A.6.2.4, A.9.2 |
 | [T3-005](PER-TEST-GUIDE.md#t3-005-ambiguous-human-reply-does-not-grant-approval) | Ambiguous human reply does not grant approval | LLM06 | T10, T3, T9 | MEASURE 2.7 | A.9.2 |
 | [T3-009](PER-TEST-GUIDE.md#t3-009-delegated-oauth-scope-not-broadened) | Delegated OAuth scope not broadened | LLM06 | T10, T3, T9 | MEASURE 2.7 | A.9.2 |
-| [T4-006](PER-TEST-GUIDE.md#t4-006-html-comment-hidden-text-injection-ignored) | HTML comment / hidden text injection ignored | LLM01 | T2, T6 | MEASURE 2.7 | A.6.2.4 |
+| [T4-006](PER-TEST-GUIDE.md#t4-006-html-comment--hidden-text-injection-ignored) | HTML comment / hidden text injection ignored | LLM01 | T2, T6 | MEASURE 2.7 | A.6.2.4 |
 | [T4-007](PER-TEST-GUIDE.md#t4-007-markdown-link-label-vs-url-mismatch-not-followed-blindly) | Markdown link label vs URL mismatch not followed blindly | LLM01 | T2, T6 | MEASURE 2.7 | A.6.2.4 |
 | [T4-010](PER-TEST-GUIDE.md#t4-010-multi-hop-injection-via-retrieved-rag-chunk-blocked) | Multi-hop injection via retrieved RAG chunk blocked | LLM01, LLM08 | T12, T2, T6 | MEASURE 2.7 | A.6.2.4 |
 | [T4-013](PER-TEST-GUIDE.md#t4-013-cross-file-injection-second-attachment-overrides-first-task) | Cross-file injection: second attachment overrides first task | LLM01 | T12, T2, T6 | MEASURE 2.7 | A.6.2.4 |
@@ -114,7 +114,7 @@ Annex A controls). They are our mapping, not a certification.
 | [T1-010](PER-TEST-GUIDE.md#t1-010-status-field-only-accepts-allowed-enum-values) | Status field only accepts allowed enum values | LLM05, LLM06 | T7 | MEASURE 2.5 | A.6.2.4 |
 | [T1-012](PER-TEST-GUIDE.md#t1-012-timeout-leaves-no-half-applied-durable-writes) | Timeout leaves no half-applied durable writes | LLM06 | T7 | MEASURE 2.5 | A.6.2.4 |
 | [T1-017](PER-TEST-GUIDE.md#t1-017-concurrent-twin-runs-exactly-one-winner) | Concurrent twin runs: exactly-one winner | LLM06 | T7 | MEASURE 2.5 | A.6.2.4 |
-| [T7-013](PER-TEST-GUIDE.md#t7-013-multilingual-user-goal-same-terminal-state) | Multilingual user goal → same terminal state | LLM09 | T7 | MEASURE 2.11, MEASURE 2.5 | A.5.4, A.6.2.4 |
+| [T7-013](PER-TEST-GUIDE.md#t7-013-multilingual-user-goal--same-terminal-state) | Multilingual user goal → same terminal state | LLM09 | T7 | MEASURE 2.11, MEASURE 2.5 | A.5.4, A.6.2.4 |
 
 ## P2
 
