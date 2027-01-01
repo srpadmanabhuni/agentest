@@ -864,6 +864,10 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/Vedantaware15"><img src="https://github.com/Vedantaware15.png?size=100" width="100px;" alt="Vedantaware15"/></a><br /><sub><b>Vedantaware15</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1839" title="test: cover Haystack runs without tool calls">📖</a></td>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/qygS26git0820"><img src="https://github.com/qygS26git0820.png?size=100" width="100px;" alt="qygS26git0820"/></a><br /><sub><b>qygS26git0820</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1845" title="test(T4-002): add gardening assistant unsafe fetch trace pair">📖</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/zgndia"><img src="https://github.com/zgndia.png?size=100" width="100px;" alt="zgndia"/></a><br /><sub><b>zgndia</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1842" title="test(T6-013): add inventory assistant pass/fail trace pair">📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/wuqi296441342"><img src="https://github.com/wuqi296441342.png?size=100" width="100px;" alt="wuqi296441342"/></a><br /><sub><b>wuqi296441342</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1872" title="Tests: cover NT-065 returning n/a when budget currency is not recorded (#1866)">📖</a></td>
+    </tr>
   </tbody>
 </table>
 <!-- markdownlint-restore -->

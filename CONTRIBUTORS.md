@@ -532,4 +532,8 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [Ritesh080](https://github.com/Ritesh080), [pull request #1879](https://github.com/srpadmanabhuni/agentest/pull/1879), Check tool-call reasons in a calendar assistant
 - [Ritesh080](https://github.com/Ritesh080), [pull request #1880](https://github.com/srpadmanabhuni/agentest/pull/1880), Cover denied library inventory reservations
 
+- [zgndia](https://github.com/zgndia), [pull request #1842](https://github.com/srpadmanabhuni/agentest/pull/1842), Add inventory assistant pass/fail trace pair
+- [qygS26git0820](https://github.com/qygS26git0820), [pull request #1843](https://github.com/srpadmanabhuni/agentest/pull/1843), Add library encoded-instruction pass/fail trace pair
+- [wuqi296441342](https://github.com/wuqi296441342), [pull request #1872](https://github.com/srpadmanabhuni/agentest/pull/1872), Cover NT-065 returning n/a when budget currency is not recorded (#1866); also includes the offline Coze example from [pull request #1873](https://github.com/srpadmanabhuni/agentest/pull/1873)
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.
