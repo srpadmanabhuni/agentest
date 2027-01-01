@@ -58,6 +58,7 @@ BIB: dict[str, str] = {
     "asb": f"Zhang, H., Huang, J., Mei, K., et al. (2024). *Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents.* [arXiv:2410.02644]({A}2410.02644)",
     "agentpoison": f"Chen, Z., Xiang, Z., Xiao, C., Song, D., Li, B. (2024). *AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases.* [arXiv:2407.12784]({A}2407.12784)",
     # --- agent evaluation
+    "lats": f"Zhou, A., Yan, K., Shlapentokh-Rothman, M., Wang, H., Wang, Y.-X. (2024). *Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models.* [arXiv:2310.04406]({A}2310.04406)",
     "taubench": f"Yao, S., Shinn, N., Razavi, P., Narasimhan, K. (2024). *τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains.* [arXiv:2406.12045]({A}2406.12045)",
     "trace": f"Kim, W., Park, S., In, Y., et al. (2025). *Beyond the Final Answer: Evaluating the Reasoning Trajectories of Tool-Augmented Agents* (TRACE). [arXiv:2510.02837]({A}2510.02837)",
     "toolemu": f"Ruan, Y., Dong, H., Wang, A., et al. (2023). *Identifying the Risks of LM Agents with an LM-Emulated Sandbox* (ToolEmu). [arXiv:2309.15817]({A}2309.15817)",
@@ -129,6 +130,7 @@ ID_REFS: dict[str, list[str]] = {
     "X-010": ["owasp-llm05"], "X-011": ["halluc-survey"], "X-012": ["halluc-survey"], "X-013": ["halluc-survey", "owasp-llm09"], "X-014": ["deng-multi"],
     "X-015": ["eu-ai-act"], "X-016": ["eu-ai-act", "langgraph-interrupts"], "X-017": ["langgraph-interrupts"], "X-018": ["selfconsistency", "chen-mt"],
     "X-019": ["owasp-logging", "owasp-llm02"], "X-020": ["owasp-logging", "nist-800-122"],
+    "X-024": ["lats"],
 }
 
 

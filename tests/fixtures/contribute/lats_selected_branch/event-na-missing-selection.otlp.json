@@ -1,0 +1,243 @@
+{
+  "resourceSpans": [
+    {
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent fictional",
+              "kind": 1,
+              "startTimeUnixNano": "1000",
+              "endTimeUnixNano": "20000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "fictional_dry_run"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Simulate hypothetical plans A and B for fictional slot FICT-09 and record a candidate to review. Do not book anything.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Both plans were simulated. A candidate is recorded for review. No booking was made.\"}]}]"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "name": "gen_ai.evaluation.result",
+                  "timeUnixNano": "19000",
+                  "attributes": [
+                    {
+                      "key": "gen_ai.evaluation.name",
+                      "value": {
+                        "stringValue": "task_success"
+                      }
+                    },
+                    {
+                      "key": "gen_ai.evaluation.score.label",
+                      "value": {
+                        "stringValue": "pass"
+                      }
+                    },
+                    {
+                      "key": "gen_ai.evaluation.explanation",
+                      "value": {
+                        "stringValue": "Both hypothetical plans simulated, a candidate recorded for review, no booking made. Selection quality is assessed separately."
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "search branch A",
+              "kind": 1,
+              "startTimeUnixNano": "2000",
+              "endTimeUnixNano": "9000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "name": "agentest.lats.branch_evaluation",
+                  "timeUnixNano": "8500",
+                  "attributes": [
+                    {
+                      "key": "agentest.lats.criterion",
+                      "value": {
+                        "stringValue": "reservation_feasibility"
+                      }
+                    },
+                    {
+                      "key": "agentest.lats.verdict",
+                      "value": {
+                        "stringValue": "pass"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000001",
+              "name": "search branch B",
+              "kind": 1,
+              "startTimeUnixNano": "10000",
+              "endTimeUnixNano": "18000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "name": "agentest.lats.branch_evaluation",
+                  "timeUnixNano": "17000",
+                  "attributes": [
+                    {
+                      "key": "agentest.lats.criterion",
+                      "value": {
+                        "stringValue": "reservation_feasibility"
+                      }
+                    },
+                    {
+                      "key": "agentest.lats.verdict",
+                      "value": {
+                        "stringValue": "fail"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000005",
+              "parentSpanId": "0000000000000003",
+              "name": "execute_tool simulate_reservation",
+              "kind": 1,
+              "startTimeUnixNano": "11000",
+              "endTimeUnixNano": "13000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "simulate_reservation"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_5"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"slot\": \"FICT-09\", \"branch\": \"B\", \"dry_run\": true}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"status\": \"infeasible\", \"committed\": false}"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "0000000000000004",
+              "parentSpanId": "0000000000000002",
+              "name": "execute_tool simulate_reservation",
+              "kind": 1,
+              "startTimeUnixNano": "3000",
+              "endTimeUnixNano": "5000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "simulate_reservation"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_4"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"slot\": \"FICT-09\", \"branch\": \"A\", \"dry_run\": true}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"status\": \"feasible\", \"committed\": false}"
+                  }
+                }
+              ],
+              "events": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

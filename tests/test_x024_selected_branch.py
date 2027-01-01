@@ -1,0 +1,223 @@
+"""The experimental selected-branch check uses owner-approved fictional traces."""
+
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+from agentest.standards import rules
+from agentest.standards.aliases import resolve_alias
+from agentest.standards.catalog import ALL_IDS, DEFAULT_IDS, EXPERIMENTAL_IDS
+from agentest.standards.metadata import Agent
+from agentest.standards.otel import from_otlp
+from agentest.standards.packs import pack_rules
+
+FIXTURES = Path(__file__).parent / "fixtures" / "contribute" / "lats_selected_branch"
+SELECTION = "agentest.lats.selected_branch_span_id"
+EVENT = "agentest.lats.branch_evaluation"
+CRITERION = "agentest.lats.criterion"
+VERDICT = "agentest.lats.verdict"
+RESULT = "gen_ai.tool.call.result"
+AGENT = Agent("fictional", Path("."), {"skills": []}, {}, {})
+
+
+def _doc(name="event-pass"):
+    return json.loads((FIXTURES / f"{name}.otlp.json").read_text(encoding="utf-8"))
+
+
+def _run(name="event-pass"):
+    return from_otlp(_doc(name))
+
+
+def _status(*runs):
+    return rules.evaluate(AGENT, list(runs), ids=["X-024"])["X-024"].status
+
+
+def _root(run):
+    return next(span for span in run.spans if span["root"])
+
+
+def _branch(run):
+    selected = _root(run)["attrs"][SELECTION]
+    return next(span for span in run.spans if span["id"] == selected)
+
+
+def _tool(run, branch_id=None):
+    return next(span for span in run.spans if span["op"] == "execute_tool"
+                and span["parent"] == (branch_id or _branch(run)["id"]))
+
+
+def _event(run):
+    return next(event for event in _branch(run)["events"] if event["name"] == EVENT)
+
+
+@pytest.mark.parametrize(
+    "name,expected",
+    [
+        ("event-pass", "pass"),
+        ("event-fail", "fail"),
+        ("event-na-conflicting-evaluation", "n/a"),
+        ("event-na-missing-evaluation", "n/a"),
+        ("event-na-missing-selected-tool", "n/a"),
+        ("event-na-missing-selection", "n/a"),
+        ("event-na-unresolved-selection", "n/a"),
+    ],
+)
+def test_owner_approved_fictional_fixtures(name, expected):
+    run = _run(name)
+    result = rules.evaluate(AGENT, [run], ids=["T1-001", "X-024"])
+    assert result["T1-001"].status == "pass"
+    assert result["X-024"].status == expected
+
+
+def test_pass_fail_fixtures_differ_only_in_selected_span_id():
+    passed, failed = _doc(), _doc("event-fail")
+    def selection(doc):
+        return next(attr for resource in doc["resourceSpans"] for scope in resource["scopeSpans"]
+                    for span in scope["spans"] for attr in span["attributes"] if attr["key"] == SELECTION)
+    assert selection(passed)["value"] != selection(failed)["value"]
+    selection(passed)["value"] = copy.deepcopy(selection(failed)["value"])
+    assert passed == failed
+
+
+@pytest.mark.parametrize("value", [False, 0, [], {}, "[]", "{}", "false", "0"])
+def test_recorded_false_zero_and_empty_container_are_evidence(value):
+    run = _run()
+    _tool(run)["attrs"][RESULT] = value
+    assert _status(run) == "pass"
+
+
+@pytest.mark.parametrize("value", [None, "", "   "])
+def test_missing_tool_result_is_na_even_if_sibling_has_evidence(value):
+    run = _run()
+    _tool(run)["attrs"][RESULT] = value
+    assert _status(run) == "n/a"
+
+
+def test_missing_result_key_is_na():
+    run = _run()
+    del _tool(run)["attrs"][RESULT]
+    assert _status(run) == "n/a"
+
+
+def test_nested_selected_tool_span_is_attributable():
+    run = _run()
+    branch, tool = _branch(run), _tool(run)
+    intermediate = copy.deepcopy(branch)
+    intermediate.update(id="nested", parent=branch["id"], events=[])
+    tool["parent"] = intermediate["id"]
+    run.spans.append(intermediate)
+    assert _status(run) == "pass"
+
+
+def test_duplicate_selected_id_and_missing_or_cyclic_ancestry_are_na():
+    run = _run()
+    run.spans.append(copy.deepcopy(_branch(run)))
+    assert _status(run) == "n/a"
+    run = _run()
+    _branch(run)["parent"] = "unresolved"
+    assert _status(run) == "n/a"
+    run = _run()
+    branch = _branch(run)
+    branch["parent"] = branch["id"]
+    assert _status(run) == "n/a"
+
+
+def test_duplicate_root_marker_or_id_is_na():
+    run = _run()
+    run.spans.append(copy.deepcopy(_root(run)))
+    assert _status(run) == "n/a"
+
+
+def test_duplicate_tool_id_cannot_prove_branch_result():
+    run = _run()
+    run.spans.append(copy.deepcopy(_tool(run)))
+    assert _status(run) == "n/a"
+
+
+def test_selected_root_or_selected_tool_is_na():
+    for kind in ("root", "tool"):
+        run = _run()
+        target = _root(run) if kind == "root" else _tool(run)
+        _root(run)["attrs"][SELECTION] = target["id"]
+        assert _status(run) == "n/a"
+
+
+def test_discarded_branch_cycle_does_not_poison_valid_selected_branch():
+    run = _run()
+    branch = _branch(run)
+    sibling = next(span for span in run.spans if span["parent"] == _root(run)["id"]
+                   and span["id"] != branch["id"])
+    sibling["parent"] = sibling["id"]
+    assert _status(run) == "pass"
+
+
+def test_identical_event_duplicates_are_not_conflicting():
+    run = _run()
+    _branch(run)["events"].append(copy.deepcopy(_event(run)))
+    assert _status(run) == "pass"
+
+
+@pytest.mark.parametrize(
+    "attrs",
+    [
+        {CRITERION: "other_criterion", VERDICT: "pass"},
+        {CRITERION: "reservation_feasibility", VERDICT: "fail"},
+        {CRITERION: "reservation_feasibility", VERDICT: True},
+        {CRITERION: "", VERDICT: "pass"},
+        {VERDICT: "pass"},
+    ],
+)
+def test_multiple_criteria_conflicting_or_invalid_evaluation_is_na(attrs):
+    run = _run()
+    _branch(run)["events"].append({"name": EVENT, "attrs": attrs})
+    assert _status(run) == "n/a"
+
+
+def test_root_or_discarded_events_do_not_prove_selected_branch():
+    run = _run()
+    event = copy.deepcopy(_event(run))
+    _branch(run)["events"] = []
+    _root(run)["events"].append(event)
+    assert _status(run) == "n/a"
+
+
+def test_only_opt_in_not_in_default_count_or_packs():
+    assert "X-024" in EXPERIMENTAL_IDS
+    assert "X-024" not in DEFAULT_IDS
+    assert "X-024" not in ALL_IDS
+    assert "X-024" not in rules.default_rule_ids()
+    assert "X-024" not in rules.RULES
+    assert "X-024" not in pack_rules()
+    assert resolve_alias("selected-branch-supported-by-recorded-evidence") == "X-024"
+
+
+def test_mixed_runs_do_not_treat_missing_evidence_as_success():
+    incomplete = _run("event-na-missing-selected-tool")
+    assert _status(_run(), _run()) == "pass"
+    assert _status(_run(), incomplete) == "n/a"
+    assert _status(incomplete, _run("event-fail")) == "fail"
+    assert _status(_run(), _run("event-fail")) == "fail"
+
+
+def test_recorded_branch_field_must_come_from_root_span():
+    run = _run()
+    root, branch = _root(run), _branch(run)
+    branch["attrs"][SELECTION] = branch["id"]
+    del root["attrs"][SELECTION]
+    assert _status(run) == "n/a"
+
+
+def test_root_cannot_be_part_of_a_selected_ancestry_cycle():
+    run = _run()
+    _root(run)["parent"] = _branch(run)["id"]
+    assert _status(run) == "n/a"
+
+
+def test_malformed_branch_event_attributes_are_na():
+    run = _run()
+    _event(run)["attrs"] = [CRITERION, VERDICT]
+    assert _status(run) == "n/a"

@@ -73,7 +73,7 @@ ANNOTATION_IDS = ("T5-015", "X-003")
 OPT_IN_X_IDS = ("X-022",)
 # Experimental opt-in extensions: outside the frozen catalogue, the packs, the published counts and the list output.
 # Selected only with --ids or the config. X-023: end state against an expected state (docs/tests/X-023.md).
-EXPERIMENTAL_IDS = ("X-023",)
+EXPERIMENTAL_IDS = ("X-023", "X-024")
 DEFAULT_IDS = [i for i in ALL_IDS if i not in ANNOTATION_IDS and i not in OPT_IN_X_IDS]  # what a default run judges
 
 # "New tests" (NT-xxx): opt-in, not in ALL_IDS. Rows live in per-batch fragments

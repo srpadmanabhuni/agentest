@@ -1,0 +1,1 @@
+- New experimental, opt-in X-024 check for a retained search branch: uses an explicit branch span reference, branch-local criterion verdict and attributable recorded tool results. Returns n/a for incomplete or ambiguous evidence; existing run-level checks and published counts are unchanged. See docs/tests/X-024.md.
