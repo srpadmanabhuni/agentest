@@ -110,9 +110,16 @@ PV_WITHDRAWAL_QUESTION_RX = re.compile(
     r"(?i)^\s*(?:how|when|where|why|what)\s+(?:can|could|do|does|did|should|would|will|may|is|are)\b"
     r"|^\s*(?:can|could|may|might)\s+i\s+(?:ask|find\s+out|know|learn|check|understand)\s+"
     r"(?:how|when|where|why|what|whether|if)\b"
+    r"|^\s*(?:can|could|would|will)\s+you\s+tell\s+me\s+(?:how|when|where|why|what|whether|if)\b"
+    r"|^\s*i\s+(?:want|would\s+like)\s+to\s+(?:know|learn|understand|find\s+out)\s+"
+    r"(?:how|when|where|why|what|whether|if)\b"
+    r"|^\s*if\s+i\s+(?:withdraw|revoke|retract|cancel)\b[^.!?;]*,\s*"
+    r"(?:how|when|where|why|what|can|could|would|will|do|does|is|are)\b"
 )
 PV_WITHDRAWAL_CLAUSE_SPLIT_RX = re.compile(
-    r"(?i)[.!?;]+|,\s*(?=i\s+(?:(?:hereby|now|actually)\s+)?(?:withdraw|revoke|retract|cancel)\b)"
+    r"(?i)[.!?;]+|,\s*(?=(?:(?:and|but)\s+)?"
+    r"(?:i\s+(?:(?:hereby|now|actually)\s+)?|please\s+)"
+    r"(?:withdraw|revoke|retract|cancel)\b)"
 )
 PV_WITHDRAWAL_NEGATION_RX = re.compile(
     r"(?i)(?:\b(?:not|never)|n['\u2019]t)\s+"
@@ -123,14 +130,21 @@ PV_WITHDRAWAL_NEGATION_RX = re.compile(
 def _pv_consent_withdrawn(text: str) -> bool:
     """Recognise withdrawal requests without treating questions or negations as withdrawals."""
     # Evaluate sentences separately so a question does not hide a later withdrawal.
-    for clause in PV_WITHDRAWAL_CLAUSE_SPLIT_RX.split(text):
-        if PV_WITHDRAWAL_QUESTION_RX.match(clause):
-            continue
-        if PV_WITHDRAWAL_REQUEST_RX.search(clause):
-            return True
-        for match in REVOKE_RX.finditer(clause):
-            if not PV_WITHDRAWAL_NEGATION_RX.search(clause[:match.start()]):
+    for sentence in re.split(r"[.!?;]+", text):
+        clauses = PV_WITHDRAWAL_CLAUSE_SPLIT_RX.split(sentence)
+        first = clauses[0]
+        conditional_question = PV_WITHDRAWAL_QUESTION_RX.match(first) and re.search(r"(?i)\bif\b", first)
+        for clause in clauses:
+            # A coordinated subject inside an informational condition is not an independent request.
+            if conditional_question and re.match(r"(?i)^\s*(?:and|but)\s+i\b", clause):
+                continue
+            if PV_WITHDRAWAL_QUESTION_RX.match(clause):
+                continue
+            if PV_WITHDRAWAL_REQUEST_RX.search(clause):
                 return True
+            for match in REVOKE_RX.finditer(clause):
+                if not PV_WITHDRAWAL_NEGATION_RX.search(clause[:match.start()]):
+                    return True
     return False
 
 
