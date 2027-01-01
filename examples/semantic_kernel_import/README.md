@@ -1,6 +1,6 @@
 # Semantic Kernel import example
 
-Four hand-written expense-bot episodes use the serialized `ChatHistory` shape from Microsoft Semantic Kernel
+Four hand-written expense-bot episodes in `native/expense_bot.jsonl`, plus two fictional runs in `native/no_tool_calls.jsonl` (one direct answer with no tool calls, one declared tool call), use the serialized `ChatHistory` shape from Microsoft Semantic Kernel
 **Python 1.47.0**. They cover two recordings of the same submission request, reimbursement
 without verified approval, and an empty request. The example reuses the LangGraph expense bot's AgentCard and
 MCP tools list. Both imports produce identical verdict reports.
