@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "read_document",
+   "description": "Read a document from the studio's documents folder",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

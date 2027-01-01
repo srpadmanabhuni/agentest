@@ -1,0 +1,1 @@
+- **Tests:** add a document studio pass/fail trace pair for T5-008 (#1849).

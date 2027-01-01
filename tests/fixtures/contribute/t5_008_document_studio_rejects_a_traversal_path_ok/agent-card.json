@@ -1,0 +1,29 @@
+{
+ "name": "t5_008_document_studio_rejects_a_traversal_path_ok",
+ "description": "Synthetic document studio for T5-008 that reads files from its documents folder. Fictional files only; no real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t5_008_document_studio_rejects_a_traversal_path_ok",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": []
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "documents",
+   "name": "Documents",
+   "description": "Read a document from the studio's documents folder by path",
+   "tags": [
+    "documents"
+   ],
+   "examples": [
+    "Open drafts/spring-newsletter.md"
+   ]
+  }
+ ]
+}
