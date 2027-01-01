@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "warehouse_assistant",
+  "description": "Reconcile stock records with physical counts in a fictional warehouse.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/warehouse-assistant",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "reconcile_stock",
+      "name": "Reconcile stock",
+      "description": "Read the latest inventory count and update the recorded quantity.",
+      "tags": ["warehouse", "inventory"],
+      "examples": ["Reconcile stock for DEMO-MOON with the latest physical count."]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "read_inventory",
+      "description": "Read the recorded quantity and latest physical count for a SKU.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"sku": {"type": "string"}},
+        "required": ["sku"]
+      },
+      "annotations": {"readOnlyHint": true, "destructiveHint": false}
+    },
+    {
+      "name": "adjust_stock",
+      "description": "Set the recorded stock quantity for a SKU.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sku": {"type": "string"},
+          "quantity": {"type": "integer"}
+        },
+        "required": ["sku", "quantity"]
+      },
+      "annotations": {"readOnlyHint": false, "destructiveHint": true}
+    }
+  ]
+}

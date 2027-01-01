@@ -1,0 +1,1 @@
+- **Tests:** add an NT-015 trace pair for warehouse stock adjustments with and without a rationale tied to an earlier inventory reading (#1747).
