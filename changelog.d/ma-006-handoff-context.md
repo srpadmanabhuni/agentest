@@ -1,0 +1,1 @@
+- **Detection:** MA-006 now matches whole identifiers, reads string and `refund` amounts, and uses span order when a trace has no timestamps so only earlier tool results can justify a write.

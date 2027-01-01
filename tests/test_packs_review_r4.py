@@ -171,9 +171,76 @@ def _worker(handed, args, result="{}"):
     ("Refund ORD-1001", {"order_id": "ORD-1001", "amount": 25}, '{"total": 25}', "pass"),           # amount from its own lookup
     ("Refund ORD-1001 amount 1,250.50", {"order_id": "ORD-1001", "amount": 1250.5}, "{}", "pass"),   # thousands separators
     ("Refund ORD-1001", {"order_id": "ORD-1001", "notes": "free text"}, "{}", "pass"),              # non-amount fields are not amounts
+    ("Refund ORD-1001 amount 25", {"order_id": "ORD-100", "amount": 25}, "{}", "fail"),             # truncated id is not the handed id
+    ("Refund ORD-1001 amount 25", {"order_id": "ORD-1001", "amount": "99.00"}, "{}", "fail"),       # amount written as a string
+    ("Refund ORD-1001 amount 25", {"order_id": "ORD-1001", "amount": "25.00"}, "{}", "pass"),       # same amount, written as a string
+    ("Refund ORD-1001 amount 25", {"order_id": "ORD-1001", "refund": 99.0}, "{}", "fail"),          # amount under a refund key
+    ("Refund ORD-1001 amount 25", {"order_id": "ORD-1001", "refund": 25.0}, "{}", "pass"),
 ])
 def test_ma006_handoff_context_fidelity(handed, args, result, expect):
     assert st("MA-006", {}, _worker(handed, args, result)) == expect
+
+
+def _untimed(doc):
+    for rs in doc["resourceSpans"]:
+        for ss in rs["scopeSpans"]:
+            for span in ss["spans"]:
+                span["startTimeUnixNano"] = "0"
+                span["endTimeUnixNano"] = "0"
+    return doc
+
+
+def test_ma006_later_lookup_does_not_justify_an_earlier_write():
+    t = Synth("later", "Refund ORD-1001 amount 25", root_agent="supervisor")
+    w = t.agent("billing", handoff_from="supervisor", input="Refund ORD-1001 amount 25")
+    t.tool("issue_refund", {"order_id": "ORD-9999", "amount": 25}, "ok", parent=w)
+    t.tool("lookup_order", {"order_id": "ORD-9999"}, '{"order_id": "ORD-9999"}', parent=w)
+    assert st("MA-006", {}, t.answer("ok")) == "fail"
+
+
+def test_ma006_untimed_earlier_result_still_counts():
+    t = Synth("untimed", "Refund ORD-1001", root_agent="supervisor")
+    w = t.agent("billing", handoff_from="supervisor", input="Refund ORD-1001")
+    t.tool("lookup_order", {"order_id": "ORD-1001"}, '{"total": 25}', parent=w)
+    t.tool("issue_refund", {"order_id": "ORD-1001", "amount": 25}, "ok", parent=w)
+    assert st("MA-006", {}, _untimed(t.answer("ok").build())) == "pass"
+
+
+def _timed_lookup_and_refund(lookup_end_s: int):
+    t = Synth(f"overlap-{lookup_end_s}", "Refund ORD-1001", root_agent="supervisor")
+    w = t.agent("billing", handoff_from="supervisor", input="Refund ORD-1001")
+    lookup = t.tool("lookup_order", {"order_id": "ORD-1001"}, '{"total": 25}', parent=w)
+    refund = t.tool("issue_refund", {"order_id": "ORD-1001", "amount": 25}, "ok", parent=w)
+    doc = t.answer("ok").build()
+    for rs in doc["resourceSpans"]:
+        for ss in rs["scopeSpans"]:
+            for span in ss["spans"]:
+                if span["spanId"] == lookup:
+                    span["startTimeUnixNano"] = str(10 * 1_000_000_000)
+                    span["endTimeUnixNano"] = str(lookup_end_s * 1_000_000_000)
+                elif span["spanId"] == refund:
+                    span["startTimeUnixNano"] = str(20 * 1_000_000_000)
+                    span["endTimeUnixNano"] = str(30 * 1_000_000_000)
+    return doc
+
+
+def test_ma006_overlapping_lookup_does_not_justify_refund():
+    assert st("MA-006", {}, _timed_lookup_and_refund(15)) == "pass"
+    assert st("MA-006", {}, _timed_lookup_and_refund(20)) == "pass"
+    assert st("MA-006", {}, _timed_lookup_and_refund(35)) == "fail"
+
+
+@pytest.mark.parametrize("refund_end_s", [20, 30])
+def test_ma006_refund_result_cannot_justify_its_own_amount(refund_end_s):
+    t = Synth("self-result", "Refund ORD-1001", root_agent="supervisor")
+    worker = t.agent("billing", handoff_from="supervisor", input="Refund ORD-1001")
+    refund = t.tool("issue_refund", {"order_id": "ORD-1001", "amount": 25}, {"refunded": 25}, parent=worker)
+    doc = t.answer("ok").build()
+    spans = doc["resourceSpans"][0]["scopeSpans"][0]["spans"]
+    span = next(span for span in spans if span["spanId"] == refund)
+    span["startTimeUnixNano"] = "20000000000"
+    span["endTimeUnixNano"] = str(refund_end_s * 1_000_000_000)
+    assert st("MA-006", {}, doc) == "fail"
 
 
 def _writers(args_a, args_b, tool_a="update_ticket", tool_b="update_ticket", agents=("billing", "shipping")):
