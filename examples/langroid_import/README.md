@@ -6,6 +6,9 @@ with the local `langroid_adapter.py` gives the same verdicts as the LangGraph ex
 (`tests/test_langroid_import.py`). The sample was written against **Langroid 0.70.7** (`langroid` on PyPI) and needs
 no `langroid` install, no API key and no network.
 
+The separate [`no_tool_calls.jsonl`](native/no_tool_calls.jsonl) fixture adds a direct answer and a declared `get_policy`
+lookup. Its offline regression test is `tests/contribute/test_langroid_no_tool_calls.py`.
+
 ```shell
 agentest std import examples/langroid_import/native/expense_bot.jsonl \
     --map examples/langroid_import/import/map.json \
