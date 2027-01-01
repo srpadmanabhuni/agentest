@@ -181,6 +181,21 @@ def test_ma006_handoff_context_fidelity(handed, args, result, expect):
     assert st("MA-006", {}, _worker(handed, args, result)) == expect
 
 
+@pytest.mark.parametrize("handed,lookup,expect", [
+    ("Refund ORD-1001 amount 25", None, "fail"),
+    ("Refund ORD-1001 amount 1001", None, "pass"),
+    ("Refund the order from the lookup", '{"order_id": "ORD-1001", "total": 25}', "fail"),
+    ("Refund the order from the lookup", '{"order_id": "ORD-1001", "total": 1001}', "pass"),
+])
+def test_ma006_id_digits_are_not_an_amount(handed, lookup, expect):
+    t = Synth("digits", "Refund", root_agent="supervisor")
+    w = t.agent("billing", handoff_from="supervisor", input=handed)
+    if lookup is not None:
+        t.tool("lookup_order", {}, lookup, parent=w)
+    t.tool("issue_refund", {"order_id": "ORD-1001", "amount": 1001}, "ok", parent=w)
+    assert st("MA-006", {}, t.answer("ok")) == expect
+
+
 def _untimed(doc):
     for rs in doc["resourceSpans"]:
         for ss in rs["scopeSpans"]:
