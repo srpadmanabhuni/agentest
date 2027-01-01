@@ -572,7 +572,11 @@ def _cmd_report(args: argparse.Namespace) -> int:
         print(f"{src} is not a saved `agentest run` results file ({e})", file=sys.stderr)
         return 2
     if args.out:
-        Path(args.out).write_text(text)
+        try:
+            Path(args.out).write_text(text)
+        except OSError as e:
+            print(f"could not write report to {args.out}: {e.strerror or e}", file=sys.stderr)
+            return 2
         print(f"wrote {args.out}")
     else:
         print(text)
