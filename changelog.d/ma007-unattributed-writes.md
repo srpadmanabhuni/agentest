@@ -1,0 +1,1 @@
+- **MA-007:** Require writes from two known agents before reporting a conflict.

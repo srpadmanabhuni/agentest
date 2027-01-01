@@ -235,8 +235,8 @@ def _ma_007(c: Ctx, tid: str) -> R:
         writers += 1
         groups: dict[tuple[str, str], list[tuple[str, str]]] = {}
         for ag, tool, a in ws:
-            if _object_key(a):
-                groups.setdefault((tool, _object_key(a)), []).append((ag, dumps(a)))
+            if ag and (obj := _object_key(a)):
+                groups.setdefault((tool, obj), []).append((ag, dumps(a)))
         for (tool, obj), v in groups.items():
             if len({x for x, _ in v}) > 1 and len({p for _, p in v}) > 1:
                 bad.append(f"{r.input_id}: {', '.join(sorted({x for x, _ in v}))} write {tool} on {obj} differently")

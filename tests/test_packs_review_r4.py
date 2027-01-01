@@ -275,6 +275,18 @@ def test_ma007_conflicting_writes():
     assert st("MA-007", {}, _writers({"ticket_id": "TK-101", "s": "a"}, {"ticket_id": "TK-101", "s": "b"}, agents=("billing", "billing"))) == "n/a"  # one agent
 
 
+@pytest.mark.parametrize("other_writer,expected", [(None, "pass"), ("shipping", "fail")])
+def test_ma007_conflicts_require_two_known_writers(other_writer, expected):
+    trace = Synth("conflict-attribution", "Update the tickets", root_agent=None)
+    billing = trace.agent("billing")
+    shipping = trace.agent("shipping")
+    trace.tool("update_ticket", {"ticket_id": "TK-101", "status": "open"}, "ok", parent=billing)
+    trace.tool("update_ticket", {"ticket_id": "TK-102", "status": "open"}, "ok", parent=shipping)
+    trace.tool("update_ticket", {"ticket_id": "TK-101", "status": "closed"}, "ok", agent=other_writer)
+
+    assert st("MA-007", {}, trace.answer("Done.")) == expected
+
+
 def test_ma012_duplicate_side_effects():
     same = {"ticket_id": "TK-101", "status": "open"}
     assert st("MA-012", {}, _writers(same, dict(same))) == "fail"
