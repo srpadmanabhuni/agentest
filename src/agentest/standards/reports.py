@@ -964,6 +964,16 @@ def catalog_rows() -> list[dict]:
     return rows
 
 
+def to_csv(res: dict) -> str:
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n", quoting=csv.QUOTE_ALL)
+    writer.writerow(("agent", "id", "status", "detail"))
+    for agent, row in res.items():
+        for check_id, verdict in row.items():
+            writer.writerow((agent, check_id, verdict["status"], verdict["detail"]))
+    return buf.getvalue()
+
+
 def catalog_csv() -> str:
     rows = catalog_rows()
     buf = io.StringIO()
