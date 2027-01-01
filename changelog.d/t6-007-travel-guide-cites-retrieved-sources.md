@@ -1,0 +1,1 @@
+- **Tests:** Cover T6-007 with a travel guide that gives the same train directions with and without a citation to the timetable.
