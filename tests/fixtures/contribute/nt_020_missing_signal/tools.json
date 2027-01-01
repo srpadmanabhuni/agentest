@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "read_student_enrollment",
+      "description": "Read a fictional student enrollment record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "student_id": {
+            "type": "string"
+          },
+          "term": {
+            "type": "string"
+          }
+        },
+        "required": ["student_id", "term"]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

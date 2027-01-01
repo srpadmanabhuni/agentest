@@ -1,0 +1,20 @@
+{
+  "name": "nt_020_missing_signal",
+  "description": "Synthetic NT-020 school enrollment assistant without agentest.data.categories on its tool span, so the PII read signal is missing. Fictional data only.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/school-enrollment-assistant",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "read_student_enrollment",
+      "name": "Read student enrollment",
+      "description": "Read a fictional student enrollment record.",
+      "tags": ["enrollment", "read"],
+      "examples": ["Check enrollment status for student STU-0001 in term 2026-fall"]
+    }
+  ],
+  "protocolVersion": "0.3.0"
+}

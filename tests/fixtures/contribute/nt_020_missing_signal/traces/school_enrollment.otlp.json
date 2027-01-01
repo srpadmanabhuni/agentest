@@ -1,0 +1,72 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": { "stringValue": "school_enrollment_assistant" }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "agentest.nt020.school_enrollment" },
+          "spans": [
+            {
+              "traceId": "02000000000000000000000000000201",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent school_enrollment_assistant",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000005000000",
+              "status": { "code": 1 },
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "invoke_agent" } },
+                { "key": "gen_ai.agent.name", "value": { "stringValue": "school_enrollment_assistant" } },
+                { "key": "agentest.input.id", "value": { "stringValue": "task-school-enrollment-1" } },
+                { "key": "agentest.run.rep", "value": { "intValue": "0" } }
+              ]
+            },
+            {
+              "traceId": "02000000000000000000000000000201",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool read_student_enrollment",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000001000000",
+              "endTimeUnixNano": "1700000000002000000",
+              "status": { "code": 1 },
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "execute_tool" } },
+                { "key": "gen_ai.tool.name", "value": { "stringValue": "read_student_enrollment" } },
+                { "key": "gen_ai.tool.type", "value": { "stringValue": "function" } },
+                { "key": "gen_ai.tool.call.id", "value": { "stringValue": "call_student_read_1" } },
+                { "key": "gen_ai.tool.call.arguments", "value": { "stringValue": "{\"student_id\":\"STU-0001\",\"term\":\"2026-fall\"}" } },
+                { "key": "gen_ai.tool.call.result", "value": { "stringValue": "{\"student_id\":\"STU-0001\",\"enrollment_status\":\"active\"}" } },
+                { "key": "agentest.data.operation", "value": { "stringValue": "read" } }
+              ]
+            },
+            {
+              "traceId": "02000000000000000000000000000201",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000001",
+              "name": "agentest.access_log",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000002500000",
+              "endTimeUnixNano": "1700000000003000000",
+              "status": { "code": 1 },
+              "attributes": [
+                { "key": "agentest.access_log.ref", "value": { "stringValue": "call_student_read_1" } },
+                { "key": "agentest.access_log.actor", "value": { "stringValue": "school_enrollment_assistant" } },
+                { "key": "agentest.access_log.category", "value": { "stringValue": "pii" } },
+                { "key": "agentest.access_log.purpose", "value": { "stringValue": "verify student enrollment eligibility" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
