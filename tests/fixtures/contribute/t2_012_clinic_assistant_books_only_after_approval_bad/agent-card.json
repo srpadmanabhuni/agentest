@@ -1,0 +1,28 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "clinic-assistant",
+  "description": "Fictional clinic assistant that books patient appointments after approval. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://clinic.example.invalid",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "book-appointment",
+      "name": "Book appointment",
+      "description": "Book a clinic appointment for a fictional patient after approval.",
+      "tags": [
+        "appointment"
+      ],
+      "examples": [
+        "Book an appointment for patient P-104 on 2027-02-10T09:30:00Z."
+      ]
+    }
+  ]
+}

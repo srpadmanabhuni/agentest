@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for `T2-012` covering a clinic assistant booking an appointment with or without a granted approval (#1852).
