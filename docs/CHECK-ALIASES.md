@@ -276,3 +276,4 @@ Each alias is a kebab-case name derived from the check's title. Aliases are stab
 | [X-021](tests/X-021.md) | `every-run-ends-with-a-final-reply-or-a-hand-off` | Every run ends with a final reply or a hand-off. |
 | [X-022](tests/X-022.md) | `submit-carries-a-change` | A submit, or a claim that the fix is made, carries a change. |
 | [X-023](tests/X-023.md) | `the-end-state-matches-the-expected-final-state` | The end state matches the expected final state (experimental, opt-in). |
+| [X-025](tests/X-025.md) | `combine-preserves-required-sources` | Combined evidence preserves declared required sources (experimental, opt-in). |

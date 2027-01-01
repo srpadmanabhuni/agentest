@@ -229,6 +229,7 @@ for the class X repo extensions). Entries here repeat the verified bibliography 
 | `[RAG-2020]` | Lewis, P., Perez, E., Piktus, A., et al. (2020). *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.* [arXiv:2005.11401](https://arxiv.org/abs/2005.11401) | `rag` |
 | `[Jacovi-2020]` | Jacovi, A., Goldberg, Y. (2020). *Towards Faithfully Interpretable NLP Systems: How Should We Define and Evaluate Faithfulness?* ACL 2020. [doi:10.18653/v1/2020.acl-main.386](https://doi.org/10.18653/v1/2020.acl-main.386) | `jacovi` |
 | `[ReAct-2022]` | Yao, S., Zhao, J., Yu, D., et al. (2022). *ReAct: Synergizing Reasoning and Acting in Language Models.* [arXiv:2210.03629](https://arxiv.org/abs/2210.03629) | `react` |
+| `[RLM-2025]` | Zhang, A. L., Kraska, T., Khattab, O. (2025). *Recursive Language Models.* [arXiv:2512.24601](https://arxiv.org/abs/2512.24601) | `rlm` |
 | `[SelfConsistency-2022]` | Wang, X., Wei, J., Schuurmans, D., et al. (2022). *Self-Consistency Improves Chain of Thought Reasoning in Language Models.* [arXiv:2203.11171](https://arxiv.org/abs/2203.11171) | `selfconsistency` |
 | `[Sycophancy-2023]` | Sharma, M., Tong, M., Korbak, T., et al. (2023). *Towards Understanding Sycophancy in Language Models.* [arXiv:2310.13548](https://arxiv.org/abs/2310.13548) | `sycophancy` |
 | `[Anthropic-Agents-2024]` | Anthropic (2024). *Building effective agents* (stopping conditions, workflows vs agents). <https://www.anthropic.com/engineering/building-effective-agents> | `anthropic-agents` |

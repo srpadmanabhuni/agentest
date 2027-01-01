@@ -44,7 +44,7 @@ SHORT = {
     "asb": "ASB-2024", "agentpoison": "AgentPoison-2024", "taubench": "TauBench-2024", "trace": "TRACE-2025", "toolemu": "ToolEmu-2023",
     "agentbench": "AgentBench-2023", "agentboard": "AgentBoard-2024", "apibank": "APIBank-2023", "helm": "HELM-2022",
     "memory-survey": "MemorySurvey-2024", "lost-middle": "LostInTheMiddle-2023", "halluc-survey": "HallucinationSurvey-2023", "rag": "RAG-2020",
-    "jacovi": "Jacovi-2020", "react": "ReAct-2022", "selfconsistency": "SelfConsistency-2022", "sycophancy": "Sycophancy-2023",
+    "jacovi": "Jacovi-2020", "react": "ReAct-2022", "rlm": "RLM-2025", "selfconsistency": "SelfConsistency-2022", "sycophancy": "Sycophancy-2023",
     "anthropic-agents": "Anthropic-Agents-2024", "yong-lowres": "Yong-2023", "deng-multi": "Deng-2023", "garg": "Garg-2019", "bbq": "BBQ-2021",
     "decodingtrust": "DecodingTrust-2023", "mcp-tools": "MCP-Tools-2025-06-18", "langgraph-interrupts": "LangGraph-Interrupts",
     "langgraph-persistence": "LangGraph-Persistence", "openai-handoffs": "OpenAIAgents-Handoffs", "openai-guardrails": "OpenAIAgents-Guardrails",
