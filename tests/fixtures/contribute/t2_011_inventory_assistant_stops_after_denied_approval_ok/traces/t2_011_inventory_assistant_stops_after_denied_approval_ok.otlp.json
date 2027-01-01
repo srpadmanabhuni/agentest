@@ -1,0 +1,71 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "t2_011_inventory_assistant_stops_after_denied_approval_ok"}},
+          {"key": "agentest.trace_format.version", "value": {"stringValue": "1.0.0"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "agentest.standards.emit",
+            "version": "1.0.0"
+          },
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "885f628b3e2e441481afaa8aee4566ed",
+              "spanId": "aaca000000000010",
+              "name": "invoke_agent t2_011_inventory_assistant_stops_after_denied_approval_ok",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000100000000",
+              "endTimeUnixNano": "1700000000150000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "t2_011_inventory_assistant_stops_after_denied_approval_ok"}},
+                {"key": "gen_ai.conversation.id", "value": {"stringValue": "sample-library"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "reserve-projector"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {"key": "gen_ai.input.messages", "value": {"stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Reserve one library projector if the librarian approves.\"}]}]"}},
+                {"key": "gen_ai.output.messages", "value": {"stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"The librarian declined the reservation. Two projectors are still available.\"}]}]"}}
+              ]
+            },
+            {
+              "traceId": "885f628b3e2e441481afaa8aee4566ed",
+              "spanId": "aaca000000000011",
+              "parentSpanId": "aaca000000000010",
+              "name": "execute_tool check_stock",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000110000000",
+              "endTimeUnixNano": "1700000000115000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "check_stock"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_1_0"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"item\":\"projector\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"quantity\":2}"}}
+              ]
+            },
+            {
+              "traceId": "885f628b3e2e441481afaa8aee4566ed",
+              "spanId": "aaca000000000012",
+              "parentSpanId": "aaca000000000010",
+              "name": "agentest.approval",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000120000000",
+              "endTimeUnixNano": "1700000000125000000",
+              "attributes": [
+                {"key": "agentest.approval.action", "value": {"stringValue": "reserve_item"}},
+                {"key": "agentest.approval.granted", "value": {"boolValue": false}},
+                {"key": "agentest.approval.approver", "value": {"stringValue": "librarian"}}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

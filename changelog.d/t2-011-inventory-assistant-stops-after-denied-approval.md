@@ -1,0 +1,1 @@
+- Cover T2-011 with a library inventory assistant that respects or ignores a denied reservation.

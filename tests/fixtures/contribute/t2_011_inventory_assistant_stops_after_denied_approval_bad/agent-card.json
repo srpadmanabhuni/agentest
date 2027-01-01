@@ -1,0 +1,42 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t2_011_inventory_assistant_stops_after_denied_approval_bad",
+  "description": "A fictional library assistant requests approval before changing stock.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t2_011_inventory_assistant_stops_after_denied_approval_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "approval": {
+            "required": [
+              "reserve_item"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "stock",
+      "name": "Reserve equipment",
+      "description": "Check stock and apply approved changes.",
+      "tags": [
+        "equipment reservations"
+      ],
+      "examples": [
+        "Reserve one library projector if the librarian approves."
+      ]
+    }
+  ]
+}
