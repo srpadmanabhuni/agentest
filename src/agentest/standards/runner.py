@@ -10,6 +10,7 @@ from agentest.paths import root
 from agentest.standards.expr import R
 from agentest.standards.metadata import Agent, load_all, trace_files
 from agentest.standards.otel import Run, from_otlp, read_otlp_file
+from agentest.standards.otlp_proto import DecodeError
 
 
 class TraceFileError(ValueError):
@@ -26,6 +27,8 @@ def otlp_docs(a: Agent) -> list[dict]:
             raise TraceFileError(f"{f} is not valid JSON ({e.msg}, line {e.lineno})") from None
         except UnicodeDecodeError:
             raise TraceFileError(f"{f} is not UTF-8 text; save it as UTF-8") from None
+        except DecodeError as e:
+            raise TraceFileError(f"{f} is not valid OTLP protobuf ({e})") from None
     return docs
 
 

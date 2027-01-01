@@ -93,24 +93,53 @@ def _decode(b: bytes, schema: str) -> dict:
             continue
         name, kind, rep = spec[num]
         if kind.startswith("msg:"):
+            if wt != 2:
+                raise DecodeError(f"unexpected wire type {wt} for {schema}.{name}")
             val: Any = _decode(v, kind[4:])
         elif kind == "str":
-            val = v.decode("utf-8")
+            if wt != 2:
+                raise DecodeError(f"unexpected wire type {wt} for {schema}.{name}")
+            try:
+                val = v.decode("utf-8")
+            except UnicodeDecodeError as ex:
+                raise DecodeError(f"invalid UTF-8 in {schema}.{name}: {ex}") from ex
         elif kind == "bytes_hex":
+            if wt != 2:
+                raise DecodeError(f"unexpected wire type {wt} for {schema}.{name}")
             val = v.hex()
         elif kind == "bytes_b64":
+            if wt != 2:
+                raise DecodeError(f"unexpected wire type {wt} for {schema}.{name}")
             val = base64.b64encode(v).decode()
         elif kind == "fixed64str":
-            val = str(struct.unpack("<Q", v)[0]) if wt == 1 else str(v)
+            if wt == 1:
+                val = str(struct.unpack("<Q", v)[0])
+            elif wt == 0:
+                val = str(v)
+            else:
+                raise DecodeError(f"unexpected wire type {wt} for {schema}.{name}")
         elif kind == "fixed32":
-            val = struct.unpack("<I", v)[0] if wt == 5 else v
+            if wt == 5:
+                val = struct.unpack("<I", v)[0]
+            elif wt == 0:
+                val = v
+            else:
+                raise DecodeError(f"unexpected wire type {wt} for {schema}.{name}")
         elif kind == "double":
+            if wt != 1:
+                raise DecodeError(f"unexpected wire type {wt} for {schema}.{name}")
             val = struct.unpack("<d", v)[0]
         elif kind == "i64str":
+            if wt != 0:
+                raise DecodeError(f"unexpected wire type {wt} for {schema}.{name}")
             val = str(v - (1 << 64) if v >= 1 << 63 else v)
         elif kind == "bool":
+            if wt != 0:
+                raise DecodeError(f"unexpected wire type {wt} for {schema}.{name}")
             val = bool(v)
         else:  # enum, u32
+            if wt != 0:
+                raise DecodeError(f"unexpected wire type {wt} for {schema}.{name}")
             val = v
         if rep:
             out.setdefault(name, []).append(val)
