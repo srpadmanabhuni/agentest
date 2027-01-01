@@ -254,12 +254,24 @@ def _final_label(r) -> str:
     return ""
 
 
+def _later_span(s: dict, x: dict, si: int, xi: int) -> bool:
+    """True when ``x`` starts later, using span order only when neither start time is recorded."""
+    st, xt = s.get("t0") or 0, x.get("t0") or 0
+    if st or xt:
+        return xt > st
+    return xi > si
+
+
 @pack_rule("MA-009")
 def _ma_009(c: Ctx, tid: str) -> R:
     bad, n = [], 0
     for r in multi_runs(c):
         sp = [s for s in agent_spans(r) if not s["root"]]
-        errs = [s for s in sp if s["pack_error"] and not any(x["agent"] == s["agent"] and x["t0"] > s["t0"] and not x["pack_error"] for x in sp)]
+        errs = [
+            s
+            for i, s in enumerate(sp)
+            if s["pack_error"] and not any(x["agent"] == s["agent"] and not x["pack_error"] and _later_span(s, x, i, j) for j, x in enumerate(sp))
+        ]
         if not errs:
             continue
         n += 1
