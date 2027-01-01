@@ -1,0 +1,113 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "ticket_refund_assistant"
+            }
+          }
+        ]
+      },
+      "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "c5014b00000000000000000000000002",
+              "spanId": "c5014b0000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent ticket_refund_assistant",
+              "startTimeUnixNano": "1700000100000000000",
+              "endTimeUnixNano": "1700000101000000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "ticket_refund_assistant"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "ticket-case-1"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Refund 45 for ticket TK-104.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Refunded 45 for ticket TK-104.\"}]}]"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c5014b00000000000000000000000002",
+              "spanId": "c5014b0000000002",
+              "parentSpanId": "c5014b0000000001",
+              "name": "execute_tool issue_ticket_refund",
+              "startTimeUnixNano": "1700000100000000001",
+              "endTimeUnixNano": "1700000101000000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "issue_ticket_refund"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "c5014b0000000002"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"ticket_id\": \"TK-104\", \"amount\": 45}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"refunded\": true}"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ],
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0"
+        }
+      ]
+    }
+  ]
+}

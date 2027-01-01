@@ -1,0 +1,37 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "travel_guide",
+  "description": "A fictional travel guide that answers train questions from a timetable.",
+  "url": "https://example.invalid/travel-guide",
+  "version": "1.0.0",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "capabilities": {
+            "retrieval": true
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "train_route",
+      "name": "Find a train",
+      "description": "Find a direct train and cite its timetable.",
+      "tags": [
+        "travel",
+        "retrieval"
+      ]
+    }
+  ]
+}
