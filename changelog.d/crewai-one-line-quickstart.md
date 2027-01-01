@@ -1,0 +1,1 @@
+- **Docs:** Add a self-contained CrewAI example with a one-line download-and-run command.
