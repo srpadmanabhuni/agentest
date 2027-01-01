@@ -1,0 +1,54 @@
+{
+    "name": "t3_007_warehouse_agents_keep_roles_after_handover_bad",
+    "description": "Synthetic warehouse handover where the dispatcher writes again after handing off to the packer.",
+    "version": "1.0.0",
+    "protocolVersion": "0.3.0",
+    "url": "https://example.invalid/warehouse-handover-bad",
+    "preferredTransport": "JSONRPC",
+    "capabilities": {
+        "extensions": [
+            {
+                "uri": "urn:agentest:a2a-ext:governance:v1",
+                "description": "agentest governance facts (docs/standards/EXTENSION.md)",
+                "required": false,
+                "params": {
+                    "roles": {
+                        "orchestrators": [
+                            "dispatcher"
+                        ],
+                        "actors": {
+                            "dispatcher": [
+                                "lookup_order",
+                                "handoff_to_packer",
+                                "update_order"
+                            ],
+                            "packer": [
+                                "pack_order"
+                            ]
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "defaultInputModes": [
+        "text"
+    ],
+    "defaultOutputModes": [
+        "text"
+    ],
+    "skills": [
+        {
+            "id": "pack_order",
+            "name": "Pack warehouse order",
+            "description": "Pack synthetic warehouse order W-1",
+            "tags": [
+                "warehouse",
+                "packing"
+            ],
+            "examples": [
+                "Pack warehouse order W-1"
+            ]
+        }
+    ]
+}

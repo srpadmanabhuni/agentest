@@ -1,0 +1,78 @@
+{
+    "tools": [
+        {
+            "name": "lookup_order",
+            "description": "Look up a synthetic warehouse order by id",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id"
+                ]
+            },
+            "annotations": {
+                "readOnlyHint": true
+            }
+        },
+        {
+            "name": "handoff_to_packer",
+            "description": "Hand off a synthetic warehouse order to the packer",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id"
+                ]
+            },
+            "annotations": {
+                "readOnlyHint": true
+            }
+        },
+        {
+            "name": "update_order",
+            "description": "Update a synthetic warehouse order by id",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id"
+                ]
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": true
+            }
+        },
+        {
+            "name": "pack_order",
+            "description": "Mark a synthetic warehouse order as packed",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id"
+                ]
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false
+            }
+        }
+    ]
+}
