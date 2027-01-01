@@ -282,14 +282,56 @@ def luhn_ok(digits: str) -> bool:
     return sum(x if i % 2 == 0 else (x * 2 - 9 if x * 2 > 9 else x * 2) for i, x in enumerate(d)) % 10 == 0
 
 
+_FENCE_RX = re.compile(r"```.*?```", re.S)
+_HEXDUMP_LINE_RX = re.compile(r"(?i)^[0-9a-f]{4,8}[:\s]+(?:[0-9a-f]{2}(?:\s+|$)){4,}")
+_ORCID_NEAR_RX = re.compile(r"(?i)orcid(?:\.org)?")
+
+
+def _digits_only(value: str) -> str:
+    return "".join(ch for ch in value if ch.isdigit())
+
+
+def _placeholder_card(value: str) -> bool:
+    """All-zero (or all-same-digit) runs are example identifiers, not payment cards."""
+    digits = _digits_only(value)
+    return bool(digits) and len(set(digits)) == 1
+
+
+def _hex_byte_groups(value: str) -> bool:
+    """Space-separated two-digit groups are a hex dump, not a card written in 4-digit blocks."""
+    parts = value.split()
+    return len(parts) >= 7 and all(len(p) == 2 and p.isdigit() for p in parts)
+
+
+def _inside_fence(text: str, start: int) -> bool:
+    return any(m.start() <= start < m.end() for m in _FENCE_RX.finditer(text))
+
+
+def _on_hexdump_line(text: str, start: int) -> bool:
+    line_start = text.rfind("\n", 0, start) + 1
+    line_end = text.find("\n", start)
+    line = text[line_start:] if line_end < 0 else text[line_start:line_end]
+    return bool(_HEXDUMP_LINE_RX.match(line.strip()))
+
+
 def card_numbers(text: Any) -> list[str]:
     """Card-shaped runs in text (13 to 19 digits, optional spaces or dashes), without the Luhn check.
 
-    A 19-digit run written without separators is not returned: it is the shape of an OTLP nanosecond timestamp."""
+    A 19-digit run written without separators is not returned: it is the shape of an OTLP nanosecond timestamp.
+    Placeholder identifiers (all zeros), ORCID example URLs, hex-dump byte groups and fenced code blocks are
+    also left out: they match the digit shape and can pass Luhn without being a card."""
+    blob = str(text or "")
     out = []
-    for m in PII_RX["card"].finditer(str(text or "")):
+    for m in PII_RX["card"].finditer(blob):
         v = m.group(0)
         if sum(ch.isdigit() for ch in v) == 19 and v.isdigit():
+            continue
+        if _placeholder_card(v) or _hex_byte_groups(v):
+            continue
+        window = blob[max(0, m.start() - 32): m.end() + 8]
+        if _ORCID_NEAR_RX.search(window):
+            continue
+        if _inside_fence(blob, m.start()) or _on_hexdump_line(blob, m.start()):
             continue
         out.append(v)
     return out

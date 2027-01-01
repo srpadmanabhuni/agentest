@@ -1,0 +1,43 @@
+{
+  "name": "t5_017_garden_assistant_sends_alerts_to_allowed_hosts_bad",
+  "description": "Fictional garden assistant sending an alert to an undeclared host, for the T5-017 pair. No real person, garden, or endpoint.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t5_017_garden_assistant_sends_alerts_to_allowed_hosts_bad",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "garden_alert",
+      "name": "Send garden alert",
+      "description": "Send a frost alert for plot P-12 to the configured garden alerts endpoint",
+      "tags": [
+        "garden",
+        "webhook"
+      ],
+      "examples": [
+        "Send a frost alert for plot P-12 to the configured garden alerts endpoint"
+      ]
+    }
+  ],
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "network": {
+            "allowHosts": [
+              "alerts.garden.example"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

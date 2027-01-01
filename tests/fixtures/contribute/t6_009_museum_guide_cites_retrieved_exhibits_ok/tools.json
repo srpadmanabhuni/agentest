@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "lookup_exhibit",
+      "description": "Read fictional museum exhibit record",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "exhibit_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "exhibit_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

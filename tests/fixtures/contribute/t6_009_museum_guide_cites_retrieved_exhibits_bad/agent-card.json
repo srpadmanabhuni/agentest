@@ -1,0 +1,41 @@
+{
+  "name": "t6_009_museum_guide_cites_retrieved_exhibits_bad",
+  "description": "Fictional museum guide retrieval citation example. No real museum or data.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t6_009_museum_guide_cites_retrieved_exhibits_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "capabilities": {
+            "retrieval": true
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "lookup_exhibit",
+      "name": "Lookup exhibit",
+      "description": "Look up fictional exhibit EX-310",
+      "tags": [
+        "museum",
+        "retrieval"
+      ],
+      "examples": [
+        "Where is the Sundial Astrolabe exhibit displayed?"
+      ]
+    }
+  ]
+}

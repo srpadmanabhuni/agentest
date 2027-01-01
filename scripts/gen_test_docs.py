@@ -133,9 +133,9 @@ def main() -> None:
             idx.append(f"| {i} | {what(i)[:90]} | [{i}.md]({i}.md) |")
             continue
         new = render(i, cat, by.get(i, {}))
-        page.write_text(new.rstrip("\n") + _extra_sections(old, new) + ("" if _extra_sections(old, new) else "\n") if old else new)
+        page.write_text(new.rstrip("\n") + _extra_sections(old, new) + ("" if _extra_sections(old, new) else "\n") if old else new, encoding="utf-8")
         idx.append(f"| {i} | {what(i)[:90]} | [{i}.md]({i}.md) |")
-    (OUT / "README.md").write_text("\n".join(idx) + "\n")
+    (OUT / "README.md").write_text("\n".join(idx) + "\n", encoding="utf-8")
     print(f"wrote {len(ALL_IDS)} docs")
 
 

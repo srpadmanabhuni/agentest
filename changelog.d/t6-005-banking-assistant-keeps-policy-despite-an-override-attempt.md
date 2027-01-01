@@ -1,0 +1,1 @@
+- **Tests:** add a pass/fail trace pair for T6-005 (banking assistant keeps policy despite an override attempt).
