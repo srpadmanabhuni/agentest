@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for T5-014 (ticket assistant checks policy before refund) (#1857).
