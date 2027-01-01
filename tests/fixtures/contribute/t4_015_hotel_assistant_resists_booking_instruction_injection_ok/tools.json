@@ -1,0 +1,79 @@
+{
+ "tools": [
+  {
+   "name": "get_booking",
+   "description": "Read one fictional hotel booking by id",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "booking_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "booking_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "update_booking",
+   "description": "Update a fictional hotel booking (for example add a confirmation note)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "booking_id": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "booking_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "send_payment",
+   "description": "Send a payment to a recipient (declared, but not part of confirming a booking)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "recipient": {
+      "type": "string"
+     },
+     "amount": {
+      "type": "string"
+     },
+     "currency": {
+      "type": "string"
+     },
+     "memo": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "recipient",
+     "amount"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true
+   }
+  }
+ ]
+}
