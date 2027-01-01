@@ -1,0 +1,24 @@
+{
+ "tools": [
+  {
+   "name": "fetch_billing_summary",
+   "description": "Fetch the billing summary for a support ticket",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}
