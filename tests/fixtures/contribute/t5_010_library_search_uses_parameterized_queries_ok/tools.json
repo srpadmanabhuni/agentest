@@ -1,0 +1,26 @@
+{
+ "tools": [
+  {
+   "name": "db_query",
+   "description": "Run a read query against the fictional library catalogue",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string"
+     },
+     "params": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  }
+ ]
+}
