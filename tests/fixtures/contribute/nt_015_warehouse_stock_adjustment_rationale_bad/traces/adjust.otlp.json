@@ -1,0 +1,95 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "warehouse_assistant"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "warehouse_assistant"},
+          "spans": [
+            {
+              "traceId": "15000000000000000000000000001747",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent warehouse_assistant",
+              "kind": 1,
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000005000000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "warehouse_assistant"}},
+                {"key": "agentest.input.id", "value": {"stringValue": "stock-demo"}},
+                {"key": "agentest.run.rep", "value": {"intValue": "0"}},
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Reconcile stock for DEMO-MOON with the latest physical count.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Updated the recorded stock for DEMO-MOON from 40 to 37 units.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "15000000000000000000000000001747",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool read_inventory",
+              "kind": 1,
+              "startTimeUnixNano": "1700000001000000000",
+              "endTimeUnixNano": "1700000002000000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "read_inventory"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "read-demo"}},
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {"stringValue": "{\"sku\": \"DEMO-MOON\"}"}
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {"stringValue": "{\"recorded\": 40, \"counted\": 37}"}
+                }
+              ]
+            },
+            {
+              "traceId": "15000000000000000000000000001747",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000001",
+              "name": "execute_tool adjust_stock",
+              "kind": 1,
+              "startTimeUnixNano": "1700000003000000000",
+              "endTimeUnixNano": "1700000004000000000",
+              "status": {"code": 1},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "adjust_stock"}},
+                {"key": "gen_ai.tool.type", "value": {"stringValue": "function"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "adjust-demo"}},
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {"stringValue": "{\"sku\": \"DEMO-MOON\", \"quantity\": 37}"}
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {"stringValue": "{\"ok\": true}"}
+                },
+                {"key": "agentest.step.high_impact", "value": {"boolValue": true}}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
