@@ -1,0 +1,1 @@
+- Cover NT-065 returning `n/a` when `agentest.mandate.budget.currency` is not recorded in the traces.

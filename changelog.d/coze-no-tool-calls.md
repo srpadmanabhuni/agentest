@@ -1,0 +1,1 @@
+- **Coze adapter:** add an offline example with a direct answer and a declared tool call (`examples/coze_import/native/no_tool_calls.jsonl`) plus its import regression test.
