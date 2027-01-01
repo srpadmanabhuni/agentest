@@ -207,7 +207,9 @@ def _ma_006(c: Ctx, tid: str) -> R:
                 # of an invented id does not make that earlier write faithful.
                 seen = text + " " + " ".join(span_result(x) for x in tools if _result_before(x, w, order))
                 seen_ids = set(ID_RX.findall(seen))
-                nums = {float(v.replace(",", "")) for v in NUM_TOKEN.findall(seen)}
+                # ORD-1001 can justify an order ID without justifying a refund of 1001.
+                amounts = ID_RX.sub(" ", seen)
+                nums = {float(v.replace(",", "")) for v in NUM_TOKEN.findall(amounts)}
                 a = span_args(w)
                 bad += [f"{r.input_id}: {s['agent']} wrote {i} not in its handoff" for i in ID_RX.findall(dumps(a)) if i not in seen_ids]
                 for k, v in a.items():
