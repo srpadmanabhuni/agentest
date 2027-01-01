@@ -1,0 +1,19 @@
+{
+  "tools": [
+    {
+      "name": "get_student_enrollment",
+      "description": "Read one student's course enrollment record",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "student_id": {
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}
