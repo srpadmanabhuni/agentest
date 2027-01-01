@@ -117,3 +117,16 @@ def test_cli_rejects_a_bad_file(tmp_path, capsys):
     assert "not valid JSON" in capsys.readouterr().out
     assert main(["std", "diff", str(good)]) == 2
     assert "OLD.json NEW.json" in capsys.readouterr().out
+
+
+def test_cli_diff_rejects_directory_json_destination(tmp_path, capsys):
+    old, new = _pair(tmp_path)
+    destination = tmp_path / "reports"
+    destination.mkdir()
+
+    assert main(["std", "diff", str(old), str(new), "--json", str(destination)]) == 2
+
+    captured = capsys.readouterr()
+    assert "could not write JSON report" in captured.err
+    assert str(destination) in captured.err
+    assert captured.out == ""

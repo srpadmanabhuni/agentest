@@ -1,0 +1,1 @@
+- **CLI:** Report filesystem errors when `agentest std diff --json` cannot write its output.

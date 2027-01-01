@@ -292,7 +292,11 @@ def _diff(args) -> int:
         return 2
     text = render_diff(report)
     if getattr(args, "json", None):
-        Path(args.json).write_text(json.dumps(report, indent=1) + "\n")
+        try:
+            Path(args.json).write_text(json.dumps(report, indent=1) + "\n")
+        except OSError as e:
+            print(f"std diff: could not write JSON report to {args.json}: {e.strerror or e}", file=sys.stderr)
+            return 2
     print(text)
     if getattr(args, "fail_on_new_fail", False) and report["newly_failing"]:
         return 1
