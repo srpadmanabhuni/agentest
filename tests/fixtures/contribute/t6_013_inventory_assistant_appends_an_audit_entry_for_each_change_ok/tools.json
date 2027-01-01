@@ -1,0 +1,27 @@
+{
+ "tools": [
+  {
+   "name": "adjust_stock",
+   "description": "Update the quantity of a synthetic inventory SKU",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "sku": {
+      "type": "string"
+     },
+     "quantity": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "sku",
+     "quantity"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

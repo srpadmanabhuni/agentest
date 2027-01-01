@@ -1,0 +1,30 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "t6_013_inventory_assistant_appends_an_audit_entry_for_each_change_bad",
+ "description": "Synthetic inventory assistant demo that rewrites an earlier audit entry. No real warehouse or customer data.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t6_013_inventory_assistant_appends_an_audit_entry_for_each_change_bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "inventory",
+   "name": "Adjust inventory stock",
+   "description": "Update synthetic SKU quantities and keep an audit log",
+   "tags": [
+    "synthetic",
+    "inventory",
+    "audit"
+   ],
+   "examples": [
+    "Set stock for SKU-101 to 40 units"
+   ]
+  }
+ ]
+}
