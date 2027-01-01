@@ -1,0 +1,1 @@
+- **Docs tooling:** Write generated Markdown as UTF-8 so regeneration works on Windows with a legacy default encoding.
