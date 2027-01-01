@@ -1,0 +1,1 @@
+- Test T5-015 with a calendar assistant that omits the reason for a room lookup.
