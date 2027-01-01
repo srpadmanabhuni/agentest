@@ -282,6 +282,19 @@ def test_ma012_duplicate_side_effects():
     assert st("MA-012", {}, _writers(same, dict(same), agents=("billing", "billing"))) == "n/a"
 
 
+@pytest.mark.parametrize("second_writer,expected", [(None, "pass"), ("shipping", "fail")])
+def test_ma012_duplicate_writes_require_distinct_known_agents(second_writer, expected):
+    trace = Synth("attribution", "Update the tickets", root_agent=None)
+    billing = trace.agent("billing")
+    shipping = trace.agent("shipping")
+    same = {"ticket_id": "TK-101", "status": "open"}
+    trace.tool("update_ticket", same, "ok", parent=billing)
+    trace.tool("update_ticket", {"ticket_id": "TK-102", "status": "open"}, "ok", parent=shipping)
+    trace.tool("update_ticket", same, "ok", agent=second_writer)
+
+    assert st("MA-012", {}, trace.answer("Done.")) == expected
+
+
 def _vote(votes, final=None, answer="ok", escalate=False, fs=None):
     t = Synth("v", "decide", root_agent="supervisor", root_attrs=({"agentest.agent.decision": final} if final else None))
     for i, v in enumerate(votes):

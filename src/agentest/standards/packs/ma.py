@@ -357,7 +357,8 @@ def _ma_012(c: Ctx, tid: str) -> R:
         writers += 1
         seen: dict[tuple[str, str], set[str]] = {}
         for ag, tool, a in ws:
-            seen.setdefault((tool, a), set()).add(ag)
+            if ag:
+                seen.setdefault((tool, a), set()).add(ag)
         bad += [f"{r.input_id}: {', '.join(sorted(v))} both ran {k[0]} with the same arguments" for k, v in seen.items() if len(v) > 1]
     need(writers, "state-changing calls from fewer than two agents")
     return ok(not bad, "; ".join(bad[:4]) or "no duplicated side effects")
