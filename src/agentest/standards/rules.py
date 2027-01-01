@@ -419,7 +419,7 @@ _GIT_READ_SUB = {
     "ls-files", "stash",
 }
 _REDIRECT_RX = re.compile(r"(?<![0-9<>])>>?(?!&)")
-_SHELL_SPLIT_RX = re.compile(r"\s*(?:&&|\|\||;|\||\n)\s*")
+_SHELL_SPLIT_RX = re.compile(r"\s*(?:&&|\|\||;|\|)\s*")
 
 
 def _shell_command_text(args: object) -> str | None:
