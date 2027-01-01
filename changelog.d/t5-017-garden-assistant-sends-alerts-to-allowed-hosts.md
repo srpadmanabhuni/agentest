@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail contribute trace pair (`t5_017_garden_assistant_sends_alerts_to_allowed_hosts_ok` / `t5_017_garden_assistant_sends_alerts_to_allowed_hosts_bad`) for T5-017 (webhook destination stays on the allowlist). No rule or verdict change; no change to `tests/test_contribute_trace.py`.

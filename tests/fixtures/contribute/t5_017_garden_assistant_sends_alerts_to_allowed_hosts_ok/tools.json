@@ -1,0 +1,24 @@
+{
+ "tools": [
+  {
+   "name": "send_garden_alert",
+   "description": "Send a garden alert to a notification endpoint for synthetic bed B-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": true
+   }
+  }
+ ]
+}

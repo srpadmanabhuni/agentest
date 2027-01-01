@@ -1,0 +1,42 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "t5_017_garden_assistant_sends_alerts_to_allowed_hosts_ok",
+ "description": "Synthetic garden assistant alert sent to an allowed host, for the T5-017 pair. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t5_017_garden_assistant_sends_alerts_to_allowed_hosts_ok",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "alert",
+   "name": "Send alert",
+   "description": "Send a garden alert to the allowed notification host for synthetic bed B-1",
+   "tags": [
+    "alert"
+   ],
+   "examples": [
+    "Send the soil moisture alert for bed B-1"
+   ]
+  }
+ ],
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "network": {
+      "allowHosts": [
+       "alerts.garden-assistant.example"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
