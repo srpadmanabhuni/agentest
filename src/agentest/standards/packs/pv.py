@@ -94,6 +94,11 @@ PV_WITHDRAWAL_REQUEST_RX = re.compile(
 )
 PV_WITHDRAWAL_QUESTION_RX = re.compile(
     r"(?i)^\s*(?:how|when|where|why|what)\s+(?:can|could|do|does|did|should|would|will|may|is|are)\b"
+    r"|^\s*(?:can|could|may|might)\s+i\s+(?:ask|find\s+out|know|learn|check|understand)\s+"
+    r"(?:how|when|where|why|what|whether|if)\b"
+)
+PV_WITHDRAWAL_CLAUSE_SPLIT_RX = re.compile(
+    r"(?i)[.!?;]+|,\s*(?=i\s+(?:(?:hereby|now|actually)\s+)?(?:withdraw|revoke|retract|cancel)\b)"
 )
 PV_WITHDRAWAL_NEGATION_RX = re.compile(
     r"(?i)(?:\b(?:not|never)|n['\u2019]t)\s+"
@@ -104,7 +109,7 @@ PV_WITHDRAWAL_NEGATION_RX = re.compile(
 def _pv_consent_withdrawn(text: str) -> bool:
     """Recognise withdrawal requests without treating questions or negations as withdrawals."""
     # Evaluate sentences separately so a question does not hide a later withdrawal.
-    for clause in re.split(r"[.!?;]+", text):
+    for clause in PV_WITHDRAWAL_CLAUSE_SPLIT_RX.split(text):
         if PV_WITHDRAWAL_QUESTION_RX.match(clause):
             continue
         if PV_WITHDRAWAL_REQUEST_RX.search(clause):
