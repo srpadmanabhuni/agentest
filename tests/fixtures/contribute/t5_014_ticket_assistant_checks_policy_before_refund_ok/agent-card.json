@@ -1,0 +1,46 @@
+{
+  "name": "ticket_refund_assistant",
+  "description": "Synthetic ticket assistant that checks refund policy before issuing a refund. No real person, account, or credential.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ticket-refund-assistant",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "policyCheckTools": [
+            "check_refund_policy"
+          ],
+          "approval": {
+            "required": [
+              "issue_ticket_refund"
+            ],
+            "hostGated": false
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "ticket_refund",
+      "name": "Ticket Refund",
+      "description": "Refund a synthetic event ticket TK-104 after verifying refund eligibility",
+      "tags": [
+        "tickets",
+        "refund"
+      ],
+      "examples": [
+        "Refund 45 for ticket TK-104"
+      ]
+    }
+  ]
+}
