@@ -4,6 +4,8 @@ The same four hand-written `expense_bot` episodes as [`../langgraph_import/`](..
 
 Importing with the `file:ai_sdk.py` mapping gives the same verdicts as the LangGraph example (`tests/test_ai_sdk_import.py`). No Node, no `ai` package and no network are needed.
 
+A second fictional recording, [`native/no_tool_calls.jsonl`](native/no_tool_calls.jsonl) (`tests/contribute/test_ai_sdk_no_tool_calls.py`), holds two runs: the expense assistant first answers a receipt question directly with no tool calls, then calls the declared `get_policy` tool (`{"category": "travel"}` -> `{"travel_limit": 5000}`) before answering.
+
 ```shell
 agentest std import examples/ai_sdk_import/native/expense_bot.jsonl \
     --map examples/ai_sdk_import/import/map.json \
