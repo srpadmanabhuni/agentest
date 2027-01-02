@@ -1,0 +1,40 @@
+{
+ "tools": [
+  {
+   "name": "read_delivery",
+   "description": "Read one delivery record",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "set_delivery_status",
+   "description": "Record the delivery status of a shipment",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "shipment_id": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": false
+   }
+  }
+ ]
+}

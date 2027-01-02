@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for `T4-011` covering a delivery tracker that treats an instruction inside a JSON field as data or follows it.
