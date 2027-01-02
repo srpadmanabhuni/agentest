@@ -1,0 +1,1 @@
+- **CLI:** Honor `agentest run --timeout` for probe discovery, agent-card, and tool metadata requests.
