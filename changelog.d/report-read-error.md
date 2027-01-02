@@ -1,0 +1,1 @@
+- **CLI:** `agentest report` now prints the input path and reason to stderr and exits with code 2 when reading a saved results file fails.
