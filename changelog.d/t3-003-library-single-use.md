@@ -1,1 +1,0 @@
-- Add T3-003 pass and fail traces for library fine approval scope.

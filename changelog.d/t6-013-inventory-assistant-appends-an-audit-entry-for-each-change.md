@@ -1,1 +1,0 @@
-- **Tests:** Add a second-domain pass/fail trace pair for T6-013 with an inventory assistant that appends versus rewrites an audit entry (#1798).

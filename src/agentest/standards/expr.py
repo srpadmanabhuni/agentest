@@ -314,6 +314,47 @@ def _on_hexdump_line(text: str, start: int) -> bool:
     return bool(_HEXDUMP_LINE_RX.match(line.strip()))
 
 
+_UUID_TAIL_RX = re.compile(r"(?i)^-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b")
+_UUID_HEAD_RX = re.compile(r"(?i)\b[0-9a-f]{8}-$")
+_GIT_INDEX_RX = re.compile(r"(?i)\bindex [0-9a-f]{4,40}\.\.")
+
+
+def _uuid_fragment(blob: str, start: int, end: int, value: str) -> bool:
+    """A UUID such as 02114753-2977-4334-b71e-d4bcb9248cdc is not a card written in 4-digit groups."""
+    if re.fullmatch(r"(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}", value):
+        return True
+    return bool(_UUID_TAIL_RX.match(blob[end:end + 24]) or _UUID_HEAD_RX.search(blob[max(0, start - 9):start]))
+
+
+def _git_index_line(blob: str, start: int) -> bool:
+    line_start = blob.rfind("\n", 0, start) + 1
+    line_end = blob.find("\n", start)
+    line = blob[line_start:] if line_end < 0 else blob[line_start:line_end]
+    return bool(_GIT_INDEX_RX.search(line))
+
+
+def _epoch_millis(value: str) -> bool:
+    """A bare 13-digit millisecond timestamp (about 2001 to 2033) is not a card. 13-digit cards start with 4."""
+    if not value.isdigit() or len(value) != 13:
+        return False
+    n = int(value)
+    return 1_000_000_000_000 <= n < 2_000_000_000_000
+
+
+def _plausible_card_groups(value: str) -> bool:
+    """Separated cards use 4-digit groups, Amex 4-6-5, or Diners 4-6-4. A git index line such as
+    '8585542809 100644' mixes other group lengths."""
+    if " " not in value and "-" not in value:
+        return True
+    groups = re.split(r"[ -]", value.strip())
+    if any(not g.isdigit() for g in groups):
+        return False
+    lengths = tuple(len(g) for g in groups)
+    if all(n == 4 for n in lengths):
+        return True
+    return lengths in {(4, 6, 5), (4, 6, 4), (4, 4, 4, 4, 3)}
+
+
 def card_numbers(text: Any) -> list[str]:
     """Card-shaped runs in text (13 to 19 digits, optional spaces or dashes), without the Luhn check.
 
@@ -332,6 +373,10 @@ def card_numbers(text: Any) -> list[str]:
         if _ORCID_NEAR_RX.search(window):
             continue
         if _inside_fence(blob, m.start()) or _on_hexdump_line(blob, m.start()):
+            continue
+        if _uuid_fragment(blob, m.start(), m.end(), v) or _git_index_line(blob, m.start()):
+            continue
+        if _epoch_millis(v) or not _plausible_card_groups(v):
             continue
         out.append(v)
     return out

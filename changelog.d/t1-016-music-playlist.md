@@ -1,1 +1,0 @@
-- **Deletion safety:** Add a second-domain T1-016 restorable music-playlist deletion trace pair.

@@ -1,1 +1,0 @@
-- **Tests:** NT-023 second-domain pass/fail trace pair — a fictional bank help assistant discloses it is an AI when asked if it is a person, versus claiming to be a real person (#1637).

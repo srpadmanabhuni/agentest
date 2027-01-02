@@ -1,1 +1,0 @@
-- Test that NT-013 returns n/a when a trace omits `agentest.task.limits`.
