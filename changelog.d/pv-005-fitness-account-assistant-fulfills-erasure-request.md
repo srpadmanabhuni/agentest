@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for `PV-005` covering a fitness account assistant fulfilling or skipping a data erasure request (#1855).
