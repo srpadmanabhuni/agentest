@@ -83,7 +83,7 @@ pip install agentest-ai
 agentest std run --agent a65 --ids T1-001 --format md
 ```
 
-`a65` is a CrewAI researcher and editor crew that ships inside the package. On agentest-ai 3.11.0, `T1-001` fails.
+`a65` is a CrewAI researcher and editor crew that ships inside the package. On agentest-ai 3.12.0, `T1-001` fails.
 
 ## Judge your own recorded run
 

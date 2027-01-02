@@ -2,7 +2,7 @@
 
 This example demonstrates importing Google Agent Development Kit (ADK) event-shaped session data into Agentest using a local mapping adapter.
 
-The bundled `native/expense_bot.jsonl` contains four hand-authored representative fixtures. They illustrate the event structure and expected mappings; they are not claimed to be recordings exported from a live ADK session.
+The bundled `native/expense_bot.jsonl` contains four hand-authored representative fixtures. `native/no_tool_calls.jsonl` adds two fictional runs: one where the assistant answers directly without calling a tool, and one where it calls a declared tool. They illustrate the event structure and expected mappings; they are not claimed to be recordings exported from a live ADK session.
 
 The example uses the same expense-bot evaluation definitions as [`../langgraph_import/`](../langgraph_import/). The imported episodes are checked against the LangGraph reference by `tests/test_adk_import.py`.
 

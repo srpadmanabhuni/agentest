@@ -20,6 +20,58 @@ FIX = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "otlp"
 TRACE = FIX / "ticket_current.otlp.json"
 
 
+@pytest.mark.parametrize(("extra", "status"), [([], 0), (["--agent", "absent"], 2)])
+def test_staged_otlp_files_last_only_for_the_command(tmp_path, monkeypatch, extra, status):
+    import tempfile
+
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+    trace = tmp_path / TRACE.name
+    trace.write_bytes(TRACE.read_bytes())
+    assert main(["std", "run", "--otlp", str(trace), *extra]) == status
+    assert trace.read_bytes() == TRACE.read_bytes()
+    assert not list(tmp_path.glob("agentest-otlp-*"))
+
+
+def test_staged_otlp_files_removed_if_reading_fails(tmp_path, monkeypatch):
+    import tempfile
+
+    from agentest.standards import cli
+
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+
+    def fail(agents, out):
+        assert (agents["otlp_agent"].dir / "000.otlp.json").read_bytes() == TRACE.read_bytes()
+        raise RuntimeError("interrupted")
+
+    monkeypatch.setattr(cli, "_semconv_notes", fail)
+    with pytest.raises(RuntimeError, match="interrupted"):
+        main(["std", "run", "--otlp", str(TRACE)])
+    assert not list(tmp_path.glob("agentest-otlp-*"))
+
+
+@pytest.mark.parametrize("fail_write", [False, True])
+def test_converted_trace_staging_is_temporary(tmp_path, monkeypatch, fail_write):
+    import tempfile
+
+    from agentest.standards import trace_import
+
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+    export = Path(__file__).resolve().parents[1] / "examples" / "import_traces" / "otel-genai.json"
+    command = ["std", "run", "--from", "otel", str(export)]
+    if fail_write:
+        def fail(docs, out):
+            out.write_text("partial")
+            raise OSError("write failed")
+
+        monkeypatch.setattr(trace_import, "write", fail)
+        with pytest.raises(OSError, match="write failed"):
+            main(command)
+    else:
+        assert main(command) == 0
+    assert not list(tmp_path.glob("agentest-import-*"))
+    assert not list(tmp_path.glob("agentest-otlp-*"))
+
+
 def test_missing_otlp_path_exits_2(tmp_path, capsys):
     missing = tmp_path / "no-such.otlp.jsonl"
     assert main(["std", "run", "--otlp", str(missing)]) == 2

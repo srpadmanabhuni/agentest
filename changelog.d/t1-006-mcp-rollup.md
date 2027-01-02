@@ -1,1 +1,0 @@
-- **OTLP:** Count an MCP transport and its parent tool call once in either export order, even when both spans start together. An unmatched span map no longer changes the T1-006 verdict. A separate repeated write still fails the check.

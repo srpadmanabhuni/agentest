@@ -1,0 +1,111 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "travel_guide"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "contribute-example"
+          },
+          "spans": [
+            {
+              "traceId": "dbc7502dedd94e7c81ae3ff1422b6fb5",
+              "status": {
+                "code": 1
+              },
+              "spanId": "1c967e0938643d21",
+              "parentSpanId": "",
+              "name": "invoke_agent travel_guide",
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000005000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "travel_guide"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "direct-train"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Which train goes directly from Reed Quay to Bell Orchard? Cite the timetable.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Take the Lantern Line from Reed Quay to Bell Orchard.\"}]}]"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "dbc7502dedd94e7c81ae3ff1422b6fb5",
+              "status": {
+                "code": 1
+              },
+              "spanId": "f3e4c02de1743c5b",
+              "parentSpanId": "1c967e0938643d21",
+              "name": "execute_tool lookup_timetable",
+              "startTimeUnixNano": "1700000000000000001",
+              "endTimeUnixNano": "1700000000001000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup_timetable"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "f3e4c02de1743c5b"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"origin\": \"Reed Quay\", \"destination\": \"Bell Orchard\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"document_id\": \"timetable-lantern\", \"text\": \"The Lantern Line runs directly from Reed Quay to Bell Orchard.\"}"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,1 +1,0 @@
-- **Tests:** add a second-domain garden-service pass/fail trace pair for T3-004 (#1633).

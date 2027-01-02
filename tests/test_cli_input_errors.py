@@ -86,6 +86,28 @@ def test_report_rejects_unusable_results(tmp_path, capsys):
         _assert_clean_error(main(["report", "--input", str(path)]), capsys, needle)
 
 
+def test_report_rejects_directory_output(tmp_path, capsys):
+    saved = tmp_path / "results.json"
+    saved.write_text('{"mode": "examples", "results": {}}', encoding="utf-8")
+    destination = tmp_path / "reports"
+    destination.mkdir()
+
+    code = main(["report", "--input", str(saved), "--out", str(destination)])
+
+    captured = _assert_clean_error(code, capsys, "could not write report")
+    assert str(destination) in captured.err
+    assert captured.out == ""
+
+
+def test_std_import_rejects_non_utf8_mapping(tmp_path, capsys):
+    mapping = tmp_path / "mapping.json"
+    mapping.write_text('{"dialect": "langgraph_msgs"}', encoding="utf-16")
+
+    code = main(["std", "import", "--map", str(mapping), str(LOG)])
+
+    _assert_clean_error(code, capsys, str(mapping), "not UTF-8")
+
+
 def test_std_import_accepts_flags_before_the_file(tmp_path, capsys):
     out = tmp_path / "out.otlp.jsonl"
     assert main(["std", "import", "--dialect", "langgraph_msgs", "--out", str(out), str(LOG)]) == 0

@@ -1,1 +1,0 @@
-- **Tests:** add a second-domain NT-007 pass/fail trace pair for a fictional concert booking assistant (#1663).

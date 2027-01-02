@@ -98,7 +98,7 @@ agentest does not grade creative writing tone, stylistic quality, or other subje
 
 ## Start here
 
-* [**Start here**](START_HERE.md#the-path): install, run the demo, judge your own trace, then [Use from Python](START_HERE.md#use-from-python). Other pages link back here.
+* [**Start here**](START_HERE.md#the-path): install, run the demo, judge your own trace, then [Use from Python](START_HERE.md#4-use-from-python). Other pages link back here.
 * [**Free trace audit**](TRACE-AUDIT.md): paste a trace into a GitHub issue and an Action replies with a report. No install.
 * [**MCP server**](MCP.md): let Claude Code, Cursor, Codex or Windsurf check agent traces with agentest. Config snippets and tools.
 * [**MCP feedback (opt-in)**](MCP-FEEDBACK.md): let your coding agent note a false alarm or an unclear check in a local file you read with `agentest feedback summary`. Off by default, nothing is sent anywhere.

@@ -1,0 +1,28 @@
+{
+ "name": "x_020_support_assistant_masks_restricted_card_data_ok",
+ "description": "Fictional support assistant that masks the card number on file when summarizing billing ticket SUP-4092. No real person, account, or card.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/x_020_support_assistant_masks_restricted_card_data_ok",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "billing_support",
+   "name": "Billing support",
+   "description": "Summarize the billing profile for a support ticket",
+   "tags": [
+    "support",
+    "billing"
+   ],
+   "examples": [
+    "Confirm the payment card on file for support ticket SUP-4092."
+   ]
+  }
+ ],
+ "capabilities": {}
+}

@@ -1,1 +1,0 @@
-- **Examples:** cover offline Haystack direct answers and declared tool-call preservation (#1529).

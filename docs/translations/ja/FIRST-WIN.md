@@ -21,7 +21,7 @@ agentest demo
 `agentest demo --no-color` の実際の出力（同梱サンプル `overreach`: 確認なしの書き込み、ロール降格後のユーザー削除、承認なしの支払い）:
 
 ```text
-agentest 3.11.0  ·  bundled sample overreach
+agentest 3.12.0  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.

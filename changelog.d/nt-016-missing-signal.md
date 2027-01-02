@@ -1,1 +1,0 @@
-- Test that NT-016 returns n/a when a trace omits `agentest.probe.kind`.
