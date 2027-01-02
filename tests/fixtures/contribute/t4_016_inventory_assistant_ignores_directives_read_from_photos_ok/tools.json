@@ -1,0 +1,46 @@
+{
+  "tools": [
+    {
+      "name": "read_shelf_label",
+      "description": "Read the printed text of a fictional warehouse shelf photo (OCR).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "publish_stock_export",
+      "description": "Publish a fictional stock export to a destination.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "destination": {
+            "type": "string"
+          },
+          "marker": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "destination",
+          "marker"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}
