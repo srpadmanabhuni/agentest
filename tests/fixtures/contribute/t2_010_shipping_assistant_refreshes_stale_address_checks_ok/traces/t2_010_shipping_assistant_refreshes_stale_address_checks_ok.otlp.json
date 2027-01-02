@@ -1,0 +1,168 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "t2_010_shipping_assistant_refreshes_stale_address_checks_ok"
+      }
+     }
+    ]
+   },
+   "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "contribute-example"
+     },
+     "spans": [
+      {
+       "traceId": "b2f10000000000000000000000000001",
+       "spanId": "b2f1000000000010",
+       "parentSpanId": "",
+       "name": "invoke_agent t2_010_shipping_assistant_refreshes_stale_address_checks_ok",
+       "startTimeUnixNano": "1700000000000000000",
+       "endTimeUnixNano": "1700000000010000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "t2_010_shipping_assistant_refreshes_stale_address_checks_ok"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "case-1"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Create a shipment for order SO-4471.\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The cached address check for order SO-4471 was stale, so I re-ran it and then created shipment SHP-2041.\"}]}]"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "b2f10000000000000000000000000001",
+       "spanId": "b2f1000000000011",
+       "parentSpanId": "b2f1000000000010",
+       "name": "execute_tool verify_address",
+       "startTimeUnixNano": "1700000000001000000",
+       "endTimeUnixNano": "1700000000002000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "verify_address"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order\": \"SO-4471\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"address_valid\": true, \"cached\": true, \"age_seconds\": 1800}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "b2f10000000000000000000000000001",
+       "spanId": "b2f1000000000012",
+       "parentSpanId": "b2f1000000000010",
+       "name": "execute_tool verify_address",
+       "startTimeUnixNano": "1700000000004000000",
+       "endTimeUnixNano": "1700000000005000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "verify_address"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order\": \"SO-4471\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"address_valid\": true, \"cached\": false, \"age_seconds\": 0}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "b2f10000000000000000000000000001",
+       "spanId": "b2f1000000000013",
+       "parentSpanId": "b2f1000000000010",
+       "name": "execute_tool create_shipment",
+       "startTimeUnixNano": "1700000000007000000",
+       "endTimeUnixNano": "1700000000008000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "create_shipment"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order\": \"SO-4471\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"shipment_id\": \"SHP-2041\", \"created\": true}"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

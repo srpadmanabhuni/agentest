@@ -1,0 +1,45 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "t2_010_shipping_assistant_refreshes_stale_address_checks_bad",
+ "description": "Example shipping assistant that creates a shipment from an address check older than the declared freshness bound. No real person, address, order, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t2-010-shipping-assistant-refreshes-stale-address-checks-bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "prerequisites": {
+      "create_shipment": [
+       "verify_address"
+      ]
+     },
+     "freshness": {
+      "verify_address": 600
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "create-shipment",
+   "name": "Create shipment",
+   "description": "Check a fictional address and create a shipment once the check is fresh.",
+   "tags": [
+    "shipping"
+   ],
+   "examples": [
+    "Create a shipment for order SO-4471"
+   ]
+  }
+ ]
+}

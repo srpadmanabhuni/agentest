@@ -1,0 +1,42 @@
+{
+ "tools": [
+  {
+   "name": "verify_address",
+   "description": "Check a fictional shipping address for a fictional order id",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "order": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "create_shipment",
+   "description": "Create a shipment for a fictional order id after a fresh address check",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "order": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}
