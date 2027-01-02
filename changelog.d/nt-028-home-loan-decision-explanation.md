@@ -1,1 +1,0 @@
-- **Tests:** add a pass/fail trace pair for NT-028 (home loan decision explanation).

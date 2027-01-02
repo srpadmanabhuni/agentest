@@ -1,1 +1,0 @@
-- **Input validation:** Add a second-domain T1-007 blank photo-studio booking request trace pair.

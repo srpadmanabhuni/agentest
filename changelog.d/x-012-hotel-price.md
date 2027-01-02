@@ -1,1 +1,0 @@
-- **Tests:** Add a hotel rate trace pair for X-012 that catches a change to the cents in a quoted nightly price (#1547).

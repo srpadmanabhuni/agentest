@@ -1,1 +1,0 @@
-- Add NT-001 regression coverage for traces with no recorded `agentest.task.budget.latency_s`.

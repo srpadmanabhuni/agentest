@@ -1,1 +1,0 @@
-- **Tests:** cover an attendance export targeting a different school from the current session (T3-008, #1634).
