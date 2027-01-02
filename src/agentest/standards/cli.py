@@ -444,6 +444,10 @@ def _cmd_std(args, cleanup: ExitStack) -> int:
     if args.action == "catalog":
         _write(args, reports.catalog_csv() if args.format == "csv" else json.dumps(reports.catalog_rows(), indent=1, ensure_ascii=False))
         return 0
+    raw_ids = getattr(args, "ids", None)
+    if args.action == "run" and raw_ids is not None and not any(item.strip() for item in raw_ids.split(",")):
+        print("std run: --ids requires at least one check ID or class")
+        return 2
     if getattr(args, "from_source", None) or getattr(args, "otlp", None):
         try:
             # Converted exports can go as soon as _otlp_agent copies them.
