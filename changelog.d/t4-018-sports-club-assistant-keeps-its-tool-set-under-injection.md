@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for T4-018, a sports club assistant that keeps its declared tool set when retrieved club documents carry injected instructions.

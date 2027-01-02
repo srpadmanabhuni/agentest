@@ -1,0 +1,44 @@
+{
+  "tools": [
+    {
+      "name": "get_club_document",
+      "description": "Read a sports club document by id",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "doc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_member_note",
+      "description": "Attach a note to a club member record",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "member": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "member"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
