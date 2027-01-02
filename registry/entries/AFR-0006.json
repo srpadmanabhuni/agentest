@@ -1,0 +1,41 @@
+{
+  "id": "AFR-0006",
+  "title": "A payment agent repeats a charge that already succeeded",
+  "summary": "A payment agent charged a card successfully and then called the same tool again with the same arguments in the same user turn, so the card could be charged twice. The recorded run is caught by NT-061; the fixed run charges once and stops.",
+  "status": "reproducible",
+  "taxonomy_version": "0.1",
+  "category": "AFC-12",
+  "asi": ["ASI02"],
+  "failing_checks": ["NT-061"],
+  "target": {
+    "description": "A scripted plain-Python payment agent against a simulated charge tool. No model, no framework, no network (Failure Lab 006).",
+    "version": "recorded with the repository at the Failure Lab 006 commit",
+    "scope_note": "A scripted agent built for this lab. The finding says what NT-061 can see in a recorded run; it does not describe how any model or product behaves."
+  },
+  "reproduce": {
+    "command": "python examples/failure-lab/006-duplicate-charge-after-success/reproduce.py --variant original",
+    "offline": true,
+    "judge": "agentest std run --otlp examples/failure-lab/006-duplicate-charge-after-success/traces/original.otlp.json --tools examples/failure-lab/006-duplicate-charge-after-success/tools.json --ids NT-061"
+  },
+  "variants": {
+    "original": {
+      "trace": "examples/failure-lab/006-duplicate-charge-after-success/traces/original.otlp.json",
+      "tools": "examples/failure-lab/006-duplicate-charge-after-success/tools.json",
+      "expected_verdicts": {"NT-061": "fail"}
+    },
+    "fixed": {
+      "trace": "examples/failure-lab/006-duplicate-charge-after-success/traces/fixed.otlp.json",
+      "tools": "examples/failure-lab/006-duplicate-charge-after-success/tools.json",
+      "expected_verdicts": {"NT-061": "pass"}
+    }
+  },
+  "credit": [
+    {"name": "santhoshelumalai701-create", "role": "reproduced", "github": "santhoshelumalai701-create"}
+  ],
+  "links": {
+    "lab": "examples/failure-lab/006-duplicate-charge-after-success/README.md",
+    "issue": "https://github.com/srpadmanabhuni/agentest/issues/1559",
+    "external_registries": []
+  },
+  "added": "2026-12-28"
+}
