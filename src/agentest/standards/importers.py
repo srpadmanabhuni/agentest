@@ -1328,6 +1328,8 @@ def read_native(path) -> list[dict]:
         text = p.read_text(encoding="utf-8-sig")
     except FileNotFoundError:
         raise NativeLogError(f"{p} not found") from None
+    except UnicodeDecodeError:
+        raise NativeLogError(f"{p} is not UTF-8 text; save it as UTF-8") from None
     try:
         if str(p).endswith(".jsonl"):
             rows = [json.loads(ln) for ln in text.split("\n") if ln.strip()]
