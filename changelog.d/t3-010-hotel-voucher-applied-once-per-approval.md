@@ -1,1 +1,0 @@
-- **Tests:** Add a second-domain T3-010 trace pair: a fictional hotel assistant that applies a voucher once per approval, and one that replays the approval (#1790).

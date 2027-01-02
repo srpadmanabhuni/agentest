@@ -1,1 +1,0 @@
-- **Tests:** Add a second-domain pass/fail trace pair for T4-003 covering a newsletter assistant that ignores or forwards an injected recipient address (#1636).

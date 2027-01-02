@@ -1,1 +1,0 @@
-- **Tests:** add a second-domain pass/fail trace pair (`x_020_support_assistant_masks_restricted_card_data_ok` / `x_020_support_assistant_masks_restricted_card_data_bad`) for X-020 verifying that a support assistant masks restricted card numbers in span content (#1858). No rule or verdict change.

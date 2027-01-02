@@ -1,1 +1,0 @@
-- **Docs:** add the "Fool agentest" New Year challenge page (29 Dec 2026 to 31 Jan 2027) and its issue form, the "Caught in the trace" gallery, and a university lab, "Find the failure in 5 agent traces", with sample files under `examples/teaching/`.

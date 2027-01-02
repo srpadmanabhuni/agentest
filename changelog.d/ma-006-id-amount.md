@@ -1,1 +1,0 @@
-- **MA-006:** Exclude digits inside IDs such as `ORD-1001` when checking amounts against a handoff or an earlier tool result (#1914).

@@ -1,1 +1,0 @@
-- **NT-036**: Cover a recipe assistant saving an ingredient with a stray delimiter.

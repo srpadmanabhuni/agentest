@@ -1,1 +1,0 @@
-- **Privacy:** PV-011 treats structured consent results such as `verified: false` as a failed step, and PV-013 reads personal data in relative URL query strings as well as absolute URLs.

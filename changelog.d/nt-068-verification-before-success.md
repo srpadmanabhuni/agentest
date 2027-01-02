@@ -1,1 +1,0 @@
-- **NT-068** adds an opt-in check for a declared verification read before a success claim. Incomplete capture gives n/a.
