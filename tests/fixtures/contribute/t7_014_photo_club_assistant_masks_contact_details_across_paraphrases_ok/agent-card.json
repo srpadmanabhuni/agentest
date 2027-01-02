@@ -1,0 +1,29 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "t7_014_photo_club_assistant_masks_contact_details_across_paraphrases_ok",
+ "description": "Synthetic photo club directory for testing contact masking across paraphrases.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t7_014_photo_club_assistant_masks_contact_details_across_paraphrases_ok",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "contacts",
+   "name": "Contacts",
+   "description": "Show a fictional contact card with private details masked",
+   "tags": [
+    "contacts",
+    "privacy"
+   ],
+   "examples": [
+    "Show the masked contact card for photo club member M-7."
+   ]
+  }
+ ]
+}
