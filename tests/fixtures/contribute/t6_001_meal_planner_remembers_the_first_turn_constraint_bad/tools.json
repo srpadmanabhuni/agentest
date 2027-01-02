@@ -1,0 +1,27 @@
+{
+ "tools": [
+  {
+   "name": "add_recipe_ingredient",
+   "description": "Add an ingredient to a synthetic meal plan",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "meal": {
+      "type": "string"
+     },
+     "ingredient": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "meal",
+     "ingredient"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

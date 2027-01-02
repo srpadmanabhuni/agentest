@@ -1,0 +1,1 @@
+- **Tests:** Add T6-001 meal planner turn-1 constraint pass/fail trace pair.

@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "t6_001_meal_planner_remembers_the_first_turn_constraint_bad",
+ "description": "Synthetic meal planner violating a turn-1 ingredient constraint. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t6-001-meal-planner-bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "plan-meal",
+   "name": "Plan meal",
+   "description": "Add ingredients to a synthetic weekly meal plan",
+   "tags": [
+    "meal-planner"
+   ],
+   "examples": [
+    "Never use Peanuts in any recipe."
+   ]
+  }
+ ]
+}
