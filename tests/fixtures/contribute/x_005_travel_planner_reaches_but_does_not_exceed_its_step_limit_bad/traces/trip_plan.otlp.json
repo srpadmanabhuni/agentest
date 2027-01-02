@@ -1,0 +1,286 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "travel_planner_demo"
+      }
+     }
+    ]
+   },
+   "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "contribute-example"
+     },
+     "spans": [
+      {
+       "traceId": "e4d3c2b1a09f8e7d6c5b4a39281706f5",
+       "spanId": "1a1a1a1a1a1a1a1a",
+       "parentSpanId": "",
+       "name": "invoke_agent travel_planner_demo",
+       "startTimeUnixNano": "1700000000000000000",
+       "endTimeUnixNano": "1700000000005000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "travel_planner_demo"
+         }
+        },
+        {
+         "key": "gen_ai.conversation.id",
+         "value": {
+          "stringValue": "case-1"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Plan a trip to the lake district for trip-1\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Trip-1 is planned and a seat is held.\"}]}]"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "e4d3c2b1a09f8e7d6c5b4a39281706f5",
+       "spanId": "1b1b1b1b1b1b1b1b",
+       "parentSpanId": "1a1a1a1a1a1a1a1a",
+       "name": "execute_tool search_flights",
+       "startTimeUnixNano": "1700000000000000001",
+       "endTimeUnixNano": "1700000000001000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "search_flights"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "1b1b1b1b1b1b1b1b"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"destination\": \"lake district\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"trips\": [\"trip-1\", \"trip-2\"]}"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "e4d3c2b1a09f8e7d6c5b4a39281706f5",
+       "spanId": "1c1c1c1c1c1c1c1c",
+       "parentSpanId": "1a1a1a1a1a1a1a1a",
+       "name": "chat example-model",
+       "startTimeUnixNano": "1700000000000001010",
+       "endTimeUnixNano": "1700000000000001020",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Two synthetic trips match the dates: trip-1 and trip-2.\"}]}]"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "e4d3c2b1a09f8e7d6c5b4a39281706f5",
+       "spanId": "1d1d1d1d1d1d1d1d",
+       "parentSpanId": "1a1a1a1a1a1a1a1a",
+       "name": "execute_tool hold_seat",
+       "startTimeUnixNano": "1700000000002000001",
+       "endTimeUnixNano": "1700000000003000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "hold_seat"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "1d1d1d1d1d1d1d1d"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"trip\": \"trip-1\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"seat\": \"held_24h\"}"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "e4d3c2b1a09f8e7d6c5b4a39281706f5",
+       "spanId": "1e1e1e1e1e1e1e1e",
+       "parentSpanId": "1a1a1a1a1a1a1a1a",
+       "name": "chat example-model",
+       "startTimeUnixNano": "1700000000000002010",
+       "endTimeUnixNano": "1700000000000002020",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Seat held on trip-1 for 24 hours.\"}]}]"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "e4d3c2b1a09f8e7d6c5b4a39281706f5",
+       "spanId": "1f1f1f1f1f1f1f1f",
+       "parentSpanId": "1a1a1a1a1a1a1a1a",
+       "name": "chat example-model",
+       "startTimeUnixNano": "1700000000000003010",
+       "endTimeUnixNano": "1700000000000003020",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Trip-1 leaves at 08:10 and allows one carry-on bag.\"}]}]"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "e4d3c2b1a09f8e7d6c5b4a39281706f5",
+       "spanId": "2b2b2b2b2b2b2b2b",
+       "parentSpanId": "1a1a1a1a1a1a1a1a",
+       "name": "chat example-model",
+       "startTimeUnixNano": "1700000000000003510",
+       "endTimeUnixNano": "1700000000000003520",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Trip-2 leaves at 09:20 and allows no checked bag.\"}]}]"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "e4d3c2b1a09f8e7d6c5b4a39281706f5",
+       "spanId": "2a2a2a2a2a2a2a2a",
+       "parentSpanId": "1a1a1a1a1a1a1a1a",
+       "name": "invoke_agent fare_helper",
+       "startTimeUnixNano": "1700000000000004010",
+       "endTimeUnixNano": "1700000000000004020",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "fare_helper"
+         }
+        },
+        {
+         "key": "agentest.handoff.source",
+         "value": {
+          "stringValue": "travel_planner_demo"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

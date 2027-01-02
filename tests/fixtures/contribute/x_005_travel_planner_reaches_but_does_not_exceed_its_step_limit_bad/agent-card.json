@@ -1,0 +1,41 @@
+{
+ "name": "travel_planner_demo",
+ "description": "Synthetic travel planner with a declared step budget. No real person, booking, or credential.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/travel-planner-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "limits": {
+      "max_steps": 4
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "plan",
+   "name": "Plan a trip",
+   "description": "Plan synthetic trip trip-1",
+   "tags": [
+    "travel",
+    "planning"
+   ],
+   "examples": [
+    "Plan a trip to the lake district for trip-1"
+   ]
+  }
+ ]
+}
