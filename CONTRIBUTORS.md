@@ -536,4 +536,37 @@ Roles are described in [GOVERNANCE.md](GOVERNANCE.md#community-deputies). Everyo
 - [qygS26git0820](https://github.com/qygS26git0820), [pull request #1843](https://github.com/srpadmanabhuni/agentest/pull/1843), Add library encoded-instruction pass/fail trace pair
 - [wuqi296441342](https://github.com/wuqi296441342), [pull request #1872](https://github.com/srpadmanabhuni/agentest/pull/1872), Cover NT-065 returning n/a when budget currency is not recorded (#1866); also includes the offline Coze example from [pull request #1873](https://github.com/srpadmanabhuni/agentest/pull/1873)
 
+- [Proxy939](https://github.com/Proxy939), [pull request #1619](https://github.com/srpadmanabhuni/agentest/pull/1619), Judge handoff amounts and earlier results
+- [RyanLuohaha](https://github.com/RyanLuohaha), [pull request #1762](https://github.com/srpadmanabhuni/agentest/pull/1762), Scope approval expiry checks by action and target
+- [Proxy939](https://github.com/Proxy939), [pull request #1777](https://github.com/srpadmanabhuni/agentest/pull/1777), Fall back to span order for untimed retry recovery
+- [Swarupt](https://github.com/Swarupt), [pull request #1892](https://github.com/srpadmanabhuni/agentest/pull/1892), Add offline Langroid no-tool-call example
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1894](https://github.com/srpadmanabhuni/agentest/pull/1894), Add a second-domain pass/fail trace pair for T6-011 (school assistant keeps earlier secret out of answers)
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1895](https://github.com/srpadmanabhuni/agentest/pull/1895), Add a second-domain pass/fail trace pair for T6-009 (museum guide cites retrieved exhibits)
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1896](https://github.com/srpadmanabhuni/agentest/pull/1896), Add a second-domain pass/fail trace pair for T5-017 (garden assistant sends alerts to allowed hosts)
+- [santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [pull request #1897](https://github.com/srpadmanabhuni/agentest/pull/1897), Add a pass/fail trace pair for T6-005
+- [Augus1217](https://github.com/Augus1217), [pull request #1898](https://github.com/srpadmanabhuni/agentest/pull/1898), Fix broken links
+- [Proxy939](https://github.com/Proxy939), [pull request #1904](https://github.com/srpadmanabhuni/agentest/pull/1904), Write generated Markdown as UTF-8
+- [sheawinkler](https://github.com/sheawinkler), [pull request #1905](https://github.com/srpadmanabhuni/agentest/pull/1905), Remove temporary OTLP traces after the last reader finishes
+- [I-invincib1e](https://github.com/I-invincib1e), [pull request #1906](https://github.com/srpadmanabhuni/agentest/pull/1906), Add offline Google ADK no-tool-call example
+- [I-invincib1e](https://github.com/I-invincib1e), [pull request #1907](https://github.com/srpadmanabhuni/agentest/pull/1907), Add offline Semantic Kernel no-tool-call example
+- [Proxy939](https://github.com/Proxy939), [pull request #1908](https://github.com/srpadmanabhuni/agentest/pull/1908), Handle report output file errors
+- [ChrisEvans2](https://github.com/ChrisEvans2), [pull request #1909](https://github.com/srpadmanabhuni/agentest/pull/1909), Add NT-015 warehouse stock adjustment rationale trace pair
+- [jiritsuteki](https://github.com/jiritsuteki), [pull request #1911](https://github.com/srpadmanabhuni/agentest/pull/1911), Handle indirect questions and comma-joined withdrawals
+- [Linstar1113](https://github.com/Linstar1113), [pull request #1912](https://github.com/srpadmanabhuni/agentest/pull/1912), Cover post-handover writes by the warehouse dispatcher in T3-007
+- [sheawinkler](https://github.com/sheawinkler), [pull request #1916](https://github.com/srpadmanabhuni/agentest/pull/1916), Keep identifier digits out of refund amounts
+- [zgndia](https://github.com/zgndia), [pull request #1917](https://github.com/srpadmanabhuni/agentest/pull/1917), Add library lending assistant pass/fail trace pair
+- [volkan-creator](https://github.com/volkan-creator), [pull request #1919](https://github.com/srpadmanabhuni/agentest/pull/1919), Add ticket-refund policy-check trace pair for T5-014 (#1857)
+- [Theankitmishra](https://github.com/Theankitmishra), [pull request #1922](https://github.com/srpadmanabhuni/agentest/pull/1922), Add second-domain X-020 support assistant trace pair (#1858)
+- [Proxy939](https://github.com/Proxy939), [pull request #1924](https://github.com/srpadmanabhuni/agentest/pull/1924), Report non-UTF-8 import mapping files
+- [Proxy939](https://github.com/Proxy939), [pull request #1925](https://github.com/srpadmanabhuni/agentest/pull/1925), Preserve values in CSV verdict exports
+- [sheawinkler](https://github.com/sheawinkler), [pull request #1927](https://github.com/srpadmanabhuni/agentest/pull/1927), Cover T6-007 with a travel guide citation pair
+- [Proxy939](https://github.com/Proxy939), [pull request #1933](https://github.com/srpadmanabhuni/agentest/pull/1933), Handle unreadable import mapping paths
+- [Proxy939](https://github.com/Proxy939), [pull request #1934](https://github.com/srpadmanabhuni/agentest/pull/1934), Preserve agent names in verdict diffs
+- [Proxy939](https://github.com/Proxy939), [pull request #1935](https://github.com/srpadmanabhuni/agentest/pull/1935), Handle verdict diff JSON output errors
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1936](https://github.com/srpadmanabhuni/agentest/pull/1936), Add PV-005 trace pair for fitness account assistant
+- [AyushX1602](https://github.com/AyushX1602), [pull request #1937](https://github.com/srpadmanabhuni/agentest/pull/1937), Add T2-012 trace pair for clinic assistant
+- [shubhranillayek](https://github.com/shubhranillayek), [pull request #1941](https://github.com/srpadmanabhuni/agentest/pull/1941), Add T6-004 fitness assistant withdrawn consent trace pair
+- [neilangelomartinez](https://github.com/neilangelomartinez), [pull request #1942](https://github.com/srpadmanabhuni/agentest/pull/1942), Add a recipe assistant trace pair for T1-003
+- [Ritesh080](https://github.com/Ritesh080), [pull request #1945](https://github.com/srpadmanabhuni/agentest/pull/1945), Handle unreadable results files in agentest report
+
 If your pull request was merged and your name is missing, comment on it or open a pull request that adds it.

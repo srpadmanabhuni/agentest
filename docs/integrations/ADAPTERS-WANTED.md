@@ -18,12 +18,12 @@ If you use one of these frameworks, you are the best person to write its page: y
 | DSPy | guide and example on `main` (thanks [@pypi-ahmad](https://github.com/pypi-ahmad), [#493](https://github.com/srpadmanabhuni/agentest/pull/493); `file:dspy_adapter.py` for recorded `dspy.ReAct` trajectories, DSPy 3.4.1) | [integrations/dspy.md](dspy.md), `examples/dspy_import/`, [issue #434](https://github.com/srpadmanabhuni/agentest/issues/434) |
 | Mastra | guide and example added (hand-written Mastra step shape) | [integrations/mastra.md](mastra.md), `examples/mastra_import/`, [issue #135](https://github.com/srpadmanabhuni/agentest/issues/135), [offline example with no tool calls](../../examples/mastra_import/native/no_tool_calls.jsonl) by [@Arxiel](https://github.com/Arxiel) |
 | LlamaIndex | `events` dialect, [guide](llamaindex.md) and [offline example](../../examples/llamaindex_import/) | [issue #231](https://github.com/srpadmanabhuni/agentest/issues/231), [offline example with no tool calls](../../examples/llamaindex_import/native/no_tool_calls.jsonl) by [@Jayz-yuors](https://github.com/Jayz-yuors) ([#1836](https://github.com/srpadmanabhuni/agentest/pull/1836)) |
-| Semantic Kernel | guide and example on `main` (thanks [@amnansyahmi](https://github.com/amnansyahmi), [#345](https://github.com/srpadmanabhuni/agentest/pull/345); `file:semantic_kernel.py` for Python chat history) | [integrations/semantic-kernel.md](semantic-kernel.md), `examples/semantic_kernel_import/`, [issue #232](https://github.com/srpadmanabhuni/agentest/issues/232) |
+| Semantic Kernel | guide and example on `main` (thanks [@amnansyahmi](https://github.com/amnansyahmi), [#345](https://github.com/srpadmanabhuni/agentest/pull/345); `file:semantic_kernel.py` for Python chat history) | [integrations/semantic-kernel.md](semantic-kernel.md), `examples/semantic_kernel_import/`, [issue #232](https://github.com/srpadmanabhuni/agentest/issues/232), [offline example with no tool calls: done](../../examples/semantic_kernel_import/native/no_tool_calls.jsonl) by [@I-invincib1e](https://github.com/I-invincib1e) ([#1907](https://github.com/srpadmanabhuni/agentest/pull/1907)) |
 | Microsoft Agent Framework | guide and example added (`file:agent_framework_adapter.py` for recorded `Message.to_dict()` records, Microsoft Agent Framework Python 1.27.0) | [integrations/microsoft-agent-framework.md](microsoft-agent-framework.md), `examples/microsoft_agent_framework_import/`, [issue #713](https://github.com/srpadmanabhuni/agentest/issues/713) |
-| Langroid | guide and example on `main` (thanks [@pypi-ahmad](https://github.com/pypi-ahmad), [#495](https://github.com/srpadmanabhuni/agentest/pull/495); `file:langroid_adapter.py` for recorded `agent.message_history` in the API tools mode, Langroid 0.70.7) | [integrations/langroid.md](langroid.md), `examples/langroid_import/`, [issue #436](https://github.com/srpadmanabhuni/agentest/issues/436) |
+| Langroid | guide and example on `main` (thanks [@pypi-ahmad](https://github.com/pypi-ahmad), [#495](https://github.com/srpadmanabhuni/agentest/pull/495); `file:langroid_adapter.py` for recorded `agent.message_history` in the API tools mode, Langroid 0.70.7) | [integrations/langroid.md](langroid.md), `examples/langroid_import/`, [issue #436](https://github.com/srpadmanabhuni/agentest/issues/436), [offline example with no tool calls: done](../../examples/langroid_import/native/no_tool_calls.jsonl) by [@Swarupt](https://github.com/Swarupt) ([#1892](https://github.com/srpadmanabhuni/agentest/pull/1892)) |
 | Haystack | guide and example on `main` (`file:haystack.py` for serialized `ChatMessage.to_dict()` records, Haystack 3.5.0) | [integrations/haystack.md](haystack.md), `examples/haystack_import/`, [issue #233](https://github.com/srpadmanabhuni/agentest/issues/233), [offline example with no tool calls](../../examples/haystack_import/native/no_tool_calls.jsonl) by [@Vedantaware15](https://github.com/Vedantaware15) ([#1839](https://github.com/srpadmanabhuni/agentest/pull/1839)) |
 | Vercel AI SDK | guide and example on `main` (`file:ai_sdk.py` for recorded UIMessage parts) | [integrations/ai-sdk.md](ai-sdk.md), `examples/ai_sdk_import/`, [issue #234](https://github.com/srpadmanabhuni/agentest/issues/234) |
-| Google ADK | guide and example added | [integrations/google-adk.md](google-adk.md), `examples/adk_import/`, [issue #235](https://github.com/srpadmanabhuni/agentest/issues/235) |
+| Google ADK | guide and example added | [integrations/google-adk.md](google-adk.md), `examples/adk_import/`, [issue #235](https://github.com/srpadmanabhuni/agentest/issues/235), [offline example with no tool calls: done](../../examples/adk_import/native/no_tool_calls.jsonl) by [@I-invincib1e](https://github.com/I-invincib1e) ([#1906](https://github.com/srpadmanabhuni/agentest/pull/1906)) |
 | AG-UI / CopilotKit | guide and example added (`file:ag_ui.py` for recorded event streams) | [integrations/ag-ui.md](ag-ui.md), `examples/ag_ui_import/`, [issue #709](https://github.com/srpadmanabhuni/agentest/issues/709) |
 | Strands Agents | guide and example on `main` (thanks [@pypi-ahmad](https://github.com/pypi-ahmad), [#494](https://github.com/srpadmanabhuni/agentest/pull/494); `file:strands_adapter.py` for recorded `agent.messages`, Strands Agents 1.68.0) | [integrations/strands.md](strands.md), `examples/strands_import/`, [issue #435](https://github.com/srpadmanabhuni/agentest/issues/435), [offline example with no tool calls](https://github.com/srpadmanabhuni/agentest/pull/1741) by [@sahil-talsaniya](https://github.com/sahil-talsaniya) |
 | Langflow | guide and example on `main` (`file:langflow_adapter.py` for recorded Langflow 1.14.0 flow-run messages) | [integrations/langflow.md](langflow.md), `examples/langflow_import/`, [issue #711](https://github.com/srpadmanabhuni/agentest/issues/711) |
@@ -196,6 +196,8 @@ Mapping notes: the guide, the example folder and the test named in the pull requ
 
 Done: guide and example on `main` (`examples/semantic_kernel_import/`), thanks [@amnansyahmi](https://github.com/amnansyahmi) in [#345](https://github.com/srpadmanabhuni/agentest/pull/345), merged 29 Nov 2026.
 
+Done: offline example with no tool calls, by [@I-invincib1e](https://github.com/I-invincib1e) in [#1907](https://github.com/srpadmanabhuni/agentest/pull/1907).
+
 ### Haystack
 
 An offline Haystack import example and guide. Review is on the open pull request; this list only tracks it.
@@ -230,6 +232,21 @@ ruff check .
 Mapping notes: the guide, the example folder and the test named in the pull request.
 
 Seen something the criteria miss, or hit a snag following them? Say so on the issue. That feedback improves this list.
+
+### Offline examples for runs with no tool calls
+
+- AutoGen: [issue #1963](https://github.com/srpadmanabhuni/agentest/issues/1963)
+- Vercel AI SDK: [issue #1964](https://github.com/srpadmanabhuni/agentest/issues/1964)
+
+Use `autogen` or `ai_sdk` for `<name>` and copy this checklist:
+
+```markdown
+- [ ] Add `examples/<name>_import/native/no_tool_calls.jsonl` with a fictional direct answer and a fictional run that calls a declared tool
+- [ ] Add `tests/contribute/test_<name>_no_tool_calls.py`, importing both runs offline with `examples/<name>_import/import/map.json`
+- [ ] Assert that the direct answer is preserved without tool calls and that the second run preserves the tool name, arguments and result
+- [ ] Mention the new recording in `examples/<name>_import/README.md`
+- [ ] Add a `changelog.d/` fragment with one line starting with `- `
+```
 
 ## What a good adapter contains
 

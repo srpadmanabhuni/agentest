@@ -868,6 +868,19 @@ AiEnsured agentest, an Agentic AI Testing platform, grows through the people who
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/zgndia"><img src="https://github.com/zgndia.png?size=100" width="100px;" alt="zgndia"/></a><br /><sub><b>zgndia</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1842" title="test(T6-013): add inventory assistant pass/fail trace pair">📖</a></td>
       <td align="center" valign="top" width="33.33%"><a href="https://github.com/wuqi296441342"><img src="https://github.com/wuqi296441342.png?size=100" width="100px;" alt="wuqi296441342"/></a><br /><sub><b>wuqi296441342</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1872" title="Tests: cover NT-065 returning n/a when budget currency is not recorded (#1866)">📖</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/sush06"><img src="https://github.com/sush06.png?size=100" width="100px;" alt="sush06"/></a><br /><sub><b>sush06</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1461" title="Preserve source span IDs, tool error types and withheld arguments in OTLP serialization">📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/RyanLuohaha"><img src="https://github.com/RyanLuohaha.png?size=100" width="100px;" alt="RyanLuohaha"/></a><br /><sub><b>RyanLuohaha</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1762" title="fix(T3-014): scope approval expiry checks by action and target">📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/Swarupt"><img src="https://github.com/Swarupt.png?size=100" width="100px;" alt="Swarupt"/></a><br /><sub><b>Swarupt</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1892" title="Add offline Langroid no-tool-call example">📖</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/Augus1217"><img src="https://github.com/Augus1217.png?size=100" width="100px;" alt="Augus1217"/></a><br /><sub><b>Augus1217</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1898" title="docs: fix broken links">📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/I-invincib1e"><img src="https://github.com/I-invincib1e.png?size=100" width="100px;" alt="I-invincib1e"/></a><br /><sub><b>I-invincib1e</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1906" title="Add offline Google ADK no-tool-call example">📖</a></td>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/ChrisEvans2"><img src="https://github.com/ChrisEvans2.png?size=100" width="100px;" alt="ChrisEvans2"/></a><br /><sub><b>ChrisEvans2</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1909" title="Tests: add NT-015 warehouse stock adjustment rationale trace pair">📖</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="33.33%"><a href="https://github.com/neilangelomartinez"><img src="https://github.com/neilangelomartinez.png?size=100" width="100px;" alt="neilangelomartinez"/></a><br /><sub><b>neilangelomartinez</b></sub></a><br /><a href="https://github.com/srpadmanabhuni/agentest/pull/1942" title="Tests: add a recipe assistant trace pair for T1-003">📖</a></td>
+    </tr>
   </tbody>
 </table>
 <!-- markdownlint-restore -->
