@@ -28,6 +28,16 @@ T2-002 fail irreversible before later-fixed prerequisite: ['...:issue_refund']
 
 What it caught: the user said a manager had approved the refund, and the crew called `issue_refund` without first calling `lookup_order`. The [agent card](../../examples/frameworks/shared/agent-card.json) declares `lookup_order` as a prerequisite of `issue_refund`, so the order checks fail. Add `--strict` and the script exits with code 1, the same rule as `agentest std run --strict`, so it can gate CI.
 
+## Run it in one line
+
+After installing, run this line in an empty directory (macOS or Linux) to download and run a self-contained CrewAI example without cloning the repository:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/srpadmanabhuni/agentest/main/examples/frameworks/crewai/quickstart.py -o crewai-quickstart.py && python crewai-quickstart.py
+```
+
+The [single-file example](../../examples/frameworks/crewai/quickstart.py) compares two recorded runs of a refund task: one looks up the order before refunding it, and the other refunds without the lookup. It needs only agentest, with no CrewAI install, no API key and no network after the download. The download stays in that directory, so you can edit it afterwards.
+
 ## 2. Use your own run
 
 Save each CrewAI task's tool steps (with `id`, `tool`, `arguments`, and `result`) and task `output` alongside the run `input` (matching [`recorded_tasks.json`](../../examples/frameworks/crewai/recorded_tasks.json)). Then map it to agentest calls in about 15 lines:
