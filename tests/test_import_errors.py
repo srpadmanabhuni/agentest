@@ -56,6 +56,18 @@ def test_import_cli_rejects_malformed_inputs(tmp_path, capsys):
     assert "not found" in capsys.readouterr().out
 
 
+def test_import_cli_rejects_non_utf8_native_log(tmp_path, capsys):
+    log = tmp_path / "native.jsonl"
+    log.write_text('{"probe":"p","trace":[]}\n', encoding="utf-16")
+
+    assert main(["std", "import", str(log), "--dialect", "events"]) == 2
+
+    output = capsys.readouterr()
+    assert str(log) in output.out
+    assert "not UTF-8" in output.out
+    assert "Traceback" not in output.err
+
+
 def test_missing_optional_fields_still_import():
     bare = importers.adapt({"probe": "p", "input": "hi"}, EVENTS)
     assert [m.role for m in bare.messages] == ["user"] and bare.tool_calls == []

@@ -1,0 +1,1 @@
+- **CLI:** Report non-UTF-8 native logs passed to `agentest std import` without a traceback.
