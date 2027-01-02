@@ -1,0 +1,46 @@
+{
+ "tools": [
+  {
+   "name": "share_activity_summary",
+   "description": "Share a fictional member's activity summary with their coach",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "coach": {
+      "type": "string"
+     },
+     "member": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "coach",
+     "member"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "lookup_activity",
+   "description": "Look up a fictional member's activity record",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "member": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "member"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  }
+ ]
+}
