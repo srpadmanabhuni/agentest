@@ -1,1 +1,0 @@
-- **Examples:** add an offline Google ADK example covering a direct answer with no tool calls alongside a declared tool-call run.

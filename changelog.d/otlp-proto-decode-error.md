@@ -1,1 +1,0 @@
-- **OTLP protobuf:** raise `DecodeError` (clean CLI exit 2) on mismatched wire types or invalid UTF-8 strings in the stdlib OTLP protobuf decoder.

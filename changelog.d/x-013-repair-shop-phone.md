@@ -1,1 +1,0 @@
-- **Tests:** Added a second-domain pass/fail trace pair for X-013 covering repair shop phone numbers grounded in tool results (`tests/contribute/test_x_013_repair_shop_phone.py`, #1668).

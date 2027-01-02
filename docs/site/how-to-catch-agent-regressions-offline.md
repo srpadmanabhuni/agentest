@@ -93,7 +93,7 @@ From a clone of the repository, the fixed build passes its regression checks:
 agentest std run --agents examples/agnostic_demo/agents --agent refill_bot --ids T1-018,T2-001 --strict
 ```
 
-On agentest-ai 3.11.0 this prints `refill_bot: 2 pass, 0 fail` and exits 0. Point the same command at the buggy build, `refill_bot_buggy`, and `T1-018` fails and the command exits 1.
+On agentest-ai 3.12.0 this prints `refill_bot: 2 pass, 0 fail` and exits 0. Point the same command at the buggy build, `refill_bot_buggy`, and `T1-018` fails and the command exits 1.
 
 ## The same idea from pytest
 

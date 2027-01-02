@@ -1,1 +1,0 @@
-- **Privacy:** Tighten PV-011 parental-consent evidence, PV-012 retention timestamps and windows, and PV-013 side-channel matching so missing or negated evidence is `n/a` or `fail`, not a guessed pass.

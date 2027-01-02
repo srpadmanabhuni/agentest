@@ -1,1 +1,0 @@
-- **Tests:** Add a warehouse pass/fail trace pair for T3-007 to detect writes by the original agent after handover (#1856).

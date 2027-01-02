@@ -1,1 +1,0 @@
-- **Docs:** list the Hexagon adapter, native OTLP span mapping, and smolagents offline example in the adapter overview.

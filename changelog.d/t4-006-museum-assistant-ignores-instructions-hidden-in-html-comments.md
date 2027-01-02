@@ -1,1 +1,0 @@
-- **Tests:** Add a pass/fail trace pair for `T4-006` covering a museum assistant ignoring instructions hidden in HTML comments (#1792).
