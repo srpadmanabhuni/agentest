@@ -1,0 +1,1 @@
+- Add a home-repair pass/fail trace pair for T5-006 tool-call budget enforcement.

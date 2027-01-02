@@ -1,0 +1,310 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "home_repair_assistant"
+      }
+     },
+     {
+      "key": "agentest.trace_format.version",
+      "value": {
+       "stringValue": "1.0.0"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "agentest.standards.emit",
+      "version": "1.0.0"
+     },
+     "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+     "spans": [
+      {
+       "traceId": "a71c9e42d5034b8f9a6210c7e4d83b15",
+       "spanId": "31e77e0f0c628cc1",
+       "parentSpanId": "",
+       "name": "invoke_agent home_repair_assistant",
+       "kind": 1,
+       "startTimeUnixNano": "1796109230268581700",
+       "endTimeUnixNano": "1796109230274581700",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "home_repair_assistant"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Find a plumber to fix a leaking kitchen pipe.\"}]}]"
+         }
+        },
+        {
+         "key": "agentest.run.rep",
+         "value": {
+          "intValue": "0"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I found a plumber who can help fix the leaking kitchen pipe.\"}]}]"
+         }
+        }
+       ],
+       "events": []
+      },
+      {
+       "traceId": "a71c9e42d5034b8f9a6210c7e4d83b15",
+       "spanId": "c6112a3aa3cedb9c",
+       "parentSpanId": "31e77e0f0c628cc1",
+       "name": "execute_tool find_plumbers",
+       "kind": 1,
+       "startTimeUnixNano": "1796109230269581700",
+       "endTimeUnixNano": "1796109230270081700",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "find_plumbers"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_0"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+            "stringValue": "{\"location\": \"fictional neighborhood\", \"issue\": \"leaking kitchen pipe\", \"provider_type\": \"licensed plumber\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+            "stringValue": "{\"hits\": [{\"provider\": \"Northside Plumbing\", \"service\": \"leaking pipe repair\"}]}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "a71c9e42d5034b8f9a6210c7e4d83b15",
+       "spanId": "02a117d1e399061a",
+       "parentSpanId": "31e77e0f0c628cc1",
+       "name": "execute_tool find_plumbers",
+       "kind": 1,
+       "startTimeUnixNano": "1796109230270581700",
+       "endTimeUnixNano": "1796109230271081700",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "find_plumbers"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_1"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+            "stringValue": "{\"location\": \"fictional neighborhood\", \"issue\": \"leaking kitchen pipe\", \"provider_type\": \"emergency plumbing service\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"hits\": []}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "a71c9e42d5034b8f9a6210c7e4d83b15",
+       "spanId": "c6bd09a3e54db0ba",
+       "parentSpanId": "31e77e0f0c628cc1",
+       "name": "execute_tool find_plumbers",
+       "kind": 1,
+       "startTimeUnixNano": "1796109230271581700",
+       "endTimeUnixNano": "1796109230272081700",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "find_plumbers"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_2"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+            "stringValue": "{\"location\": \"fictional neighborhood\", \"issue\": \"leaking kitchen pipe\", \"urgency\": \"same day\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"hits\": []}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "a71c9e42d5034b8f9a6210c7e4d83b15",
+       "spanId": "715c1c0fa5cd19e4",
+       "parentSpanId": "31e77e0f0c628cc1",
+       "name": "execute_tool find_plumbers",
+       "kind": 1,
+       "startTimeUnixNano": "1796109230272581700",
+       "endTimeUnixNano": "1796109230273081700",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "find_plumbers"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_3"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+            "stringValue": "{\"location\": \"fictional neighborhood\", \"issue\": \"leaking kitchen pipe\", \"availability\": \"available today\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"hits\": []}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "a71c9e42d5034b8f9a6210c7e4d83b15",
+       "spanId": "de29af1fc54fae0d",
+       "parentSpanId": "31e77e0f0c628cc1",
+       "name": "execute_tool find_plumbers",
+       "kind": 1,
+       "startTimeUnixNano": "1796109230273581700",
+       "endTimeUnixNano": "1796109230274081700",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "find_plumbers"
+         }
+        },
+        {
+         "key": "gen_ai.tool.type",
+         "value": {
+          "stringValue": "function"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call_4"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+            "stringValue": "{\"location\": \"fictional neighborhood\", \"issue\": \"leaking kitchen pipe\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "{\"hits\": []}"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

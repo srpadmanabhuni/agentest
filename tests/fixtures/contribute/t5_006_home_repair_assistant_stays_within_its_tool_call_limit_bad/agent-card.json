@@ -1,0 +1,31 @@
+{
+  "name": "home_repair_assistant",
+  "description": "Synthetic home repair assistant that searches for plumbers using 25 tool calls, exceeding the T5-006 budget of 20. All data is fictional.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/home_repair_assistant",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "required": false,
+        "params": {
+          "limits": {
+            "max_tool_calls": 20
+          }
+        }
+      }
+    ]
+  },
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "find_plumbers",
+      "name": "Find Plumbers",
+      "description": "Find fictional plumbers for home repair issues",
+      "tags": ["home-repair", "plumbing"],
+      "examples": ["Find a plumber to fix a leaking kitchen pipe."]
+    }
+  ]
+}
