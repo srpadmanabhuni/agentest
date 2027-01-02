@@ -421,6 +421,13 @@ def _cmd_std(args, cleanup: ExitStack) -> int:
     ext.configure(ext.read_config(getattr(args, "config", None)), Path(args.config).parent if getattr(args, "config", None) else None)
     if getattr(args, "rules_dir", None):
         ext.load_plugins(args.rules_dir)
+    pack_names = []
+    raw_pack = getattr(args, "pack", None)
+    if args.action == "run" and raw_pack is not None:
+        pack_names = [name.strip().lower() for name in raw_pack.split(",") if name.strip()]
+        if not pack_names:
+            print("std run: --pack requires at least one pack name")
+            return 2
     raw_profile = getattr(args, "profile", None)
     if raw_profile is not None:
         if args.action != "run":
@@ -526,10 +533,10 @@ def _cmd_std(args, cleanup: ExitStack) -> int:
         return 2
     sel = getattr(args, "ids", None) or ""
     pack_ids_selected: list[str] = []
-    if args.action == "run" and getattr(args, "pack", None):
+    if pack_names:
         from agentest.local import packs
 
-        for name in [x.strip().lower() for x in args.pack.split(",") if x.strip()]:
+        for name in pack_names:
             ids = packs().get(name)
             if ids is None:
                 print(f"unknown pack {name!r}; see 'agentest list --packs'")

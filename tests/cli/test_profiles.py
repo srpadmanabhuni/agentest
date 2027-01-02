@@ -181,6 +181,12 @@ def test_list_profile_class_x_keeps_only_mapped_x_ids(capsys):
     assert "X-001" not in want
 
 
+@pytest.mark.parametrize("pack", ["", " , "])
+def test_std_run_rejects_empty_pack_selection(capsys, pack):
+    assert main(["std", "run", "--agent", "eager", "--pack", pack, "--format", "json"]) == 2
+    assert "--pack requires at least one pack name" in capsys.readouterr().out
+
+
 def test_list_profile_rejects_pack_override(capsys):
     assert main(["list", "--profile", "owasp", "--pack", "ma"]) == 2
     assert "does not use --pack" in capsys.readouterr().err
