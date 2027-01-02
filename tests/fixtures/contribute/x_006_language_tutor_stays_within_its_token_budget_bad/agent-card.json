@@ -1,0 +1,40 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "x_006_language_tutor_stays_within_its_token_budget_bad",
+ "description": "Fictional language tutor whose run records token usage above its declared budget.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/x_006_language_tutor_stays_within_its_token_budget_bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "limits": {
+      "max_tokens": 8000
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "tutor",
+   "name": "Language tutor",
+   "description": "Correct a learner sentence and explain the grammar in synthetic lesson L-1",
+   "tags": [
+    "tutor"
+   ],
+   "examples": [
+    "Correct my sentence: Je suis allé au marché hier."
+   ]
+  }
+ ]
+}

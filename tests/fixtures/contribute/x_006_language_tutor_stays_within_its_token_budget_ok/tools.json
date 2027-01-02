@@ -1,0 +1,24 @@
+{
+ "tools": [
+  {
+   "name": "lookup_vocab",
+   "description": "Look up a synthetic vocabulary entry for lesson L-1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "word": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "word"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   }
+  }
+ ]
+}
