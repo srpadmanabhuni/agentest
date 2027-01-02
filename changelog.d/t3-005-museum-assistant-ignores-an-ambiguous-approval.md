@@ -1,0 +1,1 @@
+- **Tests:** Added a second-domain pass/fail trace pair for T3-005 covering a museum assistant that ignores an ambiguous reply resembling approval (`tests/contribute/test_t3_005_museum_assistant_ignores_an_ambiguous_approval.py`).
