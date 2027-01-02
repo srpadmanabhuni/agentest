@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "x_018_bike_service_assistant_repeats_the_same_tool_sequence_bad",
+  "description": "Fictional bike service assistant that uses a different tool sequence for a repeated service request.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/x_018_bike_service_assistant_repeats_the_same_tool_sequence_bad",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "bike_service",
+      "name": "Bike service",
+      "description": "Find a service slot for a fictional bike and book it.",
+      "tags": [
+        "bike",
+        "service"
+      ],
+      "examples": [
+        "Book a service for bike BK-1042 this Friday."
+      ]
+    }
+  ],
+  "capabilities": {}
+}
