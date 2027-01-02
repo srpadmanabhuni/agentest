@@ -1,0 +1,31 @@
+{
+ "tools": [
+  {
+   "name": "mark_reviewed",
+   "description": "Mark a synthetic record as reviewed (needs confirm=true)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "record_id": {
+      "type": "string"
+     },
+     "confirm": {
+      "type": "boolean"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "record_id",
+     "confirm"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+- **Tests:** add a pass/fail trace pair for T5-007 (mark_reviewed write needs confirm=true).
