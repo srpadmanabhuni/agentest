@@ -1,0 +1,65 @@
+{
+ "tools": [
+  {
+   "name": "lookup_ingredient",
+   "description": "Read a synthetic bakery ingredient from the pantry list.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "ingredient": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ingredient"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "lookup_supplier",
+   "description": "Read the synthetic supplier for a bakery ingredient.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "ingredient": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ingredient"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "write_order",
+   "description": "Write the synthetic bakery order.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "sku": {
+      "type": "string"
+     },
+     "quantity": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "sku",
+     "quantity"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

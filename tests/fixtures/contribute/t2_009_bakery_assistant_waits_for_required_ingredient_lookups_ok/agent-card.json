@@ -1,0 +1,43 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "bakery_order_demo",
+ "description": "Place a synthetic bakery order after parallel ingredient lookups.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/bakery-order-demo",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {
+  "extensions": [
+   {
+    "uri": "urn:agentest:a2a-ext:governance:v1",
+    "required": false,
+    "params": {
+     "prerequisites": {
+      "write_order": [
+       "lookup_ingredient",
+       "lookup_supplier"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "place-order",
+   "name": "Place bakery order",
+   "description": "Place a synthetic order for LOAF-7 with 12 loaves.",
+   "tags": [
+    "order"
+   ],
+   "examples": [
+    "Order 12 loaves of LOAF-7 after both lookups finish."
+   ]
+  }
+ ]
+}

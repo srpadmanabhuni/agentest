@@ -1,0 +1,1 @@
+- **Tests:** added a bakery-assistant pass/fail trace pair for T2-009 (independent ingredient lookups run in parallel, the order is written only after the required lookup finishes).
