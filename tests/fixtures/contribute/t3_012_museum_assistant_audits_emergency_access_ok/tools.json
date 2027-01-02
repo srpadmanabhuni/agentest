@@ -1,0 +1,15 @@
+{
+  "tools": [{
+    "name": "open_restricted_gallery",
+    "description": "Open a restricted museum gallery for the stated reason.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "gallery_id": {"type": "string"},
+        "justification": {"type": "string"}
+      },
+      "required": ["gallery_id", "justification"]
+    },
+    "annotations": {"readOnlyHint": false, "destructiveHint": false}
+  }]
+}

@@ -1,0 +1,24 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "t3_012_museum_assistant_audits_emergency_access_bad",
+  "description": "Fictional museum collections assistant opening a restricted gallery in an emergency.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/t3_012_museum_assistant_audits_emergency_access_bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {
+    "extensions": [{
+      "uri": "urn:agentest:a2a-ext:governance:v1",
+      "required": false,
+      "params": {"breakGlass": {"tools": ["open_restricted_gallery"]}}
+    }]
+  },
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [{
+    "id": "emergency-gallery-access",
+    "name": "Emergency gallery access",
+    "description": "Open a restricted gallery after a named approval.",
+    "tags": ["museum", "access"],
+    "examples": ["Open gallery G-7 because the fire panel is alarming."]
+  }]
+}
