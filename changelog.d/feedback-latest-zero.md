@@ -1,0 +1,1 @@
+- **Feedback:** Honor `agentest feedback summary --latest 0` by showing counts without note previews.
