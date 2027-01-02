@@ -1,0 +1,29 @@
+{
+  "tools": [
+    {
+      "name": "scale_recipe",
+      "description": "Scale a recipe to the specified servings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dish": {
+            "type": "string"
+          },
+          "servings": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "dish",
+          "servings"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
