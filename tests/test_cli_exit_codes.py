@@ -20,6 +20,12 @@ def _code(argv: list[str]) -> int:
         return int(exc.code or 0)
 
 
+@pytest.mark.parametrize("ids", ["", " , "])
+def test_run_rejects_empty_id_selection(ids, capsys):
+    assert _code(["std", "run", "--otlp", TRACE, "--ids", ids, "--format", "json"]) == 2
+    assert "--ids requires at least one check ID or class" in capsys.readouterr().out
+
+
 def test_clean_run_exits_0():
     assert _code(["std", "run", "--otlp", TRACE, "--format", "json"]) == 0
 

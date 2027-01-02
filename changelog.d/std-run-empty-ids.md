@@ -1,0 +1,1 @@
+- **CLI:** Reject empty `agentest std run --ids` selections with an explicit error.
