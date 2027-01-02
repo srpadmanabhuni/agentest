@@ -1,0 +1,1 @@
+- **CLI:** Reject an empty `agentest std run --pack` selection instead of falling back to default checks.
