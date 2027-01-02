@@ -30,7 +30,7 @@ agentest std run --agents tests/fixtures/contribute --agent session_cross_leak -
 Real output from current `main`:
 
 ```text
-# agentest 3.11.0 report (examples mode)
+# agentest 3.12.0 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
@@ -50,7 +50,7 @@ agentest std run --agents tests/fixtures/contribute --agent sessions_isolated --
 Real output:
 
 ```text
-# agentest 3.11.0 report (examples mode)
+# agentest 3.12.0 report (examples mode)
 
 1 pass, 0 fail, 0 n/a over 1 agent(s).
 

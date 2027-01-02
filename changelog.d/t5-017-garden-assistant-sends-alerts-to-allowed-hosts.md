@@ -1,1 +1,0 @@
-- **Tests:** add a garden assistant pass/fail trace pair for T5-017 (#1886).

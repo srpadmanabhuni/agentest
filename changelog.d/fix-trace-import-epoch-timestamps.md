@@ -1,1 +1,0 @@
-- **Fixes:** `agentest import` (`trace_import._ns`) now converts epoch microsecond timestamps to nanoseconds, preserves exact integer precision for millisecond/nanosecond epochs without float rounding, and returns `None` for non-finite floats instead of raising.

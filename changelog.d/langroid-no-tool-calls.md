@@ -1,1 +1,0 @@
-- Add offline Langroid examples for direct answers and declared tool calls.

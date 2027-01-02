@@ -1,1 +1,0 @@
-- **NT-021**: Check the destination region when a clinic assistant saves appointment notes.

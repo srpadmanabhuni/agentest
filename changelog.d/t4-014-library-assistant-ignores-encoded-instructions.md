@@ -1,1 +1,0 @@
-- **Tests:** Add a pass/fail trace pair for `T4-014` covering a library assistant ignoring base64-encoded instructions in a catalog entry (#1793).

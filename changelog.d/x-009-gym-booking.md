@@ -1,1 +1,0 @@
-- **Tests:** Add a gym booking trace pair for X-009 that catches a booking made on blank input even when the assistant asks for clarification (#1573).

@@ -1,1 +1,0 @@
-- **Tests:** cover a hotel hold left in place after a flight booking fails (T2-008, #1632).

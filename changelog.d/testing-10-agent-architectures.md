@@ -1,1 +1,0 @@
-- **Docs:** add the docs-site guide "Testing the 10 agent architectures", with hand-written teaching traces under `examples/architectures/`, the existing checks that catch each typical failure, and honest gaps where no check exists. No rule or verdict change.
