@@ -31,6 +31,10 @@ agentest 3.12.0  ·  bundled sample refill_bot
 
 [![CI](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://github.com/srpadmanabhuni/agentest/blob/main/LICENSE) [![GitHub release](https://img.shields.io/github/v/release/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/releases/latest) [![PyPI](https://img.shields.io/pypi/v/agentest-ai)](https://pypi.org/project/agentest-ai/) [![arXiv](https://img.shields.io/badge/arXiv-2612.11767-b31b1b.svg)](https://arxiv.org/abs/2612.11767) [![tested with agentest](https://img.shields.io/badge/tested%20with-agentest-2ea44f)](https://github.com/srpadmanabhuni/agentest) [![GitHub Discussions](https://img.shields.io/github/discussions/srpadmanabhuni/agentest)](https://github.com/srpadmanabhuni/agentest/discussions) [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/7mnsWRGt5N)
 
+Your agent said "added to cart." The cart was empty.
+
+pytest for AI Agents: AiEnsured agentest, an Agentic AI Testing platform, runs a default set of core checks, with more available as opt-in, on the recorded trace, with no LLM judge required.
+
 ```bash
 pip install agentest-ai
 ```
@@ -300,7 +304,9 @@ Duration percentiles use nearest rank. Usage totals and per-run averages cover r
 
 ```
 
-The reply said the item was added to the cart. The trace has no `add_to_cart` call.
+T1-018, "API success flag matches terminal oracle", fails: the reply claimed the item was added to the cart and requested checkout, and the trace has no matching `add_to_cart` call.
+
+[Try it on your agent and tell us what it caught or missed](https://github.com/srpadmanabhuni/agentest/issues).
 
 The failing run, `case2#0`, from the bundled `a22` trace (`agents/a22/traces/a22.otlp.jsonl`, third line). It is shown as YAML with the OTLP `{key, value}` wrappers removed and nested JSON strings decoded; spans and attributes not relevant to this check are left out, and `agentest.final_state` is cut to three fields.
 
