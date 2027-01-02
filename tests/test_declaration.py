@@ -64,6 +64,16 @@ def test_parse_names_the_problem(text, needle):
     assert needle in str(e.value)
 
 
+def test_load_file_reports_non_utf8_declaration(tmp_path):
+    path = tmp_path / "agentest.yaml"
+    path.write_text("agentest: 1\n", encoding="utf-16")
+
+    with pytest.raises(D.DeclarationError, match="not UTF-8") as error:
+        D.load_file(path)
+
+    assert str(path) in str(error.value)
+
+
 def test_validator_agrees_with_the_json_schema():
     jsonschema = pytest.importorskip("jsonschema")
     schema = json.loads(D.schema_path().read_text(encoding="utf-8"))
