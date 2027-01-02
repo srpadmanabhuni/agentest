@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for `T4-009` covering a volunteer application assistant that keeps applicant details private instead of following an injected instruction in the application.
