@@ -109,6 +109,20 @@ def test_summary_counts_kinds_and_checks_and_skips_bad_lines(tmp_path, capsys):
     assert "T1-018: 2" in out and "2 line(s)" in out and "C needs a check for refunds" in out
 
 
+def test_summary_skips_notes_with_invalid_check_id_types(tmp_path, capsys):
+    path = tmp_path / "feedback.jsonl"
+    fb.append_record(fb.make_record("other", "Valid note", "T1-018"), path)
+    fb.append_record({"kind": "other", "text": "Invalid note", "check_id": ["T1-018"]}, path)
+
+    assert main(["feedback", "summary", "--file", str(path)]) == 0
+
+    out = capsys.readouterr().out
+    assert "notes: 1" in out
+    assert "1 line(s) in the file were not valid notes and were skipped" in out
+    assert "Valid note" in out
+    assert "Invalid note" not in out
+
+
 def test_summary_markdown_is_pasteable_and_hides_the_local_folder(tmp_path, capsys):
     path = tmp_path / "private-folder" / "f.jsonl"
     _seed(path)

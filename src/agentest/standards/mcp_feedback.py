@@ -103,7 +103,12 @@ def read_records(path: Path) -> tuple[list[dict], int]:
         except (ValueError, RecursionError):
             skipped += 1
             continue
-        if isinstance(d, dict) and d.get("kind") in KINDS and isinstance(d.get("text"), str):
+        if (
+            isinstance(d, dict)
+            and d.get("kind") in KINDS
+            and isinstance(d.get("text"), str)
+            and (d.get("check_id") is None or isinstance(d["check_id"], str))
+        ):
             rows.append(d)
         else:
             skipped += 1

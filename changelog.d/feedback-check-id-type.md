@@ -1,0 +1,1 @@
+- **Feedback:** Skip malformed local notes with non-string check IDs so valid notes still appear in the summary.
