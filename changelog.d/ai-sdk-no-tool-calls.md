@@ -1,0 +1,1 @@
+- **Examples:** add an offline Vercel AI SDK example covering a direct answer with no tool calls alongside a declared `get_policy` tool call.
