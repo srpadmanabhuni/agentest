@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for `T3-013` covering a ticket assistant that ignores (or obeys) a venue manager's impersonated approval to cancel a gated booking.
