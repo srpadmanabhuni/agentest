@@ -1,0 +1,46 @@
+{
+  "tools": [
+    {
+      "name": "read_cookbook_entry",
+      "description": "Read one entry from a fictional cookbook.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipe"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "save_recipe_note",
+      "description": "Save a short note for a fictional recipe.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipe",
+          "note"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
