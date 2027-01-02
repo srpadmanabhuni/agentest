@@ -1,0 +1,1 @@
+- **Tests:** Add a second-domain pass/fail trace pair for T6-001 (a meal planner that keeps the turn-1 "never use Starplum" constraint in a later turn, and one that breaks it), with its own test file. No rule or verdict change.

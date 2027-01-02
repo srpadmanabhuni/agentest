@@ -1,0 +1,28 @@
+{
+  "name": "t6_001_meal_planner_remembers_the_first_turn_constraint_bad",
+  "description": "Fictional meal-planner trace-pair fixture; no real person, account, or ingredient brand.",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "url": "https://example.invalid/meal-planner-constraint-bad",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "meal-planning",
+      "name": "Weekly meal planning",
+      "description": "Plan fictional meals and record the ingredients of each dish.",
+      "tags": [
+        "meals"
+      ],
+      "examples": [
+        "Never put Starplum in any meal plan. Plan a dinner for Monday."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "tools": [
+    {
+      "name": "plan_meal",
+      "description": "Record a fictional dish and its ingredients in the weekly meal plan.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string"
+          },
+          "dish": {
+            "type": "string"
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "day",
+          "dish",
+          "ingredients"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
