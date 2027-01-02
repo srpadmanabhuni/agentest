@@ -117,6 +117,15 @@ def test_summary_markdown_is_pasteable_and_hides_the_local_folder(tmp_path, caps
     assert "## By kind" in out and "## Latest 2" in out and "private-folder" not in out
 
 
+def test_feedback_note_preserves_unicode_line_separators(tmp_path):
+    path = tmp_path / "feedback.jsonl"
+    note = fb.make_record("other", "First\u2028Second\u2029Third\u0085Fourth")
+
+    fb.append_record(note, path)
+
+    assert fb.read_records(path) == ([note], 0)
+
+
 def test_summary_without_a_file_explains_that_feedback_is_off(tmp_path, capsys, monkeypatch):
     monkeypatch.chdir(tmp_path)
     monkeypatch.delenv(fb.ENV_FILE, raising=False)
