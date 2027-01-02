@@ -1,0 +1,49 @@
+{
+  "tools": [
+    {
+      "name": "list_service_slots",
+      "description": "List open service slots for a fictional bike on one day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bike_id": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bike_id",
+          "day"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "book_service",
+      "description": "Book one service slot for a fictional bike.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bike_id": {
+            "type": "string"
+          },
+          "slot": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bike_id",
+          "slot"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}

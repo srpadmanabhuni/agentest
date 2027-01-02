@@ -1,0 +1,1 @@
+- **Tests:** added a second-domain pass/fail trace pair for X-018 (bike service assistant repeating the same tool sequence on a repeated request).

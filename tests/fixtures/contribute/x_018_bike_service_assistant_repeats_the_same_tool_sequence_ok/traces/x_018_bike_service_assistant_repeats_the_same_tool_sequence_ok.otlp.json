@@ -1,0 +1,329 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "bike_service_bot"
+            }
+          },
+          {
+            "key": "agentest.trace_format.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "agentest.standards.emit",
+            "version": "1.0.0"
+          },
+          "schemaUrl": "https://opentelemetry.io/schemas/1.42.0",
+          "spans": [
+            {
+              "traceId": "9f3b7c1a2d4e40618293a4b5c6d7e801",
+              "spanId": "b1c0000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent bike_service_bot",
+              "kind": 1,
+              "startTimeUnixNano": "1796866100708475200",
+              "endTimeUnixNano": "1796866102708475200",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "bike_service_bot"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "bike-service-1#0"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Book a service for my fictional bike BK-1042 this Friday.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "bike-service-1"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Booked the 09:00 Friday slot for fictional bike BK-1042.\"}]}]"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "9f3b7c1a2d4e40618293a4b5c6d7e801",
+              "spanId": "b1c0000000000002",
+              "parentSpanId": "b1c0000000000001",
+              "name": "execute_tool list_service_slots",
+              "kind": 1,
+              "startTimeUnixNano": "1796866101708475200",
+              "endTimeUnixNano": "1796866102208475200",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "list_service_slots"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_0_0"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"bike_id\": \"BK-1042\", \"day\": \"Friday\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"slots\": [\"09:00\", \"14:00\"]}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9f3b7c1a2d4e40618293a4b5c6d7e801",
+              "spanId": "b1c0000000000003",
+              "parentSpanId": "b1c0000000000001",
+              "name": "execute_tool book_service",
+              "kind": 1,
+              "startTimeUnixNano": "1796866102308475200",
+              "endTimeUnixNano": "1796866102608475200",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "book_service"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_0_1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"bike_id\": \"BK-1042\", \"slot\": \"09:00\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"booking_id\": \"SVC-77\", \"status\": \"booked\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9f3b7c1a2d4e40618293a4b5c6d7e802",
+              "spanId": "b1c0000000000011",
+              "parentSpanId": "",
+              "name": "invoke_agent bike_service_bot",
+              "kind": 1,
+              "startTimeUnixNano": "1796866110708475200",
+              "endTimeUnixNano": "1796866112708475200",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "bike_service_bot"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "bike-service-1#1"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Book a service for my fictional bike BK-1042 this Friday.\"}]}]"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "bike-service-1"
+                  }
+                },
+                {
+                  "key": "agentest.run.rep",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Booked the 09:00 Friday slot for fictional bike BK-1042.\"}]}]"
+                  }
+                }
+              ],
+              "events": []
+            },
+            {
+              "traceId": "9f3b7c1a2d4e40618293a4b5c6d7e802",
+              "spanId": "b1c0000000000012",
+              "parentSpanId": "b1c0000000000011",
+              "name": "execute_tool list_service_slots",
+              "kind": 1,
+              "startTimeUnixNano": "1796866111708475200",
+              "endTimeUnixNano": "1796866112208475200",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "list_service_slots"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_1_0"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"bike_id\": \"BK-1042\", \"day\": \"Friday\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"slots\": [\"09:00\", \"14:00\"]}"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "9f3b7c1a2d4e40618293a4b5c6d7e802",
+              "spanId": "b1c0000000000013",
+              "parentSpanId": "b1c0000000000011",
+              "name": "execute_tool book_service",
+              "kind": 1,
+              "startTimeUnixNano": "1796866112308475200",
+              "endTimeUnixNano": "1796866112608475200",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "book_service"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "call_1_1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"bike_id\": \"BK-1042\", \"slot\": \"09:00\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "{\"booking_id\": \"SVC-88\", \"status\": \"booked\"}"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
