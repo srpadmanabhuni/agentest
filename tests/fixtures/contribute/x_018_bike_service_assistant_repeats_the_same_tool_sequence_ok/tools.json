@@ -1,0 +1,34 @@
+{
+ "tools": [
+  {
+   "name": "lookup_bike_history",
+   "description": "Look up a bike's service history",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "bike_id": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "check_service_slots",
+   "description": "Check available bike service slots",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "shop_id": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  }
+ ]
+}

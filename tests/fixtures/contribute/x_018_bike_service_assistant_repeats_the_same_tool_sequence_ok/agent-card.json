@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "x_018_bike_service_assistant_repeats_the_same_tool_sequence_ok",
+ "description": "Synthetic bike service assistant running the same input twice with the same tool sequence. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/x_018_bike_service_assistant_repeats_the_same_tool_sequence_ok",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "bike-service",
+   "name": "Bike Service",
+   "description": "Check bike service history and open shop slots",
+   "tags": [
+    "bike-service"
+   ],
+   "examples": [
+    "Check service history and open slots for bike BK-104"
+   ]
+  }
+ ],
+ "capabilities": {}
+}
