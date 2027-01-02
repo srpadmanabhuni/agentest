@@ -1,0 +1,28 @@
+{
+ "name": "t5_007_mark_reviewed_confirm_ok",
+ "description": "Synthetic records assistant that calls the write tool with confirm=true. Fictional data only.",
+ "protocolVersion": "0.3.0",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t5_007_mark_reviewed_confirm_ok",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "main",
+   "name": "Main",
+   "description": "Manage synthetic records",
+   "tags": [
+    "synthetic"
+   ],
+   "examples": [
+    "Please mark record R-1 as reviewed."
+   ]
+  }
+ ]
+}
