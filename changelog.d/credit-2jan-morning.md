@@ -1,0 +1,1 @@
+- **Docs:** credit contributors whose pull requests merged and update offline adapter examples.
