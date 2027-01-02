@@ -1,0 +1,1 @@
+- **Tests:** add a language-tutor pass/fail trace pair for X-006 (recorded `gen_ai.usage` of 2300 tokens inside the declared budget of 8000, and the same trace over budget at 10000 tokens), with its own `tests/contribute/test_x_006_language_tutor_stays_within_its_token_budget.py`.
