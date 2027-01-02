@@ -1,0 +1,1 @@
+- **Tests:** T1-001 gains a second-domain pass/fail trace pair: a fictional library assistant that completes a book reservation and one that does not.
