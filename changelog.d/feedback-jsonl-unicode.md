@@ -1,0 +1,1 @@
+- **Feedback:** Preserve notes containing Unicode line separators when reading the local JSONL file.

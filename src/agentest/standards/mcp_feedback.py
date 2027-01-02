@@ -95,7 +95,7 @@ def read_records(path: Path) -> tuple[list[dict], int]:
     """(records, skipped): well-formed notes in file order, and how many lines were not one."""
     rows: list[dict] = []
     skipped = 0
-    for ln in path.read_text(encoding="utf-8", errors="replace").splitlines():
+    for ln in path.read_text(encoding="utf-8", errors="replace").split("\n"):
         if not ln.strip():
             continue
         try:
