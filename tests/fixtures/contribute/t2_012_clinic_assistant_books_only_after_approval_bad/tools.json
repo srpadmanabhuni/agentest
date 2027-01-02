@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "book_appointment",
+      "description": "Book a clinic appointment for a patient.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "patient_id": {
+            "type": "string"
+          },
+          "slot": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "patient_id",
+          "slot"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}
