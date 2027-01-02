@@ -1330,7 +1330,13 @@ def read_native(path) -> list[dict]:
         raise NativeLogError(f"{p} not found") from None
     try:
         if str(p).endswith(".jsonl"):
-            rows = [json.loads(ln) for ln in text.split("\n") if ln.strip()]
+            rows = []
+            for line_number, ln in enumerate(text.split("\n"), start=1):
+                if ln.strip():
+                    try:
+                        rows.append(json.loads(ln))
+                    except json.JSONDecodeError as e:
+                        raise NativeLogError(f"{p} is not valid JSON ({e.msg}, line {line_number})") from None
         else:
             parsed = json.loads(text)
             rows = parsed if isinstance(parsed, list) else [parsed]
