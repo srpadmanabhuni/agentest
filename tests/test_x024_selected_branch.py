@@ -109,17 +109,73 @@ def test_single_fragment_root_with_unrecorded_parent_remains_valid():
     assert _status(run) == "pass"
 
 
-def test_discarded_parentless_rollup_does_not_create_root_ambiguity():
-    doc = _doc()
+def _parentless_rollup_doc(name="event-pass", rollup_first=True, earlier=False):
+    doc = _doc(name)
     spans = doc["resourceSpans"][0]["scopeSpans"][0]["spans"]
+    root = spans[0]
     rollup = copy.deepcopy(spans[3])
-    rollup.update(spanId="0000000000000006", parentSpanId="")
+    rollup.update(spanId="0000000000000006", parentSpanId="",
+                  startTimeUnixNano=str(int(root["startTimeUnixNano"]) - int(earlier)))
     rollup["attributes"].append({"key": "agentest.span.rollup", "value": {"boolValue": True}})
-    spans.append(rollup)
+    spans[:1] = [rollup, root] if rollup_first else [root, rollup]
+    return doc
+
+
+@pytest.mark.parametrize("name,expected", [("event-pass", "pass"), ("event-fail", "fail")])
+@pytest.mark.parametrize("rollup_first", [False, True])
+@pytest.mark.parametrize("earlier", [False, True])
+def test_discarded_parentless_rollup_does_not_create_root_ambiguity(name, expected, rollup_first, earlier):
+    doc = _parentless_rollup_doc(name, rollup_first, earlier)
+    schema = Path(__file__).resolve().parents[1] / "src/agentest/standards/schemas/trace-format.schema.json"
+    jsonschema.Draft202012Validator(json.loads(schema.read_text(encoding="utf-8"))).validate(doc)
     run = from_otlp(doc)
-    assert [span["id"] for span in run.rollups] == [rollup["spanId"]]
+    assert [span["id"] for span in run.rollups] == ["0000000000000006"]
     assert sum(not span.get("parent") for span in run.spans) == 1
-    assert _status(run) == "pass"
+    assert sum(bool(span.get("root")) for span in run.spans) == int(not (rollup_first or earlier))
+    result = rules.evaluate(AGENT, [run], ids=["T1-001", "X-024"])
+    # The reported equal-start case preserves the run verdict. Other
+    # start times may change importer-level signals, outside X-024.
+    if not earlier:
+        assert result["T1-001"].status == "pass"
+    assert result["X-024"].status == expected
+
+
+def test_missing_root_marker_without_discarded_rollup_is_na():
+    run = _run()
+    _root(run)["root"] = False
+    assert not run.rollups
+    assert _status(run) == "n/a"
+
+
+def test_unrelated_later_rollup_does_not_explain_missing_root_marker():
+    doc = _parentless_rollup_doc(rollup_first=False)
+    spans = doc["resourceSpans"][0]["scopeSpans"][0]["spans"]
+    spans[1]["startTimeUnixNano"] = str(int(spans[0]["startTimeUnixNano"]) + 1)
+    run = from_otlp(doc)
+    assert run.rollups[0]["t0"] != run.t0
+    _root(run)["root"] = False
+    assert _status(run) == "n/a"
+
+
+def test_discarded_rollup_does_not_resolve_multiple_retained_roots():
+    doc = _parentless_rollup_doc()
+    spans = doc["resourceSpans"][0]["scopeSpans"][0]["spans"]
+    other_root = copy.deepcopy(spans[1])
+    other_root["spanId"] = "0000000000000007"
+    spans.append(other_root)
+    run = from_otlp(doc)
+    assert not any(span.get("root") for span in run.spans)
+    assert sum(not span.get("parent") for span in run.spans) == 2
+    assert _status(run) == "n/a"
+
+
+def test_discarded_rollup_does_not_infer_unmarked_fragment_root():
+    doc = _parentless_rollup_doc()
+    spans = doc["resourceSpans"][0]["scopeSpans"][0]["spans"]
+    spans[1]["parentSpanId"] = "0000000000000007"
+    run = from_otlp(doc)
+    assert not any(span.get("root") or not span.get("parent") for span in run.spans)
+    assert _status(run) == "n/a"
 
 
 def test_explicit_root_remains_preferred_over_discarded_orphan():
