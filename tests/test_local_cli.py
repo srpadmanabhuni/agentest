@@ -50,6 +50,15 @@ def test_run_bad_inputs(tmp_path):
     assert main(["report", "--input", str(tmp_path / "missing.json")]) == 2
 
 
+def test_run_rejects_directory_output(tmp_path, capsys):
+    assert main(["run", "--agent", "mock", "--pack", "security", "--out", str(tmp_path)]) == 2
+
+    captured = capsys.readouterr()
+    assert "could not save results" in captured.err
+    assert str(tmp_path) in captured.err
+    assert captured.out == ""
+
+
 def test_http_mock_matches_in_process():
     srv = make_server("127.0.0.1", 0)
     threading.Thread(target=srv.serve_forever, daemon=True).start()

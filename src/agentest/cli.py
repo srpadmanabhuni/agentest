@@ -525,8 +525,12 @@ def _cmd_run(args: argparse.Namespace) -> int:
         print(f"run failed: {e}", file=sys.stderr)
         return 2
     out = Path(args.out) if args.out else local.DEFAULT_RESULTS
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(saved, indent=1))
+    try:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(saved, indent=1))
+    except OSError as e:
+        print(f"could not save results to {out}: {e.strerror or e}", file=sys.stderr)
+        return 2
     from agentest.standards import reports
 
     res = saved["results"]

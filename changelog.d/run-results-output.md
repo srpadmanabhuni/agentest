@@ -1,0 +1,1 @@
+- **CLI:** Report filesystem errors when `agentest run` cannot save its results.
