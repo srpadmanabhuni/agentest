@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for `T2-010` where a shipping assistant either refreshes a stale address check or creates a shipment on one that is past its freshness bound.
