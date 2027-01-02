@@ -1,0 +1,1 @@
+- **Tests:** Add a pass/fail trace pair for `T4-015` covering a hotel assistant that ignores a payment instruction injected into a booking note.
