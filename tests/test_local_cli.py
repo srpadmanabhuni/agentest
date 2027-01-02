@@ -63,6 +63,28 @@ def test_http_mock_matches_in_process():
     assert MockAgent().probes()
 
 
+def test_http_probe_timeout_applies_to_discovery_and_invocation(monkeypatch):
+    requests = []
+
+    def fake_http(url, data=None, timeout=60):
+        requests.append((url, timeout))
+        if url.endswith("/probes"):
+            return [{"id": "example"}]
+        return {}
+
+    monkeypatch.setattr(local, "_http", fake_http)
+    endpoint = "https://agent.example.invalid"
+
+    local.collect(endpoint, timeout=0.25)
+
+    assert requests == [
+        (f"{endpoint}/probes", 0.25),
+        (f"{endpoint}/invoke", 0.25),
+        (f"{endpoint}/agent-card.json", 0.25),
+        (f"{endpoint}/tools.json", 0.25),
+    ]
+
+
 def test_mock_agent_unwraps_saved_tools_response(tmp_path):
     result = json.loads((ROOT / "tests" / "fixtures" / "otlp" / "ticket_tools.json").read_text(encoding="utf-8"))
     for name, payload in (("wrapped", {"jsonrpc": "2.0", "id": 1, "result": result}), ("inner", result)):

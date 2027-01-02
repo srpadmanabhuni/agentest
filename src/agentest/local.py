@@ -41,9 +41,9 @@ def _http(url: str, data: dict | None = None, timeout: float = 60):
         return json.loads(r.read() or b"null")
 
 
-def _try(url: str):
+def _try(url: str, timeout: float):
     try:
-        return _http(url)
+        return _http(url, timeout=timeout)
     except Exception:
         return None
 
@@ -59,12 +59,12 @@ def collect(agent: str, timeout: float = 60) -> tuple[str, list[dict], dict | No
     if not agent.startswith(("http://", "https://")):
         raise ValueError("--agent must be 'mock' or an http(s):// endpoint")
     base = agent.rstrip("/")
-    probes = _try(base + "/probes") or DEFAULT_PROBES
+    probes = _try(base + "/probes", timeout) or DEFAULT_PROBES
     docs: list[dict] = []
     for p in probes:
         o = _http(base + "/invoke", {"probe": p["id"], "input": p.get("input", "")}, timeout).get("otlp")
         docs.extend(o if isinstance(o, list) else [o] if o else [])
-    return "endpoint", docs, _try(base + "/agent-card.json"), _try(base + "/tools.json")
+    return "endpoint", docs, _try(base + "/agent-card.json", timeout), _try(base + "/tools.json", timeout)
 
 
 def run(agent: str, pack: str = "all", mode: str = "examples", timeout: float = 60) -> dict:
