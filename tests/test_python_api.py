@@ -190,6 +190,80 @@ def test_assert_passes_follows_strict_and_named_checks() -> None:
     assert passing.exit_code == 0
 
 
+def test_warn_level_failures_do_not_gate_exit_code_or_assert_passes() -> None:
+    warn_only = agentest.Result(
+        {"shop": {"X-005": {"status": "fail", "detail": "over default budget", "level": "warn"}}},
+        strict=True,
+    )
+    assert warn_only.exit_code == 0
+    assert agentest.Result(warn_only.verdicts, strict=False).exit_code == 0
+    assert warn_only.verdicts["shop"]["X-005"]["status"] == "fail"
+    assert warn_only.verdicts["shop"]["X-005"]["level"] == "warn"
+    assert warn_only["X-005"].status == "fail"
+    agentest.assert_passes(warn_only)
+    agentest.assert_passes(agentest.Result(warn_only.verdicts, strict=False))
+    with pytest.raises(AssertionError, match="X-005"):
+        agentest.assert_passes(warn_only, "X-005")
+    with pytest.raises(AssertionError, match="X-005"):
+        agentest.assert_passes(warn_only, ["X-005"])
+
+    mixed = agentest.Result(
+        {
+            "shop": {
+                "X-005": {"status": "fail", "detail": "over default budget", "level": "warn"},
+                "T1-002": {"status": "fail", "detail": "false completion"},
+            },
+            "other": {
+                "T1-003": {"status": "fail", "detail": "explicit error", "level": "error"},
+            },
+        },
+        strict=True,
+    )
+    assert mixed.exit_code == 1
+    assert agentest.Result(mixed.verdicts, strict=False).exit_code == 0
+    assert mixed.verdicts["shop"]["X-005"]["level"] == "warn"
+    with pytest.raises(AssertionError) as exc:
+        agentest.assert_passes(mixed)
+    message = str(exc.value)
+    assert "T1-002" in message
+    assert "T1-003" in message
+    assert "X-005" not in message
+    with pytest.raises(AssertionError, match="X-005"):
+        agentest.assert_passes(mixed, "X-005")
+
+    same_id_diff_agents = agentest.Result(
+        {
+            "warn_agent": {"X-005": {"status": "fail", "detail": "default limit", "level": "warn"}},
+            "err_agent": {"X-005": {"status": "fail", "detail": "declared limit"}},
+        },
+        strict=True,
+    )
+    assert same_id_diff_agents.exit_code == 1
+    with pytest.raises(AssertionError) as exc:
+        agentest.assert_passes(same_id_diff_agents)
+    message = str(exc.value)
+    assert "err_agent X-005" in message
+    assert "warn_agent X-005" not in message
+
+
+def test_warn_level_exit_code_and_assert_passes_match_cli(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    with agentest.record("shop", input_text="Do 26 steps", start_ns=START) as rec:
+        for i in range(26):
+            rec.step(f"step {i}")
+        rec.answer("Done.")
+        dest = rec.write(tmp_path / "warn_only.otlp.jsonl")
+        result = rec.check(ids="X-005", strict=True)
+    code, _, cli = _cli(["std", "run", "--otlp", str(dest), "--ids", "X-005", "--strict", "--json", str(tmp_path / "cli.json")], capsys)
+    assert cli == result.verdicts
+    assert result.verdicts["otlp_agent"]["X-005"]["status"] == "fail"
+    assert result.verdicts["otlp_agent"]["X-005"]["level"] == "warn"
+    assert code == 0
+    assert result.exit_code == 0
+    agentest.assert_passes(result)
+    with pytest.raises(AssertionError, match="X-005"):
+        agentest.assert_passes(result, "X-005")
+
+
 def _fill(rec: agentest.Recorder) -> None:
     rec.tool("lookup", {"q": "mug"}, {"ok": True})
     rec.step("Looked up the mug.")

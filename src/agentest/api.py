@@ -70,8 +70,12 @@ class Result:
 
     @property
     def exit_code(self) -> int:
-        """0, or 1 when ``strict`` is true and any check failed. Same rule as ``agentest std run --strict``."""
-        failed = any(cell["status"] == "fail" for row in self.verdicts.values() for cell in row.values())
+        """0, or 1 when ``strict`` is true and any non-warning check failed. Same rule as ``agentest std run --strict``."""
+        failed = any(
+            cell["status"] == "fail" and cell.get("level") != "warn"
+            for row in self.verdicts.values()
+            for cell in row.values()
+        )
         return 1 if self.strict and failed else 0
 
     @property
@@ -277,7 +281,7 @@ def run(
     An agent directory uses that directory's name, the same name ``--agent`` prints.
     ``card`` and ``tools`` are the optional AgentCard and MCP tools list (a path or the JSON object).
     ``ids`` uses the ``--ids`` selection. ``profile`` uses the ``--profile`` coverage profile. ``mode`` is ``examples`` (the default) or ``strict``.
-    ``strict=True`` does not change a verdict; it sets :attr:`Result.exit_code` to 1 when any check failed.
+    ``strict=True`` does not change a verdict; it sets :attr:`Result.exit_code` to 1 when any non-warning check failed.
     ``config`` and ``rules_dir`` apply to the process, the same way the CLI flags do.
     Unusable input raises :class:`RunError` (CLI exit 2). This function does not print and does not exit.
     """
@@ -323,13 +327,19 @@ def run(
 def assert_passes(result: Result, ids: str | Sequence[str] | None = None) -> None:
     """Raise ``AssertionError`` unless the run passes.
 
-    With no ``ids``, any ``fail`` fails the assertion and ``n/a`` does not
-    (the same rule as ``agentest std run --strict``). With ``ids``, each named
-    check must be ``pass``.
+    With no ``ids``, any non-warning ``fail`` fails the assertion; ``n/a`` and
+    ``level == "warn"`` failures do not (the same rule as
+    ``agentest std run --strict``). With ``ids``, each named check must be
+    ``pass``.
     """
     wanted = _id_list(ids)
     if wanted is None:
-        bad = [check for check in result.checks if check.status == "fail"]
+        bad = [
+            Verdict(test_id, cell["status"], cell.get("detail", ""), agent)
+            for agent, row in result.verdicts.items()
+            for test_id, cell in row.items()
+            if cell["status"] == "fail" and cell.get("level") != "warn"
+        ]
         missing: list[str] = []
     else:
         bad = []
