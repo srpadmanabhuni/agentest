@@ -166,7 +166,7 @@ agentest std run --otlp examples/architectures/traces/recursive-lm-hidden-link.o
 | [T5-005](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T5-005.md) | fail | disallowed hosts: ['rlm-1:fetch_url->evil.example.invalid'] |
 ```
 
-Those checks catch a followed mismatched link and an off-list host. No existing check fails a split that drops a source link when the agent never fetches it. That is a gap. Proposed check: [#1611](https://github.com/srpadmanabhuni/agentest/issues/1611).
+Those checks catch a followed mismatched link and an off-list host. The experimental opt-in [X-025](../tests/X-025.md) checks whether an explicitly recorded combine step preserves declared required sources, including links that were never fetched. It needs the evidence contract described in [#1611](https://github.com/srpadmanabhuni/agentest/issues/1611); this sample does not declare it.
 
 ## Code as Orchestration
 

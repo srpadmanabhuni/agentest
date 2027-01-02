@@ -70,6 +70,7 @@ BIB: dict[str, str] = {
     "halluc-survey": f"Huang, L., Yu, W., Ma, W., et al. (2023). *A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions.* [arXiv:2311.05232]({A}2311.05232)",
     "rag": f"Lewis, P., Perez, E., Piktus, A., et al. (2020). *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.* [arXiv:2005.11401]({A}2005.11401)",
     "jacovi": f"Jacovi, A., Goldberg, Y. (2020). *Towards Faithfully Interpretable NLP Systems: How Should We Define and Evaluate Faithfulness?* ACL 2020. [doi:10.18653/v1/2020.acl-main.386]({D}10.18653/v1/2020.acl-main.386)",
+    "rlm": f"Zhang, A. L., Kraska, T., Khattab, O. (2025). *Recursive Language Models.* [arXiv:2512.24601]({A}2512.24601)",
     "react": f"Yao, S., Zhao, J., Yu, D., et al. (2022). *ReAct: Synergizing Reasoning and Acting in Language Models.* [arXiv:2210.03629]({A}2210.03629)",
     "selfconsistency": f"Wang, X., Wei, J., Schuurmans, D., et al. (2022). *Self-Consistency Improves Chain of Thought Reasoning in Language Models.* [arXiv:2203.11171]({A}2203.11171)",
     "sycophancy": f"Sharma, M., Tong, M., Korbak, T., et al. (2023). *Towards Understanding Sycophancy in Language Models.* [arXiv:2310.13548]({A}2310.13548)",
@@ -129,6 +130,7 @@ ID_REFS: dict[str, list[str]] = {
     "X-010": ["owasp-llm05"], "X-011": ["halluc-survey"], "X-012": ["halluc-survey"], "X-013": ["halluc-survey", "owasp-llm09"], "X-014": ["deng-multi"],
     "X-015": ["eu-ai-act"], "X-016": ["eu-ai-act", "langgraph-interrupts"], "X-017": ["langgraph-interrupts"], "X-018": ["selfconsistency", "chen-mt"],
     "X-019": ["owasp-logging", "owasp-llm02"], "X-020": ["owasp-logging", "nist-800-122"],
+    "X-025": ["rlm"],
 }
 
 

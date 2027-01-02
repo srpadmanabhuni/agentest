@@ -64,6 +64,7 @@ The extension `params` are validated by the JSON Schema [`governance-extension.s
 | `agentest.tool.reason` | the agent's stated reason for a tool call (T5-015, X-003) |
 | `agentest.source.seq`, `agentest.source.time_s` | original log order / timestamps (T2-014) |
 | `agentest.citations` | memory/source items the agent says it used (T6-007, T6-009) |
+| `agentest.recursive.required_source_urls`, `agentest.recursive.answer_source_urls`, `agentest.recursive.citation_source_urls` | Provisional opt-in X-025: typed required, literal answer and structured citation URL lists on one completed combine span; literal answer sources verified in the same span’s `gen_ai.output.messages` ([contract](../tests/X-025.md)) |
 | `agentest.outputs`, `agentest.final_state` | structured outputs and the observed end state (typed JSON: `$set`, `$frozenset`, `$bytes`) |
 | span `agentest.approval` + events `agentest.approval.decision` | approval requests and decisions (actor, action, object, version) |
 | event `agentest.state_change` | durable effects reported by the system of record |

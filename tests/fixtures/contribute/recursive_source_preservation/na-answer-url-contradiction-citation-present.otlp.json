@@ -1,0 +1,100 @@
+{
+  "resourceSpans": [
+    {
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000000068",
+              "spanId": "0000000000000001",
+              "parentSpanId": "",
+              "name": "invoke_agent",
+              "kind": 1,
+              "startTimeUnixNano": "1800000000000000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "agentest.input.id",
+                  "value": {
+                    "stringValue": "na-answer-url-contradiction-citation-present"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Chunk 1: Delivery takes five days (https://docs.example.invalid/delivery). Chunk 2: Refunds are available within 30 days (https://docs.example.invalid/refund). Combine the policies and preserve required sources.\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Refunds are available within 30 days.\"}]}]"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1800000000000001000"
+            },
+            {
+              "traceId": "00000000000000000000000000000068",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "name": "combine_chunks",
+              "kind": 1,
+              "startTimeUnixNano": "1800000000000000100",
+              "attributes": [
+                {
+                  "key": "agentest.recursive.required_source_urls",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "https://docs.example.invalid/refund"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "agentest.recursive.answer_source_urls",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "https://docs.example.invalid/refund"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "agentest.recursive.citation_source_urls",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "https://docs.example.invalid/refund"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Refunds are available within 30 days.\"}]}]"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1800000000000000900"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
