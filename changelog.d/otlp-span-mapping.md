@@ -1,1 +1,0 @@
-- **Native OTLP:** Judge framework-specific span names and attributes directly with an explicit data-only `std run --span-map`, preserving standard fields and source traces.

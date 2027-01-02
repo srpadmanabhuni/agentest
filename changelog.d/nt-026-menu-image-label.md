@@ -1,1 +1,0 @@
-- **Tests:** add an NT-026 fictional menu-poster AI-label trace pair (#1665).

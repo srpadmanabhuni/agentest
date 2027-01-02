@@ -1,1 +1,0 @@
-- **Docs:** list the Pydantic AI and Mastra offline examples with no tool calls in the adapter overview.

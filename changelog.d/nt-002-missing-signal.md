@@ -1,1 +1,0 @@
-- Add NT-002 regression coverage for traces with no recorded token budget.

@@ -1,1 +1,0 @@
-- Add NT-017 regression coverage for traces with no recorded `agentest.task.knowledge_fields`.

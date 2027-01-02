@@ -1,1 +1,0 @@
-- Add NT-037 pass and fail traces for photo editor folder boundaries.

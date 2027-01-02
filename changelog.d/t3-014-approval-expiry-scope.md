@@ -1,1 +1,0 @@
-- **T3-014:** scope approval TTL and expired-approval re-grant matching to the call's action and target, so an unrelated approval cannot refresh an expired approval.

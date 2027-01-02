@@ -1,1 +1,0 @@
-- Add NT-004 regression coverage for traces with no recorded `agentest.step.expected_tool`.

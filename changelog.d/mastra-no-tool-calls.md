@@ -1,1 +1,0 @@
-- **Docs:** add a Mastra offline example with a run that calls no tools and a run that calls a tool (#1731).

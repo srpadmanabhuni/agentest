@@ -1,1 +1,0 @@
-- Cover the NT-007 n/a verdict when a UI trace omits the action attribute.
