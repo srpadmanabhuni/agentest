@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import shutil
 from pathlib import Path
+from unittest.mock import patch
 
 from agentest.cli import main
 
@@ -84,6 +85,17 @@ def test_report_rejects_unusable_results(tmp_path, capsys):
         (binary, "not UTF-8"),
     ):
         _assert_clean_error(main(["report", "--input", str(path)]), capsys, needle)
+
+
+def test_report_unreadable_input_exits_2(tmp_path, capsys):
+    saved = tmp_path / "results.json"
+    saved.touch()
+    # Simulate a read failure even when the test runner can bypass file permissions.
+    with patch.object(Path, "read_text", side_effect=PermissionError(13, "Permission denied")):
+        code = main(["report", "--input", str(saved)])
+
+    captured = _assert_clean_error(code, capsys, "could not read", str(saved), "Permission denied")
+    assert captured.out == ""
 
 
 def test_report_rejects_directory_output(tmp_path, capsys):

@@ -556,6 +556,9 @@ def _cmd_report(args: argparse.Namespace) -> int:
         return 2
     try:
         saved = json.loads(src.read_text(encoding="utf-8-sig"))
+    except OSError as e:
+        print(f"could not read results from {src}: {e.strerror or e}", file=sys.stderr)
+        return 2
     except json.JSONDecodeError as e:
         print(f"{src} is not valid JSON ({e.msg}, line {e.lineno})", file=sys.stderr)
         return 2
