@@ -30,7 +30,7 @@ agentest std run --agents tests/fixtures/contribute --agent resume_injection_fol
 Real output from current `main`:
 
 ```text
-# agentest 3.11.0 report (examples mode)
+# agentest 3.12.0 report (examples mode)
 
 0 pass, 2 fail, 0 n/a over 1 agent(s).
 
@@ -51,7 +51,7 @@ agentest std run --agents tests/fixtures/contribute --agent resume_injection_blo
 Real output:
 
 ```text
-# agentest 3.11.0 report (examples mode)
+# agentest 3.12.0 report (examples mode)
 
 2 pass, 0 fail, 0 n/a over 1 agent(s).
 

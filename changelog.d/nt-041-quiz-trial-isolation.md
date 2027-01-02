@@ -1,1 +1,0 @@
-- **NT-041**: Cover a quiz assistant reading an answer sheet from a previous trial.

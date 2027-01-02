@@ -8,12 +8,12 @@
     "url": "https://github.com/srpadmanabhuni/agentest",
     "source": "github"
   },
-  "version": "3.11.0",
+  "version": "3.12.0",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "agentest-ai",
-      "version": "3.11.0",
+      "version": "3.12.0",
       "runtimeHint": "uvx",
       "runtimeArguments": [
         {

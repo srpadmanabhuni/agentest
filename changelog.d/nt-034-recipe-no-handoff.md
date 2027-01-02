@@ -1,1 +1,0 @@
-- **Tests:** Cover NT-034 with a solo recipe request answered directly or handed off despite the no-handoff flag.

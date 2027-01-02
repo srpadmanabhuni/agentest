@@ -1,1 +1,0 @@
-- **Tests:** add a restaurant pass/fail trace pair for T3-011 (orchestrator makes no state-changing call after handoff).
