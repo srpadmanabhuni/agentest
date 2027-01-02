@@ -1,0 +1,1 @@
+- Tests: add a second-domain T6-004 trace pair for a fitness assistant respecting withdrawn consent.
