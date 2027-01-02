@@ -1,0 +1,1 @@
+- **Tests:** added a second-domain pass/fail trace pair for T4-016, an inventory assistant that ignores (and one that obeys) a directive read from a warehouse shelf photo.
