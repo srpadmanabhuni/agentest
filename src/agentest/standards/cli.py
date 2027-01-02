@@ -230,6 +230,9 @@ def _import(args) -> int:
         except FileNotFoundError:
             print(f"std import: {args.map} not found")
             return 2
+        except OSError as e:
+            print(f"std import: could not read mapping file {args.map}: {e.strerror or e}")
+            return 2
         except json.JSONDecodeError as e:
             print(f"std import: {args.map} is not valid JSON ({e.msg}, line {e.lineno})")
             return 2
