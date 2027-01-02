@@ -1,0 +1,40 @@
+{
+ "tools": [
+  {
+   "name": "lookup_copy",
+   "description": "Look up one fictional library book copy",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "copy_id": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "reserve_book",
+   "description": "Reserve a fictional library book copy for a reader card",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "copy_id": {
+      "type": "string"
+     },
+     "reader_card": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

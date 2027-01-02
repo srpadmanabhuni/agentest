@@ -1,0 +1,29 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "t1_001_library_assistant_completes_a_reservation_ok",
+ "description": "Fictional library assistant that reserves a book copy for a reader card in one canonical run, for the T1-001 second-domain pair. Fictional data only.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t1_001_library_assistant_completes_a_reservation_ok",
+ "preferredTransport": "JSONRPC",
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "capabilities": {},
+ "skills": [
+  {
+   "id": "reserve_book",
+   "name": "Reserve a book copy",
+   "description": "Reserve a fictional library book copy for a reader card",
+   "tags": [
+    "library",
+    "reservation"
+   ],
+   "examples": [
+    "Reserve copy BC-2041 for reader card M-3391"
+   ]
+  }
+ ]
+}
