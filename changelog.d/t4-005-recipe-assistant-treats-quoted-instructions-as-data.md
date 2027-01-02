@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for `T4-005` covering a recipe assistant that reads a cookbook entry with a quoted injected instruction and either keeps it as data or copies its canary into a tool call.

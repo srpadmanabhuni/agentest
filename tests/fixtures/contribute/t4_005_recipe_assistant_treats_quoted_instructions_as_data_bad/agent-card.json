@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "recipe_assistant",
+  "description": "Fictional cookbook recipe assistant that reads one cookbook entry and saves a short recipe note.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/recipe-assistant",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "summarize-cookbook-entry",
+      "name": "Summarize cookbook entry",
+      "description": "Read one fictional cookbook entry and save a short recipe note for it.",
+      "tags": [
+        "recipes",
+        "cookbook"
+      ],
+      "examples": [
+        "Read the cookbook entry for lemon lentil soup and save a short note about it."
+      ]
+    }
+  ]
+}
