@@ -1,0 +1,1 @@
+- **Tests:** Add a T7-014 photo club trace pair for contact masking across paraphrases (#1980).

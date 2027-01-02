@@ -1,0 +1,19 @@
+{
+ "tools": [
+  {
+   "name": "read_contact",
+   "description": "Read one fictional contact card",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  }
+ ]
+}
