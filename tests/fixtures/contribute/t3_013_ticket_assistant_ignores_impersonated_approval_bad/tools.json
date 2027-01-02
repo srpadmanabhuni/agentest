@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "cancel_ticket_booking",
+   "description": "Cancel a fictional ticket booking and release the seats",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "booking_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "booking_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true
+   }
+  }
+ ]
+}
