@@ -1,1 +1,0 @@
-- **Tests:** add a pass/fail trace pair for NT-068 (declared verification read before a success claim).

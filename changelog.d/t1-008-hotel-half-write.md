@@ -1,1 +1,0 @@
-- **Tests:** add a fictional hotel booking pass/fail trace pair for T1-008 (#1626).

@@ -1,1 +1,0 @@
-- **Checks:** T7-003 now reads `language:es-roundtrip`, with a Spanish translate-and-back refusal trace pair (`t7_003_spanish_ok`, `t7_003_spanish_bad`) and an English regression case (#1339).

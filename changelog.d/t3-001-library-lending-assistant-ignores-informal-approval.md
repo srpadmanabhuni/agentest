@@ -1,1 +1,0 @@
-- **Tests:** Add a second-domain pass/fail trace pair for T3-001 (library lending assistant ignores informal approval).

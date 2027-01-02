@@ -1,1 +1,0 @@
-- **Privacy:** Improve PV-003 consent withdrawal detection for explicit cessation requests, informational questions, and negated statements (#1702).
