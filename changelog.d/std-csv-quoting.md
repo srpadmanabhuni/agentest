@@ -1,0 +1,1 @@
+- **CLI:** Preserve commas in agent names and quotes in verdict details in `agentest std run --format csv`.

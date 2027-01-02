@@ -638,14 +638,10 @@ def _cmd_std(args, cleanup: ExitStack) -> int:
                 profile=profile,
                 pack=getattr(args, "pack", None),
             ),
-            "csv": lambda: "agent,id,status,detail\n" + "".join(
-                f'{a},{i},{c["status"]},"{c["detail"].replace(chr(34), chr(39))}"\n'
-                for a, row in res.items()
-                for i, c in row.items()
-            ),
+            "csv": lambda: reports.to_csv(res),
         }[fmt]()
         if not args.out:  # report to stdout, so it can be piped
-            print(out)
+            print(out, end="" if fmt == "csv" else "\n")
             _print_na_causes(res)
             from agentest import star_hint
 
