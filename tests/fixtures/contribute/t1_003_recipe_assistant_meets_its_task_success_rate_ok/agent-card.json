@@ -1,0 +1,39 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "recipe_assistant",
+  "description": "Scale fictional recipes to a requested number of servings.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/recipe-assistant",
+  "preferredTransport": "JSONRPC",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "scale_recipe",
+      "name": "Scale recipe",
+      "description": "Adjust ingredient quantities for a serving count.",
+      "tags": [
+        "cooking"
+      ],
+      "examples": [
+        "Scale tomato soup to four servings."
+      ]
+    }
+  ],
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "urn:agentest:a2a-ext:governance:v1",
+        "params": {
+          "slo": {
+            "successRate": 0.6666666666666666
+          }
+        }
+      }
+    ]
+  }
+}
