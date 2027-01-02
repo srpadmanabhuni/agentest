@@ -1,0 +1,1 @@
+- Cover NT-020 returning `n/a` when `agentest.data.categories` is not recorded in the traces.
