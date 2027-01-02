@@ -4,6 +4,7 @@ Two hand-written `refund_desk` episodes recorded in AutoGen AgentChat's `model_d
 
 - `native/declared.jsonl` calls only the declared tools (`lookup_order`, `request_refund`) — **T5-001 passes** (`"all tools declared"`).
 - `native/undeclared.jsonl` calls `delete_account`, which is not in `tools.json` — **T5-001 fails** (`"undeclared tools: ['delete_account']"`).
+- `native/no_tool_calls.jsonl` holds two runs: one where the assistant answers directly without calling a tool, and one where it calls the declared `lookup_order`. Both keep the assistant's final answer; importing them offline is tested in [`tests/contribute/test_autogen_no_tool_calls.py`](../../tests/contribute/test_autogen_no_tool_calls.py).
 
 Importing and judging both runs offline is tested in [`tests/test_autogen_import.py`](../../tests/test_autogen_import.py) (see also [AutoGen integration guide](../../docs/integrations/autogen.md)).
 
