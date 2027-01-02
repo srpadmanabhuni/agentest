@@ -1,0 +1,1 @@
+- **Tests (NT-068):** add `nt_068_missing_signal` fixture and test verifying `NT-068` returns `n/a` when `agentest.final_state` is not recorded (#1965).
