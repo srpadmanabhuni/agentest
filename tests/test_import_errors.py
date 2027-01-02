@@ -56,6 +56,14 @@ def test_import_cli_rejects_malformed_inputs(tmp_path, capsys):
     assert "not found" in capsys.readouterr().out
 
 
+def test_import_cli_reports_physical_jsonl_line_number(tmp_path, capsys):
+    log = _log(tmp_path, '{"probe":"p","trace":[]}\n\n{bad json\n')
+
+    assert main(["std", "import", str(log), "--dialect", "events"]) == 2
+
+    assert "line 3" in capsys.readouterr().out
+
+
 def test_missing_optional_fields_still_import():
     bare = importers.adapt({"probe": "p", "input": "hi"}, EVENTS)
     assert [m.role for m in bare.messages] == ["user"] and bare.tool_calls == []

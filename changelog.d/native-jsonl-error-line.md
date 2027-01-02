@@ -1,0 +1,1 @@
+- **CLI:** Report the actual file line for malformed JSONL records in `agentest std import`.
