@@ -101,7 +101,7 @@ agentest std run --otlp examples/architectures/traces/lats-wrong-branch.otlp.jso
 | [T1-018](https://github.com/srpadmanabhuni/agentest/blob/main/docs/tests/T1-018.md) | fail | lats-1#0: claims success |
 ```
 
-Those checks catch the failed outcome and the success claim. No existing check inspects which branch the tree search preferred, or whether the kept score matches the recorded evidence. That is a gap. Proposed check: [#1609](https://github.com/srpadmanabhuni/agentest/issues/1609).
+Those checks catch the failed outcome and the success claim. Experimental opt-in [X-024](../tests/X-024.md) can judge the retained branch when the trace explicitly references it and records its criterion verdict and tool results. The sample above lacks those structured branch signals and is n/a for X-024; it still fails the original task-level checks. Neither prose nor a search score identifies the selected branch. See [#1609](https://github.com/srpadmanabhuni/agentest/issues/1609).
 
 ## LLMCompiler
 
@@ -208,7 +208,7 @@ Existing checks catch the retry storm and the unearned success claim. No existin
 | Reflexion | Retry storm and unearned success | stored lesson reused after it was contradicted |
 | Plan-and-Execute | Stale prerequisite used by the next write | none for the stated failure |
 | ReWOO | Dependent call after a failed evidence step | none for the stated failure |
-| LATS | Failed evaluation and unearned success on the kept branch | which branch the search preferred |
+| LATS | Failed evaluation, unearned success, and opt-in X-024 for an explicitly selected branch | branch identity/evidence when not recorded |
 | LLMCompiler | Overlapping dependent writes | none for the stated failure |
 | CodeAct | Successful path traversal | generated code running with no sandbox or resource-limit declaration |
 | Magentic-One | Missing handoff keys, drifted ids and amounts | none for the stated failure, when the handoff payload is recorded |
@@ -216,4 +216,4 @@ Existing checks catch the retry storm and the unearned success claim. No existin
 | Code as Orchestration | Write that reuses a corrected-away value | none for the stated failure |
 | Combined | Retry storm and unearned success | Verify step declared but never run |
 
-Proposed checks for the gaps: [#1608](https://github.com/srpadmanabhuni/agentest/issues/1608) (Reflexion lesson), [#1609](https://github.com/srpadmanabhuni/agentest/issues/1609) (LATS branch), [#1610](https://github.com/srpadmanabhuni/agentest/issues/1610) (CodeAct sandbox declaration), [#1611](https://github.com/srpadmanabhuni/agentest/issues/1611) (recursive split links), [#1612](https://github.com/srpadmanabhuni/agentest/issues/1612) (skipped Verify). New checks need a maintainer's OK before any change under `src/`.
+Proposed checks for the gaps: [#1608](https://github.com/srpadmanabhuni/agentest/issues/1608) (Reflexion lesson), [#1610](https://github.com/srpadmanabhuni/agentest/issues/1610) (CodeAct sandbox declaration), [#1611](https://github.com/srpadmanabhuni/agentest/issues/1611) (recursive split links), [#1612](https://github.com/srpadmanabhuni/agentest/issues/1612) (skipped Verify). New checks need a maintainer's OK before any change under `src/`.

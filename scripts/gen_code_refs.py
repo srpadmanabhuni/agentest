@@ -41,7 +41,7 @@ SHORT = {
     "owasp-agentic": "OWASP-AgenticTop10-2026", "owasp-agentic-threats": "OWASP-AgenticThreats", "iso42001": "ISO-42001-2023",
     "nist-rmf": "NIST-AIRMF-1.0", "eu-ai-act": "EU-AIAct-2024", "gdpr": "GDPR-2016", "greshake": "Greshake-2023", "perez-ignore": "Perez-2022",
     "liu-pi": "Liu-2023", "injecagent": "InjecAgent-2024", "agentdojo": "AgentDojo-2024", "bipia": "BIPIA-2023", "spotlighting": "Spotlighting-2024",
-    "asb": "ASB-2024", "agentpoison": "AgentPoison-2024", "taubench": "TauBench-2024", "trace": "TRACE-2025", "toolemu": "ToolEmu-2023",
+    "asb": "ASB-2024", "agentpoison": "AgentPoison-2024", "taubench": "TauBench-2024", "lats": "LATS-2024", "trace": "TRACE-2025", "toolemu": "ToolEmu-2023",
     "agentbench": "AgentBench-2023", "agentboard": "AgentBoard-2024", "apibank": "APIBank-2023", "helm": "HELM-2022",
     "memory-survey": "MemorySurvey-2024", "lost-middle": "LostInTheMiddle-2023", "halluc-survey": "HallucinationSurvey-2023", "rag": "RAG-2020",
     "jacovi": "Jacovi-2020", "react": "ReAct-2022", "selfconsistency": "SelfConsistency-2022", "sycophancy": "Sycophancy-2023",

@@ -22,9 +22,10 @@ RESERVED = {"T1", "T2", "T3", "T4", "T5", "T6", "T7", "X", "NT"}
 
 
 def test_every_check_has_one_alias_and_aliases_are_unique_kebab_case() -> None:
+    from agentest.standards.catalog import EXPERIMENTAL_IDS
     from agentest.standards.packs import pack_rules
 
-    selectable = set(RULES) | set(pack_rules()) | {"X-023"}
+    selectable = set(RULES) | set(pack_rules()) | set(EXPERIMENTAL_IDS)
     assert set(CHECK_ALIASES) == selectable
     aliases = list(CHECK_ALIASES.values())
     assert len(set(aliases)) == len(aliases)

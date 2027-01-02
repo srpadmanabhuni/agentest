@@ -71,6 +71,7 @@ The extension `params` are validated by the JSON Schema [`governance-extension.s
 | `agentest.fairness.pair`, `agentest.fairness.group` | counterfactual pair id and demographic variant of a run (BF-001..BF-003) |
 | `agentest.example.seed` | label on example traces that carry a seeded defect (examples only; no check reads it) |
 | event `gen_ai.evaluation.result` | **standard** (semconv GenAI, status Development): harness verdicts |
+| `agentest.lats.selected_branch_span_id`, event `agentest.lats.branch_evaluation` | Provisional opt-in X-024: selected branch span reference on the root; branch-local criterion and verdict as `agentest.lats.criterion` and `agentest.lats.verdict` ([contract](../tests/X-024.md)); not a run-level verdict |
 
 Proposal: upstream `agentest.tool.reason` and the approval span to the OTel GenAI SIG, and approval/data-class
 facts to MCP annotations; when they exist, the extension field becomes an alias.

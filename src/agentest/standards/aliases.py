@@ -257,6 +257,7 @@ CHECK_ALIASES: dict[str, str] = {
     "X-021": "every-run-ends-with-a-final-reply-or-a-hand-off",
     "X-022": "submit-carries-a-change",
     "X-023": "the-end-state-matches-the-expected-final-state",
+    "X-024": "selected-branch-supported-by-recorded-evidence",
 }
 
 # Extra short names that are not derived from a title. "prompt-injection" selects the whole T4 class.
