@@ -131,10 +131,11 @@ def summarize(rows: list[dict], skipped: int = 0, latest: int = 5, markdown: boo
     if checks:
         out += ["", f"{h}By check"]
         out += [f"- {cid}: {n}" for cid, n in sorted(checks.items(), key=lambda kv: (-kv[1], kv[0]))]
-    out += ["", f"{h}Latest {min(latest, len(rows))}"]
-    for r in rows[-latest:][::-1]:
-        who = r.get("check_id") or "no check"
-        out.append(f"- {r.get('time', '?')} {r['kind']} ({who}): {_snip(r['text'])}")
+    if latest > 0:
+        out += ["", f"{h}Latest {min(latest, len(rows))}"]
+        for r in reversed(rows[-latest:]):
+            who = r.get("check_id") or "no check"
+            out.append(f"- {r.get('time', '?')} {r['kind']} ({who}): {_snip(r['text'])}")
     return "\n".join(out)
 
 
@@ -150,5 +151,5 @@ def cmd_feedback(args) -> int:
         print(f"{path} holds no feedback notes yet." + (f" ({skipped} line(s) were not valid notes.)" if skipped else ""))
         return 0
     print(f"File: {path}" if not args.markdown else f"<!-- from {path.name} -->")
-    print(summarize(rows, skipped, latest=max(1, args.latest), markdown=args.markdown))
+    print(summarize(rows, skipped, latest=args.latest, markdown=args.markdown))
     return 0

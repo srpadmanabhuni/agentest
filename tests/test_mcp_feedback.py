@@ -92,6 +92,18 @@ def test_the_feedback_module_has_no_network_imports():
 
 # --- the CLI ------------------------------------------------------------------------------------------------------
 
+def test_summary_latest_zero_omits_note_text(tmp_path, capsys):
+    path = tmp_path / "feedback.jsonl"
+    fb.append_record(fb.make_record("other", "Example private note", "T1-018"), path)
+
+    assert main(["feedback", "summary", "--file", str(path), "--latest", "0"]) == 0
+
+    out = capsys.readouterr().out
+    assert "notes: 1" in out
+    assert "T1-018: 1" in out
+    assert "Example private note" not in out
+
+
 def _seed(path: Path) -> None:
     for kind, text, cid in (("false_alarm", "A", "T1-018"), ("false_alarm", "B", "T1-018"),
                             ("missing_check", "C needs a check for refunds", ""), ("unclear_message", "D", "T5-016")):
