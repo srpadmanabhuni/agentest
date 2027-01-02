@@ -1,0 +1,1 @@
+- **Declarations:** Identify non-UTF-8 declaration files and explain how to save them in the expected encoding.

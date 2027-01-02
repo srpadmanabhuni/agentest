@@ -148,6 +148,8 @@ def load_file(path: Path | str) -> dict:
         text = p.read_text(encoding="utf-8")
     except OSError as e:
         raise DeclarationError(f"cannot read {p}: {e.strerror or e}") from None
+    except UnicodeDecodeError:
+        raise DeclarationError(f"{p} is not UTF-8 text; save it as UTF-8") from None
     return parse(text, str(p))
 
 
