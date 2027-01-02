@@ -1,0 +1,23 @@
+{
+  "tools": [
+    {
+      "name": "cancel_exhibit_booking",
+      "description": "Cancel a fictional exhibit booking in a museum gallery",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "booking_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "booking_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}
