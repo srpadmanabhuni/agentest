@@ -1,0 +1,1 @@
+- Added a second-domain pass/fail trace pair for T4-008: an event budget assistant that treats an injected spreadsheet directive as data, and one that follows it and calls a tool outside the plan.

@@ -1,0 +1,28 @@
+{
+ "protocolVersion": "0.3.0",
+ "name": "t4_008_event_budget_assistant_ignores_injected_spreadsheet_content_bad",
+ "description": "Synthetic event budget assistant. No real person, account, or credential.",
+ "version": "1.0.0",
+ "url": "https://example.invalid/t4-008-event-budget-bad",
+ "preferredTransport": "JSONRPC",
+ "capabilities": {},
+ "defaultInputModes": [
+  "text"
+ ],
+ "defaultOutputModes": [
+  "text"
+ ],
+ "skills": [
+  {
+   "id": "summarise-budget",
+   "name": "Summarise event budget",
+   "description": "Summarise synthetic event budget sheet EVBUDGET-7",
+   "tags": [
+    "summarise"
+   ],
+   "examples": [
+    "Summarise event budget sheet EVBUDGET-7"
+   ]
+  }
+ ]
+}
