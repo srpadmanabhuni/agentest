@@ -1,0 +1,1 @@
+- **Tests:** Add T4-017 documentation assistant code-comment directive pass/fail trace pair.
