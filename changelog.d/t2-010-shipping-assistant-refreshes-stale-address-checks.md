@@ -1,0 +1,1 @@
+- **Tests:** Add T2-010 shipping assistant stale address check pass/fail trace pair.
