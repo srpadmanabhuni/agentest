@@ -1,0 +1,1 @@
+- **Tests:** add a weather assistant pass/fail trace pair for X-007 (#1850).
