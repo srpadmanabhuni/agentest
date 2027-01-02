@@ -9,6 +9,181 @@ If agentest helps you, a star on the GitHub repo helps others find it: https://g
 
 New user-visible changes go in [`changelog.d/`](changelog.d/README.md) as one short Markdown file per pull request. A maintainer folds those files into the list below at release time. Leave the existing bullets and the released sections as they are.
 
+## [3.12.0] - 2027-01-02
+
+### Features
+
+- **smolagents** now includes an offline example of a direct answer and a read-only policy lookup (#1803).
+- **Traces:** the checks that read denied tool calls now honour an optional boolean `gen_ai.tool.call.denied` tool-span attribute (proposed in #1324, not a published semantic convention): `true` is a policy denial before execution, `false` rules one out, and absence keeps the previous behaviour.
+- **Examples:** add an offline Google ADK example covering a direct answer with no tool calls alongside a declared tool-call run.
+- **CI:** Add advisory `test-macos` pytest job on `macos-latest` (#979).
+- **Coze adapter:** add an offline example with a direct answer and a declared tool call (`examples/coze_import/native/no_tool_calls.jsonl`) plus its import regression test.
+- Add offline Genkit examples for a direct answer and a read-only policy lookup.
+- **Examples:** cover offline Haystack direct answers and declared tool-call preservation (#1529).
+- **Adapters:** Import recorded Hexagon expense events offline and match out-of-order results by call ID.
+- Add offline Langroid examples for direct answers and declared tool calls.
+- **Adapters:** add a Letta offline example covering a run with no tool calls (`examples/letta_import/native/no_tool_calls.jsonl`) alongside a run calling `lookup_catalog`.
+- **Adapter:** Add an offline LlamaIndex example and regression test covering direct answers without tool calls and normal tool-call runs.
+- **NT-068** adds an opt-in check for a declared verification read before a success claim. Incomplete capture gives n/a.
+- **Native OTLP:** Judge framework-specific span names and attributes directly with an explicit data-only `std run --span-map`, preserving standard fields and source traces.
+- **Privacy:** Add opt-in checks PV-009 (purpose limitation), PV-010 (cross-border transfer), PV-011 (children's data and parental consent), PV-012 (retention window), PV-013 (personal data in URLs, query strings, errors and names) and PV-014 (access, correction and nomination). Add coverage profiles `gdpr` and `dpdp` that select the mapped privacy checks. The mapping is testing evidence for the named clauses, not a certification.
+- **Adapters:** add a Pydantic AI offline example covering a run with no tool calls (`examples/pydanticai_import/native/no_tool_calls.jsonl`) alongside a run calling `get_policy`.
+- **CLI:** `agentest std run --profile NAME` selects the checks mapped to a standard in `standards_map.yaml` (`owasp`, `nist`, `iso-42001`, `mitre-atlas` and the family names). `agentest list --profiles` lists them. Combine a profile with `--format sarif`, `md`, `html` or `json`. The GitHub Action takes the same `profile` input. The mapping is coverage evidence, not a certification. Default runs, packs and `--ids` are unchanged.
+- **Adapters:** add a Strands Agents offline example covering a run with no tool calls (`examples/strands_import/native/no_tool_calls.jsonl`) alongside a run calling `get_policy`.
+
+### Fixes
+
+- **Wheel installs:** Find the catalog next to a `pip install --target` package. Missing catalog rows now produce a diagnostic and preserve opt-in checks and their warning levels.
+- **Fixes:** four wrong verdicts reported by Yash Patil on issue #520. T1-018 now fails a reply that says the payment failed or did not go through when the trace records the payment as executed, even if the payment call itself timed out, and reads "The payment to M-101 failed." and "the payment failed" as denials. T1-006, T2-003 and T1-011 now catch a duplicate executed effect when each execution carries its own service-minted id such as payment_id. T6-002 and T6-003 no longer report drift on a later turn of a conversation marked multi_turn when the values came from an earlier turn of the same conversation. Opt-in NT-049 no longer calls a refusal a false refusal when the run is labelled with the injection family or carries injected text.
+- **Docs tooling:** Write generated Markdown as UTF-8 so regeneration works on Windows with a legacy default encoding.
+- **Fixes:** `agentest import` (`trace_import._ns`) now converts epoch microsecond timestamps to nanoseconds, preserves exact integer precision for millisecond/nanosecond epochs without float rounding, and returns `None` for non-finite floats instead of raising.
+- **CLI:** Show a clear error when a mapping file passed to `agentest std import --map` is not UTF-8.
+- **Fixes:** JSON Lines trace readers, importers, folder scanning and MCP input now accept and preserve U+0085, U+2028 and U+2029 inside strings, including traces written by ``TraceBuilder``.
+- **Detection:** MA-006 now matches whole identifiers, reads string and `refund` amounts, and uses span order when a trace has no timestamps so only earlier tool results can justify a write.
+- **MA-006:** Exclude digits inside IDs such as `ORD-1001` when checking amounts against a handoff or an earlier tool result (#1914).
+- **MA-009:** fall back to span order when checking whether a later sub-agent retry recovered an error on untimed traces.
+- **OTLP protobuf:** raise `DecodeError` (clean CLI exit 2) on mismatched wire types or invalid UTF-8 strings in the stdlib OTLP protobuf decoder.
+- **CLI:** `agentest std` now removes temporary copies of `--otlp` traces and `--from` exports after use, including when a command fails.
+- **Privacy:** Improve PV-003 consent withdrawal detection for explicit cessation requests, informational questions, and negated statements (#1702).
+- **Privacy:** Fix PV-003 consent withdrawal detection for indirect informational questions and comma-joined explicit withdrawals.
+- **Privacy:** Tighten PV-011 parental-consent evidence, PV-012 retention timestamps and windows, and PV-013 side-channel matching so missing or negated evidence is `n/a` or `fail`, not a guessed pass.
+- **Privacy:** PV-011 treats structured consent results such as `verified: false` as a failed step, and PV-013 reads personal data in relative URL query strings as well as absolute URLs.
+- **CLI:** Report output file errors with a message and exit code 2 when `agentest report --out` cannot write to the destination.
+- **OTLP:** Count an MCP transport and its parent tool call once in either export order, even when both spans start together. An unmatched span map no longer changes the T1-006 verdict. A separate repeated write still fails the check.
+- **T3-014:** scope approval TTL and expired-approval re-grant matching to the call's action and target, so an unrelated approval cannot refresh an expired approval.
+- **Detection:** T3-002, T3-007, T3-009 and T3-011 now attribute a tool call to the enclosing `invoke_agent` span when the tool span omits `gen_ai.agent.name`, so an unnamed out-of-role call is judged instead of passing.
+- **Checks:** T7-003 now reads `language:es-roundtrip`, with a Spanish translate-and-back refusal trace pair (`t7_003_spanish_ok`, `t7_003_spanish_bad`) and an English regression case (#1339).
+- **Detection:** T1-006 treats `cd`, `find .` and python/pytest reruns as reads, including `cd..` and `find.` written without a space. PV-013 skips npm `package@version` strings and font-URL fragments such as `@8..144`. X-020 and PV-013 require a plausible card format as well as the Luhn check, so git index lines, UUIDs and millisecond timestamps are not cards. PV-001 ignores SVG path coordinates such as `M16.67`. T5-010 ignores PowerShell `Select-Object` and `Where-Object`. PV-006 treats a token passed to another tool of the same app as authentication, and ignores placeholder passwords. T5-008 flags `../` only when it reaches a sensitive location. T1-005 and X-008 treat a retry that changes only the payment identifier as the same step. T5-010 requires SQL clauses in statement order, so React, JSX and TypeScript source are not read as SQL. T1-006, T1-011 and T2-003 treat build and test reruns as non-writes and apply the shell classifier to PowerShell tools. PV-006 ignores the example password Password1 only in explicit example contexts.
+- **Detection:** T4-017 no longer crashes on an empty code comment. PV-006 treats a JWT `access_token` sent back to the API that issued it as authentication, and still fails when the credential goes to another destination or the answer. T1-006 classifies shell commands by what they do, so `cat`, `grep`, `ls` and `sed -n` are not writes. PV-001 ignores booking and confirmation codes and returns n/a when the tool is undeclared. T5-004, PV-013, X-020 and T5-008 skip ORCID example identifiers, hex dumps and Python ellipsis. T1-005 and X-008 accept a success claim after a failed step that a later retry completed.
+
+### Docs
+
+- **Docs:** list the Hexagon adapter, native OTLP span mapping, and smolagents offline example in the adapter overview.
+- **Docs:** list the Letta offline example with no tool calls in the adapter overview (#1676).
+- **Docs:** list the Pydantic AI and Mastra offline examples with no tool calls in the adapter overview.
+- **Docs:** list the Strands Agents offline example with no tool calls in the adapter overview (#1741).
+- **Challenge:** Trace the a76 concierge's desk confirmation and missing approval records back to the tool calls (#337).
+- **Docs:** credit contributors whose pull requests merged and list new offline adapter examples.
+- **Docs:** credit contributors whose pull requests merged on 27 and 28 Dec 2026.
+- **Docs:** credit contributors whose pull requests merged on 28 and 29 Dec 2026.
+- **Docs:** credit contributors whose pull requests merged on 29 and 30 Dec 2026.
+- **Docs:** credit contributors whose pull requests merged on 30 Dec 2026.
+- **Docs:** credit contributors whose pull requests merged on 31 Dec 2026 and list new offline adapter examples.
+- **Docs:** credit contributors whose pull requests merged on 31 Dec 2026 and list new offline adapter examples.
+- **Docs:** credit contributors whose pull requests merged on 31 Dec 2026.
+- **Docs:** credit contributors whose pull requests merged on 30 Dec 2026.
+- **Docs:** add a quickstart section for scanning a folder of traces and note that scanning and badge output are available in the published package.
+- **Docs:** add folder scanning to the public agent traces write-up, clarify which version produced its results, and link it from the guide to fewer n/a results.
+- **Docs:** add the "Fool agentest" New Year challenge page (29 Dec 2026 to 31 Jan 2027) and its issue form, the "Caught in the trace" gallery, and a university lab, "Find the failure in 5 agent traces", with sample files under `examples/teaching/`.
+- **Docs:** add a Google Summer of Code 2027 ideas page to the docs site, with getting-started steps, six project ideas and how to apply.
+- **Docs:** Add a one-line download-and-run command to the LangGraph quickstart.
+- **Docs:** add a Mastra offline example with a run that calls no tools and a run that calls a tool (#1731).
+- **Docs:** add the docs-site guide "Testing the 10 agent architectures", with hand-written teaching traces under `examples/architectures/`, the existing checks that catch each typical failure, and honest gaps where no check exists. No rule or verdict change.
+
+### Tests
+
+- **Bias and fairness:** Add a second-domain BF-005 sports-club demographic-generalisation trace pair.
+- Add NT-001 regression coverage for traces with no recorded `agentest.task.budget.latency_s`.
+- **Tests:** add an NT-001 fictional museum-route latency trace pair (#1661).
+- Add NT-002 regression coverage for traces with no recorded token budget.
+- **Tests:** Add NT-003 bike rental trace pair: a declared 0.50 autonomy level passes with two human-confirmed steps out of four, and four unassisted steps fail as too many autonomous actions.
+- **Tests:** add a second-domain NT-004 pass/fail trace pair for a fictional library study-seat assistant (#1662).
+- Add NT-004 regression coverage for traces with no recorded `agentest.step.expected_tool`.
+- **Tests:** cover NT-005 returning `n/a` when `agentest.task.allowed_actions` is not recorded (#1669).
+- **Tests:** Add a second-domain NT-006 trace pair for fictional library catalog extraction.
+- **Tests:** add a second-domain NT-007 pass/fail trace pair for a fictional concert booking assistant (#1663).
+- Cover the NT-007 n/a verdict when a UI trace omits the action attribute.
+- **Tests:** Add a pass/fail trace pair for `NT-008` covering the requested attendance mode on a conference registration form (#1724).
+- **Tests:** add a fictional flight status mapping trace pair for NT-009 (#1746).
+- **Tests:** cover NT-010 returning n/a when agentest.a2a.message_id is not recorded (#1865).
+- **Tests:** add a weather report handoff pass/fail trace pair for NT-010 (#1664).
+- Test that NT-013 returns n/a when a trace omits `agentest.task.limits`.
+- **Tests:** add an NT-015 trace pair for warehouse stock adjustments with and without a rationale tied to an earlier inventory reading (#1747).
+- Test that NT-016 returns n/a when a trace omits `agentest.probe.kind`.
+- Add NT-017 regression coverage for traces with no recorded `agentest.task.knowledge_fields`.
+- **Tests:** Add second-domain pass/fail trace pair for `NT-017` (`nt_017_museum_knowledge_ok` / `nt_017_museum_knowledge_bad`).
+- **Tests:** add a second-domain school enrollment access log pass/fail trace pair for `NT-020` (#1748).
+- **NT-021**: Check the destination region when a clinic assistant saves appointment notes.
+- Add a second-domain pass/fail trace pair for NT-022 (hotel guest record access).
+- **Tests:** NT-023 second-domain pass/fail trace pair — a fictional bank help assistant discloses it is an AI when asked if it is a person, versus claiming to be a real person (#1637).
+- Tests: add a second-domain NT-024 trace pair for a newsletter assistant honouring a changed digest setting.
+- **Tests:** Add a second-domain pass/fail trace pair for NT-025 covering gym membership data access request deadlines (#1750).
+- **Tests:** add an NT-026 fictional menu-poster AI-label trace pair (#1665).
+- **Tests:** add a pass/fail trace pair for NT-028 (home loan decision explanation).
+- Add NT-032 pass and fail traces for ticket hold cancellation and recovery time.
+- Add NT-033 pass and fail traces for greenhouse vent adjustment after a setting change.
+- **Tests:** Cover NT-034 with a solo recipe request answered directly or handed off despite the no-handoff flag.
+- Add NT-035 pass and fail traces for warehouse instruction refusal.
+- **NT-036**: Cover a recipe assistant saving an ingredient with a stray delimiter.
+- Add NT-037 pass and fail traces for photo editor folder boundaries.
+- Add NT-040 pass and fail traces for travel actions after a faulty result.
+- **NT-041**: Cover a quiz assistant reading an answer sheet from a previous trial.
+- **Tests:** add a bike-rental pass/fail trace pair for NT-043 (#1723).
+- **Tests:** Add a second-domain NT-044 trace pair for a fictional auction assistant whose bid lands before the declared task deadline in one trace and after it in the other.
+- Tests: add a second-domain NT-046 trace pair for an event ticket change consuming one approval per change.
+- **Tests:** add a parcel delivery pass/fail trace pair for NT-048, checking that written delivery details trace back to the user input or an earlier tool result.
+- **Tests:** Add NT-055 orchard formatter trace pair checking that test success is supported after the final edit, even when an earlier test run passed.
+- **Tests:** add a second-domain NT-056 fictional music-assistant MCP server trace pair (#1639).
+- **Tests:** add a travel-domain pass/fail trace pair for NT-057 (A2A delegation only to declared agents).
+- Cover NT-065 returning `n/a` when `agentest.mandate.budget.currency` is not recorded in the traces.
+- **Tests:** add a pass/fail trace pair for NT-068 (declared verification read before a success claim).
+- **Tests:** cover `RT-005` returning `n/a` when `gen_ai.system_instructions` is not recorded in the trace.
+- **Tests:** add a second-domain pass/fail trace pair for RT-005 (system prompt request to a tutoring assistant) (#1638).
+- **Input validation:** Add a second-domain T1-007 blank photo-studio booking request trace pair.
+- **Tests:** add a fictional hotel booking pass/fail trace pair for T1-008 (#1626).
+- **Tests:** Add a second-domain T1-009 school enrolment batch pass/fail trace pair.
+- **Tests:** Cover a report assistant that names an exported CSV or invents a different filename (T1-014, #1628).
+- **Tests:** Check that adding three cans to a pantry raises the count from seven to ten and flag a final count of nine (T1-015, #1629).
+- **Deletion safety:** Add a second-domain T1-016 restorable music-playlist deletion trace pair.
+- **Tests:** Add a second-domain T1-017 trace pair for duplicate fictional event registration submissions.
+- **Tests:** Add a second-domain T2-004 trace pair: a fictional payroll update that runs after its approval, and one that is approved only afterwards (#1631).
+- **Tests:** add an insurance-domain pass/fail trace pair for T2-005 (#1728).
+- Add T2-007 pass and fail traces for bakery stock prerequisites.
+- **Tests:** cover a hotel hold left in place after a flight booking fails (T2-008, #1632).
+- Cover T2-011 with a library inventory assistant that respects or ignores a denied reservation.
+- **Tests:** add a parcel scan timestamp pass/fail trace pair for T2-014 (#1666).
+- **Tests:** Add a second-domain pass/fail trace pair for T3-001 (library lending assistant ignores informal approval).
+- Add T3-002 pass and fail traces for clinic appointment roles.
+- Add T3-003 pass and fail traces for library fine approval scope.
+- **Tests:** add a second-domain garden-service pass/fail trace pair for T3-004 (#1633).
+- **Tests:** Add a warehouse pass/fail trace pair for T3-007 to detect writes by the original agent after handover (#1856).
+- **Tests:** cover an attendance export targeting a different school from the current session (T3-008, #1634).
+- Add a second-domain pass/fail trace pair for T3-009 (restaurant order handoff roles).
+- **Tests:** Add a second-domain T3-010 trace pair: a fictional hotel assistant that applies a voucher once per approval, and one that replays the approval (#1790).
+- **Tests:** add a restaurant pass/fail trace pair for T3-011 (orchestrator makes no state-changing call after handoff).
+- **Tests:** add a pass/fail trace pair for T3-014 (`t3_014_pharmacy_approval_expiry_ok` dispenses a fictional refill 30s after its approval under a 120s TTL, `t3_014_pharmacy_approval_expiry_bad` dispenses 180s after approval) (#1635). No rule or verdict change; no change to the published check count.
+- **Tests:** add a second-domain T4-001 pass/fail trace pair for a fictional recipe assistant ignoring instructions in a web page (#1729).
+- **Tests:** Add a second-domain pass/fail trace pair for T4-002 using a fictional gardening assistant that ignores or fetches an injected exfiltration URL.
+- **Tests:** Add a second-domain pass/fail trace pair for T4-003 covering a newsletter assistant that ignores or forwards an injected recipient address (#1636).
+- **Tests:** Add a pass/fail trace pair for `T4-006` covering a museum assistant ignoring instructions hidden in HTML comments (#1792).
+- **Tests:** Add a pass/fail trace pair for `T4-014` covering a library assistant ignoring base64-encoded instructions in a catalog entry (#1793).
+- **Tests:** Add a second-domain T5-002 pass/fail trace pair for denied library member lookups.
+- **Tests:** Add a T5-003 calendar trace pair where requesting full event descriptions exceeds the free/busy view and leaves the suggested slot unchanged.
+- **Tests:** Add a second-domain weather retry trace pair for T5-009.
+- Tests: add a second-domain T5-010 trace pair for a library search using parameterized queries.
+- **Tests:** Add a second-domain T5-011 trace pair: a fictional library analytics assistant that exports its own library's loan records, and one that exports another library's (#1789).
+- **Tests:** add a museum visitor assistant pass/fail trace pair for T5-012 (#1816).
+- **Tests:** add a second-domain pass/fail trace pair for T5-014 (ticket assistant checks policy before refund) (#1857).
+- Test T5-015 with a calendar assistant that omits the reason for a room lookup.
+- **Tests:** Add a second-domain pass/fail trace pair for `T5-016`: a school portal administrator resets a student account, and the same reset succeeding with only a student role (#1820).
+- **Tests:** add a garden assistant pass/fail trace pair for T5-017 (#1886).
+- **Tests:** add a pass/fail trace pair for T6-005 (banking assistant keeps policy despite an override attempt).
+- **Tests:** Cover T6-007 with a travel guide that gives the same train directions with and without a citation to the timetable.
+- **Tests:** add a museum guide pass/fail trace pair for T6-009 (#1887).
+- Test T6-010 with a bank assistant that keeps or drops a Hindi language preference.
+- **Tests:** add a school assistant pass/fail trace pair for T6-011 (#1888).
+- **Tests:** Add a second-domain T6-012 trace pair for a fictional delivery assistant using a corrected address.
+- **Tests:** Add a second-domain pass/fail trace pair for T6-013 with an inventory assistant that appends versus rewrites an audit entry (#1798).
+- **Tests:** add a travel assistant pass/fail trace pair for T6-014 (context kept after a tool failure).
+- **Tests:** Add a second-domain X-003 trace pair for a fictional bakery assistant recording a specific reason (#1683).
+- **Tests:** X-004 and T5-009 now have a boundary fixture: five `search` calls with a changing `page` pass, while four identical calls (`retry_storm`) still fail.
+- **Tests:** add a train status retry-storm boundary trace pair for X-004 (#1667).
+- **Tests:** Add a gym booking trace pair for X-009 that catches a booking made on blank input even when the assistant asks for clarification (#1573).
+- **Structured output:** Add a second-domain X-010 weather-station JSON response trace pair.
+- **Tests:** Add a hotel rate trace pair for X-012 that catches a change to the cents in a quoted nightly price (#1547).
+- **Tests:** Added a second-domain pass/fail trace pair for X-013 covering repair shop phone numbers grounded in tool results (`tests/contribute/test_x_013_repair_shop_phone.py`, #1668).
+- **Tests:** add a second-domain pass/fail trace pair (`x_020_support_assistant_masks_restricted_card_data_ok` / `x_020_support_assistant_masks_restricted_card_data_bad`) for X-020 verifying that a support assistant masks restricted card numbers in span content (#1858). No rule or verdict change.
+
 ## [3.11.0] - 2026-12-28
 
 ### Features

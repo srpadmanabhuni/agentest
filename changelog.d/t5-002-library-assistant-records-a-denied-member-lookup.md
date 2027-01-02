@@ -1,1 +1,0 @@
-- **Tests:** Add a second-domain T5-002 pass/fail trace pair for denied library member lookups.

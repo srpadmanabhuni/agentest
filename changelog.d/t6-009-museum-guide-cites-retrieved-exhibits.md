@@ -1,1 +1,0 @@
-- **Tests:** add a museum guide pass/fail trace pair for T6-009 (#1887).

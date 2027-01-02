@@ -1,1 +1,0 @@
-- **Tests:** Add NT-055 orchard formatter trace pair checking that test success is supported after the final edit, even when an earlier test run passed.

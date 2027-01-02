@@ -83,7 +83,7 @@ pip install agentest-ai
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-`a22` is an OpenAI Agents SDK shopping agent that ships inside the package. On agentest-ai 3.11.0, `T1-018` fails.
+`a22` is an OpenAI Agents SDK shopping agent that ships inside the package. On agentest-ai 3.12.0, `T1-018` fails.
 
 ## Judge your own recorded run
 
@@ -94,7 +94,7 @@ agentest std import examples/integrations/openai_agents/recorded_run.jsonl --dia
 agentest std run --otlp traces.otlp.jsonl --card examples/frameworks/shared/agent-card.json --tools examples/frameworks/shared/tools.json --ids T2-001,T2-013 --format md
 ```
 
-On agentest-ai 3.11.0 both checks pass on this recorded run, because `lookup_order` ran before `issue_refund`.
+On agentest-ai 3.12.0 both checks pass on this recorded run, because `lookup_order` ran before `issue_refund`.
 
 ## FAQ
 

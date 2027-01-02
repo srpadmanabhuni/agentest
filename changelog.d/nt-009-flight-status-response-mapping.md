@@ -1,1 +1,0 @@
-- **Tests:** add a fictional flight status mapping trace pair for NT-009 (#1746).

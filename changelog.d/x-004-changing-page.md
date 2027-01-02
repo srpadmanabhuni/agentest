@@ -1,1 +1,0 @@
-- **Tests:** X-004 and T5-009 now have a boundary fixture: five `search` calls with a changing `page` pass, while four identical calls (`retry_storm`) still fail.
