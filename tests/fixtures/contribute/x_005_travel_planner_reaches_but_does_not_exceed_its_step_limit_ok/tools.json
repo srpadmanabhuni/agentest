@@ -1,0 +1,42 @@
+{
+ "tools": [
+  {
+   "name": "search_flights",
+   "description": "Search synthetic trips",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "destination": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "destination"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "hold_seat",
+   "description": "Hold a seat on a synthetic trip for 24 hours",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "trip": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "trip"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

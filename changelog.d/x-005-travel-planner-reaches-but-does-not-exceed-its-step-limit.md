@@ -1,0 +1,1 @@
+- **Tests:** add a second-domain pass/fail trace pair for `X-005` covering a travel planner that reaches its declared `limits.max_steps` budget exactly and one that uses one step more.
