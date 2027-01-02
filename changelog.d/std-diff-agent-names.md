@@ -1,0 +1,1 @@
+- **CLI:** Preserve verdicts for agents named like report metadata keys when running `agentest std diff`.

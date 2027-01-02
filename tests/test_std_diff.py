@@ -108,6 +108,18 @@ def test_cli_exit_zero_when_nothing_newly_fails(tmp_path, capsys):
     assert "newly failing: 1" in capsys.readouterr().out
 
 
+def test_cli_diff_keeps_agent_named_mode(tmp_path, capsys):
+    old = tmp_path / "old.json"
+    new = tmp_path / "new.json"
+    _write(old, {"mode": {"T1-001": {"status": "pass", "detail": "ok"}}})
+    _write(new, {"mode": {"T1-001": {"status": "fail", "detail": "changed"}}})
+
+    assert main(["std", "diff", str(old), str(new), "--fail-on-new-fail"]) == 1
+    text = capsys.readouterr().out
+    assert "newly failing: 1" in text
+    assert "T1-001  pass -> fail" in text
+
+
 def test_cli_rejects_a_bad_file(tmp_path, capsys):
     good = tmp_path / "old.json"
     _write(good, {"eager": {"T1-001": {"status": "pass", "detail": "ok"}}})

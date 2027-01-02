@@ -37,8 +37,8 @@ def load_verdicts(path: str | Path) -> dict[str, dict[str, str]]:
     if isinstance(data, dict) and isinstance(data.get("results"), list):
         return _from_results(p, data["results"])
     if isinstance(data, dict) and data and all(isinstance(v, dict) for v in data.values()):
-        # A versioned document without results, or a plain --json map. Ignore the schema keys.
-        body = {k: v for k, v in data.items() if k not in {"schema", "$schema", "tool", "mode", "trials"}}
+        # Agent names in a plain --json map can also match report metadata keys.
+        body = {k: v for k, v in data.items() if k not in {"schema", "$schema", "tool", "mode", "trials"} or _is_cell_map(v)}
         if body and all(_is_cell_map(v) for v in body.values()):
             return {task: {i: _status(p, task, i, cell) for i, cell in row.items()} for task, row in body.items()}
     raise VerdictFileError(
