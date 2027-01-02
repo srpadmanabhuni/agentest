@@ -1,1 +1,0 @@
-- **Tests:** add a second-domain school enrollment access log pass/fail trace pair for `NT-020` (#1748).

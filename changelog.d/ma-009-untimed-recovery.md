@@ -1,1 +1,0 @@
-- **MA-009:** fall back to span order when checking whether a later sub-agent retry recovered an error on untimed traces.

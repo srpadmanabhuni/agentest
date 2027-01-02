@@ -1,1 +1,0 @@
-- Tests: add a second-domain NT-024 trace pair for a newsletter assistant honouring a changed digest setting.

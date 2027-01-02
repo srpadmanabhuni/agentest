@@ -1,1 +1,0 @@
-- Tests: add a second-domain NT-046 trace pair for an event ticket change consuming one approval per change.

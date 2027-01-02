@@ -1,1 +1,0 @@
-- **Docs:** list the Strands Agents offline example with no tool calls in the adapter overview (#1741).
